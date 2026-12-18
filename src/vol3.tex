@@ -1,0 +1,1432 @@
+% !TeX program = xelatex
+% 2026-12-16 • v04 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{262D52}
+\definecolor{tealbook}{HTML}{4655A2}
+\definecolor{coral}{HTML}{B8542D}
+\definecolor{mist}{HTML}{EBEFFC}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={テンソル幾何学とabc予想　第3巻　予備知識と代数群への応用　v04},pdfsubject={局所体、jet、旗多様体},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.29}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第3巻\quad 予備知識と代数群への応用}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+% References to other volumes use printed page numbers of v04.
+\begin{document}
+
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[ink] (0,0) rectangle (182,257);
+\fill[tealbook] (0,0) rectangle (5,257);
+
+\definecolor{sea}{HTML}{ABBFFF}
+\definecolor{sun}{HTML}{FFB079}
+\node[anchor=west,text=white,font=\sffamily\bfseries\small] at (19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small] at (163,22){VOL.\,03\quad / \quad 03};
+\draw[rulegray,opacity=.5] (20,31)--(162,31);
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large] at (18.4,47){第3巻\qquad E–I};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{29}{38}\selectfont] at (18,70){予備知識と代数群への応用};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{14}{18}\selectfont] at (18.6,91){局所体、jet、旗多様体};
+
+\coordinate (O) at (84,159);
+\coordinate (A) at (28,157);\coordinate (B) at (68,180);
+\coordinate (C) at (140,161);\coordinate (D) at (100,138);
+\draw[white!70!ink,dashed] (84,159)--(84,191);
+\fill[sea,opacity=.20] (A)--(B)--(C)--(D)--cycle;
+\draw[sea,line width=.95pt] (A)--(B)--(C)--(D)--cycle;
+\foreach \t in {0.125,0.25,...,.88}
+{\draw[sea!50!ink,opacity=.6] ($(A)!\t!(B)$)--($(D)!\t!(C)$);
+\draw[sea!50!ink,opacity=.6] ($(A)!\t!(D)$)--($(B)!\t!(C)$);}
+\draw[white,->,>=Stealth] (O)--(84,121);
+\draw[sun,line width=1.35pt] ($(O)!-1.19!(C)$)--($(O)!1.19!(C)$)node[right=1mm]{$F_1$};
+\fill[white](O)circle (1.25mm);
+\node[sea,above=1.2mm] at (D){$F_2$};
+\node[white,left=2mm] at (84,124){$F_3$};
+\node[text=white,font=\fontsize{16}{22}\selectfont] at (91,209){$\displaystyle 0\subset F_1\subset F_2\subset F_3= k^3$};
+
+\draw[rulegray,opacity=.5] (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\small] at (19,238){テンソル幾何学とabc予想\quad / \quad 全三巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries] at (163,238){2026.12\quad v04};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{第3巻の使い方}
+
+計算の途中で情報をどこまで残せばよいだろうか。
+たとえば $5+27=32$ では、$27$ を割る素数は $3$ 一つだが、$3$ で割れる回数は三回である。本巻には、割れる回数、展開の重み、旗の位置を調べる三つの入口がある。
+
+\paragraph{割れる回数を測る　\hyperref[appF]{F} から \hyperref[appE]{E} へ}
+F.1 の valuation を使うと $v_3(27)=3$ であり、対応する絶対値は $|27|_3=3^{-3}$ となる。ほかの素数では絶対値がすべて $1$ なので、通常の絶対値も掛けると
+\[
+  |27|_\infty\prod_{p\ \text{素数}}|27|_p=27\cdot 3^{-3}=1.
+\]
+F.5 ではこの product formula を数体で証明する。続いて E.1、E.4、E.5 を読み、$3$ のところだけ $27$ を $1$ に取り替えると、なぜ積が $27$ になるのかを確かめよう。
+
+\paragraph{展開のどの項を残すか　\hyperref[appG]{G} から \hyperref[appH]{H} へ}
+G.1--G.2 では単項式を重みで分ける。$\Delta_0,\Delta_1$ の重みをそれぞれ $1,2$ とすると、重み $2$ までの展開には $\Delta_0^2$ と $\Delta_1$ が残り、$\Delta_0\Delta_1$ は消える。H.1--H.2 で関数の展開と曲線の展開を比べたら、H.4 で Witt addition の繰り上がりが、重み $1$ まで残したときの答えをどう変えるかを計算しよう。
+
+\paragraph{素数だけを数える　\hyperref[v3i:reduction]{I.7} から \hyperref[appI]{I} の冒頭へ}
+直線を表す点 $[5:32]$ は、$5,3,2$ で順に還元すると $[0:1]$、$[1:1]$、$[1:0]$ になる。たとえば $32-5=27$ だから、$3$ で還元すると両座標が一致する。この判定で $3$ を一回だけ数え、$\rad(5\cdot27\cdot32)=30$ を得る。I.1--I.6 では、旗の相対位置を行列の階数や極限から読み取る。連結簡約群の Bruhat 分解を使う議論は、$abc$ 予想の証明とは独立である。
+
+\clearpage\begingroup\renewcommand{\baselinestretch}{.905}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents
+\endgroup
+\mainmatter
+\appendix\renewcommand{\chaptertag}{SUPPLEMENT}
+\setcounter{chapter}{4}
+\bookspacing{1.28}
+\chapter{Adeles and ideles}\label{appE}
+第4章では、どの素数でも同じ有理数を見ることが重要だった。では、素数ごとに別々の数を指定すると、どんな数学的対象が得られるか。まず一列の数を作り、その列が一つの有理数から来る場合を見分ける。
+
+\paragraph{本書の補足と参照先}
+定義と基本定理は A.~V.~Sutherland, \textit{Number Theory I}（MIT 18.785、2025年秋）の
+\href{https://math.mit.edu/classes/18.785/2025/LectureNotes25.pdf}{Lecture 25}（定義25.1、25.7、定理25.12）と
+\href{https://math.mit.edu/classes/18.785/2025/LectureNotes26.pdf}{Lecture 26}（定義26.2、26.7）を参照した。第4・7章と結ぶ計算は本書で補った。$\Q_p$ の構成と絶対値の規約は\ref{appF} にまとめた。
+
+\section{一つの分数をすべての place に置く}\label{s:E.1}\label{v3e:adele}
+$\Q_p$ を $p$ 進絶対値による $\Q$ の完備化、$\Z_p=\{x\in\Q_p:|x|_p\le1\}$ とする。分数 $a/b$ が $\Z_p$ に入らないのは、既約分母を割る有限個の $p$ に限られる。この性質を残し、各成分を独立に選んだものを \key{adele} と呼ぶ。
+\[
+ \mathbb A_{\Q}=\R\times\prod_p' \Q_p
+ =\left\{(x_\infty,(x_p)_p): x_\infty\in\R,\ x_p\in\Q_p,\
+ x_p\in\Z_p\ \text{ほとんどすべての }p\right\}.
+\]
+ここで「ほとんどすべて」は有限個を除くすべてを指す。積の右肩の印はこの制約を示し、\key{restricted product} と読む。
+
+\begin{center}
+\begin{tikzpicture}[x=1.49cm,y=.65cm,font=\small]
+\foreach \j/\pl/\val in {0/\infty/{1/6},1/2/{1/6},2/3/{1/6},3/5/{1/6},4/7/{1/6},5/11/{1/6},6/{\cdots}/{\cdots}}{
+\node[ink] at (\j,1.1) {$\pl$};
+\fill[mist] (\j-.46,-.48) rectangle (\j+.46,.48);
+}
+\foreach \j in {1,2}{\fill[sand] (\j-.46,-.48) rectangle (\j+.46,.48);}
+\foreach \j in {0,...,5}{\node[ink] at (\j,0) {$1/6$};}
+\node at (6,0) {$\cdots$};
+\node[anchor=east,slate] at (-.56,1.1){place};
+\node[anchor=east,slate] at (-.56,0){成分};
+\draw[coral,thick] (.55,-.62)--(.55,-.85)--(2.45,-.85)--(2.45,-.62);
+\node[coral] at (1.5,-1.39){$\Z_p$ の外};
+\draw[tealbook,thick] (2.55,-.62)--(2.55,-.85)--(6.45,-.85)--(6.45,-.62);
+\node[tealbook] at (4.5,-1.39){$\Z_p$ の中};
+\end{tikzpicture}
+\captionof{figure}{同じ $1/6$ を置いても、局所的に分母が残るのは $2,3$ だけである。}
+\end{center}
+例外集合は二列の和や積を取っても二つの例外集合の和集合に含まれる。従って成分ごとの演算で環になる。これを \key{adele ring} といい、対角写像 $x\mapsto(x,x,\ldots)$ の像を \key{principal adeles} と呼ぶ。
+
+\clearpage
+\section{有限個の条件と無限個の条件}\label{s:E.2}
+「有限個を除いて整」という条件は、位相にも表れる。$S$ を素数の有限集合とすると、
+\[
+ \mathbb A_{\Q,S}
+ =\R\times\prod_{p\in S}\Q_p\times\prod_{p\notin S}\Z_p
+\]
+は $\mathbb A_{\Q}$ の部分環である。各 $S$ でこれを積位相をもつ開部分環とする。すなわち開集合の基底は
+\[
+ U_\infty\times\prod_{p\in S} U_p\times\prod_{p\notin S}\Z_p
+\]
+の形である。$U_\infty$ と $U_p$ はそれぞれ $\R$ と $\Q_p$ の開集合を動く。各 $\Z_p$ は開集合でもあるため、$S$ を大きくしてもこれらの定め方は整合する。
+
+\paragraph{有理数はどれほど密に並ぶか}
+実数の中では、どんなに小さい開区間にも有理数が無限個ある。一方、すべての素数で分母を許さないと、有理数は整数に限られる。そこで
+\[
+ U=(-1,1)\times\prod_p\Z_p
+\]
+を取る。対角的に埋め込んだ $\Q$ について $U\cap\Q=\{0\}$ であり、平行移動すると $(q+U)\cap\Q=\{q\}$ となる。従って $\Q$ は $\mathbb A_{\Q}$ の \key{discrete subgroup} である。
+
+\paragraph{位相を変えて比較する}
+$\R\times\prod_p\Q_p$ の積位相から部分空間位相を入れると、開近傍として指定できる条件は有限個の成分だけに関わる。$0$ のそのような基本近傍を一つ取ろう。条件を課された有限素数を $p_1,\ldots,p_r$ とし、十分大きい $a_i\ge0$ に対して
+$N=\prod_i p_i^{a_i}$ と置く。これらの素数と異なる素数 $q$ を選べば
+\[
+ \left|\frac Nq\right|_{p_i}=p_i^{-a_i},\qquad
+ \left|\frac Nq\right|_\infty=\frac Nq .
+\]
+先に $a_i$ を取り、その後で $q$ を大きくすれば、非零の $N/q$ が近傍に入る。分母に現れる $q$ は条件を課していない素数である。
+
+\notice{どこが違うか}{上の $U$ は、素数すべてに同時に $\Z_p$ という条件を課す。有限個の場所を精密に指定することと、残りのすべての場所で分母を禁止することの両方が必要になる。}
+
+\clearpage
+\section{有限個の分母を一つずつ消す}\label{s:E.3}\label{v3e:domain}
+\begin{prop}
+任意の $x\in\mathbb A_{\Q}$ に対し、ちょうど一つの $r\in\Q$ が
+\[
+ x-r\in [0,1)\times\prod_p\Z_p
+\]
+を満たす。ここで $r$ は対角的に引く。
+\end{prop}
+\begin{proof}
+$x_p\notin\Z_p$ である各 $p$ で、$p^{a_p}x_p\in\Z_p$ となる $a_p>0$ を取る。その $p^{a_p}$ を法とした剰余を $0\le b_p<p^{a_p}$ とする。すると
+\[
+ x_p-b_p/p^{a_p}\in\Z_p,\qquad
+ b_p/p^{a_p}\in\Z_q\quad(q\ne p).
+\]
+従って有限和 $r_0=\sum b_p/p^{a_p}$ を引けば、すべての有限成分が整になる。最後に $r=r_0+\lfloor x_\infty-r_0\rfloor$ とすれば実成分も指定範囲に入る。二つ候補があれば差はどの有限素数でも整なので整数であり、実絶対値は $1$ 未満だから零である。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=2.48cm,y=1.10cm,>=Stealth,font=\small]
+\foreach \i/\place in {0/\infty,1/2,2/3,3/{p\ge5}}{\node[ink] at (\i,.71) {$\place$};}
+\foreach \i/\a/\b/\c in {0/{7/6}/{11/12}/{1/4},1/{1/4}/{1/4+2/3}/{-2/3},2/{2/3}/{1/4+2/3}/{-1/4},3/0/{11/12}/{-11/12}}{
+\node[fill=paperwhite,minimum width=2.14cm,minimum height=6mm] at (\i,0) {$\a$};
+\draw[slate,->] (\i,-.33)--(\i,-1.08);
+\node[fill=mist,minimum width=2.14cm,minimum height=6mm] at (\i,-1.49){$\c$};
+}
+\node[anchor=east,slate] at (-.5,0){$x$};
+\node[anchor=east,coral] at (-.5,-.71){$-\frac{11}{12}$};
+\node[anchor=east,slate] at (-.5,-1.49){$x-r$};
+\end{tikzpicture}
+\captionof{figure}{$1/4+2/3=11/12$ を全成分から引いた結果。下段の $-2/3$ は $\Z_2$ に、$-1/4$ は $\Z_3$ に入る。}
+\end{center}
+
+\paragraph{商空間の大きさ}
+$\Z_p$ は有限環 $\Z/p^k\Z$ の積の中で、隣り合う剰余が整合するという閉条件を課した空間である。従って積のコンパクト性からコンパクトである。上の命題によりコンパクト集合 $[0,1]\times\prod_p\Z_p$ は加法群の商 $\mathbb A_{\Q}/\Q$ に全射する。よって商もコンパクトである。代表元の一意性には半開区間を、コンパクト性には閉区間を使った。
+
+\clearpage
+\section{逆数を取れる条件}\label{s:E.4}\label{v3e:idele}
+すべての成分が非零でも、逆数の列が adele とは限らない。例えば $x_\infty=1,\ x_p=p$ とすると、すべての $x_p$ が整である一方、$1/x_p$ はどの素数でも整でない。
+
+\begin{definition}
+$\mathbb A_{\Q}$ の単元を \key{idele} と呼ぶ。$\Z_p^\times=\{u: |u|_p=1\}$ と書くと、
+\[
+ \mathbb I_{\Q}=\mathbb A_{\Q}^{\times}
+ =\R^\times\times\prod_p' \Q_p^\times
+ \qquad\text{（基準となる部分群は $\Z_p^\times$）}
+\]
+である。すなわち全成分が非零で、有限個を除き $\ord_p x_p=0$ である。
+\end{definition}
+実際、$x$ と $x^{-1}$ の両方で整となる素数では $\ord_p x_p\ge0$ と $-\ord_p x_p\ge0$ が同時に成り立つ。逆にこの条件から成分ごとに逆数を取れる。
+
+\paragraph{なぜ単元群に別の位相を入れるか}
+\key{idele group} の基本近傍では、有限個を除き $\Z_p^\times$ に入ることを課す。$\mathbb A_{\Q}$ からの部分空間位相との違いを次の列で確かめられる。
+\[
+ u^{(q)}_v=\begin{cases}q&v=q,\\1&v\ne q,\end{cases}
+ \qquad q\ \text{は大きくなる素数}.
+\]
+adele としては $u^{(q)}\to1$ である。実際、有限個の指定成分はやがて $1$ となり、残りはすべて整である。しかし $(u^{(q)})^{-1}$ は $q$ 成分に分母をもつので、$1$ の開近傍 $\R\times\prod_p\Z_p$ に一度も入らない。従って部分空間位相を用いると逆元写像は連続でない。idele の位相では $\R^\times\times\prod_p\Z_p^\times$ が $1$ の開近傍なので、元の列自体が $1$ に収束しない。
+
+\paragraph{一斉に掛けても変わらない量}
+$\Q^\times$ の対角像を \key{principal ideles} と呼ぶ。商群
+\[
+ C_{\Q}=\mathbb I_{\Q}/\Q^\times
+\]
+が \key{idele class group} である。二列が同じ類に入るのは、一つの非零有理数を全成分に一斉に掛けて移り合うときである。以下では、この操作で不変な量を計算する。
+
+\clearpage
+\section{局所的に選び直した列を測る}\label{s:E.5}\label{v3e:norm}
+$x\in\mathbb I_{\Q}$ に対して
+\[
+ L(x)=\log|x_\infty|+\sum_p\log|x_p|_p
+\]
+と置く。非零項は有限個しかない。$L(xy)=L(x)+L(y)$ で、$r\in\Q^\times$ に対して $L(r)=0$ は第4章の product formula である。従って $L(rx)=L(x)$ となり、$L$ は $C_{\Q}$ 上の関数を定める。ただし逆向きの「$L(x)=0$ なら principal」は成り立たない。例えば $2$ 成分のみ $3$ で、ほかがすべて $1$ の列は反例である。
+
+\begin{example}[$3+125=128$ の選択を一列にする]
+三つの有理数のうち各 place で絶対値が最小のものを選ぶ。$\infty$ では $3$、$2$ では $128$、$3$ では $3$、$5$ では $125$、残る素数では $3$ とした列を $y$ と置く。これは idele である。
+\end{example}
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.86cm,font=\small]
+\draw[slate] (0,0)--(11.35,0);
+\foreach \j/\val/\pl/\lab in {1/0.55/\infty/{\log 3},3.3/-2.426/2/{-7\log 2},5.6/-0.55/3/{-\log 3},7.9/-2.414/5/{-3\log 5},10.4/0/{p>5}/{0}}{
+\ifdim\val pt<0pt
+\fill[coral!75] (\j-.37,0) rectangle (\j+.37,\val);
+\node[above] at (\j,0) {$\pl$};
+\node[below,coral] at (\j,\val) {$\lab$};
+\else
+\fill[tealbook!75] (\j-.37,0) rectangle (\j+.37,\val);
+\node[below] at (\j,0) {$\pl$};
+\node[above,tealbook] at (\j,\val) {$\lab$};
+\fi
+}
+\end{tikzpicture}
+\captionof{figure}{棒は $\log|y_v|_v$ を表す。$\infty$ と $3$ の寄与が消し合い、$2$ と $5$ での負の寄与が残る。}
+\end{center}
+従って
+\[
+ L(y)=\log3-7\log2-\log3-3\log5=-\log16000.
+\]
+負であることから、$y$ が一つの有理数に由来しないと分かる。ここで $16000=125\cdot128$ は第4章の別の計算に出る $1600=(125/5)(128/2)$ と異なる。後者では、素数の最初の一回を除いた重複分だけを数えている。
+
+\paragraph{第4章の二つの数字を同時に読む}
+もし一つの非零整数 $N$ が $64$ と $25$ の両方で割り切れ、かつ $|N|\le384$ ならば、
+\[
+ 0=L(N)\le\log384-\log64-\log25
+   =\log(384/1600)<0 .
+\]
+左端の等号だけが、全成分が同じ $N$ であることを使っている。実際に $\infty,2,5$ の成分にそれぞれ $384,64,25$ を置き、残りを $1$ にすれば、この負の値をもつ idele は容易に作れる。
+
+\clearpage
+\section{第7章で何を比較するのか}\label{s:E.6}
+数体 $K$ では $\R,\Q_p$ の代わりに各完備化 $K_v$ を使う。有限の $v$ では
+$\OO_v=\{x: |x|_v\le1\}$ と置く。adele の基準は $\OO_v$、idele の基準は $\OO_v^\times$ である。$d=[K:\Q]$、$d_v=[K_v:\Q_{v_0}]$、$n_v=d_v/d$ と書き、本書では
+\[
+ L_K(x)=\sum_v n_v\log|x_v|_v
+\]
+を用いる。\ref{appF} で示すように、$x$ が $K^\times$ から来ればこの値は零である。
+
+\paragraph{一つの列を読む二つの方法}
+第1巻の式（7.1）（53頁）では一つの $K$ 上の tensor $X\ne0$ を各 $K_v$ に移し、局所的な評価 $P_v$ と一つの大域的な評価 $H$ を比較する。二つの不等式を合わせると
+\[
+ 0\le\sum_v n_v\bigl(\mathbb E P_v(X)-H(X)\bigr)
+ \le\theta\sum_v n_v\log F_v(X).
+\]
+右の和は有限和である。有限個の係数がすべて整で、一つの固定した非零係数が単元であるという条件は、有限個を除くすべての有限 place で成立するためである。中央では $H(X)$ を和の中で引く。一般に $\sum_v n_v$ は発散するので、二つの無限和に分けることはできない。
+
+\paragraph{両端が一致する例}
+$X=c\in K^\times$ なら $F_v(c)=|c|_v$ であり、右端は $\theta L_K(c)=0$ となる。従って中央も零である。
+
+\paragraph{中央と右端が正で一致する例}
+一点に一つだけ leg を置き、$X=(3,4)$ とする。$H(X)=0$ で、有限の $v$ では $F_v(X)=1$、無限の $v$ では $F_v(X)=5$ である。よって上の右端は $\theta\log5$。各有限 place では、スカラー $1$ に $X$ を掛ける写像と、絶対値 $1$ の成分を抽出してその成分で割る写像を使う。無限 place では長さ $1$ の $X/5$ を掛ける写像と、その随伴を用いて $5$ と $X$ を移し合う。いずれも作用素ノルム $1$ 以下なので $P_v(X)=\theta\log F_v(X)$ となり、この場合は中央も $\theta\log5$ である。
+
+\notice{第7章への接続}{各 $v$ で小さい probe を選ぶと $L(y)<0$ の例と同じ現象が起こる。選び直す際に生じる差を tensor に残し、同じ $X$ に比較定理を使うのが第7章の方法である。}
+
+\clearpage
+\section{演習と解答}\label{s:E.7}
+
+\begin{exercise}
+各有限素数 $p$ で $x_p=p^{m_p}$、$m_p\in\Z$、$x_\infty=1$ とする。$x$ が adele である条件と idele である条件をそれぞれ求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$m_p<0$ となる $p$ が有限個ならば、かつそのときに限り adele である。$x^{-1}$ にもこの条件を課すと $m_p>0$ となる $p$ も有限個になる。従って idele となる条件は、有限個を除き $m_p=0$ となることである。
+\end{proof}
+
+\begin{exercise}
+$x_\infty=-1/3,\ x_2=3/8,\ x_5=2/5$ とし、残る有限成分を零とする。$x-r$ の有限成分がすべて整で実成分が $[0,1)$ に入るように $r\in\Q$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$r_0=3/8+2/5=31/40$ とすると $-1/3-r_0=-133/120$ である。従って $r=r_0-2=-49/40$。実成分は $107/120$ となる。有限成分は $2$ で $2-2/5$、$5$ で $2-3/8$、残りでは $49/40$ となり、どれもその場所で整である。
+\end{proof}
+
+\begin{exercise}
+任意の $x\in\mathbb I_{\Q}$ の属する idele class に、実成分が正で、すべての有限成分が単元である代表元がただ一つ存在することを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$r=\operatorname{sgn}(x_\infty)\prod_p p^{-\ord_p x_p}$ は有限積で非零有理数である。$rx$ は求める条件を満たす。二つの候補の比は全素数で単元の正の有理数だから、既約分数に書くと分母も分子も $1$ になる。
+\end{proof}
+
+\begin{exercise}
+$0<a\le b$、$a+b=c$、$\gcd(a,b)=1$ とする。三数から各 place で最小絶対値のものを選んだ列 $y$ の、前問の代表元の実成分を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+各素数は三数の高々一つしか割らない。従って $\ord_p y_p=\ord_p(abc)$。実成分は $a$ なので $r=1/(abc)$ を一斉に掛ければよく、答えは $1/(bc)$ である。これに自然対数を取ると第4章に現れた $-\log(bc)$ を得る。
+\end{proof}
+\bookspacing{1.28}
+\chapter{Valuations and product formula}\label{appF}
+$\Q$ での product formula は分数の素因数分解を言い直したものだった。ところが数体 $K$ では、一つの素数の上に複数の place があり得る。どの重みで足せばよいかを、$K=\Q(i)$ の計算と $K$ 上の乗法の行列式から調べる。
+
+\paragraph{本書の補足と参照先}
+A.~V.~Sutherland, \textit{Number Theory I}（MIT 18.785、2025年秋）の
+\href{https://math.mit.edu/classes/18.785/2025/LectureNotes1.pdf}{Lecture 1}（定義1.7、1.10）、
+\href{https://math.mit.edu/classes/18.785/2025/LectureNotes8.pdf}{Lecture 8}（命題8.11）、
+\href{https://math.mit.edu/classes/18.785/2025/LectureNotes10.pdf}{Lecture 10}（定理10.4）、
+\href{https://math.mit.edu/classes/18.785/2025/LectureNotes13.pdf}{Lecture 13}（定理13.5、13.21）を参照する。絶対値は第4章に合わせて書き換えた。
+
+\section{割り切れる回数を測る}\label{s:F.1}\label{v3f:valuation}
+体 $K$ 上の \key{discrete valuation} は全射準同型 $w:K^\times\to\Z$ で、$w(0)=+\infty$ と拡張したとき $w(x+y)\ge\min(w(x),w(y))$ を満たすものである。例えば $\Q$ では既約分数の分子の $p$ の指数から分母の指数を引いた $\ord_p$ がある。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.79cm,>=Stealth,font=\small]
+\draw[->,ink] (0,0)--(11.5,0) node[above] {$\ord_3$};
+\foreach \j/\a/\k/\m in {1/{1/9}/-2/9,3.2/{2/3}/-1/3,5.4/5/0/1,7.6/6/1/{1/3},9.8/9/2/{1/9}}{
+\fill[tealbook] (\j,0) circle (2.2pt);
+\node[above,tealbook] at (\j,.06) {$\a$};
+\node[below,ink] at (\j,-.04) {$\k$};
+\node[coral] at (\j,-1.26) {$\m$};
+}
+\node[coral] at (11.5,-1.26){$|x|_3$};
+\end{tikzpicture}
+\captionof{figure}{上段は有理数の例。右へ一目盛り進むごとに、下段の絶対値は $1/3$ 倍になる。}
+\end{center}
+
+$w(x)<w(y)$ なら $w(x+y)=w(x)$ である。実際、もし左辺の方が大きければ $x=(x+y)-y$ の右辺の valuation が $w(x)$ を超えてしまう。両者が等しいときは、例えば $w=\ord_3$ で $1+8=9$ のように和の valuation が増え得る。
+
+$\OO=\{w\ge0\}$ は \key{valuation ring} で、その単元はちょうど $w=0$ の元である。非単元の集合 $\mathfrak m=\{w>0\}$ はイデアルをなし、ほかのすべての真のイデアルを含む。従って $\OO/\mathfrak m$ は体となる。これを \key{residue field} と呼ぶ。
+
+\clearpage
+\section{一つの合同からすべての桁へ}\label{s:F.2}\label{v3f:complete}
+$\Q$ に距離 $d_p(x,y)=p^{-\ord_p(x-y)}$ を入れる。$p^{-\infty}=0$ と約束する。この距離についての \key{completion} を $\Q_p$ と書く。完備化とは、Cauchy 列を差が零に収束するものどうしで同一視し、極限を付け加えた体である。
+
+\paragraph{精度の意味}
+分母が $p$ で割れない有理数 $x,y$ では、分母を逆元で置き換えて $p^k$ を法とする剰余を定義できる。このとき
+\[
+ d_p(x,y)\le p^{-k}
+ \quad\Longleftrightarrow\quad
+ x\equiv y\pmod{p^k}.
+\]
+従って $\Z_p=\{x\in\Q_p:|x|_p\le1\}$ の元を一つ指定するには、整合する剰余を各 $k\ge1$ に一つずつ指定すればよい。
+\[
+ \Z_p\simeq\varprojlim_k\Z/p^k\Z .
+\]
+実際、Cauchy 列の各剰余はやがて一定になる。逆に整合する剰余列の整数代表 $r_k$ を取ると $j\ge k$ で $|r_j-r_k|_p\le p^{-k}$ となるので、その列には極限がある。すべての剰余が一致する二つの極限の距離は、すべての $k$ で $p^{-k}$ 以下だから零である。
+
+\begin{example}[$\Z_3$ の中の $-1/2$]
+$1+3+\cdots+3^{k-1}=(3^k-1)/2$ と $-1/2$ の差の $3$ 進絶対値は $3^{-k}$ である。従って実数で発散する左辺は、$\Q_3$ では $-1/2$ に収束する。
+\[
+\begin{array}{c|rrrr}
+ \text{法}&3&9&27&81\\\hline
+ \text{整数代表 }r_k&1&4&13&40\\
+ 2r_k+1&3&9&27&81
+\end{array}
+\]
+\end{example}
+
+\notice{第5章の Witt vectors へ}{$\Z_p/p^s\Z_p\simeq\Z/p^s\Z$ は精度を固定した一段である。第5章で示した $W_s(\F_p)\simeq\Z/p^s\Z$ はこの一段を標数 $p$ の座標で記述する。ただし通常の $p$ 進展開の桁と Witt の slots は一般には一致しない。}
+
+\paragraph{二つの座標を比較する}
+$p=3$、$s=2$ とする。整数 $2$ を低い方から $3$ 進の二桁で書けば $(2,0)$ だが、第5章の Witt addition では
+\[
+ (1,0)+(1,0)=(2,-1-1)=(2,1)\quad\text{in } W_2(\F_3).
+\]
+整数 $1$ を単位元に送る同型で $2$ が移るのは、こちらの $(2,1)$ である。
+
+\clearpage
+\section{重みを local degree から作る}\label{s:F.3}\label{v3f:local}
+\key{place} は体上の非自明な絶対値の同値類である。ここで正の冪を取ることで移り合う絶対値を同値とする。$\Q$ の place $v_0$ は実絶対値か、ある素数 $p$ の $p$ 進絶対値で代表させる。数体 $K$ の place $v$ が $v_0$ の上にあることを $v\mid v_0$ と書き、$|\cdot|_v$ は $\Q$ 上で指定した絶対値に等しく取る。
+
+\begin{theorem}[完備化の分解、引用]
+数体 $K$ と $\Q$ の各 place $v_0$ について、自然な写像
+\[
+ K\otimes_{\Q}\Q_{v_0}\ \longrightarrow\ \prod_{v\mid v_0}K_v,
+ \qquad x\otimes t\longmapsto(xt)_{v\mid v_0}
+\]
+は $\Q_{v_0}$ 上の代数の同型である。ここで $\Q_\infty=\R$ とする。
+\end{theorem}
+これは Lecture 13、定理13.5の特殊化である。$K=\Q(\alpha)$ とし、$\alpha$ の最小多項式を $f$ とする。$\Q_{v_0}$ 上で $f$ を既約分解して $f=\prod_j f_j$ と書くと、標数零のため重複因子はない。よって中国剰余定理から
+\[
+ K\otimes_\Q\Q_{v_0}
+ \simeq\Q_{v_0}[t]/(f)
+ \simeq\prod_j \Q_{v_0}[t]/(f_j)
+\]
+となる。上の定理により各体因子が一つの完備化に対応する。
+
+\paragraph{次元を足す}
+$d=[K:\Q]$、\key{local degree} を $d_v=[K_v:\Q_{v_0}]$ とすると、両辺の $\Q_{v_0}$ 上の次元から
+\[
+ \sum_{v\mid v_0}d_v=d,\qquad
+ n_v=\frac{d_v}{d},\qquad
+ \sum_{v\mid v_0}n_v=1 .
+\]
+特に $r\in\Q^\times$ では、どの $v\mid v_0$ でも $|r|_v=|r|_{v_0}$ なので
+\[
+ \sum_{v\mid v_0} n_v\log|r|_v=\log|r|_{v_0}.
+\]
+第5章の行列が整数成分なら、各成分の絶対値の最大値についても同じ計算が使える。これが $\Q$ 上の見積もりを数体へ移しても定数が増えない理由である。
+
+\clearpage
+\section{同じ二次体で三通りの振る舞いを見る}\label{s:F.4}
+$K=\Q(i)$、$i^2=-1$ と置く。$\Q_{v_0}$ 上で $f(t)=t^2+1$ を分解すると、$K$ の各完備化の次数が読める。
+
+\begin{center}
+\begin{tikzpicture}[x=3.03cm,y=1cm,font=\small]
+\foreach \j/\lab in {0/{\infty},1/{2},2/{3},3/{5}}{
+\node[ink] at (\j,0){$\lab$};
+}
+\foreach \j/\lab in {0/{\C},1/{\Q_2(i)},2/{\Q_3(i)}}{
+\draw[thick,tealbook](\j,.27)--(\j,1.37);
+\node[fill=mist,minimum width=1.85cm,minimum height=7mm] at (\j,1.61){$\lab$};
+\node[tealbook] at (\j,2.31) {$n_v=1$};
+}
+\foreach \j in {2.72,3.28}{
+\draw[thick,coral](3,.27)--(\j,1.37);
+\node[fill=sand,minimum width=1.41cm,minimum height=7mm] at (\j,1.61){$\Q_5$};
+\node[coral] at (\j,2.31){$n_v=\frac12$};
+}
+\end{tikzpicture}
+\captionof{figure}{$\Q(i)$ の完備化。$2$ と $3$ では次数は同じだが、$2$ は ramified、$3$ は inert である。$5$ は split し、二つの place に重みが分かれる。}
+\end{center}
+
+\paragraph{$5$ では二つに分かれる}
+$2^2+1\equiv0\pmod5$ である。$u^2+1=5^k b$ まで解けていれば
+\[
+ (u+5^k a)^2+1\equiv 5^k(b+2ua)\pmod{5^{k+1}} .
+\]
+$2u$ は $5$ を法として非零だから $b+2ua\equiv0\pmod5$ は一意に解ける。こうして $\Z_5$ に根が一つ得られ、符号を替えると別の根になる。よって二つの一次因子が現れる。
+
+\paragraph{$3$ と $2$ では分かれない}
+$\Q_p$ に根があれば絶対値は $1$ である。しかし $3$ では平方剰余に $-1$ がなく、$2$ では奇数の平方が $4$ を法として $1$ なので、いずれも根がない。従って二次体が一つ現れる。実数上でも既約であり、完備化は $\C$ である。
+
+\paragraph{二つの二次拡大の違い}
+まず $\Z[i]$ で計算する。$2=-i(1+i)^2$ であり、$\Z[i]/(1+i)\simeq\F_2$ だから $2$ の上では同じ素イデアルが二度現れる。対して $\Z[i]/(3)\simeq\F_3[t]/(t^2+1)$ は $9$ 元体で、$(3)$ 自身が素イデアルである。これは local degree が同じでも residue field の大きさが違う例である。
+
+\paragraph{なぜ整数環が $\Z[i]$ か}
+$a,b\in\Q$ とし $a+bi$ が代数的整数だとする。共役 $a-bi$ も代数的整数なので $2a,2b,a^2+b^2$ は有理数かつ代数的整数、従って整数である。ここで $2b$ には共役との差に $-i$ を掛けた。すると
+\[
+ (2a)^2+(2b)^2\equiv0\pmod4 .
+\]
+平方数は $4$ を法として $0$ か $1$ だから、$2a,2b$ はともに偶数である。よって $a,b\in\Z$。逆に $\Z[i]$ の元は $i$ が代数的整数だからすべて代数的整数である。
+
+\clearpage
+\section{乗法の行列式を二通りに分解する}\label{s:F.5}\label{v3f:formula}
+$K$ を数体とし、$x\in K^\times$ を固定する。$K$ 上で $x$ を掛ける $\Q$ 線形写像の行列式を \key{field norm} $N_{K/\Q}(x)$ と呼ぶ。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\node[fill=mist,minimum width=3cm,minimum height=7mm] (a) at (1.5,1.85) {$K$};
+\node[fill=mist,minimum width=3cm,minimum height=7mm] (b) at (8.85,1.85) {$K$};
+\node[fill=paperwhite,minimum width=3cm,minimum height=9mm] (c) at (1.5,0) {$\displaystyle\prod_{v\mid v_0}K_v$};
+\node[fill=paperwhite,minimum width=3cm,minimum height=9mm] (d) at (8.85,0) {$\displaystyle\prod_{v\mid v_0}K_v$};
+\draw[->,thick,tealbook](a)--node[above]{$y\mapsto xy$}(b);
+\draw[->,thick,tealbook](c)--node[above]{$(y_v)_v\mapsto(xy_v)_v$}(d);
+\draw[->,slate](a)--node[right]{対角写像}(c);
+\draw[->,slate](b)--node[right]{対角写像}(d);
+\end{tikzpicture}
+\captionof{figure}{上の横矢印を $\Q_{v_0}$ に係数拡大すると下の横矢印になる。下段では行列が体因子ごとの対角ブロックに分かれる。}
+\end{center}
+
+\begin{prop}[Product formula]
+本書の正規化で $\displaystyle\sum_v n_v\log|x|_v=0$ である。
+\end{prop}
+\begin{proof}
+上の図で行列式を取ると、
+\[
+ N_{K/\Q}(x)=\prod_{v\mid v_0}N_{K_v/\Q_{v_0}}(x).
+\]
+有限 place では Lecture 10、定理10.4により、$\Q_{v_0}$ の絶対値の延長は $|x|_v=|N_{K_v/\Q_{v_0}}(x)|_{v_0}^{1/d_v}$ である。実数では自明で、複素数では $N_{\C/\R}(z)=z\overline z$ だから同じ式が成り立つ。よって
+\[
+ \log |N_{K/\Q}(x)|_{v_0}=\sum_{v\mid v_0} d_v\log |x|_v .
+\]
+左辺を全 $v_0$ で足せば有理数の product formula により零である。右辺では $x$ と $x^{-1}$ のそれぞれに適当な非零整数を掛ければ代数的整数となるため、有限個を除く $v$ で $|x|_v=1$。全次数 $d$ で割れば結論を得る。
+\end{proof}
+
+\notice{二重に数えない}{Lecture 13、定義13.17では $|x|_v^{d_v}$ が正規化された量に当たる。本書では複素絶対値を二乗せず、外の重み $n_v$ に局所次数の $2$ を入れる。}
+
+\clearpage
+\section{高さと最大値}\label{s:F.6}
+一つの数の対数絶対値は足すと零になる。二つ以上の数を並べ、各 place で最大値を選ぶとどうなるだろうか。$x=(x_0,\ldots,x_m)\in K^{m+1}\setminus\{0\}$ に対して
+\[
+ h([x_0:\cdots:x_m])=\sum_v n_v\log\max_j |x_j|_v
+\]
+と定める。ある固定した $x_j\ne0$ と比較すれば、有限個を除く $v$ で最大値は $1$ である。すべての座標を $c\in K^\times$ 倍しても変化量は $\sum_v n_v\log|c|_v=0$ なので射影空間上の関数となる。これがここでの \key{logarithmic height} である。
+
+\begin{prop}
+$h([x])\ge0$ である。さらに $K=\Q$、すべての $x_j$ が整数で、$g$ を最大公約数とすると
+\[
+ h([x])=\log\frac{\max_j|x_j|_\infty}{g}.
+\]
+\end{prop}
+\begin{proof}
+$x_i\ne0$ を一つ固定すれば各最大値は $|x_i|_v$ 以上で、重み付き対数和は零以上になる。整数座標なら $\min_j\ord_p x_j=\ord_p g$ なので $\max_j|x_j|_p=p^{-\ord_p g}$。有限素数の寄与を足すと $-\log g$ になる。
+\end{proof}
+
+\begin{example}[三点への還元を数える]
+第1章の $[3:128]=[6:256]$ の height を後の表示で計算すると、最大公約数が $2$ なので $\log256-\log2=\log128$ である。還元を調べるときには互いに素な座標に戻す。$[3:128]$ は $3$ で $0$、$5$ で $1$、$2$ で $\infty$ に移り、ほかの素数では三点のいずれにも移らない。従って三点に当たる素数を一度ずつ数えた和は $R=\log30$ となる。
+\end{example}
+
+\paragraph{行列への応用}
+行列を成分ベクトルと考えれば、第4章の maximum entry norm の重み付き対数和が非負になる。第7章では無限 place で Frobenius norm も使う。成分が $m+1$ 個なら、最大値との比は $1$ 以上 $\sqrt{m+1}$ 以下であり、無限 place の重みの和が $1$ だから、対数和の増加は高々 $\tfrac12\log(m+1)$ である。
+
+\clearpage
+\section{演習と解答}\label{s:F.7}
+
+\begin{exercise}
+$\ord_5 x=2$、$\ord_5 y=4$ とする。$\ord_5(x+y)$ を求めよ。次に $\ord_5 y=2$ に変えたとき、$\ord_5(x+y)$ の取り得る値をすべて求めよ。
+\end{exercise}
+\begin{proof}[解答]
+前半は小さい方の $2$。後半では $2$ 以上となる。$y=x$ で $2$、$y=-x+5^k$ で任意の整数 $k>2$、$y=-x$ で $+\infty$ が得られる。
+\end{proof}
+
+\begin{exercise}
+$u^2+1\equiv0\pmod{125}$ かつ $u\equiv2\pmod5$ となる $u$ を $0\le u<125$ の範囲で求めよ。
+\end{exercise}
+\begin{proof}[解答]
+まず $u=2+5a$ とすれば $1+4a\equiv0\pmod5$ なので $u\equiv7\pmod{25}$。次に $u=7+25b$ とすると $7^2+1=50$ より $2+14b\equiv0\pmod5$ である。$b\equiv2\pmod5$ だから答えは $57$。実際 $57^2+1=3250=26\cdot125$ となる。
+\end{proof}
+
+\begin{exercise}
+$K=\Q(i)$、$x=2+i$ とする。二つの $5$ 進 place での $|x|_v$ を求め、product formula を確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$i$ が $2$ に還元される側では $2+i$ は単元である。反対側では $2-i$ が単元だから $(2+i)(2-i)=5$ より $|2+i|_v=1/5$。$5$ 以外の有限 place では両因子が整で積が単元なのでどちらも単元。無限 place での絶対値は $\sqrt5$ である。よって対数和は $\log\sqrt5+\tfrac12\log1+\tfrac12\log(1/5)=0$ となる。
+\end{proof}
+
+\begin{exercise}
+$X=(6,10,14)$ とし、有限素数では最大絶対値、無限 place では通常のユークリッドノルムを使う。対数和と $h([X])$ の差を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+有限素数の寄与は共通で $-\log2$。無限 place のノルムは $\sqrt{332}=2\sqrt{83}$ なので対数和は $\log\sqrt{83}$。$h([X])=\log7$ との差は $\tfrac12\log(83/49)$ である。
+\end{proof}
+\bookspacing{1.28}
+\chapter{Graded rings and filtrations}\label{appG}
+
+第5章の二つの操作を比べよう。積を作るときには多項式全体がどこまで大きくなるかを知りたい。一方、ある点で零と区別できるかを調べるときには、最初に現れる項が知りたい。同じ単項式の重みから、この二つの情報をどう取り出すか。
+
+\paragraph{出典と範囲}
+本章は本書の補足である。基本用語は The Stacks Project の
+\href{https://stacks.math.columbia.edu/tag/00JL}{Graded rings（00JL）} と
+\href{https://stacks.math.columbia.edu/tag/0120}{Filtrations（0120）}、
+Witt vectors の重みは [ABC, \S\S2.1, 2.3] による。以下、$k$ は体とする。
+
+\section{単項式を重みごとに分ける}\label{s:G.1}
+
+可換 $k$ 代数 $R$ がベクトル空間として
+\[
+ R=\bigoplus_{d\ge0}R_d,\qquad 1\in R_0,\qquad R_iR_j\subset R_{i+j}
+\]
+と分かれているとき、この分解を \key{grading}、分解を備えた環を \key{graded ring} と呼ぶ。各元は有限個の成分の和に一意に書ける。$R_d$ の元を重み $d$ の \key{homogeneous element} という。
+
+$R=k[x,y]$ で $x$ の重みを $1$、$y$ の重みを $2$ にする。$R_d$ は $a+2b=d$ を満たす $x^ay^b$ の張る空間である。例えば
+\[
+ f=x^2+y+x^2y+y^3
+   =\underbrace{(x^2+y)}_{f_2}+\underbrace{x^2y}_{f_4}
+     +\underbrace{y^3}_{f_6}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.54cm,y=1cm,font=\small,>=Stealth]
+\foreach \n in {0,1,2,3,4,5,6}{
+ \fill[paperwhite] (\n-.45,-.42) rectangle (\n+.45,.42);
+ \node[slate] at (\n,-.74) {$\n$};
+}
+\foreach \n in {0,1,3,5}{\node[slate] at (\n,0) {$0$};}
+\foreach \n/\z in {2/{x^2+y},4/{x^2y},6/{y^3}}{
+ \fill[mist] (\n-.45,-.42) rectangle (\n+.45,.42);
+ \node[tealbook] at (\n,0) {$\z$};
+}
+\node[left] at (-.55,0) {$f_d$};
+\node[left] at (-.55,-.74) {$d$};
+\draw[coral,->] (2,.99) node[above] {最初} -- (2,.47);
+\draw[coral,->] (6,.99) node[above] {最後} -- (6,.47);
+\end{tikzpicture}
+\captionof{figure}{多項式 $f$ の各成分。$x^2$ と $y$ は通常の次数が違っても同じ欄に入る。}
+\end{center}
+
+$y^3$ が最も重いから、$f$ の weighted total degree は $6$ である。ところが重み $2$ までを見れば、$f$ と $x^2+y$ は区別できない。この「区別できない」を合同式にする。
+
+\clearpage
+\section{上限と下限を分ける}\label{s:G.2}\label{v3g:filtered}
+
+\key{Filtration} とは、包含関係で並べた部分空間の族である。先ほどの分解には二つの向きがある。$d\ge0$ として
+\[
+ F_{\le d}R=\bigoplus_{i\le d}R_i,\qquad
+ F^dR=\bigoplus_{i\ge d}R_i.
+\]
+前者は $d$ とともに増え、後者は減る。どちらも積を取ると添字を足せる。例えば $F^iR\cdot F^jR\subset F^{i+j}R$ は単項式を掛ければ分かる。
+
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=.95cm,font=\small]
+\foreach \j in {0,...,7}{
+ \node[slate] at (\j,1.62) {$\j$};
+ \draw[rulegray] (\j-.46,.67) rectangle (\j+.46,1.33);
+ \draw[rulegray] (\j-.46,-.33) rectangle (\j+.46,.33);
+}
+\foreach \j in {0,...,3}{\fill[mist] (\j-.45,.68) rectangle (\j+.45,1.32);
+ \node[tealbook] at (\j,1) {$R_{\j}$};}
+\foreach \j in {4,...,7}{\fill[sand] (\j-.45,-.32) rectangle (\j+.45,.32);
+ \node[coral] at (\j,0) {$R_{\j}$};}
+\node[left] at (-.65,1) {$F_{\le3}R$};
+\node[left] at (-.65,0) {$F^4R$};
+\node[left,slate] at (-.65,1.62) {重み};
+\node[right,coral] at (7.52,0) {$\cdots$};
+\draw[ink,dashed] (3.5,-.47)--(3.5,1.91);
+\end{tikzpicture}
+\captionof{figure}{重み $3$ で切ったとき、上段は残す代表元、下段は零と同一視する項を表す。}
+\end{center}
+
+\paragraph{どちらで割れるか}
+$F^0R=R$ なので $R\cdot F^dR\subset F^dR$。従って $F^dR$ はイデアルであり、
+\[
+ R/F^{D+1}R \simeq F_{\le D}R
+ \qquad\text{（ベクトル空間として）}
+\]
+が成り立つ。一意な代表元は重み $D$ までの成分の和である。$F_{\le D}R$ の元どうしの通常の積はこの空間を出ることがある。右辺に商環の乗法を入れるには、積を取ってから重み $D$ を超す成分を再び除く。
+
+\paragraph{計算}
+$D=3$ とすれば $F^4R=(x^4,x^2y,y^2)$ である。実際、重み $4$ 以上の単項式を $y$ の指数が $0,1,2$ 以上の三通りに分けると、順にこの三つのいずれかで割れる。従って
+\[
+ (x+y)(x^2+y)\equiv x^3+xy\pmod{F^4R}.
+\]
+先に各因子を切っても答えは同じである。捨てた項に何を掛けてもイデアルの中にとどまるからだ。
+
+\notice{第5章との対応}{増分の多項式を $R$ に取ると、重み $D$ までの jet の等式は差が $F^{D+1}R$ に属することに等しい。}
+
+\clearpage
+\section{最初の項を掛ける}\label{s:G.3}\label{v3g:order}
+
+一般に $R=F^0R\supset F^1R\supset\cdots$ が積と両立するとき、
+\[
+ \operatorname{gr}_F R=\bigoplus_{i\ge0} F^iR/F^{i+1}R
+\]
+を \key{associated graded ring} と呼ぶ。積は $[a]_i[b]_j=[ab]_{i+j}$ と定める。$a$ を $a+u$、$u\in F^{i+1}R$ に替えても、差 $ub$ は $F^{i+j+1}R$ に入る。$b$ についても同様で、代表元の選び方に依存しない。
+
+$F^iR$ が前節のように grading から来るとき、$R_i\to F^iR/F^{i+1}R$ は同型である。一般の filtration では、各商の元を $R$ に戻す代表元が初めから指定されているとは限らない。
+
+\begin{prop}
+$\bigcap_{i\ge0}F^iR=0$ とし、$0\ne f\in R$ に対して $\nu(f)=\max\{i\mid f\in F^iR\}$、$\nu(0)=+\infty$ とする。常に
+\[
+ \nu(f+g)\ge\min(\nu(f),\nu(g)),\qquad
+ \nu(fg)\ge\nu(f)+\nu(g).
+\]
+さらに $\operatorname{gr}_F R$ が整域なら、積については等号である。
+\end{prop}
+\begin{proof}
+和は両方が属する部分空間に入り、積は積の両立性から従う。非零の $f,g$ に対し $i=\nu(f),j=\nu(g)$ と置く。$[f]_i,[g]_j$ はどちらも零でないから、整域という仮定より $[fg]_{i+j}\ne0$。従って $fg\notin F^{i+j+1}R$ である。
+\end{proof}
+
+\paragraph{仮定の効く例}
+$R=k[t^2,t^3]\subset k[t]$、$\mathfrak m=(t^2,t^3)$ として $F^iR=\mathfrak m^i$ とする。$\mathfrak m^i$ の元の各項は次数が少なくとも $2i$ なので共通部分は零である。$t^3$ は $\mathfrak m^2$ に入らず、$(t^3)^2=(t^2)^3\in\mathfrak m^3$ である。従って
+\[
+ \nu(t^3)=1,\qquad \nu((t^3)^2)=3>2.
+\]
+$R$ 自身は整域でも、$[t^3]_1$ は associated graded ring で二乗すると消える。これに対し、第5章の増分は独立な変数なので、切り捨てる前の重み付き多項式環では積の等号が使える。
+
+\clearpage
+\section{二つの重みを同時に使う}\label{s:G.4}\label{v3g:energy}
+
+第5章と第2巻A（1頁）に戻る。$p$ は素数、$k$ の標数は $p$ とする。Witt vector の slots $X_0,\ldots,X_{s-1}$ は、scalar polynomial の環では独立な変数である。単項式 $X^\alpha$ に二つの数を対応させる。
+\[
+ d(\alpha)=\sum_{j=0}^{s-1}p^j\alpha_j,\qquad
+ E(\alpha)=\sum_{j=0}^{s-1}jp^j\alpha_j.
+\]
+各数は積に対して加法的なので、これらの組は二つの添字で指定される grading を与える。非零多項式に対しては、現れる単項式の $d$ の最大値が weighted total degree、$E$ の最大値が energy である。二つの最大値を同じ項が達成する必要はない。例えば $p=2$ で $X_0^5+X_1$ の次数は $5$、energy は $2$ である。
+
+\paragraph{何を別々に抑えるのか}
+$E$ では $X_0$ の指数が見えない。一方、positive slots、すなわち $j\ge1$ の部分の重みは
+\[
+ \sum_{j\ge1}p^j\alpha_j\le E(\alpha)
+\]
+で抑えられる。base $X_0$ だけの非零多項式 $B$ を掛けても、非零の $f$ に対して $\operatorname{energy}(Bf)=\operatorname{energy}(f)$ である。実際、最高 energy の成分どうしの積は整域で消えない。従って $B$ で割り切れるときも同じ等式を逆向きに使える。
+
+\paragraph{第5章での使い方}
+$P=p^{s-1}$ とし、base の指数を $P$ で割る。例えば $p=2,\ s=3$ なら $P=4$ であり、
+\[
+ X_0^{19}X_1^2X_2
+   =\underbrace{X_0^3X_1^2X_2}_{m(X)}
+      \underbrace{(X_0^4)^4}_{Q(X_0^4)}.
+\]
+元の重みは $27$ だが、$m$ の重みは $11$ である。どちらの energy も $2\cdot2+2\cdot4=12$。一般に $f$ 本の Witt vectors の各 base でこの操作を行うと、
+\[
+ \deg m\le f(P-1)+\operatorname{energy}(m).
+\]
+右辺の第一項は $f$ 個の余り、第二項は positive slots の重みの上界である。第1巻\S5.6（35頁）の \key{polynomial certificate の構成}では、大きな指数を別の変数に移す際にこの上界を使う。
+
+\clearpage
+\section{残る単項式を数える}\label{s:G.5}\label{v3g:count}
+
+再び重み $1,2$ の $x,y$ を使う。$D=6$ とすると、$R/F^7R$ の基底は三角形 $a,b\ge0,\ a+2b\le6$ の格子点に対応する。さらに energy を $2$ 以下に制限するとどうなるだろうか。
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=.96cm,font=\small,>=Stealth]
+\fill[sand] (0,0)--(6,0)--(0,3)--cycle;
+\fill[mist] (0,0)--(6,0)--(4,1)--(0,1)--cycle;
+\draw[step=1,rulegray] (0,0) grid (6,3);
+\draw[ink,->] (-.22,0)--(6.73,0) node[right] {$a$};
+\draw[ink,->] (0,-.2)--(0,3.57) node[above] {$b$};
+\draw[ink,thick] (0,3)--(6,0);
+\draw[tealbook,thick,dashed] (0,1)--(6.05,1);
+\foreach \i in {0,...,6}{\node[below] at (\i,-.07) {$\i$};}
+\foreach \j in {1,...,3}{\node[left] at (-.06,\j) {$\j$};}
+\foreach \j/\n in {0/6,1/4,2/2,3/0}{
+ \foreach \i in {0,...,6}{\ifnum\i>\n\relax
+ \draw[rulegray] (\i,\j) circle (2.1pt);
+ \else\ifnum\j<2\relax
+ \fill[tealbook] (\i,\j) circle (2.6pt);
+ \else\fill[coral] (\i,\j) circle (2.6pt);\fi\fi}}
+\node[anchor=west,ink] at (7,2.95) {$a+2b\le6$};
+\fill[tealbook] (7.2,2.15) circle (2.6pt);
+\node[anchor=west,slate] at (7.45,2.15) {$2b\le2$};
+\fill[coral] (7.2,1.5) circle (2.6pt);
+\node[anchor=west,slate] at (7.45,1.5) {$2b>2$};
+\draw[rulegray] (7.2,.85) circle (2.1pt);
+\node[anchor=west,slate] at (7.45,.85) {次数の範囲外};
+\end{tikzpicture}
+\captionof{figure}{格子点 $(a,b)$ は $x^ay^b$ を表す。次数条件だけなら $16$ 個、energy 条件を加えると下の二段の $12$ 個が残る。}
+\end{center}
+
+重み $D$ 以下の単項式は、$b$ を先に決めてから $a$ を選べば
+\[
+ \dim_k R/F^{D+1}R=
+   \sum_{b=0}^{\lfloor D/2\rfloor}(D-2b+1)
+  =\begin{cases}
+     (r+1)^2&D=2r,\\
+     (r+1)(r+2)&D=2r+1.
+   \end{cases}
+\]
+同じ $D$ でも通常の次数なら $\binom{D+2}{2}$ 個になる。$D=6$ では $28$ 個であり、重みの取り方は消さなければならない係数の個数を変える。
+
+\paragraph{Vanishing conditions}
+第2巻A（1頁）で未知数となるのは、候補の単項式に付ける係数である。$12$ 個の係数を選べるなら、斉次線形条件が $11$ 本以下である限り非零解が残る。条件同士の独立性は要らない。ただし、指定した点で非零になるという保証は別途必要である。例えば $x,y$ の張る空間の元は、零でないものもすべて原点で消える。第2巻A（1頁）で nonvanishing を別に証明するのはこのためである。
+
+\clearpage
+\section{演習と解答}\label{s:G.6}
+
+\begin{exercise}
+重み $1,2$ の $k[x,y]$ で $F^5R$ の単項式生成元を重複なく挙げよ。また $R/F^5R$ の次元を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$y$ の指数が $0,1,2$ なら $x$ の指数は順に $5,3,1$ 以上必要で、$3$ 以上なら制限はない。従って
+\[
+ F^5R=(x^5,x^3y,xy^2,y^3).
+\]
+どの生成元も他の生成元で割れない。残る単項式は $y$ の指数ごとに $5,3,1$ 個なので次元は $9$ である。
+\end{proof}
+
+\begin{exercise}
+$R=k[x,y]$、$\mathfrak m=(x,y)$ とする。写像 $k[U,V]\to\operatorname{gr}_{\mathfrak m} R$ を $U\mapsto[x]_1,\ V\mapsto[y]_1$ で定める。これが同型であることを示せ。ここでは $\mathfrak m^d$ による filtration を使う。
+\end{exercise}
+\begin{proof}[解答]
+$\mathfrak m^d$ は普通の全次数が $d$ 以上の単項式で張られる。従って $\mathfrak m^d/\mathfrak m^{d+1}$ では $x^iy^{d-i}$、$0\le i\le d$ の像が基底となる。各次数で基底を基底へ移すので全単射。積の両立性は associated graded ring の定義から従う。
+\end{proof}
+
+\begin{exercise}
+$R=k[x,y]$ の重みを $1,2$ に戻す。代入 $x\mapsto x,\ y\mapsto y+x^2$ と $x\mapsto x,\ y\mapsto y+x$ は、どちらが $R/F^3R$ の自己準同型を誘導するか。
+\end{exercise}
+\begin{proof}[解答]
+前者は各変数を同じ重みの斉次式に移すので、すべての $F^dR$ を保つ。後者は $xy\in F^3R$ を $xy+x^2\notin F^3R$ に移す。商で零を零に移せない。
+\end{proof}
+
+\begin{exercise}
+$p=3,\ s=2$ の二組の slots で $X_0^{11}Y_0^8X_1^2Y_1$ の各 base の指数を $P$ で割って、残る因子 $m$ の次数と energy を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$P=3$。$11=3\cdot3+2,\ 8=3\cdot2+2$ より $m=X_0^2Y_0^2X_1^2Y_1$ である。次数は $4+3\cdot3=13$、energy は $9$。上界 $2(P-1)+9=13$ が達成される。
+\end{proof}
+\bookspacing{1.28}
+\chapter[Jet spaces and infinitesimal neighborhoods]{Jet spaces and\\infinitesimal neighborhoods}\label{appH}
+
+関数を一点のまわりで展開することと、点を通る曲線の初めの数項を記録すること。第5章の jet はどちらか。二つの操作を結ぶ代入計算を見よう。
+
+\paragraph{出典と範囲}
+本章は本書の補足である。前半の背景は
+\href{https://stacks.math.columbia.edu/tag/04EA}{The Stacks Project, 04EA}、
+\href{https://arxiv.org/pdf/math/0008002}{M.~Mustata, \S1（arXiv:math/0008002v5、4--5頁）}、
+\href{https://arxiv.org/pdf/math/0407113}{P.~Vojta, 定理4.5（arXiv:math/0407113v3、11頁）}。
+後半では [ABC, \S\S2.1, 4] の定義を使う。$k$ は任意の体とする。
+
+\section{関数を一点のまわりで切る}\label{s:H.1}
+
+$X=\operatorname{Spec} A$ を体 $k$ 上の affine scheme とし、$k$ 有理点 $z$ に対応する評価 $A\to k$ の核を $\mathfrak m_z$ とする。$D\ge0$ に対し、
+\[
+ X_z^{(D)}=\operatorname{Spec}(A/\mathfrak m_z^{D+1})
+\]
+を $z$ の $D$ 次の \key{infinitesimal neighborhood} と呼ぶ。$\mathfrak m_z^{D+1}$ を含む素イデアルは $\mathfrak m_z$ を含み、これは極大だから、台は一点である。しかし関数環は増分の一部を覚えている。
+
+例えば $A=k[x,y]$、$z=(a,b)$ とする。$u=x-a,\ v=y-b$ と置くと
+\[
+ A/\mathfrak m_z^3\simeq k[u,v]/(u^3,u^2v,uv^2,v^3).
+\]
+$1,u,v,u^2,uv,v^2$ が基底である。$f=x^2y$ のこの商での像は
+\[
+ (a+u)^2(b+v)\equiv a^2b+2abu+a^2v+bu^2+2auv.
+\]
+二次までの \key{jet} を取るとは、ここではこの剰余類を求めることだ。この計算は標数 $2$ でも正しい。$2ab$ と $2a$ は消えるが、$b$ が非零なら二次の係数 $b$ は残る。係数を求めるのに $2!$ で割る必要はない。
+
+点 $z$ で消えない元は、この商で非零定数と冪零元の和になる。有限等比級数で逆元を作れるので、先に $A$ を $\mathfrak m_z$ で局所化しても同じ商を得る。
+
+\clearpage
+\section{曲線の初めの数項を動かす}\label{s:H.2}\label{v3h:scheme}
+
+$X$ が有限型とする。$k$ 代数 $B$ ごとに
+\[
+ J_m(X)(B)=X\bigl(B[t]/(t^{m+1})\bigr)
+\]
+を満たす scheme を $m$ 次の \key{jet scheme} と呼ぶ。右辺の意味は $k$ 代数の準同型 $A\to B[t]/(t^{m+1})$ 全体である。文献では $X_m$ とも書く。$m=0$ なら $X$ 自身、$B=k$ なら右辺の元は $X$ 上の \key{truncated arc} である。
+
+\paragraph{係数を座標とする}
+$X$ が $n$ 個の変数に関する方程式 $F_\lambda=0$ で定まるとする。各変数に
+\[
+ x_i(t)=x_{i,0}+x_{i,1}t+\cdots+x_{i,m}t^m
+\]
+を代入し、$F_\lambda(x(t))$ の $t^0,\ldots,t^m$ の係数をすべて零にする。係数は $n(m+1)$ 個の $x_{i,j}$ の多項式である。これらを方程式とする affine scheme が実際に上の等式を満たす。$B$ に冪零元があっても、$1,t,\ldots,t^m$ は商の $B$ 加群としての基底なので、係数の比較ができるからだ。
+
+\paragraph{同じ曲線を一段長く読む}
+$X$ を放物線 $y=x^2$ とし、点 $(1,1)$ を通る場合を考える。$x(t)=1+at+bt^2$ なら
+\[
+ y(t)\equiv 1+2at+(a^2+2b)t^2\pmod{t^3}.
+\]
+選べるのは $a,b$ で、$y$ の二係数はこの二つから決まる。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\foreach \x/\w/\lab/\sub in {0/4.2/{J_2(X)}/{x=1+at+bt^2},5.3/3.4/{J_1(X)}/{x=1+at},9.8/2.5/{X}/{x=1}}{
+ \path[fill=mist,draw=rulegray,rounded corners=3pt] (\x,0) rectangle (\x+\w,1.35);
+ \node[tealbook] at (\x+.5*\w,.98) {$\lab$};
+ \node[ink] at (\x+.5*\w,.39) {$\sub$};}
+\draw[->,thick,coral] (4.27,.67)--(5.22,.67);
+\draw[->,thick,coral] (8.77,.67)--(9.72,.67);
+\node[slate] at (4.75,1.78) {$\bmod\, t^2$};
+\node[slate] at (9.25,1.78) {$\bmod\, t$};
+\end{tikzpicture}
+\captionof{figure}{放物線での truncation。上段は空間、下段はその一点を指定する $x$ 座標である。$y$ 座標は $x^2$ から復元できる。}
+\end{center}
+この例では一次の係数 $a$ をどのように指定しても、それに続く二次の項を選べる。この性質が方程式によって失われる例を見よう。
+
+\clearpage
+\section{同じ接方向でも延長できるとは限らない}\label{s:H.3}\label{v3h:lift}
+
+$X$ を $xy=0$ で定まる平面曲線とする。原点を通る一次の jet を $x(t)=at,\ y(t)=bt$ とすれば、積 $ab t^2$ は $t^2$ を法として常に零である。従って一次の係数としては $k^2$ 全体が許される。これは原点の Zariski tangent space に当たる。
+
+二次に進んで $x(t)=at+ct^2,\ y(t)=bt+dt^2$ とすると、
+\[
+ (at+ct^2)(bt+dt^2)\equiv abt^2\pmod{t^3}.
+\]
+次の係数 $c,d$ は右辺に現れない。従って一次の jet が二次に延長できるための必要十分条件は $ab=0$ である。特に $(a,b)=(1,1)$ を救う二次の補正は存在しない。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\foreach \s/\nam in {0/{一次まで},6.8/{二次まで延長可能}}{
+ \begin{scope}[shift={(\s,0)}]
+ \node[ink] at (0,2.12) {\nam};
+ \ifdim\s pt=0pt\relax
+ \fill[mist] (-1.8,-1.5) rectangle (1.8,1.5);
+ \else
+ \draw[tealbook,line width=2.2pt] (-1.85,0)--(1.85,0) (0,-1.55)--(0,1.55);
+ \fi
+ \draw[slate,->] (-2.0,0)--(2.1,0) node[right] {$a$};
+ \draw[slate,->] (0,-1.6)--(0,1.69) node[right] {$b$};
+ \fill[tealbook] (1.15,0) circle (2.4pt);
+ \node[below,ink] at (1.15,-.03) {$(1,0)$};
+ \node[above,coral] at (1.15,1) {$(1,1)$};
+ \end{scope}}
+\fill[coral] (1.15,1) circle (2.4pt);
+\draw[coral,thick] (7.86,.91)--(8.04,1.09) (7.86,1.09)--(8.04,.91);
+\end{tikzpicture}
+\captionof{figure}{どちらも係数 $(a,b)$ の平面。右の二軸が $ab=0$ を満たす範囲である。実数上の模式図で描いた。}
+\end{center}
+
+\paragraph{関数の jet とどうつながるか}
+$z$ を通る $m$ 次の truncated arc $\gamma$ は $A$ の各元を $k[t]/(t^{m+1})$ に移す。$f\in\mathfrak m_z$ の像は $t$ の倍数なので、$\mathfrak m_z^{m+1}$ の像は零である。従って
+\[
+ A\ \longrightarrow\ A/\mathfrak m_z^{m+1}\
+   \xrightarrow{\ \gamma^*\ }\ k[t]/(t^{m+1})
+\]
+と分解する。中央の環に属するのが関数の jet で、右の写像を指定するのが曲線の jet である。例えば $k[x,y]$ の $xy$ を原点で二次まで残し、$x=at,\ y=bt$ を代入すれば、先ほどの $abt^2$ が得られる。
+
+\clearpage
+\section{Witt addition が変える一次の係数}\label{s:H.4}\label{v3h:witt}
+
+ここから $k$ の標数を $p>0$ とする。[ABC, \S2.1、9頁] の \key{jet through weight $D$} は、関数の展開に属する。$s$ 個の slots をもつ Witt vector を $f$ 本並べたとき、増分の各 slot $\Delta_{i,j}$ に重み $p^j$ を付ける。$R=k[\Delta_{i,j}]$、$F^dR$ を付録Gの重み $d$ 以上の項のイデアルとする。
+\[
+ g\longmapsto g(z+\Delta)\bmod F^{D+1}R .
+\]
+これは scalar polynomial の環からの準同型である。第5章の定義に従い、$+$ は Witt addition である。点を動かす規則と、最後に何を捨てるかの両方を指定する必要がある。
+
+\paragraph{通常の座標差を使うと何が起こるか}
+$p=s=2,\ f=1$ とし、$z=(1,0)$ を取る。$X=z+\Delta$ を slots に書くと
+\[
+ X_0=1+\Delta_0,\qquad X_1=\Delta_1+\Delta_0 .
+\]
+従って $D=1$ のとき、$R/F^2R=k[\Delta_0,\Delta_1]/(\Delta_0^2,\Delta_1)$ において $X_1$ の像は $\Delta_0$ になる。これは $X_1$ 自身に付けた重み $2$ より小さい。通常の座標差 $u=X_0-1,\ v=X_1$ を使って同じ商を記述すると、$\Delta_1=v-u$ であるから、消すイデアルは $(u^2,v-u)$ になる。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\node[anchor=east] at (0,1.2) {通常の一次近傍};
+\node[anchor=east] at (0,0) {Witt、$D=1$};
+\foreach \x/\a in {1/{1},2.35/{u},3.7/{v}}{
+ \fill[mist] (\x-.55,.8) rectangle (\x+.55,1.6);
+ \node[tealbook] at (\x,1.2) {$\a$};}
+\foreach \x/\a in {1/{1},2.35/{u}}{
+ \fill[mist] (\x-.55,-.4) rectangle (\x+.55,.4);
+ \node[tealbook] at (\x,0) {$\a$};}
+\draw[->,coral,thick] (3.7,.78) to[bend left=18] (2.98,.03);
+\node[anchor=west,slate] at (4.6,1.2) {$u^2=uv=v^2=0$};
+\node[anchor=west,slate] at (4.6,0) {$u^2=0,\quad v=u$};
+\end{tikzpicture}
+\captionof{figure}{各段の色付きの枠は基底の元。下段では $v$ も $u$ と同じ非零の像を持つ。$v$ を単に零にすると誤る。}
+\end{center}
+
+\paragraph{重みと通常の次数}
+$\mathfrak n=(\Delta_{i,j})$、$P=p^{s-1}$ とすれば
+\[
+ \mathfrak n^{D+1}\subset F^{D+1}R
+   \subset\mathfrak n^{\lfloor D/P\rfloor+1}.
+\]
+通常の次数が $r$ の項の重みは $r$ 以上 $Pr$ 以下だからである。通常の $D$ 次近傍の情報から重み $D$ までの jet が得られるが、逆向きに失われる情報がある。
+
+\clearpage
+\section{二種類の増分を別々に切る}\label{s:H.5}\label{v3h:product}
+
+第1巻\S5.6（35頁）の \key{product of jets} では、二種類の増分 $\xi,u$ が同時に現れる。$\xi$ は Witt の増分で、$u$ は通常の変数の増分である。$\xi$ の重みを $d$ まで、$u$ の次数を $j$ まで残す。$R=k[\xi]$、$S=k[u]$ として、使う環は
+\[
+ (R/F^{d+1}R)\otimes_k \bigl(S/(u)^{j+1}\bigr).
+\]
+ここで $(u)$ は $u$ の全成分で生成されるイデアル。二つの商の単項式基底を掛け合わせたものが基底となる。よって、少なくとも一方の上限を超える単項式だけが消える。
+
+\paragraph{最小の計算例}
+各一変数、重みをともに $1$、$d=j=1$ と置き、$B=k[\xi,u]/(\xi^2,u^2)$ とする。$\xi u$ は両方の上限を満たすから $B$ では非零である。一方、通常の全次数を $1$ 以下に制限すると、この項は消える。
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.93cm,font=\small]
+\foreach \s/\titletext in {0/{全次数 $1$ 以下},5.4/{各次数 $1$ 以下}}{
+ \begin{scope}[shift={(\s,0)}]
+ \node[ink] at (.5,2.11) {\titletext};
+ \foreach \a/\b/\z in {0/0/{1},1/0/{\xi},0/1/{u},1/1/{\xi u}}{
+ \fill[mist] (\a-.46,\b-.44) rectangle (\a+.46,\b+.44);
+ \node[tealbook] at (\a,\b) {$\z$};}
+ \node[left,slate] at (-.55,1) {$u^1$};\node[left,slate] at (-.55,0) {$u^0$};
+ \node[below,slate] at (0,-.48) {$\xi^0$};\node[below,slate] at (1,-.48) {$\xi^1$};
+ \end{scope}}
+\fill[sand] (.54,.56) rectangle (1.46,1.44);
+\node[coral] at (1,1) {$0$};
+\draw[coral,thick] (5.94,.56) rectangle (6.86,1.44);
+\end{tikzpicture}
+\captionof{figure}{右上の単項式 $\xi u$ の像が異なる。二つの打ち切りを同じ全次数の制限に置き換えることはできない。}
+\end{center}
+
+\paragraph{Target で逆元を取る}
+$B$ で $q=\xi+u$ とすると $q^2=2\xi u$、$q^3=0$。従って $(1+q)^{-1}=1-q+q^2$ である。標数が奇数なら逆元の最後の項を落とせない。
+
+一般に二種類の増分が生成するイデアル $I$ は $I^{d+j+1}=0$ を満たす。積に現れる増分が $\xi$ だけで $d+1$ 個、または $u$ だけで $j+1$ 個に達するからである。定数項が $c\ne0$ の元 $\Omega=c(1+q)$、$q\in I$ について
+\[
+ \Omega^{-1}=c^{-1}\sum_{r=0}^{d+j}(-q)^r .
+\]
+第5章では target で共通の元 $\Omega_{i_*}$ にこの操作を施し、その点での出力を $1$ にそろえる。
+
+\clearpage
+\section{演習と解答}\label{s:H.6}
+
+\begin{exercise}
+$k$ を標数 $3$ の体とし、$f(x)=x^3$ とする。任意の $a\in k$ で、定数 $f(a)$ と $f$ の通常の jet が初めて異なる次数を求めよ。通常の微分だけでこの差が読めるか。
+\end{exercise}
+\begin{proof}[解答]
+$(a+u)^3=a^3+u^3$ だから $u^3$ を法とすれば一致し、$u^4$ を法とすれば異なる。初めて異なるのは三次である。$f'=3x^2=0$ なので繰り返し微分はすべて零になる。それでも $u^3$ の係数は $1$ である。
+\end{proof}
+
+\begin{exercise}
+$X$ を $y^2=x^3$ とし、原点で $x=at,\ y=bt$ を指定する。二次の jet まで延長できる条件、三次まで延長できる条件をそれぞれ求めよ。係数は体 $k$ に取る。
+\end{exercise}
+\begin{proof}[解答]
+$x=at+ct^2+et^3$、$y=bt+dt^2+ft^3$ と置く。$y^2-x^3$ の $t^2$ の係数は $b^2$、$t^3$ の係数は $2bd-a^3$ である。二次までなら $b=0$、三次までならそれに加えて $a=0$ が必要である。これらは十分でもあり、$c,d,e,f$ は零に取れる。
+\end{proof}
+
+\begin{exercise}
+$p=s=2$、$z=(a,b)$ とする。通常の座標差 $u=X_0-a,\ v=X_1-b$ を用いて、重み $1$ までの Witt jet が零となるための条件を $g=c_0+c_1u+c_2v$ について求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$u=\Delta_0,\ v=\Delta_1+a\Delta_0$ だから、残るのは $c_0+(c_1+ac_2)\Delta_0$。従って $c_0=0,\ c_1+ac_2=0$ が必要十分である。中心の base $a$ に依存することが分かる。
+\end{proof}
+
+\begin{exercise}
+$B=k[\xi,u]/(\xi^2,u^2)$ で $\Omega=1+a\xi+bu+c\xi u$ の逆元を求めよ。$\xi u$ の係数が消える条件は何か。
+\end{exercise}
+\begin{proof}[解答]
+$q=\Omega-1$ とすると $q^2=2ab\xi u$、$q^3=0$。よって
+\[
+ \Omega^{-1}=1-a\xi-bu+(2ab-c)\xi u .
+\]
+逆元の混合項が消える条件は $c=2ab$ であり、標数が $2$ なら $c=0$ である。
+\end{proof}
+\bookspacing{1.28}
+\chapter{Tensor restriction and group actions}\label{appI}
+二つの可逆行列が旗を違う位置に移すとき、どの成分を測れば違いが分かるだろうか。この問いから第1章の $3+125=128$ に戻る。
+
+\notice{本書の補足}{第2章の tensor restriction は第7・8章で使う。本章では、旗への応用を独立に扱う。}
+
+\section{線形写像をどこまで許すか}\label{s:I.1}\label{v3i:restriction}
+
+$k$ を代数閉体とし、各 $V_i$ を有限次元とする。$V=\bigotimes_{i=1}^d V_i$ 上の群
+$\mathcal G=\prod_{i=1}^d\GL(V_i)$ の作用を考える。$X\in V$ から各因子に線形写像を施して得る元の全体を $\mathcal R(X)$ と書く。入出力の空間を固定すると
+\[
+ \underbrace{\mathcal G X}_{\text{orbit}}
+ \ \subseteq\ \underbrace{\mathcal R(X)}_{\text{tensor restrictions}}
+ \ \subseteq\ \underbrace{\overline{\mathcal G X}}_{\text{degenerations}} .
+\]
+閉包には Zariski 位相を使う。実際、$Y=(\bigotimes_i A_i)X$ とすれば、$Y(t)=(\bigotimes_i(A_i+tI))X$ は $t$ の多項式である。各 $\det(A_i+tI)$ は最高次係数が $1$ なので、有限個の $t$ を除いて $Y(t)$ は軌道に入る。軌道上で消える多項式は $Y(t)$ 上でも恒等的に零であり、$Y(0)=Y$ でも消える。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.94cm,font=\small,>=Stealth]
+\fill[paperwhite,rounded corners=5pt] (0,0) rectangle (12.8,2.65);
+\fill[mist,rounded corners=4pt] (.17,.15) rectangle (8.25,2.5);
+\fill[ink,rounded corners=3pt] (.34,.32) rectangle (3.87,2.33);
+\node[white] at (2.1,1.79) {orbit};
+\node[white] at (2.1,.94) {$D$};
+\node[tealbook] at (6.05,1.79) {tensor restriction};
+\node[ink] at (6.05,.94) {$P$};
+\node[slate] at (10.5,1.79) {degeneration};
+\node[coral] at (10.5,.94) {$W_3$};
+\draw[->,thick,tealbook] (3.87,.94)--(5.42,.94);
+\draw[->,thick,coral,densely dashed] (2.1,.33) to[out=-6,in=192] (10.02,.8);
+\end{tikzpicture}
+\captionof{figure}{第2章の $D=e_{000}+e_{111}$ からの restriction（実線）と極限（破線）。}\label{v3i:orbits}
+\end{center}
+
+$P=e_{000}+e_{110}$ の第三の flattening は階数 $1$ で、$D$ と同じ軌道には入らない。$W_3=e_{100}+e_{010}+e_{001}$ は $\C$ 上で $D$ の degeneration だが、tensor rank が $3$ なので $D$ の tensor restriction ではない。両方の包含が真になり得る。
+
+\clearpage
+\section{標準の旗を固定すると何が変わるか}\label{s:I.2}\label{v3i:flags}
+
+行列 $X$ に戻る。二つの因子への作用は $X\mapsto AXC^{\mathsf t}$ である。行と列の基本変形で $X$ は $\diag(I_r,0)$ に移るので、軌道は階数 $r$ だけで決まる。階数を下げたければ、対角成分を必要な個数だけ射影で消せばよい。逆に $(r+1)$ 次の全小行列式が零になる条件は閉条件だから、極限でも階数は増えない。従って行列では $\mathcal R(X)=\overline{\mathcal G X}$ である。
+
+\paragraph{Complete flag}
+ここからは $G=\GL_n(k)$ とし、$E_i=\Span(e_1,\ldots,e_i)$ を標準の部分空間とする。$\dim F_j=j$ となる鎖
+\[
+ F_\bullet=(0=F_0\subset F_1\subset\cdots\subset F_n=k^n)
+\]
+が \key{complete flag} である。各段で基底を一つずつ延長すると $F_\bullet=gE_\bullet$ と書ける。$E_\bullet$ を保つ行列の群は可逆な上三角行列の群 $B$ だから、旗全体は $G/B$ と同一視できる。これが \key{flag variety} の点の記述である。
+
+\paragraph{二つの旗を同時に動かす}
+二つの旗 $g_1E_\bullet,g_2E_\bullet$ に $g_1^{-1}$ を施せば、一つ目が標準になる。代表元を選び直すと $g=g_1^{-1}g_2$ は $b_1^{-1}gb_2$ に変わる。ただし $b_1,b_2\in B$ である。従って二つの旗の \key{relative position} は double coset $BgB$ で表される。次の表を作ろう。
+\[
+ d_{ij}=\dim(E_i\cap gE_j)
+       =j-\rank g_{\{i+1,\ldots,n\},\,\{1,\ldots,j\}} .
+\]
+後の等式では $g$ の最初の $j$ 列を $k^n/E_i$ に射影した。この写像の核の次元が求める交差次元である。$d_{0j}=d_{i0}=0$ と置く。
+
+\begin{prop}\label{v3i:rank}
+各列 $j$ で、$d_{ij}-d_{i,j-1}$ が初めて $1$ になる行を $w(j)$ とすると、$w$ は置換であり、$g\in B\dot w B$ となる。ただし $\dot w e_j=e_{w(j)}$ とする。
+\end{prop}
+
+\begin{proof}
+$F_j=gE_j$ と書く。差は $E_i\cap F_j$ の $F_j/F_{j-1}$ での像の次元で、$i$ とともに $0$ から $1$ に増える。従って $d_{ij}=\#\{a\le j:w(a)\le i\}$。$d_{in}=i$ より各行がちょうど一度現れる。$v_j\in E_{w(j)}\cap F_j$ を $F_{j-1}$ の外に取ると、最初の非零の像を与えるので $v_j\notin E_{w(j)-1}$。写像 $b:e_{w(j)}\mapsto v_j$ は可逆上三角であり、$b\dot w E_j=F_j$。ゆえに $(b\dot w)^{-1}g\in B$ である。
+\end{proof}
+
+\clearpage
+\section{三次の行列から二通りに置換を読む}\label{s:I.3}\label{v3i:pivot}
+\[
+ g=\begin{pmatrix}1&0&1\\1&1&0\\0&1&0\end{pmatrix},\qquad
+ v_1=e_1+e_2,\quad v_2=e_2+e_3,\quad v_3=e_1 .
+\]
+$g$ の左下の $2$ 行 $2$ 列は可逆なので $d_{12}=2-2=0$。最下行の最初の二成分は $(0,1)$ だから $d_{22}=2-1=1$。残りを埋め、隣り合う列の差を取る。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\foreach \x/\lab in {0/{$d_{ij}$},4.55/{$d_{ij}-d_{i,j-1}$},9.1/{$\dot w$}}{
+\begin{scope}[shift={(\x,0)}]
+\node[ink] at (1.5,3.32) {\lab};
+\foreach \a in {1,2,3}{
+ \node[font=\scriptsize,slate] at (\a-.5,2.76) {$\a$};
+ \node[font=\scriptsize,slate] at (-.25,2.8-.8*\a) {$\a$};}
+\foreach \pos/\h in {.0/.8,1/0,2/1.6}{
+ \fill[mist] (\pos,\h) rectangle ++(1,.8);}
+\draw[rulegray,xstep=1,ystep=.8] (0,0) grid (3,2.4);
+\end{scope}}
+\foreach \i/\rowA/\rowB/\rowC in {1/{0,0,1}/{0,0,1}/{0,0,1},2/{1,1,2}/{1,0,1}/{1,0,0},3/{1,2,3}/{1,1,1}/{0,1,0}}{
+ \foreach \v [count=\j] in \rowA {\node at (\j-.5,2.8-.8*\i) {$\v$};}
+ \foreach \v [count=\j] in \rowB {\node at (4.05+\j,2.8-.8*\i) {$\v$};}
+ \foreach \v [count=\j] in \rowC {\node at (8.6+\j,2.8-.8*\i) {$\v$};}}
+\foreach \a in {3.23,7.78} {\draw[->,thick,tealbook] (\a,1.2)--++(.75,0);}
+\end{tikzpicture}
+\captionof{figure}{行を $i$、列を $j$ とする。中央の各列で上から最初の $1$ を拾うと、右の置換行列を得る。背景色は三つの表で同じ位置を示す。}
+\end{center}
+
+従って $w(1)=2,w(2)=3,w(3)=1$。この順に並べて $w=231$ と書く。列を選び直しても、最初の $j$ 列が張る空間が同じなら答えは変わらない。
+
+\paragraph{外積を使う方法}
+直線 $F_1$ と平面 $F_2$ の組を、$k^3\otimes\bigwedge^2 k^3$ の射影空間の点 $[v_1\otimes(v_1\wedge v_2)]$ で表す。$v_1$ の非零倍や $v_2$ への $v_1$ の加算はこの点を変えない。$\lambda(t)=\diag(t^2,t,1)$ を各因子に施すと、$e_{ij}=e_i\wedge e_j$ として
+\[
+ \lambda(t)v_1=t^2e_1+te_2,\qquad
+ \lambda(t)(v_1\wedge v_2)=t^3e_{12}+t^2 e_{13}+te_{23}.
+\]
+積の共通因子 $t^2$ を取り除いて $t=0$ とすれば $[e_2\otimes e_{23}]$ が残る。最初の空間が $\Span(e_2)$、次が $\Span(e_2,e_3)$ なので、再び $231$ を得る。射影空間での極限では、ベクトル全体に掛かった共通の冪を先に除く。
+
+\paragraph{旗は復元できるか}
+非零の pure tensor $x\otimes y$ の射影点からは、第二因子をさまざまな線形形式で縮約して得る像 $kx$ と、第一因子を縮約して得る像 $ky$ が決まる。ここではさらに
+\[
+ F_2=\{u\in k^3:u\wedge y=0\},\qquad y=v_1\wedge v_2
+\]
+である。三本のベクトルが一次従属になる条件を使った。従って上の射影点には旗の情報がすべて残る。
+
+\clearpage
+\section{Schubert cell の境界}\label{s:I.4}\label{v3i:closure}
+
+$C_w=B\dot wB/B$ を \key{Schubert cell}、$X_w=\overline{C_w}$ を \key{Schubert variety} と呼ぶ。$C_v\subseteq X_w$ のとき $v\le w$ と定めたものが \key{Bruhat order} である。次の向きを確かめよう。
+\[
+ v\le w\quad\Longrightarrow\quad
+ d_{ij}(v)\ge d_{ij}(w)\quad\text{すべての }i,j .
+\]
+実際、$d_{ij}\ge a$ は $F_j\to k^n/E_i$ の階数が $j-a$ 以下という条件である。$F_j$ の基底を局所的に選べば小行列式の消滅で書けるから、この条件は閉包に移っても保たれる。
+
+$\C$ 上では逆も成り立つ。ここは Brion の Proposition 1.2.1 を引用する。各 $j$ で $v(1),\ldots,v(j)$ を昇順に並べた列が $w$ の対応する列以下であることが同命題の条件である。これは各 $i$ 以下の個数が $v$ の側で多いか等しいことに一致する。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \n/\x/\y in {321/2.2/3.4,231/.8/2.32,312/3.6/2.32,213/.8/1.24,132/3.6/1.24,123/2.2/.16}
+ {\node[rounded corners=2pt,fill=mist,minimum width=14mm,inner sep=3pt] (v\n) at (\x,\y) {$\n$};}
+\foreach \a/\b in {123/213,123/132,213/231,213/312,132/231,132/312,231/321,312/321}
+ {\draw[ink,thick] (v\a)--(v\b);}
+\draw[->,coral,thick] (5,.15)--(5,3.46) node[midway,right=3pt,align=left,font=\footnotesize] {上ほど cell の次元が大きい\\交差次元 $d_{ij}$ は増えない};
+\node[ink,anchor=west,font=\footnotesize] at (5.05,.25) {$123$\enspace 標準の旗のみ};
+\node[ink,anchor=west,font=\footnotesize] at (5.05,3.38) {$321$\enspace 開かつ稠密な cell};
+\end{tikzpicture}
+\captionof{figure}{$S_3$ の Bruhat order。辺を下にたどって到達できる cell が閉包に入る。例えば $231$ から $213$ と $132$ の両方に下りられる。}
+\end{center}
+
+\paragraph{二種類の極限}
+$n=2$ で直線 $k(e_1+ze_2)$ を考える。$z\ne0$ を固定し $\diag(t,1)$ を作用させて $t=0$ に移ると $ke_2$ になり、元と同じ $C_{21}$ に属する。一方、$z$ 自身を $0$ に動かすと $ke_1$ となり $C_{12}$ に入る。前者では cell を特定し、後者では cell の境界に達した。どの群の作用で、どの空間内の閉包を取るかを区別しよう。
+
+なぜ二つの極限を同じ軌道について考えられるのか。$z\ne0$ のとき、標準の旗を保つ行列 $\left(\begin{smallmatrix}1&1\\0&z\end{smallmatrix}\right)$ は第二座標軸を $k(e_1+ze_2)$ に送る。このように、極限を取る前の旗はすべて一つの $B$ 軌道にある。
+
+\notice{確認}{後者の直線は $\left(\begin{smallmatrix}1&0\\z&1\end{smallmatrix}\right)$ の第一列で表せる。行列式は常に $1$ である。行列全体の階数を測るだけでは、この変化を検出できない。}
+
+\clearpage
+\section{連結簡約群での極限による判定}\label{s:I.5}\label{v3i:reductive}
+
+$G$ を代数閉体 $k$ 上の \key{connected reductive group} とする。ここで reductive とは、滑らかな連結アフィン代数群の連結正規な unipotent radical が自明であることをいう。$B$ を Borel subgroup、すなわち極大な連結可解閉部分群とし、$T\subset B$ を maximal torus、$U$ を $B$ の unipotent radical とする。$W=N_G(T)/T$ が Weyl group である。
+
+\paragraph{使う構造定理}
+$G$ が $\mathfrak g=\operatorname{Lie}(G)$ に共役の微分で作用する表現を adjoint representation $\operatorname{Ad}$ と呼ぶ。$T$ への制限の非零の重みを roots、$\operatorname{Lie}(U)$ に現れるものを positive roots $\Phi^+$ とする。以下は Milne, 19.11、19.22--19.28 の事実を用いる。
+
+\begin{itemize}
+\item $B=U\rtimes T$ であり、$U$ は $\alpha\in\Phi^+$ に対応する root groups $u_\alpha:\mathbb G_a\to U_\alpha$ の積で書ける。各 $s\in T$ に対し
+\[
+ s u_\alpha(x)s^{-1}=u_\alpha(\alpha(s)x).
+\]
+\item \key{Bruhat decomposition} により、$w\in W$ の代表元を $\dot w\in N_G(T)$ とすると $G=\bigsqcup_{w\in W}U\dot wB$ である。
+\end{itemize}
+$\lambda:\mathbb G_m\to T$ を、全 $\alpha\in\Phi^+$ について $\alpha(\lambda(t))=t^{m_\alpha}$、$m_\alpha>0$ となる cocharacter とする。このような $\lambda$ は、単純根への値を正にする有理ベクトルを取り分母を払えば得られる。単純根は一次独立で、正根はその非負整数結合だからである。ここで $\mathbb G_a$ は加法群、$\mathbb G_m$ は乗法群を表す。
+
+\begin{prop}\label{v3i:criterion}
+任意の $g\in G(k)$ について
+\[
+ g\in B\dot w B
+ \quad\Longleftrightarrow\quad
+ \lim_{t\to0}\lambda(t)gB=\dot wB\quad\text{\rm in }G/B .
+\]
+極限とは $t\ne0$ 上の射をアフィン直線へ延長したときの $0$ での値をいう。
+\end{prop}
+\begin{proof}
+$B\dot w B=U\dot wB$ なので $gB=u\dot wB$ と書く。$\dot w$ が $T$ を正規化することから
+\[
+ \lambda(t)gB=(\lambda(t)u\lambda(t)^{-1})\dot wB .
+\]
+括弧内では各 $u_\alpha(x)$ が $u_\alpha(t^{m_\alpha}x)$ に変わり、$t=0$ で単位元になる。逆は Bruhat decomposition の一意性による。実際、どれかの cell に属し、その cell の代表点が今の極限である。異なる cell の代表点は異なる。
+\end{proof}
+
+\clearpage
+\section{一つの tensor に旗を記録する}\label{s:I.6}\label{v3i:adjoint}
+
+旗の極限を実際に計算できる座標に移したい。$r=\dim U$ とし、$\mathfrak u=\operatorname{Lie}(U)$ の基底 $X_1,\ldots,X_r$ から
+\[
+ v_B=X_1\wedge\cdots\wedge X_r\in\bigwedge\nolimits^r\mathfrak g,
+ \qquad \rho=\bigwedge\nolimits^r\operatorname{Ad}
+\]
+を作る。外積は交代和 $X_1\wedge\cdots\wedge X_r\mapsto
+\sum_\sigma\operatorname{sgn}(\sigma)\,X_{\sigma(1)}\otimes\cdots\otimes X_{\sigma(r)}$ により $\mathfrak g^{\otimes r}$ に入る。基底の異なる部分集合から作った交代和は台が交わらず、任意の標数で単射である。
+
+$B$ は $\mathfrak u$ を保ち、その最上外積には行列式で作用する。従って
+\[
+ gB\longmapsto[\rho(g)v_B]
+\]
+は代表元にも基底にも依存しない。$\lambda$ による作用は乗法群の表現だから、整数の指数 $a$ ごとに $t^a$ 倍される部分空間の直和に分解できる。前節の極限は、次の判定法を与える。
+
+\begin{corollary}\label{v3i:lowest}
+$\rho(g)v_B=\sum_a z_a$ と分解する。ただし $\rho(\lambda(t))z_a=t^a z_a$。$a_0=\min\{a:z_a\ne0\}$ とすれば
+\[
+ g\in B\dot w B
+ \quad\Longleftrightarrow\quad [z_{a_0}]=[\rho(\dot w)v_B].
+\]
+\end{corollary}
+\begin{proof}
+$t^{-a_0}\sum_a t^az_a$ は $t=0$ で $z_{a_0}$ になる。命題\ref{v3i:criterion}から、$g$ の cell に対応する $\rho(\dot w)v_B$ の直線がこれである。逆に、直線から $\operatorname{Ad}(\dot w)\mathfrak u$ は $X\wedge \rho(\dot w)v_B=0$ を満たす $X\in\mathfrak g$ の全体として復元できる。その $T$ に対する重みの集合は $w\Phi^+$ である。$W$ は正根系全体に単純推移的に作用するので、$w$ が一意に決まる。
+\end{proof}
+
+\paragraph{例。$\mathrm{SL}_2$}
+$B$ を上三角部分群とすると $v_B=E_{12}$ を取れる。$g$ の第一列を $(a,c)^{\mathsf t}$、$\lambda(t)=\diag(t,t^{-1})$ とすれば
+\[
+ g E_{12}g^{-1}=
+ \begin{pmatrix}-ac&a^2\\-c^2&ac\end{pmatrix}.
+\]
+共役で右上は $t^2$ 倍、左下は $t^{-2}$ 倍になる。$c\ne0$ なら最低の項は $-c^2 E_{21}$、$c=0$ なら $a^2 E_{12}$ である。これで二つの cell を区別できる。
+
+\clearpage
+\section{素数ごとに三つの旗と比較する}\label{s:I.7}\label{v3i:reduction}
+
+$a+b=c$ を正の primitive triple とする。第1章の点 $x=[a:c]$ は $\mathrm{SL}_2/B$ の点と見られる。各素数 $p$ に対して第一列 $(a,c)^{\mathsf t}$ は $\F_p$ 上でも零にならない。二本の直線の relative position は、一致すれば単位元、異なれば非自明な反射である。これは $\F_p$ 上で直接基底を選べば分かる。
+
+三つの印を $0=[0:1],\,1=[1:1],\,\infty=[1:0]$ とする。各代表を $u_0,u_1,u_\infty$ と書き、$v=(a,c)^{\mathsf t}$ と置く。二つの旗が一致する条件は、二列を並べた行列の階数が $1$ に下がることである。
+\[
+ \det(v,u_0)=a,\qquad
+ \det(v,u_1)=a-c=-b,\qquad
+ \det(v,u_\infty)=-c .
+\]
+従って $R=\log\rad(abc)$ は、少なくとも一つの印に一致する素数の $\log p$ を足して得られる。異なる印は還元後も異なるので、三つの条件は同時には二つ起きない。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\node[ink,fill=paperwhite,rounded corners=3pt,minimum width=45mm] (v) at (0,3.2) {$x=[3:128]$};
+\foreach \x/\p/\n/\d/\lbl in {-4.1/3/0/3/{[0:1]},0/5/1/{-125}/{[1:1]},4.1/2/{\infty}/{-128}/{[1:0]}}{
+ \node[fill=mist,rounded corners=3pt,minimum width=32mm,minimum height=8mm] (f\p) at (\x,1.12) {$\n=\lbl$};
+ \draw[thick,->,tealbook] (v.south) --node[pos=.56,fill=white,inner sep=1.6pt,font=\footnotesize] {$\bmod\,\p$} (f\p.north);
+ \node[ink] at (\x,.28) {$\det(v,u_{\n})=\d$};
+ \node[coral] at (\x,-.4) {$\log\p$};}
+\end{tikzpicture}
+\captionof{figure}{各列は還元後に一致した旗、対応する整数の行列式、$R$ への寄与を示す。$5^3$ が割っても $5$ を数えるのは一回である。}
+\end{center}
+
+\paragraph{この判定から失われる量}
+$p=5$ で $-125$ が消えるとき、$\F_5$ での旗は $5$ が何回現れたかを保持しない。冪まで記録するには $\det(v,u_1)$ が $5^m$ で割れる最大の $m$ を別に調べる。ここでは $m=3$ である。
+
+\notice{本文への接続}{三つの旗の比較から $R$ を復元できた。一方 $H=\log c$ を $R$ で抑えるには、異なる素数での情報を比較する論証がさらに要る。第4章以降の課題はここにある。}
+
+\clearpage
+\section{演習と解答}\label{s:I.8}
+
+\begin{exercise}[同じ階数、異なる relative position]
+$g_z=\left(\begin{smallmatrix}1&0\\z&1\end{smallmatrix}\right)$ とする。二つの行列 $g_0,g_1$ を考える。行と列に独立な可逆変換を許すときと、左と右から可逆上三角行列だけを掛けてよいときに、同じ軌道に属するか調べよ。
+\end{exercise}
+\begin{proof}[解答]
+両方とも可逆なので、最初の作用では $g_1g_0^{-1}$ を左から掛ければ移り合う。二番目では
+\[
+ \left(\begin{pmatrix}a&b\\0&d\end{pmatrix}
+ g_z\begin{pmatrix}a'&b'\\0&d'\end{pmatrix}\right)_{21}
+ =dza'.
+\]
+$d,a'$ は零にならないので、左下が零か否かは保存される。従って軌道は異なる。これは $d_{11}$ が $1$ と $0$ に分かれることに対応する。
+\end{proof}
+
+\begin{exercise}[表から旗を作る]
+交差次元 $d_{ij}$ の表が
+\[
+ \begin{pmatrix}0&1&1\\0&1&2\\1&2&3\end{pmatrix}
+\]
+のとき、$w$ を求め、例を一つ構成せよ。この旗は $X_{231}$ に含まれるか。
+\end{exercise}
+\begin{proof}[解答]
+第一列との差を取るため、左に零の列を補う。隣り合う列の差が初めて $1$ になる行は順に $3,1,2$。よって $w=312$ であり、$\Span(e_3)$ と $\Span(e_3,e_1)$ を途中の二段に取ればよい。$d_{21}(312)=0<1=d_{21}(231)$ なので、閉包に入るための必要条件が破れる。従って $X_{231}$ には含まれない。
+\end{proof}
+
+\begin{exercise}[極限を取る向き]
+\ref{appI} の \S\ref{v3i:pivot} の $g$ に対し、$\lambda(t)$ を $\lambda(t)^{-1}$ に替えて第一列と外積の射影極限を求めよ。なぜ異なる答えが出るか。
+\end{exercise}
+\begin{proof}[解答]
+第一列は $t^{-2}(e_1+te_2)$、外積は $t^{-3}(e_{12}+te_{13}+t^2e_{23})$ になる。従って極限は標準の旗である。$\lambda(t)^{-1}$ は下三角群の対角成分以外を共役で縮める。命題\ref{v3i:criterion}で指定した正根についての不等式が反対向きになるので、上三角群に関する判定法をそのまま適用できない。
+\end{proof}
+
+\clearpage
+\begin{exercise}[最低次数の数値だけで足りるか]
+$\GL_3$ の旗を $\PP(k^3\otimes\bigwedge^2 k^3)$ に記録し、$\lambda(t)=\diag(t^2,t,1)$ を用いる。置換 $213$ と $132$ に対応する座標旗で、最低次数 $a_0$ とその次数の射影点を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$213$ の場合は $e_2\otimes(e_2\wedge e_1)$ で、$\lambda(t)$ により $t^{1+1+2}=t^4$ 倍になる。$132$ の場合は $e_1\otimes(e_1\wedge e_3)$ で、$t^{2+2+0}=t^4$ 倍になる。従って両方とも $a_0=4$ だが、
+\[
+ [e_2\otimes e_{12}]\ne [e_1\otimes e_{13}] .
+\]
+同じ指数に対応する成分全体を取っておけば、旗の位置を区別できる。系\ref{v3i:lowest}でも必要なのは $[z_{a_0}]$ である。
+\end{proof}
+
+\begin{exercise}[整数行列が二つの旗を分ける素数]
+$\Z^2$ の原始ベクトル $u,v$ に対し $D=\det(u,v)\ne0$ とする。還元した二つの旗が一致する素数全体で $\log p$ を足したものを $R(u,v)$ と書く。$R(u,v)$ を $D$ で表し、同じ $A\in\mathrm{SL}_2(\Z)$ を両ベクトルに施しても値が変わらないことを示せ。
+\end{exercise}
+\begin{proof}[解答]
+原始ベクトルは各素数で非零に還元される。従って二つが同じ直線を張ることは $p\mid D$ と同値である。よって $R(u,v)=\log\rad(|D|)$。$A$ の逆行列は整数行列なので原始性は保たれ、$\det(Au,Av)=\det(A)D=D$ である。したがって和も各素数での判定も不変である。
+\end{proof}
+
+\section*{この章の参考文献}
+\begingroup\small
+\noindent M. Christandl, F. Gesmundo, V. Lysikov, V. Steffan,
+\href{https://arxiv.org/abs/2212.14095v2}{\textit{Partial Degeneration of Tensors}}, \S1.1、2頁。restriction と degeneration の比較。ここでは第2章の矢印を用いた。
+
+\smallskip\noindent M. Brion,
+\href{https://arxiv.org/abs/math/0410240v1}{\textit{Lectures on the geometry of flag varieties}}, \S1.2、特に Proposition 1.2.1、Definition 1.2.2、Examples 1.2.3。複素数体上の旗と Bruhat order。
+
+\smallskip\noindent J. S. Milne,
+\href{https://www.jmilne.org/math/CourseNotes/RG.pdf}{\textit{Reductive Groups}}, v2.00、19.11、19.22--19.28。root groups と Bruhat decomposition。外積による判定と整数の計算は本書の補足である。
+\par\endgroup
+
+\bookspacing{1.15}
+\chapterfree{三巻の対応表}\label{volmap}
+\noindent 各欄は「節番号 / 本文の開始頁」を示す。数字の章は第1巻、A--D は第2巻、E--I は第3巻に収めた。同じ巻の参照先にはリンクがある。
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.29}
+\begin{tabular}{@{}p{21mm}p{21mm}p{91mm}@{}}
+\toprule
+第1巻 & 第3巻 & 確かめること\\\midrule
+4.1\,/\,19 & \hyperref[s:F.1]{F.1}\,/\,\pageref{s:F.1} & 素数で割れる回数を絶対値に換算する。\\
+4.1\,/\,19 & \hyperref[s:F.5]{F.5}\,/\,\pageref{s:F.5} & 数体の product formula を行列式から導く。\\
+4.1\,/\,19 & \hyperref[s:E.5]{E.5}\,/\,\pageref{s:E.5} & 各 place で選び直すと積が変わる例を計算する。\\
+7.1\,/\,51 & \hyperref[s:E.6]{E.6}\,/\,\pageref{s:E.6} & 数の積公式から tensor の比較へ進む。\\
+5.1\,/\,25 & \hyperref[s:G.2]{G.2}\,/\,\pageref{s:G.2} & 重みの下限で filtration を作る。\\
+5.3\,/\,29 & \hyperref[s:G.5]{G.5}\,/\,\pageref{s:G.5} & 次数制限を満たす単項式を数える。\\
+5.1\,/\,25 & \hyperref[s:H.1]{H.1}\,/\,\pageref{s:H.1} & 関数を一点のまわりで展開して jet を取る。\\
+5.1\,/\,25 & \hyperref[s:H.4]{H.4}\,/\,\pageref{s:H.4} & Witt addition による一次の係数の変化を追う。\\
+5.6\,/\,35 & \hyperref[s:H.5]{H.5}\,/\,\pageref{s:H.5} & 二種類の増分を別々に切り詰める。\\
+2.2\,/\,8 & \hyperref[s:I.1]{I.1}\,/\,\pageref{s:I.1} & 軌道とその閉包を使って degeneration を見る。\\
+1.3\,/\,3 & \hyperref[s:I.7]{I.7}\,/\,\pageref{s:I.7} & 射影直線の三点への還元から radical を求める。\\
+\bottomrule
+\end{tabular}\endgroup\end{center}
+
+\section*{第2巻に進むとき}
+\noindent G.5 の計数は第2巻A.3（3頁）で消滅条件を数えるときに使う。H.4 の平行移動は第2巻B.3（14頁）で双対側から読み直し、C.3（20頁）で packet の中心を動かす計算につながる。
+
+\section*{旗多様体だけを読むとき}
+\noindent \hyperref[s:I.3]{I.3}（\pageref{s:I.3}頁）の三次行列で置換を求め、\hyperref[s:I.5]{I.5}（\pageref{s:I.5}頁）で連結簡約群の $G/B$ に移る。Bruhat 分解を標準的な構造定理として使い、どの cell に属するかを極限から判定する。\hyperref[s:I.6]{I.6} では旗を一つの tensor に記録する。
+
+\paragraph{原典と補足}
+\newcommand{\paperlink}[2]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/#1/paper.pdf}{#2}}
+[ABC] OpenAI, \paperlink{The-abc-conjecture-December-11-2026}{\textit{The abc conjecture}}（2026年12月11日版）の \S2.1、9頁が jet through weight $D$ の定義である。E--I は解説のために加えた章で、各章に出典を示した。I の応用は [ABC] の証明から独立している。
+\end{document}

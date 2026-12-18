@@ -1,0 +1,2510 @@
+% !TeX program = xelatex
+% 2026-12-17 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第4巻　算術テンソル幾何とリーマン予想　v01},pdfsubject={素数の分布とテンソルの二つの評価},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第4巻\quad 算術テンソル幾何とリーマン予想}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+
+\newcommand{\orig}[1]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,04};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,47){第4巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{26.3}{34}\selectfont]at(18,69){算術テンソル幾何とリーマン予想};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,90){素数の分布からテンソルの二つの評価へ};
+\fill[tealbook,opacity=.25](52,112) rectangle(130,191);
+\foreach \u in {52,130}{\draw[rulegray,thin,opacity=.6](\u,112)--(\u,191);}
+\foreach \r in {15,20,25,30,35}{
+ \draw[rulegray,opacity=.28,thin](52,{227-3.2*\r})--(130,{227-3.2*\r});
+ \node[white!76!ink,left=2mm,font=\sffamily\footnotesize] at (52,{227-3.2*\r}){\r};}
+\draw[sea,very thick] (91,112)--(91,191);
+\foreach \r in {14.1347,21.0220,25.0109,30.4249,32.9351}{
+ \draw[sun,densely dotted,opacity=.6](91,{227-3.2*\r})--(134,{227-3.2*\r});
+ \fill[sun](91,{227-3.2*\r})circle(1.15mm);
+ \node[anchor=west,text=sun,font=\sffamily\footnotesize] at (135,{227-3.2*\r}){\r};}
+\node[white!80!ink,above] at (45,111){$\Im s$};
+\node[sea,above] at (91,111){$\Re s=1/2$};
+\draw[white!55!ink](52,191)--(130,191);
+\foreach \u/\v in {52/0,91/{1/2},130/1}{\node[white,below=1mm]at(\u,191){$\v$};}
+\node[white!80!ink] at (142,196){$\Re s$};
+\node[white,font=\large] at(91,214){$\displaystyle \zeta(s)=0,\quad 0<\Re s<1\quad\Longrightarrow\quad\Re s=\tfrac12$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+表紙の五つの点は、Riemann zeta function の零点を数値的に求め、虚部の小さい順に正の側に描いたものだ。どれも実部が $1/2$ に見える。では、帯 $0<\Re s<1$ の中にこの縦線から外れた零点が一つでもあれば、どこでそれに気づけるだろうか。
+
+最初に調べるのは素数である。ある範囲に入る素数を重み付きで数える。範囲の端を少し動かしても、予想した主項を超え続ける。仮定した零点は、このような範囲をいくらでも大きな尺度で生む。その超過はとても小さい。第1章の行列式を使うだけでは、誤差の中に埋もれてしまう。
+
+そこで登場するのが tensor である。第1巻では、離れた点が同じ番号を共有するための費用を測った。本巻では、番号の一部しか伝わっていない状況で、あと何桁読み取れるかを測る。ある素数で余分な桁が見えるように設計すると、ほかの多くの素数で合同式を同時に満たす必要が生じる。この二つの要求を一つの量 $e(T)$ にまとめるのが第4章の目的である。
+
+\section*{本巻の範囲}
+\noindent 原典 [ERH] は OpenAI, \orig{\textit{The extended Riemann hypothesis for Dedekind zeta functions}}（2026年12月11日版、145頁）。本巻はこの研究原稿の論証を読み解くための日本語の教科書である。英語の専門用語は原典の表記に従った。章番号と定理番号は本巻独自のもので、原典の番号には [ERH] を添える。
+
+小さな例と演習、説明のための図は本巻の補足である。第5・6章では技術的な結果を引用し、どの仮定からどの評価を得るかを示す。引用したすべての補題の完全な導出は原典に委ねる。最後の矛盾は第7章で証明する。
+
+\paragraph{前提}
+線形代数、群・環・体、複素解析の留数までを想定する。一般の数体に関する箇所では素イデアル分解と局所体を使う。初読では $K=\Q$、$d=1$、$\alpha=q$、$h=\id$ と置いて進めてよい。
+\par\medskip
+{\footnotesize\color{slate}表紙では mpmath の \texttt{zetazero} を35桁精度で用い、虚部を小数第4位まで示した。これは有限個の数値例である。}
+\chapterfree{同じ量をどこで比べるか}\label{map:logic}
+\noindent 各章名は本文へのリンクである。下図の分岐で、解析から来た不等式を一度脇に置く。右側の構成には、素数を数える区間の形だけを渡す。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+b/.style={draw=tealbook!48,fill=mist,rounded corners=2pt,text width=54mm,align=center,font=\small\sffamily,text=ink,inner sep=5pt},
+c/.style={b,fill=sand,draw=coral!55},
+w/.style={b,text width=99mm,fill=paperwhite,draw=slate!45},
+a/.style={->,thick,slate}]
+\node[w] (h) at (0,0){$\zeta_K(\rho)=0$、$0<\Re\rho<1$、$\Re\rho\ne 1/2$ と仮定};
+\node[w] (p) at (0,-1.3){\hyperref[ch:2]{第2章}\quad regular data と素数和の超過を得る};
+\node[w] (t) at (0,-2.8){\hyperref[ch:3]{第3章}・\hyperref[ch:4]{第4章}\quad 同じ $H,J$ を固定し、比較する量 $e(T)$ を定義};
+\node[b] (u) at (-3.25,-4.8){\hyperref[ch:5]{第5章}\quad Arithmetic bound\\超過を使い、どの admissible\\family にも上界を課す};
+\node[c] (l) at (3.25,-4.8){\hyperref[ch:6]{第6章}\quad Geometric construction\\区間の形を使い、ある admissible\\family を作る};
+\node[b] (a) at (-3.25,-6.7){$\displaystyle\limsup e(T)\le0$};
+\node[c] (b) at (3.25,-6.7){$\displaystyle e(T)\ge c_q A-o(A)$};
+\node[w] (r) at (0,-8.15){\hyperref[ch:7]{第7章}\quad 右で作った族を左へ代入し、$A\to\infty$ とする};
+\node[w,fill=ink,text=white] (s) at (0,-9.45){同じ数列に二つの評価は成り立たない};
+\foreach \i/\j in {h/p,p/t,u/a,l/b,r/s}{\draw[a](\i)--(\j);}
+\foreach \i in {u,l}{\draw[a](t.south)--++(0,-.35)-|(\i.north);}
+\foreach \i in {a,b}{\draw[a](\i.south)--++(0,-.3)-|(r.north);}
+\end{tikzpicture}
+\end{center}
+\noindent\key{二つの読み方}\quad
+仕組みを先に知りたいときは、\hyperref[ch:1]{第1章}の行列式と\hyperref[c4:two]{第4章の二つの定理}を読んで\hyperref[ch:7]{第7章}に進む。証明を追うときは第2章の $m$ を書き留め、第4章で height と multiplicity の両方に同じ $m$ が現れることを確かめる。
+
+\notice{読み違えやすい点}{$c_q>0$ は固定した素数 $q$ に依存する。右辺の $A=\lfloor\sqrt{\log m}\rfloor$ は発散する。左辺の $o(1)$ は各族に沿った極限であり、すべての族に共通な速さを仮定する必要はない。}
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　零点は素数のどこに現れるか}\label{start}
+\noindent まず $K=\Q$ とする。$\Re s>1$ で
+\[
+ \zeta(s)=\sum_{n\ge1}n^{-s}
+          =\prod_p(1-p^{-s})^{-1}
+\]
+である。積は \key{Euler product} と呼ばれる。有限個の素数だけの積を等比級数で展開すると、素因数がその中にある整数 $n$ が一回ずつ出る。絶対収束によりすべての素数へ広げられる。ここで $s=\sigma+it$ と書けば、$n^{-s}=n^{-\sigma}e^{-it\log n}$。$t$ は整数の対数を測る周波数として現れる。
+
+\section*{収束する領域の外を見る}
+$\lfloor x\rfloor=\sum_{n\le x}1$ を積分に入れ、$\{x\}=x-\lfloor x\rfloor$ と書くと、
+\[
+ \zeta(s)=s\int_1^\infty \lfloor x\rfloor x^{-s-1}\,dx
+         =\frac{s}{s-1}-s\int_1^\infty\{x\}\,x^{-s-1}\,dx.
+\]
+初めの等号は $s\int_n^\infty x^{-s-1}dx=n^{-s}$ を足したもの。最後の積分は $0\le\{x\}<1$ により $\Re s>0$ の各コンパクト集合で一様絶対収束する。この式だけでも $0<\Re s<1$ での $\zeta(s)$ の意味が定まり、$s=1$ の留数が $1$ と分かる。
+
+\notice{Riemann hypothesis（RH）}{$0<\Re \rho<1$ かつ $\zeta(\rho)=0$ ならば $\Re \rho=1/2$ である。開いた帯を critical strip、中央の直線を critical line と呼ぶ。}
+\noindent 標準的な関数等式として、次の completed zeta function の対称性を用いる。
+\[
+ \Lambda_\zeta(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+ \Lambda_\zeta(1-s)=\Lambda_\zeta(s).
+\]
+帯の内部では付け加えた因子は正則で零点をもたない。従って $\rho$ が帯の内部の零点なら $1-\rho$ もそうである。実係数性から $\bar\rho$ も零点となる。よって RH を否定すれば、$\Re\rho>1/2$ の側に零点を一つ選べる。
+
+\paragraph{数体への拡張}
+一般の数体 $K$ では、正整数を整数環の零でない整イデアルに置き換え、そのノルムで和をとると Dedekind zeta function $\zeta_K$ になる。すべての $K$ について同じ零点の主張をするのが \hyperref[c7:erh]{Extended Riemann hypothesis（ERH）} である。$K=\Q$ なら整イデアル $(n)$ のノルムは $n$（$n>0$）であり、RH に戻る。
+\clearpage
+\phantomsection\section*{一つの零点から振動を取り出す}\label{pro:osc}
+$\Lambda(n)=\log p$（$n=p^j,\ j\ge1$）、それ以外では $0$ と置く。$\Re s>1$ で Euler product の対数を微分すると
+\[
+ -\frac{\zeta'}{\zeta}(s)
+ =\sum_{p}\sum_{j\ge1}(\log p)p^{-js}
+ =\sum_{n\ge1}\Lambda(n)n^{-s}.
+\]
+素数冪は、微分前の $p^{-js}/j$ の $j$ と微分の $j$ が相殺して同じ係数になる。$\rho$ が位数 $r$ の零点ならば、局所的に $\zeta(s)=(s-\rho)^r g(s)$、$g(\rho)\ne0$。従って $-\zeta'/\zeta$ の留数は $-r$ である。
+
+\paragraph{本巻の補足}
+滑らかなコンパクト台をもつ $w:(0,\infty)\to\R$ の Mellin transform を $\widehat w(s)=\int_0^\infty w(u)u^{s-1}du$ とする。Mellin 反転を用いると、$c>1$ に対して
+\[
+ \sum_n\Lambda(n)w(n/X)=\frac{1}{2\pi i}\int_{\Re s=c}
+             -\frac{\zeta'}{\zeta}(s)\widehat w(s)X^s\,ds .
+\]
+$\widehat w$ は縦線上で急減少するので和と積分を交換できる。有限の長方形で積分路を左へずらすと、極 $1$ は $X\widehat w(1)$、零点 $\rho=\beta+i\gamma$ とその異なる共役は
+\[
+ -2r X^\beta\Re\big(\widehat w(\rho)e^{i\gamma\log X}\big)
+\]
+を寄与する。符号は $\log X$ に従って変わる。一つの項だけでは他の零点との打ち消しも、積分路に残る項の大きさも分からない。ここから一様な超過を得るのが第2章の問題である。
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\fill[mist](0,-.95)rectangle(4,.95);
+\draw[slate,->](-.4,0)--(4.54,0)node[right]{$\Re s$};
+\draw[slate](0,-1.13)--(0,1.13) (4,-1.13)--(4,1.13);
+\draw[tealbook,dashed](2,-1.13)--(2,1.13);
+\foreach \x in {1.1,2.9}{\foreach \y in {-.65,.65}{\fill[coral](\x,\y)circle(2pt);}}
+\node[coral,above]at(2.9,.65){$\rho$};
+\node[below]at(2,0){$\tfrac12$};
+\node[below left]at(0,0){$0$};\node[below right]at(4,0){$1$};
+\begin{scope}[shift={(6.75,0)}]
+\draw[slate,->](-.3,0)--(5.63,0)node[below]{$\log X$};
+\draw[slate,->](0,-1.06)--(0,1.17);
+\draw[coral,very thick,domain=0:5.16,samples=110]plot(\x,{-.82*cos(144*\x)});
+\end{scope}\end{tikzpicture}
+\captionof{figure}{左は仮定した零点の対称性。右は一組の寄与を振幅で割り、位相を選んだ模式図。表紙の数値例とは別の仮定である。}
+\end{minipage}\end{center}
+\bookspacing{1.21}
+\chapter{一つの行列式で素数を数える}\label{ch:1}
+素数 $p$ ごとに違う列操作を行っても、行列式は同じ整数に保てる。
+この自由を使うと、初等的な線形代数から
+\[
+                 \sum_{p\le M}\frac{\log p}{p}\le \log M+O(1)
+\]
+を導ける。本章では、この評価がどこから来て、どの精度で行き詰まるのかを調べる。
+
+\noindent\textbf{原典と範囲。} [ERH, \S1.2、1--6頁、\S\S2.1--2.2、7--8頁]。
+有限体上の曲線の議論を先にまとめる。図と数値例、丸め誤差の詳しい評価は本書の補足である。$\log$ は自然対数とする。
+
+\section{Stepanov's method で何を数えるか}\label{c1:step}
+$Q$ を素数冪とする。$\F_Q$ のどの元を代入しても零になる多項式を一つ書いてみよう。
+$B(X,Y)=Y-X$ に対して
+\[
+       B(t,t)=0,\qquad B(t,t^Q)=t^Q-t
+\]
+を比べる。左は恒等的に零であり、右は最高次係数が $1$ だから零多項式ではない。
+それでも各 $a\in\F_Q$ では $a^Q=a$ なので、二つの値は等しい。
+次数がちょうど $Q$ であることから、任意の正整数 $r$ について
+\[
+                  (t^Q-t)^r=\prod_{a\in\F_Q}(t-a)^r
+\]
+を得る。左辺の次数は $rQ$、右辺では各点が $r$ 回ずつ数えられる。
+
+\paragraph{曲線上の見積もり}
+この計算を [ERH, (1.1)、例1.3] の形に書こう。
+$\F_Q$ 上の滑らかで幾何学的に整な射影曲線 $\mathcal C$ に有理点 $P_\infty$ を一つ固定する。
+残る有理点の数を $N$ とし、それらすべてで少なくとも $r$ 次の零点をもつ非零有理関数 $f$ を取る。
+主因子の次数が零であることから
+\begin{equation}\label{c1:div}
+ rN\le\deg (f)_0=\deg(f)_\infty\le D
+\end{equation}
+となる。ここで $D$ は極の総次数の上界である。$\deg(f)_0$ では閉点ごとに消滅次数と剰余体の次数を掛けて足す。有理点の剰余体の次数は $1$ なので、それだけで左辺に達する。
+目標は $D/r$ を小さくすることだ。関数を単に冪乗すれば、零点と極の次数は同じ倍率で増えてしまう。
+
+\paragraph{整数への読み替え}
+整数 $n\ne 0$ を取り、$p$ での消滅次数を $v_p(n)$ と読む。各素数 $p\le M$ で $p^r\mid n$ なら
+\begin{equation}\label{c1:int}
+ r\sum_{p\le M}\log p
+ \le \sum_{p\ \text{素数}}v_p(n)\log p=\log|n|.
+\end{equation}
+中央の等式は素因数分解そのもので、絶対値を $|n|_p=p^{-v_p(n)}$ と書けば $\Q$ の \key{product formula} である。
+各 $p$ ごとに整数を選んでしまうと、右辺を一つにまとめられない。
+このため、全ての $p$ に同じ $n$ を使いながら、できるだけ大きな $v_p(n)$ を示したい。
+
+\section{Bombieri の二つの写像}\label{c1:bomb}
+\noindent [ERH, \S2.2、7--8頁] の議論を確かめる。
+曲線の道具を使わずに先を読みたい場合は、次の命題の証明を飛ばし、節末の射影直線の例から読める。
+
+\begin{prop}[{\rm [ERH, (2.2)]}]\label{c1:curve}
+上の曲線の種数を $g$ とする。$Q=r^2$ で、標数の冪 $r$ が $r>(g+1)^2$ を満たせば
+\[
+                  \#\mathcal C(\F_Q)\le Q+(2g+1)r.
+\]
+\end{prop}
+\begin{proof}
+有理点がなければ明らかなので $P_\infty$ を取る。$L_j=L(jP_\infty)$ は、$P_\infty$ での極の位数が高々 $j$、ほかでは正則な有理関数の空間である。
+\[
+       a=r-1,\qquad b=r+2g,\qquad U=\{u^r:u\in L_a\}
+\]
+と置く。$u\mapsto u^r$ は加法的で、定数の $r$ 乗写像は $\F_Q$ の自己同型である。従って $U$ は $\F_Q$ 上のベクトル空間で、$L_a$ の基底を $r$ 乗すると $U$ の基底が得られる。
+
+\paragraph{有理点で値が一致する}
+次の二つの $\F_Q$ 線形写像を考える。
+\[
+\begin{aligned}
+ \Psi:U\otimes_{\F_Q}L_b&\longrightarrow L_{ar+b},
+      & w\otimes v&\longmapsto wv,\\
+ \Phi:U\otimes_{\F_Q}L_b&\longrightarrow L_{ar+bQ},
+      & w\otimes v&\longmapsto wv^Q.
+\end{aligned}
+\]
+$\Phi$ の線形性には、定数に対して $Q$ 乗が恒等写像であることを使った。
+$P_\infty$ 以外の有理点 $P$ で $v(P)^Q=v(P)$ だから、$\Psi$ と $\Phi$ の出力は $P$ で一致する。
+ゆえに $\ker\Psi$ の元を $\Phi$ に通すと、対象の有理点すべてで消える。
+
+\paragraph{消えすぎない理由}
+$L_a,L_b$ の各々で、極の位数が相異なる基底を選ぶ。
+実際、$P_\infty$ の局所座標を $t$ とすれば、$L_j$ で $t^{-j}$ の係数を取る写像の核は $L_{j-1}$ で、係数は $\F_Q$ に属する。従って各段で次元は高々一つ増える。
+位数が $i,j$ の基底元 $u,v$ に対し、$\Phi(u^r\otimes v)$ の極の位数は
+\[
+                ri+Qj,\qquad 0\le ri\le r(r-1)<Q .
+\]
+$Q$ で割った余りが $ri$、商が $j$ である。異なる基底テンソルの像は極の位数が異なり、線形関係があれば最大の極の項が打ち消せない。これで $\Phi$ は単射となる。
+
+\paragraph{核に非零元がある理由}
+Riemann--Roch の定理から $d>2g-2$ なら $\dim L_d=d+1-g$ である。
+仮定から $a,b,ar+b=Q+2g$ はすべてこの範囲に入る。よって
+\[
+\begin{aligned}
+ \dim\ker\Psi
+ &\ge \dim L_a\dim L_b-\dim L_{ar+b}\\
+ &=(r-g)(r+g+1)-(Q+g+1)=r-(g+1)^2>0.
+\end{aligned}
+\]
+そこで $0\ne T=\sum_i u_i^r\otimes v_i\in\ker\Psi$ を一つ取る。
+
+\paragraph{すでに冪になっている}
+$\Phi$ の単射性と $Q=r^2$ より
+\[
+           0\ne f=\Phi(T)=\sum_i u_i^r v_i^Q
+                       =\left(\sum_i u_i v_i^r\right)^r .
+\]
+最後の等号は $r$ 乗の加法性による。従って、わかっていた各零点の位数は少なくとも $r$ である。
+極は $P_\infty$ に限られ、位数は $ar+bQ$ 以下であるから \eqref{c1:div} は
+\[
+       \#\mathcal C(\F_Q)\le 1+\frac{ar+bQ}{r}
+                    =1+a+br=Q+(2g+1)r
+\]
+を与える。
+\end{proof}
+
+\begin{example}[射影直線での照合]
+$g=0$、$Q=9$、$r=3$ とする。$a=2$、$b=3$ なので $T=t^3\otimes1-1\otimes t^3$ が取れる。
+$\Psi(T)=0$ だが、$\Phi(T)=t^3-t^{27}=(t-t^9)^3\ne0$ である。
+$\Phi$ で二つの項が消し合わない理由を、全基底について図にしてみよう。
+\end{example}
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \j in {0,1,2,3}{
+ \begin{scope}[shift={({\j*3.02},0)}]
+  \fill[mist,rounded corners=2pt](-.26,-.36)rectangle (2.42,.91);
+  \node[tealbook]at(1.08,.57){$j=\j$};
+  \foreach \i in {0,1,2}{
+   \pgfmathtruncatemacro{\z}{9*\j+3*\i}
+   \node[ink]at(.18+.9*\i,0){$\z$};}
+ \end{scope}}
+\draw[->,slate,thin](.18,-.57)--(1.98,-.57) node[midway,below]{$i=0,1,2$};
+\draw[->,coral,thick](1.08,1.03)--(1.08,1.32)--(4.10,1.32)--(4.10,1.03);
+\node[above,coral] at(2.59,1.32){$+9$};
+\end{tikzpicture}
+\captionof{figure}{射影直線での $\Phi(t^{3i}\otimes t^j)$ の極の位数。$i$ を動かすと $3$ ずつ、$j$ を動かすと $9$ ずつ変化する。どの二つも一致しない。}
+\end{minipage}\end{center}
+
+\section{One determinant for all primes}\label{c1:vand}
+[ERH, \S2.1、7頁] に戻る。
+各整数 $y$ と各素数 $p$ について $y^p-y\equiv0\pmod p$ である。
+この式をそのまま補助整数に使うと、$p$ を変えるたびに整数自体が変わってしまう。
+そこで $Y^p$ を含む多数の単項式を、まとめて一つの行列の列にする。
+
+\begin{prop}[{\rm [ERH, (2.1)]}]\label{c1:vdmbound}
+$H\ge M\ge 2$ を整数とし、$0\le y_0<\dots< y_M\le H$ を整数とする。
+$n=\det(y_i^j)_{0\le i,j\le M}$、$d=\binom{M+1}{2}$ と置く。ただし第 $0$ 列はすべて $1$ とする。このとき
+\begin{equation}\label{c1:det}
+   \sum_{p\le M}\left(\sum_{j=1}^M\left\lfloor\frac jp\right\rfloor\right)
+                     \log p
+            \le\log|n|\le d\log H .
+\end{equation}
+\end{prop}
+\begin{proof}
+まず Vandermonde determinant の公式
+\[
+                        n=\prod_{0\le i<j\le M}(y_j-y_i)
+\]
+を確認する。$y_M$ の多項式と見ると次数は高々 $M$ で、$y_0,\dots,y_{M-1}$ は行が重なるため零点になる。$y_M^M$ の係数は最後の行と列を除いた小行列式だから、帰納的に公式が従う。
+各因子は $1$ 以上 $H$ 以下で全部で $d$ 個ある。特に $n\ne0$ で右の評価を得る。
+
+次に素数 $p\le M$ を一つ固定しよう。各 $j=kp+s$、$0\le s<p$ に対して
+\[
+                 Y^j\quad\longmapsto\quad Y^s(Y^p-Y)^k
+\]
+と列を取り替える。右辺は最高次係数 $1$ の $j$ 次式で、残りはすべて低次の項である。従って変更後の行列はもとの行列に、対角成分がすべて $1$ の上三角行列を右から掛けたものになる。行列式は変わらない。
+
+一方、$Y=y_i$ と代入すると第 $j$ 列の全成分が $p^k$ で割れる。
+各列からこの因子をくくり出すことにより
+\[
+                    v_p(n)\ge\sum_{j=1}^{M}\left\lfloor j/p\right\rfloor
+\]
+を得る。この評価の左辺は、もとの $n$ の付値である。他の素数でも、もとの行列から出発して同様の評価が得られる。それらを \eqref{c1:int} の中央の和に使えばよい。
+\end{proof}
+
+\begin{example}[$M=H=4$、本書の補足]\label{c1:small}
+$y_i=i$ とする。差の積を右端の添字 $j$ ごとにまとめると
+\[
+       n=\prod_{j=1}^{4} j!=1\cdot 2\cdot 6\cdot 24=288=2^5\,3^2 .
+\]
+$p=2$ 用の列は $1,Y,Y^2-Y,Y(Y^2-Y),(Y^2-Y)^2$ である。実際の行列は
+\[
+     \begin{pmatrix}
+     1&0& 0& 0& 0\\
+     1&1& 0& 0& 0\\
+     1&2& 2& 4& 4\\
+     1&3& 6&18&36\\
+     1&4&12&48&144
+     \end{pmatrix}.
+\]
+右の三列から $2,2,4$ をくくれるので $2^4\mid n$ である。
+$p=3$ なら第 $3,4$ 列を $Y^3-Y,Y(Y^3-Y)$ として $3^2\mid n$ を得る。
+どちらの計算でも $n$ は同じなので $2^4 3^2=144$ が $288$ を割る。
+\end{example}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \p/\off/\tot in {2/0/4,3/6.25/2}{
+\begin{scope}[shift={(\off,0)}]
+ \draw[slate](-.46,0)--(4.46,0);
+ \node[ink]at(2,2.22){$p=\p$};
+ \foreach \j in {0,1,2,3,4}{
+   \node[slate]at(\j,-.34){$j=\j$};
+   \pgfmathtruncatemacro{\m}{int(\j/\p)}
+   \ifnum\m>0
+   \foreach \t in {1,...,\m}{
+    \filldraw[fill=mist,draw=tealbook,rounded corners=1pt](\j-.36,\t*.72-.69)rectangle(\j+.36,\t*.72-.04);
+    \node[tealbook]at(\j,\t*.72-.36){$\p$};}
+   \fi
+ }
+ \node[coral]at(2,-.94){$v_{\p}(n)\ge\tot$};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{例\ref{c1:small} の各列から取り出した因子。一つの枠が因子 $p$ 一つを表す。左は $v_2(n)$ のうち $4$ を検出し、右では $v_3(n)$ のすべてを捉える。}
+\end{minipage}\end{center}
+
+\section{Mertens の上界まで証明する}\label{c1:mertens}
+$d=1+\dots+M$ は、差の積として書いたときの行列式の全次数でもある。
+\eqref{c1:det} を $d$ で割ると、$\log p$ の係数
+\[
+       a_{M,p}=\frac1d\sum_{j=1}^M\left\lfloor\frac jp\right\rfloor
+       \qquad\text{は}\qquad
+       0\le\frac1p-a_{M,p}<\frac Md
+\]
+を満たす。これは $j/p$ の小数部分が $1$ 未満であることを $M$ 回足した結果だ。
+$p$ ごとの誤差は小さい。問題は、足す素数の個数が $M$ とともに増えることである。
+
+\begin{lemma}[Chebyshev の評価、本書の補足]\label{c1:cheb}
+$M\ge2$ で $\vartheta(M)=\sum_{p\le M}\log p\le 4M\log 2$。
+\end{lemma}
+\begin{proof}
+任意の整数 $h\ge1$ を取る。$h<p\le 2h$ にある素数は $(2h)!$ を割り、$h!$ を割らない。ゆえにそれらの積は $\binom{2h}{h}$ を割る。二項定理から
+\[
+      \vartheta(2h)-\vartheta(h)\le\log\binom{2h}{h}\le 2h\log 2 .
+\]
+$2^{k-1}<M\le 2^k$ として、$h=1,2,\dots,2^{k-1}$ のうち $2$ の冪だけで上式を足すと
+\[
+        \vartheta(M)\le\vartheta(2^k)
+               \le(2^{k+1}-2)\log 2<4M\log 2 .
+\]
+\end{proof}
+
+\begin{prop}[Mertens の上界、{\rm [ERH, 3頁]}]
+任意の整数 $M\ge2$ について
+\[
+                   \sum_{p\le M}\frac{\log p}{p}\le\log M+8\log 2 .
+\]
+\end{prop}
+\begin{proof}
+$y_i=i$、$H=M$ として \eqref{c1:det} と補題\ref{c1:cheb} を順に使う。
+\[
+\begin{aligned}
+ \sum_{p\le M}\frac{\log p}{p}
+ &\le \sum_{p\le M}a_{M,p}\log p+\frac Md\vartheta(M)\\
+ &\le \log M+\frac{2}{M+1}\,4M\log 2
+ <\log M+8\log 2 .
+\end{aligned}
+\]
+\end{proof}
+これで章頭の評価が得られた。$8\log 2$ はここで取った粗い定数である。
+なお、二つの異なる $M$ に対する上界を引き算しても、区間内の和の上界にはならない。引く側には下界が必要になる。
+
+\section{Multiplicity と rank を同時に増やす}\label{c1:rank}
+固定した素数 $q$ に対し、$x$ を大きくして区間 $(x,qx]$ を考える。
+素数定理を $\vartheta(t)=t+o(t)$ の形で引用する。
+部分和分によって [ERH, (1.6)、3頁] の式
+\begin{equation}\label{c1:pnt}
+ \sum_{x<p\le qx}\frac{\log p}{p}
+ =\frac{\vartheta(qx)}{qx}-\frac{\vartheta(x)}x
+  +\int_x^{qx}\frac{\vartheta(t)}{t^2}\,dt
+ =\log q+o(1)
+\end{equation}
+が従う。実際、最初の二項は打ち消し合って $o(1)$ になる。積分の誤差は
+$\sup_{t\ge x}|\vartheta(t)/t-1|\log q$ 以下なので、これも $0$ に近づく。
+
+\paragraph{どれほどの精度が要るか}
+$M\ge qx$、$q^m>M$ として $H=q^m$ を取る。
+\eqref{c1:det} を $d$ で割ってこの区間の項だけを残すと、左辺は \eqref{c1:pnt} 以下だが、右辺は $m\log q$ まで増える。
+ここで [ERH, (1.7)--(1.10)、4頁] の思考実験を行う。仮に \eqref{c1:pnt} の左辺が $\log q+\eps$、$\eps>0$ だとしよう。
+$H$ を $q^{m+A}$ に拡げる代わりに、素数の側で正規化後にも $m$ 倍の寄与を得られるなら
+\[
+       m(\log q+\eps)\le(m+A)\log q
+              \quad\Longrightarrow\quad m\eps\le A\log q .
+\]
+従って $m\eps>A\log q$ となるように選べれば矛盾する。
+$n$ を $n^m$ に取り替えるだけでは全次数も $md$ になり、正規化すると倍率 $m$ が消える。
+
+\notice{ここは目標を表す計算}{直前の不等式は、行列式から証明できた評価ではない。実際の議論は複数の区間と重み $(p-1)/p^2$ を用いて素数の超過を捉え、tensor の評価に移す。どの区間をどう選ぶかは第2章で扱う。}
+
+\paragraph{何を残せば非自明なのか}
+[ERH, (1.11)、4頁] に従い、$A=1$ とし $y=q^m v$、$0\le v<q$ とする。
+$y$ の $q^m$ を法とする最小非負剰余は常に $0$ である。
+$v=0,1$ の二行の最初の二成分だけを見ると、剰余を使う場合と正確な整数を使う場合で
+\[
+   \underbrace{\begin{pmatrix}1&0\\1&0\end{pmatrix}}_{\text{rank }1}
+               \qquad
+   \underbrace{\begin{pmatrix}1&0\\1&q^m\end{pmatrix}}_{\text{rank }2}
+\]
+の差が出る。どちらも $\Q$ 上の行列である。
+左の行列に左右から行列を掛けても階数は増えない。
+右の階数の増加は、下 $m$ 桁からは得られない情報が確かにあることを示す。
+一方、右の行列式は $q^m$ なので、$p\ne q$ では付値が零である。
+
+\paragraph{補助の剰余を固定したあとで}
+[ERH, (1.13)--(1.14)、5頁] の工夫を試そう。
+$m$ を $q$ の冪とし、別の桁 $b\in\{0,\ldots,q-1\}$ を加える。
+\[
+       y=\underbrace{q^m(v-b^m)}_{w}+\underbrace{(qb)^m}_{z},
+       \qquad w\equiv q^m(v-b)\pmod{q^{m+1}} .
+\]
+$w$ の合同式は $b^m\equiv b\pmod q$ から従う。
+補助情報として $c=(v-b)\bmod q$ を教えられても、各 $v$ に対して $b$ がちょうど一つ選べる。
+したがって $c$ を固定したまま、依然として $q$ 通りの $y$ が得られる。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+ \foreach \i in {0,1,2}{
+  \foreach \j in {0,1,2}{
+   \pgfmathtruncatemacro{\cval}{mod(3+\i-\j,3)}
+   \ifnum\cval=1 \fill[mist] (\j,-\i)rectangle ++(1,-.8);\fi
+   \draw[rulegray](\j,-\i)rectangle ++(1,-.8);
+   \node[ink]at(\j+.5,-\i-.40){$\cval$};}
+  \node[slate]at(-.52,-\i-.4){$v=\i$};
+  \node[slate]at(\i+.5,.46){$b=\i$};
+ }
+ \foreach \v/\b/\y in {0/2/0,1/0/27,2/1/54}{
+  \draw[->,tealbook](3.2,-\v-.4)--(4.38,-\v-.4);
+  \node[anchor=west,ink]at(4.54,-\v-.4){$(v,b)=(\v,\b)$};
+  \node[anchor=west,coral]at(7.89,-\v-.4){$y=\y$};
+ }
+ \node[tealbook]at(6.07,.46){$c=1$ を固定};
+\end{tikzpicture}
+\captionof{figure}{本書の補足。$q=m=3$ とし、各欄に $c=(v-b)\bmod 3$ を記した。色の付いた三組では $w\bmod81$ がどれも $27$ でありながら、$y$ の値は三つとも異なる。}
+\end{minipage}\end{center}
+
+たとえば図の三つの $y$ に対する列 $1,Y,Y^2$ の行列式は $27\cdot54\cdot27\ne0$ で、階数は $1$ から $3$ に増える。
+もし $c$ とともに $b$ も知らせれば $v$ が定まり、この増加は失われる。
+
+残る課題は、$z=(qb)^m$ の各因子を素数 $p$ での評価に使うことである。
+$p$ が $qb$ を割るとは限らない。さらに積を展開して一部の項を除いた結果が $q$ の倍数になれば、$b^m$ をその結果で置き換えた $w$ の剰余が今度は $v$ を明かしてしまう。
+素数 $p$ での \key{multiplicity} と、補助素数 $q$ での \key{increase in rank} を両立させるために、後の章で添字の位置を指定した tensor を使う。
+
+\Needspace{9\baselineskip}
+\section{演習と解答}\label{c1:ex}
+\begin{exercise}[二つの写像]
+$\PP^1$ 上で $Q=r^2$、$r\ge2$ とする。命題\ref{c1:curve} の $\Psi$ について $t^{ri}\otimes t^j$、$0\le i\le r-1$、$0\le j\le r$ の像を調べ、核の次元を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+指数は $ri+j$ である。$i$ を固定して得る整数区間 $[ri,ri+r]$ は隣と端点でだけ重なり、和集合は $[0,r^2]$ の全整数になる。従って像の次元は $r^2+1$、核の次元は $r(r+1)-(r^2+1)=r-1$ である。実際、$0\le i\le r-2$ について $t^{ri}\otimes t^r-t^{r(i+1)}\otimes1$ が核の基底を与える。第一項はどれも異なり、第二項と一致しないので独立である。
+\end{proof}
+
+\begin{exercise}[見落とした因子]
+$y_i=i$ のとき命題\ref{c1:vdmbound} の左辺が検出しなかった $p$ の指数を床関数で表せ。例\ref{c1:small} の差はどこから来るか。
+\end{exercise}
+\begin{proof}[解答]
+$j!$ では $p$ の倍数から一つずつ、$p^2$ の倍数からさらに一つずつ、以下同様に数える。ゆえに
+\[
+      v_p(n)=\sum_{j=1}^M v_p(j!)
+             =\sum_{j=1}^M\sum_{h\ge1}\left\lfloor j/p^h\right\rfloor.
+\]
+$h\ge2$ の項が差である。$M=4$ では $j=4$、$p=2$、$h=2$ の一項だけが $1$ になる。
+\end{proof}
+
+\begin{exercise}[補助情報が明かす桁]
+$q=3$ で $b^m$ を $b^2$ に置き換えてみる。$v-b^2\equiv1\pmod3$ と固定したとき、$y=3^m v$ の異なる値はいくつ残るか。列 $1,Y,Y^2$ の階数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$b=0,1,2$ に対し $b^2\bmod3$ は $0,1,1$ で、$v=1,2$ だけが残る。従って行は二種類であり、最初の二列で二行が独立だから階数は $2$。合同条件を一つだけ与えても、冪写像の像が小さければ階数の増加は小さくなる。
+\end{proof}
+\bookspacing{1.21}
+\chapter{零点がもたらす素数の偏り}\label{ch:2}
+\noindent\key{原典と範囲}\quad [ERH, \S2.3、8--9頁、\S3、19--26頁] の解析を $K=\Q$ について追う。数値例、図と演習は本書の補足である。
+
+第1章の Mertens の上界では、定数程度の誤差を許した。ところが本章で見つけたいのは、$X$ が大きくなると零に近づいてもよい、ごくわずかな超過である。一つの区間で見つけるだけでも足りない。後で作る一つの tensor の異なる部分で、同じ集合を異なる倍率で使うからである。
+
+\section{同じ対数長でも素数の和は変わる}\label{c2:sum}
+[ERH, \S2.3、8--9頁] に従い、素数 $q$ を固定する。$p$ は和の中を動く素数、$s>0$ は倍率で、この章ではゼータ関数の変数と区別する。$0$ から離れた有界な可測集合 $E\subset\R_{>0}$ に対し
+\begin{equation}\label{c2:weighted}
+ |E|_{\log}=\int_E\frac{dv}{v},\qquad
+ S(X,s;E)=\sum_{sp/X\in E} d_p\log p,\qquad d_p=\frac{p-1}{p^2}.
+\end{equation}
+$E=(1,q]$ なら $(X/s,qX/s]$ の素数を数える。$d_p=1/p-1/p^2$ は後の局所計算が与える重みである。$1/p$ との差は後で見積もる。
+
+\paragraph{計算例（本書の補足）}
+$q=2,\ X=10,\ s=1$ とする。$(1,2]$ の右半分を対数目盛で切り出し、そこだけを $2$ 倍する。$|E|_{\log}=\log 2$ は同じでも、和は $\log 2=0.693147\ldots$ をまたぐ。
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=5.1cm,y=1cm,font=\small,>=Stealth]
+\foreach \x/\z in {0/1,.5/{\sqrt 2},1/2,1.5/{2\sqrt 2},2/4}{
+  \draw[rulegray,densely dotted](\x,-.15)--(\x,1.58);
+  \node[below] at (\x,-.17){$\z$};}
+\foreach \y/\k in {0/1,1.28/0}{
+  \draw[rulegray](-.06,\y)--(2.08,\y);
+  \node[left,ink] at (-.08,\y){$E_{\k}$};
+  \draw[tealbook,line width=3pt](0,\y)--(.5,\y);}
+\draw[coral,line width=3pt](.5,1.28)--(1,1.28);
+\draw[coral,line width=3pt](1.5,0)--(2,0);
+\draw[coral,->,thick](.75,1.16) to[out=-10,in=115] node[midway,above right]{$\times 2$} (1.75,.18);
+\foreach \p/\y in {11/1.28,13/1.28,17/1.28,19/1.28,11/0,13/0,29/0,31/0,37/0}{
+  \fill[ink] ({ln(\p/10)/ln(2)},\y)circle(1.85pt)node[above=1pt] {\scriptsize$\p$};}
+\end{tikzpicture}
+\captionof{figure}{横軸は $p/10$ を対数目盛で示した。各点の上に素数 $p$ を記した。緑の区間は固定し、橙の区間だけを移す。}
+\end{minipage}\end{center}
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+集合 & 該当する素数 $p$ & $S(10,1;E)$\\\midrule
+$E_0=(1,2]$ & $11,13,17,19$ & $0.683970$\\
+$E_1=(1,\sqrt2]\cup(2\sqrt2,4]$ & $11,13,29,31,37$ & $0.694565$\\
+\bottomrule
+\end{tabular}
+\end{center}
+この有限計算だけから零点の位置は分からない。次に必要な量と、その量を保つ倍率の範囲を指定する。
+
+\section{どれだけの超過がいつまで必要か}\label{c2:regular}
+\paragraph{一つの倍率では足りない理由}
+$s$ を先に一つ決めてよければ、標本点 $sp/X$ のうち好きなものを有限個集めて $E$ とすればよい。$|E|_{\log}=0$ でも和が正になる。先に $E$ を固定し、$s$ を連続して動かせば、このように点を拾うだけの方法は通用しない。
+
+\begin{theorem}[One interval of dilations、{\rm [ERH, 定理3.1、19頁]} の $\Q$ の場合]\label{c2:interval}
+実数 $b>0$ を固定する。$\zeta$ が $0<\Re z<1$ に $\Re z\ne1/2$ の零点をもつことと、次の条件は同値である。
+
+ある $0<\delta<10^{-3}$ と $\ell>0$ がある。$a=1/2-\delta,\ \xi=\delta/1000$ と置くと、ある列 $X\to\infty$ と正の実数 $m\asymp X^a$ に対し、各段階で可測集合 $E$ と区間 $I$ を $[m^{-\xi},m^\xi]$ 内に選んで
+\[
+ |E|_{\log}\le b,\qquad |I|_{\log}=\ell,\qquad
+ \inf_{s\in I} S(X,s;E)\ge b+m^{-1+\xi}
+\]
+とできる。ここで $m\asymp X^a$ は、比 $m/X^a$ が正の定数で上下から抑えられることを表す。
+\end{theorem}
+以下で使うのは零点から超過を作る向きである。この向きでは $m\asymp X^a$ を先に指定でき、十分大きいすべての $X$ が使える。さらに $b=\log q$ として、次の形で同時に選べることが重要である。
+
+\paragraph{Regular data（[ERH, 定義3.2、20頁] の $\Q$ の場合）}
+$m=q^u\asymp X^a,\ u\in\mathbb N$ とする。コンパクトな集合を
+\[
+ L^\circ\subset L\subset [m^{-\xi},m^\xi],
+ \qquad \mathcal H\subset[m^{-\xi},m^\xi]
+\]
+と取る。これらを \key{bands} と呼ぶ。$L^\circ$ は端を削った \key{trimmed core} で、開集合を表す記号ではない。条件は以下の通りである。
+\begin{itemize}
+\item 各集合は高々 $m^B$ 個の閉区間の和で、各区間の長さと隣り合う区間の隙間は $m^{-B}$ 以上。$B$ は固定し、接する区間は一つにまとめる。
+\item $\mathcal H$ の成分数は $\asymp\log m$。各成分と隣り合う成分の隙間の対数長は、いずれも正の定数で上下から抑えられる。
+\item $L$ は $q^\mathbb Z$ の乗法作用の \key{fundamental domain} で、端点の重複を許す。つまり $\log L$ が周期 $\log q$ の各剰余類の代表を一つずつ取る。従って $|L|_{\log}=\log q$。さらに
+\[
+ \operatorname{dist}(L^\circ,\R\setminus L)\ge m^{-B},
+ \qquad |L\setminus L^\circ|_{\log}\le m^{-3}.
+\]
+\end{itemize}
+
+\begin{lemma}[Prime excess、{\rm [ERH, 補題3.3、20頁]} の $\Q$ の場合]\label{c2:excess}
+RH が偽なら、ある $\delta$ に対して、どの固定素数 $q$ でも上の regular data を選べる。十分大きいすべての $X$ で
+\begin{equation}\label{c2:goal}
+ S(X,s;L^\circ)\ \ge\ \log q+m^{-1+\xi}\qquad (s\in\mathcal H)
+\end{equation}
+が成り立つ。$u=\lfloor a\log X/\log q\rfloor$ としてよい。
+\end{lemma}
+
+\paragraph{先に増幅を確かめる}
+$\lfloor t\rfloor>t-1$ より $X^a/q<m\le X^a$ である。$A=\lfloor\sqrt{\log m}\rfloor$ と置く。$q,\xi$ は固定されているので、\eqref{c2:goal} の両辺を $m$ 倍すると
+\[
+ mS(X,s;L^\circ)\ge m\log q+m^\xi>(m+A)\log q
+\]
+となる。最後の不等式は十分大きい $m$ で成り立つ。$m^\xi$ が $A\log q$ を追い越すからである。右辺は $q$ 進で $m+A$ 桁を用意するときの上限 $q^{m+A}$ の対数である。
+\notice{残る課題}{この段階では何も矛盾していない。左辺に現れる $m$ 倍の効果と、右辺の範囲に収まる桁の構成とを、一つの対象で比較できることが必要になる。}
+
+\section{Explicit formula で零点の寄与を読む}\label{c2:explicit}
+$T=\log X,\ t=T-\log s$ と置く。このとき $\log(sp/X)=\log p-t$ だから、倍率 $s$ を変える操作は対数軸上の平行移動になる。滑らかな重み $W$ を使い、素数だけでなく素数冪も含む和を考える。
+\[
+ B_W(t)=\sum_p\sum_{\nu\ge1}\frac{\log p}{p^\nu}
+ W(\nu\log p-t),\qquad \widehat W(z)=\int_\R W(v)e^{zv}\,dv.
+\]
+$W$ は滑らかなコンパクト台の関数、または有界区間の指示関数と Gaussian の畳み込みとする。$\widehat W$ の指数の符号に注意しよう。
+
+\paragraph{なぜ零点が現れるか}
+$\Re w>1$ で Euler 積の対数を微分し、各因子に等比級数を使うと
+\[
+ -\frac{\zeta'}{\zeta}(w)
+ =\sum_p\frac{(\log p)p^{-w}}{1-p^{-w}}
+ =\sum_p\sum_{\nu\ge1}(\log p)p^{-\nu w}.
+\]
+一方、$W(v)$ は $\widehat W(z)e^{-zv}$ を直線 $\Re z=1$ に沿って上向きに積分し、$2\pi i$ で割ると復元できる。これは $e^v W(v)$ に対する Fourier 反転である。従って
+\[
+ B_W(t)=\frac1{2\pi i}\int_{1-i\infty}^{1+i\infty}
+ \left(-\frac{\zeta'}{\zeta}(1+z)\right)\widehat W(z)e^{zt}\,dz .
+\]
+積分路を $\Re z=-3/2$ に移すと、$z=0$ の留数は $\widehat W(0)$ となる。$\zeta$ の位数 $m_\rho$ の零点 $\rho$ では
+$\zeta(w)=(w-\rho)^{m_\rho}u(w)$、$u(\rho)\ne0$ なので、$-\zeta'/\zeta$ の留数は $-m_\rho$ である。
+
+\begin{equation}\label{c2:formula}
+ B_W(t)=\widehat W(0)
+ -\sum_\rho m_\rho\,\widehat W(\rho-1)e^{(\rho-1)t}
+ +\mathcal R_W(t).
+\end{equation}
+開臨界帯内の相異なる零点ごとに一度だけ足す。積分路を動かすための評価と絶対収束、および次の剰余の評価は [ERH, 式(3.8)、22--23頁] を引用する。ある固定した $B_0$ があって
+\[
+ |\mathcal R_W(t)|\ll e^{-t}|\widehat W(-1)|+
+ e^{-3t/2}\int_\R(1+|v|)^{B_0}|\widehat W(-3/2+iv)|\,dv .
+\]
+$\rho=\beta+i\gamma$ の項には $e^{(\beta-1)t}$ が掛かる。$\beta>1/2$ なら $e^{-t/2}$ より遅く減るが、他の零点からの寄与が打ち消す可能性がある。ここで「実部が最大の零点を一つ選ぶ」とは言えない。実部の上限が達成される保証がないからである。
+
+\section{Gaussian smoothing で共役な二点を選ぶ}\label{c2:gauss}
+RH の否定と関数等式から、$\beta_*>1/2$ となる零点 $\rho_*=\beta_*+i\gamma_*$ が取れる。$10\delta<\beta_*-1/2$ を満たす $\delta$ を上の範囲で一つ決める。[ERH, 補題3.5、23--24頁] の工夫は、$T$ とともに分散を大きくすることにある。$b=\log q$ とし、
+\[
+ W=\mathbf1_{[0,b]}*\mathcal N(0,cT),\qquad
+ \widehat W(z)=\left(\int_0^b e^{zv}\,dv\right)e^{cT z^2/2}
+\]
+と置く。$\widehat W(0)=b$ は保たれる。$\Re(\rho-1)<0$ なので $|e^{b(\rho-1)}|<1$ となり、括弧内の積分は $z=\rho-1$ で消えない。
+
+\paragraph{虚部の大きい零点の減衰}
+$w=t/T$ と置いて零点ごとの項の絶対値を取る。$\Re((\rho-1)^2)=(1-\beta)^2-\gamma^2$ だから、$T$ に依存する部分は $e^{Tf_\rho(w)}$ であり、
+\[
+ f_\rho(w)=(\beta-1)w+\frac c2\big((1-\beta)^2-\gamma^2\big).
+\]
+$c>0$ を十分小さく取り、次の三条件を課す。
+\[
+ c<1/100,\qquad f_{\rho_*}(1)>-1/2+9\delta,\qquad
+ \frac{\xi^2a^2}{18c}>3.
+\]
+最後の条件は後で Gaussian の裾を切るために使う。さらに $f_\rho(1)$ は $c$ の一次式なので、相異なる二点で同じ式になるのは共役の場合だけである。従って高々可算な個数の $c$ を避ければ共役以外の同点は消える。
+
+$|w-1|<1/100$ では $|\gamma|$ が十分大きいと $f_\rho(w)\le-c\gamma^2/4$。よって最大値を競う零点は有限個に絞られる。$\zeta$ は $0<x<1$ に実零点をもたない。実際、交代級数
+\[
+ (1-2^{1-x})\zeta(x)=\sum_{n\ge1}(-1)^{n-1}n^{-x}
+\]
+は隣り合う二項を組にすると正である。従って最大値を取るのは共役な二点である。
+
+\paragraph{ある倍率の範囲全体で正にする}
+連続性から、ある $\epsilon>0$ があって $|w-1|\le\epsilon$ で同じ対 $\rho_0,\overline{\rho_0}$ が他の零点と一定の差を保って最大となり、$f_{\rho_0}(w)\ge-1/2+8\delta$ となる。高い零点については上の二次の減衰と零点数の多項式上界を使えるため、残る和も主要な対の振幅に比べて指数的に小さい。式\eqref{c2:formula}の剰余も $O(e^{-0.9T})$ である。$\gamma_0=\Im\rho_0>0$ とすると、主要な対の和は
+\[
+ A_0 e^{Tf_{\rho_0}(w)}
+ \cos(\theta_T-\gamma_0\log s)
+\]
+となる。$A_0>0$ は定数で、負の留数の符号も位相 $\theta_T$ に含めた。$|\log s|\le\min(\xi\log m,\epsilon T)$ で余弦が $1/2$ 以上となる区間のうち、窓の中に丸ごと入るものだけを取る。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.73cm,y=1.15cm,>=Stealth,font=\small]
+\foreach \j in {-1,0,1}{
+ \fill[mist] ({(2*\j-1/3)*pi},-1.16)rectangle({(2*\j+1/3)*pi},1.12);
+ \draw[tealbook,very thick] ({(2*\j-1/3)*pi},-1.18)--({(2*\j+1/3)*pi},-1.18);}
+\draw[slate,->](-8.25,0)--(8.4,0)node[right]{$u$};
+\draw[coral,thick,densely dashed](-8.1,.5)--(8.1,.5)node[right]{$1/2$};
+\draw[ink,thick]plot[domain=-8.1:8.1,samples=160](\x,{cos(\x r)});
+\foreach \j/\lab in {-1/{-2\pi},0/0,1/{2\pi}}{
+ \node[below] at ({2*\j*pi},-1.20){$\lab$};}
+\end{tikzpicture}
+\captionof{figure}{位相 $u=\gamma_0\log s-\theta_T$ に対する $\cos u$。下の緑の区間を $\log s$ の座標に戻すと、各対数長は $2\pi/(3\gamma_0)$、隙間はその二倍になる。}
+\end{minipage}\end{center}
+こうして得た $\log s$ の集合を指数写像で戻したものが $\mathcal H$ である。窓の長さが $\asymp\log m$、周期が固定なので、成分数は $\asymp\log m$ になる。
+
+\paragraph{素数冪から素数へ}
+Gaussian を $[-R,R]$、$R=(\xi/3)\log m$ に制限し、全質量を再び $1$ にしてから同じ指示関数と畳み込む。得られた重みを $W_0$ と書く。$R^2/(2cT)=(\xi^2a^2/(18c)+o(1))T$ なので、裾を切ることによる素数冪和の誤差は $O(e^{-T})$ である。ここでは [ERH, 24頁] の裾の評価を用いた。$W_0$ は一様な Lipschitz 定数をもち、台は十分大きい $X$ で $[-(\xi/2)\log m,(\xi/2)\log m]$ に入る。
+
+寄与する素数冪は $Xm^{-2\xi}\le p^\nu\le Xm^{2\xi}$ に限られる。$[Y,eY]$ 内の $\nu\ge2$ の素数冪は、底が高々 $\sqrt{eY}$、指数の選び方が $O(\log Y)$ 通りなので、高々 $O(\sqrt Y\log Y)$ 個。一区間での寄与は $O(Y^{-1/2}\log^2 Y)$ となる。$Y=Xm^{-2\xi}$ から $e$ 倍ずつ区切り、さらに $1/p$ を $d_p$ に替えると、誤差はそれぞれ
+\[
+ O(X^{-1/2}m^\xi\log^2 X),\qquad O(X^{-1}m^{2\xi}\log X).
+\]
+後者は $\sum_{n\ge Xm^{-2\xi}}(\log n)/n^2$ で抑えた。どちらも $E_X=X^{-1/2+7\delta}$ に比べて小さい。主要項の超過は $\gg X^{-1/2+8\delta}$ だったので、全 $s\in\mathcal H$ に対し
+\begin{equation}\label{c2:smooth}
+ \sum_p d_p\log p\, W_0\big(\log(sp/X)\big)\ge b+E_X
+\end{equation}
+を得る。これが \key{Weighted excess} である。
+
+\section{一つの集合をすべての倍率に使う}\label{c2:round}
+式\eqref{c2:smooth}の $W_0$ は実数値の重みであり、\eqref{c2:goal}で必要なのは集合の指示関数である。この差を埋めるのが [ERH, \S3.4、24--25頁] の確率的な議論である。
+
+\paragraph{重みを確率にする}
+区間 $[0,b]$ を $b$ の整数倍だけ平行移動すると、端点を除いて実直線を一度ずつ覆う。畳み込んだ密度は一点に質量をもたないので、端点での重複も積分すれば消える。従って
+\[
+ \sum_{k\in\Z}W_0(v+kb)=1 \qquad(v\in\R).
+\]
+円周 $\R/b\Z$ を長さ $\lambda=b/\lceil bm^8\rceil\asymp m^{-8}$ の区間に切り、各切断点を独立に $[-\lambda/10,\lambda/10]$ だけ一様にずらす。できた各区間の中点の持ち上げを $v$ とする。切断点を固定したもとで、区間ごとに独立に、確率 $W_0(v+kb)$ で中点が $v+kb$ になる持ち上げを一つ選ぶ。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.07cm,y=.88cm,font=\small,>=Stealth]
+\foreach \r/\kk in {0/{-1},1/0,2/1}{
+ \node[left,slate]at (-.18,\r){$k=\kk$};
+ \draw[rulegray](0,\r)--(8,\r);
+ \foreach \x in {0,.95,2.05,3,3.95,5.07,5.99,7.07,8}{\draw[rulegray](\x,\r-.11)--(\x,\r+.11);}}
+\foreach \l/\r/\k in {0/.95/2,.95/2.05/1,2.05/3/1,3/3.95/0,3.95/5.07/1,5.07/5.99/2,5.99/7.07/0,7.07/8/1}{
+ \draw[coral,line width=3.4pt](\l,\k)--(\r,\k);
+ \draw[tealbook,line width=3.4pt](\l+.075,\k)--(\r-.075,\k);}
+\draw[->,slate](-.08,-.55)--(8.42,-.55);
+\node[below] at (0,-.55){$0$};\node[below]at(8,-.55){$b$};
+\node[below] at(4,-.55){$v\bmod b$};
+\end{tikzpicture}
+\captionof{figure}{持ち上げを三段で描いた模式図。各区間で一段だけを使う。両端の橙の部分を削り、緑の部分を残す。実際の段数は三に限られない。}
+\end{minipage}\end{center}
+
+持ち上げた閉区間の和を $\log L$ とする。各区間の両端を $m^{-12}$ ずつ削った後の和が $\log L^\circ$ である。失う長さは $O_b(m^8m^{-12})=O_b(m^{-4})$。切断点をずらしても区間長は $0.8\lambda$ 以上である。削る前の正の隙間は少なくとも一区間分、削った後の隙間は少なくとも $2m^{-12}$ となる。指数写像で元に戻しても、長さの下界は高々 $m^\xi$ 倍の損で済む。これで regular data の幾何的な条件がそろう。
+
+\paragraph{二倍削ってから集中を使う}
+まず $s\in\mathcal H$ を固定し、両端を $2m^{-12}$ ずつ削った場合を考える。$v_p=\log(sp/X)$ が残る確率は $W_0(v_p)+O(m^{-4})$ である。実際、その射影が切断点の $2m^{-12}$ 以内に入る確率は $O(m^{-12}/\lambda)$。そうでない場合、持ち上げた中点と $v_p$ との差は $2\lambda$ 以下なので Lipschitz 性を使える。
+
+素数全部についての独立性は仮定できない。$\log p$ の範囲を長さ $b/2$ 以下の区間、合計 $M=O_b(\log m)$ 個に分ける。一つの区間内なら、円周への射影で距離は変わらず、相異なる素数について
+\[
+ |\log p-\log p'|\ge(Xm^{2\xi})^{-1}\gg m^{-1/a-2\xi}.
+\]
+$1/a+2\xi<8$ なので、これは網の刻み $\lambda$ より十分大きい。各事象は射影点の近くの数個の切断点と、持ち上げを決める独立な乱数だけで決まる。従って同じグループ内では、使う乱数が重ならず独立である。
+
+$w_p=d_p\log p$、$D=m^{-1+\xi}$ と置く。該当範囲で全整数の和と比較すれば
+\[
+ \sum_p w_p=O(\log^2 m),\qquad
+ \sum_p w_p^2\le(\max_p w_p)\sum_p w_p
+ =O\left(\frac{m^{2\xi}\log^3m}{X}\right).
+\]
+従って二倍削った和の期待値は \eqref{c2:smooth} の左辺と $O(m^{-4}\log^2 m)$ しか違わない。和が期待値より $D$ を超えて下がるなら、あるグループで $D/M$ を超えて下がる。各項は $[0,w_p]$ に入るので、グループごとに Hoeffding の不等式を適用し、確率の劣加法性を使うと、失敗確率はある $c_1>0$ により
+\[
+ M\exp\left(-\frac{2D^2}{M^2\sum_p w_p^2}\right)
+ \le M\exp\left(-c_1\frac{X}{m^2\log^5m}\right)
+\]
+で抑えられる。$X/m^2\asymp X^{2\delta}$ がここで効く。
+
+\paragraph{有限個から連続無限個へ}
+$\log\mathcal H$ に刻み $m^{-13}$ 以下の有限網を置く。点数は $O(m^{13}\log m)$ であり、上の失敗確率を点数倍しても零に収束する。異なる倍率間の独立性は要らない。さらに
+\[
+ \frac{D}{E_X}\ll X^{-6\delta+a\xi}\longrightarrow0.
+\]
+従って、すべての網点で二倍削った和が $b+D$ 以上となる一つの選択が存在する。$\log s$ を $m^{-13}$ だけ動かしても、すでに数えた点は一倍だけ削った区間内に残る。他の点の重みは非負である。これで \eqref{c2:goal} が全倍率で成り立つ。一般の $b>0$ と実数 $m\asymp X^a$ でも同じ構成ができ、$\mathcal H$ の一成分の中に対数長一定の $I$ を取れば定理\ref{c2:interval}の順方向を得る。
+
+\paragraph{逆向きの要点}
+RH のもとでは $\rho$ の実部はすべて $1/2$ である。$\log I$ の中点を $u_0$ とし、$(-\ell/2,\ell/2)$ 内に台をもつ積分 $1$ の非負の滑らかな関数 $\eta$ を取る。$S(X,e^u;E)$ を $\eta(u-u_0)\,du$ で平均し、$v=u+\log p-\log X$ と置くと、平均は
+\[
+ \int_{\log E}\sum_p d_p\log p\,\eta(Y-\log p)\,dv,
+ \qquad Y=\log X+v-u_0.
+\]
+$d_p$ を $1/p$ に替え、素数冪を加えても和は減らない。式\eqref{c2:formula}で $W(x)=\eta(-x),\ t=Y$ とすれば内側の和は上から $1+O_\ell(e^{-Y/2})$ で抑えられる。零点和から $e^{-Y/2}$ をくくり出すと、残りが絶対収束するためである。$Y\ge\log X-2\xi\log m$ と下限が平均以下であることから
+\[
+ \inf_{s\in I} S(X,s;E)\le |E|_{\log}(1+O_\ell(X^{-1/2}m^\xi)).
+\]
+誤差を $D$ で割れば $O_{b,\ell}(m/\sqrt X)=o(1)$ であり、所定の超過は起こらない。これは [ERH, \S3.5、26頁] の $\Q$ の場合である。
+
+\section{数体でどの素数を数えるか}\label{c2:galois}
+ここからは [ERH, \S\S3.1--3.3、19--24頁] の数体版の結果を引用し、重みの意味を補う。反例となる数体があれば、その正規閉包も反例となる [ERH, 命題3.4、21頁]。有限 Galois 拡大 $K/\Q$、$G=\operatorname{Gal}(K/\Q)$、$d=|G|$ としてよい。$q$ は $K$ で完全分解し、その上に単項素イデアル $(\alpha)$ をもつよう選ぶ。このような $q$ はいくらでも大きく取れる。$h\in G$ も固定する。
+
+不分岐な素数 $p$ の上の place $v$ に対し、$\operatorname{Frob}_v$ は $z\mapsto z^p$ を剰余体上で誘導する。従って $h(z)^p\equiv z\pmod v$ としたいとき、指定するのは $\operatorname{Frob}_v=h^{-1}$ である。$h^{-1}$ の共役類を $C$、$\operatorname{Frob}_p$ を $p$ の Frobenius の代表元とすると
+\[
+ \sum_{\substack{v\mid p\\\operatorname{Frob}_v=h^{-1}}}
+ \frac{[K_v:\Q_p]}d
+ =\frac{\mathbf1_C(\operatorname{Frob}_p)}{|C|}
+ =F_C(\operatorname{Frob}_p).
+\]
+実際、$\OO_K\to\overline{\F}_p$ という $d$ 個の環準同型のうち $v$ を誘導するものは $[K_v:\Q_p]$ 個。準同型を $g\in G$ と合成すると Frobenius は共役に移り、特定の一元に移す $g$ の割合は軌道・安定化群の公式で $1/|C|$ となる。Chebotarev の密度定理による $C$ の割合 $|C|/d$ を掛けると平均は $1/d$ である。
+
+\paragraph{符号の選択}
+数体では実零点が問題になり得る。帯の内部の実零点 $\rho$ に対し、$r_C=r_C(\rho)$ を
+\[
+ \sum_{p\ \text{不分岐}}\sum_{\nu\ge1}
+ F_C(\operatorname{Frob}_p^\nu)(\log p)p^{-\nu w}\qquad(\Re w>1)
+\]
+の有理型接続の $w=\rho$ での留数とする。原典で加えた有限個の分岐素数に対応する級数は $\Re w>0$ で正則なので、この留数には影響しない。[ERH, 式(3.6)--(3.7)、22頁] によれば、各類の留数は $\sum_C|C|r_C=0$ を満たし、単位元の類の留数は負である。従って正の留数をもつ類がある。二次拡大なら、分解する素数と惰性素数に対応する二つの寄与が逆符号となる。
+
+\paragraph{次に使う不等式}
+[ERH, 補題3.3、式(3.4)、20頁] は、ERH が偽なら上の条件を満たす $K,\delta$ があり、任意に大きい固定 $q$ に対し $h$ と regular data を選んで、十分大きいすべての $X$ について
+\begin{equation}\label{c2:general}
+ \sum_{\substack{p\ \text{不分岐}\\ sp/X\in L^\circ}}
+ d_p\log p\,F_C(\operatorname{Frob}_p)
+ \ \ge\ \frac{\log q}{d}+m^{-1+\xi}
+ \qquad(s\in\mathcal H)
+\end{equation}
+とできることを述べる。$K=\Q$ なら $d=1$ で式\eqref{c2:goal}に戻る。$\mathcal H$ や $L$ の形についての条件と、そこにある素数の多さについての条件を区別しよう。前者は tensor の構成にも使うが、後者を使うのは算術的な上界の側だけである。なお [ERH, 付録A、142--144頁] の短区間への応用は、主定理を得た後の帰結である。
+
+\Needspace{8\baselineskip}
+\section{演習と解答}
+\begin{exercise}[区間が動いても残る素数]
+第2章冒頭の $E_1$ について $1\le s\le1.04$ で $S(10,s;E_1)$ が変化しないことを示せ。$s=1.1$ ではどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+二つの区間は $(10/s,10\sqrt2/s]$ と $(20\sqrt2/s,40/s]$。最初の左端は $7$ と $11$ の間、右端は $13$ と $17$ の間を動き、次の左端は $23$ と $29$ の間、右端は $37$ と $41$ の間を動く。よって五つの素数はそのままである。$s=1.1$ では右端がそれぞれ約 $12.86,36.36$ となり、$13,37$ が抜け、$11,29,31$ が残る。
+\end{proof}
+
+\begin{exercise}[増幅と集中の両立]
+$m\asymp X^a$ で $a=1/2$ とすると、なぜ本章の確率評価からは有限網での同時成功が従わなくなるか。
+\end{exercise}
+\begin{proof}[解答]
+指数の絶対値 $c_1X/(m^2\log^5m)$ が零に近づく。よって指数関数の因子が $1$ に近づき、網点の個数を掛けたときに零へ行く保証はない。$a=1/2-\delta$ では $X^{2\delta}/\log^5m$ が $\log m$ より速く増える。この差で多項式個の点を扱える。
+\end{proof}
+
+\begin{exercise}[一元を指定する費用]
+$G=S_3$ で、$h$ を三巡回置換とする。$\sigma$ も三巡回置換のとき $g^{-1}\sigma g=h^{-1}$ を満たす $g$ は何個か。素数側の平均の重みも求めよ。
+\end{exercise}
+\begin{proof}[解答]
+三巡回置換は二つあり同じ共役類に属する。どちらへも同数の $g$ が移すので $6/2=3$ 個である。$F_C$ はこの類で $1/2$、ほかで零。密度 $2/6$ を掛けた平均は $1/6=1/d$ となる。
+\end{proof}
+\bookspacing{1.21}
+\chapter{素数ごとの合同を tensor で測る}\label{ch:3}
+行列の成分がすべて奇数でも、二行の差が偶数になることはある。そのとき、どの成分にも見えなかった $2$ の因子をどう数えるか。さらに、素数ごとに違う行基本変形をして見つけた因子を、どんな条件のもとで足し合わせてよいのか。
+
+[ERH, \S\S2.4--2.5、9--13頁、\S4、26--32頁] に沿って、まず行列でこの二問に答え、次に剰余体上で何を測るかを決める。図、一桁の数値例、行間の計算と演習は本書の補足である。この章から $H$ は標数零での \key{geometric tensor functional} を表す。整数の大きさは $\log|y|$ のように明示する。対数の底は $e$ とする。
+
+\section{もう一桁を読むと階数は増えるか}\label{c3:lab}
+有限集合 $I$ 上の関数 $y$ が値を取る有限集合を $Y$ とし、任意の体 $k$ 上で
+\[
+ M_y=\sum_{i\in I} e_i\otimes e_{y(i)}\in k^I\otimes k^Y
+\]
+を作ろう。行 $i$ では列 $y(i)$ にだけ $1$ がある。各非零列の台は互いに交わらないから、それらは一次独立である。従って $\operatorname{rank}M_y=|y(I)|$。行ごとに $c(i)$ も知りたければ列の名前を $(y(i),c(i))$ とすればよい。
+
+\paragraph{一桁の例（本書の補足）}
+[ERH, 式 (2.5)、10頁] で $q=3,\ m=1$ とする。$u,v,b$ は独立に $0,1,2$ を動き、$i=(u,v,b)$、$y=u+3v$ と置く。$y$ の下の桁 $u$ に、補助情報 $c$、さらに整数 $y$ を順に付け加える。列の種類数は次のように変わる。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+補助情報 & $u$ & $(u,c)$ & $(u,c,y)$\\
+\midrule
+$c=v$ & $3$ & $9$ & $9$\\
+$c=(v-b)\bmod 3$ & $3$ & $9$ & $27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+上の行では $y=u+3c$ である。下の行では $u=1,c=2$ と決めても、$(v,b)=(0,1),(1,2),(2,0)$ が残る。$y$ は $1,4,7$ のいずれにもなれる。どの $(u,c)$ でも同じことが起こるため、$y$ を知ることで対数階数は $\log 3$ だけ増える。
+
+\paragraph{置き場所を指定する}
+[ERH, 定義4.1、27頁] の \key{centered label tensor} は、同じ $i$ の情報を複数の点に分けて置く。
+\[
+ T=\sum_{i\in I}e_i\otimes\bigotimes_a e_{f_a(i)} .
+\]
+最初の添字を $O=(0,0)$ に置き、他の添字を平面の指定点に置く。$i$ の関数を \key{signal} と呼ぶ。ある点にある添字の値だけから signal が決まるとき、その点はその signal を持つ。多面体が持つとは、すべての頂点がそれぞれ持つことをいう。
+
+一般に各添字（leg）に点を指定したものが \key{placed tensor} である。同じ点の因子をまとめて一つの空間にし、点ごとに線形写像を施す操作が \key{tensor restriction} である。一点だけで作用する写像を \key{local map} と呼ぶ。これから使う「素数 $p$ で整」という条件は、写像の係数に関する別の条件である。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \x in {0,6.2}{
+ \fill[ink] (\x,1.21) circle (2pt) node[below=3pt]{$i$};
+ \draw[rulegray,densely dashed] (\x+.15,1.21)--(\x+2.85,1.21);}
+\draw[tealbook,rounded corners=3pt,fill=mist](2, .62)rectangle(4.55,1.8);
+\node[ink]at(3.275,1.21){$(w,z)$};
+\draw[tealbook,->,thick](3.28,.6)--(3.28,.04);
+\node[ink]at(3.28,-.25){$(w,z,w+z)$};
+\node[ink]at(2.2,2.42){同一点に置く};
+\draw[rulegray](5.37,-.5)--(5.37,2.68);
+\node[ink]at(8.95,2.42){異なる点に置く};
+\foreach \x/\sym/\fn in {8.7/w/f,10.94/z/g}{
+ \draw[coral,rounded corners=3pt,fill=sand](\x-.67,.62)rectangle(\x+.67,1.8);
+ \node[ink] at(\x,1.21){$\sym$};
+ \draw[coral,->,thick](\x,.6)--(\x,.04);
+ \node[ink]at(\x,-.25){$\fn(\sym)$};}
+\end{tikzpicture}
+\captionof{figure}{基底の添字に関数値を追加する場合。左は一つの写像で和を記録できる。右の二点では、それぞれの写像の入力が一方の値に限られる。}
+\end{minipage}\end{center}
+
+例えば $w,z$ が独立に $0,1$ を動くとき、二つが同一点にあれば
+$e_w\otimes e_z\mapsto e_w\otimes e_z\otimes e_{w+z}$ を基底上で定め、線形に延長できる。別の点にあるとき、$w=0$ を知るだけでは $w+z$ は決まらない。この観察が排除するのは、今の基底上の操作を一方の点で行う方法に限られる。一般の線形写像も許したうえで増分を保証するには、次節の評価が要る。
+
+\section{一つの値を共有する費用}\label{c3:width}
+$P=(\cos\theta,\sin\theta)$ を単位円上の方向とし、$d\mu=d\theta/2$ とする。平面の空でないコンパクト集合 $S$ に対し、[ERH, \S4.2、27--28頁] の \key{support function} と \key{width} は
+\[
+ h_S(P)=\max_{x\in S}x\cdot P,\qquad
+ W(S)=\int h_S(P)\,d\mu(P).
+\]
+この測度の全質量は $\pi$ である。向きの反転を対にすると、第1巻で用いた射影の長さによる表示が得られる。
+\[
+ W(S)=\frac12\int_0^\pi
+ \bigl(\max_{x\in S}x\cdot P-\min_{x\in S}x\cdot P\bigr)\,d\theta .
+\]
+従って $W$ は平行移動で変わらない。二点なら距離 $\ell$ に対し、$\ell|\cos\theta|$ を半周積分して半分にした $\ell$ が答えである。凸多角形の境界を一周して射影を追うと、最小値から最大値へ進み、また戻る。各辺の射影長の総和は射影幅の二倍だから、辺ごとに二点の場合を使えば、$W$ は凸包の半周長になる。
+
+\paragraph{二種類の評価の共通規則}
+ここでは $g$ を、幾何的な評価 $H,J$ または後述の有限素点での評価 $\mathcal P$ とする。非零 tensor には実数を、零には $-\infty$ を与え、積では $g(T\otimes U)=g(T)+g(U)$ となる。特に単位 $1$ の値は $0$。有限集合 $S$ の全点で添字を互いに素なブロックに分ける直和に対しては、$w=W(S)$ として
+\begin{equation}\label{c3:soft}
+ g\Bigl(\bigoplus\nolimits_{S,j}T_j\Bigr)
+ =\operatorname{soft}_{w}\bigl(g(T_j)\bigr)
+ =\begin{cases}
+ w\log\sum_j\exp(g(T_j)/w),& w>0,\\
+ \max_j g(T_j),&w=0.
+ \end{cases}
+\end{equation}
+各点でブロックを区別することが重要である。一点でだけ区別できる和には一般にこの等式を使えない。
+
+単位を $r$ 個直和した \key{shared label} の値は
+\[
+ D_S(r)=\sum_{j=1}^r\bigotimes_{x\in S}e_j,\qquad
+ g(D_S(r))=W(S)\log r .
+\]
+二点で共有する場合を \key{wire} と呼ぶ。
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\y/\yr/\width in {0/0/0/1,4.2/1.2/{1/2}/{(1+\sqrt2)/2},8.4/2.07846/{\sqrt3/2}/{3/2}}{
+ \begin{scope}[xshift=\x cm]
+ \fill[mist](0,0)--(2.4,0)--(1.2,\y)--cycle;
+ \draw[tealbook,thick](0,0)--(2.4,0)--(1.2,\y)--cycle;
+ \fill[ink](0,0)circle(2pt) (2.4,0)circle(2pt);
+ \fill[coral](1.2,\y)circle(2.3pt)node[above=3pt,text=ink]{$t=\yr$};
+ \node[below=4pt,ink]at(1.2,0){$W=\width$};
+ \end{scope}}
+\end{tikzpicture}
+\captionof{figure}{距離 $1$ の二点の中点から高さ $t$ の位置に三番目のコピーを置く。半周長は $\tfrac12+\sqrt{\tfrac14+t^2}$。同じ個数の添字でも配置によって値が変わる。}
+\end{minipage}\end{center}
+
+\paragraph{階数との対応（行間の補足）}
+$H,J$ はどの local map でも増加しない。従って可逆な基底変換なら逆向きの不等式も成り立つ。非零スカラー倍も値を変えない。二点に置いた階数 $r$ の行列は、行・列基本変形と零行・零列の出し入れで $I_r$ と相互に移れるので、距離 $\ell$ のとき値は $\ell\log r$ となる。
+
+\begin{lemma}[移動と和、{\rm [ERH, 式 (4.1)--(4.2)、28頁]}]\label{c3:move}
+非零 tensor $T$ の各 leg の次元を $r_i$ とする。二配置 $x,y$ について
+\[
+ |g(T;x)-g(T;y)|\le\sum_i |x_i-y_i|\log r_i .
+\]
+また、同じ空間の $M$ 個の tensor を足すとき、全配置点を含む有限集合 $S$ に対し
+\[
+ g\Big(\sum_j T_j\Big)\le\operatorname{soft}_{W(S)}\bigl(g(T_j)\bigr)
+ \le\max_j g(T_j)+W(S)\log M .
+\]
+\end{lemma}
+\begin{proof}
+一つの leg を $x_i$ から $y_i$ に移すには、両端に置いた $D_{\{x_i,y_i\}}(r_i)$ を掛け、$x_i$ で $e_a\otimes e_b\mapsto\delta_{ab}$ と縮約する。$y_i$ に元の leg が現れる。動かす leg ごとにこれを行い、逆向きにも同じ操作をする。和については、各点で直和の第 $j$ ブロックを共通の空間へ恒等写像で送る。どちらの操作も成分が $0,1$ だから、整数性の制限がある $\mathcal P$ にも使える。最後は指数和を最大項の $M$ 倍で抑えればよい。
+\end{proof}
+
+\section{同じ行列を二通りに測る}\label{c3:matrix}
+有限素点 $v\mid p$ の絶対値を $|p|_v=p^{-1}$ で正規化する。$\lambda>0$ に対し \key{tensor functional at $v$} は
+\[
+ \mathcal P(cT)=\mathcal P(T)+\lambda\log|c|_v\qquad(c\ne0)
+\]
+を満たし、$v$ で整な係数の local map で増加しない。従って値の保存を保証するには逆写像も $v$ で整であればよい。例えば行を $p$ 倍する操作は許されるが、$1/p$ 倍は許されない。
+
+\paragraph{成分の最大値では見えない合同}
+[ERH, \S2.5、11--12頁] の行列を二点間の距離 $1$ に置く。
+\[
+ U=\begin{pmatrix}1&1\\1&1+p\end{pmatrix}
+ \xrightarrow{R_2-R_1}\begin{pmatrix}1&1\\0&p\end{pmatrix}
+ \xrightarrow{C_2-C_1}\begin{pmatrix}1&0\\0&p\end{pmatrix}.
+\]
+この二操作と逆操作はどの有限素点でも整である。$H(U)=\log2$ だが、$\lambda=1$ なら式\eqref{c3:soft}で
+\[
+ \mathcal P(U)=\log\bigl(\exp(0)+\exp(\log|p|_v)\bigr)=\log(1+p^{-1}).
+\]
+素数 $p=3$ なら第1巻で見た対角行列に戻り、差は $\log(3/2)$ となる。元の四成分はどれも $3$ で割れないが、二行の差が $3$ で割れることを検出できた。
+
+\paragraph{点を重ねたとき}
+全 leg を同じ点に置き、$v$ での成分の絶対値の最大値を $F_v(T)$ とする。$T\ne0$ なら
+\[
+ H(T)=0,\qquad \mathcal P(T)=\lambda\log F_v(T).
+\]
+実際、最大の絶対値を持つ成分 $c$ を取り出す写像は整であり、$c$ から $T$ に戻る列ベクトル $T/c$ も整である。$H(c)=0$ と $\mathcal P(c)=\lambda\log|c|_v$ を使えばよい。行と列を別々の点に置いた先の例では、この列ベクトルを一つの local map として使えない。
+
+
+\section{素数ごとの見積もりを足す条件}\label{c3:comparison}
+数体 $F\subset\overline{\Q}$ の素点 $v$ が $\Q$ の素点 $v_0$ の上にあるとき
+\[
+ n_v=\frac{[F_v:\Q_{v_0}]}{[F:\Q]}
+\]
+とする。$F_v$ は完備化で、$F_v(T)$ は係数配列のノルムを表す。有限素点では先の最大値、無限素点では各素点を代表する一つの埋め込みで測った Euclidean norm とする。複素素点の重みには既に局所次数 $2$ が入っている。
+
+\begin{theorem}[Adelic comparison over all number fields、引用]\label{c3:pf}
+[ERH, 定理4.2、29頁] $\overline{\Q}$ 上の geometric tensor functional $H$ を次の条件を満たすように取れる。任意の数体 $F\subset\overline{\Q}$、任意の $\lambda>0$ と任意の有限素点 $v$ に対し、
+\begin{equation}\label{c3:upper}
+ \mathcal P(U)\le H(U)+\lambda\log F_v(U)
+ \qquad\text{すべての $F$ 上の非零 $U$}
+\end{equation}
+を満たす $(v,\lambda)$ での評価 $\mathcal P$ が存在する。これらの評価にわたる上限を $B_v(T)=\sup_{\mathcal P}\mathcal P(T)$ と置く。任意の $F$ 上の非零 $T$ に対して有限素点の和は収束し、
+\begin{equation}\label{c3:all}
+ \sum_{v\nmid\infty}n_v\bigl(H(T)-B_v(T)\bigr)
+ \le \lambda\sum_{v\mid\infty}n_v\log F_v(T).
+\end{equation}
+\end{theorem}
+
+\paragraph{なぜ上限を取るか}
+$T$ が整なら $F_v(T)\le1$ だから、左辺の各項は非負である。この項を下から抑えるには、$B_v(T)$ を上から抑えたい。従って一つの $\mathcal P$ を選んで小さくできても足りない。式\eqref{c3:upper}を全入力について満たすどの $\mathcal P$ にも通用する上界が要る。先の行列 $U$ の計算はこの条件を満たす。行基本変形と直和の規則だけで値が決まったからである。
+
+\begin{example}[整数と行列の比較、本書の補足]
+$F=\Q,\lambda=1$ とする。非零整数 $a$ では
+$H(a)-B_p(a)=\ord_p(a)\log p$。式\eqref{c3:all}の両辺が $\log|a|$ に等しいのは素因数分解そのものである。一方、$p=3$ とした先の $U$ では、$3$ 以外の素数で $1,3$ が両方とも単元なので左辺は $\log(3/2)$ だけ。右辺は $\log\sqrt{19}$ となり、ここでは等号にならない。
+\end{example}
+
+\paragraph{拡大体に移っても $H$ を変えない仕組み}
+[ERH, 29--30頁] の論証の要点を補う。後で方程式の根を加えて局所的な上界を証明するとき、標数零であらかじめ選んだ tensor の評価が変わると比較ができない。必要なのは、以下の順序で同じ $H$ を使えることである。
+\begin{enumerate}
+\item 全虚数体 $E$ での比較は、[ERH] が引用する [ACH, 定理A.1] を出発点とする。$E$ ごとの $H_E$ と各素点 $w$ での評価の分布が得られ、個々の上界と、平均した値の大域的な不等式が成り立つ。
+\item $F\subset E$ に制限する。$w\mid v$ の上でノルムは一致し、$v$ で整な写像は $w$ でも整である。$\sum_{w\mid v}n_w=n_v$ だから、$n_w/n_v$ を重みとする平均を上限で抑えられる。分母の素点をすべて含む有限集合 $S$ だけを式\eqref{c3:all}の左辺に残してもよい。捨てた項が非負だからである。
+\item $H$ の値を非零 tensor ごとに一つの変数とし、有限和の条件ごとに不等式を満たす局所評価の値も変数とする。上限を取る前の局所評価については、平均以上のものを選べる。全 leg を重ねた値と補題\ref{c3:move}から、各変数は固定したコンパクト区間に入る。各規則と有限和の不等式は閉条件である。
+\item 有限個の条件なら、そこに現れる係数と数体をすべて $\Q(\sqrt{-1})$ に添加した一つの $E$ で実現できる。積空間のコンパクト性により、全条件を同時に満たす $H$ がある。局所評価を $B_v$ に替えると左辺は増えない。最後に $S$ を拡げると、左辺は単調に増えて右辺を越えない。
+\end{enumerate}
+
+\section{剰余体の評価を初速度から作る}\label{c3:reduction}
+固定した有限素点 $v$ で定理\ref{c3:pf}の $\mathcal P$ を一つ選び、剰余体を $k_v$ とする。ここでは $H$ と $\mathcal P$ の比較から、$k_v$ 上での新しい評価 $J$ を得る。
+
+\begin{lemma}[{\rm [ERH, 補題4.3、30--31頁]}]\label{c3:residue}
+$k_v$ 上に geometric tensor functional $J$ があり、$v$ で整な $T$ に対し
+\[
+ J(\overline T)\le\mathcal P(T)\le H(T).
+\]
+ここで $\overline T$ は成分を剰余体に移した tensor である。
+\end{lemma}
+\begin{proof}
+$J(0)=-\infty$ とする。$U\ne0$ を $k_v$ 上の tensor とし、成分を $v$ で整な数に持ち上げて $T$ を得る。配置点を一斉に $a$ 倍した値を $f_T(a)=\mathcal P_a(T)$ と書く。$F_v(T)=1$ だから $f_T(0)=0$。点の位置に関する \key{joint convexity} [ERH, 補題4.4、31--32頁、引用] により、$0<a<b$ なら $f_T(a)\le (a/b)f_T(b)$。また補題\ref{c3:move}から $|f_T(a)|\le Ca$ である。従って
+\begin{equation}\label{c3:slope}
+ J(U)=\lim_{a\downarrow0}\frac{f_T(a)}a\le f_T(1)=\mathcal P(T)
+\end{equation}
+は有限な右微分係数として定まる。
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\draw[->,slate](-.4,0)--(7.25,0)node[right]{$a$};
+\draw[->,slate](0,-.28)--(0,3.15)node[above]{$f_T(a)$};
+\draw[densely dashed,slate](6.25,0)node[below]{$1$}--(6.25,2.9);
+\draw[coral,thick](0,0)--(6.25,2.9);
+\draw[tealbook,very thick]plot[domain=0:1,samples=70]({6.25*\x},{1.2*\x+1.7*\x*\x});
+\draw[ink,densely dashed,thick](0,0)--(6.25,1.2);
+\fill[ink](0,0)circle(1.7pt)node[below left]{$0$};
+\fill[coral](6.25,2.9)circle(2pt);
+\node[anchor=west,coral]at(6.8,2.91){割線の傾き $\mathcal P(T)$};
+\node[anchor=west,tealbook]at(6.8,2.03){配置を動かした値};
+\node[anchor=west,ink]at(6.8,1.2){初速度 $J(U)$};
+\end{tikzpicture}
+\captionof{figure}{凸性と初速度の関係を表す模式図。曲線の形は説明用である。原点を通る割線の傾きは、右端を原点に近づけるにつれて小さくなるか一定に保たれる。}
+\end{minipage}\end{center}
+
+肝心なのは lift の選び方によらないことである。別の lift を $T'\ne T$ とすると、差の全成分が極大イデアルに入る。従って $f_{T-T'}(0)=-b<0$ と書ける。連続性により十分小さい $a>0$ で
+\[
+ f_{T-T'}(a)\le-3b/4,\qquad f_T(a),f_{T'}(a)\ge-b/4 .
+\]
+元の配置の幅を $W>0$ とし、補題\ref{c3:move}を $T=T'+(T-T')$ に使う。拡大後の幅が $aW$ なので
+\[
+ f_T(a)-f_{T'}(a)
+ \le aW\log\bigl(1+\exp(-b/(2aW))\bigr)=o(a).
+\]
+逆向きにも同じ式を得る。$W=0$ ならもともと両者は零である。これで式\eqref{c3:slope}が lift によらないことが示された。
+
+積と直和は lift の段階で作ればよい。特に幅 $aW$ の直和の規則を $a$ で割ると、右辺は幅 $W$ で各値を $a$ で割ったものの $\operatorname{soft}$ となる。剰余体の local map は各成分を整に持ち上げて作用させれば、増加しないことが分かる。配置についての凸性と移動の評価は極限で保たれ、正の倍率 $t$ で配置を拡大すれば初速度は $t$ 倍になる。最後に式\eqref{c3:upper}と $F_v(T)\le1$ を使う。
+\end{proof}
+
+\paragraph{同じ剰余なのに異なる二列}
+完全分解する固定素数 $q$ の上の素点 $(\alpha)$ では $k_v=\F_q$。$q=3$、$F=\Q$ の例で $O,D=(1,0)$ に二つの leg を置き、整数 $0,3$ を列の名前にする。係数を $\F_3$ に移しても
+\[
+ e_0\otimes e_0+e_1\otimes e_3
+\]
+の階数は $2$ であり、$J=\log 2$ である。列名そのものを $3$ で割った余りに移すと、初めて $(e_0+e_1)\otimes e_0$ となり、階数は $1$、$J=0$ になる。列名は体の元である必要がない。
+
+\notice{第4章への接続}{同じ $H$ と、固定した $(\alpha)$ で作った一つの $J$ を使い続ける。$T^+$ に追加する low residue copies では添字に剰余を使い、final copies では添字に値そのものを使う。どちらも係数だけは $\F_q$ で読む。}
+
+
+\clearpage
+\section{演習と解答}
+\begin{exercise}[残る候補の数]
+記号は本章の最初の例と同じとし、$b$ の範囲だけを $\{0,1\}$ に狭める。$c=(v-b)\bmod3$ のとき、列を $(u,c)$ から $(u,c,y)$ に替えたときの対数階数の増分を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$u,c$ の任意の組は $b=0$ で実現できる。$(u,c)$ を固定すると、$v$ は $c$ または $(c+1)\bmod3$ の二通りで、異なる $y$ が生じる。従って階数は $9$ から $18$ に増え、答えは $\log 2$。
+\end{proof}
+
+\begin{exercise}[単位区間の外へコピーする]
+独立な $q$ 値の添字を $O=(0,0), D=(1,0)$ で共有している。さらに $V=(t,0)$ で共有するとき、$H$ の増分を $t\in\R$ の関数として求めよ。
+\end{exercise}
+\begin{proof}[解答]
+三点の凸包は線分であり、長さは $\max(1,t)-\min(0,t)$。もとの長さ $1$ を引き $\log q$ を掛ける。$t<0$ で $-t\log q$、$0\le t\le1$ で零、$t>1$ で $(t-1)\log q$ となる。添字を一つ増やしても、凸包が広がらなければこの例の値は変わらない。
+\end{proof}
+
+\begin{exercise}[行列上で初速度を計算する]
+$v$ を有理素数 $p$ の素点とし、$\lambda=1$、$T=\diag(1,1,p)$ とする。二点間の距離を $a>0$ として $\mathcal P_a(T)$ を求め、初速度を $\overline T$ の階数と比較せよ。
+\end{exercise}
+\begin{proof}[解答]
+三つのスカラーの直和に式\eqref{c3:soft}を適用して
+\[
+ \mathcal P_a(T)=a\log\bigl(2+p^{-1/a}\bigr).
+\]
+$a$ で割り、$a\downarrow0$ とすれば $\log2$ を得る。$\overline T=\diag(1,1,0)$ の階数は $2$ なので、単位距離での $J$ と一致する。距離 $1$ では
+$\log2<\log(2+p^{-1})<\log3$ であり、補題\ref{c3:residue}の両不等式がともに狭義となる。
+\end{proof}
+\clearpage\addtocontents{toc}{\protect\newpage}
+\bookspacing{1.22}
+\chapter{一つの出力で何桁読めるか}\label{ch:4}
+同じ値を二つの場所で読めるようにすると、tensor の評価が増える。その全額を成果としてよいだろうか。最初から $q$ 通りの答えを教えてもらったなら、その分の増加は差し引きたい。しかも、場所を少し移しただけの情報に、一桁ぶんの価値があるとは限らない。
+
+\paragraph{原典と範囲}
+[ERH, \S5、32--37頁] の設定と二つの定理を述べる。位置を固定した wire の収支、角度に関する積分の例、$m=3$ の作図は本巻の補足である。ここでは第2章の regular data を固定する。素数和の下界は、上界の定理を述べるまで使わない。
+
+\section{余分に読めた量を定義する}\label{c4:excess}
+$K/\Q$ は次数 $d$ の Galois 拡大である。$q$ は完全分解し、その上の素イデアルを一つ $(\alpha)$ と書けるものとする。$q$ は固定し、$X$ が大きくなるにつれて
+\[
+ m=q^u\asymp X^{1/2-\delta},\qquad
+ 0<\delta<10^{-3},\qquad \xi=\delta/1000
+\]
+とする。$H$ は第3章の geometric tensor functional、$J$ はこの $H$ に対応する $(\alpha)$ での residue-field functional とし、以後は同じ組を使う。
+
+\subsection{二通りのコピー}
+$E$ を有限非空集合とする。第2章の素数を数える集合とは別に、ここでの $E$ は label の集合を表す。$O=(0,0)$ に label $\omega$ 自体を持たせた centered label tensor
+\[
+ T=\sum_{\omega\in E}e_\omega\otimes\bigotimes_a e_{f_a(\omega)}
+\]
+に次の情報を追加する。$D=(1,0)$ と書く。signal は $E$ 上の関数であり、以下の値はすべて $\OO_K$ に属する。
+\begin{itemize}
+\item \key{Low residue copies}。\key{low signal} $x_i$ は $O$ を含む polytope $K_i$ の全頂点で復元できる。$V_i=v_iD$、$v_i>0$ の位置に、$x_i\bmod\alpha$ を表す leg を追加する。
+\item \key{Final copies}。出力 $y_1,\ldots,y_n$ の値をそのまま区別する leg を $D/100$ にそれぞれ追加する。添字 $j$ を \key{lane} と呼ぶ。値が同じでも添字が異なれば別の lane である。$n\ge1$ は $X$ とともに変わってよい。
+\end{itemize}
+最初の操作まで施した tensor を $T_{\rm low}$、両方を施したものを $T^+$ と書く。$J$ では係数を $\F_q$ で読む。出力 $0$ と $\alpha$ に対応する二つの基底ベクトルは、ここでも独立のままである。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \xx/\nm in {0/T,4.65/{T_{\rm low}},9.3/{T^+}}{
+\begin{scope}[shift={(\xx,0)}]
+\fill[mist] (0,0)--(1,1.12)--(1,-1.12)--cycle;
+\draw[ink,thick] (0,0)--(1,1.12)--(1,-1.12)--cycle;
+\draw[rulegray](0,0)--(3.05,0);
+\fill[ink](0,0)circle(2pt)node[left]{$O$};
+\foreach \y in {1.12,-1.12}{\fill[ink](1,\y)circle(2pt);}
+\node[slate]at(.65,0){$K_i$};
+\node at (1.43,-1.62){$\nm$};
+\end{scope}}
+\foreach \xx in {4.65,9.3}{
+\draw[dashed,tealbook](\xx+1,1.12)--(\xx+2.78,0)--(\xx+1,-1.12);
+\fill[tealbook](\xx+2.78,0)circle(2.6pt)node[above=6pt]{$\bar x_i$}node[below=4pt]{$V_i$};}
+\foreach \xx in {3.25,7.9}{\draw[->,slate,thick](\xx,.15)--++(.73,0);}
+\fill[coral](9.52,0)circle(2.2pt);
+\draw[coral,<-](9.52,.12)--(9.32,.78)node[above]{$y_j$};
+\end{tikzpicture}
+\captionof{figure}{$T$ から $T^+$ へ。緑の点は剰余類、橙の点は整数の値を読む。$O$ と $D/100$ の間隔を拡大している。}
+\end{minipage}\end{center}
+
+\subsection{差し引く量}
+$W(S)$ を第3章の width とする。剰余類を新しい点に教えるための増分には上限がある。$h_{K_i}$ は support function、$\mu$ は単位円の弧長の半分とし、$t_+=\max\{t,0\}$ を用いると
+\begin{align}
+ \mathcal B_{\rm low}
+ &= (\log q)\sum_i \big(W(K_i\cup\{V_i\})-W(K_i)\big)\notag\\
+ &= (\log q)\sum_i\int (V_i\cdot P-h_{K_i}(P))_+\,d\mu(P).\label{c4:allow}
+\end{align}
+第2式は $\max(a,b)-a=(b-a)_+$ の積分である。新点の方向が寄与するところだけで支払う。この量を使って \key{excess per output} を定める。
+\begin{equation}\label{c4:e}
+ \boxed{\displaystyle e(T)=
+ \frac{J(T^+)-H(T)-\mathcal B_{\rm low}}{n}.}
+\end{equation}
+[ERH, 式(5.1)、33頁] の略記で、$T$ には追加する信号の選択も含める。
+
+\section{コピーした分をそのまま数えられない理由}\label{c4:loss}
+[ERH, 補題6.1（Reveal）、38頁] によれば、有限個の点 $S$ のどこからも読める $b$ 値の情報をさらに $S'\supseteq S$ の全点で読めるようにしても、geometric tensor functional の増分は
+\[
+                         (W(S')-W(S))\log b
+\]
+以下である。この補題を引用する。$K_i$ の頂点を $S$、それに $V_i$ を加えたものを $S'$ とし、$b=q$ とする。先に別のコピーを加えても各頂点の元の情報は失われないので、逐次適用して
+\[
+ 0\le J(T_{\rm low})-J(T)\le\mathcal B_{\rm low}.
+\]
+左の不等式は、付け加えた leg の全基底ベクトルを $1$ に送れば元に戻せるためである。さらに還元による評価は $J(T)\le H(T)$ を満たす。よって
+\begin{equation}\label{c4:account}
+\begin{aligned}
+ n e(T)
+ &=\underbrace{J(T^+)-J(T_{\rm low})}_{\text{出力のコピーによる増分}}\\
+ &\quad-\underbrace{\big\{\mathcal B_{\rm low}-(J(T_{\rm low})-J(T))\big\}}_{\text{剰余類に対して余った上限}}
+      -\underbrace{\big\{H(T)-J(T)\big\}}_{\text{還元による損失}} .
+\end{aligned}
+\end{equation}
+最初の項に下界をつけても、後の二項を制御しない限り $e(T)$ の下界にはならない。第6章で複数の情報を組にして扱うのはこのためである。
+
+\begin{example}[読み取れたのに余りが消える]\label{c4:wire}
+$K=\Q$、$q=2$、$E=\{0,1\}^2$ とする。$(a,b)$ を中心 $O$ に置き、ほかには何も置かない。low signal を $x(a,b)=0$、その holding polytope を $\{O\}$、新点を $vD$ とする。出力は一つだけで $y(a,b)=b$ とする。定数のコピーでは何も増えない。一方で
+\[
+ T^+=\sum_{b=0}^1(e_{(0,b)}+e_{(1,b)})\otimes e_0\otimes e_b .
+\]
+二つの括弧は独立だから、定数の leg を除けば長さ $1/100$ の rank $2$ の wire である。従って
+\[
+ J(T^+)=\tfrac1{100}\log 2,\quad
+ H(T)=J(T)=J(T_{\rm low})=0,\quad
+ e(T)=(\tfrac1{100}-v)\log2 .
+\]
+$v=1/100$ では増分が正なのに $e(T)=0$。$v$ をさらに大きくすれば負になる。これは式\eqref{c4:e}だけの例で、後に述べるテストを満たすという主張は含まない。
+\end{example}
+
+\section{大きさと角度を同時に制限する}\label{c4:budget}
+[ERH, \S5.2、33--34頁] の \key{log width} は、すべての label とすべての埋め込み $\sigma:K\hookrightarrow\C$ についての $\log|\sigma(x)|$ の上限である。$\log0=-\infty$ とする。出力は一様に
+\begin{equation}\label{c4:height}
+               \log|\sigma(y_j)|\le\frac{m\log q}{d}+o(\log m)
+\end{equation}
+を満たすものとする。例えば $\Q$ なら、$q$ 進で $m+A$ 桁の非負整数は $\log|y|<(m+A)\log q$ を満たす。$A=\lfloor\sqrt{\log m}\rfloor$ ならば、固定した $q$ に対し $A\log q=o(\log m)$ である。追加できる桁数が発散してもよい。
+
+\paragraph{Low signal の範囲}
+$x_i$ ごとに log width の上限 $h_i\ge0$ と、正の長さの閉区間の有限和であるコンパクトな \key{frequency band} $S_i\subset\R_{>0}$ を指定する。条件は
+\[
+ \bigcup_{a\in\Z}q^a S_i=\R_{>0},\qquad
+ \int_{S_i}\frac{dt}{t}=\log q,\qquad \inf S_i\ge s_i>0 .
+\]
+たとえば $S_i=[1/m,q/m]$ が使える。$s_i$ が小さいほど、後で積を取ったときの重みを稼ぎやすいが、以下の上限を守るのは難しくなる。
+
+\paragraph{成長の規約}
+\key{Quasi-polynomial bound}（QP）とは、ある固定した $C$ に対する $\exp((\log m)^C)$ 型の上界である。low signal の個数を $n$ で割った量、$h_i$、$K_i$ の半径と頂点数、$S_i$ の区間数と最大値、$s_i,v_i$ およびその逆数には一様な QP 上界を課す。$n$ 自体にはこの制限を課さない。
+
+\paragraph{Angular budget}
+$P=(s,r)$ の第1座標を $s(P)$ と書く。各 $i$ について
+\[
+  U_i=\{P\in S^1:s(P)>0,\ 2 V_i\cdot P\ge h_{K_i}(P)\}
+\]
+を定める。次が [ERH, 式(5.3)] の条件である。
+\begin{equation}\label{c4:angular}
+ \sum_i\frac{1+h_i}{s_i}\int_{U_i}s(P)\,d\mu(P)
+             \ \le\ n m^{2+50\xi}.
+\end{equation}
+式\eqref{c4:allow}が実際に新点を加えたときの増分を測る一方、こちらは $V_i$ を $2V_i$ まで遠ざけた場合の方向も含む。後で点を動かすための余裕である。
+
+\begin{example}[角度を積分する]
+$K_i$ を縦の線分 $\{0\}\times[-b,b]$、$b>0$、$V_i=(v,0)$ とする。$P=(\cos\theta,\sin\theta)$ において $h_{K_i}(P)=b|\sin\theta|$。$U_i$ の条件は $|\theta|\le\theta_0=\arctan(2v/b)$ となる。
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\begin{scope}[shift={(1,0)}]
+\fill[mist](0,-1.25)--(0,1.25)--(1.25,0)--cycle;
+\draw[very thick,ink](0,-1.25)node[below]{$-b$}--(0,1.25)node[above]{$b$};
+\draw[tealbook,thick](0,1.25)--(1.25,0)--(0,-1.25);
+\draw[coral,dashed,thick](0,1.25)--(2.5,0)--(0,-1.25);
+\draw[slate](0,0)--(2.5,0);
+\foreach \x/\l in {1.25/V_i,2.5/{2V_i}}{\fill[ink](\x,0)circle(2pt)node[below=4pt]{$\l$};}
+\node[left]at(0,0){$O$};
+\end{scope}
+\begin{scope}[shift={(8.35,0)}]
+\fill[sand](0,0)--(-63.435:1.47)arc(-63.435:63.435:1.47)--cycle;
+\draw[rulegray](0,0)circle(1.47);
+\draw[slate,->](-1.72,0)--(2.05,0)node[right]{$s$};
+\draw[slate,->](0,-1.63)--(0,1.7)node[above]{$r$};
+\foreach \a in {-63.435,63.435}{\draw[coral](0,0)--(\a:1.47);}
+\draw[very thick,coral](-63.435:1.47)arc(-63.435:63.435:1.47);
+\draw[tealbook,thick](0,0)--(45:1.47) (0,0)--(-45:1.47);
+\node[coral] at (1.48,1.17){$U_i$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{$b=v$ の例。右の緑の二本で挟まれる方向だけが実際の増分に寄与する。条件\eqref{c4:angular}は橙の弧全体を数える。}
+\end{minipage}\end{center}
+積分を実行すれば
+\[
+ \int_{U_i} s(P)\,d\mu(P)=\tfrac12\int_{-\theta_0}^{\theta_0}\cos\theta\,d\theta
+             =\frac{2v}{\sqrt{b^2+4v^2}} .
+\]
+一方、$V_i$ を加えたときの width の増分は三角形の半周長から線分の長さを引いた $\sqrt{b^2+v^2}-b$ である。$b$ が大きいと二つの量はそれぞれ $2v/b$ と $v^2/(2b)$ に漸近する。
+\end{example}
+
+\section{積で multiplicity を数える規則}\label{c4:spec}
+原典の \key{tag} は、ある方向で何単位の multiplicity を保証できるかを表す。第1巻で特別な位置の番号を指した tag とは役割が違う。積の係数を調べる、次の不等式が出発点である。
+\[
+ \nu\big([t^k]f(t)g(t)\big)
+ \ge \min_{i+j=k}\{\nu(f_i)+\nu(g_j)\}.
+\]
+ここで $\nu$ は非アルキメデス的な付値、$\nu(0)=+\infty$。一つでも低い付値をもつ分解があれば、各項の付値からだけでは高い下界を主張できない。逆に $(1+t)(1-t)$ の一次の係数のように、相殺によって実際の付値は右辺を超えることもある。
+
+\subsection{極限を含めた momentum}
+平面の二点を足すとき、和が有限でも、二つの点は互いに反対側へ発散し得る。例えば $(t,t+c)$ の各座標は $t\to\infty$ でいずれも $+\infty$ に行くが、差は $c$ に保たれる。そこで平面を
+\[
+ P\longmapsto(\lambda(P))_{\lambda\in(\R^2)^*}
+ \quad\text{により}\quad[-\infty,\infty]^{(\R^2)^*}
+\]
+に入れ、像の閉包を $\mathcal M$ とする。積空間のコンパクト性から $\mathcal M$ もコンパクトである。polytope の support function は有限個の線形関数の最大なので連続に延長できる。$P=P_1+P_2$ とは、三つ組が平面の加法のグラフの閉包に属することを表す。$\infty-\infty$ に特定の値を割り当てずに済む。
+
+\begin{definition}[Virtual spectral algebra、{\rm [ERH, 定義5.1、34--35頁]}]
+剰余体 $k$ 上の可換単位的代数 $\mathcal A$（零代数を許す）と、単位的な $k$ 代数準同型 $k^E\to\mathcal A$ を取る。以下の構造を課す。
+\begin{enumerate}
+\item 各元 $x$ に閉集合
+\[
+ \operatorname{spec}_1(x)\subseteq\cdots\subseteq
+ \operatorname{spec}_m(x)\subseteq\mathcal M
+\]
+を対応させる。最後の集合が空であることと $x=0$ は同値で、$\operatorname{spec}_m(1)\subseteq\{0\}$。各 $j$ で和の spectrum は各項の spectrum の和集合に含まれ、非零スカラー倍では変わらない。$P\notin\operatorname{spec}_j(x)$ のとき tag $j$ を通過するといい、最大の通過番号を $\tau(x,P)$ とする。通過しないときは $0$ とする。
+\item $P=P_1+P_2$ で $P_i$ がそれぞれ $x,y$ の最後の spectrum に属する分解をすべて調べ、
+\[
+ \tau(xy,P)\ge
+ \min\left(m,\min_{P=P_1+P_2}
+       \big(\tau(x,P_1)\oplus\tau(y,P_2)\big)\right)
+\]
+を課す。$\oplus$ は通常の加法で、$P_1=P_2=0$ の場合に限り最大値を取る。空の最小値は $+\infty$ とする。
+\item 非定数 affine function の非正側と非負側を $C_-,C_+$ とする。各切断に対し $k$ 線形写像 $\pi_-+\pi_+=\id$ が存在し、すべての $x,j$ で
+\[
+ \operatorname{spec}_j(\pi_\pm x)\subseteq
+              \operatorname{spec}_j(x)\cap C_\pm
+\]
+が成り立つ。境界は両側に含める。
+\end{enumerate}
+\end{definition}
+特に $\operatorname{spec}_j$ は tag $j$ が\emph{通らない}点の集合である。番号が大きいほど条件が厳しくなるため、この向きに増大する。
+
+\begin{lemma}[同じ高さに $m$ 個の tag を集める]\label{c4:add}
+$m\ge2$ とし、$1/m\le\beta<1/(m-1)$ を選ぶ。$m$ 個の因子の最後の spectrum がいずれも $\{s\le\beta\}$ に含まれ、各因子が
+\[
+                     1-(m-1)\beta\le s\le\beta
+\]
+で tag $1$ を通過するとする。積は $s=1$ で tag $m$ を通過する。
+\end{lemma}
+\begin{proof}
+[ERH, 例5.2、35頁] の帰納法を追う。初めの $j$ 個の積について、最後の spectrum が $s\le j\beta$ に含まれ、$s\ge1-(m-j)\beta$ で tag $j$ が通ることを示す。$j=1$ では $s>\beta$ なら全 tag が通るのでよい。
+
+$j$ 個目の因子を分けると、許される分解で $s_1\le(j-1)\beta$、$s_2\le\beta$。どちらも $+\infty$ にならないので $s\le j\beta$。従ってこの範囲外には最後の spectrum はない。さらに $s\ge1-(m-j)\beta$ なら
+\[
+ s_1\ge 1-(m-j+1)\beta,\qquad s_2\ge1-(m-1)\beta .
+\]
+両方が正で、原点どうしの例外は起きない。帰納法の仮定により $j-1$ 個の積から $j-1$、残る一因子から $1$ が得られる。すべての分解で同じ下界が出るので、積の規則により tag $j$ が通る。$j=m$ で結論を得る。
+\end{proof}
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=10cm,y=1cm,>=Stealth,font=\small]
+\foreach \y/\j/\a/\b in {1.95/1/.2/.4,.98/2/.6/.8,0/3/1/1.2}{
+\draw[->,slate](0,\y)--(1.26,\y);
+\node[left,ink]at(0,\y){$j=\j$};
+\fill[mist](\a,\y+.025)rectangle(\b,\y+.28);
+\draw[very thick,tealbook](\a,\y)--(\b,\y);
+\fill[coral](\a,\y)circle(1.7pt);
+\node[below]at(\a,\y){$\pgfmathprintnumber{\a}$};
+\node[below]at(\b,\y){$\pgfmathprintnumber{\b}$};}
+\draw[coral,dashed](1,-.05)--(1,2.53)node[above]{$s=1$};
+\end{tikzpicture}
+\captionof{figure}{$m=3,\ \beta=2/5$。緑は最後の spectrum があり得て、かつ tag $j$ が保証される横座標の範囲。上端 $j\beta$ より右では全 tag が通る。}
+\end{minipage}\end{center}
+
+\section{どの族を許すか}\label{c4:test}
+いまの補題は一つの代数の中の主張であった。次は、作った tensor とその信号が、指定された初期条件を課した\emph{すべての}代数でどのように振る舞うかを問う。
+
+\begin{definition}[Tag test、{\rm [ERH, 定義5.3、35頁]}]
+任意の不分岐な素数 $p\ge X/m^{5\xi}$ と、その上の arithmetic Frobenius が $h^{-1}$ となる素点を選び、剰余体を $k$ とする。さらに $l\in L^\circ$ を一つ選ぶ。整数値の信号をその素点で還元し、$k^E\to\mathcal A$ で写す。$h(x)$ では還元の前に自己同型を作用させる。$G=3/4$ とし、以下を満たす virtual spectral algebra を考える。
+\begin{enumerate}
+\item 元の $T$ で polytope $U$ に保持された任意の $k$ 値関数は、$h_U(P)>G$ で tag $m$ を通過する。
+\item 各 low signal について、$l\,s(P)\in\operatorname{int}S_i$ かつ $V_i\cdot P>G$ なら $h(x_i)$ が tag $1$ を通過する。
+\end{enumerate}
+これらの選び方すべてで、次の結論が成り立つことを \key{tag test} と呼ぶ。
+\[
+ \text{各出力 }y_j\text{ について、}\quad
+  s(P)=1\quad\Longrightarrow\quad \tau(h(y_j),P)=m .
+\]
+holding の条件と本章の大きさ・角度の条件を満たし、十分大きいすべての $X$ でこの test を通る族を \key{admissible family} という。
+\end{definition}
+
+\paragraph{なぜ逆元を使うか}
+$\operatorname{Frob}_v(z)\equiv z^p\pmod v$ なので、$\operatorname{Frob}_v=h^{-1}$ なら $h(x)^p\equiv x\pmod v$。ここで $h$ を逆にすると一般の Galois 群では異なる条件になる。
+
+\paragraph{なぜ出力を最初から教えないか}
+$K=\Q$ で出力そのものを $[O,D]$ に持たせると、$s(P)=1$ でその support function は $1>3/4$ である。従って初期条件だけで通る。しかし $D/100$ は既にその線分の内部で、Reveal によりコピーの増分は零である。逆に $T^+$ にある final copy を初期条件に使うのは許されない。条件を満たすことと、新しい情報を残すことを同時に達成する必要がある。
+
+\section{同じ \texorpdfstring{$e(T)$}{e(T)} に二つの要求を課す}\label{c4:two}
+次の二つが本巻で用いる [ERH, \S5.4、36--37頁] の中心定理である。第5・6章で、それぞれどの評価を組み合わせるかを調べる。
+\begin{theorem}[Arithmetic bound、{\rm [ERH, 定理5.5]}]\label{c4:up}
+regular data が [ERH, 式(3.4)] の prime excess を満たすとする。第3章の $H$ と、それに対応する $(\alpha)$ での $J$ を固定する。任意の admissible family に沿って
+\[
+  J(T^+)\le H(T)+\mathcal B_{\rm low}+o(n),
+  \qquad\text{すなわち}\qquad\limsup_{X\to\infty}e(T)\le0 .
+\]
+\end{theorem}
+
+\begin{theorem}[Geometric construction、{\rm [ERH, 定理5.6]}]\label{c4:lo}
+十分大きい $q$ を固定した regular data に対し、同じ条件の $H,J$ を任意に固定する。このとき、ある admissible family が存在して
+\[
+ e(T)\ge\frac{\Delta\log q}{100}\, A-o(A),\qquad
+ A=\lfloor\sqrt{\log m}\rfloor,\qquad
+ \Delta=\tfrac12\int_2^3\frac{dt}{(1+t^2)^{3/2}} .
+\]
+$q$ の大きさの閾値は bands を指定する前に選べる。prime excess の仮定は要らない。
+\end{theorem}
+\noindent 第5章で上界を得る鍵は $m$ 倍した素数和の超過で、第6章で下界を得る鍵は整数の上位に残す $A$ 桁である。最後に必要なのは、この二つの定理を同じ順序で変数を選んで使うことである。
+
+\section{演習と解答}
+\begin{exercise}[Low signal を定数から変える]
+例\ref{c4:wire} で $x(a,b)=a$ とする。$v>0$ として $e(T)$ を計算せよ。さらに出力を $y=a$ としたらどうか。
+\end{exercise}
+\begin{proof}[解答]
+$y=b$ のときは $a,b$ が独立なので、$T^+$ は長さ $v,1/100$ の二本の wire の積である。従って $e(T)=(\log2)/100$。$y=a$ なら同じ添字を三点で共有し、$b$ は $O$ にしかない。width は $\max(v,1/100)$ なので $e(T)=(1/100-v)_+\log2$。
+\end{proof}
+\begin{exercise}[どの積を調べるか]
+補題\ref{c4:add} の $m=3$ で $\beta=1/2$ に変えると、$s=1$ で第三因子の横座標が零でもよい分解を挙げよ。それでも積で tag $3$ が通ることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$(1/2,1/2,0)$ が上限に反しない。まず二因子の積について、$s\ge1/2$ なら各横座標は $0$ 以上であり、どちらかは正である。従って原点どうしの例外は起きず tag $2$ が通る。$s=1$ で第三因子を分けると前の二因子の和は $1/2$ 以上、第三因子は $0$ 以上。同様に加法が使えて $2+1=3$ を得る。
+\end{proof}
+\begin{exercise}[重みの尺度]
+$n$ 本の lane にそれぞれ $m$ 個の low signal があり、$s_i=1/m$、$h_i\le C$ とする。$U_i$ によらず式\eqref{c4:angular}が十分大きい $m$ で成り立つことを示せ。
+\end{exercise}
+\begin{proof}[解答]
+右半円の $s(P)$ の積分は $1$。一項は高々 $(1+C)m$ だから総和は $(1+C)nm^2$ 以下で、固定した $\xi>0$ なら $1+C\le m^{50\xi}$ となる。
+\end{proof}
+\bookspacing{1.205}
+\chapter{素数の過剰が与える上界}\label{ch:5}
+出力が $0$ か $q$ かを判定したいとする。先に $\F_q$ に移せば両者は $0$ になる。それでも最後には $\F_q$ 上の二つの基底ベクトル $e_0,e_q$ を区別したい。どこで何を還元すればよいだろうか。
+
+本章では [ERH, \S2.6、13--14頁] を出発点に、定理5.5（36頁）の
+\[
+ J(T^+)\le H(T)+\mathcal B_{\mathrm{low}}+o(n)
+\]
+を導く。第4章で用いた regular data が原典の式(3.4)を満たすとし、admissible family と、それに用いた $H,J$ を固定する。$n$ は出力の個数、$d=[K:\Q]$、$m=q^u$、$\xi=\delta/1000$ とする。原典の第6～12節から用いる結果は引用箇所を示す。図と小さい数での例は本書の補足である。
+
+\section{出力の冪を数える}\label{c5:sector}
+出力の基底ベクトルには $0$ と $1$ しか書かれていない。そこで一度、値 $z$ 自体が係数に現れる行列を作る。$Y$ の多項式を $Y+z$ の多項式に移す平行移動は、次数 $2$ までの基底 $1,Y,Y^2$ では
+\[
+ \begin{pmatrix}1&z&z^2\\0&1&2z\\0&0&1\end{pmatrix}
+ \qquad\text{一般の成分は}\qquad
+ [Y^b](Y+z)^a=\binom ab z^{a-b}\quad(0\le b\le a).
+\]
+列の次数から行の次数を引けば、$z$ を何回使ったかが分かる。以下で $z$ は、中心 $O$ にある label を決めると一つの値に定まる関数である。
+
+\paragraph{本書の補足。二つの行列で試す}
+コピーごとに値を $z_1,z_2$ とする。二つの列の合計次数を $3$、行の合計次数を $1$ に固定しよう。例えば列 $(2,1)$ に対して、行 $(1,0)$ なら $2z_1 z_2$、行 $(0,1)$ なら $z_1^2$ が出る。どちらも合計で二次である。この二通りは別々の行として残す。
+
+\paragraph{Sector と pressure}
+[ERH, 定義7.1、45頁、例7.3、47頁] のうち、補助変数 marker のない場合を使う。$N$ 個のコピーで、次数を表す各 leg ごとに次数の和 $D_j$ を指定し、その和をもつ列をすべて残した有限 tensor を \key{sector} $A_{N,\mathbf D}$ と呼ぶ。各次数に実数の重みを与え、合計を $\operatorname{score}(\mathbf D)$ と書く。評価 $Q$ に対する \key{pressure} は
+\[
+ R_Q=\sup_{N,\mathbf D}
+ \frac{Q(A_{N,\mathbf D})+\operatorname{score}(\mathbf D)}{N}.
+\]
+原典の定義は各 $D_j=O(N)$ を満たす列での上極限の上限である。上式との一致は一つの sector を何度も並べて分かる。実際、$aN$ コピーで合計を $a\mathbf D$ にし、さらに $N$ 個ずつの各組で $\mathbf D$ に制限する射影を施すと $A_{N,\mathbf D}^{\otimes a}$ が出る。評価は射影で増えず、score も $a$ 倍なので、元の比はこの部分列で達成できるか、超えられる。逆向きは上限の定義から従う。
+
+列に $b_1$、行に $-b_2$ の重みを与え、合計次数を $D_1,D_2$ とする。$b_1,b_2$ をともに $u$ だけ増やすと、score は $u(D_1-D_2)$ だけ増える。各 sector の比は $u$ のアフィン関数であり、上限は凸である。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=2.1cm,y=1.04cm,>=Stealth,font=\small]
+\draw[->,slate](-.25,0)--(4.5,0)node[right]{$u$};
+\draw[->,slate](0,-.18)--(0,3.55)node[above]{$R$};
+\draw[slate,dashed](0,1)--(4,1) (0,.5)--(4,2.5) (1.8,.2)--(4,3.5);
+\draw[tealbook,very thick](0,1)--(1,1)--(3,2)--(4,3.5);
+\foreach \x/\y in {1/1,3/2}{\fill[coral](\x,\y)circle(2.3pt);}
+\node[ink,above] at (.47,1) {$0$};
+\node[ink,above] at (2,1.5) {$1/2$};
+\node[ink,left] at (3.65,3.1) {$3/2$};
+\draw[dotted,rulegray](1,1)--(1,0)node[below,slate]{$1$} (3,2)--(3,0)node[below,slate]{$3$};
+\end{tikzpicture}
+\captionof{figure}{三つの候補 $1,(1+u)/2,(3u-5)/2$ で見る上限。太線の上の数は傾きで、コピー当たりの冪の個数に対応する。折れ点では左右の傾きが違う。}
+\end{minipage}\end{center}
+
+\section{位置と次数を同時に指定する}\label{c5:read}
+平面の点 $x$ と重み $b$ を、変数 $P$ の関数 $x\cdot P+b$ で表す。$P$ は \key{momentum} である。以下の関数は連続な区分アフィン関数とする。$D=(1,0)$、$s=s(P)=D\cdot P$ と書く。
+
+\paragraph{Tap と read}
+ある点に信号 $z$ の冪 $z^a$ を置き、$a$ を次数の添字にするのが \key{tap} である。$z$ が不定元を含めば、行の添字でその係数を取り出す。同じ信号に複数の tap があれば、各 $P$ でそのアフィン関数の最大値が使える。一方 $z=z_1+z_2$ で二つの信号をともに使うには、両方に達する範囲で読む。すなわち二つの関数の最小値を取る。例えば $z=(z+Y)+(-Y)$ とすれば、$z+Y$ の列と $Y$ の係数を取り出す行を利用できる。
+
+一般に、分解 $z=\sum_j z_{ij}$ が複数あり、各 $z_{ij}$ を tap で $g_{ij}$ まで読めるとき、$g\le\max_i\min_j g_{ij}$ を満たす範囲で $z$ に \key{read} があるという [ERH, 定義7.11、54頁]。原典第6節（39--43頁）では、有限群で和が一定の組を使って同様の操作をする。冪を使う場合に重要なのは、補助変数 $Y$ を入れただけでも pressure が生じる点だ。
+
+\paragraph{Mask と sensor}
+上の分解に新しい行を用意する操作が \key{mask} の一例である。追加した部分だけを切り出して $z=0$ としたものを \key{dummy mask} と呼ぶ。例の行列は $z=0$ で単位行列となる。その寄与を除くため、各 mask の単独の dummy pressure を引いた値を使う。これが \key{normalized pressure} である。
+
+ここでは原典第11節の \key{sensor} を使う。二つの clause $f,g$ をそれぞれ有限個のアフィン関数の最大値とし、その各アフィン関数を \key{facet} と呼ぶ。$f$ の傾きはすべて正、$g$ の傾きはすべて負、$f(0)<0<g(0)$ とし、$0$ で $g$ を実現する facet $g_0$ は一つとする。$g_0$ に行 $Y$、$f$ の各 facet に $z+Y$ の tap、$g$ の残る各 facet に $Y$ の tap を置く。この sensor の profile は
+\[
+ W(s)=\min\{f(s),g(s)\}
+\]
+となる。ここでの $W$ は点集合の width とは意味が違う。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=2.4cm,y=1.3cm,>=Stealth,font=\small]
+\fill[mist](.5,0)--(1,1)--(2,0)--cycle;
+\draw[slate,->](-.16,0)--(2.6,0)node[right]{$s$};
+\draw[slate,->](0,-.83)--(0,2.1);
+\draw[slate,dashed](0,2)--(1,1)--(1.42,1.84);
+\draw[tealbook,very thick](.1,-.8)--(1,1)--(2.46,-.46);
+\draw[dotted,slate](1,0)node[below]{$1$}--(1,1);
+\node[coral] at (.28,1.40){$g$};
+\node[coral,right] at (1.44,1.75){$f$};
+\node[slate,below right] at (.47,0){$1/2$};
+\node[slate,below left] at (2,0){$2$};
+\node[ink] at (1.15,.42){$W_+$};
+\end{tikzpicture}
+\captionof{figure}{$f(s)=2s-1,\ g(s)=2-s$。中心でも $z$ が読めれば、増分の見積もりに現れるのは色のついた範囲だけである。}
+\end{minipage}\end{center}
+
+\paragraph{どれだけ評価が増えるか}
+切片を $1/t$ 倍して使う。表示が $F(P)$ なら、実際に置く関数は $F(tP)/t$ である。もとから $z$ に $G_z\ge0$ の read があれば、追加による normalized pressure の増分 $B_t$ は
+\[
+ 0\le B_t\le\int (W-G_z)_+\,d\nu_t
+ \le\int (W-G_z)_+\,d\Lambda,\qquad
+ d\Lambda(r\theta)=d\mu(\theta)\frac{dr}{r^2}.
+\]
+これは [ERH, 補題7.7、50頁、定理7.12、54頁] の適用である。$\mu$ は単位円上の弧長の半分、$\nu_t$ は原典の Bose measure を上の尺度に合わせたもの。ここでは $W(0)<G_z(0)$ であり、必要な原点での狭義不等式が成り立つ。
+
+\paragraph{本書の補足。図の増分を計算する}
+$s>0$ で $\Lambda$ を $s$ 軸に射影すれば密度は $s^{-2}$ である。実際 $s=r\cos\phi$ とおくと $dr/r^2=\cos\phi\,ds/s^2$ で、$\cos\phi>0$ の半円上で $\cos\phi$ を $\mu$ で積分した値は $1$。従って $G_z=0$ のとき上界は
+\[
+ \int_{1/2}^1\frac{2s-1}{s^2}\,ds+
+ \int_1^2\frac{2-s}{s^2}\,ds=(2\log2-1)+(1-\log2)=\log2 .
+\]
+
+\section{一つの tag がもたらす量}\label{c5:dwork}
+$1\le m<p$、$v\mid p$ とし、$v_p(p)=1$ と正規化する。局所で重要な数は
+\[
+ d_p=\frac{p-1}{p^2},\qquad \beta_p=c\,d_p\log p,\qquad \lambda=c/t
+\]
+である。$c>0$ は後で零に近づける。$x^p\equiv z\pmod p$ で $z$ に $M$ の read があれば、$x$ には $L(P)=M(pP)/p$ の tag-$1$ certificate がある [ERH, 定義9.1、62頁]。ここでの合同は付値環で差が $p$ の倍数という意味である。この certificate は、局所で幾何的な評価と比較する際、$x$ を一回使うごとに $\beta_p/t$ だけ score を下げられることにつながる。
+
+\paragraph{なぜ $d_p$ が現れるのか}
+[ERH, \S9.2.3、66頁] の計算を追う。$\pi^{p-1}=-p$ を満たす元を添加し、$e(Z)=\exp(\pi Z)$ とおく。$S$ を形式変数、$\eta$ を整な補助変数、$Z=Sx\eta$ とすれば
+\[
+ e(Sx\eta)e(-S^p z\eta^p)
+ =e(Z-Z^p)\,e\big(S^p(x^p-z)\eta^p\big).
+\]
+第二因子では次数 $pr$ の係数の付値は $r/(p-1)+r-v_p(r!)$ 以上である。
+$v_p(r!)=\sum_{a\ge1}\lfloor r/p^a\rfloor\le r/(p-1)$ より、これは $r\ge prd_p$ を満たす。
+
+第一因子は Dwork's splitting function である。Artin--Hasse exponential を
+\[
+ E_p(T)=\exp\left(\sum_{j\ge0}\frac{T^{p^j}}{p^j}\right)
+       =\prod_{p\nmid h}(1-T^h)^{-\mu_{\rm ar}(h)/h}
+\]
+と書く。$\mu_{\rm ar}$ は Möbius 関数。右辺の対数の $T^n$ の係数は
+$n^{-1}\sum_{h\mid n,\ p\nmid h}\mu_{\rm ar}(h)$ で、$n$ が $p$ の冪のときだけ $1/n$、それ以外は零になる。この積の指数は $\Z_p$ に属するので、各二項係数も $\Z_p$ に属する。実際、指数を非負整数で $p$ 進的に近似し、各次数で二項係数の連続性を使えばよい。
+
+ゆえに $E_p(\pi Z)$ の次数 $k$ の係数の付値は $k/(p-1)$ 以上。$\pi^p/p=-\pi$ より
+\[
+ e(Z-Z^p)=E_p(\pi Z)
+ \prod_{j\ge2}\exp\left(-\frac{(\pi Z)^{p^j}}{p^j}\right).
+\]
+$j$ 番目の因子の次数 $rp^j$ の係数は、付値が
+\[
+ r\left(\frac{p^j}{p-1}-j\right)-v_p(r!)
+ \ \ge\ r\left(\frac{p^j-1}{p-1}-j\right)
+ \ \ge\ rp^j d_p
+\]
+となる。最後の比較では $j=2$ で括弧内がちょうど $p-1$。$j$ を一つ増やすと括弧内は $p^j-1$ 増え、$p^j d_p$ の増分 $(p-1)^2p^{j-2}$ 以上である。積の各項では次数も付値も加算される。従って全体の $[S^k]$ の付値は少なくとも $kd_p$。これが $d_p$ の由来である。
+
+\paragraph{引用する二つの段階}
+係数の付値から pressure に移す際は、原典の次の結果を使う。
+
+\begin{enumerate}
+\item \key{Tag pressure inequality} [ERH, 定理9.2、63頁、系9.4、68頁]。整な有限 pressure の系で、信号が中心で使え、追加する mask に対して tag-$j$ certificate が profile を一様に上回るとき、各 clause が一つのアフィン関数なら、各切片を $j\beta_p$ 下げた側の $R_H$ が、もとの局所 pressure を $O(t^{-1}\log(2+t))$ の誤差で上から抑える。ここで $0$ における最小の clause は一意で負とする。複数の facet では系9.4により、切片を下げて profile の最大値が実際に減る箇所に certificate を用意すればよい。
+\item \key{Transfer from virtual spectral algebras} [ERH, 定理10.1、69頁]。不分岐な $v$ で、コンパクトな対象集合上の正の連続な閾値を取る。各対象点においてその点の閾値を固定し、既知の certificate とその閾値が与える条件から、すべての virtual spectral algebra で目標の tag が従うとする。このとき任意に小さい積分上界の補助操作を許せば、全対象点で閾値を同時に超す一つの certificate が得られる。第4章の tag test から high sensors の評価へ移るのに使う。
+\end{enumerate}
+
+\section{Activation inequality から増分を抑える}\label{c5:activation}
+まず $X$ と有限個の sensor を固定する。各 $t$ で、$H$ に関する pressure を $o_t(1)$ の誤差で実現する一つの非零 sector $A$ を取る。コピー数 $N$ は $t$ に依存してよい。以下、上線は原典に従い $t\to\infty$ で一つの非単項超フィルターに沿って取った極限を表す。有界量の極限を同時に選び、不等式を保つためである。$X\to\infty$ は最後に取る。
+
+\paragraph{次数の割り振り}
+一つの sensor で、$f$ の tap の合計次数、$g$ の tap の合計次数、行の次数を一コピーで $a,b,e$ とする。係数は
+\[
+ [Y^e](z+Y)^aY^b=\binom a{a+b-e} z^{a+b-e}
+ \quad(0\le a+b-e\le a)
+\]
+で、範囲外では零である。全コピーで $\sum(a+b-e)/(tN)=k$、$\sum a/(tN)=D_f$ と書く。原典の \key{activation} はこの $k$ を指す。$0\le k\le D_f$ である。
+
+既存の sensor に新しい一群を加えたときの normalized pressure の極限の差を $B$ とする。新しい facet の各切片を変数として、微分可能な点で切片に関する偏微分を $b_i$ と書く。各 $b_i$ は非負で、ある一つの sensor に属するものについて
+\[
+ \sum_{i\text{ がこの sensor に属する}} b_i=\bar k .
+\]
+実際、この sensor の全切片を $u$ 増やすと、もとの sector における比は $uk$ 増え、dummy の寄与は変わらない。新たな上限はこの比以上なので、極限を取ってから $u$ で割り、正負両方から零に近づけると等号を得る。微分と極限の交換は要らない。局所 Lipschitz 性、単調性、微分可能な点を選べることは [ERH, \S11.2.1、75頁] を使う。
+
+\paragraph{素数ごとの比較}
+facet の値が clause の値および $W(s)$ に等しく、$W(s)\ge0$ となる $s$ の集合を active set とする。これが空なら $b_i=0$ である。有限個の $v\mid p$（$p>m$）を選ぶ。各 facet $i$ について $n_i(v)\in\{0,\ldots,m\}$ を選び、正なら、その active set は空でなく、閉近傍上で $W$ を狭義に上回る tag-$n_i(v)$ certificate が既存の系から得られると仮定する。積分上界を任意に小さくできる補助操作は許す。$n_v$ を正規化した local degree として
+\[
+ \gamma_i=\sum_v n_v n_i(v)d_p\log p
+\]
+とおく。$v$ ごとに切片を $cn_i(v)d_p\log p$ 下げた後の増分を $B'_v$ と書く。
+
+局所での pressure の差 $\overline{\sup_{\mathcal P}(R_{\mathcal P}-R_H)}$ の上界として $B'_v-B$ が使える [ERH, 式(11.6)、76頁]。これを原典の式(4.4)に入れる理由を確認する。同じ sector $A$ を各 $v$ で使うと、両者の score が同じなので
+\[
+ \frac{\mathcal P(A)-H(A)}{N}\le R_{\mathcal P}-R_H+o_t(1).
+\]
+右辺は各場所で最適化してよい。選ばなかった有限場所では $A$ が整なので差は非正。一方、無限場所では各 sensor の二項係数の積は $\binom{tND_f}{tNk}$ 以下である。$tND_f$ 個から $tNk$ 個を取るすべての方法のうち、各コピーで指定個数を取るものを数えたからである。$h_z$ を信号の log width の上界として
+\[
+ U_{\rm all}=\sum_{\rm all}\left(
+ \bar k h_z+\bar k\log\frac{e\overline{D_f}}{\bar k}\right)
+\]
+が無限場所の $\log F_v(A)/(tN)$ の極限を抑える。$\bar k=0$ での項は零とする。最大成分から Euclidean norm に移る誤差は、次数が $O(tN)$ なので $O(\log(2+t)/t)$ で消える [ERH, 補題11.1、74頁]。
+
+$\lambda=c/t$ として product formula を $N$ で割り、上線の極限を取れば
+\[
+ 0\le \sum_{v\text{ を選択}}n_v(B'_v-B)+c U_{\rm all}.
+\]
+$A$ を $c$ と独立に選んであるため、$c$ で割り $c\downarrow0$ とすると
+\begin{equation}\label{c5:act}
+ \sum_i b_i\gamma_i\le U_{\rm all}.
+\end{equation}
+これが [ERH, 定理11.2、76頁] の \key{activation inequality} である。
+
+\paragraph{余剰が大きいほど冪は使われない}
+新しい各 sensor の全 active facet で $\gamma_i\ge h_z+r$ とする。ここで $r>0$ は共通とする。$U$ を既存の sensor の $U_{\rm all}$ への寄与の上界とする。関数 $k\log(eD_f/k)-(r/2)k$ は $k=D_f e^{-r/2}$ で最大になるので、\eqref{c5:act} の両辺から高さの項を消すと
+\begin{equation}\label{c5:decay}
+ \frac r2\sum_{\rm new}\bar k
+ \le U+e^{-r/2}\sum_{\rm new}\overline{D_f}.
+\end{equation}
+既存の read を $G_z=0$ とする。原典の $P_W=\sup_P(W(s(P))-G_z(P))_+$ は、ここでは $\max(0,\sup_s W(s))$ となる。一つの sensor の全切片を $P_W$ だけ下げれば、profile は零以下になり、中心での read で足りる。もとの sector が失う score を比較すれば $B\le\sum_{\rm new}P_W\bar k$ である。従って、新しい $n$ 個の sensor で $P_W\ll S$、$s\le S/2$ で $f<0,\ f<g$ なら、補題11.1による $\overline{D_f}\le 2/S$ と合わせて
+\begin{equation}\label{c5:batch}
+ B\ll\frac{SU+n e^{-r/2}}r .
+\end{equation}
+これは [ERH, 系11.3、77--78頁] の使い方である。既存の系の $U$ を固定した後に $S$ を小さくできれば、第一項も小さくなる。
+
+\section{一度の prime excess を三段階で使う}\label{c5:stages}
+\subsection{Low sensors が用意するもの}
+各 $x_i$ の帯 $S_i$ の全域とその小近傍で、$v_i s$ 以上に達する read を作る。小さい $\eta>0$ を取り、$\rho=\eta^3$ とする。対数距離で半径 $\rho$ の網を $S_i$ 上に取り、各中心 $a$ に
+\[
+ W_a(s)=(1+\eta)v_i s-(v_i/\eta)|s-a|
+\]
+を置く。帯から対数距離 $\rho$ 以内ならある中心で $|1-a/s|\le e^{2\rho}-1<\eta^2$ なので、$W_a(s)\ge v_i s$。一方、$W_a>0$ となるのは $a$ の対数距離 $O(\eta)$ 以内だけである。
+
+既に $x_i$ が保持される $K_i$ からは $h_{K_i}$ まで読める。各中心の寄与を単純に足すと、網を細かくするほど不利になる。同一信号上の最大値だけで評価できるのが [ERH, Remark 7.13、55--56頁、式(12.1)、79頁] の要点である。実際、$U(P)=(v_i s(P)-h_{K_i}(P))_+$ は一次斉次で、$s(P)\le0$ では消える。従って
+\[
+ \int_{s(P)\in S_i}U(P)\,d\Lambda(P)
+ =\int U(\theta)\,d\mu(\theta)\int_{S_i}\frac{ds}{s}
+ =(\log q)\int U(\theta)\,d\mu(\theta).
+\]
+$S_i$ の区間数を $J_i$ とすると、傾きと帯の拡張から来る誤差は $O(\eta v_i(\log q+J_i))$。$\eta=\exp(-(\log m)^{A_0})$ で $A_0$ を全 QP 上界の指数より十分大きく取れば、総和は $o(n)$ になる。これで増分の合計は $\mathcal B_{\mathrm{low}}+o(n)$ に収まる。一方、次に既存分として必要な無限場所での上界は
+\[
+ U\le n m^{2+60\xi}
+\]
+である [ERH, 補題12.1、79頁]。この補題が第4章の angular budget を使う。二つの上界を混同してはいけない。
+
+\subsection{Tag test を使える位置}
+不分岐な $p\ge X/m^{5\xi}$ と Frobenius が $h^{-1}$ の場所を取る。$\sigma>0$ で、ある $l\in L^\circ$ に対し $|\log(p\sigma/l)|\le\rho$ とする。水平座標 $\sigma$ の点を調べるため、すべての momentum を $\sigma$ で割る。元の座標 $P$ で $ls(P)/\sigma\in S_i$ なら
+\[
+ p s(P)=\frac{p\sigma}{l}\frac{l s(P)}{\sigma}
+\]
+は $S_i$ の対数距離 $\rho$ 以内に入る。不分岐性より素点 $v$ の付値環 $R_v$ で $h(x_i)^p\equiv x_i\pmod{pR_v}$ なので、tag-$1$ の profile は $\max_aW_a(ps(P))/p\ge v_i s(P)$ となる。よって第4章の tag test が働き、上の条件を満たす $\sigma$ の任意のコンパクト集合上で、全出力の $w=h(y)$ に $3s/4$ を超す tag-$m$ certificate を得る [ERH, 補題12.2、79--80頁]。全信号で同じ $l$ を用いた点が重要である。
+
+\subsection{High sensors の三段階}
+尺度 $S$ ごとに $n$ 個の出力に一つずつ sensor を付け、これを一つの \key{batch} とする。正の領域を $S$ の近くに限り、深さ $a$ に対し
+\[
+ W(s)<1.1as\quad(s>0),\qquad
+ W(s)>0.8as\quad(|\log(s/S)|\le r_1)
+\]
+とする。後者の区間を core と呼ぶ。$r_1>0$ は小さい固定値。$as-C|s-S|$ を出発点に短い facet に分割し、微分可能な切片を選べる [ERH, \S12.2.1、80--81頁]。その際 $P_W\ll S,\ \overline{D_f}\le2/S$ を保てる。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \x/\a/\b/\c in {0/{1/2}/{\asymp\log m}/{=m^\xi/2},4.5/{1/5}/{\lceil C_0\log m\rceil}/{\gg\log m},9/{1/16}/{O(m^2)}/{\gg C_0\log m}}{
+\filldraw[fill=mist,draw=rulegray,rounded corners] (\x,0)rectangle ++(3.5,2.25);
+\node[ink] at (\x+1.75,1.8){$a=\a$};
+\node[ink] at (\x+1.75,1.13){$\b$ 組};
+\node[tealbook] at (\x+1.75,.45){$r\ \c$};}
+\foreach \x in {3.55,8.05}{\draw[->,coral,thick](\x,1.13)--++(.84,0);}
+\end{tikzpicture}
+\captionof{figure}{左から順に深さ $a$ を下げる。各箱に batch 数と余剰 $r$ の大きさを記した。最初の余剰は $r=m^\xi/2$。後二段は直前の core を使う。}
+\end{minipage}\end{center}
+
+\paragraph{第一段。過剰を使う}
+$X^{-1}\mathcal H$ の各区間の対数中心 $S$ に batch を置く。$\mathcal H$ の成分の対数長の一様下界の $1/4$ よりも小さな $r_0>0$ を取り、$W\ge0$ となる範囲を $|\log(s/S)|<r_0$ の中に収める。このとき $Xs\in\mathcal H$ である。各 facet の active set の対数直径を $\rho/2$ 未満にし、そこから一つの $s$ を選ぶ。原典の式(3.4)において拡大率を $Xs$ に取ると、数えられる各素数で $ps\in L^\circ$。従って active set 全体の閉近傍に同じ素数を使える。$1.1/2<3/4$ より必要な tag は $m$ 個そろう。よって
+\[
+ \gamma_i\ge m\left(\frac{\log q}{d}+m^{-1+\xi}\right),
+ \qquad h_w\le \frac{m\log q}{d}+o(\log m).
+\]
+$r=m^\xi/2$ を取れる。$m^{-\xi}/X\le S\le m^\xi/X$ で全 batch を一括して \eqref{c5:decay} に入れると
+\[
+ \frac Bn\ll \frac{m^\xi}{Xr}
+ \left(m^{2+60\xi}+e^{-r/2}Xm^\xi\log m\right)=o(1).
+\]
+第一項には $(2+60\xi)(1/2-\delta)<1$、第二項には指数関数の減衰を使った。式(3.4)を使うのはここだけである。
+
+\paragraph{第二・三段。既に読んだ領域を使う}
+直前の段で互いに交わらない core が $B_0\gg\log m$ 個あるとする。新しい尺度 $S$ を小さくし、各 facet で二つの素数集合を使う [ERH, 式(12.2)、81頁]。
+\begin{enumerate}
+\item $ps\in L^\circ$ なら先ほどと同じく $m$ 個の tag を取る。
+\item $ps$ が既存の core の対数半径を半分にした区間に入る完全分解素数では、$w^p\equiv w$ を使う。以前の $W_{\rm old}(ps)/p$ が $0.8a_{\rm old}s>1.1as$ を満たし、もう一つの集合で tag を一個ずつ得る。
+\end{enumerate}
+以前の core は $O(m^\xi/X)$ の位置にあり、$\min L^\circ\ge m^{-\xi}$ だから、二つの集合は交わらない。$m$ と既存の位置を固定して $s\downarrow0$ とすると、Chebotarev の素数定理と部分和法により、各規則で $ps\in[A,B]$ に対応する重み付き和は tag を掛ける前で $\log(B/A)/d$ に近づく。$K=\Q$ なら $\sum_{A/s\le p\le B/s}(\log p)/p$ の極限にほかならず、$1/p^2$ の補正は消える。
+
+$L^\circ$ の対数長は $\log q-m^{-3}$ 以上で、半径を半分にした一つの区間の対数長は $r_1$。十分小さい尺度で、$\kappa=r_1/(2d)$ と書けば
+\[
+ \gamma_i\ge m(\log q)/d-1+\kappa B_0 .
+\]
+従って $r=\kappa B_0/2$ とできる。既存分 $U$ を固定後に $S\le ne^{-r/2}/(1+U)$ も満たせば、\eqref{c5:batch} の右辺は $O(ne^{-r/2}/r)$ に下がる。第二段の $\lceil C_0\log m\rceil$ 組の増分の和は $o(n)$。第三段では $C_0>12/\kappa$ と選べば $e^{-r/2}\le m^{-3}$ なので $O(m^2)$ 組を置いても合計は $o(n)$ である。
+
+\paragraph{なぜ $m^2$ 組なのか}
+完全分解する補助素数 $\ell$ を $m^2\le\log\ell\le2m^2$ に取る。対数座標の円 $\R/(\log\ell)\Z$ を、半径 $r_1$ の core で覆うには $O(m^2)$ 組で十分である。中心を $\log\ell$ の整数倍だけ左へずらせば、円上の点を変えずに $S$ をいくらでも小さく取れる。この選択は $m$ を固定するごとに有限回で済む。
+
+\section{補間で exact copies を回収する}\label{c5:extract}
+最後に $V=D/100$ に $y$ の基底ベクトルを付ける。$w=h(y)$ の値を区別できれば $h$ が全単射なので十分である。ここで使う [ERH, 補題7.14、56頁] を述べる。素体 $\F_\ell$ 上の有限 pressure の系で、$z$ が原点で使え、正のコンパクト集合 $S_*$ が $\ell^\Z$ 倍で正の半直線を覆い、そこで $v s$ 以上の read があれば、$vD$ に $z$ の基底を付ける費用は $O(1/t)$ で済む。$z^\ell=z$ が同じ情報を別の尺度に移す。第三段の core では $0.8/16>1/100$ なので深さが足りる。
+
+\paragraph{独立な入力を借りる}
+$K$ の整基底を固定し、座標の最大値が $e^{C_1m}$ 以下の整数の箱 $Z$ から、独立に $z$ を取る。第三段の各 sensor の二つの clause に $V\cdot P$ を加えた mask を $z$ に置く。これが原典の \key{catalyst} であり、その pressure を $C$、dummy 分を $C_{\rm dum}$ とする。
+
+異なる二点の差の絶対ノルムは $(C_K e^{C_1m})^d<\ell$ である。従って $\ell$ の上の一つの素点で還元しても $Z$ は単射的に移る。補題7.14で基底を付け、mask を除けば $O,V$ を結ぶ次元 $|Z|$ の wire が残る。還元で評価は増えず dummy 分は不変なので
+\[
+ C-C_{\rm dum}\ge |V|\log|Z|-o_t(1).
+\]
+
+\paragraph{一つの添字を何度も使う}
+一つの出力について、値の種類を $M\le e^{O(m)}$、コピー数を $B_*=m^3$ とする。$c=1,\ldots,B_*M+1$ を共通の添字に取り、$O,V$ とこの出力の第三段の全 sensor の位置で共有する。これらは有界な線分上にあるので、追加費用は $O(\log(B_*M+1))=O(m)$ である。
+
+各コピーで $Z$ の半径を $1+e^{-m}$ 倍した箱 $Z'$ の独立な値 $z'$ を、wire で $O,V$ に置く。$C_1$ を十分大きく取ると全 $z+cw$ が $Z'$ に入る。恒等式
+\[
+ z'-cw=-c(w+Y)+cY+z'
+\]
+の三項は順に既存の二つの clause と $V\cdot P$ で読める。従って $z'-cw$ には catalyst の mask を dummy 分だけで付けられる [ERH, 補題7.4、47頁、定理7.12、54頁、\S12.3.1、82--83頁]。
+
+$O$ で $z'=z+cw,\ z\in Z$ の項を残し、ここでの添字を $z$ に直す。$V$ 以外で共通添字 $c$ を消せば、mask の入力は $z$ となり、$c$ に依存する箇所は $V$ だけになる。$V$ で $0\le e_j<M$ を選び
+\[
+ \left[c^{\sum_j e_j}\right]\prod_{j=1}^{B_*}(z_j+cw_j)^{e_j}
+ =\prod_{j=1}^{B_*}w_j^{e_j}
+\]
+を取り出す。左の多項式の次数は $B_*M$ 以下だから、標数零では指定した $B_*M+1$ 点での値の線形結合でこの操作ができる。さらに各コピーの $M$ 通りの異なる $w_j$ に対して、冪 $0,\ldots,M-1$ の Vandermonde 行列を逆にすれば、値そのものの基底ベクトルが得られる。こうして出力と同時に、独立な catalyst も戻ってくる。
+
+\paragraph{最後の不等式}
+一つの出力の追加前後の pressure を $R,R'$ と書く。局所線形写像での単調性と加法性から
+\[
+ B_*(R'+C)\le B_*(R+|V|\log|Z'|+C_{\rm dum})+O(m).
+\]
+先ほどの $C-C_{\rm dum}$ の下界を引き、一つの出力について
+\[
+ \overline{R'-R}
+ \le |V|\log\frac{|Z'|}{|Z|}+O(m/B_*)
+ = O(e^{-m}+m^{-2}).
+\]
+全 $n$ 出力の合計でも $o(n)$ である。ここまで済ませてから、係数を $(\alpha)$ で還元する。$e_0$ と $e_q$ は異なる添字のまま残る。低い方の信号は今こそ $\F_q$ 上で $S_i$ に補題7.14を使い、剰余をコピーすればよい。$t$ を先に無限大にするので、固定した $X$ ごとに有限個のこの操作の誤差は消える。sensor を取り去って
+\[
+ J(T^+)\le H(T)
+ +\underbrace{\mathcal B_{\rm low}+o(n)}_{\text{low sensors}}
+ +\underbrace{o(n)}_{\text{high sensors}}
+ +\underbrace{o(n)}_{\text{exact copies}}.
+\]
+両辺から $H(T)+\mathcal B_{\rm low}$ を引いて $n$ で割ると、求める $e(T)\le o(1)$ を得る。
+
+\section{演習と解答}
+\begin{exercise}[二項係数の費用]
+他の sensor がなく、$\bar k>0$ で $\Gamma\ge h_z+5$ が全 active facet の利得の共通下界であるとき、$\bar k/\overline{D_f}$ を上から抑えよ。
+\end{exercise}
+\begin{proof}[解答]
+\eqref{c5:act} を $\bar k$ で割ると $5\le\log(e\overline{D_f}/\bar k)$。したがって $\bar k/\overline{D_f}\le e^{-4}$、約 $1.83\%$ 以下である。
+\end{proof}
+
+\begin{exercise}[尺度の順番]
+$r=a\log m$、$a>0$ とし、$O(m^2)$ 組で各組の増分が $O(ne^{-r/2}/r)$ と分かった。この上界だけで総和が $o(n)$ と言える $a$ の範囲を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$n$ で割った総和は $O(m^{2-a/2}/\log m)$ だから $a\ge4$ で十分である。等号のときも分母が発散する。$a<4$ ではこの上界だけからは結論できない。
+\end{proof}
+
+\begin{exercise}[共通の添字]
+$P(c)=(z_1+cw_1)(z_2+cw_2)$ とする。$P(1),P(2),P(3)$ から $w_1w_2$ を求めよ。$w_j\in\{0,q\}$ のとき、先に標数 $q$ に移ると何が失われるか。
+\end{exercise}
+\begin{proof}[解答]
+定数項と一次項を消す二階差分を取れば
+$w_1w_2=(P(3)-2P(2)+P(1))/2$。
+各 $w_j$ の値から基底に戻す行列の行列式は
+$\det\left(\begin{smallmatrix}1&1\\0&q\end{smallmatrix}\right)=q$。
+標数 $q$ では二列が一致し、$0$ と $q$ の判定ができない。標数零で基底を作ってから係数を還元する順番が効いている。
+\end{proof}
+\bookspacing{1.205}
+\chapter{独立な桁から下界を作る}\label{ch:6}
+第3章では、上の桁 $v$ を知る代わりに差 $v-b$ を知ると、整数の値を後から教える余地が残った。今度は、各素数で $m$ 個の tag を通すための情報を先に渡しても、なお $A$ 桁分の余地を残したい。
+
+\paragraph{原典と範囲}
+[ERH, 定理5.6、36頁、\S\S13--20、86--142頁] を扱う。第4章の regular data を固定し、$q$ は十分大きい固定素数とする。$H,J$ も第5章と同じ組を取る。ここでは prime excess を仮定しない。各桁の構成については [ERH, 定理13.2] を引用して、構成に必要な仕組みを説明する。その定理から下界を導く計算を本章で行う。図、小さい数による計算と演習は本書の補足である。
+
+\section{どの方向に一桁分の余地があるか}\label{c6:aperture}
+第4章の $d=[K:\Q]$ と $m=q^u$ に対し
+\[
+ c=\frac{\log q}{d},\qquad A=\lfloor\sqrt{\log m}\rfloor,\qquad
+ N=\lfloor m^{1+2\xi}\rfloor
+\]
+と置く。$A$ は増えるが $A=o(\log m)$ だから、出力に許された log width $cm+o(\log m)$ で $m+A$ 桁を扱える。ところが $N$ は $m$ よりずっと大きい。長い方の $N$ 桁は出力の差を分けて持つために使う。なぜそれほど長くするのかは最後の繰り上がりの評価で分かる。
+
+\paragraph{Finite read}
+値 $x$ を有限可換群 $G$ に取り、$u_1+u_2+u_3=x$ を満たす全組を足し合わせる。中心 $O$ には組全体、各 $K_i\ni O$ には $u_i$ を記録する。この $u_i$ を \key{share} と呼ぶ。$x=0$ として単位 tensor に同じ操作をしても、二つの share は自由に動く。この分の値は初めから差し引く。これが \key{baseline} を除いた \key{normalized increment} である。この時点では lane 数 $n$ で割らない。
+
+[ERH, 定義6.2、定理6.3、系6.4、39--41頁] から使う公式をまとめる。$P=(s,r)$、$F(P)=\min_i h_{K_i}(P)$ とし、単位円上で $d\mu=d\theta/2$ とする。
+\begin{align*}
+ \text{baseline}&=(\log |G|)\int \left(\sum_i h_{K_i}-F\right)d\mu,\\
+ 0\le\text{normalized increment}&\le(\log |G|)\int F\,d\mu.
+\end{align*}
+上界は profile を $0$ から $F$ に変えたときの増分の評価である。$x$ が他の全情報から独立で、$G$ を自由に動く diagonal として $U\ni O$ に置かれている場合、増分はちょうど
+\[
+             (\log|G|)\int(F-h_U)_+\,d\mu
+\]
+となる。実際、$-x$ を $U$ にある第4の share と考えれば、四つの和は零になる。四つの baseline から元の三つの baseline と $W(U)\log|G|$ を引くと、積分内に $F-\min(F,h_U)$ が残る。
+
+\paragraph{出力を置く三角形}
+$D=(1,0)$、$L_0=m^{10}$ と置き、出力の材料を
+\[
+ K_y=\operatorname{conv}\{O,a,b\},\qquad
+ a=L_0(2,-1),\qquad b=L_0(-3,1)
+\]
+に置く。$s>0$ のとき傾き $t=r/s$ を使うと
+\[
+ h_{K_y}(P)/s=L_0\max\{0,2-t,t-3\}.
+\]
+したがって $2\le t\le3$ では、$K_y$ のどの点も $O$ より先に出ない。ここが \key{aperture} $\Omega$ である。$O$ から $D,2D-a,2D-b$ へ引いた三線分を上の $K_i$ に使う。$s\le0$ では $F=0$、$s>0$ では
+\[
+ \frac{F(P)}s=\min\big\{1,(2-h_{K_y}(P)/s)_+\big\}.
+\]
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=4.45cm,y=1.7cm,>=Stealth,font=\small]
+\fill[mist] (2,0) rectangle (3,1);
+\draw[->,slate] (1.23,0)--(3.85,0) node[right]{$t$};
+\draw[->,slate] (1.35,-.06)--(1.35,1.65) node[above]{$F/s$};
+\draw[rulegray,dashed] (1.35,1)--(3.25,1);
+\foreach \x in {1.5,1.75,2,3,3.25,3.5}{
+\draw[slate] (\x,.04)--(\x,-.04) node[below]{\x};}
+\draw[slate] (1.34,1)--(1.36,1)node[left=3pt]{$1$};
+\draw[tealbook,very thick] (1.35,0)--(1.5,0)--(1.75,1)--(3.25,1)--(3.5,0)--(3.72,0);
+\draw[coral,densely dashed,thick] (1.62,1.52)--(2,0)--(3,0)--(3.38,1.52);
+\node[tealbook] at (2.5,.53){$\Omega$};
+\node[coral,anchor=west] at (2.07,1.36){$h_{K_y}/s$};
+\end{tikzpicture}
+\captionof{figure}{$L_0=4$ として拡大した断面。実線は三つの support function の最小値を $s$ で割ったもの。破線が零の区間では、出力の材料を先に置いても一桁分の増分が残る。}
+\end{minipage}\end{center}
+
+$\theta$ を $P$ の偏角に取ると、$t=\tan\theta$ で $s\,d\theta=dt/(1+t^2)^{3/2}$ となる。従って
+\begin{equation}\label{c6:delta}
+ \Delta=\int_\Omega s\,d\mu
+ =\frac12\left(\frac3{\sqrt{10}}-\frac2{\sqrt5}\right)>0.
+\end{equation}
+$I_F=\int F\,d\mu$ と置く。$F/s$ が正になり得る範囲は $[2,3]$ の両端から高々 $2/L_0$ ずつ広がる。従って $0\le I_F-\Delta\le 2/L_0$ であり、十分大きい $m$ では $F$ は傾き $[1.9,3.1]$ の扇形 $\Omega^+$ の外で零になる。
+
+\section{一つの桁に二つの信号を用意する}\label{c6:digit}
+$(\alpha)$ は完全分解する素数 $q$ の上の主素イデアルである。$\Z$ から $\OO_K/(\alpha^j)$ への自然な写像の核は $q^j\Z$ である。実際、分岐指数は $1$ で、$q$ と互いに素な整数は $(\alpha)$ で単元である。像も商環も $q^j$ 元なので
+\[
+                 \Z/q^j\Z\simeq \OO_K/(\alpha^j).
+\]
+したがって additive group は巡回群である。各 $j$ に対し [ERH, 式 (3.10)、26頁] の生成元
+\[
+    (\beta_j)=(\alpha^j),\qquad |\sigma(\beta_j)|\asymp_K e^{cj}
+\]
+を用いる。単数を掛けて全ての埋め込み $\sigma$ で大きさをそろえるのであり、$\beta_j=\alpha^j$ は仮定しない。剰余類の代表元も各埋め込みで大きさ $O_K(e^{cj})$ に取れる。整数基底で $x/\beta_j$ の各座標を最も近い整数に丸め、その元の $\beta_j$ 倍を $x$ から引けばよい。
+
+\paragraph{どこでどちらを使うか}
+各位置 $m\le j<N$ に $n$ 個の出力をもつ独立な tensor $T_j$ を用意し、$z_j,o_j$ をそれぞれ $n$ 成分の整数環値の信号とする。素数 $p$ の上で tag を調べるときは $z_j$ を使う。$(\alpha)$ で読める量を測るときは $o_j$ を使う。この区別を許すのが、次の定理の \key{free correction} である。
+
+\begin{theorem}[Digit theorem、{\rm [ERH, 定義13.1、定理13.2、88--89頁]}より引用]
+本章冒頭の仮定のもとで、十分大きい $X$ に対し上で選んだ $F$ と各 $j$ について、次の性質をもつ \key{full digit circuit} が存在する。精度 $R$ と深さ $\tau$ は
+\[
+ R=\begin{cases}
+      m^{100}&(j<N/2),\\
+      (N-j+\log m)^{20}&(j\ge N/2),
+    \end{cases}
+ \qquad \tau=R^{-1/2}.
+\]
+$T_{j*}$ を $T_j$ に low residue copies を付けたもの、$B_j$ をその allowance とする。
+\begin{enumerate}
+\item 任意の tag test の初期条件のもとで、$\Omega^+$ 内の $s=1$ において $h(z_j)$ は各成分で tag $m$ を通す。
+\item $J(T_{j*})\ge H(T_j)+B_j-O(n/R)$。
+\item $T_{j*}$ では $z_j-\beta_j o_j\bmod\alpha^N$ が $F$ 上で known である。元のコピーと恒等式を保つ拡張の後も、この差を読むための normalized increment は零である。
+\item $T_{j*}$ で $o_j\bmod\alpha$ を $\tau F$ で読むと、$J$ の normalized increment は $n(\tau\Delta\log q-O(1/R))$ 以上である。
+\end{enumerate}
+各桁の low signals は第4章の準多項式の制限を満たし、原典の式 (5.3) の左辺は $nm^{1+10\xi}$ 以下である。$z_j$ の log width は $cj$ を、前半の桁で高々 $m\operatorname{polylog}(m)$、後半の桁で高々 $\operatorname{polylog}(R)$ だけ超えてよい。評価は位置について一様である。
+\end{theorem}
+
+ここで $\operatorname{polylog}(x)$ は $C(1+\log x)^C$ 型の上界を表す。原典では $F$ も条件の範囲内で任意である。$T_j$ ごとに lane 数が違えば、共通倍数まで独立なコピーを取る。各評価は独立な積で加法的であり、test は各成分への射影に沿って引き戻せるので同じ条件が保たれる。
+
+\notice{二種類の加法}{tag は $p$ の上での恒等式に沿って足し算を調べる。free correction は $(\alpha^N)$ を法とした加法で使う。$p$ と $q$ は異なるので、一方の合同を他方に持ち込むことはできない。}
+
+\section{Reflection と filtered power}\label{c6:mirror}
+定理の第1条件と第4条件は別々の困難を含む。$m$ 個の因子を掛けても、特定の方向で一因子だけが寄与するなら tag が一つしか得られない。逆に tag の取りやすい項だけを残すと、せっかく読めていた剰余が消える恐れがある。[ERH, \S2.7、15--17頁、\S\S15--18] の二つの工夫を見よう。
+
+\paragraph{方向で分担を指定する}
+整数の信号を $x=x_A+x_B$ と書く際、大きな箱から新しいラベル $x_A$ を取り、$x_B=x-x_A$ と決めて別々の点に置く。和は整数環で等しい。この操作を反復し、各項を担当する扇形の外では support function が大きくなる多面体に置く。これが \key{fan split} である。外側ではコピーだけで tag を通せるため、最後の spectrum に寄与し得る方向を絞れる。分割が $H,J$ の増分の差に及ぼす誤差評価は [ERH, 補題15.1、系15.2、95--96頁] による。
+
+二つの \key{packet} の momentum を $P_x,P_y$、和を $P_w$ とする。それぞれの水平成分は正、傾きは $a_x<a_w<a_y$ とする。縦成分を比べれば
+\[
+ a_w=\frac{s(P_x)a_x+s(P_y)a_y}{s(P_w)},\qquad
+ \frac{s(P_x)}{s(P_w)}=\frac{a_y-a_w}{a_y-a_x}.
+\]
+例えば $a_x=-2,\ a_y=4$ のとき、出力の傾きを $2$ に絞ると水平成分の比率は $1/3$ に決まる。幅のある区間で $|a_w-2|\le\delta$ とすれば、両入力の傾きが固定のとき比率の誤差は $\delta/6$ 以下である。$a_x=a_y$ ではこうした逆算はできない。
+
+次数 $1$ と $i-1$ の積を作るたびに、右辺が $1/i$ に近い出力を残すのが \key{filtered gate} [ERH, 定義17.2、111頁] である。比率が正確に $1/i$ なら、積全体の水平成分が $1$ のとき、最後の一因子は $1/i$、残りは $(i-1)/i$ を分担する。残りにも同じ計算を繰り返すと全因子の分担は $1/i$ にそろう。実際には、残した区間の幅を含めて全ての分解に対し帰納法を行う [ERH, 補題18.1、115--116頁]。
+
+\paragraph{並べ替えで増分を作る}
+$q$ 通りの値を自由に取る $n$ 成分の $Y$ と、$n!$ 通りを動く独立な置換 $\pi$ を用意する。$\pi$ の値を入手できる点なら、$Y$ から $\pi Y$ を作ることができる。離れた点で $Y$ しか持たなければ事情は違う。次の例は \key{Mirror bound} [ERH, 定理16.1、98--99頁] の特殊化である。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\begin{scope}[shift={(2.9,0)}]
+\fill[mist](-2.15,0) rectangle (2.15,1.6);
+\draw[slate,->](-2.38,0)--(2.38,0);
+\draw[slate,->](0,-.4)--(0,1.98);
+\draw[tealbook,line width=1.5pt](-2,0)--(2,0);
+\draw[ink,thick](0,0)--(-1,1);
+\fill[ink](-1,1)circle(2pt)node[above]{$Y,\ \pi Y$};
+\node[below right]at (0,0){$O$};
+\node[below]at (-1.28,0){$\pi$};
+\node[above,ink]at(0,2.05){同じ点 $V$ に二つの値};
+\end{scope}
+\begin{scope}[shift={(9.05,0)}]
+\fill[mist](-2.15,0) rectangle (2.15,1.6);
+\fill[sand](-2.15,0) rectangle (2.15,-1.55);
+\draw[slate,->](-2.38,0)--(2.38,0);
+\draw[slate,->](0,-1.65)--(0,1.98);
+\draw[tealbook,line width=1.5pt](-2,0)--(2,0);
+\draw[ink,thick](0,0)--(-1,1);
+\draw[coral,thick](0,0)--(-1,-1);
+\draw[->,coral,dashed](-1,.87)--(-1,-.85);
+\fill[ink](-1,1)circle(2pt)node[above]{$V$};
+\fill[coral](-1,-1)circle(2pt)node[right]{$V'$};
+\node[right]at (.2,.75){$Y$};\node[right]at (.2,-.75){$\pi Y$};
+\node[above,ink]at(0,2.05){二枚を軸で開いた配置};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{$\pi$ を知る水平線分で二枚の平面をつなぐ模式図。二枚目の $V=(-1,1)$ は開くと $V'=(-1,-1)$ に移る。右は下界を比較するための補助空間である。}
+\end{minipage}\end{center}
+
+$Y$ の配置を $K_0=K_1=\{O,V\}$、$\pi$ の配置を $S=\{-2D,O,2D\}$ とする。$s>0,\ r\le-s$ で $h_{K_0}=\max(0,r-s)=0$ となり、$S$ は $K_0$ の水平射影を凸包に含む。したがって原典のパラメータを $T=2$ として定理が使える。$V$ で $\pi Y$ を追加する際の $J$ の増分を $C_n$ と書くと
+\[
+ \lim_{n\to\infty}\frac{C_n}{n\log q}
+ \ \ge\ \int_{s>0,\ s<r\le2s}(r-s)\,d\mu
+ =\frac12\left(\sqrt2-\frac3{\sqrt5}\right)>0 .
+\]
+$\pi$ をあらかじめ一つに固定した場合は $V$ で単に局所写像を施せば済み、増分は零になる。上の極限は $Y$ と $\pi$ の両方を動かした効果を測っている。
+
+\paragraph{剰余が残ることをどう確かめるか}
+実際の配置 [ERH, \S17.3、110--111頁] では鏡の範囲を大きく取る。$k$ が $q$ の冪なら $b^k=b$ が $\F_q$ 上で成り立つが、掛け算の途中で項を捨てた後の信号 $o$ にこの等式をそのまま使えない。そこで入力と出力に radial probes を加え、出力の probe が無料になる尺度と、少し大きい尺度での増分を比べる。二つの評価の共通項を引いてできる割線の傾きが、大きい尺度の増分を下から抑える [ERH, \S18.2、116--119頁]。
+
+この計算の結果である [ERH, 命題18.3、118頁] を、全座標を元の順で読み、全 profile を $\tau F$、原典の $\lambda$ を $\tau$ として使う。$B=R^{C_0}$、$C_0\ge1$ はここだけの精度パラメータとする。$\Gamma_+=\{s>0,\ r>s\}$ に対し、一つの lane 当たり
+\[
+ (\log q)\int_{\Gamma_+}\min(\tau F,\tau s)\,d\mu
+      -O_q(\tau B^{-2}+B^{-60})
+ \ \ge\ \tau\Delta\log q-O_q(R^{-1})
+\]
+の増分がある。実際、$\Omega\subset\Gamma_+$ で $F=s$ だからである。これが第4条件に必要な精度である。
+
+\section{桁の位置で構成を変える理由}\label{c6:high}
+\paragraph{Low digit}
+$j<N/2$ では $k=m$ 個の因子を使う。原典の入力 $A+\lambda Y$ の $A$ を桁数と区別して $A_0$ と書く。$A_0$ は $Y$ と独立に取る。係数ごとに分割を行った出力多項式を $\sum_{e=0}^k C_e\lambda^e$ とし、$o=C_k$ を取る。整数環で
+\[
+ z=\frac{\beta_j}{\alpha^k}\sum_{e=0}^k C_e\alpha^e
+   =\beta_j o+\sum_{e<k}\beta_j\alpha^{e-k}C_e
+\]
+と置けるのは $j\ge k$ のためである。素数 $p$ での検査には左辺、$(\alpha)$ で増分を調べるときには右辺の先頭を使う。低次項の和が free correction になることには、各係数をどこで読めるかの検証が要る [ERH, \S\S17.3--18.1、110--116頁]。
+
+\paragraph{High digit}
+$j$ が $N$ に近づくと、$z_j$ を $\beta_N$ で割った後にも構成中の大きな係数が残り得る。幅を抑えるため $k=q$ にとどめて、$o$ と最後の積の方向のデータを残す。この段階の条件が \key{high seed} [ERH, 定義15.3、97--98頁] である。例えば最後の積の三つの傾きの区間を分離し、どの傾きを選んでも先の比率が $1/(2q)$ 以上 $2/q$ 以下となるようにする。[ERH, 定理17.1、107頁] が与えるのは前半の full digit circuit と後半の high seed までである。
+
+後半には $m$ 個の tag を得る仕事が残る。二進表示の bit $b$ は $b^k=b$ を満たすが、一因子が水平成分を独占すれば、その積から多くの tag は得られない。そこで、ある因子を掛ける前後の方向の変化を使う。
+
+\paragraph{Angular clock の簡単な模型}
+[ERH, \S19.1、124頁] のように、出発点 $P$ と増分 $Q$ に対し線形形式 $\ell$ が $\ell(P)=1,\ \ell(Q)=0$ を満たすとする。方向のみで決まる $t(P)=s(P)/\ell(P)$ について
+\[
+               t(P+Q)-t(P)=s(Q).
+\]
+例えば $\ell(s,r)=r,\ P=(2,1),\ Q=(3,0)$ では、二つの傾きの逆数の差が $5-2=3$ を返す。実際には幅をもつ方向の区間を使い、変化量を区間に分けて作用素の積を順序付きで分解する。
+
+\paragraph{短い積を消す}
+[ERH, 補題19.3、127頁] の背後にある一変数計算を見よう。ここでの $k$ は bit の計算で指定する消滅次数である。
+\[
+ P_k(X)=\sum_{u=k}^{2k-1}\binom{2k-1}{u}X^u(1-X)^{2k-1-u}.
+\]
+各項は $X^k$ で割れる。全二項展開から引くと $1-P_k$ は $(1-X)^k$ で割れる。従って $M^2=M$ なら、中心変数 $Z$ に対して
+\[
+ P_k(M+ZI)=(I-M)P_k(Z)+MP_k(1+Z)\equiv M\pmod{Z^k}.
+\]
+これで途中の低い正次数の項が消える。原典では ordered factorization と合わせて、目的の方向に届かない項と、十分多くの因子がある項に分ける。
+
+\paragraph{二つの素数での役割}
+$(\gamma)=(\alpha)^{r_0}$、$r_0>0$ とし、剰余ごとに代表元を一つ決めて補助ラベル $a_0$ を取る。$L_{a_0}=\gamma b+a_0$ とすると、$p$ の上で $h(\gamma)$ は単元なので $b=(L_{a_0}-a_0)/\gamma$ を共役して還元できる。一方、$(\alpha)$ では $L_{a_0}$ の剰余から $a_0$ 自体を復元できる。これを \key{pad} と呼ぶ。
+
+原典は、pad の少ない項から tag を得て、多く含む項で補正を作る。一つの項で展開した slot 数を $e$ とする。$r_0e\le 2kr_0=o(N)$ なので、十分大きい $N$ で $r_0e\le j$。従って $\beta_j$ を掛ければ分母 $\gamma^e$ を消せる。これが $j\ge N/2$ を使う箇所で、$(\alpha^N)$ を法として $\gamma$ の逆元を取る操作はない。[ERH, 定理20.1、129頁、\S\S20.4--20.7、133--142頁] は、定義15.3の全条件のもとで元の $o$ と lane 数を保ち、
+\[
+ z=\beta_j o-\mathcal R,\qquad
+ \max_\sigma|\sigma(\mathcal R)|=o(q^{j/d})
+\]
+とし、$h(z)$ の tag 条件と $\mathcal R\bmod\alpha^N$ の free correction を同時に実現する。以上が、引用した Digit theorem の二つの構成の関係である。
+
+\section{二種類の繰り上がりを分ける}\label{c6:carry}
+\paragraph{整数環での等式}
+ここからは Digit theorem を用いて、[ERH, \S14、89--94頁] の評価を導く。各 lane で $Y_0,Y_1$ をそれぞれ $(\alpha^m),(\alpha^A)$ の剰余類の代表元から独立に取る。両方を $K_y$ に置き、
+\[
+ y=Y_0+\beta_mY_1,\qquad w=y-\sum_{j=m}^{N-1}z_j
+\]
+と置く。$y$ を $\alpha^m$ で還元して $Y_0$ を取り出し、$y-Y_0$ を $\beta_m$ で割れば $Y_1$ まで分かる。$w\bmod\alpha^N$ を三つの share に分け、先の三線分に置く。その代表元を $U_1,U_2,U_3$ として、$D$ に
+\[
+             C=\frac{w-U_1-U_2-U_3}{\beta_N}\in\OO_K
+\]
+も記録する。これで元の tensor $T$ ができた。この $C$ は全ての桁に依存し得る。
+
+\begin{lemma}[{\rm [ERH, 補題14.1、90頁]}]
+この構成は admissible family を与える。
+\end{lemma}
+\begin{proof}
+出力の log width は $c(m+A)+O_K(1)=cm+o(\log m)$ 以下である。準多項式の上界は $N$ 倍しても保たれ、原典の式 (5.3) の左辺は
+\[
+ nN m^{1+10\xi}\le nm^{2+12\xi}\le nm^{2+50\xi}
+\]
+以下である。任意の test を取って $s=1$ とする。$h_{K_y}>3/4$ なら、$y$ の材料のコピーが既にある。縦成分が無限大の場合も $a,b$ の縦成分の符号が逆なのでここに入る。$h_{K_y}\le3/4$ なら $\Omega^+$ 内で $F=1$ となり、三つの share の配置の support function はいずれも $1$ 以上である。$D$ の $C$ も使えば
+\[
+         y=U_1+U_2+U_3+\beta_N C+\sum_{j=m}^{N-1}z_j
+\]
+の右辺で、共役後の各項が tag $m$ を通す。和の spectrum の包含から $h(y)$ も同じ tag を通す。この等式は $p$ の上で還元する前に整数環で成立している。
+\end{proof}
+
+\paragraph{剰余環での等式}
+$J$ の下界を取るときは $D$ の $C$ を捨てる。次に、low residue copies を加えた状況で
+\[
+       w'=Y_0+\beta_mY_1-\sum_{j=m}^{N-1}\beta_j o_j
+                                      \pmod{\alpha^N}
+\]
+を代わりに読む。なぜこれでよいのか。差 $w'-w$ は free correction の和だから、同じ profile $F$ で一方を読めば、他方は無料で読める [ERH, 定理6.6、43頁]。二つを読む順序を入れ替えると、どちらか一方だけを読む場合の normalized increment は等しい。
+
+$w'$ を読む三つの share をあらためて取り、その位置 $j$ より下の部分を $U_i^{(<j)}$、位置 $j$ の数字を $u_{i,j}$ とする。初めの $m$ 桁はまとめて選び、そこからは順に
+\begin{align}
+ C_j&=\frac{Y_0+\beta_mY_1-\sum_{m\le k<j}\beta_k o_k
+                      -\sum_{i=1}^3 U_i^{(<j)}}{\beta_j}\pmod\alpha,
+                         \label{c6:carryeq}\\
+ \sum_{i=1}^3 u_{i,j}&\equiv C_j-o_j\pmod\alpha
+                         \label{c6:constraint}
+\end{align}
+を満たす全組を取る。位置 $j$ より下で課した合同式により、分子は $(\alpha^j)$ に属する。割り算をしてから還元する順序が重要である。$\beta_j$ 倍は $\OO_K/(\alpha)$ と $(\alpha^j)/(\alpha^{j+1})$ の加法群の同型を与えるので、この桁による表示は重複も漏れもない。baseline も群の位数の対数に比例するから、各段の和は元の baseline に等しい。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\tikzset{blk/.style={draw=tealbook,fill=mist,rounded corners=1.5pt,inner sep=5pt,align=center}}
+\node[blk] (old) at (1.6,1.75){$Y_0,Y_1$ と\\位置 $j$ 未満の情報};
+\node[blk] (cj) at (4.75,1.75){$C_j$};
+\node[blk,fill=sand,draw=coral] (oj) at (4.75,.15){$o_j$};
+\node[blk,fill=sand,draw=coral] (ind) at (1.6,.15){独立な $T_{j*}$};
+\node[blk] (diff) at (7.05,.95){$C_j-o_j$};
+\node[blk] (next) at (10,.95){位置 $j$ の\\三つの数字};
+\foreach \u/\v in {old/cj,ind/oj,cj/diff,oj/diff,diff/next}{\draw[->,slate,thick] (\u)--(\v);}
+\end{tikzpicture}
+\captionof{figure}{位置 $j$ で初めて $o_j$ を使う。$C_j$ は上段の情報で決まり、独立な $T_{j*}$ の成分を使わない。全桁に依存し得る $C$ のコピーを先に捨てた理由である。}
+\end{minipage}\end{center}
+
+\paragraph{本書の補足。負の繰り上がり}
+桁の計算だけを $K=\Q,\ q=3,\ \beta_j=3^j,\ m=3$ で試す。$Y_0=8,\ Y_1=2$、初めの share を $20,10,5$ とする。和は $35\equiv8\pmod{27}$ である。$C_3=2+(8-35)/27=1$ だから、$o_3=2$ のとき、次の数字の和は $-1\equiv2\pmod 3$ となる。実際、$1,1,0$ とすれば、三つの和は $35+54=89$、目標は $8+54-54=8$ であり、差はちょうど $81$ になる。この例の小さい $q$ は桁計算用である。
+
+\begin{lemma}[繰り上がりによる損失、{\rm [ERH, 補題14.2、91頁]}]
+独立な二つの tensor にある剰余ベクトルを $o,u\in\F_q^n$ とする。$o$ のみをその tensor で $\tau F$ により読む増分が $n(\tau\Delta\log q-\eps)$ 以上なら、積の上で $u-o$ を $F$ で読む増分は
+\[
+ n\left(\Delta\log q-\frac{\eps}{\tau}-\tau I_F\log q\right)
+\]
+以上である。ただし $0<\tau\le1$ とし、増分は $J$ に関する normalized increment である。
+\end{lemma}
+\begin{proof}
+まず補助的に $u$ を $\tau F$ で読み、それから $u-o$ を $tF$ で読む増分を $D(t)$ とする。$t=\tau$ なら $u$ が既知なので $o$ と $u-o$ のどちらを読んでも増分は等しい。$o$ は $u$ を読んだ側と独立だから、初めの仮定が使える。$D(0)=0$ と凸性により
+\[
+ D(\tau)\le\tau D(1),\qquad D(1)\ge n(\Delta\log q-\eps/\tau).
+\]
+補助の読み取りを最初に行うときの増分を $a_0$、最後に行うときの増分を $a_1$ とする。総和が順序によらないので、求める増分は $D(1)+a_0-a_1$ である。$a_0\ge0$ と $a_1\le n\tau I_F\log q$ から従う。
+\end{proof}
+
+\section{共有に使った分を引いても残る量}\label{c6:asm}
+$v>0$ とする。$T^+$ の final copies の位置を $vD$ に変えた場合を $T^+_v$ とし、$e_v(T)$ も同様に定める。$v=1/100$ が元の問題である。$C$ の一成分が取り得る値の共通集合を $\mathcal C$ とする。第2、第4条件の $O(n/R)$ をそれぞれ $nb_j,n\eps_j$、各位置の読み取りの深さを $\tau_j$ として、次を示す。
+
+\begin{prop}[Assembly estimate、{\rm [ERH, 命題14.3、91--93頁]}]\label{c6:assembly}
+\begin{align*}
+ e_v(T)\ \ge{}& vA\Delta\log q-N(I_F-\Delta)\log q-\log|\mathcal C|\\
+ &-\sum_{j=m}^{N-1}
+            \left(b_j+\frac{\eps_j}{\tau_j}+\tau_j I_F\log q\right).
+\end{align*}
+\end{prop}
+\begin{proof}
+$Y_0,Y_1$ の最初の寄与を $P_0=n(m+A)W(K_y)\log q$、三つの share の baseline の全 lane での和を $\mathcal B$ とする。$H$ では群の位数が $q^N$ であり、$C$ は距離 $1$ だけ運ぶので
+\[
+ H(T)\le\sum_j H(T_j)+P_0+\mathcal B+nN I_F\log q+n\log|\mathcal C|.
+\]
+一方 $J$ では $C$ を捨て、$vD$ で $y$ から $Y_1$ を取り出す。この操作で評価は増えない。$Y_1$ は share を加える前にコピーでき、そのときの増分は
+\[
+ nA(\log q)\int(vs-h_{K_y})_+\,d\mu\ \ge\ nAv\Delta\log q
+\]
+となる。既に $Y_1$ が $vD$ にあっても、初めの $m$ 桁 $Y_0$ は独立のままである。従ってその読み取りによる増分は
+\[
+ nm(\log q)\int(F-h_{K_y})_+\,d\mu\ \ge\ nm\Delta\log q .
+\]
+位置 $j$ で \eqref{c6:constraint} を課す段階では、$C_j$ は $T_{j*}$ 以外の因子から決まる。前節の補題を $u=C_j,\ o=o_j\bmod\alpha$ に適用し、$N-m$ 回分を足すと
+\begin{align*}
+ J(T^+_v)\ \ge{}&\sum_j J(T_{j*})+P_0+\mathcal B+nAv\Delta\log q\\
+ &+nN\Delta\log q-n\sum_j\left(\frac{\eps_j}{\tau_j}+\tau_j I_F\log q\right).
+\end{align*}
+二式を引くと $P_0,\mathcal B$ は消える。さらに $\sum_j B_j=\mathcal B_{\mathrm{low}}$ を引き、$J(T_{j*})-H(T_j)-B_j\ge -nb_j$ を使ってから $n$ で割ればよい。
+\end{proof}
+
+\paragraph{三つの区間に分ける}
+最後に [ERH, \S14.4、93--94頁] に従い誤差を足す。$L_*=\lceil\exp((\log\log m)^2)\rceil$ とし、各区間の先頭 $i$ で一度だけ Digit theorem を適用する。残りの位置 $j$ では独立な複製を取り、$z_i$ を $(\beta_j/\beta_i)z_i$ に替える。倍率は整数環の元であり、各 test ではスカラー倍なので tag は失われない。零になれば全ての tag を通す。また free correction はこの倍率による加法準同型のもとで保たれる。$o_i$ と low signals は複製のまま使う。
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+位置 $j$ & 深さ $\tau_j$ & log width の $cj$ を超える分の上界\\
+\midrule
+$m\le j<\lceil N/2\rceil$ & $m^{-50}$ & $m\operatorname{polylog}(m)$\\
+$\lceil N/2\rceil\le j<N-L_*$ & $O(N^{-10})$ & $\operatorname{polylog}(m)$\\
+$N-L_*\le j<N$ & $O(L_*^{-10})$ & $\operatorname{polylog}(L_*+\log m)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$R$ はその区間の先頭での値なので、$b_j,\eps_j=O(R^{-1})=O(\tau_j^2)$ である。命題\ref{c6:assembly} の総和は
+\[
+ O(Nm^{-50}+N^{-9}+L_*^{-9})=o(1).
+\]
+また $N(I_F-\Delta)\le 2N/m^{10}=o(1)$ である。
+
+\paragraph{最後に残る整数 $C$ の大きさ}
+各埋め込みで $e^{cN}$ を単位に取る。$y$ の寄与は $O_K(e^{c(m+A-N)})=o(1)$ で、三つの share の寄与は $O_K(1)$ である。最初の区間の信号全部と次の区間の信号全部は、それぞれ
+\[
+ N\exp\big(-cN/2+m\operatorname{polylog}(m)\big),\qquad
+ \exp\big(\operatorname{polylog}(m)\big)\sum_{r\ge L_*}e^{-cr}
+\]
+の定数倍以下である。前者は $N/m$ が $m$ の正の冪ほどに増え、後者は $L_*$ がどの固定 $C>0$ に対しても $(\log m)^C$ より速く増えるので零に近づく。最後の区間でも $\sum_{r\ge1}e^{-cr}$ は有限であり、$\log(L_*+\log m)=O((\log\log m)^2)$ である。よって $C$ の log width はある固定 $C_0$ で $O((1+\log\log m)^{C_0})$ 以下となる。整数基底の各座標はその指数関数の定数倍以下だから、$d$ 個の座標の選び方を数えれば
+\[
+            \log|\mathcal C|=O((1+\log\log m)^{C_0})=o(A).
+\]
+ここで初めて、共有する桁数 $N$ を $m+A$ より十分大きくした効果が現れた。$v=1/100$ を代入すると、求める [ERH, 定理5.6] を得る。
+\begin{equation}\label{c6:bound}
+             \boxed{\displaystyle e(T)\ge\frac{\Delta\log q}{100}A-o(A).}
+\end{equation}
+
+二つの評価を並べておこう。$\Delta$ は \eqref{c6:delta} で計算した正の定数で、$q$ を固定しても $A$ は無限に増える。従って十分大きい $m$ に対し、この family は
+\[
+              e(T)\ge \frac{\Delta\log q}{200}A
+\]
+を満たす。第5章の prime excess のもとでの上界を、この同じ family に適用できるかどうかが次の論点になる。ここで必要なのは、$e(T)$ の比較に使う $H,J$ が両章で同じであることと、構成した family が admissible であることである。
+
+\Needspace{25\baselineskip}
+\section{演習と解答}
+\begin{exercise}[傾きの幅]
+$\Omega$ の傾きを $[2,3]$ から $[a,b]$、$0<a<b$ に変えるとき、$\int_\Omega s\,d\mu$ を求めよ。さらに $b=a+1$ として $a\to\infty$ のときの漸近形を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+\eqref{c6:delta} と同じように $t=\tan\theta$ と置くと
+\[
+ \int_\Omega s\,d\mu
+ =\frac12\int_a^b\frac{dt}{(1+t^2)^{3/2}}
+ =\frac12\left(\frac{b}{\sqrt{1+b^2}}-\frac{a}{\sqrt{1+a^2}}\right).
+\]
+$b=a+1$ の場合、被積分関数は区間上で単調減少するので
+\[
+ \frac1{2(1+(a+1)^2)^{3/2}}\le\int_\Omega s\,d\mu
+ \le\frac1{2(1+a^2)^{3/2}}.
+\]
+両端とも $1/(2a^3)$ に漸近する。傾きの幅が同じでも、垂直に近づくほど増分が小さくなる。
+\end{proof}
+\begin{exercise}[読み取りの深さ]
+$\eps>0,\ D_0=I_F\log q>0$ と置く。$0<\tau\le1$ のもとで $\eps/\tau+D_0\tau$ を最小にせよ。$\eps=1/R$ のときに本章の深さを選ぶ理由を説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+微分すると $-\eps/\tau^2+D_0$ なので最小点は $\min(1,\sqrt{\eps/D_0})$。$\Delta\le I_F\le1$ かつ $q$ は固定だから、$R$ が大きければ $R^{-1/2}$ を選ぶことで最小値と同じ桁の誤差 $O(R^{-1/2})$ になる。
+\end{proof}
+\begin{exercise}[自由に使える余分な桁]
+$A$ を $\lfloor(\log m)^\rho\rfloor$ に取り直す。$0<\rho<1$ のとき、出力の高さの条件と $\log|\mathcal C|=o(A)$ の両方を確かめよ。$\rho=1$ ではどの見積もりが不足するか。
+\end{exercise}
+\begin{proof}[解答]
+出力の log width は $c(m+A)+O_K(1)$ 以下であり、$cA=O((\log m)^\rho)=o(\log m)$ だから高さの条件を満たす。また $x=\log\log m$ と置くと、任意の固定 $C_0$ に対し
+\[
+ \frac{(1+\log\log m)^{C_0}}{(\log m)^\rho}
+ =\exp\!\big(C_0\log(1+x)-\rho x\big)\longrightarrow0.
+\]
+従って $\log|\mathcal C|=o(A)$ である。$\rho=1$ でも繰り上がりの誤差は吸収できるが、$cm+cA+O_K(1)$ という上界からは原典の式 (5.2) の $cm+o(\log m)$ を保証できない。
+\end{proof}
+\bookspacing{1.22}
+\chapter{二つの評価から零点の位置へ}\label{ch:7}
+最終段階では、素数を一つずつ調べる作業はもうない。問題になるのは、二つの評価に同じ $T$ を代入する権利があるかどうかである。本章では [ERH, \S5.4、36--37頁、\S20.8、142頁] の論証をまとめ、付録Aの応用を $\Q$ について計算する。
+
+\section{どの変数を先に固定するか}\label{c7:order}
+\noindent まず $K=\Q$ とする。RH が偽だと仮定し、$0<\Re\rho<1$ かつ $\Re\rho\ne1/2$ を満たす零点 $\rho$ を一つ取る。第2章の補題\ref{c2:excess}により、次の順に選べる。
+\begin{enumerate}
+\item $0<\delta<10^{-3}$ を定め、$\xi=\delta/1000$ と置く。第6章の構成に十分な大きさの素数 $q$ を選ぶ。以後 $q$ を変えない。
+\item $X$ を大きくし、$m=q^u\asymp X^{1/2-\delta}$ とする。例えば $u=\lfloor(1/2-\delta)\log X/\log q\rfloor$ なら、両辺の比は $1/q$ と $1$ の間に収まる。各尺度で regular data の bands があり、
+\[
+  \sum_{sp/X\in L^\circ}\frac{p-1}{p^2}\log p
+               \ge\log q+m^{-1+\xi}\qquad(s\in\mathcal H)
+\]
+を満たす。この不等式で指定する $L^\circ$ は、すべての $s\in\mathcal H$ に共通である。
+\item 定理\ref{c3:pf}で $H$ を一つ固定し、補題\ref{c3:residue}によって素数 $q$ に対応する $J$ を決める。どちらの評価でもこの一組だけを使う。
+\item 定理\ref{c4:lo}から、以上のデータに対する admissible family を一つ取る。$T=T_X$ に付随する low signals と outputs もここで決まる。$n=n(X)$ が急速に増えてもよい。
+\end{enumerate}
+ここまで来てから、上界を与える定理\ref{c4:up}を適用する。第6章の構成は素数和の下界を使っていないが、構成に使った bands は第2段階のものだから、もちろん上界の仮定も満たす。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\draw[rounded corners=4pt,draw=tealbook,fill=mist](-.2,-.2)rectangle(12.7,3.32);
+\node[anchor=west,text=ink]at(.06,2.92){同じ regular data と $H,J$ に対する admissible families};
+\foreach \xx/\yy in {1/1.13,1.84/1.76,2.19/.48,3.74/2.13,4.5/.8,10.4/1.87,11.78/.82,9.76/.38}{
+\fill[tealbook!62](\xx,\yy)circle(2.5pt);}
+\fill[coral](6.36,1.33)circle(4pt);
+\draw[coral,->,thick](6.36,2.08)--(6.36,1.54);
+\node[coral]at(6.36,2.36){第6章で作る一つの族};
+\node[ink]at(6.36,.55){この族にも第5章の上界がかかる};
+\end{tikzpicture}
+\captionof{figure}{一つの点が $X$ とともに動く族全体を表す。第5章の「すべて」と第6章の「存在する」が同じ集合を指す。}
+\end{minipage}\end{center}
+
+\section{最後の矛盾}\label{c7:last}
+\begin{theorem}[Riemann hypothesis、{\rm [ERH, 定理1.1、1頁] の有理数体の場合}]\label{c7:rh}
+$0<\Re\rho<1$ かつ $\zeta(\rho)=0$ なら $\Re\rho=1/2$ である。
+\end{theorem}
+\begin{proof}
+前節で選んだ同一の族に沿って考える。$A_X=\lfloor\sqrt{\log m}\rfloor$ とし、
+\[
+ \Delta=\frac12\left(\frac3{\sqrt{10}}-\frac2{\sqrt5}\right)>0,
+ \qquad c_q=\frac{\Delta\log q}{100}>0
+\]
+と置く。正値性は $9/10>4/5$ からも分かる。式\eqref{c4:e}で定義した
+\[
+ e_X=\frac{J(T_X^+)-H(T_X)-\mathcal B_{{\rm low},X}}{n(X)}
+\]
+に対し、定理\ref{c4:up}と式\eqref{c6:bound}によって、非負の数列 $\eta_X,\theta_X\to0$ を用いて
+\begin{equation}\label{c7:both}
+           (c_q-\theta_X)A_X\ \le\ e_X\ \le\ \eta_X
+\end{equation}
+と書ける。ここで $\theta_X$ は下界の誤差の絶対値を $A_X$ で割ったものであり、上界の誤差はすでに $n(X)$ で割ってある。$m\to\infty$ より $A_X\to\infty$。十分大きい $X$ では
+\[
+ \theta_X<c_q/2,\qquad A_X>2/c_q,\qquad \eta_X<1
+\]
+を同時に満たす。従って $1<e_X<1$ となって矛盾する。初めに仮定した零点は存在しない。
+\end{proof}
+
+\paragraph{本巻の補足}
+実は式\eqref{c7:both}で $A_X$ を $1$ に置き換えても矛盾する。$c_q$ が正の定数なので、右辺を $c_q/2$ より小さくすればよい。第6章で $A_X$ を発散させる利点は、組み立ての途中で生じる有界な損失を主項に対して無視できることにある。証明の最終行で必要な強さと、途中の見積もりを成立させる強さを区別しよう。
+
+\subsection{一般の数体に移る}
+\begin{theorem}[Extended Riemann hypothesis、{\rm [ERH, 定理1.1]}]\label{c7:erh}
+任意の数体 $F$ に対して、Dedekind zeta function
+\[
+ \zeta_F(s)=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}
+           =\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1}
+                  \qquad(\Re s>1)
+\]
+の有理型接続のうち、開帯 $0<\Re s<1$ にある零点はすべて $\Re s=1/2$ 上にある。和は $\OO_F$ の非零整イデアルを走り、$N\mathfrak a=|\OO_F/\mathfrak a|$ とする。
+\end{theorem}
+\begin{proof}
+ある数体 $F$ で反例があると仮定する。[ERH, 補題3.3、20頁] を第2章の式\eqref{c2:general}の形で用い、有限 Galois 拡大 $K/\Q$ と $\delta$ を取る。$F$ 自身に Galois 性を仮定する必要はない。完全分解し、単項素イデアル $(\alpha)$ を上にもつ十分大きい固定素数 $q$ を選べる。$d=[K:\Q]$、$h\in\operatorname{Gal}(K/\Q)$ として素数和の主項は $(\log q)/d$ である。
+
+このデータから得た $H$ と $(\alpha)$ に対応する $J$ を固定する。定理\ref{c4:lo}が一つの族を与え、式\eqref{c2:general}によって同じ族に定理\ref{c4:up}が適用できる。下界の係数は引き続き $c_q=\Delta\log q/100$ である。従って式\eqref{c7:both}を得て、同じ矛盾に達する。
+\end{proof}
+
+\section{なぜ平方根が境界なのか}\label{c7:scale}
+第2章から第6章までを読み返すときに、三つの計算が目印になる。以下は [ERH, 37頁] の比較を整理した本巻の補足である。
+
+\paragraph{解析で許される誤差}
+真に右側にある零点 $\beta+i\gamma$ が与える振動の大きさは、主項の大きさで割ると $X^{\beta-1}$ 程度になる。$\beta>1/2$ なら指数は $-1/2$ より大きい。振動の符号を決めるには第2章の解析が要る。逆向きには RH のもとでの平均による誤差を、必要な超過と比べられる。
+\[
+ \frac{X^{-1/2}m^\xi}{m^{-1+\xi}}
+       =\frac{m}{\sqrt X}\asymp X^{-\delta}\longrightarrow0 .
+\]
+$m$ を $\sqrt X$ ちょうどにしたら、この比較からは極限の零を得られない。
+
+\paragraph{Multiplicity で増やせる量}
+$g=(\log q)/d$ と置く。素数和の下界を $m$ 倍した $m g+m^\xi$ と、出力の log width の上限 $m g+o(\log m)$ を比べる。主項が一致し、
+\[
+ \frac{m^\xi}{\log m}\longrightarrow\infty,\qquad
+ \frac{\lfloor\sqrt{\log m}\rfloor}{\log m}\longrightarrow0.
+\]
+したがって上界側は超過を検出でき、下界側は余分な桁を加えられる。この引き算だけで $J(T^+)$ を評価したことにはならない。数の上の比較をコピーの上界へ運ぶのが第5章の仕事である。
+
+\paragraph{角度の積分に残る余裕}
+一桁あたり周波数の逆数が $m$ の大きさで、それを $m$ 桁使うと、式\eqref{c4:angular}の左辺には lane ごとに $m^2$ 程度が現れ得る。実際の構成と算術側の評価では、それぞれ $m^{2+12\xi}$、$m^{2+60\xi}$ が現れる。大きい方についても
+\[
+ (2+60\xi)(1/2-\delta)
+  =1-1.97\delta-0.06\delta^2<1.
+\]
+従って $m^{2+60\xi}=o(X)$ である。$\delta$ を正に取ることがここでも重要である。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\draw[->,slate](.15,0)--(12.45,0);
+\foreach \x/\t/\l in {1/{2}/{m^2},3.4/{2+12\xi}/{\text{構成}},6.05/{2+50\xi}/{\text{上限}},8.6/{2+60\xi}/{\text{算術側}},11.4/{1/(1/2-\delta)}/{X}}{
+ \draw[ink](\x,-.12)--(\x,.14);
+ \node[above=3pt,text=tealbook]at(\x,0){$\t$};
+ \node[below=3pt]at(\x,0){$\l$};}
+\end{tikzpicture}
+\captionof{figure}{$m$ の冪指数を小さい順に並べた。右端は $X\asymp m^{1/(1/2-\delta)}$ を表す。間隔は実際の比率と異なる。}
+\end{minipage}\end{center}
+
+\section{応用　短い区間に素数を見つける}\label{c7:short}
+最後に、零点の位置が分かったあとで素数へ戻る。ここでは [ERH, 付録A、系A.1、142--144頁] の平滑化した評価を引用する。向きは第2章の議論と逆で、主定理の証明中にはこの評価を使っていない。
+
+$L=F=\Q$ と特殊化する。Galois 群の位数は $1$、判別式の絶対値も $1$ である。$0\le w\le1$ を満たす、一つの零でない $w\in C_c^\infty((0,1))$ を固定し、$I_w=\int_0^1w(t)\,dt>0$ と置く。$x\ge2,\ 0<h\le x$ について、原典の $\eta=h/x$ として
+\[
+ \sum_p w\left(\frac{p-x}{h}\right)\log p
+    = h I_w+O_w\left(\sqrt{x}\log\frac{2x}{h}\right).
+\]
+左辺で重みが零でない素数は必ず $x<p<x+h$ を満たす。誤差の定数を $C_w$ とすると
+\[
+ h\ge\frac{2C_w}{I_w}\sqrt x\log\frac{2x}{h}
+ \quad\Longrightarrow\quad
+ \#\{x<p<x+h\}\ge\frac{h I_w}{2\log(2x)} .
+\]
+実際、左辺の和は $hI_w/2$ 以上、各項は $\log(2x)$ 以下である。これを満たす十分大きな定数 $C$ を選び、$h=C\sqrt x\log x$ とすれば、十分大きい $x$ でこの区間に素数が存在する。
+
+\notice{結論の強さ}{$h=\sqrt x$ に縮めると、上の誤差は主項に比べて小さくなるとは限らない。この計算だけから、隣り合う平方数の間に必ず素数があるとは結論できない。}
+
+\section{演習と解答}
+\begin{exercise}[同じ族の必要性]
+各 $X=1,2,\ldots$ で候補 $j\in\N$ があり、$e_X(j)=X$（$j=X$ のとき）、ほかでは $0$ とする。固定した $j$ での上界と、各 $X$ での存在を組み合わせても矛盾しない理由を説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+固定した $j$ では $X>j$ 以降は $e_X(j)=0$。他方、族 $j_X=X$ では $e_X(j_X)=X$ である。定理\ref{c4:up}は $X$ に依存して選ばれた admissible family 自体に適用できるので、この逃げ道はない。
+\end{proof}
+\begin{exercise}[分母の誤差]
+$n(X)=\lceil e^X\rceil$ とする。$J(T^+)-H(T)-\mathcal B_{\rm low}\le \sqrt{n(X)}$ は発散する上限である。定理\ref{c4:lo}と両立するか。
+\end{exercise}
+\begin{proof}[解答]
+$n(X)$ で割ると $e(T)\le n(X)^{-1/2}\to0$ である。同じ族に下界が成り立つなら $e(T)\to+\infty$ となるから両立しない。
+\end{proof}
+\begin{exercise}[素数の個数]
+前節の $h=x^{3/5}$ は十分大きな $x$ に対してどの程度の個数の素数を保証するか。
+\end{exercise}
+\begin{proof}[解答]
+$\sqrt x\log(2x/h)/h=x^{-1/10}(\log2+\tfrac25\log x)\to0$ である。従ってある $c>0$ があって個数は $c\,x^{3/5}/\log x$ 以上となる。重みから個数に移るところで対数を一度失う。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 読む順に並べた。英語の見出しと右端の数字は、本巻での説明へのリンクである。原典欄は [ERH] の用例がある頁を示す。
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{47mm}>{\raggedright\arraybackslash}p{69mm}rr@{}}
+\toprule 用語 & この議論での意味 & 原典 & 本巻\\\midrule
+\hyperref[start]{\sffamily Riemann Hypothesis} & 有理数体で零点の実部を定める主張 & 1 & \pageref{start}\\
+\hyperref[start]{\sffamily critical line} & 実部が $1/2$ の直線 & 1 & \pageref{start}\\
+\hyperref[c1:step]{\sffamily Stepanov’s method} & 多数の点で高い消滅次数を得る方法 & 1 & \pageref{c1:step}\\
+\hyperref[c1:rank]{\sffamily multiplicity} & 一つの点や素数を何回数えるか & 2 & \pageref{c1:rank}\\
+\hyperref[c1:vand]{\sffamily Vandermonde determinant} & 点どうしの差の積で書ける行列式 & 4 & \pageref{c1:vand}\\
+\hyperref[c2:sum]{\sffamily prime sum} & 素数に重みを掛けて取る和 & 8 & \pageref{c2:sum}\\
+\hyperref[c2:regular]{\sffamily regular data} & 帯の形やパラメータを指定したデータ & 20 & \pageref{c2:regular}\\
+\hyperref[c2:regular]{\sffamily trimmed core} & 帯 $L$ の端を削った集合 $L^\circ$ & 20 & \pageref{c2:regular}\\
+\hyperref[c2:regular]{\sffamily prime excess} & 全倍率にわたる主項からの超過 & 20 & \pageref{c2:regular}\\
+\hyperref[c2:explicit]{\sffamily explicit formula} & 零点の寄与と素数冪の和を結ぶ公式 & 21 & \pageref{c2:explicit}\\
+\hyperref[c2:gauss]{\sffamily Gaussian smoothing} & 特定の周波数を際立たせる平滑化 & 23 & \pageref{c2:gauss}\\
+\hyperref[c2:galois]{\sffamily arithmetic Frobenius} & 剰余体上で $p$ 乗を誘導する自己同型 & 19 & \pageref{c2:galois}\\
+\hyperref[c3:lab]{\sffamily placed tensor} & 各添字に平面の点を指定した tensor & 27 & \pageref{c3:lab}\\
+\hyperref[c3:lab]{\sffamily centered label tensor} & 中心に label 自体を持つ tensor & 27 & \pageref{c3:lab}\\
+\hyperref[c3:width]{\sffamily shared label} & 複数の点で共有する同一の添字 & 27 & \pageref{c3:width}\\
+\hyperref[c3:width]{\sffamily momentum} & 点との内積を取る双対変数 $P$ & 27 & \pageref{c3:width}\\
+\hyperref[c3:width]{\sffamily support function} & 方向を固定した内積の最大値 & 27 & \pageref{c3:width}\\
+\hyperref[c3:matrix]{\sffamily geometric tensor functional} & 配置と線形写像に応じた幾何的な評価 & 28 & \pageref{c3:matrix}\\
+\hyperref[c4:excess]{\sffamily low residue copies} & 剰余類の情報だけを加えた leg & 33 & \pageref{c4:excess}\\
+\hyperref[c4:excess]{\sffamily final copies} & 異なる出力値に別の基底を与える leg & 33 & \pageref{c4:excess}\\
+\hyperref[c4:excess]{\sffamily lane} & 出力を区別する添字 & 33 & \pageref{c4:excess}\\
+\bottomrule
+\end{tabular}\endgroup\end{center}
+\clearpage\section*{英語用語索引\quad 22--42}
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{47mm}>{\raggedright\arraybackslash}p{69mm}rr@{}}
+\toprule 用語 & この議論での意味 & 原典 & 本巻\\\midrule
+\hyperref[c4:excess]{\sffamily excess per output} & 上限を控除した一出力あたりの増分 & 33 & \pageref{c4:excess}\\
+\hyperref[c4:budget]{\sffamily log width} & 全埋め込みにおける対数の大きさの上限 & 33 & \pageref{c4:budget}\\
+\hyperref[c4:budget]{\sffamily frequency band} & 乗法的周期の代表を取る区間の集まり & 34 & \pageref{c4:budget}\\
+\hyperref[c4:spec]{\sffamily virtual spectral algebra} & 各 tag の失敗集合を備えた代数 & 34 & \pageref{c4:spec}\\
+\hyperref[c4:test]{\sffamily tag test} & 全ての許される代数で出力を検査する条件 & 35 & \pageref{c4:test}\\
+\hyperref[c4:test]{\sffamily admissible} & 大きさや角度の条件とテストを満たすこと & 35 & \pageref{c4:test}\\
+\hyperref[c4:two]{\sffamily arithmetic bound} & prime excess の仮定から得る上界 & 36 & \pageref{c4:two}\\
+\hyperref[c4:two]{\sffamily geometric construction} & 区間の配置を使って下界を達成する構成 & 36 & \pageref{c4:two}\\
+\hyperref[c5:sector]{\sffamily sector} & 複数コピーの合計次数を固定した部分 & 45 & \pageref{c5:sector}\\
+\hyperref[c5:sector]{\sffamily pressure} & 評価と score を足した一コピーあたりの上限 & 45 & \pageref{c5:sector}\\
+\hyperref[c5:read]{\sffamily mask} & どの方向で信号を読めるかを指定する操作 & 54 & \pageref{c5:read}\\
+\hyperref[c5:dwork]{\sffamily tag certificate} & 局所で score を下げる根拠となる導出 & 62 & \pageref{c5:dwork}\\
+\hyperref[c5:activation]{\sffamily activation inequality} & 有限場所での寄与を成長の上限と比べる式 & 76 & \pageref{c5:activation}\\
+\hyperref[c5:stages]{\sffamily batch} & 各出力に一つずつ付けた sensor の組 & 80 & \pageref{c5:stages}\\
+\hyperref[c5:extract]{\sffamily catalyst} & 補間のために借りて最後に戻す独立な入力 & 82 & \pageref{c5:extract}\\
+\hyperref[c6:aperture]{\sffamily finite read} & 値を分けて複数の場所に記録する操作 & 39 & \pageref{c6:aperture}\\
+\hyperref[c6:aperture]{\sffamily baseline} & 値が零でも共有のために生じる項 & 39 & \pageref{c6:aperture}\\
+\hyperref[c6:digit]{\sffamily digit theorem} & 桁一つの構成と必要な増分を保証する定理 & 88 & \pageref{c6:digit}\\
+\hyperref[c6:mirror]{\sffamily filtered power} & 許された角度で積の一部を残したもの & 107 & \pageref{c6:mirror}\\
+\hyperref[c6:high]{\sffamily angular clock} & 角度を利用して因子数を制御する仕組み & 130 & \pageref{c6:high}\\
+\hyperref[c6:carry]{\sffamily carry} & 上の桁へ伝わる繰り上がり & 90 & \pageref{c6:carry}\\
+\bottomrule
+\end{tabular}\endgroup\end{center}
+\bookspacing{1.16}
+\chapterfree{原典と既刊への案内}\label{back:source}
+\noindent\key{[ERH]}\quad OpenAI, \orig{\textit{The extended Riemann hypothesis for Dedekind zeta functions}}, December 11, 2026 edition, 145 pp. \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{原典の PDF・TeX}。以下の頁は原典の印刷頁を指す。
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.32}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{15mm}p{35mm}p{89mm}@{}}
+\toprule
+本巻 & [ERH] & 読み直すときの目印\\\midrule
+\hyperref[ch:1]{第1章} & \S\S1--2、1--8頁 & 式(1.1)の多重度と整数の行列式を比べる。\\
+\hyperref[ch:2]{第2章} & \S3、19--26頁 & 補題3.3。式(3.4)の $s$ と $L^\circ$ の順序を確認する。\\
+\hyperref[ch:3]{第3章} & \S4、26--32頁 & 定理4.2で $H$ を選び、補題4.3で $J$ を作る。\\
+\hyperref[ch:4]{第4章} & \S5、32--37頁 & 定義5.3の二つの初期条件、定理5.5と5.6。\\
+\hyperref[ch:5]{第5章} & \S\S6--12、37--86頁 & 定理7.12、9.2、10.1、11.2から \S12.3 の補間へ。\\
+\hyperref[ch:6]{第6章} & \S\S13--20、86--142頁 & 定理13.2と命題14.3。個々の桁の実現は \S\S15--20。\\
+\hyperref[ch:7]{第7章} & 36--37、142--144頁 & 主定理の結論と、その帰結である系A.1を区別する。\\
+\bottomrule
+\end{tabular}\endgroup\end{center}
+
+\noindent\key{[ACH]}\quad OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\textit{Adelic comparison for tensors and Hodge filtrations}}, Theorem A.1. [ERH, 29--30頁] が比較の出発点として用いる。第3章はこの定理を引用する。
+
+\paragraph{第1巻から来た読者へ}
+『テンソル幾何学とabc予想』第1巻 v04 の \S\S2.3、3.1 の shared label と width は本巻\S\ref{c3:width}に対応する。第1巻\S\S7.1、7.3 の局所評価と還元は本巻\S\S\ref{c3:comparison}--\ref{c3:reduction}へつながる。本巻では、$J$ による評価の前に整数値と剰余類のコピーを分けておく。第3巻 v04 の F.1、F.3、F.5 は、付値・局所次数・積公式の復習に使える。
+
+\paragraph{形式化の範囲}
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md}{Lean 形式化の対象一覧} と \href{https://math.mit.edu/~drew/erh/}{Andrew Sutherland の検査記録}（2026年12月14日更新）を参照。検査対象は指定された形式命題と証明である。論文の自然言語の全記述との一致や、本巻の補足・演習を独立に形式検証したものではない。
+
+\clearpage\phantomsection\section*{記号を使い分ける}\label{back:signs}
+\noindent 記号は原典の節ごとに役割が変わる。特に $s$ と $E$ を読むときは、何を走る変数かを先に決めるとよい。
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}p{29mm}p{94mm}r@{}}
+\toprule
+記号 & 意味 & 本巻頁\\\midrule
+$s,\rho$ & 序章では複素変数とゼータ関数の零点 & \pageref{start}\\
+$X,s,E$ & 素数を数える尺度、正の倍率、正の実軸上の集合 & \pageref{c2:sum}\\
+$p,q$ & 和を走る素数と、桁を読むために固定する素数 & \pageref{c2:sum}\\
+$m,\delta,\xi$ & $m\asymp X^{1/2-\delta}$、$\xi=\delta/1000$ & \pageref{c2:regular}\\
+$L^\circ,\mathcal H$ & 端を削った帯、考慮する倍率の集合 & \pageref{c2:regular}\\
+$d_p$ & 素数 $p$ の重み $(p-1)/p^2$ & \pageref{c5:dwork}\\
+$G,h,d$ & Galois 群、指定した自己同型、その群の位数 & \pageref{c2:galois}\\
+$H,\mathcal P,J$ & 標数零、有限素点、剰余体に対する三つの評価 & \pageref{c3:comparison}\\
+$P=(s,r)$ & 平面の双対変数。$s$ はその横座標 & \pageref{c3:width}\\
+$E,O,D$ & 第4章では label 集合、原点、水平方向の単位ベクトル & \pageref{c4:excess}\\
+$x_i,y_j,n$ & 先に剰余類を運ぶ信号、出力、その総数 & \pageref{c4:excess}\\
+$\mathcal B_{\rm low}$ & 剰余類を追加したときの増分に許す上限 & \pageref{c4:allow}\\
+$e(T)$ & 一つの lane に割り当てた超過 & \pageref{c4:e}\\
+$G,\tau(x,P)$ & テストの閾値 $3/4$ と、通過した最大の tag & \pageref{c4:test}\\
+$R_Q$ & 指定した sector の評価から取る pressure & \pageref{c5:sector}\\
+$A,N$ & 余分に加える桁数と、共有のための精度 & \pageref{c6:aperture}\\
+$\Delta$ & 特定の角度区間を積分した正の定数 & \pageref{c6:delta}\\
+\bottomrule
+\end{tabular}\endgroup\end{center}
+\notice{記号が戻るところ}{第5章の $B$ は pressure の増分、第6章の $\mathcal B$ は共有に伴う baseline の和である。いずれも、第4章の $\mathcal B_{\rm low}$ とは別に数える。比較の最後には式\eqref{c4:e}に戻る。}
+\end{document}

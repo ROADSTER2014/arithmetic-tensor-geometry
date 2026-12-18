@@ -1,0 +1,59 @@
+name: Update textbook PDFs
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: books-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  books:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check all four sources against the published PDFs
+        id: plan
+        run: |
+          set -euo pipefail
+          volumes="$(python3 scripts/build.py --list)"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then volumes=all; fi
+          echo "volumes=$volumes" >> "$GITHUB_OUTPUT"
+          echo "Books to build: ${volumes:-none}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install XeLaTeX and Japanese fonts
+        if: steps.plan.outputs.volumes != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-noto-cjk poppler-utils
+      - name: Compile and validate before publishing
+        if: steps.plan.outputs.volumes != ''
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            python3 scripts/build.py --all
+          else
+            python3 scripts/build.py
+          fi
+          test -z "$(python3 scripts/build.py --list)"
+      - name: Publish PDFs together without overwriting newer commits
+        if: steps.plan.outputs.volumes != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- pdf/vol{1,2,3,4}.pdf pdf/build.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "PDFを更新 (${GITHUB_SHA:0:8})"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main

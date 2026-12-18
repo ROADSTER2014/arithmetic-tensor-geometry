@@ -1,0 +1,1681 @@
+% !TeX program = xelatex
+% 2026-12-16 • v04 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{173D40}
+\definecolor{tealbook}{HTML}{136B58}
+\definecolor{coral}{HTML}{B8542D}
+\definecolor{mist}{HTML}{E9F4EE}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={テンソル幾何学とabc予想　第2巻　技術的補題とその証明　v04},pdfsubject={消滅条件と補間から復号まで},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.29}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第2巻\quad 技術的補題とその証明}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+% References to other volumes use printed page numbers of v04.
+\begin{document}
+
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[ink] (0,0) rectangle (182,257);
+\fill[tealbook] (0,0) rectangle (5,257);
+
+\definecolor{sea}{HTML}{87E0BB}
+\definecolor{sun}{HTML}{FFB079}
+\node[anchor=west,text=white,font=\sffamily\bfseries\small] at (19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small] at (163,22){VOL.\,02\quad / \quad 03};
+\draw[rulegray,opacity=.5] (20,31)--(162,31);
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large] at (18.4,47){第2巻\qquad A–D};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{29}{38}\selectfont] at (18,70){技術的補題とその証明};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{14}{18}\selectfont] at (18.6,91){消滅条件と補間から復号まで};
+
+\begin{scope}[shift={(41,183)},x=12.4mm,y=12.4mm]
+\fill[sea,opacity=.10](0,0)--(8,0)--(0,4)--cycle;
+\foreach \i in {0,1,...,8} {\draw[sea!33!ink,thin](\i,0)--(\i,4);}
+\foreach \j in {0,1,...,4} {\draw[sea!33!ink,thin](0,\j)--(8,\j);}
+\draw[->,white,>=Stealth](-.6,0)--(8.7,0) node[right]{$i$};
+\draw[->,white,>=Stealth](0,-.45)--(0,4.55) node[above]{$j$};
+\draw[sun,line width=1.35pt] (0,4)--(8,0);
+\foreach \i in {0,...,8} {\foreach \j in {0,...,4} {
+\pgfmathtruncatemacro{\wt}{\i+2*\j}
+\ifnum\wt<8 \fill[sea] (\i,\j) circle(1.04mm);
+\else\ifnum\wt=8 \fill[sun] (\i,\j) circle(1.28mm);
+\else \draw[white,opacity=.5](\i,\j) circle(.7mm);\fi\fi}}
+\node[white,left=1.5mm] at (0,4){$4$};\node[white,below=1.6mm] at (8,0){$8$};
+\end{scope}
+\node[text=white,font=\fontsize{16}{22}\selectfont] at (91,209){$\displaystyle \Delta_0^i\Delta_1^j\qquad i+2j\leq 8$};
+
+\draw[rulegray,opacity=.5] (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\small] at (19,238){テンソル幾何学とabc予想\quad / \quad 全三巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries] at (163,238){2026.12\quad v04};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{第2巻の使い方}
+\begingroup\renewcommand{\baselinestretch}{1.22}\normalsize
+第1巻第5章で作る多項式のどの係数を、第6章の線形写像で取り出せるか。
+この問いを追うと、A の消滅条件、B の次数上限、C の座標、D の誤差評価がつながる。
+
+\paragraph{共通の読み方}
+$p$ を素数、$s\ge2$ を Witt vector の長さ、$P=p^{s-1}$ とする。
+$W_s(\F_p)\simeq\Z/p^s\Z$ の加法は Witt addition であり、slot ごとの和とは一般に異なる。
+点 $z$ で scalar polynomial $h$ を展開し、次の係数を集めたものが jet through weight $R$ である。
+\[
+  h(z+\Delta)=\sum_I c_I\Delta^I,\qquad
+  \text{残す係数は}\quad c_I\quad
+  \Bigl(\sum_{j=0}^{s-1}p^j I_j\le R\Bigr).
+\]
+複数の Witt vector があれば重みを合計する。例えば $s=2$ なら、
+$\Delta_0^p$ と $\Delta_1$ の係数がともに重み $p$ で初めて現れる。
+$\F_p$ 上での値だけを見て $\Delta_0^p$ を $\Delta_0$ に置き換えると、この区別が消える。
+B--D では補間の規模を決める整数 $q$ を固定してから、素数 $p$ を十分大きく取る。
+
+\paragraph{A　どの係数が消えるか}
+第1巻第5章の \S5.3 で使う命題\ref{appa:target} を読む。
+A.2--A.4 で、三方向に共通の auxiliary polynomial に課す条件を数え、代入後の係数が $G_0$ で何回割れるかを調べる。A.5--A.6 では、各 $v_i$ が単元で $(u_i/v_i)_0$ が相異なるとき、例外点の個数を抑え、残る指定点での非消滅を得る。
+ここでの $G$ は \S5.3 の変数 $L$ に当たる。\S5.6 ではこの結果から polynomial certificate を作る。
+
+\paragraph{B　次数を分けても消滅は残るか}
+第1巻第6章の \S6.1 に対応する命題\ref{appc:main} では、sign matrix に二次と四次の moment conditions を課す。B.2--B.4 で加群の自由性に帰着し、B.5 で各 channel の次数を $sqP$ 以下に抑える。平行移動と両立するため、probe の差を消し、指定点で単位行列を返す二つの jet 条件が保たれる。
+
+\paragraph{C　中心を動かしても同じ座標で読めるか}
+\S6.2 で使う normal form と二種類の重みを C.1--C.2 で調べる。C.3 では三角行列を使い、同じ射影 $\pi$ が各 packet 上で同型になることを示す。この逆写像 $F_g$ の性質 $\pi F_g=I_b$ と B の次数上限を、\S6.3 の robust decoding で組み合わせる。
+
+\paragraph{D　どの誤差をまとめて消せるか}
+\S\S6.4--6.5 の有理行列を、素数 $p$ を選ぶ前に作る。D.2 で次数を下げ、D.3--D.4 で Hermite interpolation と box expansion を使う。D.1 の合成公式に戻り、D.5 で全 label に共通の核をもつ誤差と、個別に階数を抑える誤差を分ける。
+\par\endgroup
+
+\clearpage\begingroup\renewcommand{\baselinestretch}{1.19}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents
+\endgroup
+\mainmatter
+\appendix\renewcommand{\chaptertag}{SUPPLEMENT}
+\bookspacing{1.26}
+\chapter{Simultaneous vanishing と nonvanishing}\label{appa:chapter}
+
+三方向 $X_1,X_2,X_1+X_2$ で同時に高い消滅次数を課すと、零多項式しか残らないのではないか。
+それでも多数の点のうち指定した一点で値を残せるだろうか。
+この二つの問題に順に答え、第5章で用いた [ABC, 命題3.1] を証明する。
+[ABC, \S\S2.3--3.4] の議論を、整数の $abc$ 予想に必要な範囲で組み直した。
+Witt 環の基本演算は第5章のものを使う。平均の計算には独立な指数分布を使う別解を示す。
+
+初読では、まず次の命題と直後の表を読んでから「Nonvanishing at the target」節へ進むとよい。
+そこで必要となる三つの見積りを、前の節に戻って確かめよう。
+
+\section{どの係数を消すのか}\label{s:A.1}
+
+$k_0=\overline{\F}_p$ とし、$W=W_s(k_0)$、$P=p^{s-1}$ とする。
+$X=(X_0,\ldots,X_{s-1})$ の添字は slot の番号を表し、$X_0$ を base と呼ぶ。
+ただし、組 $(X_1,X_2)$ と記すときの $X_1,X_2$ はそれぞれ一つの Witt vector である。
+混同を避けるため、この組を以下では $(U,V)$ と書く。
+$W^2$ 上の scalar polynomial は $2s$ 個の slots の通常の多項式であり、slot $j$ の重みは $p^j$ である。
+例えば $X_0^3X_1Y_0^4$ の全重みは $3+p+4$、$X$ に限った重み（$X$-degree）は $3+p$ である。
+$G_0$ に関する位数（divisibility order）は、通常の多項式環で何乗の $G_0$ が割り切るかを表す。
+
+\begin{prop}[Auxiliary polynomial at a prescribed point]\label{appa:target}
+$0<\delta<1/100$ と coordinate systems の個数の上限 $l$ を固定する。
+$s$ をこれらに応じて十分大きくし、整数 $T_0\ge s^6$ を取り、
+\[
+\rho=\tau=\frac{\delta}{400s},\qquad D_0=T_0 P
+\]
+と置く。すると定数 $p_0,Z_{\rm bad}$ が存在する。
+$p>p_0$ のとき、$\GL_2(W)$ による $l$ 個以下の coordinate systems $(X,Y)$ を任意に取る。
+有限個の点 $(u_i,v_i)$ は、各 $v_i$ が単元で、$(u_i/v_i)_0$ が相異なるとする。
+
+このうち高々 $Z_{\rm bad}$ 点を除けば、残る任意の一点と任意の正の倍数 $T\in T_0\Z_{>0}$ に対し、その点で非零となる weighted total degree が $D=TP$ 以下の scalar polynomial $f_*$ がある。
+指定したどの coordinate system で書き直しても次の二条件を満たす。
+\begin{enumerate}[label=(\roman*)]
+\item 各単項式の $X$-degree は $(1/2-\delta)D$ 以上である。
+\item 任意の整数 $e\ge1$ に対し、Witt 環の演算で $X=G^e Z'+\Delta$ と代入する。
+$G,Z',\Delta$ は独立な変数である。増分 $\Delta$ の重みが $\rho D$ 以下の項の各係数は
+\[
+       G_0\text{ に関する位数が }\ 
+       \left(\frac{e-1}{2}-2\delta e\right)D
+       \text{ 以上}
+\]
+となる。負の下限は条件を課さない。
+\end{enumerate}
+\end{prop}
+
+$\delta$ は [ABC, \S3] の $\epsilon$ である。第5章では $\delta=\eta/1000$ と取る。
+この命題で $G$ と書いた変数は、第5章で用いた $L$ と同じ役割をもつ。
+除外する点の集合は素数や coordinate systems に依存してよいが、$T$ の選択より前に確定する。
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+段階 & 確保すること & まだ許すこと\\
+\midrule
+条件を数える & 各 direction で所定の次数を保つ & target で零\\
+Translation & 微分後も割り切れ方を保つ & 位数の小さな損失\\
+零点を数える & 軽い微分で値を取り出せる & 有界個の例外点\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Degree と energy を代入で追う}\label{s:A.2}\label{t:energy}
+
+slot $j$ に、次数を測る重み $p^j$ と別に、\key{energy} $jp^j$ を割り当てる。
+単項式では個数を掛けて足し、多項式では最大値を取る。
+base の energy が零であることが重要である。
+$X$ を $G^e$ で置き換えると、$X$-degree は $e$ 倍の $G$-degree に変わる。
+一方、energy の上限は変化しない。
+大きくなった次数のうち、positive slots で担えない分が $G_0$ の指数になる。
+
+\begin{lemma}[Substitution と invariant derivative]\label{appa:sub}
+ordinary degree が $k\ge1$ 以下の ring polynomial を代入すると、weighted total degree の上限は高々 $k$ 倍になり、energy の上限は保たれる。
+また、Witt addition で展開した $f(z+\Delta)$ の非零項の最小重みを \key{index} と呼び、$\operatorname{ind}_z f$ と書く。零多項式ではこの値を $+\infty$ とする。
+重み $r$ の単項式 $\Delta^\alpha$ に対する invariant derivative 
+\[
+\partial^{[\alpha]}f(X)=[\Delta^\alpha]f(X+\Delta)
+\]
+は、$\operatorname{ind}_z$ を高々 $r$ だけ下げる。
+\end{lemma}
+
+\begin{proof}
+Witt addition の出力 slot $j$ は重み $p^j$ の斉次式であり、乗法ではそれぞれの入力について重み $p^j$ の斉次式である。
+これは ghost polynomials を使って slots を順に解けば分かる。
+加法で使う slots の番号は $j$ 以下なので、その energy は $jp^j$ 以下である。
+
+$[a]=(a,0,\ldots,0)$ を \key{Teichmüller vector} と書く。各 slot を一段上げて最後の slot を捨てる写像 \key{Verschiebung} を $\mathcal V$ と書く。
+Witt vector は $\sum_i\mathcal V^i[X_i]$ と分解できる。
+標数 $p$ での積は
+\[
+  \mathcal V^i[a]\,\mathcal V^j[b]
+  =\mathcal V^{i+j}[a^{p^j}b^{p^i}]
+\]
+となる。右辺は $i+j\ge s$ なら零である。
+実際、整数係数に持ち上げると、両辺の $h$ 番目の ghost component は $h\ge i+j$ で等しく、$h<i+j$ では差が $p^{i+j}$ の倍数になる。
+各 $h$ で差が $p^{h+1}$ の倍数なので、slots は順に $p$ を法として一致する。
+ここでは $x\equiv y\bmod p$ なら $x^{p^a}\equiv y^{p^a}\bmod p^{a+1}$ を使った。
+この積の energy は高々
+$p^j(ip^i)+p^i(jp^j)=(i+j)p^{i+j}$ である。
+積を展開して加法の評価を用いれば、任意の代入の主張を得る。
+
+なお、基礎環が標数 $p$ の体なら、base が零のイデアルは上の乗法の式により $s$ 乗で零になる。従って Witt vector が単元であるための必要十分条件は、base が非零であることだ。剰余体での逆元を持ち上げ、積と $1$ の差を有限等比級数で補正すればよい。
+
+微分については $f(z+(\Delta+\Delta'))$ を展開する。
+加法は増分二組の合計の重みを保つ。
+$(\Delta')^\alpha$ の係数を取った後の重みは、もとの最小重みから $r$ を引いた値以上である。
+\end{proof}
+
+\section{Number of vanishing conditions}\label{s:A.3}
+
+最初は target を忘れ、$D_0$ 以下で次の二条件を全ての coordinate systems で満たす非零多項式 $f_0$ を探す。
+\begin{align}
+\text{各単項式の } X\text{-degree}
+   &\ge (1/2-\delta/4)D_0,\label{appa:a}\\
+\ord_{G_0} f_0(G^e,Y)
+   &\ge \bigl((e-1)/2-\delta e\bigr)D_0
+         \qquad(e\ge1).\label{appa:b}
+\end{align}
+ここで $f_0(G^e,Y)$ は座標を $(X,Y)$ に変えた後の式への代入を表す。
+二条件はそれぞれ、現れては困る単項式の係数を零とする斉次一次方程式である。
+無限個の $e$ があるのに方程式の総数を抑えられるのはなぜか。
+
+\subsection{Positive part を一様に選ぶ}
+
+$m=s-1$、$h_m=\sum_{j=1}^m 1/j$ とし、次の二つの量を定める。
+\[
+   \nu=\frac12-\frac{\delta}{10},\qquad
+   L=\frac{(2m+1)\nu}{h_m}.
+\]
+weighted total degree が $D_0$ 以下、energy が $LD_0$ 以下の単項式の張る空間を $\mathcal E$ とする。
+補題\ref{appa:sub} を座標変換と逆変換に用いると、この空間は coordinate system によらない。
+
+まず次数制限を外し、添字が正の slots だけからなる単項式の部分を \key{positive part} と呼び、これだけを数える。
+$X_j$ の指数を $I_{X,j}$ と書く。$1\le j\le m$ について
+\[
+t_{X,j}=\frac{jp^j I_{X,j}}{D_0},
+\qquad Z_X=\sum_{j=1}^m \frac{t_{X,j}}j
+\]
+と置き、$Y$ も同様に定める。$Z_X$ は positive part が担う $X$-degree を $D_0$ で割った値である。
+許される指数の組は、$\sum_j(t_{X,j}+t_{Y,j})\le L$ という非負単体の格子点になり、その個数を $M_+$ とする。
+格子上の一様分布について
+\begin{equation}\label{appa:moment}
+\|Z_X-\nu\|_4,\ \|Z_Y-\nu\|_4
+\ \le\ \gamma,\qquad \gamma=4/h_m
+\end{equation}
+を示そう。$\|Z\|_4=(\mathbb E|Z|^4)^{1/4}$ である。
+
+\paragraph{連続単体での計算}
+$d'=2m+1$ とする。余った長さも一座標に数え、全てを $L$ で割ると、和が $1$ の一様な重心座標 $(u_i)_{i=1}^{d'}$ になる。
+独立な平均 $1$ の指数分布 $E_i$ を取り、$S=\sum_i E_i$ とする。
+$E_i=S u_i$ の変数変換のヤコビアンは $S^{d'-1}$ で、同時密度は $e^{-S}S^{d'-1}$ となる。従って $u$ は一様で $S$ と独立である。
+
+$a=(1,1/2,\ldots,1/m,0,\ldots,0)$、$b_i=a_i-h_m/d'$ とすれば
+$Z_X-\nu=L\sum_i b_i u_i$ である。
+$\sum_i b_i=0$ と独立性から
+\[
+\mathbb E[S^4]\,\mathbb E[(Z_X-\nu)^4]
+ = L^4\,\mathbb E\left[\left(\sum_i b_i(E_i-1)\right)^4\right].
+\]
+中心化した指数分布の二次、四次モーメントは $1,9$ である。
+展開で残るのは一つの指数が四回出る項と二つが二回ずつ出る項なので、右辺を $L^4$ で割った値は
+\[
+ 9\sum_i b_i^4+6\sum_{i<j}b_i^2b_j^2
+ =6\sum_i b_i^4+3\left(\sum_i b_i^2\right)^2.
+\]
+$\sum_i b_i^2\le\sum_i a_i^2\le2$、$\mathbb E S^4\ge(d')^4$ より、
+連続単体での四次ノルムは $36^{1/4}L/d'\le 2/h_m$ である。
+
+\paragraph{格子に戻す}
+格子点を左下の頂点とする半開の直方体を、各軸一刻みずつ正方向に付ける。
+これらの和集合は元の単体を含み、
+$L'=L+m(m+1)/T_0$ とした単体に含まれる。各軸の刻みは $jp^j/D_0\le j/T_0$ だからである。
+外側と内側の単体の体積比は
+\[
+ (L'/L)^{2m}\le\exp\left(\frac{2m^2(m+1)}{LT_0}\right)\le 2
+\]
+である。最後は $h_m\le m,\ T_0\ge s^6$ と $s$ が十分大きいことによる。
+一つの直方体内での $Z_X$ の振れは $m/T_0$ 以下で、外側の単体を $L/L'$ 倍しても変化は $L'-L$ 以下である。
+各直方体の体積が同じなので、一様格子の四次ノルムは
+\[
+ 2^{1/4}\left(\frac{2}{h_m}+\frac{m(m+2)}{T_0}\right)\le \frac4{h_m}.
+\]
+これで \eqref{appa:moment} を得た。
+
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=.62cm]
+\foreach \a in {0,...,4}{
+  \pgfmathtruncatemacro{\amax}{4-\a}
+  \foreach \b in {0,...,\amax}{
+    \filldraw[fill=tealbook!10,draw=tealbook!35] (\a,\b) rectangle ++(1,1);
+    \fill[tealbook] (\a,\b) circle (1.6pt);
+  }}
+\draw[->,ink](0,0)--(6.6,0) node[below]{$t_X$};
+\draw[->,ink](0,0)--(0,6.6) node[left]{$t_Y$};
+\draw[thick,ink](0,4)--(4,0);
+\draw[dashed,thick,coral](0,6)--(6,0);
+\draw[ink] (1.6,2.4)--(3.5,5.5)--(7.2,5.5) node[right]{$t_X+t_Y=L$};
+\draw[coral] (4,2)--(5.3,3.6)--(7.2,3.6) node[right]{$t_X+t_Y=L'$};
+\draw[tealbook] (4.5,.5)--(5.8,1.5)--(7.2,1.5) node[right]{\small equal-volume cells};
+\end{tikzpicture}
+\captionof{figure}{単体と格子を二軸だけで描いた模式図。各格子点を左下に持つ cells の和集合は実線の内側を覆い、破線の内側に収まる。}
+\end{center}
+
+\subsection{Base の冪を数えて方程式の数を抑える}
+
+$\gamma\le 10^{-5}\delta$、$D_0^{-1}\le\delta/100$ としてよい。
+$x=|Z_X-\nu|,\ y=|Z_Y-\nu|$ と書く。
+四次の Markov 不等式を両方に使うと、少なくとも半数の格子点は $x,y\le\delta/100$ を満たす。
+このとき $Z_X+Z_Y\le1-0.18\delta$ だから、$X_0,Y_0$ の指数をそれぞれ独立に $0$ から $0.08\delta D_0$ まで選べる。
+従って
+\[
+\dim\mathcal E\ \ge\ 0.003\,\delta^2 M_+ D_0^2 .
+\]
+
+一方で、一つの coordinate system につき次の個数の式を課せば足りる。
+\begin{enumerate}
+\item \eqref{appa:a} に反する単項式では、base の指数 $i,j$ に対して
+$i/D_0<x-0.15\delta$ である。$j/D_0\le1-Z_X-Z_Y$ も使うと、端数を入れても $i,j$ の選択肢は順に $D_0x,\ D_0(\delta+x+y)$ 以下である。
+
+\item \eqref{appa:a} の成立後に $X=G^e$ と代入する。energy は増えないから、$G,Y$ の positive slots も同じ格子で数えられる。
+今度は $x=|Z_G-\nu|$、$i$ を $G_0$ の指数とする。
+$G$-degree を $e$ で割るともとの $X$-degree に戻るので
+\[
+  \frac12-\frac{\delta}4
+  \le \frac{Z_G+i/D_0}{e}
+  \le 1-Z_Y-j/D_0 .
+\]
+\eqref{appa:b} に反するなら
+\[
+e(1/2-\delta/4)-Z_G
+\le i/D_0 < (e-1)/2-\delta e.
+\]
+この区間の長さは高々 $x-3\delta e/4$。
+従って考慮する $e$ は $2x/\delta$ 以下に限られ、$i$ の選択肢は $D_0 x$ 以下である。
+$j/D_0\le 0.35\delta+y$ より $j$ の選択肢も $D_0(\delta+y)$ 以下になる。
+\end{enumerate}
+base の数え上げを全格子点で足す。方程式数を $M_+D_0^2$ で割ると、Hölder の不等式により
+\begin{align*}
+ &\mathbb E\!\left[x(\delta+x+y)+\frac{2x^2}{\delta}(\delta+y)\right]\\
+ &\hspace{12mm}\le \delta\gamma+4\gamma^2+2\gamma^3/\delta .
+\end{align*}
+例えば $\mathbb E(x^2y)\le \|x\|_4^2\|y\|_2\le\gamma^3$ である。
+$u=\gamma/\delta$ と置くと、次元に対する方程式数の割合は
+$(u+4u^2+2u^3)/0.003$ 以下であり、$s\to\infty$ で零に向かう。
+coordinate systems の個数 $l$ を掛けても $1$ より小さくできるので、共通核から $f_0\ne0$ を取れる。
+三方向 なら $s\ge2^{\lceil10^6/\delta\rceil}$ で十分である。
+実際 $h_m\ge\log s$ から $u\le10^{-5}$ となり、一つの direction での割合は $1/100$ 未満になる。
+
+\section{Translation で失う位数}\label{s:A.4}
+
+\eqref{appa:b} は $\Delta=0$ での情報である。target での nonvanishing を確保するには微分を行うので、$\Delta$ の係数についても情報が要る。
+次の補題で増分に掛ける $[G_0]$ の指数に注目しよう。
+
+\begin{lemma}[Translation of a power]\label{appa:trans}
+$p\nmid e$ とし、$F(G^e,Y)$ が $G_0^b$ で割り切れるとする。
+$F(G^e Z'+\Delta,Y)$ において $\Delta$ の重み $r$ の各係数の $G_0$ に関する位数は $b-(e+s-1)r$ 以上である。
+\end{lemma}
+\begin{proof}
+$a=G_0$、$N=G-[a]$ と置く。base が零のベクトルの積は、$s$ 個掛けると零になる。これは補題\ref{appa:sub} の pure slots の積の式から分かる。
+そこで $d=e+s-1$ とすると
+\[
+ [a]^d=(G-N)^d
+  =\sum_{j=0}^{s-1}\binom dj G^{d-j}(-N)^j=G^e U'
+\]
+と Witt ring polynomial $U'$ を使って書ける。
+
+まず $Z'=1$ とする。増分の重み $r$ を超える項を切り捨てた環では $\Delta$ は冪零である。実際、$\Delta^h$ の slot $j$ の重みは $hp^j$ である。
+$e$ が単元なので $(R')^e=1+U'\Delta$、$R'\equiv1\bmod(U'\Delta)$ を満たす $R'$ が取れる。係数を定数項 $1$ から順に決めると、未知の係数には毎回 $e$ が掛かるだけで、冪零性により有限回で終わる。従って
+\[
+G^e+[a]^d\Delta=(GR')^e .
+\]
+これを $F$ に代入した値は $(GR')_0=aR'_0$ より $a^b$ で割り切れる。
+一方、$[a]^d$ を掛けると $\Delta_j$ は $a^{dp^j}\Delta_j$ になるので、重み $r$ の係数には $a^{dr}$ が掛かっている。
+その分を引けば求める不等式を得る。
+
+単元である任意の Witt vector $Z'$ は、$k_0$ で base の $e$ 乗根を取り、残りを上と同じ冪零計算で持ち上げて $Z'=(Z'')^e$ と書ける。
+$G$ を $GZ''$ に替えると $G_0$ は非零定数倍されるだけである。
+これで単元全てについて主張が従う。$Z'_0\ne0$ の点は稠密なので、消すべき係数は多項式として零である。
+\end{proof}
+
+\section{Index の大きな点を base で数える}\label{s:A.5}
+
+$X_{s-1}$ という多項式は、任意の base の上で零になる点を持つ。
+単に零点を base に射影しても、その個数は抑えられない。
+しかし、平行移動後に重みの低い係数をまとめて零と要求すると事情が変わる。
+
+\begin{lemma}[Projection of points of high index]\label{appa:zero}
+長さ $s$ と正数 $A,\sigma$ を固定する。
+$p$ が十分大きく、$F\ne0$ が一つの Witt vector に関する weighted total degree が $AP$ 以下の scalar polynomial なら、
+\[
+\{z_0:\ z\in W,\ \operatorname{ind}_z F\ge\sigma P\}
+\]
+の個数には $s,A,\sigma$ だけで決まる上界がある。
+\end{lemma}
+
+\begin{proof}
+長さ $1$ では通常の根の重複度を数えて $\lfloor A/\sigma\rfloor$ を得る。
+$s\ge2$ とし、最後の slot $Y=X_{s-1}$ を消去して帰納法を使う。
+$Y$ の重みは $P$ なので、そのまま $Y$ で微分すると、たった一回で必要な重みを失いかねない。
+そこで一段手前の slot を利用する。
+
+\paragraph{一段軽い微分}
+$\mathcal D$ を、最後から二番目の slot に増分を入れて一次の係数を取る invariant derivative とする。
+重みは $P/p$ であり、次式が成り立つ。
+\begin{equation}\label{appa:dp}
+                  \mathcal D^p=\partial_Y .
+\end{equation}
+実際、先頭 $s-2$ 個の slots を零にした加法部分群は、長さ $2$ の Witt addition による加法群である。
+残る二座標を $x,Y$ とすると、この部分群では繰り上がり項から
+$\mathcal D=\partial_x-x^{p-1}\partial_Y$ を得る。
+$\mathcal D^p$ は Leibniz 則を $p$ 回使うと中間項が消えて再び導分になり、$x$ を零、$Y$ を $-(p-1)!=1$ に送る。
+他の座標はこの部分群による移動で不変である。
+これで原点における二つの導分は等しい。
+いずれも平行移動と可換だから、全ての点で \eqref{appa:dp} が成り立つ。
+
+\paragraph{行列式による消去}
+$K'=k_0(X_0,\ldots,X_{s-2})$、$d=\deg_Y F\le A$ とし、$p>d$ を取る。
+Witt addition の三角性により $\mathcal D$ は $K'$ を保ち、$\mathcal D Y\in K'$ である。
+このとき
+\[
+             F,\ \mathcal D F,\ldots,\mathcal D^d F
+\]
+は $K'[Y]_{\le d}$ の基底である。
+もし最初に $\mathcal D^a F$ が直前までの $K'$ 線形結合になれば、直前までの張る空間は積の微分則により $\mathcal D$ で閉じる。
+\eqref{appa:dp} により $\partial_Y^j F$ も全てその空間に入る。
+$0\le j\le d$ のこれらは $d<p$ により $Y$ 次数が $d,d-1,\ldots,0$ と相異なる。
+次元が $a\le d$ の空間には入らず矛盾する。
+
+この基底を $1,Y,\ldots,Y^d$ で展開した係数行列の行列式を $B$ とする。
+$B$ は零でない $Y$ に独立な多項式で、weighted total degree は $(d+1)AP$ 以下である。
+定数項の列に第 $j$ 次の列の $Y^j$ 倍を全て足すと、第一列は $\mathcal D^a F$ そのものになる。
+この列に沿って展開すれば、index が大きい各点で
+\[
+   \operatorname{ind}_z B\ge(\sigma-d/p)P\ge\sigma P/2
+\]
+を得る。最後は $p>2A/\sigma$ による。
+この計算では点での小行列式を割っていないので、それが零でも構わない。
+$Y$ を忘れる写像は Witt addition を保つから、残る座標の多項式としての index も同じである。
+
+\paragraph{Frobenius で次数を縮める}
+短い長さに対応する重みは $P/p$ である。
+$B$ の次数も index も今は $P$ の尺度なので、両方を $p$ で割る工夫が要る。
+$h=\lceil4/\sigma\rceil$、$H=B^h$ とすると、問題の点で index は $2P$ 以上である。
+短い座標を $U$ と書き、各指数を $p$ で割った余りごとにまとめる。
+$k_0$ が完全体なので
+\[
+     H(U)=\sum_{0\le I_j<p} U^I H_I(U)^p .
+\]
+増分の各 slot の $p$ 乗を零とした環で考えると
+\[
+H(U+\Delta)=\sum_I (U+\Delta)^I H_I(U)^p .
+\]
+ここで $+$ は Witt addition で、$(U+\Delta)^I$ は和の slots の通常の単項式である。
+これらは $\Delta^I$ と同様に $k_0[U]$ 上の基底になる。
+実際、$\Delta_j\mapsto (U+\Delta)_j-U_j$ は対角係数 $1$ の三角変換である。
+これと逆変換は増分零を保ち、標数 $p$ のため $\Delta_j^p$ たちで生成するイデアルも保つ。
+変換後に $U_j$ をそれぞれ足して単項式を展開すると、再び対角係数 $1$ の基底変換になる。
+
+従って $H_I^p$ は $\Delta^I$ 基底での係数、つまり $H$ の invariant derivative の多項式係数の線形結合である。
+使われる微分の重みは高々
+$\sum_{j=0}^{s-2}(p-1)p^j=P-1$。
+補題\ref{appa:sub} より、各 $H_I^p$ の問題の点での index は $2P-(P-1)\ge P$ である。
+少なくとも一つの $H_I$ は零でない。その次数は $h(1+\lfloor A\rfloor)A(P/p)$ 以下、index は $P/p$ 以上になる。
+次数の上界は、異なる $I$ から生じる単項式の指数が $p$ を法として異なり、相殺が起こらないことによる。
+この $H_I$ に長さ $s-1$ の主張を適用すればよい。
+実際、各段で定数を
+\[
+    (A,\sigma)\longmapsto
+    \bigl(\lceil4/\sigma\rceil(1+\lfloor A\rfloor)A,\,1\bigr)
+\]
+に更新するだけなので、必要な $p$ の下限も最終的な個数の上界も最初の $s,A,\sigma$ のみで決まる。
+\end{proof}
+
+\section{Nonvanishing at the target}\label{s:A.6}
+
+\begin{proof}[命題\ref{appa:target} の証明]
+\eqref{appa:a}、\eqref{appa:b} を満たす $f_0\ne0$ を全ての directions に共通に一つ取る。
+単元 $y$ で $f_0(\,\cdot\,,y)$ が零多項式でないものを選べる。もし全ての単元で零なら、係数が稠密な集合で零になるからである。
+点 $(u_i,v_i)$ に対して $w_i=y/v_i$ とし、$(w_i u_i,y)$ に移す。
+第一成分の base $y_0(u_i/v_i)_0$ は相異なる。
+
+補題\ref{appa:zero} を $F=f_0(\,\cdot\,,y)$、$A=T_0$、$\sigma=\tau T_0$ に適用する。
+従って高々 $Z_{\rm bad}$ 点を除き、ある重み $r\le\tau D_0$ の invariant derivative がその点で非零になる。
+これ以後、残った一点を固定し、対応する $w_i$ を $w$ と書く。
+\[
+f_1(U,V)=(\partial_U^{[\alpha]}f_0)(wU,wV),
+\qquad f_*=f_1^{\,T/T_0}.
+\]
+いずれも target で非零である。次数はそれぞれ $D_0,D$ 以下である。
+
+\paragraph{各 direction での次数}
+ある coordinate system $(X,Y)$ に移ると、$U$ の増分は $X,Y$ の増分 $c\Delta,c'\Delta$ になる。ここで $c,c'$ は固定した Witt 係数である。
+斉次性により重み $r$ の係数を取って失う $X$-degree は高々 $r$ である。
+共通の単元倍は次数を保つ。従って $f_*$ の各項の $X$-degree は
+$(1/2-\delta/4-\tau)D\ge (1/2-\delta)D$ である。
+
+\paragraph{素数と互いに素な指数}
+$p\nmid e$ とする。$\partial_U^{[\alpha]}$ による位数の損失を見積もるには、
+まず $X=G^e$ において $X$ だけを動かす。
+$Y$ を独立に動かしても $G_0$ による整除性は変わらない。
+両増分に $c\Delta,c'\Delta$ を入れて重み $r$ の係数を取ると、それに寄与できる $X$ の増分の重みは $r$ 以下である。
+従って補題\ref{appa:trans} より失う位数は高々 $(e+s-1)r$。
+単元倍 $w$ については同補題で $Z'=w$、増分零とすれば損失がない。
+通常の冪 $T/T_0$ を取ると位数もその倍になる。
+最後にもう一度同補題を $f_1^{T/T_0}$ に適用し、重み $\rho D$ までの増分を許すと、\eqref{appa:b} から位数は
+\[
+\left(\frac{e-1}{2}-\delta e-(e+s-1)(\tau+\rho)\right)D
+\]
+以上である。$e+s-1\le es$ と $\tau+\rho=\delta/(200s)$ を使えば (ii) が従う。
+
+\paragraph{素数の倍数の指数}
+$p\mid e$ なら補題\ref{appa:trans} の根を取る操作ができない。
+代わりに $e\ge p$ が大きいことを使う。
+(i) により $X=G^e Z'+\Delta$ で重み $\rho D$ までの各項の $G$-degree は $e(1/2-\delta-\rho)D$ 以上である。
+代入前の energy は $(s-1)D$ 以下であり、補題\ref{appa:sub} から $G$ の positive slots が担える次数も高々 $(s-1)D$ である。
+$p>2s/\delta$ と取っておけば $e(\delta-\rho)\ge s-1$ であるから、base の指数だけで
+\[
+  \bigl(e(1/2-\delta-\rho)-(s-1)\bigr)D
+  \ge (e/2-2\delta e)D
+\]
+に達する。これで全ての $e$ を扱った。
+$Z_{\rm bad}$ は $T_0$ の段階で決まり、$T$ を大きくしても増加しない。
+\end{proof}
+
+\section{演習と解答}\label{s:A.7}
+
+\begin{exercise}
+長さ $2$、標数 $3$ で $F(x,Y)=Y$ とする。$z=(a,0)$ での index を $a=0$ と $a\ne0$ に分けて計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+増分を $(u,v)$ とすると $F(z+(u,v))=v-a^2u-au^2$ となる。
+$u,v$ の重みは順に $1,3$ なので、$a=0$ で index $3$、$a\ne0$ で index $1$ である。
+零点の base は全ての値を取るが、index が $2$ 以上に限ると $0$ だけが残る。
+\end{proof}
+
+\begin{exercise}
+$\delta$ を固定し、\eqref{appa:moment} の四次ノルムの代わりに、同じ右辺で三次ノルムが抑えられていると仮定する。消滅条件を数える議論は成立するか。
+\end{exercise}
+\begin{proof}[解答]
+成立する。二つのずれが $\delta/100$ 以下である格子点の割合は $1-2(100\gamma/\delta)^3$ 以上である。
+また、消滅条件の数を平均するとき、最高次の項は $\mathbb E(x^2y)$ であり、$\|x\|_3^2\|y\|_3$ で抑えられる。
+四次を選んだのは、独立な中心化変数の四乗では絶対値を外せ、展開が容易なためである。
+\end{proof}
+
+\begin{exercise}
+$F(G^e,Y)$ が $G_0^b$ で割り切れる場合、増分を $[G_0]^{e+s-1}$ 倍すると、slot ごとの指数が異なる。重み $r$ の単項式全体には一様な因子が現れることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+slot $j$ の倍率は $G_0^{(e+s-1)p^j}$ である。
+指数を $\alpha_j$ とすると積全体の倍率は $G_0^{(e+s-1)\sum_j p^j\alpha_j}=G_0^{(e+s-1)r}$ となる。
+この計算があるため、補題\ref{appa:trans} に通常の全次数を使うことはできない。
+\end{proof}
+\bookspacing{1.249}
+\chapter{Polarization of Witt polynomials}\label{appc:chapter}
+
+第6章の robust decoding では、一部の channel でどの係数を取り出しても、
+合計の重みを jet の有効範囲に収める必要があった。
+そのため、ある変数に集中している次数を多数の変数に配り直したい。
+本章で [ABC, \S5、補題5.1--5.4] の equivariant polarization を証明する。
+先に実数上の線形代数で次数の分散を証明し、その結果が標数 $p$ の
+Witt addition にどう生きるかを順に説明する。
+
+\section{Polarization と translation の両立}\label{s:B.1}
+
+$W_s$ は長さ $s$ の Witt vector の空間とし、slot $j$ の重みは
+$p^j$ とする（$0\le j<s$）。\key{scalar polynomial} とは、これらの slot を
+不定元とする $\F_p$ 係数の形式多項式である。加法には Witt addition を使う。
+$s,f,n\ge1$、$q\ge2$ を整数とし、
+\[
+ c_0'=10^{-4},\qquad P=p^{s-1},\qquad D=\lfloor c_0'nqP\rfloor
+\]
+とおく。以下ではこの $D$ を polarization の次数上限とする。
+
+\begin{prop}[Equivariant polarization、{[ABC, 補題5.1]}]\label{appc:main}
+$n\times f$ の sign matrix $\mathcal A$ の行を $a_i$ とする。
+すべての $v\in\R^f$ について次の moment conditions を課す。
+\begin{equation}\label{appc:mom}
+ \sum_{i=1}^n(a_iv)^2=n\|v\|^2,\qquad
+ \sum_{i=1}^n(a_iv)^4\le3n\|v\|^4
+\end{equation}
+十分大きい素数 $p$ に対し、$W_s^f$ 上の weighted total degree が
+$D$ 以下の scalar polynomial から $W_s^n$ 上の scalar polynomial への
+$\F_p$ 線形な graded map $\mathcal T$ で、次の性質をもつものがある。
+出力の各 channel の weighted total degree は $sqP$ 以下、$\mathcal T1=1$ で、
+\begin{equation}\label{appc:translate}
+ (\mathcal T h)(X+\mathcal A Z)
+       =\mathcal T\bigl(h(\,\cdot+Z)\bigr)(X)
+\end{equation}
+が形式的に成り立つ。ここで $\mathcal A$ は整数倍と加法で
+$W_s^f\to W_s^n$ を与え、右辺で $\mathcal T$ を作用させるのは
+点で示した変数だけである。
+\end{prop}
+
+$X=0$ と置くと $(\mathcal T h)(\mathcal A Z)=h(Z)$ となる。
+一方、$Z=z$ を固定し、$h$ の $z$ での jet through weight $L$ が
+零とする。右辺は次数を保つので $X$ の重み $L$ 以下の成分が零である。
+従って $\mathcal A z$ で、像に横断的な方向も含めた全方向で消滅が移る。
+この結論には、単純な制限等式を超える \eqref{appc:translate} が必要である。
+
+\begin{example}[対角線からの extension]
+$s=f=1$、全行が $1$ の場合、$p>n$、$0\le d\le n$ とする。
+$\sigma_d$ を $n$ 変数のうち異なる $d$ 個の積の平均とおく。
+$X_i$ を $X_i+Z$ で置き換えると、固定した $k$ 個の積は
+$\binom{n-k}{d-k}$ 回現れる。よって
+\[
+ \sigma_d(X+Z\mathbf1)=\sum_{k=0}^d\binom dk\sigma_k(X)Z^{d-k}.
+\]
+$Z^d$ を $\sigma_d$ に送る写像は、各 channel の次数を $1$ に抑えながら
+\eqref{appc:translate} を満たす。$n\ge2$ で $\sigma_2\ne\sigma_1^2$
+だから、積を保つことまで要求するとこの解を失う。
+\end{example}
+
+\subsection{Sign matrix を選ぶ}
+
+$Q_0$ を $\max(2,f)$ 以上の $2$ の冪、$n$ を $Q_0^2$ の正の倍数とすれば、
+\eqref{appc:mom} を満たす行列が作れる [ABC, 補題5.2]。
+列に $\F_{Q_0}$ の異なる元 $x$ を割り当て、行 $(u,w)\in\F_{Q_0}^2$
+のその列に $(-1)^{\Tr(ux+wx^3)}$ を置く。$\Tr$ は $\F_2$ への体のトレースである。
+非自明な additive character の平均は零だから、異なる二列の積の平均は零である。
+異なる四列の積の平均が零でないためには
+$\sum x_j=\sum x_j^3=0$ が必要だが、前者を代入すると
+\[
+ \sum_{j=1}^4 x_j^3=(x_1+x_2)(x_1+x_3)(x_2+x_3)\ne0.
+\]
+従って二乗と四乗の平均には各列が偶数回登場する項だけが残る。
+四乗の平均は $\sum v_j^4+6\sum_{j<k}v_j^2v_k^2
+=3\|v\|^4-2\sum v_j^4$。全行を同じ回数だけ繰り返せばよい。
+
+以下、$\xi=\sqrt{3c_0'}$ とおく。$\lambda_i\ge0$、$\sum_i\lambda_i^2\le c_0'n$
+なら、Cauchy--Schwarz の不等式により
+\begin{equation}\label{appc:loss}
+ \sum_i\lambda_i(a_iv)^2
+ \le \Big(\sum_i\lambda_i^2\sum_i(a_iv)^4\Big)^{1/2}
+ \le \xi n\|v\|^2.
+\end{equation}
+少数の行を除く場合と、各行で既に使った次数に応じて重みを引く場合の
+両方にこの式を使う。
+
+\section{Linear forms の simultaneous freeness}\label{s:B.2}\label{t:free}
+
+非負次数の graded algebra $R$ で $R_0$ が基礎体に等しいとする。
+graded module $M$ が \key{free through degree $d_0$} であるとは、
+斉次元 $b_\nu$ を選んで $0\le d\le d_0$ の各次数で
+\[
+ \bigoplus_\nu R_{d-\deg b_\nu}\longrightarrow M_d,\qquad
+ (r_\nu)_\nu\longmapsto\sum_\nu r_\nu b_\nu
+\]
+が同型になることをいう。負の次数部分は零とする。
+例えば $\R[x]/(x^q)$ は $\R[x]$ 上、次数 $q-1$ まで $1$ を基底にできる。
+
+\begin{lemma}[Simultaneous freeness for linear forms、{[ABC, 補題5.4]}]\label{appc:forms}
+$\mathcal A$ は \eqref{appc:mom} を満たすとし、$n$ 行のうち
+高々 $c_0'n$ 行を除いた添字集合を $I$ とする。
+\[
+ S=\R[x_i\mid i\in I]/(x_i^q\mid i\in I),\qquad
+ E_j=\sum_{i\in I}a_{ij}x_i\quad(1\le j\le f)
+\]
+とおく。$t_j$ を $E_j$ 倍として作用させると、$S$ は
+$\R[t_1,\ldots,t_f]$ 上で ordinary degree $d_0=\lfloor c_0'nq\rfloor$ まで自由である。
+十分大きな素数 $p$ に対し $\F_p$ 上でも同じ結論が成り立つ。
+\end{lemma}
+
+\begin{proof}
+\textbf{Linear forms の間の関係を測る。}
+標準基底の双対による縮約を $\iota_j$ とし、Koszul complex の次数 $d$ の部分を
+\[
+ C_h=S_{d-h}\otimes\bigwedge^h\R^f,\qquad
+ \partial=\sum_j E_j\otimes\iota_j:C_h\to C_{h-1}
+\]
+と書く。縮約が反交換し、乗法が可換なので $\partial^2=0$。
+例えば $C_1\to C_0$ の核は $\sum_j E_j u_j=0$ という関係の空間であり、
+$C_2$ の像には交換則から来る関係が入る。$d\le d_0$ では
+すべての $h>0$ で核と像が等しいことを示す。
+
+\paragraph{随伴の選び方}
+単項式を直交させ、$x^\nu=\prod_{i\in I}x_i^{\nu_i}$ の長さを
+\[
+ \|x^\nu\|^2=\prod_{i\in I}\frac{\nu_i!(q-1)!}{(q-1-\nu_i)!}
+\]
+で定める。$x_i$ 倍の随伴は隣り合う長さの二乗の比から、
+指数 $\nu_i$ を $1$ 下げて $\nu_i(q-\nu_i)$ を掛ける作用である。
+従って commutator $[x_i^*,x_i]$ の固有値は
+\[
+ (\nu_i+1)(q-1-\nu_i)-\nu_i(q-\nu_i)=q-1-2\nu_i.
+\]
+端 $\nu_i=q-1$ でも最初の項が零になる。異なる変数の作用素は可換である。
+外積の標準内積について $\iota_j\iota_l^*+\iota_l^*\iota_j=\delta_{jl}\id$
+となるので、積を展開すると
+\[
+ \partial\partial^*+\partial^*\partial
+ =\sum_j E_jE_j^*\otimes \id
+  +\sum_{l,j}[E_l^*,E_j]\otimes\iota_l^*\iota_j .
+\]
+
+\paragraph{正の下界}
+第一項は半正定値である。第二項の commutator の行列は、
+$x^\nu$ の上では $M_\nu=\sum_{i\in I}(q-1-2\nu_i)a_i^\top a_i$ となる。
+\eqref{appc:loss} に、まず除いた行の指示関数、次いで
+$I$ 上 $\lambda_i=\nu_i/q$、それ以外で零という重みを入れる。
+後者は $\sum_i\nu_i^2\le q\sum_i\nu_i\le c_0'nq^2$ により許される。ゆえに
+\[
+ \begin{aligned}
+ v^\top M_\nu v
+ &\ge n\bigl((q-1)(1-\xi)-2q\xi\bigr)\|v\|^2\\
+ &\ge n(q-1)(1-5\xi)\|v\|^2 .
+ \end{aligned}
+\]
+$q\ge2$、$5\xi<1$ である。外積部分の $\omega$ に対しては、この下界を
+ベクトル列 $(\iota_j\omega)_j$ の各座標に適用する。
+$\sum_j\|\iota_j\omega\|^2=h\|\omega\|^2$ は、各基底外積から
+$h$ 通りの因子を除けることから分かる。
+こうして $h>0$ で Laplacian は正定値となる。
+核の元から像への直交射影を引くと $\partial$ と $\partial^*$ の共通核に
+入るが、正定値性によりその差は零である。
+
+\paragraph{次元から基底へ}
+Hilbert series を $H_M(z)=\sum_{d\ge0}(\dim M_d)z^d$ とおく。各 $d\le d_0$ で
+複体の次元の交代和を取ると、第零ホモロジーだけが残るので
+\[
+ (1-z)^f H_S(z)\equiv H_{S/(E_1,\ldots,E_f)}(z)
+              \pmod{z^{d_0+1}} .
+\]
+右辺の商の斉次基底を $S$ に持ち上げれば、次数についての帰納法で
+生成系を得る。両辺を $(1-z)^f$ で割ると、これらを自由生成元と仮定した
+ときの次元が $S$ の次元と一致する。従って生成系は必要な次数まで自由である。
+
+商の基底と持ち上げは有理数上で選べる。実数への係数拡大で各次数の
+行列の階数は変わらないからである。有限個の同型を与える行列の分母と
+行列式の分子に関係する素数を除けば $\F_p$ 上でも同型が残る。
+$I$ の選び方も有限個なので、下限は一斉に選べる。
+\end{proof}
+
+\section{Translation を graded dual で読む}\label{s:B.3}
+
+$W_s^f$ 上の scalar polynomial 全体の環を $A$ とし、各重みの有限次元部分の
+双対を集めた \key{graded dual} を $R=\bigoplus_{d\ge0}(A_d)^*$ とする。
+その元を \key{distribution} と呼ぶ。係数を取り出す線形汎関数の有限和である。原点での評価を $1_R$ とし、
+\[
+ (uv)(h)=(u\otimes v)\bigl(h(X+Y)\bigr)
+\]
+と定める。Witt addition の結合則と可換性が $R$ の結合則と可換性を与え、
+各 slot の加法公式が重みについて斉次なので積で次数が加わる。
+
+同じ構成を $W_s^n$ で行うと、各 channel の distribution algebra の tensor product になる。
+一つでも channel の次数が $sqP$ を超える部分の和はイデアルである。
+これで割った代数を $B$ とすれば、$B^*$ はちょうど各 channel の
+次数制限を満たす多項式空間となる。
+$\mathcal A$ による多項式の引き戻しを転置し、さらにこの商を取って
+$\mathcal A_*:R\to B$ を得る。$\mathcal A$ は加法を保つから、
+これは graded algebra の準同型であり、$B$ を $R$ 加群にする。
+
+\begin{lemma}[双対への移行、{[ABC, 補題5.3]}]\label{appc:dual}
+$B$ が $R$ 上で free through degree $D$ ならば、命題 \ref{appc:main} が成り立つ。
+\end{lemma}
+\begin{proof}
+次数零の基底を $1_B$ とし、自由生成系による表示の中で $1_B$ の係数だけを
+取り出す。次数 $D$ を超えたら零にすれば
+$L:B\to R/R_{>D}$ が得られる。これは $R$ 線形である。
+積が次数上限を超えた場合も、等式の両辺が零となる。
+転置 $\mathcal T=L^*$ は次数を保ち、定数 $1$ を $1$ に送る。
+
+式 \eqref{appc:translate} の $Z$ の係数を $u\in R$、
+$X$ の係数を $v\in B$ で調べよう。左辺を調べると
+$\langle L((\mathcal A_*u)v),h\rangle$、右辺を調べると
+$\langle uL(v),h\rangle$ となる。両者の一致が $R$ 線形性である。
+translation の後も $X$ の各 channel の次数は増えないので、これですべての
+係数を調べたことになる。
+\end{proof}
+
+\section{二つの specialization で linear forms に帰着する}\label{s:B.4}
+
+次の二段階では、代数の積や作用の係数をパラメータ $t$ の多項式にし、
+$t\ne0$ では元の問題と同型、$t=0$ では簡単な問題となるようにする。
+各次数のベクトル空間は固定する。
+
+\paragraph{Specialization の論理}
+$t=0$ で free through degree $D$ なら、そこで選んだ斉次生成元の座標をそのまま
+使う。自由性を調べる有限個の正方行列の行列式は、$t=0$ で非零の
+多項式である。代数閉包ではそれらを同時に非零にする $t\ne0$ が存在する。
+従って specialization 前の加群は代数閉包上で所要の次数まで自由である。
+もとの体でも $B/R_{>0}B$ の斉次基底を持ち上げると、次数に関する帰納法で
+生成系を得る。商と係数拡大が可換なので、各次数での生成写像の両辺の次元は
+一致し、自由性が降りる。ここでは $p$ ごとに $D$ が有限であればよい。
+
+\subsection{Witt addition の繰り上がりを除く}
+
+slot $j$ を入力側でも出力側でも $Y_j=t^{jp^j}X_j$ と変える。
+加法公式の slot $j$ には、同じ slot の線形項と、重み $p^j$ で
+slot $j$ より下だけを含む項がある。signed sum $\mathcal A$ でも、
+加法と加法逆元を合成するので同様である。
+下位の slot に現れる各単項式の slot $k$ の指数の総和を $m_k$ とすれば、
+付く $t$ の指数は
+\[
+ jp^j-\sum_{k<j} k p^k m_k
+ \ \ge\ jp^j-(j-1)p^j=p^j .
+\]
+従って $t=0$ では下からの繰り上がりがすべて消え、各 slot は独立な通常の
+加法に従う。線形項はそのままである。
+この座標変換は各 channel の重みを変えず、双対を取った後にも商を保つ。
+
+\subsection{指数の桁を分けて pushforward を簡単にする}
+
+独立になった slot $j$ で、$m$ 乗の係数を取り出す汎関数を $u_m$ とする。
+二項定理から $u_au_b=\binom{a+b}{a}u_{a+b}$ である。
+$m=\sum_h m_hp^h$、$0\le m_h<p$ とし、$e_h=u_{p^h}$ とおけば
+\[
+ e_h^p=0,\qquad
+ \prod_h e_h^{m_h}=\Big(\prod_h m_h!\Big)u_m,\qquad
+ \deg e_h=p^{j+h}.
+\]
+実際、標数 $p$ で $(1+z)^m=\prod_h(1+z^{p^h})^{m_h}$ を比較すれば、
+桁が繰り上がる積の二項係数は零となり、繰り上がらなければ
+各桁の二項係数の積を得る。よってこの distribution algebra は
+$\F_p[e_0,e_1,\ldots]/(e_h^p\mid h\ge0)$ と同型である。
+
+いったん channel ごとの次数制限で商を取る前の distribution algebra で考える。入力の第 $l$ 変数の $(j,h)$ に対応する生成元は、
+pushforward $\mathcal A_*$ によって出力側の同じ桁の生成元 $x_{i,j,h}$ を使った
+$\sum_i a_{il}x_{i,j,h}$ と、少なくとも二つの生成元の積の和になる。
+実際、出力の第 $i$ channel の slot $j$ の $p^h$ 乗で試せば、
+この冪は加法的なので正次数の汎関数の積は消え、
+線形係数 $a_{il}^{p^h}=a_{il}$ が得られる。
+
+ここで次数制限の商に移る。出力の生成元をすべて $t$ 倍し、入力の生成元を先に $t^{-1}$ 倍する。
+関係式は単項式で与えられるから、$t\ne0$ でこれは同型を与える。
+生成元 $u$ 個の積には $t^{u-1}$ が付くので、
+$t=0$ では各 $(j,h)$ ごとに独立な linear forms の作用だけが残る。
+
+\section{Channel ごとの次数上限を分離する}\label{s:B.5}
+
+$p>\max(sq,c_0'nq)$ とする。重みが $P$ を超える最小の桁は $pP$ で、
+これは $D$ と $sqP$ の両方を超える。従って必要なのは
+$0\le j<s,\ 0\le h\le s-1-j$ の組だけである。
+各 $j$ の最後の $h=s-1-j$ を \key{top digit} と呼ぶ。その重みは一律に $P$ である。
+
+specialization を終えた $B$ を channel ごとに $\bigotimes_{i=1}^n B_i$ と書く。
+各 $B_i$ で top digit の生成元の $q$ 乗をさらに零とした商を $C_i$ とする。
+一つの slot における lower digits と top digit の最大寄与は合計で
+\[
+ \sum_{h=0}^{s-2-j}(p-1)p^{j+h}+(q-1)P=qP-p^j .
+\]
+従って $s$ 個の slot を合わせても $sqP$ 以内である。$C_i$ では各桁を独立に
+扱え、指数範囲は lower digits で $0,\ldots,p-1$、top digit で $0,\ldots,q-1$ となる。
+
+\paragraph{追加した関係で失った部分}
+$K_i=\ker(B_i\to C_i)$ の最小次数は少なくとも $qP$ である。
+$B_i\supset K_i\supset (K_i)_{\ge qP+1}\supset\cdots$ と次数で細分すると、
+$C_i$ 以外の各商では正次数の生成元が零として作用する。
+この filtration を一つの channel ずつ tensor product に入れる。
+各入力変数の作用は各 channel における乗法の和なので、各段階が $R$ 部分加群になる。
+核に由来する商の斉次基底を選べば、残る商は
+\[
+ \bigotimes_{i\in I}C_i\quad\text{の次数を}\quad
+ e=\sum_{i\notin I}e_i\ge(n-|I|)qP
+ \quad\text{だけ上げたもの}
+\]
+の direct sum である。$e\le D$ なら $n-|I|\le c_0'n$ である。
+これが最初に行の一部を除く準備をした理由である。
+
+\paragraph{残った行における freeness}
+$I$ を固定すると作用も加群も $(j,h)$ ごとの tensor product に分かれる。
+lower digits では \eqref{appc:loss} により残った行に制限した sign matrix の列は
+実数上で独立であり、非零小行列式を一つ選べば十分大きな標数でも独立である。
+これらの linear forms を座標系まで延ばす。標数 $p$ では線形結合の $p$ 乗が
+各項の $p$ 乗の和なので、変数の $p$ 乗で生成されるイデアルが保たれる。
+従って補った変数の単項式を基底として自由である。
+
+top digit では重みが $P$ なので、ordinary degree で
+$\lfloor D/P\rfloor=\lfloor c_0'nq\rfloor<p$ までを見ればよい。
+入力側の $p$ 乗の関係はこの範囲に現れず、出力側にだけ $q$ 乗の関係が
+現れうる。ここで補題 \ref{appc:forms} がちょうど適用できる。
+
+\paragraph{Equivariant polarization の完成}
+桁ごとの基底の tensor product で全体の自由性を得る。次数のずれ $e$ があれば
+必要なのは $D-e$ までなので、上の議論で十分である。
+graded module の短完全列で両端が free through degree $D$ なら、商の基底の
+持ち上げと部分加群の基底を合わせて中央の基底を得る。
+実際、商で係数を一意に決めた後、残りは部分加群で一意に展開できる。
+よって filtration を戻し、二つの specialization を逆にたどり、
+補題 \ref{appc:dual} を使うと命題 \ref{appc:main} が従う。
+
+第6章では $C_*TP\le c_0'nqP$ なので、polynomial certificate $G$ の各成分に
+$\mathcal T$ を施せる。定数行列との積は係数の線形結合である。
+従って probe の差に対する消滅と target での単位行列の復元が、
+どちらも重み $\rho TP$ までの jet で保存される。
+
+\section{演習と解答}\label{s:B.6}
+
+\begin{exercise}
+$p=3$ の一変数の通常加法で、次数 $2$ と次数 $3$ の coefficient extraction を
+$u_1$ の冪で表せるか調べよ。
+\end{exercise}
+\begin{proof}[解答]
+$u_1^2=2u_2$ なので $u_2=2u_1^2$。一方 $u_1^3=6u_3=0$ だが、
+$u_3$ は $X^3$ に値 $1$ を取る。次数 $3$ で新しい生成元が必要になる。
+\end{proof}
+
+\begin{exercise}
+一列だけの sign matrix で
+全 $n$ 行の値を $1$ とする。$q=2$、$I=\{1,\ldots,n\}$ として、
+補題 \ref{appc:forms} の commutator は ordinary degree $d$ で何倍の作用になるか。
+\end{exercise}
+\begin{proof}[解答]
+変数の指数は $0$ か $1$ なので、
+$\sum_i(1-2\nu_i)=n-2d$ 倍である。$d<n/2$ なら
+$\|E_1u\|^2=\|E_1^*u\|^2+(n-2d)\|u\|^2$ から、
+$E_1$ 倍の単射性を直接読み取れる。
+\end{proof}
+\bookspacing{1.24}
+\chapter{Upper unitriangular group と packet}\label{appd:start}
+
+第6章の robust decoding では、中心の異なる packet の座標を一つの写像 $\pi$ で測った。さらに補間では、中心を動かしたり、increment の取り方を変えたりした。なぜ同じ座標が使え、許される jet の範囲も保たれるのか。本章では [ABC, 補題6.1、6.2] を第5章の Witt 演算から導く。標数 $2$ の具体例では、二種類の重みを使い分ける理由が直接見える。
+
+\section{Upper unitriangular group と normal form}\label{s:C.1}
+
+長さ $s\ge2$、次数のパラメータ $q\ge2$ を仮定する。可換 $\F_p$ 代数 $A$ 上で $W=W_s(A)$ と書く。特に $A$ を多項式環に取ってよい。この一般性を保つことで、以下の式は有限体上の各点で成立するだけでなく、係数を比較できる恒等式となる。$U=\operatorname{UT}_{s+1}(W)$ を \key{upper unitriangular group}、すなわち対角成分がすべて $1$ の上三角行列がなす群とする。
+
+\subsection{先頭からいくつの slot が零か}
+
+$[x]=(x,0,\ldots,0)$ とし、slot $i$ に $x$ を置き、他をすべて零にしたベクトルを $V^i[x]$ と書く。ここだけ $V$ は slot を一つ上へずらす作用素（Verschiebung）である。ghost component の計算から
+\[
+   X=\sum_{i=0}^{s-1}V^i[X_i],\qquad
+   V^i[x]\,V^j[y]=V^{i+j}[x^{p^j}y^{p^i}]
+\]
+を得る。$i+j\ge s$ の右辺は零とする。初めの式は整数の多項式環で ghost component が等しい。後の式では、同じ環で ghost component $h$ を比較する。$h\ge i+j$ なら双方とも $p^{i+j}x^{p^{h-i}}y^{p^{h-j}}$ である。$h<i+j$ なら双方とも $p^{h+1}$ の倍数である。ゆえに第5章の帰納法により、全ての slot は $p$ を法として一致する。
+
+$I_w=\{X\in W\mid X_0=\cdots=X_{w-1}=0\}$ と置く。$w\ge s$ では $I_w=0$ とする。切り詰め $W_s(A)\to W_w(A)$ の核であることから $w<s$ ではイデアルであり、上式から
+\[
+                      I_u I_v\subseteq I_{u+v}.
+\]
+行列の step $w$、すなわち $(i,j)$ 成分で $j-i=w$ となる箇所に $I_w$ の元だけを許す。こうして定めた $H_{\rm sub}\subset U$ は部分群である。積については途中の添字 $k$ が二つの step $k-i,j-k$ を生み、その和が $j-i$ に戻る。逆元については、狭義上三角行列 $X$ に対して $(I+X)^{-1}=\sum_{\ell=0}^s(-X)^\ell$ と展開し、各経路で同じ計算を行えばよい。
+
+\subsection{右から何を取り除くか}
+
+step $w$ の各成分で slot $0$ から slot $w-1$ までを許し、それ以外は零とする行列全体を $\mathcal L$ と書く。
+\begin{lemma}[Normal form、{\normalfont [ABC, 補題6.1]}]\label{appd:normal}
+各 $g\in U$ は $g=Lh$、$L\in\mathcal L$、$h\in H_{\rm sub}$ と一意に書ける。写像 $N:g\mapsto L$ は各 slot の多項式である。
+\end{lemma}
+\begin{proof}
+step $1$ から順に、$j-i=w$ のとき
+\[
+ L_{ij}+h_{ij}=g_{ij}-\sum_{i<k<j}L_{ik}h_{kj}
+\]
+の右辺を作る。右辺に現れる $L,h$ の成分はすでに決まっている。一つの Witt vector を先頭の $w$ 個の slot と残りに分けて足し戻せることは、先に示した $X=\sum_i V^i[X_i]$ から従う。この分割で左辺の二成分は一意に決まる。環演算と slot の分割は全て多項式で行える。
+\end{proof}
+
+特に $N(gh)=N(g)$（$h\in H_{\rm sub}$）、$N(gN(g'))=N(gg')$ である。この二式によって $\mathcal L$ 上の左作用 $L\mapsto N(gL)$ が定まる。右上隅は step $s$ で全ての slot を残すので、$\iota(y)=I+yE_{1,s+1}$ の左作用はその成分に $y$ を足すだけである。
+
+\begin{example}[代表元を変えてから右に動かす]
+$s=2$、$z=(0,u)\ne0$ とする。$h=I+zE_{12}$ は $H_{\rm sub}$ に入り、$N(h)=I$ である。しかし $e=I+[1]E_{23}$ に対して
+\[
+     he=e\iota(z)h,\qquad N(he)=e\iota(z)\ne e=N(Ie).
+\]
+隣り合う step の積が右上隅に現れ、その成分を normal form が保持するためである。
+\end{example}
+
+\section{二種類の重みが保証すること}\label{s:C.2}
+
+step $w$ の slot $j$ に次の重みを与える。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+重み & 値 & 保ちたい条件\\
+\midrule
+Carnot degree & $wp^j$ & 扱う多項式の次数の上限\\
+small weight & $p^j$ & 増分での消滅次数の下限\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{次数の上限}
+Witt addition と加法逆元の slot $j$ は、各 slot $h$ に $p^h$ を与えると重み $p^j$ で斉次である。積では二因子それぞれについてこの斉次性が成り立つ。いずれも ghost component から slot を帰納的に取り出す式で確認できる。従って、step $u$ と step $v$ の積の slot $j$ は Carnot degree $(u+v)p^j$ をもつ。normal form の帰納式もこの次数を保つ。$g,L$ の両方を変数にした $N(gL)$ で step $w$ の slot $j$ は次数 $wp^j$ の斉次式である。
+
+$g$ を固定すると、$L$ に関する次数は増えない。さらに単項式 $M$ に対し
+\[
+   T_g M(L):=M(N(gL))= M(L)+
+    \bigl(\text{Carnot degree が低い項の和}\bigr)
+\]
+となる。実際、$g$ の狭義上三角成分を含まない項は $g=I$ と置いたときの $M(L)$ であり、その他の項は $g$ の成分に正の次数を使っている。
+
+\paragraph{消滅次数の下限}
+$\Delta$ を単位元からの増分（increment）を表す上三角行列とする。slot $j$ の各単項式が増分変数に関して small weight $p^j$ 以上であるという性質を考える。これは Witt addition と符号変更で保たれる。積では、片方の因子がこの条件を満たせばもう片方が定数でもよい。積の各因子についての斉次性による。ゆえに normal form $N(\Delta)$ の計算もこの性質を保つ。また、
+\[
+   g\Delta g^{-1}=I+g(\Delta-I)g^{-1}
+\]
+では各成分が増分の成分の Witt 線形結合なので、共役後も性質は保たれる。$g$ の成分に追加の変数があっても、その重みが非負なら同じ評価が使える。これで補題6.1の二つの重みに関する主張も従った。
+
+\begin{example}[small weight を次数の上限に使うとどうなるか]
+$p=s=2$ と置き、$g=I+[1]E_{23}$、
+$L=I+[x]E_{12}+[y]E_{23}$ とする。$gL$ の $(2,3)$ 成分は $[1]+[y]=(1+y,y)$。normal form への分解で $h_{23}=(0,y)$ となる。$(gL)_{13}=0$ なので
+\[
+         N(gL)_{13}=-[x](0,y)=(0,x^2 y).
+\]
+右上隅の slot $1$ は small weight $2$ だが、移動後に small weight $3$ の項が現れた。一方、Carnot degree は $4$ から $3$ に下がった。この例で small weight の上限を保つことはできない。
+\end{example}
+
+\section{中心を動かしても使える係数}\label{s:C.3}
+
+$P=p^{s-1}$、$L_0=4s^2$ とする。以後、中心 $g$ は $\F_p$ 上の点をとる。normal form の座標について Carnot degree $L_0qP$ 以下の形式多項式空間を $\mathcal P_0$ とし、$V=\mathcal P_0^*$ とする。aperture $0<\alpha<1$ に対し
+\[
+ \mathcal B_g(\alpha)=
+ \Span\left\{f\mapsto [\Delta^I]f(N(g\Delta))
+               \ \middle|\ |I|_{\rm sm}\le\alpha qP\right\}\subset V.
+\]
+ここで $\Delta$ はまず $\mathcal L$ 上の normal form increment とする。$\alpha=a$ のとき第6章の packet $\mathcal B_g$ を得る。以下で [ABC, 補題6.2]（Packet coordinates）を示す。
+
+\subsection{Increment と代表元の選択}
+
+small weight $p^j$ の変数へ、small weight が全て $p^j$ 以上の多項式を代入すると、重み $R$ までの係数には元の多項式の重み $R$ までの項だけが寄与する。各単項式で重みの下限を足し合わせれば分かる。この単純な観察を二度使う。
+
+第一に、$\Delta$ を全ての上三角成分を使う full group increment に拡張しても同じ空間が得られる。実際、$N(g\Delta)=N(gN(\Delta))$ だから、normal form を取る際の small weight の評価を使えば、拡張後の coefficient functional は元の空間に入る。逆に、余分な slot を零に置けば元の係数を得る。
+
+第二に、$h\in H_{\rm sub}$ について
+\[
+   N(gh\Delta)=N\bigl(g(h\Delta h^{-1})\bigr)
+\]
+と書く。full group increment を用い、共役の small weight の評価を使えば $\mathcal B_{gh}(\alpha)\subseteq\mathcal B_g(\alpha)$。$h^{-1}$ も部分群に入るので等号を得る。これにより、packet を添字 $N(g)$ で指定できる。
+
+left translation については $T_{g'}:f\mapsto f(N(g'\,\cdot\,))$ が $\mathcal P_0$ 上の可逆線形写像である。次数の上限は Carnot degree の議論から従い、逆は $T_{(g')^{-1}}$ である。双対写像で係数を一つ動かしてみよう。
+\[
+ [\Delta^I](T_{g'}f)(N(g\Delta))
+       =[\Delta^I]f\bigl(N(g'g\Delta)\bigr).
+\]
+従って $T_{g'}^*\mathcal B_g(\alpha)=\mathcal B_{g'g}(\alpha)$ となる。
+
+\subsection{Packet coordinates と三角行列}
+
+small weight $\alpha qP$ 以下の normal form の単項式の個数を $b(\alpha)$ とする。各単項式の Carnot degree は $s\alpha qP\le L_0qP$ なので全て $\mathcal P_0$ に属する。これらを test monomial として
+\[
+   \pi_\alpha:V\longrightarrow\F_p^{b(\alpha)},\qquad
+   u\longmapsto\bigl(u(M)\bigr)_{M}
+\]
+を定める。$\mathcal B_g(\alpha)$ の生成元にこの写像を適用してできる行列の $(I,M)$ 成分は $[\Delta^I]T_gM(\Delta)$。$\mathcal P_0$ の全単項式を Carnot degree の順に並べた $T_g$ の行列から、同じ添字集合の行と列を抜き出したものである。対角成分が全て $1$ の三角行列の主部分行列なので、行列式は $1$ である。従って
+\[
+ \dim\mathcal B_g(\alpha)=b(\alpha),\qquad
+ \pi_\alpha|_{\mathcal B_g(\alpha)}:
+      \mathcal B_g(\alpha)\xrightarrow{\ \sim\ }\F_p^{b(\alpha)} .
+\]
+ここでは test monomial が張る空間の左移動による不変性を使っていない。先の標数 $2$ の例ではまさにその不変性が失われていた。
+
+\subsection{Aperture を広げると次元はどれだけ増えるか}
+
+step $w$ には $s+1-w$ 個の成分があり、各成分に $w$ 個の slot を残す。合計は $W_0=\binom{s+2}{3}$ 個である。small weight の列を $c_1,\ldots,c_{W_0}$ とすると、$1\le c_j\le P$。指数ベクトル $\nu\in\Z_{\ge0}^{W_0}$ で $\sum_jc_j\nu_j\le R$ を満たすものの個数を $A(R)$ と書く。このとき
+\[
+ \frac{R^{W_0}}{W_0!\prod_jc_j}\le A(R)
+      \le\frac{(R+W_0P)^{W_0}}{W_0!\prod_jc_j}.
+\]
+実際、該当する $\nu$ を左下の頂点にもつ半開単位立方体を並べる。和集合は各座標を切り下げる操作により $\sum c_j x_j\le R$ の非負実数の単体を覆い、$\sum c_j x_j\le R+W_0P$ の単体に含まれる。両端の単体の体積がこの評価を与える。
+
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.73cm,>=Stealth,font=\small]
+\foreach \x/\h in {0/3,1/2,2/2,3/1,4/1}{
+ \foreach \y in {1,...,\h}{
+  \draw[fill=mist,draw=tealbook!70] (\x,\y-1) rectangle ++(1,1);
+  \fill[ink] (\x,\y-1) circle (1.9pt);
+ }}
+\draw[thick,ink,->] (0,0)--(7.8,0) node[right] {$x_1$};
+\draw[thick,ink,->] (0,0)--(0,4.15) node[above] {$x_2$};
+\draw[very thick,coral] (0,2)--(4,0);
+\draw[dashed,thick,tealbook] (0,3.5)--(7,0);
+\foreach \x in {1,2,3,4,5,6,7} \node[below] at (\x,0) {\scriptsize $\x$};
+\foreach \y in {1,2,3} \node[left] at (0,\y) {\scriptsize $\y$};
+\node[right,coral] at (7.95,2.4) {$x_1+2x_2=4$};
+\node[right,tealbook] at (7.95,1.3) {$x_1+2x_2=7$};
+\end{tikzpicture}
+\captionof{figure}{small weight が $1,2$ の二変数で $R=4$ の例。格子点は九つ。単位正方形の和集合は実線の下の三角形を覆い、破線の下の三角形に収まる。ここでは増分に重みの和 $1+2$ を使った。}
+\end{center}
+
+$b=b(a)=A(aqP)$ であり、Carnot degree は small weight を下回らないので $\dim V\le A(L_0qP)$。$q\ge W_0/L_0$、$0<a<1/2$ のもとで
+\[
+ 1\le\frac{\dim V}{b}
+   \le\left(\frac{L_0+W_0/q}{a}\right)^{W_0}
+   \le (2L_0/a)^{W_0}.
+\]
+固定した $q,s$ で $P=p^{s-1}$ だから、$\dim V$ の上限は $p$ の多項式に取れる。さらに $0\le t\le 1/4$ なら同じ評価により
+\[
+    \frac{b(a+t)}{b}\le
+       \left(1+\frac{t+W_0/q}{a}\right)^{W_0}.
+\]
+この式は aperture を広げたとき、packet の座標がどれほど増えるかを表す。\ref{appb:start} の補間では $t$ を小さくしてから $q$ を大きくし、新しく増えた部分の比率を小さくする。
+
+\clearpage
+\section{演習と解答}\label{s:C.4}
+
+\begin{exercise}
+$s=p=2$、$q=4$、$a=1/4$ のとき、$b(a)$ を正確に計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+step $1$ の二変数と step $2$ の最初の変数の small weight は $1$、残る一変数の small weight は $2$。上限は $aqP=2$ である。最後の変数を含まない単項式は $1+3+6=10$ 個。含むものはその変数自身だけなので $b(a)=11$。
+\end{proof}
+
+\begin{exercise}
+$g$ を固定する。step $1$ の元 $e(x)=I+xE_{i,i+1}$ に対し、$x,x'$ の slot $0$（base）が一致するとき $\mathcal B_{ge(x)}(\alpha)=\mathcal B_{ge(x')}(\alpha)$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$e(x)^{-1}e(x')=e(x'-x)$ の非対角成分は $I_1$ に属するので、この行列は $H_{\rm sub}$ に入る。従って二つの normal form は等しく、代表元によらないことから結論が従う。
+\end{proof}
+
+\begin{exercise}[central translation を分解する]
+$3$ 行 $3$ 列の行列で $U=I+xE_{12}$、$V=I+yE_{23}$ とする。$UVU^{-1}V^{-1}$ を求め、第一超対角線の elementary move から右上隅の移動を作れ。
+\end{exercise}
+\begin{proof}[解答]
+$U^{-1}=I-xE_{12},\ V^{-1}=I-yE_{23}$ である。
+$E_{12}E_{23}=E_{13}$ だが $E_{23}E_{12}=0$ なので
+\[
+ UV=I+xE_{12}+yE_{23}+xyE_{13},\quad
+ UVU^{-1}V^{-1}=I+xyE_{13}.
+\]
+$y=1$ とすれば任意の $x$ を右上に置ける。整数の場合に $x,y$ とも大きさを $L$ 以下に制限しても、一回の交換子で $L^2$ 規模の移動が作れる。これが step ごとに尺度を変える理由の一つである。
+\end{proof}
+\bookspacing{1.24}
+\chapter{Hermite interpolation と transport}\label{appb:start}
+
+整数 $y$ を読み取るために、素数 $p$ を決める前に有理行列を用意したい。
+一方、行列が作用する packet は $p$ に依存し、データの大きさも $p$ とともに増える。
+どうすれば一つの行列で無限に多くの素数に対応できるだろうか。
+
+本章では [ABC, \S\S7--8] の補題7.2、7.3、7.1をこの順に証明し、命題8.3の構成を追う。
+第6章で扱った [ABC, 補題5.1、5.2、6.1--6.3] の equivariant polarization、sign matrix、normal form、packet coordinates、robust decoding を使う。
+計算の中心は二つある。第一に、標数 $p$ で次数を下げてから有理数上の interpolation matrix を使う。
+第二に、どの label にも共通な interpolation を最初に済ませ、そこで生じる誤差がどの部分空間で消えるかを記録する。
+
+\section{Transport の二つの経路と leakage}\label{s:D.1}
+
+$s\ge2$、$P=p^{s-1}$、$L_0=4s^2$、$0<a<1/2$ とし、整数 $q$ を十分大きく取る。
+ここでの $a$ は packet の aperture を決める定数である。対角成分がすべて $1$ の upper unitriangular group を $\mathrm G=\mathrm{UT}_{s+1}$ と書く。
+整数成分の mask $g\in\mathrm G(\Z)$ を $W_s(\F_p)$ 上に移し、係数を取り出す汎関数の空間
+$\mathcal B_g=\mathcal B_g(a)\subset V$ を対応させる。
+どの $g$ でも $\pi:V\to\F_p^b$ の $\mathcal B_g$ への制限は同型であり、
+その逆となる section を $F_g:\F_p^b\to V$ と書く。
+
+長さ $D$ の mask のリスト $x=(x_\alpha)$ には
+$U_x=\bigoplus_\alpha\mathcal B_{x_\alpha}$ と
+$\mathbf F_x=\bigoplus_\alpha F_{x_\alpha}$ を対応させる。
+重複を許す。$x$ から同じ長さのリスト $y$ への transport matrix $R\in\GL_D(\Q)$ が可逆に還元できる素数で、次の正方形を考えよう。
+\begin{center}
+\begin{tikzpicture}[font=\small,>=stealth]
+\node (a) at (0,0) {$(\F_p^b)^{\oplus D}$};
+\node (b) at (6,0) {$V^{\oplus D}$};
+\node (c) at (0,-1.8) {$(\F_p^b)^{\oplus D}$};
+\node (d) at (6,-1.8) {$V^{\oplus D}$};
+\draw[->,thick,tealbook] (a) -- node[above] {$\mathbf F_x$} (b);
+\draw[->,thick,tealbook] (b) -- node[right] {$R\otimes I_V$} (d);
+\draw[->,thick,coral] (a) -- node[left] {$R\otimes I_b$} (c);
+\draw[->,thick,coral] (c) -- node[below] {$\mathbf F_y$} (d);
+\end{tikzpicture}
+
+\captionof{figure}{上側は packet に入れてから transport を行い、下側は transport の後で packet に入れる。}
+\end{center}
+両経路の差を \key{discrepancy} $\Delta_{y,x}(R)$ と書き、その階数を入力の次元で割る。
+\begin{align*}
+ \Delta_{y,x}(R)&=(R\otimes I_V)\mathbf F_x-\mathbf F_y(R\otimes I_b),\\
+ \ell_{y,x}(R)&=\frac{\rk\Delta_{y,x}(R)}{Db}
+   =1-\frac{\dim\big((R\otimes I_V)U_x\cap U_y\big)}{Db}.
+\end{align*}
+最後の等式は、上側の出力が $U_y$ に入れば、その $\pi$ 座標が下側の入力
+$(R\otimes I_b)v$ と一致するためである。上側の写像は単射なので、図が可換になる最大の入力部分空間が交わりに同型に移る。
+この割合 $\ell$ が \key{leakage} である。
+
+$S$ でさらに $z$ に移すとき、中間項を足して引けば
+\begin{equation}\label{appb:chain}
+ \Delta_{z,x}(SR)=(S\otimes I_V)\Delta_{y,x}(R)
+                  +\Delta_{z,y}(S)(R\otimes I_b).
+\end{equation}
+従って leakage は合成に関して劣加法的である。交わりの式から、逆向きに $R^{-1}$ を使っても値は同じである。
+mask をすべて同じ元で左移動しても、各コピーに同じ可逆写像が作用するので値は変わらない。ここでは $\pi$ の同変性は使わない。
+
+複数の transport を direct sum にすると差の写像も direct sum になる。階数と入力次元はともに足されるので、leakage は入力次元で重み付けした平均である。同じブロックの反復で値は変わらない。
+
+リストの各要素に等しい重みをつけて empirical distribution を作る。分布 $\mu,\nu$ の質量が有理数なら共通分母までリストを繰り返せる。
+同じ mask 同士を先に対応させる置換の leakage は、二つの分布の \key{total variation distance}
+\[
+ 1-\sum_g\min\{\mu(g),\nu(g)\}=\|\mu-\nu\|_{\rm TV}
+\]
+以下である。一致しない位置が一つ増えるごとに、差の階数は高々 $b$ 増えるからである。
+mask を整数の段階で比較するので、この置換の選択は $p$ に依存しない。
+
+\section{標数に依存する次数を下げる}\label{s:D.2}
+
+隣接する二つの添字を固定し $e(x)=I+xE_{i,i+1}$ と置く。$x\in\F_p$ に対し
+$[x]=(x,0,\ldots,0)$ は Witt vector である。右からの移動 $ge([x])$ における packet は、
+$[x]$ を base が $x$ の別の持ち上げに変えても同一である。
+差は normal form を変えない右側の部分群 $H_{\rm sub}$ に吸収される。略して $\mathcal B_{ge(x)}$ と書く。
+
+\begin{lemma}[Elementary line 上の interpolation、ABC 補題7.2]
+$t\in\F_p$ と $v_0\in\mathcal B_{ge(t)}$ に対し、次数 $\le L_0q$ の $V$ 値多項式
+$w$ が存在し、$w(t)=v_0$ かつ、すべての $x\in\F_p$ と $0\le h$、
+$(h+1)/q\le 1/4$ に対して
+\[
+ [u^h]w(x+u)\in\mathcal B_{ge(x)}\bigl(a+(h+1)/q\bigr)
+\]
+を満たす。
+\end{lemma}
+\begin{proof}
+まず $L_0qP$ 次まで許す。normal form を与える写像 $N$ と normal form increment $\Delta$ を用い、
+\[
+ v_I(X)(f)=[\Delta^I]\,f\bigl(N(ge([X])\Delta)\bigr),
+ \qquad |I|_{\rm sm}\le aqP
+\]
+を作る。$|I|_{\rm sm}$ は第 $j$ slot を $p^j$ と数える small weight である。
+$X$ の Carnot degree は $1$ なので、normal form の斉次性から $\deg v_I\le L_0qP$。
+$t$ での値が $v_0$ となる線形結合を $v$ とする。
+
+$[u^d]v(x+u)$ は $d\le qP/4$ なら aperture が $a+d/(qP)$ の packet に入る。
+これを調べるには、一般には $[x+u]\ne[x]+[u]$ である点に注意する。
+$h_u=e([x+u]-[x]-[u])\in H_{\rm sub}$ とすると
+\[
+ N(ge([x+u])\Delta)
+  =N\bigl(ge([x])\,e([u])h_u\Delta h_u^{-1}\bigr).
+\]
+$h_u$ を右端へ出して落とした。
+[ABC, 補題6.1] により、共役した increment の第 $j$ slot に現れる単項式の重みは
+$\Delta$ だけで既に $p^j$ 以上である。$u$ の重みを $1$ とすれば $e([u])$ を掛けてもこの下限は保たれる。
+従って $[u^d\Delta^I]$ に寄与する increment の係数の重みは $d+|I|_{\rm sm}$ 以下である。
+群全体と normal form で得られる packet が一致すること [ABC, 補題6.2] から主張が従う。
+
+次が次数を下げる操作である。剰余類ごとに項を並べ直して
+\[
+ A(X)=(X-t)^{P-1}v(X)=\sum_{i=0}^{P-1}X^i A_i(X^P),
+ \qquad w=A_{P-1}
+\]
+と置く。$X^{hP+P-1}$ の項だけを取り出すため $\deg w\le L_0q$ である。
+$x\in\F_p$ なら $(x+u)^P=x+u^P$ なので
+\[
+ [u^h]w(x+u)=[u^{hP+P-1}]A(x+u).
+\]
+実際、右辺の $u$ の次数は $P$ を法として $P-1$ であり、$i=P-1$ の最高次項だけが残る。
+$x=t$、$h=0$ では $w(t)=v(t)$。一般には $v(x+u)$ の $hP$ 次から
+$(h+1)P-1$ 次までの係数しか使わないので、先の aperture の評価で足りる。
+\end{proof}
+
+\begin{example}
+$p=3$、$s=2$、$t=0$、$v(X)=v_0+v_1X+\cdots+v_6X^6$ なら
+$A=X^2v$ の $2,5,8$ 次を取り、$w(X)=v_0+v_3X+v_6X^2$ を得る。
+$v$ と $w$ が全点で同じ値をとる必要はない。一つの値と、各点における係数がどの部分空間に入るかを保てばよい。
+\end{example}
+
+\section{有理数上の Hermite interpolation}\label{s:D.3}\label{t:hermite}
+
+$0<\sigma\le1/4$ とし、$q\ge 2/\sigma$ を十分大きく取る。各 node で記録する係数の個数を $\nu$、node の個数を $m$ とする。第6章の Hermite interpolation の説明で $M$ と書いた node の個数をここでは $m$ で表す。
+\[
+ \nu=\lfloor\sigma q\rfloor,\qquad
+ m=\left\lceil\frac{L_0q}{\sigma\nu}\right\rceil.
+\]
+次数 $<m\nu$ の多項式の座標を、単項式の係数から
+\[
+ \Phi(f)=\bigl([u^h]f(j+u)\bigr)_{0\le j<m,\ 0\le h<\nu}
+\]
+に取り替える。これは $(X-j)^\nu$ に関する中国剰余定理である。
+整数 $t$ に対して $\tau_tf(X)=f(X+t)$ と置き
+\[
+ R_t=\Phi\tau_t\Phi^{-1}\in\GL_{m\nu}(\Q)
+\]
+と定めれば、$R_t$ は観測する node を一斉に $t$ ずらす。逆行列は $R_{-t}$ である。
+$p>m$ なら各リスト内で node が異なるので、還元しても同じ中国剰余定理が成り立つ。
+Taylor coefficients を定義に用いたので、$\nu\ge p$ でも階乗の除算に困らない。
+
+\paragraph{Leakage の評価}
+入力 mask を $ge(j)$、出力を $ge(t+j)$ とし、各 node に $\nu$ 個のコピーを置く。
+$b_\sigma=\dim\mathcal B_1(a+\sigma)$ とすると、[ABC, 補題7.3] の評価は
+\begin{equation}\label{appb:leak}
+ \ell(R_t)\le
+ \frac{\lceil L_0q/\nu\rceil}{m}
+   +2\,\frac{b_\sigma-b}{b}
+ =O_{s,a}(\sigma).
+\end{equation}
+第一項は多項式の次数に払う代価であり、第二項は大きくした aperture を元に戻すときの損失である。
+
+実際、先に両端の aperture を $a+\sigma$ に拡げて、$m'=m-\lceil L_0q/\nu\rceil$ 個の node を使う。
+$j<m'$ において元の packet の基底を一つ選び、その各元 $v$ に直前の補題の $w$ を対応させる。
+さらに $0\le h<\nu$ ごとに、最初の $m'$ 個の node のうち $j$ でのみ剰余が $(X-j)^h$ となり、ほかでは零となる次数 $<m'\nu$ の多項式 $A_{j,h}$ を取る。剰余は各 node での $\nu$ 次の冪を法とする。
+積 $A_{j,h}w$ は
+\[
+ \deg(A_{j,h}w)<m'\nu+L_0q\le m\nu
+\]
+を満たす。積の Taylor coefficients の公式と $\nu/q\le\sigma$ より、両リストで第 $\nu-1$ 次までの係数は拡げた packet に入る。
+
+こうして得た入力列は $m'\nu b$ 本が一次独立である。最初の $m'$ 個の node だけを見れば、node $j$ ごとに分離できる。
+さらに $h$ 次未満が零で、$h$ 次に $v$ が現れるので、各 node では対角ブロックが基底をなす三角形の連立方程式になる。
+interpolation は可逆なので出力列も一次独立である。
+従って拡げた空間での交わりの次元は $m'\nu b$ 以上。
+入力と出力の aperture をそれぞれ戻すと、各々で失う次元は $m\nu(b_\sigma-b)$ 以下だから \eqref{appb:leak} が出る。
+実際、$W_0=\binom{s+2}{3}$ とし、[ABC, 補題6.2] を使うと
+\[
+ \frac{b_\sigma}{b}\le
+ \left(1+\frac{\sigma+W_0/q}{a}\right)^{W_0}.
+\]
+$W_0/q\le\sigma$、$2W_0\sigma/a\le1$ なら右辺は $1+4W_0\sigma/a$ 以下である。
+また $\lceil L_0q/\nu\rceil/m\le\sigma+1/m\le2\sigma$ である。
+
+\paragraph{Height の評価}
+行列の height $h(R)=\sum_v\log^+\|R\|_v$ では成分の絶対値の最大をノルムに使う。
+infinite place だけ maximum absolute row sum $\max_i\sum_j|R_{ij}|$ に変えたものを \key{row-sum height} $h_{\rm row}$ と書く。
+finite place では強三角不等式があるため
+\[
+ h(R)\le h_{\rm row}(R),\qquad
+ h_{\rm row}(SR)\le h_{\rm row}(S)+h_{\rm row}(R)
+\]
+である。置換行列の height は零である。
+
+同じ $m,\nu$ を用いた、$|t|\le T_*$ の行列 $R_t$ をいくつでも direct sum にまとめたい。
+各 finite place で最悪のブロックが異なる可能性があるため、全ブロックに共通の分母を見つける。
+node $j$ の $h$ 次係数を指定する Hermite polynomial は
+\[
+ Q_j(X)=\prod_{i\ne j}\left(\frac{X-i}{j-i}\right)^\nu,\qquad
+ Q_j(X)\left(\frac{U^h}{Q_j(j+U)}\bmod U^\nu\right)_{U=X-j}
+\]
+の右側である。積の範囲は $0\le i<m$ とする。
+$Q_j$ の分母は $(j!(m-1-j)!)^\nu$ で払える。
+また $1/Q_j(j+U)$ は $(1+U/(j-i))^{-\nu}$ の積であり、$U^d$ の係数の分母は $(m!)^d$ で払える。
+整数だけずらした node で係数を読むため、$(m!)^{2\nu}$ がすべての $R_t$ に共通の分母になる。
+
+多項式の係数の絶対値和を使うと、$Q_j$ には $(m+1)^{m\nu}$ が上界となる。
+逆数の各因子は $U^\nu$ 未満で切れば係数の絶対値和が
+$\sum_{d<\nu}\binom{\nu+d-1}{d}\le4^\nu$ 以下。
+$U=X-j$ の代入で高々 $(m+1)^\nu$ 倍、node を移すと高々 $(1+m+T_*)^{m\nu}$ 倍となる。
+各行の非零成分数が高々 $m\nu$ であることも含めると
+\begin{align*}
+ h_{\rm row}\left(\bigoplus_t R_t\right)
+ &\le 2\nu\log(m!)+\log(m\nu)+(m+1)\nu\log(m+1)\\
+ &\quad +m\nu\log\big(4(1+m+T_*)\big)\\
+ &\le 10m\nu\log(2+m+T_*).
+\end{align*}
+逆行列も同じ上界を持つ。ブロックの個数が右辺に現れない点に注目しよう。
+
+\section{Upper unitriangular group の box を拡げる}\label{s:D.4}
+
+$\mathrm G(\Z)$ で、対角から $w$ 段離れた成分（step $w$）を大きさ $e^{wL}$ まで許す。
+\[
+ \mathcal X_L=\{g:|g_{ij}|\le e^{(j-i)L}\ (i<j)\},
+ \qquad \mu_L=\text{$\mathcal X_L$ 上の一様分布}.
+\]
+step $w$ は $s+1-w$ 成分を持つから
+$\log\#\mathcal X_L\le W_0L+s^2\log3$ である。
+
+\begin{lemma}[Box expansion、ABC 補題7.1]\label{appb:box}
+$r_0=1+1/(8s)$ とする。$L_*$ を $s,a$ に応じて十分大きく取り、
+$L^+=r_0^jL_*$、$j\ge0$ とする。この経路を固定すると、
+十分大きな整数 $q$ に対し $\mu_{L_*}$ から $\mu_{L^+}$ への有理数上の transport $R$ があり、
+行列のサイズは $q$ の多項式で抑えられる。十分大きなすべての $p$ で
+\[
+ \ell(R)\le e^{-L_*/(64s)},\qquad
+ \max\{h_{\rm row}(R),h_{\rm row}(R^{-1})\}
+ \le C_s e^{L_*/32} qL^+
+\]
+となる。特に、leakage の上界は到着点の大きさに依存しない。
+\end{lemma}
+\begin{proof}
+拡大の一段 $L\to r_0L$ を考える。$g,u$ をそれぞれ $\mu_L,\mu_{r_0L}$ に従う独立な元とする。
+$g$ を $gu$ へ運んだ後、$gu$ の分布と $u$ の分布の差を置換で処理する。
+
+\paragraph{境界で失う割合}
+$v$ の step $w$ の成分がすべて $\xi e^{wL}$ 以下の絶対値を持てば、
+$gv$ または $vg$ と $g$ の同じ成分の差は絶対値で $s\xi e^{wL}$ 以下となる。
+これは行列積の各項で step の和が $w$ になるからである。
+従って box を離れうるのは幅 $\lfloor s\xi e^{wL}\rfloor$ の両端の帯にある成分を持つ元だけである。
+成分ごとにこの割合を足せば、移動前後の total variation distance は $2s^3\xi$ 以下である。
+$g$ を固定して大きい box を左移動する場合に適用すると
+\[
+ \|\operatorname{law}(gu)-\mu_{r_0L}\|_{\rm TV}
+   \le 2s^3e^{-L/(8s)}
+\]
+を得る。
+
+\paragraph{大きい box の元を短い語で書く}
+$M=\lceil e^{r_0L}\rceil$ とする。行番号の降順で $I+u_{ij}E_{ij}$ を掛ければ交差項がすべて消え、積が $u$ になる。
+step $w$ の成分の絶対値は $M^w$ 以下であり、$M$ 進展開の下 $w-1$ 桁と最後の商に分けると、
+絶対値 $M$ 以下の整数 $w$ 個の積の和に書ける。項数は高々 $w$ で、足りない因子は $1$ で補う。
+\[
+ [I+xE_{ij},I+yE_{jk}]=I+xyE_{ik}\qquad(i<j<k)
+\]
+を使い、各積を step $1$ の elementary move だけで実現する。ここで $[X,Y]=XYX^{-1}Y^{-1}$。
+語長は $l_1=1$、$l_w=2l_{w-1}+2$ なので、全成分を合わせても
+$U_s=3s^3 2^s$ 回で足りる。恒等写像で長さを揃える。
+途中までの積 $F$ と $F^{-1}$ の step $w$ には、step $1$ の成分 $w$ 個の積しか現れない。
+従って各成分の大きさは $(2U_s)^w e^{wr_0L}$ 以下となる。
+
+\paragraph{Node をずらすための余白}
+次の移動を $e(t)$ とすると、$gF$ の分布を $gFe(t)$ の分布に運びたい。
+$0\le j<m$ を一様に取り、まず $gFe(j)$ に置換で合わせ、固定した $(g,u)$ ごとに
+Hermite interpolation で $gFe(t+j)$ へ移し、再び置換で $gFe(t)$ に合わせる。
+二つの置換で補うずれは同じである。実際、$g$ を右から
+\[
+ C_j=Fe(j)F^{-1}=I+jFE_{i,i+1}F^{-1}
+\]
+で移すと、$gF$ は $gFe(j)$ に、$gFe(t)$ は $gFe(t+j)$ になる。
+step $w$ に寄与する $F,F^{-1}$ の step の和は $w-1$。従って相対的なずれは
+\[
+ m(2U_s)^{w-1}\exp\bigl((-1+(w-1)/(8s))L\bigr)
+ \le 3L_0(2U_s)^s e^{-13L/16}=:\xi_L .
+\]
+ここで $\sigma\ge e^{-L/32}$ とし、$\nu\ge \sigma q/2$ より
+$m\le3L_0/\sigma^2\le3L_0e^{L/16}$ を使った。
+境界の評価から二つの置換による leakage の合計は $4s^3\xi_L$ 以下である。
+各移動が終わると次の入力分布に正確に一致するので、次の interpolation へ進める。
+
+\paragraph{全経路の和}
+$L=L_*,r_0L_*,\ldots,L^+/r_0$ の各段で
+\[
+ \sigma_L=e^{-L/32}+e^{-L_*/32}\sqrt{L/L^+}
+\]
+と置く。$L_*$ を十分大きく、さらに固定経路に応じて $q$ を十分大きく取れば、
+全段で \eqref{appb:leak} とその直後の条件が成り立つ。
+一段の leakage は
+\[
+ U_s\bigl((2+8W_0/a)\sigma_L+4s^3\xi_L\bigr)+2s^3e^{-L/(8s)}
+\]
+以下である。$c(r_0-1)L_*\ge\log 2$ なら $\sum_L e^{-cL}\le 2e^{-cL_*}$、
+また $\sum_L\sqrt{L/L^+}\le(\sqrt{r_0}-1)^{-1}$ なので、総和は
+$O_{s,a}(e^{-L_*/(32s)})$ である。$L_*$ を大きくして所要の上界を得る。
+
+一方、$m\nu\le3L_0q/\sigma_L$ と $\log(2+m+M)\le 3L$ により、各段の row-sum height は
+$90L_0 U_s qL/\sigma_L$ 以下。ここで $\sigma_L$ の第二項を使うと
+\[
+ \sum_L L/\sigma_L
+ \le e^{L_*/32}L^+\sum_L\sqrt{L/L^+}
+ \le \frac{e^{L_*/32}L^+}{\sqrt{r_0}-1}.
+\]
+逆向きでも同じである。
+各段のリスト長は $\#\mathcal X_L\,\#\mathcal X_{r_0L}\,m\nu$ であり、固定経路では $O(q)$ である。
+全段のリスト長の積まで繰り返せば共通の長さになり、その値は $q$ の多項式で抑えられる。
+移動がない場合は恒等行列を取る。
+\end{proof}
+
+\section{共通の核と小さい階数を同時に得る}\label{s:D.5}
+
+第1巻の命題6.1（49頁）を仕上げる。入力は [ABC, 定理2.1] の三条件である。
+定数の選択順は第6章に従い、$h_i=TH_i$ と置く。
+以下 $J=1000$、$\kappa=10J/\beta$ とし、$c$ は [ABC, 補題5.1] の定数とする。
+
+\subsection{入力側と出力側の二つの尺度}
+
+まず $q$ や $p$ を動かしても変わらない定数を選ぶ。
+\[
+ \gamma=\min\{1,c/(4C_*)\},\quad a=\tfrac14\min\{1,\rho\gamma\},
+ \quad\beta=a/L_0,\quad C_{\rm dim}=(2L_0/a)^{W_0}.
+\]
+このとき $a+\beta L_0=2a<\rho\gamma$ だから robust decoding の重み条件に余裕がある。
+次に、$c_{\rm exp}=1/(64s)$ として
+\[
+ \lambda=\frac{c_{\rm exp}}{2W_0},\quad
+ L_-=\frac{B}{2W_0},\quad
+ v=\min\{r_0^u:u\in\Z_{\ge0},\ r_0^u\lambda\ge\kappa+1\},
+ \quad L_+=vL_-
+\]
+とする。$C_{\rm mask}=v$ とおけば、大きい $B$ に対して二つの box の対数濃度はそれぞれ $B$、$vB$ 以下。
+補題\ref{appb:box} で出発点を $L_-$ にすると leakage は $e^{-\lambda B}$ 以下、
+出発点を $L_+$ にすると $e^{-(\kappa+1)B}\le e^{-\kappa B}/4$ となる。
+
+height に備えて $C(L)=C_se^{L/32}$ とし、
+\[
+ C_{\rm tot}(B)=C(L_-)L_++20r_0C(L_+),\qquad
+ k\ge\frac{4C_{\rm tot}(B)}{\gamma\zeta}
+\]
+を課す。$F,A_0,n$ が決まった後に
+\[
+ \frac{H_1}{k}\ge
+ \max\left\{1,\log F,L_+,\frac{\kappa B+\log 2}{10s-3}\right\}
+\]
+を要求する。sign matrix $\mathcal A$ で作った $y_{ij}=(\mathcal A z_i)_j$ は
+$|y_{ij}|\le F e^{2H_i/k}\le e^{3H_i/k}$ を満たす。
+$L_i$ を $L_+ r_0^u$（$u\ge0$ は整数）の中で初めて $10H_i/k$ 以上になる値とすれば
+$L_i\le 10r_0H_i/k$。こうして拡大経路がすべて決まる。
+
+\subsection{なぜ一度大きな box を経由するのか}
+
+$q$ を十分大きくして $\gamma nq\le T\le2\gamma nq$ に入る $T_0$ の倍数を選ぶ。
+すると $C_*TP\le cnqP$ が成り立ち、equivariant polarization が使える。
+$\mu_{L_-}$ から $\mu_{L_+}$ への拡大行列を $P_0$ とし、どの $i,j$ でも同じものを使う。
+続いて $L_+$ から $L_i$ へ拡げ、その box で $\tau=\iota(y_{ij})$ だけ左移動した分布と照合し、
+左移動したまま $L_+$ の box に戻る。この三操作をまとめて $Q_{ij}$ とする。
+
+中心の移動では右上隅の整数だけが変わる。box のこの方向の辺は
+$2\lfloor e^{sL_i}\rfloor+1$ 個の整数からなるから、置換で合わせきれない割合は
+\[
+ \frac{|y_{ij}|}{2\lfloor e^{sL_i}\rfloor+1}
+ \le e^{-(10s-3)H_i/k}\le \tfrac12e^{-\kappa B}.
+\]
+最初の拡大と最後の逆向きの拡大で各々 $\tfrac14 e^{-\kappa B}$ 以下、
+合わせて $\ell(Q_{ij})\le e^{-\kappa B}$ が得られる。
+$L_i$ を大きくしても拡大の leakage が出発点だけで決まることが、ここで効く。
+
+リストを共通の長さ $D$ に繰り返す。$P_0$ の出力順に $Q_{ij}$ の列を合わせ、
+行を左移動前の記号 $\delta\in\mathcal X_{L_+}$ で並べれば、
+$R_{ij}=Q_{ij}P_0$ の列と行の mask を指定する写像はすべての label と channel で共通になる。
+一様分布だから各記号のコピー数も等しい。
+\begin{align*}
+ h(R_{ij})&\le q\bigl(C(L_-)L_++2C(L_+)L_i\bigr)
+       \le C_{\rm tot}(B)qH_i/k,\\
+ \sum_{j=1}^n h(R_{ij})
+    &\le C_{\rm tot}(B)nqH_i/k\le \zeta TH_i/4 .
+\end{align*}
+$\log(r/d)\le\log A_0\le n$ で、$S$ に関する二つの height 条件は $h_i=TH_i$ から従う。$R_{ij}$ の成分は有理数で、各場所 $v_0$ の上での $n_v$ の和が $1$ だから、$K$ 上で計算しても同じ height になる。
+$D$ は固定した有限個の経路に対し $q$ の多項式で抑えられる。probe の行数 $r$ も同様である。
+従って $q$ を増やせば、$TH_1/(1+\log(rD))$ はいくらでも大きくなる。
+
+\subsection{二つの誤差の違い}
+
+ここで初めて polynomial certificate のある十分大きな素数 $p$ を取る。
+$F^-_\alpha=F_\alpha$、$F^+_{ij,\delta}=F_{\tau\delta}$ と置く。
+$\tau$ は中心にあるので $\tau\delta=\delta\iota(y_{ij})$ となり、[ABC, 補題6.3] の robust decoding の条件を満たす。
+中間リストで用いる packet の section はすべての label と channel に共通である。従って \eqref{appb:chain} は
+\[
+ \Delta_{ij}=\underbrace{(Q_{ij}\otimes I_V)\Delta(P_0)}_{E_{ij}}
+            +\underbrace{\Delta(Q_{ij})(P_0\otimes I_b)}_{E'_{ij}}
+\]
+となる。第一項は $\ker\Delta(P_0)$ 上で一斉に消えるので
+\[
+ \codim\bigcap_i\ker E_{ij}\le \rk\Delta(P_0)\le e^{-\lambda B}Db.
+\]
+第二項は核が揃う保証がないが、個別に $\rk E'_{ij}\le e^{-\kappa B}Db$ となる。
+これで transport data の条件が整った。
+
+なぜ第一項にも個別評価だけを用いないのか。共通の入力空間からすべての label の出力の direct sum に送る写像
+$v\mapsto(E_{ij}v)_i$ の階数は、上式左辺に等しい。個別の階数を足せば $N$ 倍の損失が生じうる。
+対して第二項が $\beta n/2$ 箇所以上に現れる場合には、label の数を代償として払っても
+\[
+ N e^{-\kappa B\beta n/2}
+ \le 2 e^{JnB-5JnB}=2e^{-4JnB}
+\]
+が残る。これが第8章で二種類の誤差を別々に数える理由である。
+
+\clearpage
+\section{演習と解答}\label{s:D.6}
+
+\begin{exercise}
+node を $0,1$ とし、各 node では関数値のみを観測する。$R_t$ を求め、
+$R_tR_u=R_{t+u}$ を確かめよ。整数 $t$ について $h_{\rm row}(R_t)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+一次以下の多項式は $(1-X)f(0)+Xf(1)$ と書けるので、
+\[
+ R_t=\begin{pmatrix}1-t&t\\-t&1+t\end{pmatrix}
+   =I+t\begin{pmatrix}-1&1\\-1&1\end{pmatrix}.
+\]
+右端の行列の二乗が零だから合成則が従う。finite place の寄与は零であり、
+maximum absolute row sum は $1+2|t|$ なので答えは $\log(1+2|t|)$ である。
+\end{proof}
+
+\begin{exercise}
+$\F_p^N$ 上で階数 $1$ の線形形式 $A_1,\ldots,A_N$ を取る。
+$v\mapsto(A_iv)_i$ の階数が $1$ と $N$ になる例をそれぞれ挙げ、
+どちらが共通の初期誤差に対応するか説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+全形式を $v\mapsto v_1$ とすれば階数は $1$ であり、共通の初期誤差を一次元に縮めた模型である。
+$A_iv=v_i$ とすれば恒等写像となり階数は $N$ になる。
+各形式が等しいことは本質的ではなく、小さな次元の同一の商空間を経由することが重要である。
+\end{proof}
+
+\begin{exercise}[分母と transport の height]
+演習 D.1で使った行列 $R_t$ を考える。有理数 $t$ を既約分数 $u/v$ と書き、$v>0$ とする。$h_{\rm row}(R_t)$ を求めよ。さらに $t=1/2$ の transport を二回合成した場合に height の劣加法性が等号になるか確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+成分には $t$ があり、他の成分は符号を除いて $t,1-t,1+t$ である。
+素数 $p\mid v$ では $|t|_p>1$ だから、最大値は $|t|_p$ である。
+他の finite place では最大値は $1$ 以下となる。従って finite place の寄与は
+$\sum_{p\mid v}(\ord_p v)\log p=\log v$ となる。
+infinite place での maximum absolute row sum は $1+2|t|$。合わせると
+\[
+ h_{\rm row}(R_{u/v})=\log(v+2|u|).
+\]
+ゆえに $h_{\rm row}(R_{1/2})=\log4$ だが、
+$h_{\rm row}(R_{1/2}^2)=h_{\rm row}(R_1)=\log3<2\log4$。
+二回の transport をまとめたとき、分母が消える効果も含めて height が小さくなった。
+\end{proof}
+
+\bookspacing{1.15}
+\chapterfree{三巻の対応表}\label{volmap}
+\noindent 各欄は「節番号 / 本文の開始頁」を示す。数字の章は第1巻、A--D は第2巻、E--I は第3巻に収めた。同じ巻の参照先にはリンクがある。
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.29}
+\begin{tabular}{@{}p{21mm}p{21mm}p{91mm}@{}}
+\toprule
+第1巻 & 第2巻 & 確かめること\\\midrule
+5.3\,/\,29 & \hyperref[s:A.1]{A.1}\,/\,\pageref{s:A.1} & 三方向で消え、指定した点では消えない多項式を取る。\\
+5.6\,/\,35 & \hyperref[s:A.6]{A.6}\,/\,\pageref{s:A.6} & 指定点での非消滅から、出力を $1$ にそろえる。\\
+6.1\,/\,39 & \hyperref[s:B.1]{B.1}\,/\,\pageref{s:B.1} & 平行移動と両立する polarization を使う。\\
+6.3\,/\,43 & \hyperref[s:B.5]{B.5}\,/\,\pageref{s:B.5} & 各 channel の次数を $sqP$ 以下に抑える。\\
+6.2\,/\,41 & \hyperref[s:C.1]{C.1}\,/\,\pageref{s:C.1} & 上三角行列に normal form を選ぶ。\\
+6.3\,/\,43 & \hyperref[s:C.3]{C.3}\,/\,\pageref{s:C.3} & 同じ射影で、中心が違う packet の係数を読む。\\
+6.4\,/\,45 & \hyperref[s:D.1]{D.1}\,/\,\pageref{s:D.1} & 二つの経路の差を行列の階数で測る。\\
+6.4\,/\,45 & \hyperref[s:D.3]{D.3}\,/\,\pageref{s:D.3} & 補間行列を有理数上で固定してから還元する。\\
+6.5\,/\,48 & \hyperref[s:D.5]{D.5}\,/\,\pageref{s:D.5} & 共通の核をもつ誤差と個別の誤差を分ける。\\
+\bottomrule
+\end{tabular}\endgroup\end{center}
+
+\section*{第3巻のどこで準備するか}
+\noindent A の条件数を追うには G.5（19頁）で重み付き単項式を数える。B と C で平行移動の意味を確かめるには H.4（24頁）で、Witt addition を通して係数を読む。D の補間では H.5（25頁）の二つの増分の扱いが役立つ。
+
+\paragraph{二つの記号の読み替え}
+A の $G$ は第1巻\S5.3 の変数 $L$ を表す。D.3 で補間点の個数を表す $m$ は第1巻\S6.4 の $M$ に当たる。第1巻\S6.5 の命題6.1（49頁）へ戻るときは、共通の核の余次元と label ごとの階数を分けておく。
+
+\section*{原典との対応}
+\newcommand{\paperlink}[2]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/#1/paper.pdf}{#2}}
+\noindent [ABC] OpenAI, \paperlink{The-abc-conjecture-December-11-2026}{\textit{The abc conjecture}}（2026年12月11日版）。A は第3節の命題3.1、B は第5節（22--28頁）、C は第6節（28--31頁）、D は第7・8節（31--40頁）が中心である。D.5 は第8節の命題8.3 の構成を扱う。A の指数分布を使った説明、各章の計算例と演習には本書独自の補足を含む。
+\end{document}
