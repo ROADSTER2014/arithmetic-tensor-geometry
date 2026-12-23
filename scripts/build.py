@@ -1,4 +1,4 @@
-"""Build the four self-contained books. Run from any directory with Python 3.10+."""
+"""Build the self-contained books. Run from any directory with Python 3.10+."""
 import argparse
 import hashlib
 import json
@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT / "pdf"
 MANIFEST = PDF / "build.json"
-VOLUMES = ("vol1", "vol2", "vol3", "vol4")
+VOLUMES = ("vol1", "vol2", "vol3", "vol4", "vol5")
 
 
 def digest(path):
@@ -66,7 +66,7 @@ def compile_book(volume, scratch):
 def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--all", action="store_true", help="rebuild all four books")
+    mode.add_argument("--all", action="store_true", help="rebuild all books")
     mode.add_argument("--list", action="store_true", help="print outdated volumes")
     parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()

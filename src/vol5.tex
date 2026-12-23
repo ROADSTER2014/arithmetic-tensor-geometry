@@ -1,0 +1,2886 @@
+% !TeX program = xelatex
+% 2026-12-23 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第5巻　算術テンソル幾何とBSD予想　v01},pdfsubject={有限体の点数から有理点の階数へ},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第5巻\quad 算術テンソル幾何とBSD予想}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\ralg}{r_{\mathrm{alg}}}
+\newcommand{\ran}{r_{\mathrm{an}}}
+\newcommand{\orig}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,05};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,47){第5巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{26.3}{34}\selectfont]at(18,69){算術テンソル幾何とBSD予想};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,90){有限体の点数から有理点の階数へ};
+\begin{scope}[shift={(56,186)},x=8.8mm,y=8.8mm]
+\fill[tealbook,opacity=.25](-.5,-.5)rectangle(8.5,8.5);
+\foreach \i in {0,...,8}{
+ \draw[rulegray,opacity=.23,thin](-.5,\i)--(8.5,\i) (\i,-.5)--(\i,8.5);
+ \foreach \j in {0,...,8}{\fill[white,opacity=.36](\i,\j)circle(.42mm);}
+ \draw[sea,very thick](\i,\i)circle(2.6mm);}
+\foreach \i/\j in {0/0,2/2,4/4,6/6,8/8,3/1,5/3,7/5,1/7}{
+ \fill[sun](\i,\j)circle(1.45mm);}
+\node[sea,anchor=west]at(9,7.85){$\Gamma_0$};
+\node[sun,anchor=east]at(-1,7){$\Gamma_1$};
+\node[white,anchor=west]at(8.7,0){$X$};
+\node[white]at(0,8.95){$Y$};
+\end{scope}
+\node[white,font=\large]at(91,214){$\displaystyle \# E(\mathbb F_2)=\Gamma_0\cdot\Gamma_1=5$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+二つの曲線の方程式を $2$ で還元し、二元体の $0,1$ を使って点を探そう。どちらも四組すべてが使える。無限遠点を一つずつ加えると五点ずつ。ところが座標に分数を許すと、一方にはやはり五点しかなく、もう一方にはいくらでも点がある。
+
+この違いを、素数を変えながら集めた点数から読み取れるだろうか。点数を係数に持つ関数を作り、その中心での展開を考える。有理点を足して作る群の自由部分の階数を $\ralg$ と書く。Birch and Swinnerton-Dyer conjecture の階数に関する問いは
+\[
+ L(E,s)=\sum_{j\ge0}c_j(s-1)^j,\qquad
+ \ran=\min\{j:c_j\ne0\},\qquad \boxed{\ralg\stackrel{?}{=}\ran}.
+\]
+最初に $0$ 以外の数が現れるのは何番目か。そこに現れる数そのものを問うと、別の難しさが加わる。この二つを第7章で並べてみる。
+
+\section*{本巻の範囲}
+主原稿は OpenAI, \orig{\textit{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\Q$}}（2026年12月19日版、896頁）。有理数体上の楕円曲線に対する階数等式を述べる研究原稿である。本巻は生成AIによる日本語の読解用教科書である。主原稿の定理は英語の番号と印刷頁で示す。第4章から第6章は技術的な結果を引用し、仮定が次の段階でどこに効くかをたどる。計算例・模式図・演習は本巻で補った。形式検証の対象は巻末に記した。
+
+群と線形代数、複素関数のTaylor展開を前提とする。第3章では線束の切断を局所的な関数として扱い、曲線上の Riemann--Roch と消滅定理を使う。初読では、二点で関数の値を指定するとき、二点が重なると条件が一つ減るという計算から入れる。
+
+\notice{表紙の九つの目盛}{37.a1 の標数 $2$ の還元を使った。両軸には同じ順に五つの固定点と一つの長さ $4$ の軌道を交互に置いた。水色の輪は $X=Y$、橙色の点は $X=F(Y)$。重なる五か所を数える。第2章で軌道の存在を確かめ、第3章で重なりを交点として数え直す。}
+\chapterfree{二つの不等式をたどる}\label{map:logic}
+$m$ は非負整数とする。左の道は $m$ 個の独立な点を持って出発する。右の道では点を一つも知らずに、解析から得た数だけの方向を見つける。章名の付いた枠から該当する章へ進める。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ b/.style={draw=tealbook!50,fill=mist,rounded corners=2pt,text width=54mm,align=center,font=\small\sffamily,text=ink,inner sep=6pt},
+ a/.style={->,thick,tealbook,shorten <=2pt,shorten >=2pt}]
+\node[b] (l0) at (0,0){\hyperref[c1:lattice]{第1章　捩れを除いて独立な点}\\$m\le\ralg$};
+\node[b] (r0) at (6.85,0){\hyperref[c2:center]{第2章　最初の $m$ 係数が消滅}\\$m\le\ran$};
+\node[b,text width=122mm,fill=sand,draw=coral!40] (both) at(3.425,-1.95){\hyperref[c3:graph]{第3章　対角線とFrobeniusのグラフ}\\点数を制限の条件数に直し、共通の切断空間に移す};
+\node[b] (l1) at (0,-3.95){\hyperref[c4:flag]{第4章　旗を動かす}\\各方向の高さの寄与};
+\node[b] (r1) at (6.85,-3.95){\hyperref[c5:wave]{第5章　条件を変える}\\次元の変化から直交方向を得る};
+\node[b] (l2) at (0,-5.95){\hyperref[c4:lower]{全配置の下界と平均を比べる}\\$\ralg\le\ran$};
+\node[b] (r2) at (6.85,-5.95){\hyperref[c6:inputs]{第6章　独立な有理点を得る}\\$\ran\le\ralg$};
+\node[b] (l3) at (0,-7.95){Theorem 1.2\\$c_0=\cdots=c_{m-1}=0$};
+\node[b] (r3) at (6.85,-7.95){Theorem 1.3\\独立な $m$ 点を選べる};
+\node[b,text width=87mm,fill=sand,draw=coral!40] (last) at(3.425,-10){\hyperref[c7:rank]{第7章　Theorem 1.1}\quad $\ralg=\ran$};
+\foreach \s in {l,r}{
+\draw[a](\s0)--(\s0|-both.north);
+\draw[a](\s1|-both.south)--(\s1);
+\draw[a](\s1)--(\s2);\draw[a](\s2)--(\s3);
+\draw[a](\s3)--(\s3|-last.north);}
+\end{tikzpicture}
+\end{center}
+\noindent\key{最短の読み方}\quad 序章で点を数え、第1章で有理点を足し、第2章で $a_p$ を作る。第7章の素数冪の和で、その $a_p$ がどの項に入るかを調べる。次に第3章へ戻り、同じ数が交点として現れる理由を追う。
+
+\paragraph{二方向の独立性}
+上図の中央は両方向に共通する考え方を表す。主原稿の Part II は Part I の不等式を前提としない。$m=0$ のときは消滅条件も点のリストも空と読む。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　点が五つあると階数はいくつか}\label{start}
+\noindent 次の二曲線を $E_{11}, E_{37}$ と呼ぼう。下の添字は導手である。
+\[
+\begin{array}{rll}
+ E_{11}\colon &y^2+y=x^3-x^2-10x-20 &\text{(11.a2)},\\
+ E_{37}\colon &y^2+y=x^3-x &\text{(37.a1)}.
+\end{array}
+\]
+右端はデータベース LMFDB のラベルである。変数を整数に限っても、分数に広げても、この二つの式は意味を持つ。今日は数を思い切って減らし、素数 $p$ で割った余りだけを使う。計算する体は $\F_p=\Z/p\Z$ となる。
+
+\section*{同じ五点を見つける}
+$p=2$ では $0^2+0=0,\ 1^2+1=0$ である。右辺も $x=0,1$ でそれぞれ $0$ になる。従って二曲線に共通して
+\[
+ (0,0),\ (0,1),\ (1,0),\ (1,1)
+\]
+の四点がある。最後の一点を見るには、平面に直線を一本付け加えた射影平面を使う。$x=X/Z,\ y=Y/Z$ と書いて両辺に $Z^3$ を掛けてみよう。例えば $E_{37}$ は
+\[
+ Y^2 Z+YZ^2=X^3-X Z^2
+\]
+となる。加えた直線 $Z=0$ 上では $X^3=0$。三つの座標は同時に $0$ にはできず、同じ非零倍を同一視するから、残るのは $O=[0:1:0]$ 一点である。$E_{11}$ も同様である。
+
+\paragraph{数え方の注意}
+$y^2+y$ は標数 $2$ でも二次式だが、この二元体ではどの入力にも $0$ を返す。平方完成して右辺が平方数かを判定する方法は、$2$ で割れないこの場合には使えない。上の列挙なら問題は起こらない。
+
+\section*{素数を替える}
+$p=3$ とすると $y=0,1,2$ での左辺は順に $0,2,0$。右辺は $E_{37}$ では $x^3-x=0$、$E_{11}$ では $x=0,1,2$ の順に $1,0,0$ となる。$E_{11}$ で $x=0$ に対する点が二つ減った。図の各列は一つの $x$ を固定して調べる欄である。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.02cm,y=.85cm,font=\small,>=Stealth]
+\foreach \d/\n in {0/11,6/37}{
+\begin{scope}[shift={(\d,0)}]
+\node[ink]at(1,3.18){$E_{\n}(\F_3)$};
+\draw[slate,->](-.5,-.55)--(2.85,-.55)node[right]{$x$};
+\draw[slate,->](-.5,-.55)--(-.5,2.52)node[above]{$y$};
+\foreach \i in {0,1,2}{
+\node[below,slate]at(\i,-.55){$\i$};\node[left,slate]at(-.5,\i){$\i$};
+\foreach \j in {0,1,2}{\draw[rulegray](\i,\j)circle(2pt);}}
+\foreach \j in {0,2}{\foreach \i in {1,2}{\fill[tealbook](\i,\j)circle(3pt);}}
+\node[coral]at(3,1){$+O$};
+\end{scope}}
+\foreach \j in {0,2}{\fill[tealbook](6,\j)circle(3pt);\draw[coral,dashed](0,\j)circle(6pt);}
+\end{tikzpicture}
+\captionof{figure}{標数 $3$ の解を緑で示した。左の破線の二か所が差である。無限遠点は格子の外で各一回加える。}\end{minipage}\end{center}
+
+点数は増減しながら、おおむね $p+1$ の規模で増える。大小を比べるには何を基準にすればよいか。一つの $x$ に平均一つの $y$ があると考え、$O$ を加えた $p+1$ を基準にする。良い還元を持つ素数で
+\[
+ a_p=p+1-\#E(\F_p)
+\]
+と書こう。予想より点が多いほど $a_p$ は小さい。以下では各欄に点数と、括弧内に $a_p$ を記した。全て無限遠点込みである。
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$p$ & $2$ & $3$ & $5$ & $7$\\\midrule
+$E_{11}$ & $5\ (-2)$ & $5\ (-1)$ & $5\ (1)$ & $10\ (-2)$\\
+$E_{37}$ & $5\ (-2)$ & $7\ (-3)$ & $8\ (-2)$ & $9\ (-1)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{分数を許すと何が変わるか}
+$E_{11}$ では $(5,5)$ を代入すると左辺も右辺も $30$ になる。$E_{37}$ では $(0,0)$ がすぐ見える。この一点ずつを出発点にして、第1章の足し算で新しい点を作る。結果には決定的な違いがある。前者は五回で $O$ に戻り、後者はいくら足しても戻らない。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\foreach \i in {0,...,4}{
+ \coordinate (p\i) at({90-72*\i}:1.23);
+ \node at({90-72*\i}:1.68){\ifnum\i=0 $O$\else $\i P$\fi};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}{
+\draw[tealbook,->,shorten >=4pt,shorten <=3pt](p\i)--(p\j);
+\fill[tealbook](p\i)circle(2.4pt);}
+\node[ink]at(0,0){$5P=O$};
+\begin{scope}[shift={(7,0)}]
+\draw[slate,<->](-3.55,0)--(3.55,0);
+\foreach \i/\n in {-2/{-2P},-1/{-P},0/O,1/P,2/{2P}}{
+ \fill[coral](1.32*\i,0)circle(2.4pt)node[below=2mm]{$\n$};}
+\draw[tealbook,->,thick](0,.16) to[bend left=42]node[above]{$+P$}(1.32,.16);
+\node[ink]at(0,1.38){$\Z P$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{一点 $P$ から得る部分群。左は $E_{11}$ の $(5,5)$、右は $E_{37}$ の $(0,0)$。右の横軸は整数倍の係数である。}\end{center}
+
+ここで既知の群構造を確認しておく。\href{https://www.lmfdb.org/EllipticCurve/Q/11/a/2}{11.a2}（Cremona 記号 11a1）は $\Z/5\Z$、\href{https://www.lmfdb.org/EllipticCurve/Q/37/a/1}{37.a1} は $\Z$ である。これらは LMFDB の掲載値である。上で見た部分群が群全体を尽くすことは別途示す必要がある。特に、無限に続く列が一本見つかっただけでは、その列から独立な二本目があるかどうかは分からない。
+
+\section*{有限個の観測が示すもの}
+$p=2,3,5,7$ に対して $\#E(\F_p)/p$ を掛けると、順に二曲線で
+\[
+ \frac{5\cdot5\cdot5\cdot10}{2\cdot3\cdot5\cdot7}
+ =\frac{125}{21},\qquad
+ \frac{5\cdot7\cdot8\cdot9}{2\cdot3\cdot5\cdot7}=12.
+\]
+後者のほうが大きい。さらに素数を増やしたときにこの違いはどう育つのか。Birch と Swinnerton-Dyer の実験から生まれた問いの一つである（主原稿 pp.1--2）。素数を小さい順に並べて止める位置を $x$ としたとき、良い素数だけの積について
+\[
+ \prod_{\substack{p\le x\\p\nmid N_E}}\frac{\#E(\F_p)}p
+ \ \sim\ C_E(\log x)^{\ralg}\qquad(C_E>0)
+\]
+という予想がある。$N_E$ は悪い還元を持つ素数を素因数とする導手である。記号 $\sim$ は二辺の比が $1$ に近づくことをいう。
+
+本巻で最後に扱うのは重みを付けた和である。一つの素数に対して $p,p^2,p^3,\ldots$ と続く項があり、端に近いほど小さい重みを付ける。この工夫で見えるのは、最初に立てた Taylor 係数の問いへの答えである。上の部分積の漸近式を例外なく証明することとは区別しよう。
+
+\section*{同じ表を持つ別の方程式}
+表にある四列をすべて知れば、曲線の方程式さえ特定できるだろうか。$2\cdot3\cdot5\cdot7=210$ なので
+\[
+ y^2+y=x^3-x+210k\qquad (k\in\Z)
+\]
+はどれもこの四素数で $E_{37}$ と同じ式に還元される。各素数の拡大体で数え直しても、この四か所から違いは見つからない。ところが $k=1$ の式に $(0,0)$ は載っていない。
+
+この例では方程式の違い以上のことも言える。平方完成をして $Y=y+1/2$ と置くと $Y^2=x^3-x+b$、$b=210k+1/4$ となる。短い Weierstrass 方程式の $j$ 不変量の公式を使うと
+\[
+ j=1728\,\frac{-4}{-4+27b^2}.
+\]
+分母は整数 $k$ で零にならず、$k=0,1$ では $j$ も違う。従ってこの二曲線は複素数上でも同型にはならない。ここから階数まで違うとは言えない点に注意しよう。
+
+\section*{演習と解答}
+\begin{exercise}[五つの列を埋める]
+$p=5$ で $E_{37}$ の各 $x$ に対する $y$ の個数を求め、表の $8$ を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$y^2+y$ は順に $0,2,1,2,0$ なので、値 $0,1,2,3,4$ の出現数は $2,1,2,0,0$。一方 $x^3-x$ は $0,0,1,4,0$ である。必要な個数は $2,2,1,0,2$。和が $7$ で、$O$ を加えると $8$ となる。
+\end{proof}
+\begin{exercise}[部分積を一段だけ進める]
+$E_{11}$ について $p=5$ の因子はちょうど $1$ だった。一般にそのような良い素数では $a_p$ はいくつか。$a_p=0$ なら積は増えるか。
+\end{exercise}
+\begin{proof}[解答]
+$\#E(\F_p)=p$ だから $a_p=1$。一方 $a_p=0$ なら因子は $(p+1)/p>1$。基準を $p$ とするか $p+1$ とするかで境目が一つずれる。
+\end{proof}
+\begin{exercise}[有限群の階数]
+有限生成可換群が有限であることと、自由部分の階数が $0$ であることが同値である理由を述べよ。群が自明である必要はあるか。
+\end{exercise}
+\begin{proof}[解答]
+構造定理で有限群と $\Z^r$ の直和に分かれる。$r>0$ なら第一座標だけで無限個の元がある。$r=0$ なら有限群の部分だけが残る。位数 $5$ の巡回群が示す通り、単位元以外があってもよい。
+\end{proof}
+\chapter{有理点を格子として見る}\label{ch:1}
+\noindent 一つの点から始めて、同じ曲線上の点を次々に作る。三回目に現れた点が初めと違っても、新しい方向を見つけたとは限らない。この章の目標は、有理点の間の角度を測る準備をして、実例で二つの方向を区別することである。
+
+\section{直線の三つ目の交点}\label{c1:add}
+楕円曲線とは、滑らかな射影的種数 $1$ の曲線に基点 $O$ を指定したものである。ここでは $\Q$ 上で
+\begin{equation}\label{eq:cubic}
+ y^2+y=x^3+ax^2+bx+c=f(x)
+\end{equation}
+の形に書ける例を使う。一般の楕円曲線でこの形の整数係数モデルが取れるとは仮定しない。平方完成して $Y=y+1/2$ とすると、右辺 $f(x)+1/4$ が重根を持たないことが滑らかさの条件になる。
+
+\paragraph{符号を変える}
+$x$ を固定すると、$y$ の二根の和は $-1$。そこで $-(x,y)=(x,-1-y)$ と置き、$-O=O$ とする。二点 $P,Q$ を通る直線が曲線ともう一点 $S$ で交わるとき、$P+Q=-S$ と定める。$P=Q$ なら接線を使い、重複度を込めて交点を数える。鉛直線は $O$ を通るから $P+(-P)=O$ になる。
+
+\begin{prop}\label{p:add}
+有限の傾き $\lambda$ を持つ直線 $y=\lambda x+\nu$ を使うとき
+\[
+ x(P+Q)=\lambda^2-a-x(P)-x(Q),\qquad
+ y(P+Q)=-1-\lambda x(P+Q)-\nu .
+\]
+\end{prop}
+\begin{proof}
+代入して $f(x)-(\lambda x+\nu)^2-(\lambda x+\nu)=0$ を得る。最高次係数は $1$、二次の係数は $a-\lambda^2$ なので三根の和は $\lambda^2-a$。最後に $S$ の符号を変えても $x$ は変わらない。
+\end{proof}
+接線の場合は暗黙微分から $\lambda=f'(x)/(2y+1)$ である。分母が零なら鉛直線になる。これで点の座標が有理数である限り、和も有理点になることが分かる。
+
+\begin{example}[最初の二歩]
+$E_{37}$ の $P=(0,0)$ での接線は $y=-x$。代入して $x^2(x-1)=0$ を得るので $S=(1,-1)$、従って $2P=(1,0)$ である。次に $P$ と $2P$ を通る直線は $y=0$。三根は $0,1,-1$ であり、$3P=(-1,-1)$。さらに $2P$ で接線を取れば傾き $2$ だから $4P=(2,-3)$ となる。
+\end{example}
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=2.85cm,y=1.48cm,>=Stealth,font=\small]
+\draw[slate,->](-1.44,0)--(1.95,0)node[right]{$x$};
+\draw[slate,->](0,-2.12)--(0,1.48)node[left]{$y$};
+\draw[rulegray,dashed](-1.44,-.5)--(1.9,-.5)node[right,slate]{$y=-1/2$};
+\foreach \s in {-1,1}{
+\draw[tealbook,thick]plot[domain=0:180,samples=121,variable=\t]
+({-.4187827+.6883772*cos(\t)},{-.5+\s*sqrt(max(0,(-.4187827+.6883772*cos(\t))^3-(-.4187827+.6883772*cos(\t))+.25))});
+\draw[tealbook,thick]plot[domain=0:.83,samples=100,variable=\t]
+({.8375654+\t*\t},{-.5+\s*sqrt(max(0,(.8375654+\t*\t)^3-(.8375654+\t*\t)+.25))});}
+\draw[coral,thick](-.96,.96)--(1.64,-1.64)node[right]{$y=-x$};
+\draw[coral,dashed,->](1,-.94)--(1,-.06);
+\fill[ink](0,0)circle(2pt)node[above right]{$P$};
+\fill[ink](1,0)circle(2pt)node[above left]{$2P$};
+\fill[ink](1,-1)circle(2pt)node[left]{$S$};
+\fill[ink](-1,-1)circle(2pt)node[left]{$3P$};
+\end{tikzpicture}
+\captionof{figure}{$E_{37}(\R)$ のアフィン部分。接線の残る交点 $S$ を破線 $y=-1/2$ に関して反転すると $2P$。この座標系の反転軸は $x$ 軸より半単位下にある。}
+\end{minipage}\end{center}
+
+\paragraph{なぜ足し算と呼べるか}
+結合法則を傾きの式で調べると、分母が消えるたびに場合分けが要る。別の説明をしよう。曲線上の点の形式和を因子といい、有理関数の零点から極を引いた因子を零とみなす。次数 $0$ の因子をこの関係で割った群が $\mathrm{Pic}^0$ である。代数閉包上で $P\mapsto[P]-[O]$ の類を取ると、点とこの群が一対一に対応する。
+
+実際、次数 $0$ の因子 $D$ に $[O]$ を加える。種数 $1$ の Riemann--Roch により、次数 $1$ の $D+[O]$ の切断空間は一次元なので、同じ類に有効因子がちょうど一つある。次数が $1$ だからそれは一点 $[P]$ である。これで存在と一意性がともに出た。
+
+無限遠直線は $O$ に三重に接する。直線の式を $Z$ で割った関数の因子は $[P]+[Q]+[S]-3[O]$。従って三点の類の和は零である。鉛直線を使うと $S$ と $-S$ の類は逆元であり、上の作図が因子類の加法に移る。群の結合法則が有理点にも引き戻される。
+
+\section{巡回する列と戻らない列}\label{c1:torsion}
+\begin{definition}
+正整数 $n$ に対して $nP=O$ となる $P$ を捩れ点という。最小のそのような $n$ が位数である。捩れ点全体を $E(\Q)_{\rm tors}$ と書く。
+\end{definition}
+$E_{11}$ の $P=(5,5)$ で接線の傾きは $(75-10-10)/11=5$。従って $2P=(16,-61)$。さらに $P$ と $2P$ を結ぶ傾きは $-6$ なので
+\[
+ x(3P)=36+1-5-16=16,\qquad y(3P)=60.
+\]
+つまり $3P=-2P$。$P\ne O$ で $5$ が素数だから位数はちょうど $5$ である。
+
+無限位数を示したいときは、いくら先まで列を作っても、まだ戻らないと言えるだけである。ここで序章で数えた二つの有限群が役に立つ。
+
+\begin{theorem}[良い還元における捩れの単射性]
+良い還元を持つ素数 $p$ で、位数が $p$ と互いに素な捩れ部分群は $E(\F_p)$ に単射で写る。
+\end{theorem}
+\begin{proof}
+標準的な還元と形式群の記述を用いる（Silverman, \textit{The Arithmetic of Elliptic Curves}, VII, Proposition 3.1）。$E(\Q)$ を $E(\Q_p)$ に入れ、滑らかなモデルで還元する。還元の核は $O$ における形式群の $p\Z_p$ 上の点である。この記述の下で $n$ 倍は
+\[
+ [n](t)=nt+t^2g(t),\qquad g(t)\in\Z_p[[t]].
+\]
+$p\nmid n$ なら $n+t g(t)$ は単元である。従って $[n](t)=0$ となる $t\in p\Z_p$ は $0$ だけである。二点が同じ像を持てば差にこれを適用する。
+\end{proof}
+
+\begin{prop}\label{p:37}
+$E_{37}(\Q)$ の捩れ部分群は自明である。特に $(0,0)$ は無限位数である。
+\end{prop}
+\begin{proof}
+判別式は $37$ なので $2,3$ は良い素数である。非自明な有限位数の点があれば、その倍数に素数位数 $\ell$ の点がある。$\ell\ne 2,3$ なら $\ell$ は $5$ と $7$ の両方を割る。$\ell=2$ なら $3$ で還元して $2\mid 7$、$\ell=3$ なら $2$ で還元して $3\mid 5$ を得る。すべて不可能である。
+\end{proof}
+この証明で分かったのは階数の下界 $1$ までである。序章の表の最初の二列だけでこの下界が出たのは、別に $O$ 以外の有理点を一つ書けたからである。
+
+\section{整数の格子が現れるまで}\label{c1:lattice}
+\begin{theorem}[Mordell--Weil theorem、引用]
+楕円曲線 $E/\Q$ に対し $E(\Q)$ は有限生成可換群である（主原稿 p.1、文献 [29, 57]）。
+\end{theorem}
+構造定理を適用して
+\[
+ E(\Q)\simeq E(\Q)_{\rm tors}\oplus\Z^{\ralg}.
+\]
+捩れ部分群は有限である。右辺の基底に依存しない数 $\ralg$ を代数的階数（algebraic rank）という。$P_1,\ldots,P_m$ が捩れを除いて独立（independent modulo torsion）であるとは
+\[
+ \sum_i n_iP_i\in E(\Q)_{\rm tors},\quad n_i\in\Z
+ \quad\Longrightarrow\quad n_1=\cdots=n_m=0
+\]
+をいう。このような組の最大の長さが $\ralg$ である。
+
+\paragraph{実数に移す理由}\label{c1:real}
+$V=E(\Q)\otimes_{\Z}\R$ と置く。$nP=O$ なら $P\otimes 1=nP\otimes(1/n)=0$ だから捩れは消える。基底を選ぶと $V=\R^{\ralg}$、$E(\Q)$ の像はその中の整数格子になる。整数成分の列ベクトルの階数は非零小行列式で決まる。したがって有理数上でも実数上でも同じであり、分母を払えば実数上の従属から整数関係が得られる。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.15cm,y=.78cm,>=Stealth]
+\foreach \i in {-2,...,3}\foreach \j in {-1,...,3}{
+ \fill[slate!55](\i,\j)circle(1.6pt);
+ \fill[slate!45]({7+\i},\j)circle(1.6pt);}
+\draw[->,thick,tealbook](0,0)--(1,0)node[below]{$P$};
+\draw[->,thick,tealbook](0,0)--(0,1)node[left]{$Q$};
+\draw[->,thick,coral](0,0)--(2,2)node[above]{$2P+2Q$};
+\foreach \i in {-2,0,2}\foreach \j in {-1,...,3}{\fill[tealbook](7+\i,\j)circle(2.5pt);}
+\draw[->,thick,coral](7,0)--(9,0)node[below]{$2P$};
+\draw[->,thick,coral](7,0)--(7,1)node[left]{$Q$};
+\node[below]at(0,-1.3){$\Z P+\Z Q$};
+\node[below]at(7,-1.3){$\Z(2P)+\Z Q$};
+\end{tikzpicture}
+\captionof{figure}{横軸を $P$、縦軸を $Q$ の係数とする。右の濃い点だけでも階数は $2$。薄い列を取り逃がしており、指数は $2$ である。}
+\end{minipage}\end{center}
+$P,Q$ が基底なら $2P,Q$ も独立だが基底にはならない。第6章の結論を読む際には、独立な点の個数と群の生成を切り分ける必要がある。
+
+\section{倍にするたびに安定する長さ}\label{c1:height}
+有理数 $x=u/v$ を既約分数にして $h(x)=\log\max(|u|,|v|)$、また $h_x(P)=h(x(P))$、$h_x(O)=0$ と置く。$h_x$ は分子と分母を書くのに必要な桁数の尺度である。一方 $E_{37}$ の $(0,0)$ は無限位数なのに $h_x=0$。そのままでは長さに使えない。
+
+\begin{definition}[canonical height]
+主原稿 pp.7, 892--893 の規約で
+\[
+ \widehat h(P)=\frac12\lim_{k\to\infty}4^{-k}h_x(2^kP),\qquad
+ \langle P,Q\rangle_{\widehat h}
+ =\frac{\widehat h(P+Q)-\widehat h(P)-\widehat h(Q)}{2}.
+\]
+\end{definition}
+\begin{lemma}\label{lem:tel}
+$|h_x(2P)-4h_x(P)|\le C_E$ が全点で成り立つとする。このとき上の極限は存在し
+\[
+ \left|\widehat h(P)-\tfrac12 4^{-k}h_x(2^kP)\right|
+ \le \frac{C_E}{6\cdot4^k}.
+\]
+\end{lemma}
+\begin{proof}
+$u_k=4^{-k}h_x(2^kP)$ とすると $|u_{k+1}-u_k|\le C_E/4^{k+1}$。$k$ から先の差の絶対値の和は $C_E/(3\cdot4^k)$ 以下だから Cauchy 列である。最後に $1/2$ を掛ける。
+\end{proof}
+定数 $C_E$ が存在するのは $x$ 座標での倍写像が次数 $4$ の射影直線の射だからである。次節で定数まで計算する。この極限からすぐに $\widehat h(2P)=4\widehat h(P)$ が従う。任意の二点に対する平行四辺形の法則
+\[
+ \widehat h(P+Q)+\widehat h(P-Q)=2\widehat h(P)+2\widehat h(Q)
+\]
+と、上の対が $V$ 上の正定値対称双線形形式になることは標準高さの定理として引用する（主原稿 p.13、[46, VIII.9]）。従って $\widehat h(P)$ は長さの二乗であり、捩れを足しても変わらない。
+
+\paragraph{直交化はどこで行うか}
+$P,Q$ が独立なら $Q'=Q-\langle P,Q\rangle_{\widehat h}P/\widehat h(P)$ として $P$ に直交させられる。係数は実数なので、一般に $Q'$ は $V$ の元にとどまる。第4章ではこのような方向に近い有理係数を用意し、実際に平行移動できる点との間をつなぐ。
+
+\section{二点の独立性を誤差込みで判定する}\label{c1:gram}
+列 $P_1,\ldots,P_m$ の Gram 行列を $G=(\langle P_i,P_j\rangle_{\widehat h})$ とする。$u^{\mathsf T}Gu=\|\sum u_iP_i\|^2$ だから $G$ は半正定値であり、その行列式が正であることが独立性と同値である。二点なら
+\[
+ \det G=\widehat h(P)\widehat h(Q)-\langle P,Q\rangle_{\widehat h}^2.
+\]
+丸めた数値でこの差が小さいと、正か零かは決められない。どれだけ粗い誤差評価で足りるか、実際に確かめよう。
+
+\begin{example}[389.a1]
+$E\colon y^2+y=x^3+x^2-2x$ 上で $P=(0,0),\ Q=(1,0)$ と置く。$y=0$ の三つ目の交点から $P+Q=(-2,-1)$ を得る。三点の $x$ 座標だけを追えばよい。
+\end{example}
+接線の傾きの二乗を命題\ref{p:add}に代入し、$(2y+1)^2=4f(x)+1$ を使う。$x=u/v$ のとき $x(2P)$ の分子・分母は約分前に
+\begin{align*}
+ U&=u^4+4u^2v^2-2uv^3+3v^4,\\
+ V_0&=4u^3v+4u^2v^2-8uv^3+v^4 .
+\end{align*}
+例えば $P$ では $(0,1)\mapsto(3,1)\mapsto(114,121)$。それぞれの段で最大公約数を除いてから繰り返す。次表は $4^{-k}h_x(2^k S)$ を小数第4位まで示す。この量は $2\widehat h(S)$ に近づく。
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$S$ & $k=1$ & $k=2$ & $k=3$ & $k=4$\\\midrule
+$P$ & .2747 & .2997 & .3262 & .3263\\
+$Q$ & .4479 & .4541 & .4703 & .4755\\
+$P+Q$ & .9159 & .9161 & .9167 & .9192\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{約分でどれだけ失うか}
+$M=\max(|u|,|v|)$ とすれば上界は $\max(|U|,|V_0|)\le17 M^4$。下界のため、次数 $3$ の斉次式の対を次数 $7$ の斉次式へ送る
+\[
+ (A,B)\longmapsto AU+BV_0
+\]
+を考える。$U,V_0$ に共通の射影零点はない。実際、有限点で $4f(x)+1=0$ なら分子は $f'(x)^2$ であり、滑らかさから非零である。無限遠では $U(1,0)=1$。従って $AU=-BV_0$ なら $U$ が $B$ を割り、次数から $B=A=0$ となる。
+
+単項式基底でこの写像の行列は $8\times8$、非零の整数行列式を $D$ とする。余因子行列を掛ければ $Du^7$ と $Dv^7$ がそれぞれ $AU+BV_0$ の形で書ける。係数の絶対値は余因子の展開で $7!\,8^7$ 以下。ここで $u,v$ を互いに素な整数に戻すと $g=\gcd(U,V_0)$ は $D$ を割る。さらに大きい方の座標で評価すると
+\[
+ |D|M^7\le8!\,8^7 M^3\max(|U|,|V_0|).
+\]
+$g\le |D|$ によって約分後の高さの下界が得られた。対数を取れば $\log(8!\,8^7)<26$ なので $C_E=26$ で足りる。
+
+\paragraph{数値を不等式にする}
+補題\ref{lem:tel}で $k=4$ とすると、表の最終列から極限までの誤差は丸めを含め $0.035$ 未満である。実際、丸め前には $26/(3\cdot256)<0.034$ である。$H=2\widehat h$ とおけば
+\[
+ .291<H(P)<.362,\quad .440<H(Q)<.511,\quad
+ .884<H(P+Q)<.955.
+\]
+従って $|H(P+Q)-H(P)-H(Q)|<.225$ であり、
+\[
+ \det(2G)>.291\cdot .440-(.225/2)^2>0.
+\]
+これで階数は少なくとも $2$ と分かる。上界と生成元については \href{https://www.lmfdb.org/EllipticCurve/Q/389/a/1}{LMFDB 389.a1} に階数 $2$、生成元 $P,Q$ と掲載されている。
+
+\notice{規約を変えるとき}{主原稿の内積を $2$ 倍すると、長さの二乗は $H$ になる。Gram 行列の各行が $2$ 倍になり、$r$ 行なら行列式は $2^r$ 倍になる。第7章の regulator にはこの $2G$ の規約を使う。}
+
+\clearpage\section{演習と解答}\label{c1:ex}
+\begin{exercise}[二つの異なる点]
+$E_{37}$ の $P=(0,0)$ と $Q=(1,0)$ に対し $G$ を $\widehat h(P)$ で表せ。二点の $x$ 座標は異なるのに、なぜ行列式は零か。
+\end{exercise}
+\begin{proof}[解答]
+$Q=2P$ なので双線形性から $G=\widehat h(P)\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)$。第二列が第一列の二倍である。相異なる点が同一直線上の格子点になる例である。
+\end{proof}
+
+\begin{exercise}[一つの素数に頼るとき]
+$E_{37}$ の $2$ での良い還元だけを使って、有理点の素数位数の候補を絞れ。さらに $3$ での還元を使うとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$2$ 以外なら $5$ を割るので、残る候補は $2,5$。位数 $2$ も $5$ も $3$ と互いに素で、$7$ を割らない。この例では二番目の素数で二つの候補を同時に落とせる。
+\end{proof}
+\begin{exercise}[一枚おきの列]
+$P,Q$ が基底のとき、組を $P+Q,P-Q$ に替えた格子の指数と、Gram 行列式の倍率を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+生成される座標は $(m+n,m-n)$ であり、両座標が同じ偶奇を持つ組全体である。指数は $2$。基底に関する列の行列を $A$ とすると $\det A=-2$。新しい行列は $A^{\mathsf T}GA$ なので倍率は $4$ である。
+\end{proof}
+\begin{exercise}[倍写像の誤差]
+補題\ref{lem:tel}で $C_E=26$ とする。$\widehat h(P)$ を絶対誤差 $10^{-3}$ 未満にしたい。この評価だけで保証できる最小の段数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$4^k>26/(6\cdot10^{-3})$ であればよい。$4^6=4096$ は不足し、$4^7=16384$ で足りる。必要な段数が小さくても、各段で扱う整数の桁数は大きくなる。
+\end{proof}
+
+\begin{exercise}[高さが小さいという条件]
+ある定数 $C_E$ が補題\ref{lem:tel}の仮定を満たすとする。固定した実数 $B>0$ に対し、$\widehat h(P)\le B$ となる $P\in E(\Q)$ は有限個であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$k=0$ の評価から $h_x(P)\le 2B+C_E/3$。有限点の $x$ を既約分数にしたとき、分子・分母の絶対値はともに $\exp(2B+C_E/3)$ 以下だから、候補は有限個である。各 $x$ につき $y$ は高々二つであり、無限遠点も一つである。この議論から、非捩れ点の高さが正でなければならないことも分かる。高さが零なら、その倍点が無限個、同じ高さの範囲に入ってしまう。
+\end{proof}
+\chapter{点数から中心の零点へ}\label{ch:2}
+\noindent ある素数 $p$ で一回点を数えると、実は $p^2,p^3,\ldots$ 個の元を持つ体での点数まで決まる。どんな仕組みで一つの数から無限列が出るのか。まず一つの素数にとどまり、次に素数全体にわたって積を取る。最後に、序章の二曲線で中心の零点の位数を解析だけから決めてみよう。
+
+\section{一つの素数から始まる漸化式}\label{c2:roots}
+各素数で最小な Weierstrass 方程式を取り、係数を $p$ で還元する。得た三次曲線が滑らかなら良い還元（good reduction）という。以下しばらくその曲線を $C/\F_p$ と書く。$F$ は幾何点の各座標を $p$ 乗する自己射である。$\F_{p^j}$ の元が $u^{p^j}=u$ の解であることから
+\[
+ C(\F_{p^j})=\{Y\in C(\overline{\F}_p):F^jY=Y\}.
+\]
+
+\begin{theorem}[Frobenius の跡、引用]
+$a_p=p+1-\#C(\F_p)$ とする。多項式 $z^2-a_pz+p$ の二根を $\alpha_p,\beta_p$ とすると、$|\alpha_p|=|\beta_p|=\sqrt p$ で、全ての $j\ge1$ について
+\[
+ A(p^j):=1+p^j-\#C(\F_{p^j})=\alpha_p^j+\beta_p^j .
+\]
+\end{theorem}
+これは楕円曲線の有限体上の理論から使う結果である（主原稿 pp.2, 889、Silverman [46], V, \S2）。$j=1$ で三角不等式を用いると Hasse's bound $|a_p|\le2\sqrt p$ が得られる。
+
+\paragraph{根を求めずに計算する}
+素数を一つ固定し、$A_j=A(p^j)$、初期値のため $A_0=2$ と置く。根の満たす方程式に $z^{j-2}$ を掛け、二根で足すと
+\begin{equation}\label{eq:trace}
+ A_1=a_p,\qquad A_j=a_p A_{j-1}-p A_{j-2}\quad(j\ge2).
+\end{equation}
+$A_0$ は二つの根の零乗の和である。$j=0$ を有限体の点数の式に代入する意味はない。
+
+\begin{example}[表紙の軌道]\label{ex:cover}
+$E_{37}$ の $p=2$ では $a_2=-2$。漸化式を三回使う。
+\[
+\begin{array}{c|rrrrr}
+ j&0&1&2&3&4\\\hline
+ A_j&2&-2&0&4&-8\\
+ \#C(\F_{2^j})&\text{---}&5&5&5&25
+\end{array}
+\]
+$\F_{16}$ 上の点に $F$ を四回作用させると元に戻る。一つの軌道の長さは $1,2,4$ のいずれかである。$F^2$ の固定点は $F$ の固定点と同数なので長さ $2$ の軌道はない。残る $20$ 点は長さ $4$ の五軌道に分かれる。表紙にはそのうち一軌道を五つの固定点とともに描いた。
+\end{example}
+
+\paragraph{回転の角度}
+$\alpha_p=\sqrt p\,e^{i\theta_p},\ \beta_p=\sqrt p\,e^{-i\theta_p}$ と書くと
+\begin{equation}\label{eq:angle}
+ \frac{A(p^j)}{p^{j/2}}=2\cos(j\theta_p),\qquad
+ \cos\theta_p=\frac{a_p}{2\sqrt p}.
+\end{equation}
+大きさの増加を取り去ると、残った数は回転を繰り返したときの水平座標の二倍になる。この角が第4章で二つの平行移動の間の相関に現れる。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\draw[slate,->](-2.08,0)--(2.12,0)node[right]{$\Re$};
+\draw[slate,->](0,-1.88)--(0,1.98)node[above]{$\Im$};
+\draw[tealbook](0,0)circle(1.56);
+\draw[coral,->,thick](0,0)--(135:1.56)node[above left]{$j=1$};
+\draw[coral,->](.64,0)arc(0:135:.64);
+\node[above]at(.3,.65){$\theta_2$};
+\foreach \j/\a in {2/270,3/45,4/180}{\fill[tealbook](\a:1.56)circle(2.5pt)node[shift={(\a:.47)}]{$\j$};}
+\begin{scope}[shift={(4.4,0)},x=1.25cm,y=.72cm]
+\draw[slate,->](-.3,0)--(4.6,0)node[right]{$j$};
+\draw[slate,->](0,-2.23)--(0,2.54)node[above]{$2\cos(j\theta_2)$};
+\foreach \j/\v in {1/-1.4142,2/0,3/1.4142,4/-2}{
+\draw[very thick,tealbook](\j,0)--(\j,\v);\fill[coral](\j,\v)circle(2pt);}
+\foreach \j in {1,4}{\node[above]at(\j,0){$\j$};}
+\foreach \j in {2,3}{\node[below]at(\j,0){$\j$};}
+\foreach \v in {-2,2}{\node[left]at(0,\v){$\v$};}
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{式\eqref{eq:angle}を $a_2=-2,\ \theta_2=3\pi/4$ で見る。左は $e^{ij\theta_2}$ の位置、右は正規化した跡。二歩目では二根から来る項が打ち消し合う。}
+\end{minipage}\end{center}
+
+\section{点数の母関数と局所因子}\label{c2:euler}
+形式変数 $u$ を使う。点数の列を次のように束ねると、和を積に直せる。
+\begin{align*}
+ Z(C,u)&=\exp\left(\sum_{j\ge1}\frac{\#C(\F_{p^j})}{j}u^j\right)\\
+ &=\exp\left(\sum_{j\ge1}\frac{1+p^j-\alpha_p^j-\beta_p^j}{j}u^j\right)\\
+ &=\frac{(1-\alpha_p u)(1-\beta_p u)}{(1-u)(1-pu)}
+ =\frac{1-a_pu+pu^2}{(1-u)(1-pu)}.
+\end{align*}
+使ったのは $\sum_{j\ge1}z^j/j=-\log(1-z)$ である。分母は射影直線の点数 $1+p^j$ から来る。分子に三次曲線固有の情報が残る。この分子の逆数に $u=p^{-s}$ を入れたものが良い素数での局所因子
+\[
+ L_p(E,s)=\frac1{1-a_pp^{-s}+p^{1-2s}}
+\]
+である。$p^{1-2s}$ の $1$ は二根の積が $p$ であるために出る。
+
+\paragraph{悪い還元}\label{c2:bad}
+還元した曲線が特異になる素数は有限個で、ちょうど導手 $N_E$ の素因数である。主原稿 p.1 の規約で
+\[
+\begin{array}{c|c|c}
+\text{還元の型}&a_p& L_p(E,s)\\\hline
+\text{split multiplicative}& 1 &(1-p^{-s})^{-1}\\
+\text{nonsplit multiplicative}&-1 &(1+p^{-s})^{-1}\\
+\text{additive}&0&1
+\end{array}
+\]
+と置く。節点の二つの接線が $\F_p$ 上で別々に定義できるときが最初の行、二次拡大で初めて分かれるときが次の行である。例えば LMFDB の Local data によると、11.a2 の $11$ は最初の行、37.a1 の $37$ は次の行になる。悪い素数では以後 $A(p^j)=a_p^j$ と定義する。
+
+\begin{example}[分裂しない接線を調べる]
+$E_{37}$ で $Y=y+1/2$ と置く。標数 $37$ では
+\[
+ x^3-x+1/4=(x-5)^2(x+10).
+\]
+$x=5+u$ の近くで $Y^2=15u^2+u^3$。$15$ が平方かを判定すればよい。$15^2\equiv3$、$15^{18}\equiv3^9\equiv-1\pmod{37}$ なので平方ではない。従って $a_{37}=-1$ である。
+\end{example}
+
+\section{積が収束する場所}\label{c2:convergence}
+$\sigma=\Re s$ とし、Hasse--Weil $L$-function を
+\[
+ L(E,s)=\prod_p L_p(E,s)
+\]
+で定める。良い素数で対数を展開した和の絶対値は
+\[
+ \sum_{j\ge1}\frac{|A(p^j)|}{j}p^{-j\sigma}
+ \le \frac{2p^{1/2-\sigma}}{1-p^{1/2-\sigma}}\qquad(\sigma>1/2)
+\]
+以下である。$\sigma>3/2$ なら右辺の素数和は収束する。有限個の悪い素数も問題はない。よってこの半平面で積は絶対収束し、指数関数として書けるから零にならない。
+
+\begin{prop}\label{p:log}
+$\Re s>3/2$ で
+\[
+ \frac{L'}{L}(E,s)=-\sum_p\sum_{j\ge1}
+ A(p^j)(\log p)p^{-js}.
+\]
+\end{prop}
+\begin{proof}
+良い素数でも悪い素数でも $\log L_p=\sum_{j\ge1} A(p^j)p^{-js}/j$ となる枝を取れる。微分すると $-j\log p$ が掛かる。任意の $\delta>0$ に対して $\sigma\ge3/2+\delta$ では微分後の和も $\sum_{n\ge2}(\log n)n^{-1-\delta}$ の定数倍で抑えられる。
+\end{proof}
+
+\paragraph{二種類の係数}
+$L(E,s)=\sum b_n n^{-s}$ と展開すると、良い素数について
+\[
+ b_{p^2}=\alpha_p^2+\alpha_p\beta_p+\beta_p^2=a_p^2-p,\qquad
+ A(p^2)=a_p^2-2p .
+\]
+積そのものには交差項があり、対数微分には現れない。第7章の重み付き和に使うのは後者である。なお本章の $b_n$ は Dirichlet 級数の係数で、文献 [36] の正規化された跡 $b(p^j)$ とは別である。
+
+\notice{一因子と無限積}{良い素数で $L_p(E,1)^{-1}=1-a_p/p+1/p=\#E(\F_p)/p$。有限個なら掛けてよい。しかし $1$ はいま示した絶対収束域の外にある。$L(E,1)$ の意味を決めるには関数を延長する。}
+
+\section{中心と零点の位数}\label{c2:center}
+ここで modularity theorem を引用する。$E/\Q$ の $L$ 関数は重さ $2$、レベル $N_E$ の正規化された newform の $L$ 関数に一致する。特に $L(E,s)$ は全平面に正則に延長し、
+\begin{equation}\label{eq:completion}
+ \Lambda(E,s)=\left(\frac{\sqrt{N_E}}{2\pi}\right)^s
+ \Gamma(s)L(E,s),\qquad
+ \Lambda(E,s)=\varepsilon\Lambda(E,2-s),\quad\varepsilon=\pm1
+\end{equation}
+を満たす（主原稿 pp.1--2）。$\varepsilon$ を root number という。$s\mapsto 2-s$ の固定点が $1$ なので、ここが中心である。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=3.35cm,y=.93cm,>=Stealth,font=\small]
+\fill[mist](1.5,-1.2)rectangle(2.52,1.25);
+\draw[slate,->](-.2,0)--(2.72,0)node[right]{$\Re s$};
+\draw[slate,->](0,-1.3)--(0,1.55)node[left]{$\Im s$};
+\draw[tealbook,very thick](1,-1.24)--(1,1.35)node[above]{中心線};
+\draw[tealbook,dashed](1.5,-1.24)--(1.5,1.35);
+\foreach \v/\n in {0/0,1/1,1.5/{3/2},2/2}{\node[below right]at(\v,0){$\n$};}
+\draw[coral,->,thick](.45,.86)--(1.55,-.86);
+\fill[coral](.45,.86)circle(2pt)node[above]{$s$};
+\node[coral,below right]at(1.55,-.86){$2-s$};
+\node[tealbook]at(2,.72){絶対収束};
+\end{tikzpicture}
+\captionof{figure}{式\eqref{eq:completion}の対称性。右の色の帯は $\Re s>3/2$ の一部である。点 $s$ と $2-s$ の中点は $1$。}
+\end{minipage}\end{center}
+
+\paragraph{第4巻の中心はなぜ違うか}
+第4巻の Dedekind ゼータ関数の関数等式は $s\leftrightarrow 1-s$ であり、中心は $1/2$。本巻でも $s=u+1/2$ とずらすと $u\leftrightarrow 1-u$ になる。局所因子で $\alpha_p p^{-s}=(\alpha_p/\sqrt p)p^{-u}$ となるから、これは式\eqref{eq:angle}の正規化に対応する。以後、位数は算術的正規化の $s=1$ で取る。
+
+\begin{definition}[analytic rank]\label{c2:ran}
+$L(E,1+z)=\sum_{j\ge0}c_jz^j$ において、$\ran=\ord_{s=1}L(E,s)=\min\{j:c_j\ne0\}$ とする。$L(E,1)\ne0$ なら $\ran=0$ である。
+\end{definition}
+絶対収束域で零にならないため、恒等定理により最小値は有限である。$s=1$ で $\Gamma(1)=1$ なので、$\Lambda$ の消滅位数も同じである。良い素数で点数は少なくとも $1$、悪い素数でも $1-a_p/p>0$ だから、有限個の因子を外しても同様である。
+
+\begin{prop}\label{p:parity}
+$\varepsilon=(-1)^{\ran}$ である。
+\end{prop}
+\begin{proof}
+$\Lambda(E,1+z)=\sum d_jz^j$ と置くと $d_j=\varepsilon(-1)^jd_j$。最初の非零係数で割ればよい。
+\end{proof}
+$\varepsilon=-1$ からは $1,3,5,\ldots$ が候補になる。一次の係数が零でないことを別に示さなければならない。また偶奇により一斉に消えるのは $d_j$ の側である。$\Gamma$ 因子などを取り除いた $c_j$ に同じ主張をしてはいけない。
+
+\section{二曲線の中心値を積分で調べる}\label{c2:mellin}
+序章の例で、実際に最初の非零係数を特定してみよう。主原稿 p.892 の積分表示を使う。具体的な符号の評価は本巻の補足である。$c=2\pi/\sqrt{N_E}$、$F(t)=\sum_{n\ge1} b_n e^{-cnt}$ と置く。ここで $b_1=1$。モジュラー形式の変換則から
+\[
+ \Lambda(E,s)=\int_0^\infty F(t)t^{s-1}\,dt,\qquad
+ F(1/t)=\varepsilon t^2 F(t).
+\]
+最初の等式は絶対収束域で各項を積分すれば分かる。$t<1$ の部分で $t=1/u$ とすると $t^{s-1}dt=-u^{-s-1}du$ なので
+\[
+ \Lambda(E,s)=\int_1^\infty F(t)\big(t^{s-1}+\varepsilon t^{1-s}\big)\,dt .
+\]
+指数減衰により、右辺は全平面で局所一様に収束し、微分も積分内で行える。従って
+\begin{equation}\label{eq:mellin}
+ \Lambda^{(j)}(E,1)=(1+\varepsilon(-1)^j)
+ \int_1^\infty F(t)(\log t)^j\,dt .
+\end{equation}
+これなら $t>1$ で $F(t)>0$ を示せば、符号が許す最初の次数で必ず非零になる。
+
+\paragraph{係数の一様な上界}
+$p^k$ の係数は、良い素数で絶対値 $p^{k/2}$ の $k+1$ 項の和であり、悪い素数では絶対値 $1$ 以下である。互いに素な添字に関する乗法性から、約数の個数を $\tau(n)$ と書けば
+\[
+ |b_n|\le\tau(n)\sqrt n\le2n .
+\]
+最後は $d$ と $n/d$ を対にし、小さい側を数えた。$q=e^{-ct}$ と置き
+$G(q)=F(t)/q=1+\sum_{n\ge2} b_n q^{n-1}$ を考える。
+
+\paragraph{11.a2}
+導手は $11$。$t\ge1$ では $q<.16$ なので
+\[
+ |G(q)-1|\le\frac{2}{(1-.16)^2}-2<.835 .
+\]
+よって $F(1)>0$。変換則から $\varepsilon=1$ となり、式\eqref{eq:mellin}で $\Lambda(E,1)>0$、従って $\ran=0$ である。
+
+\paragraph{37.a1}
+導手は $37$。無限素点の符号 $-1$ と $37$ での局所符号 $+1$（LMFDB 37.a1、Local data）から $\varepsilon=-1$。従って $F(1)=0$ である。$q_0=e^{-2\pi/\sqrt{37}}<.36$ とすると $G(q_0)=0$。今度は $G$ が区間 $0<q\le q_0$ で狭義減少することを示そう。
+
+序章の表と $b_4=a_2^2-2,\ b_6=a_2a_3$ から
+\[
+ G'(q)=-2-6q+6q^2-8q^3+30q^4-6q^5+
+ \sum_{n\ge8}(n-1)b_n q^{n-2}.
+\]
+末尾の絶対値は $\sum_{n\ge8}2n(n-1)(.36)^{n-2}<.447$。この値は $4/(1-.36)^3$ から $n=2,\ldots,7$ の項を引いて確かめられる。従って
+\[
+ G'(q)\le -2+6(.36)^2+30(.36)^4+.447<0.
+\]
+$t>1$ なら $q<q_0$ であるため $G(q)>0$。式\eqref{eq:mellin}より $\Lambda'(E,1)>0$ が分かり、$\ran=1$ と決まった。
+
+\notice{ここまでの結論}{二曲線の解析的階数はそれぞれ $0,1$ と決まった。代数的階数については第1章の下界と LMFDB の掲載値を区別してきた。第4章の不等式を受け入れると、下界だけからもこの二例の階数を確定できる。}
+
+\clearpage\section{演習と解答}
+\begin{exercise}[二次拡大]
+$E_{11}$ と $E_{37}$ の $\F_9$ 上の点数を求めよ。$\F_3$ のときの大小関係は保たれるか。
+\end{exercise}
+\begin{proof}[解答]
+$a_3$ は順に $-1,-3$。$A(9)=a_3^2-6$ は $-5,3$。従って点数は $10-(-5)=15$ と $10-3=7$ で、大小関係は逆転する。
+\end{proof}
+\begin{exercise}[一つの因子の寄与]
+$E_{37}$ について $p=3$ の局所因子の逆数を $s=1$ で計算せよ。$L(E,s)$ からこの因子 $L_3$ を外した場合、最初の非零係数はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$1-(-3)/3+1/3=7/3$。$L_3^{-1}$ の定数項は $7/3$ であり、他の項は少なくとも一次である。従って非零係数の位置は保たれ、その値は $7/3$ 倍になる。
+\end{proof}
+\begin{exercise}[積と対数]
+$E_{37}$ で $b_4$ と $A(4)$ を計算せよ。$L'/L$ の $4^{-s}$ の係数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$b_4=(-2)^2-2=2$、$A(4)=(-2)^2-4=0$。従って求める係数は $-A(4)\log 2=0$ となる。
+\end{proof}
+\begin{exercise}[関数等式から分かる限界]
+$\varepsilon=1$ のとき $L(E,1)=0$ も分かったとする。$\ran$ の下界は何か。$\Lambda''(E,1)\ne0$ ならどうか。
+\end{exercise}
+\begin{proof}[解答]
+正の偶数だから下界は $2$。二階微分が非零なら位数は高々 $2$ なので等号が成り立つ。符号だけなら $\ran=0$ も可能だった。
+\end{proof}
+
+\begin{exercise}[切り捨ての誤差を追う]
+$q_0=e^{-c}$ とする。式\eqref{eq:mellin}で $j=0$ とし、$F$ の級数の $n>M$ を捨てたときの誤差を、$|b_n|\le2n$ だけから評価せよ。$j=1$ のときも $\log t\le t-1$ を使って評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+前の因子は高々 $2$ である。$\int_1^\infty e^{-cnt}dt=q_0^n/(cn)$ なので $j=0$ では
+\[
+ 4\sum_{n>M}n\frac{q_0^n}{cn}
+ =\frac{4q_0^{M+1}}{c(1-q_0)}
+\]
+以下である。$j=1$ では積分を $\int_1^\infty(t-1)e^{-cnt}dt=q_0^n/(cn)^2$ で抑える。従って上界は $4q_0^{M+1}/(c^2(M+1)(1-q_0))$ となる。
+\end{proof}
+\chapter{交点を条件の個数で測る}\label{ch:3}
+\noindent 二人が一枚の地図の上で別の道に沿って色を塗る。一方の道だけなら好きに色を選べる。ところが道の交わる場所では、二人は同じ色を選ばなければならない。線束の切断を二本の曲線に制限するとき、この「同じ値」という要求は線形条件になる。
+
+主原稿 Examples 1.4--1.5（pp.3, 5）の計算を詳しく調べる。まず交点を条件に変え、次に二本の曲線を選んで有限体の点を数える。最後の課題は、標数の違う曲面で得た情報をどうやって同じ計算に持ち込むかである。
+
+\section{値が一致するための条件}\label{c3:restr}
+体 $k$ 上の二本の直線 $y=0,\ x=0$ を考えよう。二変数多項式 $h(x,y)$ の制限を $h(x,0)=f(x),\ h(0,y)=g(y)$ としたい。必要条件は $f(0)=g(0)$。十分でもある。実際
+\[
+ h(x,y)=f(x)+g(y)-f(0)
+\]
+が両方の要求を満たす。$f,g$ の次数を $d$ 以下とすると $h$ の全次数も $d$ 以下にできる。従って同時制限の像は $2(d+1)$ 次元の空間の中で次元 $2d+1$。交点が一つあるため、自由度を一つ失った。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\draw[tealbook,very thick](-2.25,0)--(2.25,0)node[right]{$C_1$};
+\draw[coral,very thick](0,-1.24)--(0,1.4)node[above]{$C_2$};
+\fill[ink](0,0)circle(2.4pt)node[above right]{$f(0)=g(0)$};
+\node[slate]at(0,-1.72){$y=0,\ x=0$};
+\begin{scope}[shift={(7,0)}]
+\draw[tealbook,very thick](-2.4,0)--(2.4,0)node[right]{$C_1$};
+\draw[coral,very thick]plot[domain=-1.65:1.65,samples=60](\x,{.80*(\x*\x-1)})node[right]{$C_2$};
+\foreach \i in {-1,1}{\fill[ink](\i,0)circle(2.4pt)node[above]{$\i$};}
+\node[slate]at(0,-1.72){$y=0,\ y=x^2-1$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左は原点で一条件。右は標数 $2$ 以外で $x=\pm1$ の二条件。軸の横方向が $x$、縦方向が $y$。色の違いは制限先の違いを表す。}
+\end{minipage}\end{center}
+
+\paragraph{二か所で貼り合わせる}
+右図では $\operatorname{char} k\ne2$ とする。二本目の上でも $x$ を座標として使える。$f(1)=g(1)$ かつ $f(-1)=g(-1)$ なら $g-f$ は $x^2-1$ で割り切れ、
+\[
+ h(x,y)=f(x)+y\frac{g(x)-f(x)}{x^2-1}
+\]
+と書ける。二つの条件が独立なのは、$1$ と $x$ の一次結合で $1,-1$ での値を別々に選べるためである。
+
+\paragraph{接しているとき}
+二本目を $y=x^2$ に替える。交点は原点だけだが、$h(x,x^2)-h(x,0)$ は $x^2$ の倍数になる。いま必要なのは定数項と一次の係数がともに一致することである。交点の環 $k[x]/(x^2)$ は $k$ 上の次元が $2$。二本の曲線が接するときには、点を数えるだけでは見えない二つ目の条件をこの環が覚えている。第3巻 H の jet は、このような有限次数の展開を座標によらず扱うためのものだった。
+
+\section{射影曲面の同時制限}\label{c3:serre}
+$S$ を代数閉体上の滑らかな射影曲面、$C_1,C_2$ を共通成分を持たず横断的に交わる滑らかな曲線とする。$Z=C_1\cap C_2$、$D=C_1\cup C_2$ と書く。豊富な線束 $\mathcal A$ の高い冪 $\mathcal B=\mathcal A^{\otimes n}$ を取る。線束は各点に一次元の値の空間を持ち、切断は局所的に関数で書ける。二つの制限の値は同じ点で同じ一次元空間にあるから引き算ができる。
+
+\begin{prop}[主原稿 Example 1.4]\label{p:serre}
+十分大きい $n$ で
+\[
+ H^0(S,\mathcal B)\xrightarrow{\rho}
+ H^0(C_1,\mathcal B|_{C_1})\oplus H^0(C_2,\mathcal B|_{C_2})
+\]
+の像の余次元は $C_1\cdot C_2$ である。
+\end{prop}
+\begin{proof}
+右辺から $H^0(Z,\mathcal B|_Z)$ へ、制限の差を取る写像 $\delta:(s_1,s_2)\mapsto s_1|_Z-s_2|_Z$ を作る。$\delta\rho=0$ は明らかである。逆向きと全射性の二点を確かめる。
+
+\paragraph{一致した対を曲面へ延ばす}
+二つのイデアル $I,J$ に対して
+\[
+ 0\longrightarrow R/(I\cap J)\longrightarrow
+ R/I\oplus R/J\longrightarrow R/(I+J)\longrightarrow0
+\]
+は完全である。中央の二元の差が $i+j$ なら、一つ目から $i$ を引き、二つ目に $j$ を足せば共通の持ち上げになる。これを局所的に使い線束を掛けると、$\ker\delta$ は $D$ 上の切断全体と同一視できる。さらに
+\[
+ 0\longrightarrow\mathcal I_D\otimes\mathcal B
+ \longrightarrow\mathcal B\longrightarrow\mathcal B|_D
+ \longrightarrow0
+\]
+のコホモロジー完全列を取る。Serre 消滅により $n$ が十分大きければ $H^1(S,\mathcal I_D\otimes\mathcal B)=0$。従って $D$ 上の切断は全て $S$ から来る。これで $\ker\delta=\im\rho$ が分かった。
+
+\paragraph{差を自由に指定する}
+同じ消滅を $C_1$ 上で $Z$ のイデアル層に適用する。豊富な線束の制限は豊富なので、十分大きい $n$ で $H^0(C_1,\mathcal B|_{C_1})\to H^0(Z,\mathcal B|_Z)$ は全射。$s_2=0$ としても差を全て実現できる。ゆえに $\operatorname{coker}\rho\simeq H^0(Z,\mathcal B|_Z)$。横断性から右辺の次元は相異なる交点の個数であり、それが交点数である。
+\end{proof}
+
+\notice{十分高い冪という仮定}{二つの交点があっても定数しか使えなければ、二点で別の差を指定できない。上の証明では、曲面への延長と交点での指定にそれぞれ一度ずつ消滅を使った。}
+
+\section{対角線とFrobeniusのグラフ}\label{c3:graph}
+良い素数 $p$ を固定し、$C$ を前章の還元とする。積 $C\times C$ の点を $(X,Y)$ とし、必要に応じて代数閉包 $k=\overline{\F}_p$ に移って交点を調べる。
+\[
+ H=C\times\{O\},\quad V=\{O\}\times C,\qquad
+ \Gamma_j=\{(F^jY,Y):Y\in C\}\quad(j\ge0).
+\]
+$\Gamma_0$ は対角線である。$j\ge1$ とし $q=p^j$ とする。$\Gamma_0$ と $\Gamma_j$ の共通点では $Y=F^jY$。各点で $F^j$ の微分は零になる。実際、標数 $p$ では $d(u^q)=qu^{q-1}du=0$。接ベクトルは対角線では $(v,v)$、グラフでは $(0,w)$ であり、共通するのは零ベクトルだけである。従って
+\[
+ \Gamma_0\cdot\Gamma_j=\#C(\F_q).
+\]
+
+\paragraph{どちらの軸で重複が起こるか}
+$O$ のまわりで $\F_p$ 上定義された局所座標を取り、第一変数で $x$、第二変数で $y$ と書く。$\Gamma_j$ は $x=y^q$ である。$H$ は $y=0$ なので商環は $k[[x,y]]/(x-y^q,y)\simeq k$。$V$ は $x=0$ なので商環は $k[[y]]/(y^q)$ となる。どちらも交点は $(O,O)$ 一つだが、長さは $1,q$ に分かれる。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm,font=\small]
+\draw[slate,->](-2.3,0)--(2.6,0)node[right]{$H\ (x)$};
+\draw[slate,->](0,-1.66)--(0,1.86)node[above]{$V\ (y)$};
+\draw[tealbook,very thick](-1.45,-1.45)--(1.55,1.55)node[right]{$\Gamma_0$};
+\draw[coral,thick]plot[domain=-1.28:1.28,samples=80,variable=\t]({\t*\t*\t},\t)node[right]{$\Gamma_j$};
+\fill[ink](0,0)circle(2pt);
+\begin{scope}[shift={(7.6,0)}]
+\node at(0,0){$\begin{array}{c|cc}
+\cdot&H&V\\\hline
+H&0&1\\
+V&1&0\\
+\Gamma_0&1&1\\
+\Gamma_j&1&q
+\end{array}$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左は局所方程式 $x=y^q$ の接し方を $q=3$ の形で描いた模式図。右は交点の長さによる計算。縦の $V$ とグラフの交点で長さ $q$ を得る。}
+\end{minipage}\end{center}
+
+$H^2=V^2=0$ は、ファイバーの法線束が定数の一次元空間をファイバー全体に付けた自明束だからである。二本のファイバーは横断的に一点で交わり $H\cdot V=1$。そこで
+\[
+ D_0=\Gamma_0-H-V,\qquad D_j=\Gamma_j-q H-V
+\]
+と置けば、どちらも $H,V$ との交点数が零になる。例えば $D_j\cdot V=q-q=0$、$D_j\cdot H=1-1=0$。双線形性を使って全ての項を書くと
+\begin{align}
+ D_0\cdot D_j
+ &=\Gamma_0\cdot\Gamma_j-q-1-1-q+1+q\notag\\
+ &=\#C(\F_q)-1-q=-A(p^j).\label{eq:intersection}
+\end{align}
+ここで $q$ を $V$ に掛けると直交性が壊れる。グラフの向きを $(F^jY,Y)$ と決めたことが重要である。
+
+\begin{example}[同じ符号を二度確かめる]
+$E_{37}$、$p=3$ で $\Gamma_0\cdot\Gamma_1=7$、従って $D_0\cdot D_1=3$。前章で $a_3=-3$ だった。命題\ref{p:log}の $3^{-s}$ の係数は $3\log 3$ だから、交点数に $\log 3$ を掛けたものと一致する。$j=2$ でも点数は $7$ だが、$D_0\cdot D_2=7-1-9=-3$ に変わる。
+\end{example}
+
+\section{二つの変数をテンソルで合わせる}\label{c3:external}
+$C$ 上の線束 $\mathcal L,\mathcal M$ を取り、二つの射影を $\pi_1,\pi_2$ とする。外積線束とその切断空間は
+\begin{align*}
+ \mathcal L\boxtimes\mathcal M&=\pi_1^*\mathcal L\otimes\pi_2^*\mathcal M,\\
+ H^0(C\times C,\mathcal L\boxtimes\mathcal M)
+ &\simeq H^0(C,\mathcal L)\otimes_k H^0(C,\mathcal M).
+\end{align*}
+後者は Künneth 公式の次数 $0$ の場合である。具体的には基底 $f_i,g_l$ を取り、$s(X,Y)=\sum a_{il} f_i(X)g_l(Y)$ と書ける。二つの基底の長さが $w_1,w_2$ なら係数は $w_1w_2$ 個ある。
+
+\paragraph{積で張れる理由}
+第一変数の切断の評価汎関数は、点をすべて動かすと双対空間を張る。消えない切断には非零となる点があるからである。代数閉体上で $w_1$ 個の評価を基底に選び、値の直線を自明化する。その評価点で二変数の切断を制限すると $\mathcal M$ の切断が $w_1$ 個得られる。評価行列の逆を掛けて係数切断を復元すれば、上の表示と一意性が従う。
+
+$\Gamma_j$ へ制限すると
+\[
+ s(F^jY,Y)=\sum_{i,l}a_{il} f_i(F^jY)g_l(Y)
+\]
+となる。$Y$ が動くと係数行列の行と列の両方が同時に試される。各変数に別々に消滅を課すときの積の計算だけでは扱えない。
+
+\begin{example}[三次元の空間を二つ使う]
+$\mathcal L=\mathcal M=\OO_C(3[O])$ で平面三次曲線の埋め込みを考える。$f_1,f_2,f_3$ を三つの斉次座標の制限とすれば、対角線上で $f_i(X)f_l(Y)-f_l(X)f_i(Y)$ は零になる。$i<l$ の三組が独立な核を与える。対称な積に対応する六つの二次単項式は、曲線上で線形独立である。三次曲線の斉次イデアルを生成するのは三次式で、非零の二次式を含まないからだ。従って $9$ 次元のうち $6$ 次元が像で、核はこれで尽きる。標数 $2$ でも単項式を順序なしに数えれば同じ結論になる。
+\end{example}
+
+\paragraph{交点数が二次式のどこに現れるか}
+二つのグラフに沿う消滅次数を $a,b$ とする。交点形式の二次式は
+\[
+ \tfrac12(a\Gamma_0+b\Gamma_j)^2
+ =\tfrac12a^2\Gamma_0^2+ab\,\#C(\F_q)+\tfrac12 b^2\Gamma_j^2 .
+\]
+自己交点はどちらも零である。実際、グラフの法線束は第一成分の接束を写像で引き戻したものであり、楕円曲線の接束は自明である。異なるグラフを混ぜたときにだけ点数が見える。第5章で変化量の二次の項を調べる発想がここにある。任意の線束でこの式がそのまま切断の次元を与えるわけではない。
+
+\section{同じ切断空間に合同条件を課す}\label{c3:common}
+$p$ を $3$ から $5$ に替えると、二本のグラフを載せた曲面そのものが変わる。一方のグラフと他方のグラフをそのまま交わらせることはできない。制限写像のうち、始域だけを固定できないだろうか。
+
+\paragraph{一本の曲線上で起こること}
+まず $p$ を固定する。$\deg\mathcal L=d\ge3$ とし、第二変数の点 $Y$ ごとに
+\[
+ H^0(C,\mathcal L)\longrightarrow
+ \mathcal L_Y\oplus\mathcal L_{F^jY},\quad
+ f\longmapsto\big(f(Y),f(F^jY)\big)
+\]
+を見る。二点が異なれば核の次元は $d-2$。次数 $d-2>0$ の線束に Riemann--Roch を使った。二点が同じなら核は $d-1$ 次元である。
+
+一点の上で余核の次元が一つ増すことと、その場所で余核の長さが $1$ であることには差がある。後者には近傍の情報が要る。固定点で値と一次の係数を指定できるので、近くで一つ目の切断を単元として割り、二つ目を局所座標 $z$ に取れる。二列だけ抜き出すと
+\[
+ \begin{pmatrix}1&z(Y)\\1&z(F^jY)\end{pmatrix}.
+\]
+行列式は $z(F^jY)-z(Y)$。微分が $-dz$ で消えないため単純零である。従ってこの二列だけで長さ $1$、ほかの列を足しても固定点で二行は一致するので長さは $1$ のまま。全固定点で足すと再び点数になる（主原稿 p.5）。
+
+\begin{definition}[common quotient、主原稿 Definition 1.6, p.6]\label{c3:quotient}
+始域が同じ二つの評価 $e_1:B\to V_1,\ e_2:B\to V_2$ に対し、二つの全射 $\pi_i:V_i\to W$ が $\pi_1e_1=\pi_2e_2$ を満たすとき、この同一視を備えた $W$ を共通の商という。算術的な場合には指定した素点で考える。
+\end{definition}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,thick,font=\small]
+\node[fill=mist,minimum width=16mm] (b)at(0,0){$B$};
+\node(v)at(2,1){$V_1$};\node(w)at(2,-1){$V_2$};
+\node[fill=sand,minimum width=14mm](q)at(4,0){$W$};
+\draw[tealbook,->](b)--node[above]{$e_1$}(v);
+\draw[tealbook,->](b)--node[below]{$e_2$}(w);
+\draw[coral,->](v)--node[above]{$\pi_1$}(q);
+\draw[coral,->](w)--node[below]{$\pi_2$}(q);
+\node[fill=mist](bb)at(7.4,0){$(u,v)$};
+\node(vv)at(9.5,1){$u$};\node(ww)at(9.5,-1){$u+pv$};
+\node[fill=sand](qq)at(11.8,0){$\bar u\in\F_p$};
+\foreach \a in {vv,ww}{\draw[tealbook,->](bb)--(\a);\draw[coral,->](\a)--(qq);}
+\end{tikzpicture}
+\captionof{figure}{共通の商では上と下の道の合成が同じになる。右では整数のままなら別々の値で、$p$ を法として見ると同じ値である。}\end{minipage}\end{center}
+
+\paragraph{二つの素数を同時に扱う模型}
+$B=\Z^2$ に $u\equiv u+3v\equiv0\pmod3$ と $u+v\equiv0\pmod5$ を課す。一組目は一条件なので、$u=3a,\ v=-3a+5b$ と書ける。解格子の基底は $(3,-3),(0,5)$ で指数は $15$。三条件を独立と数えた $45$ から因子 $3$ が一つ消えた。この議論ができたのは、どの条件にも同じ未知数 $(u,v)$ を使ったからである。
+
+主原稿 pp.3, 6 の synthetic intersection theory では、短い区間ごとに値を取る束を変え、同じ切断の束からそこへ評価する。特定の素点で共通の商を取ったとき、二つの楕円曲線上の座標が Frobenius によって結ばれる仕組みが必要である。整数の例だけからはこの仕組みは得られない。ここが文献 [36] の restriction families を使う箇所である。
+
+\section{三角形の重みを作る}\label{c3:lag}
+$\Gamma_i$ を第一成分へ射影すると次数は $p^i$。$\Gamma_{i+j}$ と比べると比は $p^j$ である。交点の方程式は $F^iY=F^i(F^jY)$。$F^i$ は幾何点上は全単射だが、局所的には差を $p^i$ 乗するので長さを $p^i$ 倍にする。従って
+\[
+ p^{-i}(\Gamma_i\cdot\Gamma_{i+j})=\#C(\F_{p^j})\quad(j>0).
+\]
+$0<j<M$ を固定すると $0\le i<i+j<M$ の組は $M-j$ 個ある。離れたグラフの組ほど寄与の回数が少ない。
+
+主原稿 p.6 で次数に対応する量を周波数 $s>0$ とし、$x=\log s$ と置く。比 $p^j$ は差 $u=j\log p$ になる。長さ $L$ の区間 $I$ で $x,x+u$ をともに選べる範囲は
+\begin{equation}\label{eq:tent}
+ \int_I {\bf1}_I(x+u)\,dx=|I\cap(I-u)|=(L-|u|)_+,
+ \qquad v_+=\max(v,0).
+\end{equation}
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\fill[mist](1.7,-.25)rectangle(4.7,1.27);
+\draw[very thick,tealbook](1.7,1)--(6,1)node[right]{$I$};
+\draw[very thick,coral](.4,0)--(4.7,0)node[right]{$I-u$};
+\draw[<->,slate](.4,.5)--node[above]{$u$}(1.7,.5);
+\draw[<->,ink](1.7,-.47)--node[below]{$L-u$}(4.7,-.47);
+\begin{scope}[shift={(9.7,-.4)}]
+\draw[slate,->](-2.4,0)--(2.6,0)node[right]{$u$};
+\draw[slate,->](0,0)--(0,2.3)node[right]{$|I\cap(I-u)|$};
+\draw[very thick,tealbook](-2,0)node[below]{$-L$}--(0,1.7)node[left]{$L$}--(2,0)node[below]{$L$};
+\draw[coral,thick](.95,0)node[below]{$j\log p$}--(.95,.8925);
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{式\eqref{eq:tent}。左は $0<u<L$ としたときの共通部分。右の橙色の線分の長さが素数冪 $p^j$ に割り当てる重みを表す。}
+\end{minipage}\end{center}
+第4章はこの重みを平均で作る。第5章は同じ制限の仕組みを使い、二つの変数を結んだときの次元の損失を調べる。どちらにも必要な入力が、式\eqref{eq:intersection}の符号付き点数である。
+
+\section{演習と解答}
+\begin{exercise}[接触の次数]
+$y=0$ と $y=x^m$ に多項式 $f(x),g(x)$ を指定する。二つを同時に延ばす条件と、次数制限がない場合の独立な条件数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$x^m\mid g-f$ が必要で、$f+y(g-f)/x^m$ が延長を与える。$x^0,\ldots,x^{m-1}$ の係数を比べる $m$ 条件である。正標数でもこの係数を使えば階乗で割らずに済む。
+\end{proof}
+\begin{exercise}[直交するように補正する]
+$D=\Gamma_j-aH-bV$ とする。$D\cdot H=D\cdot V=0$ から $a,b$ を決めよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $1-b=0,\ p^j-a=0$ である。従って $a=p^j,\ b=1$。ファイバーの交点行列の行列式は $-1$ なので補正は一意である。
+\end{proof}
+\begin{exercise}[三つの評価]
+$\Z^2$ に $u,\ u+pv,\ u+v$ が全て $p$ の倍数という条件を課す。指数の対数を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+初めの二つは共通の商で一致し、三つ目を加えると $u,v$ の両方が $0$ に還元される。解は $p\Z^2$、よって $2\log p$ である。
+\end{proof}
+\begin{exercise}[重みの総量]
+$I=(0,L)$ とする。$x<y$ を満たす $I^2$ の領域の面積を、差 $u=y-x$ で切って求めよ。なぜ $2/L^2$ を掛けると平均になるか。
+\end{exercise}
+\begin{proof}[解答]
+$0<u<L$ ごとに $x$ の範囲は $0<x<L-u$。変数変換の Jacobian は $1$ なので $\int_0^L(L-u)\,du=L^2/2$。その逆数を掛けると定数 $1$ の積分が $1$ になる。
+\end{proof}
+\chapter{有理点から係数の消滅へ}\label{ch:4}
+\noindent\key{原典と範囲}\quad \orig{主原稿 Part I（13--505頁）}のうち、二つの高さの評価から Theorem 1.2 を導く部分を追う。旗の構成と評価の証明は主原稿に譲り、不等式の比較と素数冪の係数の計算をここで行う。
+
+有理点が一つあれば、切断の値を調べる場所を、その点の分だけずらせる。
+違う場所で同じ数の条件を課すと、何が変わるだろう。
+まず三つの係数で答えられる例を解く。次に、独立な点が $m$ 個あるとき、
+高さの変化を測る式のどこに整数 $m$ が現れるかを調べよう。
+
+\section{旗の高さと平行移動する点の高さ}\label{c4:flag}
+$E$ 上の線束 $\mathcal L$ と有理点 $Q$ を固定する。局所座標 $z$ と線束の局所自明化を選び、切断を $a_0+a_1z+\cdots$ と書く。第3巻の jet を使うと
+\[
+ F_Q^k=H^0(E,\mathcal L(-k[Q]))
+      =\ker\bigl(s\longmapsto(a_0,\ldots,a_{k-1})\bigr).
+\]
+$k$ を一つ増すたびに係数をもう一つ零と置く。従って $F_Q^{k+1}\subseteq F_Q^k$ であり、この部分空間の列を旗（flag）と呼ぶ。点 $P$ による平行移動（translation）で条件の場所を $Q+P$ に変え、二つの旗を同じ $H^0(E,\mathcal L)$ の中で比べる。線束を保つ自己同型があるとは仮定しない。
+
+\begin{example}[37.a1 の接線を動かす]\label{c4:tangent}
+$E\colon y^2+y=x^3-x$ の超平面束を取る。切断は一次式 $aX+bY+cZ$ で、係数空間は $\Q^3$ である。$P=(0,0)$ での接線 $y=-x$ を代入すると $x^2(x-1)=0$。第三の交点 $(1,-1)$ の逆元が $2P=(1,0)$ となる。
+$2P$ での接線は $(2y+1)y'=3x^2-1$ より $y=2(x-1)$ である。
+\[
+\begin{array}{c|cc}
+ & Q=P & Q=2P\\ \hline
+ F^1_Q & c=0 & a+c=0\\
+ F^2_Q & \Q(1,1,0)&\Q(-2,1,2)
+\end{array}
+\]
+二段目は接線を表す係数の直線である。後者の接線を代入した式も $(x-1)^2(x-2)=0$ なので、どちらも $F^3_Q=0$ となる。
+\end{example}
+
+$\Q^3$ の部分空間 $W$ の高さを、格子 $W\cap\Z^3$ の基本領域の体積の自然対数とする。Euclid 計量を用い、これを $H(W)$ と書く。
+平面 $a+c=0$ では $(1,0,-1),(0,1,0)$ が直交する格子基底で、面積は $\sqrt2$。
+直線では原始ベクトルの長さを使えばよい。従って
+\[
+\begin{array}{c|cc}
+ & P & 2P\\ \hline
+ H(F^1_Q) & 0 & \log\sqrt2\\
+ H(F^2_Q) & \log\sqrt2 & \log 3
+\end{array}
+\]
+となる。主原稿7頁の整数重みの規約で二段の和を $\dim H^0(E,\mathcal L)=3$ で割ると、旗の高さは $(\log3)/3$ だけ増した。
+
+\paragraph{方向を数える高さ}
+もう一つは、平行移動に使う点の標準高さ $\widehat h$ である。
+$m=\ralg>0$ とし、捩れを除いた基底を持ち上げて $P_1,\ldots,P_m$ を取る。
+$E(\Q)\otimes_{\Z}\R$ で標準高さの内積に関する正規直交基底 $e_1,\ldots,e_m$ を選べば、
+\begin{equation}\label{c4:sumh}
+  \sum_{i=1}^m\|t e_i\|^2=mt^2.
+\end{equation}
+$e_i$ は一般には実係数のベクトルである。主原稿7頁では、有理係数で近似し、分母を払って得た点の分点を共通の数体上に取る。各方向に別の楕円曲線の変数を割り当て、基準となる旗を構成して初めて、極限での旗の高さの増分を \eqref{c4:sumh} と結び付ける（主原稿 Corollary 7.32、452頁）。例\ref{c4:tangent}の増分をそのまま $\widehat h(P)$ と読むことはできない。
+
+\paragraph{二つの旗から確率を作る}\label{c4:joint}
+まず有限次元空間 $V\ne0$ 上の有限な整数重みの旗 $F,G$ で考える。
+どちらも十分小さい添字で $V$、十分大きい添字で $0$ になるとする。
+主原稿 Definition 2.1（13頁）の同時分布（joint law）は
+\[
+ \Pr(X\ge k,\ Y\ge l)=\frac{\dim(F^k\cap G^l)}{\dim V}
+\]
+である。両添字で差を取ったとき、分子は
+$(F^k\cap G^l)/((F^{k+1}\cap G^l)+(F^k\cap G^{l+1}))$
+の次元になる。従って各点の質量は非負で、和は差の相殺により $1$ になる。
+例\ref{c4:tangent}なら二つの平面が一本の直線で交わるため、両方の重みが $1$ 以上となる確率は $1/3$ である。主原稿ではこうして比べた重みの変化率を velocity と呼ぶ。
+
+\section{二つの周波数で測る変化率}\label{c4:velocity}
+一つの素数 $p$ に対し、重みを測る位置を二つ選ぶ。第3章の Frobenius のグラフで、第一射影の次数 $p^i$ と $p^{i+j}$ の比は $p^j$ だった。主原稿6頁では次数に相当する周波数（frequency）を正の実数 $s$ に広げ、$s'=p^js$ と組にする。この節の $s$ は $L$ 関数の複素変数とは別である。
+\[
+ x=\log s,\qquad \ell_p=\log p,\qquad y=\log s'-\log s=j\ell_p .
+\]
+このずれ $y$ を lag と呼ぶ。共通の商（common quotient）で比べると、$p^j$ は二か所に現れる。
+
+\paragraph{第一の因子は条件の重なりから}
+$(u,v)\in\Z^2$ に対する条件 $p\mid u$ と $p\mid u+pv$ は同じ剰余を調べる。別々に指数の対数を足すと $2\log p$ になるが、同時に課した費用は $\log p$ ですむ。
+両条件を独立に確率 $a,b$ で選べば、どちらかを選ぶ確率は $a+b-ab$。重なりによる節約は平均 $ab\log p$ である（主原稿 Example 3.2、22頁）。
+
+実際の二つの制限では、共通の商の長さの計算に、二つの厚さの積と
+$(\log p)\,dx/s'$ が現れる（主原稿22--23頁、Lemma 3.87 の適用）。
+厚さに $\sqrt s,\sqrt{s'}$ をそれぞれ含めると、素数冪に依存する因子は
+\begin{equation}\label{c4:weight}
+ w_{p,j}=\frac{\sqrt{s}\sqrt{s'}}{s'}\log p=p^{-j/2}\log p
+\end{equation}
+となる。もう半分の指数を生むのは、二つの位置で旗がどのように一緒に動くかである。
+
+\paragraph{第二の因子は相関から}
+$2,3$ と悪い還元の素数を含む有限集合 $S$ を除く。$p\notin S$ で
+$a_p=2\sqrt p\cos\theta_p$、$0\le\theta_p\le\pi$ と置く。
+主原稿 Definition 2.3（15頁）の速度の分布（velocity laws）は次の条件を満たす。
+ほとんどすべての $0\le t<\ell_p$ について、列 $U_n=U_p(t+n\ell_p)$、$n\in\Z$ の各成分は平均 $0$、分散 $2$ の正規分布を持ち、確率 $1$ で全 $n$ に対して
+\begin{equation}\label{c4:rec}
+ U_{n+2}-2\cos\theta_p\,U_{n+1}+U_n=0 .
+\end{equation}
+列の分布は $t$ に関して可測とする。異なる剰余類や異なる素数をまとめた同時分布は要求しない。
+\eqref{c4:rec} の特性根は $e^{\pm i\theta_p}$ で、Frobenius の二根を $\sqrt p$ で割ったものに等しい。旗の平行移動からこの関係を実現するのが主原稿第6章の仕事である。
+
+\begin{example}[正規分布から列を作る]\label{c4:gaussian}
+独立な $A,D\sim\mathcal N(0,2)$ に対して $U_n=A\cos(n\theta_p)+D\sin(n\theta_p)$ と置く。係数ベクトルは長さ $1$ であり、三角関数の加法定理が \eqref{c4:rec} を与える。積を展開すると交差項は $\mathbb E[AD]=0$ で消え、
+\begin{equation}\label{c4:trace}
+ \mathbb E[U_nU_{n+j}]=2\cos(j\theta_p)=p^{-j/2}A(p^j).
+\end{equation}
+右辺の $A(p^j)=1+p^j-\#E(\F_{p^j})$ は Frobenius の跡である。
+\end{example}
+
+この例の分布を自由に選んでよいだろうか。下界を与えるのは有理点から作った旗であり、そこから出てくる分布で \eqref{c4:trace} を回復する必要がある。
+実際、$a_p=0$ なら
+$U_0,U_1,-U_0,-U_1,\ldots$ は $U_1=U_0$ としても許される。
+隣同士の積の平均は $2,-2$ を交互に取り、一つの始点に限ると跡の値 $0$ にならない。
+二通りの始点を同確率で選べば、符号の反転がこの差を消してくれる。
+
+\section{配置を決めて得点を測る}\label{c4:layout}
+補助的な長さ $L$ を大きく取る。配置（layout）の自由度を確かめるため、
+主原稿 Definitions 2.5--2.7（15--16頁）の式を順に組み立てよう。
+
+\paragraph{二つの区間}
+$\log P>20L$ かつ $a_P=0$ を満たす素数 $P\notin S$ を取る。
+その存在に主原稿15頁は Elkies の定理を使う。
+実数 $b_0$ を始点として
+\[
+ I=[b_0,b_0+L),\qquad d=2\log P,\qquad I'=I-d
+\]
+と置く。なぜ $d$ は二歩分なのか。\eqref{c4:rec} を $P$ で使うと
+$U_P(x-d)=-U_P(x)$ だからである。主原稿ではこの符号反転を使って、大域切断の旗との比較に必要な安定性を調べる。$P$ 自身は得点の素数和から外す。
+
+\paragraph{二つの小区間}
+$I$ を幅 $\delta\in[1/20,1/10]$ のセルに等分する。$L/\delta$ は整数とし、各セルの内部で切り口 $\xi$ を選び、二つの小区間（slot）を作る。$I'$ では分け方を丸ごと $-d$ だけ移す。セルごとに $z=(x-\xi)\bmod\delta$ を $0\le z<\delta$ に取る。
+
+\begin{center}\begin{minipage}{.97\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,>=Stealth]
+ \foreach \o/\s in {0/{I'},7/{I}}{
+  \begin{scope}[xshift=\o cm]
+   \fill[mist](0,0)rectangle(4.8,.42);
+   \foreach \l/\r in {0/1.1,1.6/2.05,3.2/4.0}{
+    \fill[tealbook!26](\l,0)rectangle(\r,.42);
+    \draw[ink](\l,0)rectangle ++(1.6,.42);
+    \draw[coral,thick](\r,-.06)--(\r,.48);
+   }
+   \node[ink]at(2.4,.75){$\s$};
+  \end{scope}
+ }
+ \draw[->,ink](8.1,.51)--(8.1,1.24)--node[above]{切り口を $-d$ だけ移す}(1.1,1.24)--(1.1,.51);
+ \draw[->,tealbook,thick](2.6,0)--(2.6,-.62)--node[below]{$y=j\log p$、$p\ne P$}(10.5,-.62)--(10.5,0);
+ \draw[->,slate](11.9,.21)--(12.58,.21)node[right]{$x$};
+\end{tikzpicture}
+\captionof{figure}{対数周波数 $x$ 上の各区間から対応する3セルを抜き出した模式図。濃淡が切り口の両側を表す。上下の矢印は区間を複製する移動と得点に入る組を区別している。}\label{c4:cuts}
+\end{minipage}\end{center}
+
+\paragraph{一つのセルに配る重み}
+$R=L^{1/200},\ B=10^4R$ とし、主区間の各セルで $C\in[R,2R]$ を選ぶ。
+\[
+ f=\frac{2\delta e^{-z}}{L(1-e^{-\delta})},\qquad
+ b=Be^{z/2},\qquad c=Ce^{z/2},\qquad g=fb .
+\]
+一つのセルを動くと $z$ は順序こそ違うが $[0,\delta)$ を一度ずつ走るので、
+\begin{equation}\label{c4:mass}
+ \int_{\text{1セル}}f(x)\,dx
+ =\frac{2\delta}{L(1-e^{-\delta})}\int_0^\delta e^{-z}\,dz
+ =\frac{2\delta}{L},\qquad \int_I f(x)\,dx=2 .
+\end{equation}
+各 slot では $x-z$ が一定だから $fs=f e^x$ は一定である。
+$I'$ では $b,c$ をそのままに、$f,g$ を対応する値の $1/P$ 倍にする。二つの区間の外で $f,g$ を零とする。
+
+\paragraph{変化率の切り詰め}
+極端に大きな変化率を抑えるため $[v]_c=\max(-c,\min(c,v))$ を使う。
+$e^{-L^{1/20}}/2\le\eta\le e^{-L^{1/20}}$ を満たす $2$ の整数冪 $\eta$ を選び、速度の列と独立な $[-1,1]$ 上の一様変数 $u$ を用いて
+\[
+ Y_p(x)=f(x)\bigl([U_p(x)]_{c(x)}
+             +u\eta[U_p(x)]_{c(x)/\eta}\bigr)
+\]
+と置く。区間の外では $Y_p=0$ とする。第二項は小さな初期変位を表す。
+組の両端では同じ $u$ を使うので、積を平均すると交差項が消え、第二項どうしの積には $\eta^2\mathbb E[u^2]=\eta^2/3$ が残る。
+
+\begin{definition}[配置の得点、主原稿の式 (2.4), (2.5)]
+$\sum'$ は $p\notin S\cup\{P\},\,j\ge1$ にわたる和とする。
+$y=j\log p$ とし、速度の列と $u$ について期待値を取って、得点（score）$\mathcal Q$ を次で定める。
+\begin{equation}\label{c4:score}
+\begin{aligned}
+ -2\mathcal Q={}&
+ \sum\nolimits' w_{p,j}\int_{\R}
+  \bigl(g(x)g(x+y)+\mathbb E[Y_p(x)Y_p(x+y)]\bigr)\,dx\\
+ &-\left(\int_{\R}g(x)e^{x/2}\,dx\right)
+   \left(\int_{\R}g(x)e^{-x/2}\,dx\right).
+\end{aligned}
+\end{equation}
+\end{definition}
+ずれは最大 $d+L$ なので $p^j\le P^2e^L$。一つの配置については有限和である。
+
+第一行で二つの積が足される理由も見ておこう。共通の商で二つのしきい値を動かす際、正規化した変化を $u_1,u_2\in[-1,1]$ とすると、
+長方形 $[u_1,1]\times[u_2,1]$ の面積が比較に入る。
+$\mathbb E[u_1]=\mathbb E[u_2]=0$ なら
+\[
+ \mathbb E[(1-u_1)(1-u_2)]=1+\mathbb E[u_1u_2].
+\]
+主原稿8、22--23頁では、変化のうち相関に寄与する部分がそれぞれ
+$-Y_p/g$ になる仕組みを説明している。両端の $g$ の積を掛けると、定数 $1$ が $g(x)g(x+y)$ を、相関が残る一項を与える。
+同じ商を繰り返し数えないための処理も必要で、主原稿504頁では比較の相手を一度に高々一つに絞る。
+
+\section{行と列で同じ量を評価する}\label{c4:lower}
+$G_{ij}$ を、slot $i$ で第 $j$ 回の移動によって得た高さの減少分を表す量とする。
+実際には基準の旗からの距離の二乗に応じた費用を含め、変位の尺度の二乗で割った極限である。負の値も許す。主原稿21頁と Definition 7.53（499頁）を参照されたい。
+
+\begin{center}\begin{minipage}{.97\linewidth}\centering
+\begin{tikzpicture}[x=1.35cm,y=.62cm,font=\sffamily\footnotesize,>=Stealth]
+ \fill[mist](0,1)rectangle(4,2);
+ \fill[sand](1,0)rectangle(2,3);
+ \fill[coral!22](1,1)rectangle(2,2);
+ \foreach \i in {0,...,4}{\draw[slate](\i,0)--(\i,3);}
+ \foreach \i in {0,...,3}{\draw[slate](0,\i)--(4,\i);}
+ \foreach \x/\lab in {.5/1,1.5/j,2.5/\cdots,3.5/N}{\node[ink]at(\x,3.42){$\lab$};}
+ \node[slate,anchor=east]at(0,3.42){移動の回};
+ \node[tealbook,anchor=east]at(0,1.5){slot $i$};
+ \node[ink] at(1.5,1.5){$G_{ij}$};
+ \draw[->,tealbook,very thick](4.08,1.5)--(4.6,1.5)node[anchor=west,align=left]{行を通じて追う\\補助の旗と合わせる};
+ \draw[->,coral,very thick](1.5,-.08)--(1.5,-.94)node[anchor=west]{列を通じて比較する。大域切断の旗は一つ};
+\end{tikzpicture}
+\captionof{figure}{主原稿の式 (3.1), (3.2) が使う配列。縦に slot、横に移動の回を並べた。下界と上界で中央の $G_{ij}$ を選び直すことはできない。}\label{c4:array}
+\end{minipage}\end{center}
+
+\paragraph{行から下界を得る}
+一つの slot に補助の旗を加える。補助も含めた全体では高さがほとんど増えず、補助の旗の高さは増すように動かせれば、残りの高さは合計でその分だけ減る。
+\eqref{c4:sumh} の $m$ に主区間の重み \eqref{c4:mass} を掛け、主項は $2m$ になる（主原稿7、500--501頁）。
+
+\paragraph{列から上界を得る}
+移動の回を固定し、一つの大域切断の旗を全 slot に制限して比べる。
+大域側の平行移動が $m$、同時に条件を課す際の補正が $\mathcal Q$ を与える。
+この二つの評価で同じ旗を使えることが重要である。
+主原稿7頁は [34, Theorems 17.5, 18.5] の packing と同時補間の構成を参照している。
+
+\begin{prop}[主原稿 Proposition 3.1、21--22頁から引用]\label{c4:prop}
+$m=\ralg>0$ とする。ある有限例外集合 $S$ と一組の速度の分布を固定でき、各整数 $\lambda\ge1$、十分大きい $L$ と任意の配置に対して次が成り立つ。
+$L^{3/200}\le N<2L^{3/200}$ となる $2$ の冪 $N$ を取り、
+\[
+ h_j=\frac{j+2}{N},\qquad A_\lambda=\frac{\lambda}{2}(e^{2/\lambda}-1),
+ \qquad W_j=\sum_i \ell_i(fs)_iG_{ij}
+\]
+と書く。$\ell_i$ は slot の対数座標での長さ、$(fs)_i$ はそこでの定数値である。
+次の両方を満たす配列 $(G_{ij})$ が存在する。
+\begin{align}
+ \sum_{j=1}^N W_j&\ge 2m e^{-m/\lambda}-O_{E,\lambda}(L^{-1/200}),\label{c4:row}\\
+ NW_j&\le 2h_j\bigl(m A_\lambda+\mathcal Q+O_{E,\lambda}(L^{-2/25})\bigr)
+ \quad(1\le j\le N).\label{c4:col}
+\end{align}
+誤差は配置と $j$ に関して一様である。
+\end{prop}
+
+\begin{corollary}[主原稿 Theorem 2.8、17頁]\label{c4:uniform}
+命題\ref{c4:prop}の $S$ と分布で、$\displaystyle
+ \liminf_{L\to\infty}\inf_{\mathrm{layouts}}\mathcal Q\ge m$ である。
+\end{corollary}
+\begin{proof}
+$2\sum_{j=1}^N h_j=(2/N)(N(N+1)/2+2N)=N+5$。
+従って \eqref{c4:col} を足して $N$ で割り、\eqref{c4:row} と比べると
+\[
+ 2me^{-m/\lambda}-O_{E,\lambda}(L^{-1/200})
+ \le \frac{N+5}{N}
+ \bigl(m A_\lambda+\mathcal Q+O_{E,\lambda}(L^{-2/25})\bigr).
+\]
+両辺に $N/(N+5)$ を掛けて移項すると
+\[
+ \mathcal Q\ge \frac{2N}{N+5}m e^{-m/\lambda}
+             -m A_\lambda-O_{E,\lambda}(L^{-1/200}).
+\]
+右辺は配置によらない。下限を取ってから $\lambda$ を固定したまま $L\to\infty$ とすれば、下極限は $2me^{-m/\lambda}-mA_\lambda$ 以上である。分布は $\lambda$ にもよらず、$A_\lambda\to1$ だから、最後に $\lambda\to\infty$ として $2m-m=m$ を得る。
+\end{proof}
+
+\paragraph{算術テンソル幾何はどこに入ったか}
+主原稿第3章で、数体と各有限素点の埋め込みを固定し、比較対象すべてに共通の幾何的テンソル汎関数を選ぶ。有限素点では尺度 $1/t$（$t$ は正整数）ごとに、固定した平均を備えた汎関数の族も同じものを使う。これが Proposition 3.43 の証明（63頁）で [36, Theorem 3.5] の arithmetic tensor product formula を使う箇所である。
+主原稿11、895--896頁によれば、[34] と [36] の制限の族には [66, Theorem 5.8] と [67, Theorem 1.3] が使われ、第4巻の Dedekind ゼータ関数に関する [35] の結果は [36] を経て入る。[34] の補間の道具を使うが、両方向の階数不等式の仮定に Tate--Shafarevich 群の有限性は含まれない。
+
+\section{切り口と始点を平均する}\label{c4:mean}
+下界はどの配置でも使える。そこで $L,P,\delta,\eta$ は固定し、すべてのセルで $C=R$ とする。切り口を各主セルの内部から独立、一様に選ぶ。始点 $b_0$ はこれらの切り口と独立に、後で指定する分布から選ぶ。
+
+\paragraph{切り口を平均すると同じ奇関数が現れる}
+始点からの相対座標を $x$ と書き、
+\[
+ I_0=[0,L),\qquad I_1=I_0-d,\qquad
+ J(x)=\frac{\mathbf1_{I_0}(x)+P^{-1}\mathbf1_{I_1}(x)}{L}
+\]
+と置く。固定した位置で $z$ は $[0,\delta)$ に一様に分布する。
+$\beta=2B\int_0^\delta e^{-z/2}\,dz/(1-e^{-\delta})$、$k=1,\eta^{-1}$ に対して
+\[
+ \psi_k(v)=\frac{1}{1-e^{-\delta}}\int_0^\delta e^{-z}[v]_{kRe^{z/2}}\,dz
+\]
+と置けば、$f,g$ の式に密度 $1/\delta$ を掛けて積分するだけで
+\[
+ \mathbb E_{\rm cuts}g(b_0+x)=\beta J(x),\qquad
+ \mathbb E_{\rm cuts}\bigl(f(b_0+x)[v]_{k c(b_0+x)}\bigr)=2J(x)\psi_k(v)
+\]
+となる。異なる切り口を使う二点では積の平均が平均の積になる。
+特に、一つの積の両端で同じ奇関数 $\psi_k$ が現れる。
+
+切り口を共有する組を見積もろう。$y=j\log p>\delta$ より、図\ref{c4:cuts}の対応するセルを結ぶ $|y-d|\le\delta$ の組だけが問題になる。
+そこで $J(x)J(x+y)=1/(PL^2)$、重なる長さは高々 $L$ である。
+$p^j$ は $P^2e^{-\delta}$ と $P^2e^\delta$ の間にあるため、
+$\sum_{p^j\le X}\log p=O(X)$ を使うと、この範囲で $\sum' w_{p,j}=O(P)$。
+従って重み付きの重なりは全体で $O(P)L/(PL^2)=O(1/L)$。
+$g=O(BJ)$（相対座標での評価）と速度の二次モーメントから、素数和で平均を分離した誤差は $O((B^2+1)/L)$ となる。指数関数の積分の積については主原稿20頁の面積評価を使う。
+
+\paragraph{始点を平均すると相関が決まる}
+$a_p\ne0$ の場合、$\theta_p/\pi$ は無理数である。もし有理数なら
+$2\cos\theta_p$ は代数的整数だから、その二乗 $a_p^2/p$ は有理整数で $p\mid a_p$ となる。これは $0<|a_p|\le2\sqrt p<p$ に反する。
+従って \eqref{c4:rec} の解を $A_0\cos(n\theta_p)+D_0\sin(n\theta_p)$ と表すと、
+$(A_0,D_0)$ の射影が正規分布になる方向が円周上に稠密にある。
+特性関数の連続性により全方向でそうなり、例\ref{c4:gaussian}の同時分布を得る
+（主原稿 Lemma 2.10、17--18頁）。
+
+$a_p=0$ なら、奇数歩離れた二項に同じ奇関数を施した積は、始点を一歩ずらすと符号が反転する。偶数歩なら第二項は第一項の $(-1)^{j/2}$ 倍である。
+そこで $p\notin S\cup\{P\}$、$a_p=0$、$\ell_p\le d+L$ を満たす有限個の素数に対して独立な公平なコイン $\epsilon_p\in\{0,1\}$ を投げ、
+$b_0=\sum_p\epsilon_p\ell_p$ と置く。他を固定して当該のコインだけを平均すればよい。これで全素数について、両端の相関を
+\[
+ C_{\psi,\psi}(j\theta_p)=
+ \mathbb E[\psi(A)\psi(A\cos(j\theta_p)+D\sin(j\theta_p))]
+\]
+と書ける。$A,D$ は例\ref{c4:gaussian}と同じ独立な正規変数である
+（主原稿 Definition 2.12、Lemma 2.13、18頁）。
+
+\paragraph{解析的階数が残る}
+$K(y)=\int_\R J(x)J(x+y)\,dx$ と書く。
+主原稿 Definition 2.14 と Proposition 2.16（19頁）によれば
+\begin{align*}
+ \mathcal S(J)&=\sum\nolimits' w_{p,j}K(y)
+ -\left(\int_\R J(x)e^{x/2}\,dx\right)\left(\int_\R J(x)e^{-x/2}\,dx\right),\\
+ \mathcal T_\psi(J)&=\sum\nolimits' w_{p,j}K(y) C_{\psi,\psi}(j\theta_p)
+\end{align*}
+を使って、平均は
+\begin{equation}\label{c4:avg}
+ -2\mathbb E_{\rm layout}\mathcal Q
+ =\beta^2\mathcal S(J)+4\mathcal T_{\psi_1}(J)
+ +\frac{4\eta^2}{3}\mathcal T_{\psi_{1/\eta}}(J)
+ +O\left(\frac{B^2+1}{L}\right)
+\end{equation}
+となる。$4$ は両端で $2J$ が現れたためである。主区間内の組だけを取り出し、
+切り詰めを一時的に外すと、$\mathbb E_{\rm layout}\mathcal Q$ の第一の相関項に含まれる一つの素数冪の寄与は
+\[
+ -\frac{4}{2}\,
+ \underbrace{\frac{\log p}{p^{j/2}}}_{\text{共通の商}}\,
+ \underbrace{\frac{A(p^j)}{p^{j/2}}}_{\text{相関}}\,
+ \underbrace{\frac{(L-j\log p)_+}{L^2}}_{\text{区間の重なり}}
+\]
+である。$t_+=\max(t,0)$ とした。これで主原稿5頁の三角形の重みと符号が出た。
+
+残る項には和全体の評価が要る。
+例えば二つの区間をまたぐ組の重みの総和は、間隔が広がると大きくなりうる。
+ここで主原稿20頁の評価を引用する。$\psi=\psi_1,\psi_{1/\eta}$ に対して
+\[
+ \mathcal S(J)=O_S(L^{-1}),\qquad
+ \mathcal T_\psi(J)=-\frac{\ran}{2}(1+P^{-1})^2
+   +O_{E,S}\bigl(L^{-1}+e^{-R^2/8}\bigr).
+\]
+前者では [36, Lemma 11.13] を四つの長方形に使う。後者では二つの区間の長さがともに $L\ge1$、係数が $1,P^{-1}$、切り詰め半径がすべて $R$ 以上である。
+よって [36, Theorem 12.3, Corollary 12.5] の条件に合う。素数の重みの補正は $\omega_p=1$ で、追加の除外素数 $P$ と区間の位置に関して一様である。
+$1/2$ は正のずれだけを数えるため、二乗は $\int J=1+P^{-1}$ のために現れる。
+
+\section{最初の係数はどこまで消えるか}\label{c4:finish}
+$\beta=O(B)$ に注意し、\eqref{c4:avg} を $-2$ で割ると
+\[
+ \mathbb E_{\rm layout}\mathcal Q
+ =\ran(1+P^{-1})^2(1+\eta^2/3)
+    +O_{E,S}\left(\frac{1+B^2}{L}+e^{-R^2/8}\right).
+\]
+$B^2/L=10^8 L^{-99/100}\to0$、$R\to\infty$、$\eta\to0$、$\log P>20L$ である。
+従って平均は $\ran$ に収束する。
+
+\begin{center}\begin{minipage}{.99\linewidth}\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,>=Stealth,
+ box/.style={rounded corners=2pt,fill=mist,draw=tealbook,align=center,inner sep=5pt}]
+ \node[box] (a) at(0,0){Theorem 2.8、17頁\\配置によらない下界};
+ \node[box] (b) at(4.45,0){17--21頁\\配置の平均の極限};
+ \node[box,fill=sand,draw=coral] (c) at(9,0){Theorem 1.2 の証明、21頁\\$\ralg\le\ran$};
+ \draw[->,thick,ink](a.south)--++(0,-.45)-|(c.south);
+ \draw[->,thick,ink](b.east)--(c.west);
+ \node[box] (d) at(0,-2.2){Proposition 3.1\\21--22頁、行と列};
+ \node[box] (e) at(6.8,-2.2){第4--6章で旗と速度を構成\\第7章、498--505頁で比較を完了};
+ \draw[->,thick,tealbook](e.west)--(d.east);
+ \draw[->,thick,tealbook](d.west)--++(-.42,0)|-(a.west);
+\end{tikzpicture}
+\captionof{figure}{主原稿の掲載順と論理の順序。上段で先に不等式を導き、下段で左上の入力を証明する。矢印は結果を使う向きである。}\label{c4:order}
+\end{minipage}\end{center}
+
+\begin{theorem}[主原稿 Theorem 1.2、Vanishing from points]
+捩れを除いて独立な有理点が $q$ 個あれば、$0\le j<q$ で $c_j=0$ である。
+\end{theorem}
+\begin{proof}
+$\ralg=0$ なら $q=0$ で条件は空、また正則性から $\ran\ge0$ である。
+$\ralg>0$ では、系\ref{c4:uniform}で得た分布を全配置で共通に使う。
+どの $L$ でも下限は選んだ配置の平均以下だから
+\[
+ q\le\ralg\le\liminf_{L\to\infty}\inf_{\rm layouts}\mathcal Q
+ \le\liminf_{L\to\infty}\mathbb E_{\rm layout}\mathcal Q=\ran .
+\]
+$\ran$ は最初の非零係数の添字なので結論が従う。
+\end{proof}
+
+37.a1 では点 $(0,0)$ の無限位数が分かった段階で、この定理から $c_0=0$ が出る。ここで入力にした点を取り去り、$c_0=0$ だけから出発したい。そのとき、どの旗をどちらへ動かせばよいだろう。次章ではまず、動かせる方向の数を切断の数から読み取る。
+
+\section{演習と解答}\label{c4:ex}
+\begin{exercise}[二つの旗の同時分布]
+例\ref{c4:tangent}で $F=F_P,\ G=F_{2P}$ とする。$X,Y$ の同時分布と $\mathbb E[XY]$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$F^2$ の生成元は $a+c=0$ を満たさず、$G^2$ の生成元は $c=0$ を満たさない。
+従って $X=2$ なら $Y=0$、$Y=2$ なら $X=0$。各事象の確率は $1/3$ である。
+両方が $1$ 以上の確率も $1/3$ なので、$(2,0),(0,2),(1,1)$ に等しい質量が載り、
+$\mathbb E[XY]=1/3$ となる。
+\end{proof}
+
+\begin{exercise}[二つの因子]
+37.a1 の $p=5$ での点数は $8$ である。$j=2$ で、\eqref{c4:weight} と
+\eqref{c4:trace} の積を計算せよ。主区間の重なりによる係数まで含めるとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$a_5=-2$ より $A(25)=a_5^2-2\cdot5=-6$。
+従って重みと相関の積は $(\log5/5)(-6/5)=-6\log5/25$。
+切り詰めを外した第一の相関項で、この素数を含めるときの寄与は
+$12(\log5)(L-2\log5)_+/(25L^2)$ である。
+\end{proof}
+
+\begin{exercise}[二つの区間の重なり]
+$y>0$ とする。$K(y)$ を $L,d,P$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+各区間の内部の組は長さ $(L-y)_+$。区間をまたぐ組は、左の $I_1$ から右の $I_0$ に移るものだけで、中心間の距離が移動後に $|d-y|$ となる。よって
+\[
+ K(y)=\frac{(1+P^{-2})(L-y)_++P^{-1}(L-|d-y|)_+}{L^2}.
+\]
+二つ目の項では左端だけに $1/P$ が付く（主原稿 Example 2.15、19頁）。
+\end{proof}
+
+\begin{exercise}[分布を選ぶ順序]
+二つの配置と二つの候補の分布があり、得点表の行を分布、列を配置として
+$\left(\begin{smallmatrix}2&0\\0&2\end{smallmatrix}\right)$ を得たとする。各配置で得点 $2$ を達成できることから、固定した分布で二配置を等確率に平均した値が $2$ 以上といえるか。
+\end{exercise}
+\begin{proof}[解答]
+どの行の平均も $1$ である。列ごとに最大値を取れば $2$ だが、二列とも $2$ 以上になる行はない。主原稿 Theorem 2.8 が配置を選ぶ前に分布を固定する理由である。
+\end{proof}
+\chapter{消滅から独立な方向へ}\label{ch:5}
+中心で最初の二つの係数が消えたとする。独立な点を二つ得たいとき、一つの点を二倍しても役に立たない。
+そもそも点を見つける前に、方向が二つあることを何で測ればよいのだろうか。
+
+主原稿の Part II は Part I と独立に進む。
+$a=\ran$ とおく。$a=0$ なら空の組を取ればよい。以下 $a>0$ とする。
+主原稿の第8～12章で、$a$ はまず切断に課した条件の費用に現れ、
+次に実内積空間の次元を決め、最後に直交する平行移動の軸の本数になる。
+本章ではこれらを結ぶ定理を引用し、その間の計算を追う。軸から $E(\Q)$ の点を得るのは次章の仕事である。
+
+\section{消滅条件を長い区間に広げる}\label{c5:wave}
+第3章では、一つの素数での点数を交点数に読み替えた。
+いくつもの素数を同じ切断空間で扱うとき、各素数の情報はどこに残るだろうか。
+主原稿が用いる制限の族では、良い素数 $p$ で対数周波数 $x$ を $\log p$ だけ進むとき、
+位相 $\gamma$ に右から単位四元数 $h_p$ を掛ける。その実部は
+\[
+  2\sqrt p\,\Re h_p=p+1-\#E(\F_p).
+\]
+$h_p$ 自体は局所での評価に依存してよい。ここでは主原稿 p.506 と同文献表の
+[36, Theorem 9.1, p.873] に従い、こうした族の存在を使う。
+
+\paragraph{四つの成分}
+四元数全体 $\mathbb H$ を基底 $u_1=1,\ u_2=i,\ u_3=j,\ u_4=ij$ によって
+$\R^4$ と読む。$i^2=j^2=-1,\ ji=-ij$ である。
+共役 $\bar q$ は実部を保ち残り三成分の符号を反転する。
+$\langle q,h\rangle=\Re(q\bar h)$ は通常の実内積、$|q|^2=q\bar q$ である。
+位相群 $G$ は非 CM のとき単位四元数全体、複素乗法があるときは
+複素単位円 $\mathbb T$ の正規化群 $\mathbb T\cup\mathbb T j$ である。
+
+$z=(x,\gamma)\in\R\times G$ とし、$d\kappa=dx\,d\gamma$ の第2因子は
+$G$ 上の Haar 確率測度、すなわち群の平行移動で変わらない全質量 $1$ の測度とする。
+\key{profile} $P(z)$ はどの場所にどれだけ厚く消滅を課すかを決める。
+有界、非負、下半連続で台がコンパクトなものを考える。
+主原稿 Definition 8.5（p.509）の三つの量を並べよう。
+\begin{equation}\label{c5:three}
+ \mu=\int P\,d\kappa,\qquad
+ \nu=\int e^xP\,d\kappa,\qquad
+ q(P)=\int e^{x/2}\gamma P\,d\kappa .
+\end{equation}
+順に mass、comass、\key{mixed degree} と呼ぶ。
+最後の積分だけは $\gamma$ の向きを残す。例えば $P$ が $\gamma$ に依存しなければ、
+$\gamma$ と $-\gamma$ の寄与が打ち消し合い $q(P)=0$ となる。
+
+\paragraph{向きを指定して厚さを決める}\label{c5:wave-term}
+$q\in\mathbb H$ を先に決め、長さ $L\ge1$ の有界開区間 $I$ を取る。
+主原稿 Definition 8.6 の \key{wave} は
+\begin{equation}\label{c5:wavedef}
+ e^{x/2}P(x,\gamma)=\frac{b+4\langle\gamma,q\rangle}{L}\,\mathbf1_I(x),
+ \qquad b\ge 8|q|.
+\end{equation}
+分子は $b-4|q|$ 以上である。係数 $4$ はどこから来るか。
+$\gamma$ を実列ベクトルと見て
+\[
+ \int_G \gamma\,d\gamma=0,\qquad
+ \int_G \gamma\gamma^{\mathsf T}d\gamma=\tfrac14 I_4
+\]
+を示そう。両方の群とも $\pm u_j$ を含む。
+固定した $\gamma$ にこれら八つを左から掛けて平均すると、一次では符号が消える。
+二次では $u_j\gamma$ が正規直交基底なので、四つの直交射影の和が単位行列になる。
+この平均を取ってから積分しても左不変性により元の積分と等しい。
+したがって式\eqref{c5:three}の第3式は
+\[
+ q(P)=\frac{|I|}{L}\left(b\int_G\gamma\,d\gamma
+      +4\int_G\gamma\gamma^{\mathsf T}d\gamma\,q\right)=q.
+\]
+
+\paragraph{中心での位数が入る箇所}
+幅 $w$ は切断空間の正規化した rank で、実数値を取る。
+条件 $P$ を課して残る核を $K_w(P)$、算術次数を $d$ とする。
+主原稿 Definition 8.8 とその直後（p.510）によると、$w>\mu$ では
+$|K_w(P)|=w-\mu$ である。これを $t_0$ とおく。
+核の費用 $-d(K_w(P))$ から $t_0\nu$ を差し引くと、残りの energy は
+\begin{equation}\label{c5:energy}
+ 0\le \underbrace{-d(K_w(P))-t_0\nu}_{\mathcal E(P,t_0)}
+          -a|q|^2\le C_E\,b^2/L .
+\end{equation}
+ここは主原稿 Theorem 8.21(i)（p.513）が [36, Theorem 11.4, p.968] から引く
+評価を、一つの wave に適用した。除外する素数の有限集合は固定している。
+
+$q=1,\ b=8$ を試そう。$L$ を大きくし、毎回 $w=\mu+1$ と選べば
+$\mathcal E$ は $a$ と $a+64C_E/L$ の間に挟まれる。
+どの $L$ でも残る rank は $1$ である。それでも次数の方には $a$ が見える。
+
+\section{二変数を結ぶといくつ失うか}\label{c5:volume}
+今度は二つの変数にまたがる条件を置き、残る rank だけから同じ量を取り出す。
+二つの変数を頂点 $1,2$、条件を有向辺 $1\to2$ で表す。
+両方の変数を同時に評価して消滅を課すのが主原稿 Definition 8.9（p.510）の
+\key{diagonal condition} である。辺を逆向きに読むと $\mu$ と $\nu$ が入れ替わり、
+$q$ が $\bar q$ になる。各頂点で入ってくる条件の mass を引いた
+\key{effective widths} は
+\[
+ k_1=w_1-\nu,\qquad k_2=w_2-\mu .
+\]
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small,x=1cm,y=1cm]
+\node[draw=tealbook,fill=mist,circle,minimum size=11mm] (a) at (0,0) {$1$};
+\node[draw=tealbook,fill=mist,circle,minimum size=11mm] (b) at (6.7,0) {$2$};
+\draw[->,tealbook,very thick] (a) to[bend left=15] node[above] {$P,\quad q$} (b);
+\draw[->,slate,dashed] (b) to[bend left=15] node[below] {$\check P,\quad\bar q$} (a);
+\node[below=2mm of a] {$w_1-\nu$};
+\node[below=2mm of b] {$w_2-\mu$};
+\end{tikzpicture}
+\captionof{figure}{一つの条件を二方向から読む。破線は同じ条件の逆向きの表示。各頂点の下に、行列 $D$ の対角成分を $a$ 倍した有効幅を記した。}
+\end{minipage}\end{center}
+
+\paragraph{極限を取る前の調整}\label{c5:centered}
+$k_1,k_2$ を固定する。式\eqref{c5:wavedef}で $I=(v,v+L)$ とすれば
+\[
+ \nu=\frac{b}{L}\int_v^{v+L}e^{x/2}\,dx
+    =\frac{2b}{L}e^{v/2}(e^{L/2}-1).
+\]
+$L$ を伸ばしながら、例えば $v=-2L$ と選ぶと、$b/\sqrt L$ も $\nu$ も $0$ に近づく。
+一方で $\mu$ は $b>0$ なら発散する。そこで $w_2$ も増やし、必ず $w_2=k_2+\mu$ とする。
+この操作で共通の核の正規化 rank を極限に移したものが
+\key{centered volume} $V(D)$ である（主原稿 Definitions 8.10--8.13, p.511）。
+混合次数と有効幅を並べる規約は
+\[
+ D=\begin{pmatrix} k_1/a&\bar q\\q&k_2/a\end{pmatrix}.
+\]
+辺 $1\to2$ の $q$ は第2行第1列に入る。
+
+\paragraph{どの係数を取るか}
+固定の追加条件などがない場合（zero background）で $D\ge0$ のとき、
+主原稿 Theorem 8.21(iii), 式 (8.5)（p.514）は、$n$ 変数について
+\[
+ V(D)=[z_1\cdots z_n]\det(I+\diag(z_1,\ldots,z_n)D)^a
+\]
+を与える。角括弧は可換な実変数の積の係数を取る記号である。
+行列式は四元数列ベクトルへの作用を実行列で表し、その行列式の絶対値の正の四乗根を
+単位行列の近くで取る。二変数では $d_i=k_i/a$ と書くと、$a$ 乗の内側は
+\[
+ 1+d_1z_1+d_2z_2+(d_1d_2-|q|^2)z_1z_2 .
+\]
+実際、左上の $1+d_1z_1$ で左下を消去すると、右下には
+$1+d_2z_2-z_1z_2q\bar q/(1+d_1z_1)$ が残る。対角の二つは実数なので、
+その積を取れば表示式を得る。
+
+$a$ 個の因子から $z_1z_2$ を取り出そう。一つの因子から両方を取る選び方は $a$ 通り、
+別々の因子から一つずつ取る選び方は $a(a-1)$ 通りである。よって
+\begin{equation}\label{c5:loss}
+ V(D)=a(d_1d_2-|q|^2)+a(a-1)d_1d_2=k_1k_2-a|q|^2 .
+\end{equation}
+同じ有効幅で二変数を結ばない場合の積から、式\eqref{c5:energy}で見た
+$a|q|^2$ がちょうど失われた。例えば $a=2,\ k_1=k_2=4,\ q=1$ なら
+$D$ の固有値は $1,3$ で、$V(D)=16-2=14$。
+ここで数えたのは極限での rank である。有限段階での次元とは区別しよう。
+
+\section{どの部分空間を残すか}\label{c5:model}
+方向を変えて測るとき、一回目と二回目で観察する部分空間が違えば、
+二つの数を一つのベクトルの成分と見なせるとは限らない。
+そこで、ある部分空間にどれだけ収まっているかも計算に入れる。
+
+\begin{example}[本巻の二次元模型]
+二次元の実ベクトル空間 $Y$ と、その中の直線 $C$ を固定する。
+部分空間 $X\subseteq Y$ を一つ選び、実数 $t$ に対して
+\[
+ f_X(t)=t\dim X-2\dim\bigl(X/(X\cap C)\bigr)
+\]
+を得点とする。第2項で数えるのは $X\to Y/C$ の像の次元である。
+直線 $X$ が $C$ とどんなに小さい角で交わっても、異なる直線なら像は一次元である。
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+候補 & $\dim X$ & $\dim(X/(X\cap C))$ & $f_X(t)$\\
+\midrule
+$0$ & $0$ & $0$ & $0$\\
+$C$ & $1$ & $0$ & $t$\\
+$C$ 以外の直線 & $1$ & $1$ & $t-2$\\
+$Y$ & $2$ & $1$ & $2t-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$t-2$ は常に $t$ より小さい。残る三本の直線のうち、最も高いものをたどると
+\begin{equation}\label{c5:envelope}
+ W_0(t)=\max(0,t,2t-2)=
+ \begin{cases}
+ 0&t\le0,\\
+ t&0\le t\le2,\\
+ 2t-2&t\ge2 .
+ \end{cases}
+\end{equation}
+$t=0$ では $0,C$ が、$t=2$ では $C,Y$ が同点になる。
+\end{example}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.7cm,y=.68cm,>=Stealth,font=\small]
+\draw[->,slate](-1.6,0)--(4.1,0)node[right]{$t$};
+\draw[->,slate](0,-1.65)--(0,5.8)node[above]{$W_0(t)$};
+\draw[densely dashed,slate](-1.4,-1.4)--(3.65,3.65)node[right]{$t$};
+\draw[densely dashed,slate](.25,-1.5)--(2,2);
+\draw[densely dotted,coral](.5,-1.5)--(3.65,1.65)node[right]{$t-2$};
+\draw[dashed,rulegray](2,0)--(2,2)--(0,2);
+\draw[tealbook,line width=1.7pt](-1.4,0)--(0,0)--(2,2)--(3.65,5.3)node[right]{$2t-2$};
+\foreach \x in {0,2}{\fill[coral](\x,\x)circle(2.2pt);}
+\node[below left,yshift=-2pt] at (0,0) {$0$};
+\node[below right] at (2,0) {$2$};
+\node[left] at (0,2) {$2$};
+\node[tealbook] at (-.86,.8) {$\dim X=0$};
+\node[tealbook] at (.94,2.55) {$\dim X=1$};
+\node[tealbook] at (2.13,4.75) {$\dim X=2$};
+\end{tikzpicture}
+\captionof{figure}{式\eqref{c5:envelope}の得点の最大値を太線で描いた。横軸は一次元当たりの得点 $t$、縦軸は総得点。折れ点を除くと太線の傾きが最適な次元を与える。}
+\end{minipage}\end{center}
+
+\section{切断の条件を緩める}\label{c5:pressure}
+主原稿 Definition 8.2（p.508）の \key{cut} は、算術的な束の一般ファイバーの部分対象である。
+束の部分対象から来るときは rational と呼び、商に捩れが残らないよう飽和した代表の次数を与える。
+それ以外の次数は $-\infty$ とする。ここでの rational は $E$ の有理点についての主張ではない。
+
+係数の束に cut $Y$ と、目標の cut $C_i$、重み $b_i\ge0$ を有限個取る。
+主原稿 Definition 8.40, 式 (8.21)（p.529）の \key{pressure} は
+\begin{equation}\label{c5:W}
+ W(Y,t)=\max_{X\subseteq Y}
+ \left\{d_R(X)+t|X|-\sum_i b_i|X:C_i|\right\},
+ \qquad |X:C_i|=|X|-|X\cap C_i| .
+\end{equation}
+$|X|$ は rank、$d_R=d/R(z)$ は周波数 $R(z)=e^x$ で割った次数である（p.524）。
+模型では $d_R$ を省き、目標を一つ、重みを $2$ とした。
+第4巻第5章の pressure では tensor powers の各因子にわたる合計次数を
+固定した部分、すなわち sector を選んだ。ここで選ぶのは同じ $Y$ の内部の cut である。
+
+\begin{prop}[最大値から rank を読む]\label{c5:slope}
+式\eqref{c5:W}で目標と重みを固定し、$t$ で最大値を与える cut を $X$ とする。
+任意の $h>0$ について
+\[
+ \frac{W(Y,t)-W(Y,t-h)}{h}\le |X|\le
+ \frac{W(Y,t+h)-W(Y,t)}{h}.
+\]
+従って微分可能な点で、どの最適な cut も同じ rank をもつ。
+\end{prop}
+\begin{proof}
+$t+h$ で同じ $X$ を使った得点は $W(Y,t)+h|X|$ であり、最大値以下である。
+$t-h$ でも同じ比較をして整理する。最大値の存在は主原稿 p.529 で使われる結果による。
+\end{proof}
+
+\paragraph{罰点はどこから出るか}
+中央の空間 $T$ に条件 $M$ を置き、係数空間 $B$ に目標 $C$ を置く。
+有限次元の模型で $T\otimes X$（$X\subseteq B$）から
+$(T/M)\otimes(B/C)$ への写像の像は $(T/M)\otimes\im(X\to B/C)$ である。
+従って $\dim(T/M)=\ell$ なら、像を零にするための条件数は
+$\ell\dim(X/(X\cap C))$。これが一つの罰点の形である。
+主原稿 Theorem 8.21(iv), 式 (8.7)（pp.514--515）では中央と各葉の間に wave の和を置き、
+互いに素な区間部分に対応する mask と係数の目標を使う。
+中央の各 mask と係数の目標は中立な束の中で次数が零となるように選ぶ。
+係数側に固定した同じ性質の条件と、各葉の核に共通に含まれる有限次数の cut について、
+通常の次数 $d$ と中央の幅 $w$ を使った式\eqref{c5:W}型の上限が同時条件を満たす部分の rank に等しくなる。
+この等式は原典から借りる。一般に複数の条件数を足してよいとは限らない。
+
+\section{同じ対象を異なる方向で測る}\label{c5:variation}
+二変数の計算を微分の言葉で見直そう。今ある変数に有効幅 $t$ の変数を一つ付け加え、
+四元数の列 $v$ で結ぶ。主原稿 Definition 8.14 と Theorem 8.21(ii), 式 (8.3)
+（pp.512--514）によると、新しい頂点に追加の背景条件を課さないとき、
+\[
+ \lim_{t\to\infty}
+ \left[tV(D)-V\begin{pmatrix}D&v\\v^*&t/a\end{pmatrix}\right]
+ =
+ \lim_{h\downarrow0}\frac{V(D)-V(D-hvv^*)}{h}.
+\]
+左辺は結合で失う rank、右辺は $vv^*$ 方向の左微分である。
+$D=(d),\ d>0$ で背景が零なら、$t$ が十分大きいと拡大行列は半正定値になる。
+式\eqref{c5:loss}から左辺は $tad-(adt-a|v|^2)=a|v|^2$。
+一方 $V((d))=ad$ だから、右辺も $a|v|^2$ である。
+
+\paragraph{各方向で別の最大値を取る危険}
+仮に二つの観測対象があり、二方向の測定値の組が $(3,0)$ と $(0,3)$ だったとしよう。
+各方向の最大値は $3$ だが、和が $6$ になる対象はない。
+また、命題\ref{c5:slope}から読めるのは rank までで、どの cut が選ばれたかは分からない。
+そこで目標を $A$ から $B\supseteq A$ に緩める。重み $\ell$ の項に注目すれば、
+同じ $X$ の得点は $\ell(|X\cap B|-|X\cap A|)$ だけ増す。
+中間の目標 $S$ を使うと、増分のうち $S$ に入った量も調べられる。
+
+\paragraph{主原稿の出力}
+主原稿 Theorem 9.6（Variation theorem, pp.559--562）の式 (9.5) の一部を読む。
+原典で構成した系で、各目標を下端から上端まで一つずつ緩める所定の有限経路を取る。
+重みの総和を $L$ とし、$\min(t,L-t)>a|x|^2$ の内部にコンパクトな台をもつ
+滑らかな確率密度で、測定方向 $x$ と $t$ を平均する。
+この節の $x$ は四元数の列である。各段階で、目標の変更 $A\subseteq B$ による
+横方向の pressure の差を $\Delta W$ と書く。
+原典の正則性と可視性の条件のもとで、有限個の中間目標 $S$ と測定方向、誤差 $\tau>0$ を指定すると、
+各段階ごとに $A\subseteq U\subseteq B$ なる縦方向の cut 上の有限台の確率法則を選べて、
+\begin{align*}
+ \left|\ell\,\mathbb E_U(|U|-|A|)-\mathbb E_{x,t}\Delta W\right|&\le\tau,\\
+ \ell\,\mathbb E_U(|U\cap S|-|A|)&\ge\mathbb E_{x,t}\Delta_{A\to S}W-\tau
+\end{align*}
+となる。さらに式 (9.5) の三つ目は、\key{同じ法則}で各方向の次数の増分を
+経路に沿って重み付きで足したものに下界を与える。
+一つの cut がすべての最大値を取る必要はない。
+原典ではこの同時比較を旗の各段階に用い、同じ次数付き部分で算術次数と
+補助曲線上の切断を数えて得る次数を比べる（主原稿 p.616）。
+
+\needspace{7\baselineskip}
+\section{平均行列の階数と各標本の階数}\label{c5:gram}
+\paragraph{どんなベクトルの長さか}
+主原稿第10章では補助曲線 $M:y^2=x^3-x$ を使う。
+楕円曲線の積 $X$ 上のベクトル束を算術的な対象に移す完全な線形関手を
+\key{elliptic family} と呼ぶ。$X$ から楕円曲線への射 $f$ が一つの
+\key{mark}（印）で、原点の因子 $\Theta$ を使って
+$\theta(f)=f^*\OO(\Theta)$ を作る。
+固定した束を $\theta(f)$ でひねり、関手を施した後の次数の増分を正の rank で割る。
+主原稿 Definitions 10.7, 10.9 と Lemma 10.10（pp.621--624）の仮定のもとで、
+この増分は $f$ の半正定値二次形式 $\|f\|^2$ になる。例えば
+\[
+ \langle f,g\rangle=
+ \tfrac12\bigl(\|f+g\|^2-\|f\|^2-\|g\|^2\bigr)
+\]
+が混合項を取り出す。第1章では既知の有理点に対して高さを測った。
+ここでは測るべき数を切断から先に用意している。
+
+\paragraph{次元の上限}
+原典は、条件を何度も積にしたときに現れるこれらの数を、確率的な Gram 行列で記述する。
+事象の確率には、対応する部分の rank の全体に対する割合を使う。
+異なる $m$ 行から実方向 $1$ を一つずつ取り、実対称な Gram 行列を $G_m$ とする。
+主原稿 Proposition 10.76（p.710）によると、用いる階数 $1$ のテスト行列に対して
+複素 Hermite 形式の階数はほとんど確実に $2a$ 以下である。
+$\C^{2a}$ のベクトルの実部と虚部を縦に並べれば、Hermite 内積の実部は
+$\R^{4a}$ の内積となる。従って $\rank G_m\le d_0=4a$ である（p.722）。
+
+\begin{example}[平均すると消える依存関係]
+$u$ を $\R^4$ の標準基底から等確率で一つ選ぶ。$4uu^{\mathsf T}$ の平均は
+$I_4$ だが、一回ごとの rank は $1$ しかない（主原稿 Example 8.1, p.507）。
+$4$ 本の独立なベクトルを一度に得るには、平均行列の正則性だけでは足りない。
+\end{example}
+
+\paragraph{二乗してから平均する}
+$G=G_m$ を一度固定し、独立な等確率の符号 $\epsilon_i=\pm1$ を振ると
+\[
+ \epsilon^{\mathsf T}G\epsilon=\Tr G+2\sum_{i<j}G_{ij}\epsilon_i\epsilon_j .
+\]
+右辺を二乗すると、異なる組から来る積には必ず一度しか現れない符号がある。
+従って符号だけの平均を取れば
+\begin{align*}
+ \mathbb E_\epsilon(\epsilon^{\mathsf T}G\epsilon)^2
+  &=(\Tr G)^2+4\sum_{i<j}G_{ij}^2\\
+  &=(\Tr G)^2+2\Tr(G^2)-2\sum_i G_{ii}^2 .
+\end{align*}
+$\Tr(G^2)$ は固有値の二乗和である。
+例えば固有値の和を固定したとき、すべて等しければ二乗和は最小になり、一つに集中すれば最大になる。
+
+\paragraph{何本の方向が同時に現れるか}
+主原稿 Proposition 10.78（Moment comparison, p.714）は補助曲面 $M^2$ 上の直線束を使って二次モーメントを評価する。
+ここに上の符号平均を用いる。
+$G_m/m$ の正の固有値を並べ、末尾に $0$ を補って $d_0$ 個にした列を
+$\lambda_1,\ldots,\lambda_{d_0}$ とする。
+主原稿 Lemma 10.80（p.725）と p.727 の極限への移行により、$m$ によらない定数 $C$ について
+\begin{equation}\label{c5:spec}
+ \mathbb E\left[
+ \left(\frac{\Tr G_m}{m}-a\right)^2+
+ 2\sum_{j=1}^{d_0}\left(\lambda_j-\frac14\right)^2\right]\le\frac{C}{m}.
+\end{equation}
+ここからの推論は短い。rank が $d_0$ に届かなければ、一項は
+\mbox{$2(0-1/4)^2=1/8$} になる。他の項は非負なので
+\[
+ \tfrac18\Pr\{\rank G_m<d_0\}\le C/m.
+\]
+$m>8C$ なら、rank が $d_0$ となる確率は正である。
+その場合 $d_0$ 本の独立な Gram ベクトルを選べる。選び方は有限通りだから、
+あらかじめ固定したある組が正の確率で基底になる。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.87cm,y=2.8cm,font=\small,>=Stealth]
+\foreach \offset in {0,7}{
+ \begin{scope}[xshift=\offset*.87cm]
+ \draw[->,slate](0,0)--(4.9,0)node[right]{$j$};
+ \draw[->,slate](0,0)--(0,1.2)node[above]{$\lambda_j$};
+ \draw[dashed,coral](0,.25)--(4.5,.25);
+ \node[left] at (0,.25) {$\tfrac14$};
+ \foreach \u in {1,2,3,4}{\node[below] at (\u,0) {$\u$};}
+ \end{scope}}
+\fill[tealbook](.72,0)rectangle(1.28,1);
+\node[above] at (1,1) {$1$};
+\foreach \u in {2,3,4}{\fill[coral](\u,0)circle(1.9pt);}
+\foreach \u in {8,9,10,11}{\fill[tealbook](\u-.28,0)rectangle(\u+.28,.25);}
+\node at (2.35,-.32) {$\sum_j\lambda_j^2=1$};
+\node at (9.35,-.32) {$\sum_j\lambda_j^2=1/4$};
+\end{tikzpicture}
+\captionof{figure}{式\eqref{c5:spec}の見方。$a=1$ で固有値の和が $1$ の二例。赤の破線は平均 $1/4$ で、左では補った零が三つある。原典の確率分布を表す図ではない。}
+\end{minipage}\end{center}
+
+\paragraph{基底の存在から、基底を表す族へ}\label{c5:space}
+行のリストが重なれば、共有する行は同じベクトルを表す必要がある。
+例えば第1、第2行を見たあとで第2、第3行を見るとき、第2行だけを別の標本から取り直せない。
+主原稿 \S10.29（とくに p.724, Figure 8）は短いリストの事象を長いリストの中で
+同時に読めるようにする。さらに \S10.3（p.624）の共通の算術系と
+Theorem 9.6 のデータのもとで、Theorem 10.14（Real multiplicity space, pp.625--626）は
+実次元 $4a$ の内積空間 $V$ と補助曲線上の印を与える。基底の座標はなお標本に依存する。
+原典では、$\langle f,g\rangle$ のような混合項を個々の標本で直接評価できるとは仮定していない。
+ある事象に制限して計算した単位 rank 当たりの次数と、その事象のもとでの長さの二乗の条件付き平均を一致させる。
+
+\needspace{6\baselineskip}
+\section{四つの成分から一本の軸を取る}\label{c5:align}
+座標を結ぶ等長写像は $R_{12}R_{23}=R_{13}$ を満たす。固定した三つの空間なら
+$U_i=R_{1i}$ と置けば $R_{ij}=U_i^{-1}U_j$ となる。
+主原稿では $U_i$ が第 $i$ 因子だけで定まり、次数を扱う系の中で使えることまで必要になる。
+この分解に Theorem 12.6（p.758）を使い、条件付きの次数と傾きを比較する（\S\S12.9--12.11）。
+
+\paragraph{左右の作用}
+主原稿 \S\S12.12--12.13 では、補助曲線から $E$ への移行で得る左作用と、
+位相の平行移動による右作用をそろえる。
+複素乗法の場合は円 $\mathbb T$ に加えて $\mathbb T j$ も使い、右作用を $\C$ から $\mathbb H=\C\oplus\C j$ に延長する。
+これで $V$ を等長に含む有限次元実内積空間 $W$ 上で左右の作用が可換になる。次元を計算しよう。$\mathbb H$ 上の写像
+\[
+ P(z)=\tfrac14(z-izi-jzj-u_4zu_4)=\Re z
+\]
+は基底 $1,i,j,ij$ を順に $1,0,0,0$ へ送る。
+$E_{rs}(z)=u_rP(\bar u_s z)$ は第 $s$ 成分を第 $r$ 成分に移し、残りを消す。
+すべての行列単位が左右の乗法の和から作れるので
+\[
+ \mathbb H\otimes_{\R}\mathbb H^{\mathrm{op}}\longrightarrow
+ \operatorname{End}_{\R}(\mathbb H),\qquad q\otimes h\longmapsto (z\mapsto qzh)
+\]
+は全射であり、両辺が実 $16$ 次元だから同型である。
+右から掛けると合成の順序が逆になるので、右側の因子に反対環を使った。
+
+$W$ 上でも行列単位が作用し、基底単位による左右の乗法が等長だから
+$E_{rs}^*=E_{sr}$ が成り立つ。従って $E_{11},\ldots,E_{44}$ は和が恒等写像となる
+互いに直交する射影で、$E_{r1}$ は第1の像を第 $r$ の像へ等長に移す。ゆえに
+\[
+ \dim_{\R}E_{11}W=\tfrac14\dim_{\R}W
+ \ge\tfrac14\dim_{\R}V=a.
+\]
+ここで正規直交系 $e_1,\ldots,e_a$ を取る。各軸の四本は
+$E_{r1}e_\alpha$（$1\le r\le4$）である（主原稿 pp.790--791）。
+
+\paragraph{同じ軸に沿って評価する}\label{c5:axes}
+全軸をそろえる定理（Simultaneous alignment, 主原稿 Theorem 12.1, p.756）は
+[36, Theorem 9.1] の系と族から、全軸に共通の拡大と極限を用いてこれらの印を $E$ 上で実現する。
+各軸の横方向の四つの印は $u_1,\ldots,u_4$ に対応する。
+縦方向の印に、正の周波数と位相の積からなる群のコンパクト集合内で平行移動を施す。移動を表す元の超極限を $s=e^{x/2}\gamma$ とすると、長さの二乗は $e^x$、
+横方向の第 $r$ の印との実内積は $\Re(s\bar u_r)$ となる。
+四つを並べると $s$ の全成分が読める。さらに同じ軸の反復を許す横方向の積で、
+対称なひねりを施したときの半安定性も保証される。
+こうして Definition 11.15（p.735）の整合条件を満たし、
+Theorem 11.16（pp.735--736）を全軸の制限の族に適用できる。
+各軸の第1の印が $e_\alpha$ である。点の座標はまだ得ていない。
+
+\section{演習と解答}\label{c5:ex}
+\begin{exercise}[位相を反転する]
+式\eqref{c5:wavedef}の $q$ を $-q$ に替えると、$\mu,\nu,q(P)$ はどうなるか。
+もとの profile と足したときの mixed degree も求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\gamma$ について平均すると内積の項は消えるので、$\mu,\nu$ は変化しない。
+$q(P)$ は $-q$ となる。和の mixed degree は $q-q=0$。実際、和の厚さは位相によらない。
+\end{proof}
+\begin{exercise}[半正定値の境界]
+$k_1,k_2>0$ とする。二変数の $D$ が半正定値になる $|q|^2$ の範囲と、
+その範囲での式\eqref{c5:loss}の最小値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+第1の対角成分 $k_1/a>0$ を使って平方完成すれば、
+$k_2/a-a|q|^2/k_1\ge0$ が必要十分である。
+$0\le |q|^2\le k_1k_2/a^2$ の右端で $V(D)$ は最小値 $k_1k_2(1-1/a)$ を取る。
+$a>1$ なら、行列式が零になる境界でもこの係数は正である。
+\end{proof}
+\begin{exercise}[二つの直線を目標にする]
+二次元模型に異なる目標直線 $C_1,C_2$ を置き、重みを順に $2,3$ とする。
+次数を省いた pressure を求め、$t=5/2$ の最適な部分空間を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+$0,C_1,C_2$、その他の直線、全空間の得点は順に
+$0,t-3,t-2,t-5,2t-5$。従って最大値は $\max(0,t-2,2t-5)$ である。
+$t=5/2$ では $C_2$ のみが得点 $1/2$ を与える。重い方の罰点を避けた。
+\end{proof}
+\begin{exercise}[符号の平均]
+$G=\left(\begin{smallmatrix}2&1\\1&3\end{smallmatrix}\right)$ とする。
+$\epsilon^{\mathsf T}G\epsilon$ の二乗平均を直接求め、本文の式で検算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$5+2\epsilon_1\epsilon_2$ は等確率で $7,3$ となるので、二乗平均は $29$。
+$\Tr(G^2)=4+9+2=15$ を使うと $25+2\cdot15-2(4+9)=29$ と一致する。
+\end{proof}
+\begin{exercise}[欠けた次元を数える]
+式\eqref{c5:spec}から $d_0-\rank G_m$ の期待値を上から評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+不足する一次元ごとに $1/8$ ずつ寄与するから、
+$\mathbb E(d_0-\rank G_m)\le 8C/m$。従って $k$ 次元以上足りない確率は
+任意の正整数 $k$ について $8C/(km)$ 以下である。
+\end{proof}
+\chapter{方向から有理点へ}\label{ch:6}
+
+平面に直交する矢印を二本描いても、楕円曲線上の点の座標は読み取れない。
+前章で得た方向には、もう一つ手掛かりがある。方向に沿って平行移動すると、
+切断に課した条件がどう変わるかを追跡できる。そこで順序を逆にしよう。
+ある点での値や微分だけを読んでいると分かるような線形汎関数を一つ見つければ、
+そこから点を特定できるだろうか。
+
+主原稿 p.506 の二段階のうち、ここからが後半である。
+$a=\ran>0$ とする。各方向について一つずつ点を特定し、その座標を調べる。
+最後に $a$ 点を一緒に使って、捩れを除いた独立性を示す。
+
+\section{線形汎関数はどの点を見ているか}\label{c6:jets}
+
+代数閉包 $\overline{\Q}$ 上で、$E$ の次数 $b>0$ の線束 $L$ を考える。
+$P$ の近くで局所変数 $t$ と $L$ の自明化を選び、
+切断を $s=a_0+a_1t+\cdots$ と書く。初めの $k$ 個の係数を取る操作は
+厚み $k$ の点 $k[P]$ への制限である。その双対の像
+\[
+ D_P(k)=\im\bigl(H^0(k[P],L|_{k[P]})^*
+                         \longrightarrow H^0(E,L)^*\bigr)
+\]
+は $s\mapsto a_j$（$0\le j<k$）で張られる。これが主原稿の
+\key{dual jets}（Definition 13.1, p.793）である。
+係数の読み方は局所変数に依存するが、$D_P(k)$ は依存しない。
+
+\begin{prop}\label{c6:unique}
+$P\ne Q$、$k,\ell>0$、$k+\ell<b$ なら $D_P(k)\cap D_Q(\ell)=0$。
+特に $2k<b$ のとき、$D_P(k)$ に属す非零の汎関数は $P$ を一意に定める。
+\end{prop}
+\begin{proof}
+$L(-k[P]-\ell[Q])$ の次数は正である。種数 $1$ では標準束が自明なので、
+Serre 双対性によりその $H^1$ は負の次数の線束の $H^0$ の双対となり、消える。
+従って制限写像
+\[
+ H^0(E,L)\longrightarrow H^0(k[P],L|_{k[P]})
+                      \oplus H^0(\ell[Q],L|_{\ell[Q]})
+\]
+は全射である。両点で係数を独立に指定できるから、双対写像は単射で、
+二つの直和因子の像は零でしか交わらない。
+\end{proof}
+
+\begin{example}[次数が一つ足りない場合]
+$b=2$、$L=\OO_E([P]+[Q])$ とする。$h^0(L)=2$、
+$h^0(L(-[P]))=h^0(L(-[Q]))=1$ であり、
+$[P]+[Q]$ を零因子とする切断が二つの核をともに張る。
+従って $D_P(1)=D_Q(1)$。同じ $x$ 座標をもつ二点を、$x$ の値だけで
+区別できないことに似ている。ここでは $1+1=b$ である。
+\end{example}
+
+\paragraph{切断を掛ける操作を双対に移す}
+線束 $M$ の非零切断 $\sigma$ の零因子を $D$ とする。
+切断の乗法とその双対を書き並べると
+\[
+ \begin{aligned}
+ H^0(E,L\otimes M^{-1}) &\xrightarrow{\ \cdot\sigma\ } H^0(E,L),\\
+ H^0(E,L)^* &\xrightarrow{\ S_\sigma\ } H^0(E,L\otimes M^{-1})^* .
+ \end{aligned}
+\]
+主原稿は下の操作を \key{shortening} と呼ぶ（Definition 15.2, p.873）。
+上の像は $H^0(E,L(-D))$ なので、下の核には $D$ 上の値だけを読む汎関数が集まる。
+例えば局所的に $\sigma=t^2$ なら、
+$t^j$ の係数を取る汎関数 $\lambda_j$ に対し
+\[
+ (S_\sigma\lambda_j)(s)=\lambda_j(t^2s)=
+ \begin{cases}0&j=0,1,\\ \lambda_{j-2}(s)&j\ge2.\end{cases}
+\]
+ここに点を見つける手順が現れる。作用の核を見つけ、その核がどの零点の
+dual jets に含まれるかを調べればよい。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.55cm,y=1cm,>=Stealth,font=\small]
+\fill[sand](-.4,.9)rectangle(1.4,1.64);
+\foreach \j in {0,...,5}{
+ \node (a\j) at (\j,1.25){$\lambda_{\j}$};
+ \node (b\j) at (\j,-.42){$\lambda_{\j}$};}
+\foreach \i/\j in {2/0,3/1,4/2,5/3}
+ \draw[tealbook,thick,->](a\i)--(b\j);
+\draw[coral,->](a0)--(-.36,.65)node[below left=-1pt]{$0$};
+\draw[coral,->](a1)--(.64,.65)node[below left=-1pt]{$0$};
+\node[coral,above]at(.5,1.65){$\ker S_{t^2}$ に入る};
+\node[slate,anchor=west]at(5.5,1.25){作用前};
+\node[slate,anchor=west]at(5.5,-.42){作用後};
+\draw[slate,->](-.3,-.92)--(5.35,-.92)node[right]{次数 $j$};
+\end{tikzpicture}
+\captionof{figure}{局所展開の模型。横に係数の次数を取った。$S_{t^2}$ は次数を二つ下げ、初めの二つの汎関数を消す。右端より先も列は続く。}
+\end{minipage}\end{center}
+
+\section{点を取り出すための三つの仮定}\label{c6:inputs}
+
+原典で方向を表す \key{mark} は、二次形式を評価するための補助変数である。
+点の Weierstrass 座標はまだ与えられていない。
+各軸 $i$ について、補助変数の有理係数一次式 $A_i$ が平行移動を指定し、
+その評価を Euclid 空間のベクトル $\mu_i$ と書く。
+動かす方の変数（\key{marker}）は $K=D^2$ の尺度で $Z=[D]z$ と表す。
+$[D]$ は楕円曲線の $D$ 倍写像である。
+jet を課し、最終的に座標を求める対象は $z$ 自身である。
+
+幅 $w$ の束 $\mathcal L[w(Z-A_i)^2]$ を考える。幅は、通常の曲線の計算で
+次数 $wK$ を $K$ で割ったものに当たる。$J_P(r)$ を厚み $r$ の
+\key{point packet} と書く。通常の計算では先ほどの $D_P(rK)$ である。
+$K$ は現れる次数が整数になるように取る。
+混合した変数を含む系では、二つの shortening の共通核で定義する
+（主原稿 Definition 15.3, p.874）。なぜ二つでよいかは章末で確かめる。
+
+二つの部分対象 $U,V$ について、$|U|>0$ のとき
+\[
+ \operatorname{gap}(U,V)=\frac{|U/(U\cap V)|}{|U|}
+\]
+と置く。これが \key{relative gap}（主原稿 Definition 14.1, p.828）。
+一般ファイバーでは階数、局所還元では長さを $|\cdot|$ に用いる。
+$U$ のどれだけが $V$ からはみ出すかを測るので、引数の順が重要である。
+局所還元の区間の長さを指定する量を duration と呼び、値 $T$ の区間では
+階数 $w$ の束の還元の長さは $Tw$ となる。
+
+\paragraph{主原稿 pp.872--873 の仮定の要約}\label{c6:hyp}
+以下の (1) は全軸に共通し、(2), (3) は各軸で課す。
+\begin{enumerate}
+\item \key{混合二次形式の同時評価。}
+marker 部分が正定値の有理対称形式 $Q$ について、束 $\mathcal L[Q]$ と切断の乗法が
+Proposition I.9.14 の条件を満たす。双対の規約では束は半安定で、傾きは
+$-\min_Z Q(Z,\mu)$。同じ軸を何度使っても同じ $\mu_i$ で評価する。
+乗法ごとに変わるのは marker 部分だけである。共通の交差項・補助項を変えるときは
+通常の乗数を保ち、有限図式全体を移してから cut を取る。局所計算をする場所では
+乗数のノルムに余裕を加えない。
+\item \key{一つ目の素数での回帰。}
+$\eps=10^{-300}$。良い素数 $p_i$、率 $R_i>0$、有理幅 $W_i>0$ に対し、
+幅 $W_i$ の束に正の階数、傾き $\ge-\eps R_iW_i$ の部分束がある。
+$p_i$ で duration $R_iW_i$ まで還元すると、原点の
+$J_O(\eps W_i)$ の還元への relative gap は $\eps$ 以下となる。
+\item \key{二つ目の素数での一様比較。}
+十分大きい整数 $n$ を固定すると、ある $0<\rho<10^{-4}$ があり、
+十分大きいすべての素数 $q$ で、幅 $n,qn$ の許容される任意の部分束対に
+Theorem 14.3 の比較が成り立つ。対象は二つの座標の線形系の両方、
+$q$ での duration は $\rho\log q$。部分束対は $q$ の選択後に決められる。
+\end{enumerate}
+
+\begin{theorem}[主原稿 Theorem 15.1, Extraction of points, p.873 の要約]\label{c6:extract}
+$a>0$ とする。上の三仮定の下、各 $R_i$ が $E$ に応じて十分大きく、
+\begin{equation}\label{c6:gram}
+ G=\bigl(\langle\mu_i,\mu_j\rangle\bigr)_{i,j=1}^a
+      \succeq 200a\,\diag(R_1,\ldots,R_a)
+\end{equation}
+ならば、$E(\Q)$ には捩れを除いて独立な $a$ 個の点がある。
+\end{theorem}
+
+$\succeq$ は左辺から右辺を引くと半正定値になるという意味である。
+この $G$ は方向の Gram 行列であり、求めようとする有理点の高さの行列を
+計算する必要はない。以下では原典の証明から、点の存在、有理性、
+独立性を順に導く仕組みを取り出す。算術的な束の構成と評価は引用する。
+
+\section{二つの素数と三つの幅}\label{c6:local}
+
+一軸を固定し、添字 $i$ を省く。仮定 (2) の回帰は階数が正でさえあればよい。
+一方、仮定 (3) を使うには部分束が母体の一定割合を占める必要がある。
+主原稿 Definition 14.2, p.828 の \key{admissible} とは、整数幅 $w$ で
+\[
+ \text{階数の割合}\ge10^{-41},\qquad
+ \text{傾き}\ge-10^{-40}Rw
+\]
+であり、さらに $p$ で duration $10^{-13}Rw$ まで還元すると、
+$J_O(10^{-8}w)$ の還元への relative gap が $10^{-27}$ 以下になることをいう。
+
+\paragraph{正の階数から一定割合へ}
+主原稿 \S\S15.3--15.4 は、原点での jet の次数に応じて $p$ で格子を変更する。
+変更後の Harder--Narasimhan の傾きを $-Ru$ と書き、階数を重みに
+$u/w$ の累積分布を $F_w$ とする。$\beta=10^{-40}$ と置く。
+仮定 (2) の回帰と対角線での比較を使って得る二つの評価は、十分大きい幅で
+\[
+ F_w(t)\le t+12\delta,\qquad
+ \int_0^1F_w(t)\,dt\ge\tfrac12-\eta/w
+ \quad(0\le t\le1)
+\]
+である（主原稿 Lemma 15.10 の証明、pp.879--880。
+$\delta=10^{-130}$、$\eta=\eps\min(1,W)$）。
+
+ここからは面積を比べるだけでよい。仮に $F_w(\beta)<\beta/2$ なら、単調性より
+区間 $[\beta/2,\beta]$ 全体で $F_w(t)<\beta/2$。よって
+\[
+ \frac{\beta^2}{8}=\int_{\beta/2}^{\beta}(t-\beta/2)\,dt
+ \le\int_0^1(t+12\delta-F_w(t))\,dt\le12\delta+\eta/w .
+\]
+右端は大きな $w$ で左端より小さい。従って $u\le\beta w$ の部分は
+階数の割合が $\beta/2$ 以上である。これを元の格子で取り直した $T_w$ は
+十分大きい整数幅で許容される。ここで主原稿の式 (15.3) も用いた。
+
+\paragraph{二変数を一変数へ}
+座標 $x$ と $y$ はそれぞれ次数 $2,3$ の写像
+$\pi=(\pi_0:\pi_1):E\to\PP^1$ の比 $\pi_1/\pi_0$ として表せる。
+この二つの \key{Weierstrass pencils} の一方を選ぶ。
+幅 $n,qn$ の曲線変数を $z_1,z_2$、そこでの $\pi$ の値を $U,H$ とする。
+主原稿の式 (14.1), p.829 に出る切断は
+\[
+ [U,H^q]^{0.03nK},\qquad [U,H^q]=U_0H_1^q-U_1H_0^q .
+\]
+仮定 (3) は、$T_n\otimes T_{qn}$ の還元から、この切断による
+shortening の核への relative gap を $0.02$ 以下に抑える。
+$U_0H_0\ne0$ なら括弧の中を $U_0H_0^q$ で割ると
+$(H_1/H_0)^q-U_1/U_0$ となる。そこで二変数を一致させれば、
+一つの座標が Frobenius で固定される条件を得る。
+
+ただし二つの幅は異なる。主原稿 Lemma 15.11, p.880 は、第三の幅
+$N<m(N)\le2N$ に非零の cut $B_N$ を用意する。
+どの十分大きい整数幅 $w$ を固定しても、十分先の $B_N$ と $T_w$ は
+厚み $e_w=\lfloor10^{-5}w\rfloor$ で対角線に沿って整合する。すなわち
+$T_w\otimes B_N$ が対角線を $e_wK$ 重に取った shortening の核に入る
+（\key{alignment along the diagonal}, Definition 15.4, p.874）。
+$n$ を固定し、次に $q$ を選び、それから $N$ を大きくすれば、
+$w=n,qn$ の両方で同じ $B_N$ が使える。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ box/.style={draw=tealbook,fill=mist,rounded corners=2pt,minimum width=27mm,minimum height=8mm}]
+\node[box] (x) at (0,0) {$T_n\quad z_1$};
+\node[box] (y) at (8.4,0) {$T_{qn}\quad z_2$};
+\node[box,fill=sand,draw=coral] (z) at (4.2,-2.1) {$B_N\quad z$};
+\draw[tealbook,thick,<-] (x)--node[above]{$[U,H^q]=0$}node[below]{素数 $q$ で比較}(y);
+\draw[slate,thick] (x)--node[below left]{対角線 $e_n$}(z);
+\draw[slate,thick] (y)--node[below right]{対角線 $e_{qn}$}(z);
+\draw[coral,->,thick](z)--++(0,-.95)node[below]{$\Phi_q(\pi(z))=0$};
+\end{tikzpicture}
+\captionof{figure}{三つの幅を結ぶ比較。点の上で $z_1=z=z_2$ と置くと、上辺の式から下の式を得る。jet については式\eqref{c6:phi}の冪と核の長さが必要になる。}
+\end{minipage}\end{center}
+
+\paragraph{主原稿 Lemma 15.12, p.881 の入力}
+\begin{equation}\label{c6:phi}
+ \Phi_q(V)=V_0V_1^q-V_1V_0^q,\qquad
+ \Phi_q(\pi(z))^{0.05nK}
+\end{equation}
+とする。右の切断による shortening は、$q$ で duration $\rho\log q$ まで
+還元した $B_N$ の長さの少なくとも $0.98$ を消す。
+これは二つの $\pi$ それぞれについて成り立つ。さらに marker だけの
+shortening を繰り返した非零の像も、幅が $m(N)/2$ 以上なら、
+飽和させて還元すると同じ評価を満たす。飽和とは、商に捩れが残らないように
+同じ一般ファイバーを持つ部分束を取る操作である。
+この最後の一様性が、次の反復で必要になる。
+
+\section{多くの合同条件から一つの代数的な点へ}\label{c6:support}
+
+素数ごとに還元の核が大きくても、標数零で核があるとは限らない。
+例えば $\Z$ 上の $q$ 倍写像は還元すると零写像だが、もとは単射である。
+原典では多数の素数を一つの切断にまとめ、単射であり続けると傾きが
+上がり過ぎることを示す。
+
+\paragraph{小さな係数の同次式を作る}
+十分大きい素数の有限集合 $\mathcal P\ne\varnothing$ と整数 $b\ge2$ に対し
+\[
+ S_0=\sum_{q\in\mathcal P}\frac{\log q}{q},\qquad
+ H=b\prod_{q\in\mathcal P}q,\qquad r_q=H/(bq)
+\]
+と置く。主原稿 Lemma 15.13, p.882 は、次数 $H$ の非零の整数係数二変数同次式
+$F$ を次のように取る。
+\begin{equation}\label{c6:small}
+ F\in(\Phi_q^{r_q},q^{r_q})\quad(q\in\mathcal P),\qquad
+ \log\max_j|F_j|\le 2HS_0/b^2 .
+\end{equation}
+$F_j$ は係数である。実際、$q^{r_q}$ を法として $\Phi_q^{r_q}$ の倍数になる条件は
+$(q+1)r_q$ 個の係数を拘束する。最高次係数が単元なので乗法は単射で、
+乗法前後の同次式の係数の個数の差がこれに等しい。従って全条件を満たす格子の
+指数の対数は高々
+\[
+ \sum_q (q+1)r_q^2\log q\le 2H^2S_0/b^2 .
+\]
+一辺 $\exp(2HS_0/b^2)$ の閉立方体を原点から正方向へ取る。
+係数は $H+1$ 個あるので、整数点の数は指数を超える。
+同じ剰余類に入った二点の差が求める $F$ である。
+
+\paragraph{単射であり続けると何が起こるか}
+$b=\lceil4n/\rho\rceil$ と固定し、次数 $2$ の方の $\pi$ で
+$F(\pi(z))^{K/(2H)}$ による shortening を繰り返す。一回で幅が $1$ 減る。
+$m=m(N)$、$\ell=\lfloor m/2\rfloor$ とし、初めの $\ell$ 回がすべて
+一般ファイバーで単射と仮定する。主原稿の式 (15.11)--(15.12), pp.883--884
+で得る評価を足し合わせると
+\[
+ m(R+\|\mu\|^2)+\ell(C_E+S_0/b^2)
+ \ \ge\ 0.98\rho\sum_{q\in\mathcal P}
+               \left\lfloor\frac{\ell}{bnq}\right\rfloor\log q .
+\]
+左辺は傾きの増加の上限に、式\eqref{c6:small}による費用を加えたもの。
+右辺では $bnq$ 回を一組とし、各組で還元の核が長さの $0.98$ 以上を占める
+ことを使う。実際、合同条件を展開したとき $\Phi_q$ と $q$ の指数の和は
+各項で少なくとも $r_qbnqK/(2H)=nK/2$。$q^{\lceil\rho K\rceil}$ を法として残る
+項には、式\eqref{c6:phi}を使えるだけの $\Phi_q$ が含まれる。
+
+$\mathcal P$ を固定したまま任意に大きい $N$ でこの単射性が成り立てば、
+$\ell$ で割り極限を取って
+\[
+ 2(R+\|\mu\|^2)+C_E
+ \ge \left(\frac{0.98\rho}{bn}-\frac1{b^2}\right)S_0
+ \ge \frac{2.92}{b^2}S_0 .
+\]
+最後の係数は $0.98\cdot4-1$ から来た。左辺は $\mathcal P$ に依存しない。
+素数の逆数和は発散するから、初めから右辺が左辺を超える有限集合を選べる。
+従って、その集合について十分大きい $N$ で非零の核が現れる。
+
+\paragraph{非零の核から点を特定する}
+$F(\pi(z))$ の零因子の次数は $2H$。各零点の重複度を $2H$ で割ると、
+総和 $1$ の厚みになる。最初に単射性を失った段階の核は、これらの零点の
+packet の直和に含まれ、なお $T_n$ と整合する。
+主原稿 Lemma 15.5（Point test, p.875）を使うと、非零の射影を持つ零点
+$P_*$ に対し $T_n\subseteq J_{P_*}(2e_n)$ を得る。
+ここでは $e_n\ge1$ と両方の幅が $10e_n$ より大きいことを使う。
+$4e_n<n$ だから、命題\ref{c6:unique}に対応する直和性と $T_n\ne0$ により、
+この点は一意である。逆向きには整合の厚みを $2e_n$ に増やす（主原稿 p.876）。$n,m(N)>20e_n$ なので、$T_n$ を第一の cut として同じ判定を使えば
+\[
+ T_n\subseteq J_{P_*}(2e_n),\qquad
+ B_N\subseteq J_{P_*}(4e_n)\quad(N\text{ が十分大きい})
+\]
+となる（主原稿 Lemma 15.14, pp.883--884）。
+こうして素数の集合を変えても動かない $P_*\in E(\overline{\Q})$ を得る。
+
+\section{二つの座標をそれぞれ有理数に絞る}\label{c6:rational}
+
+$P_*=O$ なら既に有理点である。それ以外のとき、$P_*$ の $x$ 座標または
+$y$ 座標を $\alpha$ とし、$F=\Q(\alpha)$、$d=[F:\Q]$ と置く。
+例えば $y^2=x^3-x$ 上の $(2,\sqrt6)$ は、$x$ 座標だけ調べると
+次数 $1$ だが $y$ 座標は次数 $2$ である。二つの線形系を同じ点で試す理由が
+ここにある。
+
+\paragraph{核の長さを局所次数で読む}
+主原稿 Lemma 15.15（Rationality, pp.884--885）の議論を追う。
+十分大きい素数 $q$ に対し、$q$ の上の場所 $v$ を一つ取る。
+有限個の例外を除けば $q$ は $F$ で不分岐で、$\bar\alpha$ が剰余体を生成する。
+実際、$1,\alpha,\ldots,\alpha^{d-1}$ から整数基底への変換行列とその逆は、
+有限個の素数以外でともに整係数となる。従って
+\[
+ \bar\alpha^q=\bar\alpha
+ \quad\Longleftrightarrow\quad \bar\alpha\in\F_q
+ \quad\Longleftrightarrow\quad [F_v:\Q_q]=1 .
+\]
+次数が $1$ より大きい場所では、$\Phi_q(\pi(z))$ の値は $P_*$ で単元となる。
+jet で見ても、定数項が単元なら高次項は冪零なので、有限等比級数で逆元を作れる。
+ここでは $q$ ごとに $N$ を大きくし、shortening 後の幅も $4e_n$ を超えるように取る。従って前後とも jet へ全射で、その双対上の写像は単射である。このため式\eqref{c6:phi}の shortening は、この場所で $P_*$ の packet 上に核を持たない。
+
+ここで主原稿が Proposition I.9.14 と Corollary I.5.55 を使う。
+前者で通常の jet についての核の計算を移し、後者で $v$ の上にある
+部分（sector）の長さの割合を $[F_v:\Q_q]/d$ と読む。
+点などを定義するためにさらに体を拡大しても、$v$ 上の割合の和は変わらない。
+$q$ に応じて $N$ を十分大きく選び、$B_N$ の還元上の核を測れば
+\begin{equation}\label{c6:degree}
+ 0.98\ \le\
+ \frac{\text{核の長さ}}{\text{還元した } B_N\text{ の長さ}}
+ \ \le\ \frac{\#\{v\mid q:[F_v:\Q_q]=1\}}{d}.
+\end{equation}
+右端には $N$ がない。ゆえに十分大きい\key{すべての} $q$ で、
+次数 $1$ の場所が少なくとも $0.98d$ 個ある。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=2cm,y=1cm,font=\small,>=Stealth]
+\fill[mist](0,0)rectangle(2,.74);
+\fill[sand](2,0)rectangle(5,.74);
+\draw[slate](0,0)rectangle(5,.74) (1,0)--(1,.74) (2,0)--(2,.74);
+\node at(.5,.37){$1/5$};\node at(1.5,.37){$1/5$};\node at(3.5,.37){$3/5$};
+\node[tealbook] at(1,1.06){次数 $1$ の二か所};
+\node[coral] at(3.5,1.06){次数 $3$ で核は零};
+\draw[slate,->](0,-.27)--(5.3,-.27);
+\foreach \i/\v in {0/0,2/0.4,5/1}{\node[below]at(\i,-.27){$\v$};}
+\draw[coral,dashed,thick](4.9,-.34)--(4.9,1.37)node[above]{$0.98$};
+\end{tikzpicture}
+\captionof{figure}{式\eqref{c6:degree}の模型。横軸は還元の全長を $1$ とした割合。次数 $5$ の体で局所次数が $1,1,3$ に分かれると、核の割合は最大でも $0.4$ である。}
+\end{minipage}\end{center}
+
+\paragraph{なぜ一つの場所だけでは足りないか}
+$d\ge2$ なら $0.98d>1$。場所の個数は整数なので、
+十分大きい各 $q$ に対してノルム $q$ の相異なる素イデアルを二つ、
+$U_q,V_q$ と取れる。この仮定が矛盾することを示す。
+
+まず、ノルム $\mathrm N(I)\le X$ の非零整イデアルは $O_F(X)$ 個である。
+整数基底を固定し、各座標が $0$ から $\lfloor\mathrm N(I)^{1/d}\rfloor$
+までの整数点を考える。その個数は $|\OO_F/I|$ を超える。
+同じ剰余類の二点の差 $u$ は $I$ の非零元で、各共役の絶対値が
+$O_F(\mathrm N(I)^{1/d})$ だから
+\[
+ \mathrm N((u)I^{-1})=\frac{|\mathrm N_{F/\Q}(u)|}{\mathrm N(I)}=O_F(1).
+\]
+従って整イデアル $(u)I^{-1}$ の候補は有限個である。実際、指数 $j$ の
+イデアルは $j\OO_F$ を含む。$u$ 自体は各座標が絶対値 $X^{1/d}$ 以下なので
+$O_F(X)$ 通りで、両者から $I$ を復元できる。
+
+一方、除外した素数の積を $M$ とする。各 $q\le X$、$q\nmid M$ と、
+$1\le t\le X/q$、$t\equiv1\bmod M$ を満たす整数 $t$ に対し
+\[
+                  V_q\prod_{p\mid t}U_p^{\ord_p(t)}
+\]
+を作る。ノルムは $qt\le X$ で、唯一の $V$ 型因子から $q$ が、残りから
+$t$ が分かる。ここで使うのはイデアルの一意分解である。
+$t$ は少なくとも $X/(2Mq)$ 個あるので、総数は
+\[
+ \frac{X}{2M}\sum_{\substack{q\le X\\q\nmid M}}\frac1q
+\]
+以上となる。$X$ で割ると発散し、上の評価に反する。
+よって $d=1$。これを $x,y$ の両方に適用し、$P_*\in E(\Q)$ を得る。
+
+\section{整数関係があれば傾きはどう変わるか}\label{c6:independent}
+
+ここまでの構成を各軸で行って点 $P_1,\ldots,P_a$ を得た。
+同じ点が二度現れる場合や、一つの点が捩れである場合もまとめて除こう。
+捩れとなる非自明な整数結合があれば、その位数を掛けることで
+\[
+            \sum_i v_i P_i=O,\qquad v\in\Z^a\setminus\{0\}
+\]
+となる。そこで $T=\sum_i v_i\mu_i$、$V_R=\sum_iR_iv_i^2>0$ と置けば
+式\eqref{c6:gram}から $\|T\|^2=v^{\mathsf t}Gv\ge200aV_R$。
+この関係を使って、逆に $\|T\|^2$ を上から抑える。
+
+\paragraph{関係式を切断に反映させる}
+各軸で $B_{i,N_i}\subseteq J_{P_i}(d_i)$、$d_i=4e_{n_i}$ とし、
+幅 $m_i=m_i(N_i)$ を大きくする。
+主原稿の式 (15.13)--(15.14), p.886 で使う形式は
+\[
+ Q=\sum_i m_i(Z_i-A_i)^2,\qquad S=h\Bigl(\sum_i v_i Z_i\Bigr)^2 .
+\]
+$h>\sum d_i$、$m_i>5d_i$、$Q-3S$ の marker 部分が正定値なら、
+原典の構成により一般ファイバーで単射の整写像
+\begin{equation}\label{c6:map}
+ B=\bigotimes_i B_{i,N_i}\longrightarrow \mathcal L[Q+S](C_Eh)
+\end{equation}
+がある。和写像 $s(z)=\sum_i v_i z_i$ は $(P_i)_i$ を $O$ に送るので、
+$O$ で消える局所関数を引き戻せば、各 $P_i$ の局所変数の生成する
+イデアルに入る。その $hK$ 乗の単項式は、どれかの変数について
+次数が $d_iK$ 以上となり、jet の積上で消える。
+この消滅から切断の双対を持ち上げる。分母を抑えて整写像を得る部分は
+主原稿 Lemma 15.16（Factorization with bounded cost, p.887）
+と p.888 冒頭の議論を引用する。特に $C_E$ は $v$ に依存しない。
+
+\paragraph{平方完成を実行する}
+$L\to\infty$ とし、$v$ を固定して
+\[
+ N_i=\lceil L/R_i\rceil,\quad N_i<m_i\le2N_i,\quad
+ h=\lfloor L/(4V_R)\rfloor,\quad u=\sum_i v_i^2/m_i
+\]
+と取る。$u\le V_R/L$ なので $hu\le1/4$。
+Cauchy--Schwarz により $3h\|\sum_i v_i Z_i\|^2\le3hu\sum_i m_i\|Z_i\|^2$
+であり、必要な正定値性が分かる。
+
+$A_i$ を $\mu_i$ で評価し、$Y=\sum_i v_i(Z_i-\mu_i)$ を一旦固定する。
+同じ不等式で $Q\ge\|Y\|^2/u$、しかも
+$Z_i-\mu_i=v_iY/(m_i u)$ とすれば等号になる。従って
+\begin{align*}
+ \min_Z(Q+S)
+ &=\min_Y\left(\frac{\|Y\|^2}{u}+h\|Y+T\|^2\right)\\
+ &=\min_Y\left\{\frac{1+hu}{u}
+    \left\|Y+\frac{hu}{1+hu}T\right\|^2+
+    \frac{h}{1+hu}\|T\|^2\right\}\\
+ &=\frac{h}{1+hu}\|T\|^2\ \ge\ \frac45 h\|T\|^2 .
+\end{align*}
+
+主原稿 Lemma 15.11 の各傾きの下界 $-R_i(\beta m_i+0.01)$ を加え、
+式\eqref{c6:map}と仮定 (1) の半安定性で同じ傾きを上から抑えると
+\[
+ -2a\beta L-O(1)\le\operatorname{slope}(B)
+               \le-\tfrac45 h\|T\|^2+C_Eh .
+\]
+$h$ で割り $L/h\to4V_R$ を使えば
+$\|T\|^2\le10a\beta V_R+5C_E/4$。
+関係式を $k$ 倍して同じ議論を繰り返す。$\|T\|^2,V_R$ はともに
+$k^2$ 倍されるが、$C_E$ は一定である。$k^2$ で割って $k\to\infty$ とすると
+\[
+        200aV_R\le\|T\|^2\le10a\beta V_R,\qquad \beta=10^{-40}.
+\]
+これは不可能である。各軸で別々に見つけた点が、こうして一度の比較で
+捩れを除いて独立になる。
+
+\Needspace{7\baselineskip}
+\section{ちょうど必要な本数を確保する}\label{c6:finish}
+
+主原稿 p.888 に戻り、定理\ref{c6:extract}の入力がどこで揃うかを確認する。
+
+\begin{enumerate}
+\item Theorem 13.6（Simultaneous translation, pp.796--797）は
+$a=\ran$ 個の軸のそれぞれに四つの印を持つ族を与える。
+各軸の第一の印が表す実方向 $e_i$ は正規直交し、同じ軸の複製には同じ
+ベクトルを使う。これらの族の積についての半安定性と評価則に
+Proposition I.9.14 を適用し、双対で符号を反転して仮定 (1) を得る。
+接頭辞 I は主原稿の文献 [36] を指す。同論文 p.892 の式 (9.20) にある
+$C-B^{\mathsf t}A^{-1}B$ は、正定値な marker ブロック $A$ の変数について
+平方完成し、混合項 $2Z^{\mathsf t}B\mu$ を消した残りである。
+\item Theorem 14.3（Recurrence and uniform comparison, pp.828--829）
+の前半で厚みの比を $\eps$ にする。
+全軸共通の $p,W,R$ で、$R\to\infty$ に沿って正の階数の部分束を取れる。
+傾きの下界が $-o(RW)$、原点の packet への還元の gap が $o(1)$
+なので、有限本の軸で同時に仮定 (2) を満たせる。
+\item 同定理の後半は、$R$ が十分大きければ仮定 (3) を与える。
+ここで $q$ は回帰を得た $p$ と異なる素数である。
+\end{enumerate}
+
+平行移動の整数倍を、Taylor 係数と区別して $b_i$ と書く
+（主原稿 p.888 の $c_i$）。$\mu_i=b_i e_i$ で $R_i=R$ だから
+\[
+ G_{ij}=b_ib_j\langle e_i,e_j\rangle,\qquad
+ G=\diag(b_1^2,\ldots,b_a^2),\qquad
+ \min_i\frac{b_i^2}{R}\longrightarrow\infty .
+\]
+実際、回帰の列で $|b_i|\ge R$ と取れる。従って上の三条件と同時に
+$\min_i b_i^2/R\ge200a$ も満たせる。これが式\eqref{c6:gram}である。
+
+\notice{主原稿 Theorem 1.3 への帰結}{
+$a>0$ では上記の引用から独立な $a$ 点を得て、$\ran\le\ralg$ が従う。
+最初の $m$ 個の Taylor 係数が消えれば $m\le a$ だから、そのうち任意の
+$m$ 点を取れる。$a=0$ では $L(E,1)\ne0$ であり、仮定を満たすのは
+$m=0$ のみで、空の列で足りる。}
+
+\Needspace{8\baselineskip}
+\section{演習と解答}\label{c6:ex}
+
+\begin{exercise}[二本の切断で一点を選ぶ]
+次数 $b$ の線束 $L$ で $5k<b$ とする。
+$M=\OO_E(3k[O])$ の二切断の共通零因子がちょうど $k[P]$ であるとき、
+二つの shortening の共通核が $D_P(k)$ に等しいことを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$M'=M(-k[P])$、$L'=L(-k[P])$ と置く。共通零因子を外した二切断は
+$M'$ を生成するので
+\[
+ 0\to L'\otimes(M')^{-2}\to
+    (L'\otimes(M')^{-1})^{\oplus2}\to L'\to0
+\]
+が完全となる。左端の次数は $b-k-4k>0$ で $H^1$ が消える。
+従って二つの乗法の像の和が $H^0(E,L')$ で、その零化空間が
+$D_P(k)$ である。これが主原稿 Lemma 15.5 の通常の線束での計算である。
+\end{proof}
+
+\begin{exercise}[一方向の近さ]
+次元 $100$ の空間 $V$ に直線 $U$ が含まれる。
+$\operatorname{gap}(U,V)$ と $\operatorname{gap}(V,U)$ を求め、
+回帰の結果に階数の割合の下界が要る理由を説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+$U\cap V=U$ より順に $0$ と $99/100$。
+一つ目の値を $0$ に保ったまま $\dim V$ を増やせば、$\dim U/\dim V$ は
+いくらでも小さくなる。従って回帰で小さい gap を得た後にも、
+比較に必要な階数の割合を別に確保する必要がある。
+\end{proof}
+
+\begin{exercise}[射影直線での検査]
+標数 $q$ で $\Phi_q(V)$ の射影零点をすべて求め、重複度を調べよ。
+\end{exercise}
+\begin{proof}[解答]
+$V_0=1$ では $t^q-t$ となる。$\F_q$ の全元が根で、導関数は $-1$。
+$V_1=1$ では $u-u^q$ の $u=0$ が無限遠点で、ここでも単根である。
+よって零点は $\PP^1(\F_q)$ の $q+1$ 点で、すべて単純である。
+\end{proof}
+
+\begin{exercise}[固定した誤差を消す]
+$a=2$、$R_1=R_2=R$、$\mu_1=25\sqrt R\,e_1$、
+$\mu_2=20\sqrt R\,e_2$ とする。$e_1,e_2$ は正規直交系とする。
+式\eqref{c6:gram}を確かめ、仮の関係 $2P_1-P_2=O$ に対する
+$\|T\|^2/V_R$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$G=R\diag(625,400)\succeq400R I_2$ である。
+$V_R=5R$、$\|T\|^2=(4\cdot625+400)R=2900R$ なので比は $580$。
+三仮定と十分大きい率の下で、その関係を $k$ 倍して傾きの上界を使えば
+$580\le20\beta+5C_E/(4k^2V_R)$。$k\to\infty$ で矛盾する。
+この数値例は行列条件と関係式の比較だけを試す模型である。
+\end{proof}
+\chapter{二つの不等式とその先}\label{ch:7}
+\noindent 序章の二曲線を思い出そう。$2$ で還元すると同じ五点が見えた。第1章では一方に無限位数の点を見つけ、第2章では二曲線の解析的階数を計算した。これらの情報を互いに読み替えるために必要な二方向の含意を、ここで一つの式にまとめる。
+
+\section{最初の非零係数はどこにあるか}\label{c7:rank}
+$E$ を $\Q$ 上の楕円曲線とする。冒頭の問いは次の通りだった。
+\[
+ L(E,s)=\sum_{j\ge0}c_j(s-1)^j,\qquad
+ \ran=\min\{j:c_j\ne0\},\qquad
+ \ralg\stackrel{?}{=}\ran.
+\]
+$P_m$ を「捩れを除いて独立な有理点が $m$ 個取れる」、$Z_m$ を「$0\le j<m$ で全て $c_j=0$」とする。$P_m$ と $Z_m$ はそれぞれ $m\le\ralg$、$m\le\ran$ と同値である。
+
+\begin{center}
+\begingroup\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{@{}llll@{}}\toprule
+主原稿 p.2 & 含意 & 選ぶ整数 & 結論\\\midrule
+\hyperref[c4:finish]{Theorem 1.2} & $P_m\Rightarrow Z_m$ & $m=\ralg$ & $\ralg\le\ran$\\
+\hyperref[c6:finish]{Theorem 1.3} & $Z_m\Rightarrow P_m$ & $m=\ran$ & $\ran\le\ralg$\\\bottomrule
+\end{tabular}\endgroup
+\end{center}
+
+\begin{theorem}[主原稿 Theorem 1.1, p.1]\label{thm:rank}
+全ての楕円曲線 $E/\Q$ に対し $\rank E(\Q)=\ord_{s=1}L(E,s)$。
+\end{theorem}
+\begin{proof}[二つの定理からの導出]
+自由部分の基底を持ち上げれば $P_{\ralg}$ が成立する。Vanishing from points から $Z_{\ralg}$ を得る。他方、位数の定義から $Z_{\ran}$ が成立する。Points from vanishing から $P_{\ran}$ を得る。表の右端の二不等式を合わせればよい。
+\end{proof}
+
+\paragraph{端点で何を使ったか}
+$m=0$ では $P_0$ は空の組を選ぶこと、$Z_0$ は空の添字集合に関する条件である。どちらも成立し、これだけでは階数は決まらない。例えば $c_0\ne0$ のとき $Z_1$ が偽なので、Theorem 1.2 の対偶から $P_1$ が偽と分かり $\ralg=0$ になる。逆に $E(\Q)$ が有限なら $P_1$ が偽であり、Theorem 1.3 の対偶が $c_0\ne0$ を与える。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.48cm,y=1cm,font=\small]
+\foreach \i in {0,1,2,3,4}{
+\node[slate]at(\i,1){$c_{\i}$};
+\foreach \r in {0,1,2}{
+\ifnum\i<\r\fill[tealbook!13] (\i-.42,-\r-.36)rectangle(\i+.42,-\r+.36);
+\node[tealbook]at(\i,-\r){$0$};\else
+\ifnum\i=\r\fill[sand](\i-.42,-\r-.36)rectangle(\i+.42,-\r+.36);
+\node[coral]at(\i,-\r){$\ne0$};\else
+\node[slate]at(\i,-\r){$\ast$};\fi\fi}}
+\foreach \r/\name in {0/11.a2,1/37.a1,2/389.a1}{
+\node[left]at(-.7,-\r){\name};
+\node[right]at(4.7,-\r){$\ralg=\r$};}
+\end{tikzpicture}
+\captionof{figure}{横に Taylor 係数の添字を取った。各行の橙色の位置が階数を表す。$\ast$ は階数だけでは指定しない欄。389.a1 の階数は LMFDB 掲載値を使用した。}
+\end{minipage}\end{center}
+
+\paragraph{計算による挟み撃ち}
+独立な $j$ 点を見つけ、同時に $\Lambda^{(j)}(E,1)\ne0$ を示せたら
+\[
+ j\le\ralg=\ran\le j .
+\]
+この判定では、微分値が小さいときにそれを零と断定する必要がない。第1章の Gram 行列式は正であること、第2章の微分値は零を含まない区間に入ることを確認すればよい。$j=0$ のとき行列式を $1$ とする。
+
+例えば $E_{37}$ では命題\ref{p:37}で左の条件、式\eqref{eq:mellin}に続く計算で右の条件を $j=1$ について得た。$E_{11}$ には $j=0$ が使える。既に一方の不等式だけで両例を挟めたのに、全曲線でこの方法がいつか成功すると言うには逆向きも必要になる。主原稿 Corollary 16.9（pp.892--893）では、点の組と計算精度をともに増やす。基底の組には、行列式が正で、同じ次数の微分が非零になるという保証がある。どの組もいずれ任意の精度で試すようにすれば、その組で停止できる。独立な組から基底に進むには、さらに有限指数の問題が残る。
+
+\section{最初の実験に戻る}\label{c7:history}
+Birch と Swinnerton-Dyer の1965年の原論文 [4] には、1958年秋に素数の上限 $P$ を変えながら点数の積を計算した経緯が記されている。p.79 の $N_p$ は点数、$g$ は無限位数の独立な生成元の数に当たる。積 $f(P)$ には目立つ振動があり、定数の決定が難しかったことが同頁から p.80 にかけて説明されている。
+
+\paragraph{記号の翻訳}
+[4, p.82, (2.1)--(2.3)] の $N_p-p-1$ は良い素数で $-a_p$ である。原論文の曲線を $\Gamma$ と書くと、そこで扱うゼータ関数には
+\[
+ \zeta_\Gamma(s)=\frac{\zeta(s)\zeta(s-1)}{L_\Gamma(s)}
+\]
+という分解がある。第2章で求めた $Z(C,u)$ の分子と分母を、$u=p^{-s}$ として素数ごとに掛ければこの形が分かる。まず絶対収束する十分右の領域で考えよう。有限個の因子の規約には注意を要し、ここでは中心で正則かつ非零な因子の違いだけを許す。
+
+\notice{原誌の指数について}{[4, p.79, (A)] の原誌画像では $\zeta_\Gamma$ に関する指数は $g-1$ と印刷されている。一方、p.82 の (2.2) を使えば、$\zeta(s)$ は $1$ で単純極、$\zeta(0)=-1/2$、$L_\Gamma$ が位数 $g$ の零点を持つとき $\ord_{s=1}\zeta_\Gamma=-1-g$ となる。$g>0$ で食い違うため、符号の誤植の可能性がある。本巻では原誌の表記を区別し、階数等式は Wiles [58, p.2] の $L$ 関数による定式化を使う。}
+
+\paragraph{部分積と階数等式}
+主原稿 p.2 は、序章の部分積の漸近式から階数等式と $L(E,s)$ に対するリーマン予想が従う結果を紹介している。逆向きについて同頁で紹介される結果には例外集合がある。ここでは別の方法で重みを付け、素数冪の和から階数を読み取る。
+
+\section{重み付き点数の二次項}\label{c7:sum}
+全ての素数で第2章の $A(p^j)$ を使い、$T>0$ に対して
+\begin{align}
+ S_E(T)&=-\sum_{p^j<e^T}\frac{A(p^j)\log p}{p^j}(T-j\log p),\label{eq:sum}\\
+ B_E&=\log\frac{2\pi}{\sqrt{N_E}}+\gamma_{\rm Euler}\notag
+\end{align}
+と置く。和は $p$ が素数、$j$ が正整数の組を走る。$\gamma_{\rm Euler}$ は Euler 定数である。境界 $p^j=e^T$ を含めても重みは零となる。各 $T$ に対する和は有限である。
+
+\begin{corollary}[主原稿 Corollary 16.1, p.889]
+$T\to\infty$ で
+\[
+ S_E(T)=\frac{\ralg}{2}T^2+B_E T+O_E(1).
+\]
+\end{corollary}
+\begin{proof}[解析的な公式と階数等式からの導出]
+文献 [36, Corollary 1.4, p.3] を引用する。$E/\Q$ の正規化した跡 $b(p^j)$ を使うと、係数 $p^{-j/2}b(p^j)$ の三角形の重み付き和は、式\eqref{eq:sum}と同じ負号と $\log p$ を付けて $\ran T^2/2+B_E T+O_E(1)$ となる。良い素数で $b(p^j)=2\cos(j\theta_p)$、悪い素数で $b(p^j)=(a_p/\sqrt p)^j$。どちらでも $p^{-j/2}b(p^j)=A(p^j)/p^j$。定理\ref{thm:rank}により $\ran$ を $\ralg$ に置き換える。
+\end{proof}
+
+\paragraph{なぜ二次になるか}
+[36, p.3] にある明示公式の説明を追う。中心で重複度一つにつき、二度積分した式には $T^2/2$ が現れる。中心から離れた零点 $1\pm iu$ の組には、振動する関数を二度積分した
+\[
+ \int_0^T (T-x)\,2\cos(ux)\,dx=\frac{2(1-\cos(uT))}{u^2}
+\]
+が現れる。右辺は $4/u^2$ 以下であり、固定した $u>0$ では成長しない。一方 $u\to0$ とすると $T^2$、すなわち二個分になる。零点が中心線上にあることや全ての対の寄与を合わせた有界性が必要で、この積分計算だけで上の系は出ない。
+
+\paragraph{悪い素数を省くと}
+一つの悪い素数の寄与の絶対値は
+\[
+ T\log p\sum_{j\ge1}p^{-j}=\frac{T\log p}{p-1}
+\]
+以下である。悪い素数は有限個だから、$2/T^2$ 倍すれば総計で $O_E(1/T)$ となる。従って第4章では極限の計算で省けたが、線形項まで比較するなら省いた分を戻す必要がある。
+
+\begin{example}[一つの平方、主原稿 Example 16.2]\label{ex:25}
+$E:y^2=x^3-34^2x$ とし $p=5$ とする。$34^2\equiv1\pmod 5$ なので右辺は $x^3-x$ に還元される。$x=0,1,4$ で零、$x=2,3$ でそれぞれ $1,4$。従って
+\[
+ \#E(\F_5)=3+2+2+1=8,\qquad A(5)=-2 .
+\]
+二根の積が $5$ だから
+\[
+ A(25)=A(5)^2-2\cdot 5=-6,\qquad
+ \#E(\F_{25})=1+25-(-6)=32.
+\]
+よって $25<e^T$ では、$5^2$ 一項の寄与は
+\[
+ \frac{6\log5}{25}(T-2\log5).
+\]
+前の式の $\log5$ は $\log25$ ではない。対数微分で分母の $j$ が消えたことを思い出そう。
+\end{example}
+
+\section{三曲線を同じ尺度で比べる}\label{c7:data}
+二次項だけを見やすくするため、線形項を引いて
+\begin{equation}\label{eq:estimate}
+ R_E(T)=\frac{2}{T^2}\big(S_E(T)-B_E T\big)
+       =\ralg+O_E(T^{-2})
+\end{equation}
+を計算する。原稿の系から出るのは $T$ を大きくしたときの誤差の形である。有限の $T$ で四捨五入すれば必ず階数になるという保証はない。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.77cm,y=1.53cm,font=\small,>=Stealth]
+\foreach \v in {-1,0,1,2}{\draw[rulegray,dashed](1.5,\v)node[left,slate]{$\v$}--(14.2,\v);}
+\draw[slate,->](1.5,-1.39)--(15,-1.39)node[right]{$m$};
+\draw[slate,->](1.5,-1.39)--(1.5,2.42)node[right]{$R_E(m\log 2)$};
+\foreach \m in {2,4,6,8,10,12,14}{\draw[slate](\m,-1.39)--++(0,-.05)node[below]{$\m$};}
+\draw[tealbook,thick]plot[mark=*,mark size=1.35pt]coordinates{(2,-1.14489) (3,-0.59474) (4,-0.35563) (5,-0.21138) (6,-0.15663) (7,-0.12071) (8,-0.08983) (9,-0.07003) (10,-0.05884) (11,-0.04627) (12,-0.03864) (13,-0.03375) (14,-0.02943)}node[right]{11.a2};
+\draw[coral,thick]plot[mark=square*,mark size=1.4pt]coordinates{(2,-0.05061) (3,0.51362) (4,0.67857) (5,0.79799) (6,0.86585) (7,0.88876) (8,0.92052) (9,0.92739) (10,0.94860) (11,0.95340) (12,0.96452) (13,0.96881) (14,0.97426)}node[right]{37.a1};
+\draw[ink,thick]plot[mark=triangle*,mark size=1.9pt]coordinates{(2,1.53684) (3,1.61753) (4,1.78496) (5,1.90957) (6,1.87060) (7,1.94403) (8,1.95553) (9,1.95557) (10,1.96197) (11,1.98356) (12,1.97317) (13,1.97606) (14,1.98548)}node[right]{389.a1};
+\end{tikzpicture}
+\captionof{figure}{本巻の計算。横軸 $m$ で $p^j<2^m$ までを足し、縦軸に式\eqref{eq:estimate}を取った。点の間は見やすさのために結んだ。上の列では $m=5$ から $6$ にかけて値が少し下がる。}
+\end{minipage}\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+上限 $2^m$ &11.a2&37.a1&389.a1\\\midrule
+$16$    &$-0.3556$&$0.6786$&$1.7850$\\
+$256$   &$-0.0898$&$0.9205$&$1.9555$\\
+$4096$  &$-0.0386$&$0.9645$&$1.9732$\\
+$16384$ &$-0.0294$&$0.9743$&$1.9855$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{図の再現方法}
+式\eqref{eq:cubic}の三曲線を使った。悪い素数はそれぞれ $11,37,389$ のみで、$a_p$ は順に $1,-1,1$（各曲線の Local data）。次の手順では $p$ ごとに $p^2$ 個の点を調べる手間を省ける。
+\begin{enumerate}
+\item 良い素数ごとに長さ $p$ の零の表 $D$ を作り、$y=0,\ldots,p-1$ について $D[(y^2+y)\bmod p]$ を一つ増やす。
+\item $a_p=p-\sum_{x=0}^{p-1} D[f(x)\bmod p]$ とする。無限遠点と $p+1$ の $1$ は相殺済みである。
+\item 良い素数では式\eqref{eq:trace}、悪い素数では $a_p^j$ を使う。$p^j<2^m$ の間だけ式\eqref{eq:sum}に足し、最後に式\eqref{eq:estimate}を使う。
+\end{enumerate}
+例えば $m=2$ では $2,3$ の二項だけで、$4$ は重み零である。このとき既に三曲線の差が出ている。導手の違いは $B_E$ を通しても入っている。
+
+\section{係数の位置から値へ}\label{c7:refined}
+Wiles [58, p.2] の Conjecture は、有限個の因子を外した $L$ 関数の最初の非零係数の位置を問う。直後の Remarks 1 は局所因子を補った上でその値を問う。$L(E,s)$ には全ての有限素数の因子を含め、式\eqref{eq:completion}の $\Gamma$ 因子は含めない。$r=\ralg$ とすると、精密版の予想式は
+\begin{equation}\label{eq:refined}
+ \boxed{\displaystyle
+ c_r=\frac{L^{(r)}(E,1)}{r!}\ \stackrel{?}{=}\
+ \frac{\Omega_E\,\operatorname{Reg}_E\,\#\text{Ш}(E/\Q)
+ \prod_{p<\infty}\tau_p(E)}{(\#E(\Q)_{\rm tors})^2}} .
+\end{equation}
+ここで最初の等号は Taylor 展開の定義である。例えば $r=2$ なら $c_2=L''(E,1)/2$ である。
+
+\paragraph{実周期と局所因子}
+$\omega_E$ は大域最小モデルの Néron 微分、$\Omega_E=\int_{E(\R)}|\omega_E|$ とする。実点が二成分あれば両方を含める。$\tau_p(E)$ は Tamagawa 数で、$E(\Q_p)$ の中で非特異点へ還元される部分群の指数である。良い素数では $1$。Taylor 係数 $c_j$ と区別するために文字を替えた。
+
+\paragraph{格子の体積}\label{c7:reg}
+自由商の整数基底を持ち上げた $P_1,\ldots,P_r$ に対し
+\[
+ \operatorname{Reg}_E
+ =\det\big(2\langle P_i,P_j\rangle_{\widehat h}\big)_{ij}.
+\]
+対角成分が $\lim_k 4^{-k}h_x(2^kP)$ になる規約である。格子の基本領域の体積の二乗に当たる。基底変換の行列式は $\pm1$ なので値は変わらない。$r=0$ では空行列式を $1$ とする。独立な組で基底の代用をすると、自由商の中で生成する部分格子の指数の二乗だけ値が変わることがある。
+
+\paragraph{局所で見えない障害}\label{c7:sha}
+Tate--Shafarevich 群は、全ての場所 $v$ を使って
+\[
+ \text{Ш}(E/\Q)=\ker\left(H^1(\Q,E)\longrightarrow
+ \prod_v H^1(\Q_v,E)\right)
+\]
+と書かれる。$H^1$ は Galois コホモロジーであり、ここでは $E$ の主等質空間の同型類を記録する。主等質空間には $E$ が作用し、代数閉包上で一点を選ぶと、その点に各元を作用させる写像で $E$ と同一視できる。局所的にはどの場所でも点を持つものの類が核に残る。群が有限だと分かっても、その位数が式\eqref{eq:refined}で指定された数に等しいかは別の問題である。
+
+\begin{example}[11.a2 で予想式を読む]
+階数 $0$、捩れ位数 $5$、Tamagawa 数の積は $5$ だから
+\[
+ \frac{L(E,1)}{\Omega_E}\stackrel{?}{=}
+ \frac{1\cdot\#\text{Ш}(E/\Q)\cdot 5}{5^2}
+ =\frac{\#\text{Ш}(E/\Q)}{5}.
+\]
+左辺を計算して右辺に期待される位数を推測できる。しかしその推測値を右辺に代入しても、独立な照合にはならない。
+\end{example}
+
+\paragraph{三つの主張の関係}
+主原稿 p.11 の説明では、二つの階数不等式はともに Ш の有限性そのものを使わない。有限性を扱うのは別稿 [34] であり、主原稿 \S16.3 ではそれを追加して Selmer coranks を扱う。一般の $E/\Q$ の先頭係数は主原稿 p.1 で対象外と明記されている。ある素数で Selmer 余階数が $1$ 以下の場合に関する結果（同 p.3）や、大域関数体上での精密版の結論を、そのまま全ての $E/\Q$ に適用することはできない。
+
+\section{演習と解答}
+\begin{exercise}[含意を入れ替えてみる]
+$c_0=c_1=0$ が分かり、独立な二点も見つかった。これだけで階数が $2$ と言えるか。$c_2\ne0$ を追加したときはどうか。
+\end{exercise}
+\begin{proof}[解答]
+最初の二つはともに下界 $2$ を与える。$c_2\ne0$ なら $\ran\le2$ であり、Theorem 1.2 が $\ralg\le2$ を与える。独立な二点による下界と一致する。
+\end{proof}
+
+\begin{exercise}[素数の平方]
+例\ref{ex:25}で $T=\log125$ とする。素数 $5$ の冪だけの寄与を全て加えよ。
+\end{exercise}
+\begin{proof}[解答]
+$5^3$ は重み零。$5$ と $25$ でそれぞれ $(4/5)(\log5)^2$、$(6/25)(\log5)^2$ を得る。和は $(26/25)(\log5)^2$。ここから二次項の係数を読み取ることはできない。素数 $5$ だけなら全ての冪を入れても $|A(5^j)|\le2\cdot5^{j/2}$ より総計は $O(T)$ である。
+\end{proof}
+
+\begin{exercise}[線形項を消す]
+式\eqref{eq:sum}の $S_E(2T)-2S_E(T)$ を使い、導手を陽に含まない階数の極限式を作れ。
+\end{exercise}
+\begin{proof}[解答]
+線形項が消え、二次項は $\ralg(4-2)T^2/2=\ralg T^2$。従って $T^2$ で割った値は $\ralg+O_E(T^{-2})$ である。代わりに素数冪を $e^{2T}$ まで調べる必要がある。
+\end{proof}
+
+\begin{exercise}[先頭係数が動く例]
+良い素数 $p$ の局所因子を外すと $c_r$ は何倍になるか。$E_{37}$ で $p=2$ として確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$r$ 未満の係数はすべて零なので、掛ける多項式 $1-a_pp^{-s}+p^{1-2s}$ の中心での値だけが効く。倍率は $\#E(\F_p)/p$、この例では $5/2$ である。
+\end{proof}
+
+\notice{もう一度、五点から}{表紙の五つの重なりは $a_2=-2$ を与えた。一つの局所因子から始まり、重み付きの和を経て、最後に見えるのは最初の非零係数の位置である。その位置から独立な有理点を取り出すために、第5章で方向を作り、第6章でそれが点を定めると示した。}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は主原稿の印刷頁と番号である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。番号だけの文献参照は主原稿の文献表に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 主原稿 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+
+\section*{点・零点・交点}
+\begin{indexsheet}
+\indexrow{c1:lattice}{Mordell--Weil theorem}{有理点群の有限生成性}{1}
+\indexrow{c1:lattice}{algebraic rank}{自由部分の基底の本数}{1}
+\indexrow{c1:lattice}{independent modulo torsion}{捩れを除いた後で整数関係がないこと}{2, T1.2--1.3}
+\indexrow{c1:height}{canonical height}{倍写像を繰り返して得る二次形式}{7, 892--893}
+\indexrow{c1:gram}{Gram matrix}{内積を並べて独立性を検出する}{4, 893}
+\indexrow{c2:roots}{Frobenius roots}{和 $a_p$、積 $p$ の二根}{889, \S16.1}
+\indexrow{c2:roots}{Hasse's bound}{点数の偏差の上界}{2, \S1.1}
+\indexrow{c2:euler}{Euler factor}{点数の母関数から取り出す因子}{1--2}
+\indexrow{c2:bad}{split multiplicative}{節点の接線が基礎体上で分かれる}{1}
+\indexrow{c2:convergence}{Hasse--Weil $L$-function}{素数全体の情報を積にまとめる}{1}
+\indexrow{c2:center}{functional equation}{中心の両側を結ぶ式}{2, \S1.1}
+\indexrow{c2:ran}{analytic rank}{中心での消滅位数}{1}
+\indexrow{c2:mellin}{newform}{指数級数から中心の微分値を得る}{2, 892}
+\indexrow{c3:serre}{joint restriction map}{二曲線への同時制限}{3, E1.4}
+\indexrow{c3:graph}{diagonal}{二成分が等しい点の集合}{5, E1.5}
+\indexrow{c3:graph}{graph of Frobenius}{$X=F^j Y$ を満たす点の集合}{5, E1.5}
+\indexrow{c3:quotient}{common quotient}{二つの評価の値が一致する商}{6, D1.6}
+\indexrow{c3:lag}{triangular weight}{区間とその平行移動の重なる長さ}{6}
+\end{indexsheet}
+\clearpage
+\section*{有理点から出発する方向と、切断の数え上げ}
+\begin{indexsheet}
+\indexrow{c4:flag}{flag}{消滅次数で入れ子にした部分空間}{7}
+\indexrow{c4:joint}{joint law}{二つの旗の交わりを確率で測る}{13, D2.1}
+\indexrow{c4:velocity}{velocity laws}{平行移動で変わる重みの分布}{15, D2.3}
+\indexrow{c4:layout}{matched slots}{二つの区間で対応する小区間}{15, D2.5}
+\indexrow{c4:layout}{layout}{条件を課す配置}{16, D2.6}
+\indexrow{c4:score}{score}{配置ごとに素数冪の寄与を足す}{16, D2.7}
+\indexrow{c4:prop}{Arithmetic comparison}{高さの変化を二通りで測る}{21--22, P3.1}
+\indexrow{c4:uniform}{Uniform lower bound for the score}{配置に共通の分布を先に選ぶ}{17, T2.8}
+\indexrow{c4:mean}{mean}{切り口と始点の平均}{19, P2.16}
+\indexrow{c4:finish}{Vanishing from points}{点の数を零点の位数で抑える}{2, T1.2}
+\midrule
+\indexrow{c5:wave}{phase}{素数ごとの跡を実部に持つよう正規化した四元数の作用を受ける量}{9, 506}
+\indexrow{c5:wave}{mixed degree}{位相の向きを残す積分}{509, D8.5}
+\indexrow{c5:wave-term}{wave}{混合次数を指定する関数}{509, D8.6}
+\indexrow{c5:volume}{diagonal condition}{二変数を同時に評価する条件}{510, D8.9}
+\indexrow{c5:volume}{effective widths}{条件の分を引いて残った幅}{511, D8.10}
+\indexrow{c5:centered}{Centering the volume}{背景の取り方を調整する}{511, D8.13}
+\indexrow{c5:loss}{Joint volume}{同時に課した条件で残る量}{513--515, T8.21}
+\indexrow{c5:pressure}{cut}{一般ファイバーの部分対象}{508, D8.2}
+\indexrow{c5:W}{Pressure over cuts with prescribed targets}{目標から外れた量に費用を課す最大化}{529, D8.40}
+\end{indexsheet}
+
+\clearpage
+\section*{方向の検出から点の抽出まで}
+\begin{indexsheet}
+\indexrow{c5:variation}{Variation theorem}{変分から得られる二次形式}{559--562, T9.6}
+\indexrow{c5:gram}{mark}{同じ空間から曲線への射}{623, D10.9}
+\indexrow{c5:spec}{Spectral concentration}{固有値の二乗誤差を抑える}{725, L10.80}
+\indexrow{c5:space}{Real multiplicity space}{方向を数える実内積空間}{625, T10.14}
+\indexrow{c5:axes}{Simultaneous alignment}{全軸の評価をそろえる}{756, T12.1}
+\indexrow{c6:jets}{dual jets}{有限個の局所係数を読む汎関数}{793, D13.1}
+\indexrow{c6:inputs}{relative gap}{指定した部分から外れる割合}{828, D14.1}
+\indexrow{c6:local}{Admissibility for comparison}{幅の異なる束を比べる条件}{828, D14.2}
+\indexrow{c6:extract}{Extraction of points}{三仮定と Gram 行列の条件}{873, T15.1}
+\indexrow{c6:support}{shortening}{切断の乗法の双対を使い幅を縮める}{873, D15.2}
+\indexrow{c6:rational}{Rationality}{次数一の場所から座標体を絞る}{884, L15.15}
+\indexrow{c6:independent}{Factorization with bounded cost}{整数関係の効果を傾きで測る準備}{887, L15.16}
+\indexrow{c6:finish}{Simultaneous translation}{一つの系に全ての平行移動を用意する}{796, T13.6}
+\indexrow{c6:finish}{Recurrence and uniform comparison}{回帰と一様比較の仮定を満たす}{828, T14.3}
+\indexrow{c6:finish}{Points from vanishing}{零点の位数を独立な点の数で抑える}{2, T1.3}
+\midrule
+\indexrow{c7:rank}{rank conjecture}{代数的階数と解析的階数の等式}{1, T1.1}
+\indexrow{c7:sum}{A weighted count over finite fields}{点数の和の二次項}{889, C16.1}
+\indexrow{c7:reg}{regulator}{自由商の基底から作る行列式}{1}
+\indexrow{c7:sha}{Tate--Shafarevich group}{全ての局所化で消える類}{1, 11, 890}
+\end{indexsheet}
+
+\chapterfree{原典を読み進めるために}\label{back:source}
+\noindent\key{主原稿}\quad OpenAI, \orig{\textit{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\Q$}}, 19 December 2026, 896 pp.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex}{同版の TeX}と\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/README.md}{著者による案内}を併用するときは、PDF に印刷された番号で照合する。ソース内部のラベルと印刷番号が異なる箇所がある。
+
+\section*{三回に分けて読む}
+\paragraph{一回目は p.5 から p.889 へ}
+pp.1--2 の定理を手元に書き、pp.3--6 の Examples 1.4, 1.5 と Definition 1.6 を読む。交点数から $1+p^j$ を引くと $-A(p^j)$ になること、正規化の $p^j$ が分母にもあることを確認する。p.889 の Corollary 16.1 へ移り、現在の記号だけで Example 16.2 を再計算する。
+
+\paragraph{二回目は p.21 から逆に読む}
+Theorem 1.2 の証明で、平均を取る前に何を固定しているかを確認する。p.17 の Theorem 2.8、pp.15--16 の定義へ戻る。次に pp.21--22 の Proposition 3.1 の二本の評価を紙の左右に書き、pp.498--505 で各評価がどこから来るかを探す。平行移動と高さが結び付く箇所は p.118 から始まる。第3巻 H の jet と I の旗を復習すると、p.7 の二つの旗を具体的に想像しやすい。
+
+\paragraph{三回目は p.506 と p.888 を並べる}
+p.506 で方向を作る段階と点を得る段階に縦線を引く。pp.872--873 の三仮定を p.888 の証明中に書き込む。Theorem 14.3 を使う場面で、どの素数が既に固定されているかを問う。方向の本数を疑問に思ったら pp.9--10、Theorem 8.21、Lemma 10.80、Theorem 12.1 の順にたどる。第4巻の sector と pressure は、最大値から情報を読む計算の比較に使える。
+
+\section*{歴史的な資料}
+\noindent [4] B. J. Birch and H. P. F. Swinnerton-Dyer,
+\href{https://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002181169}{\textit{Notes on elliptic curves. II}}, J. reine angew. Math. 218 (1965), 79--108. 原誌の pp.79--82 を参照。Göttingen の画像番号は 83--86。
+
+\noindent [58] A. Wiles, \href{https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf}{\textit{The Birch and Swinnerton-Dyer Conjecture}}, Clay Mathematics Institute, p.2. Conjecture と Remarks 1 の係数の違いに注意する。
+
+\clearpage
+\section*{関連論文の役割}
+\noindent 以下の番号は主原稿 pp.895--896 のもの。本巻で関連論文の証明をすべて再現してはいない。とくに Part II で I.9.14 のように接頭辞 I が付いた参照は、主原稿の Part I ではなく文献 [36] を指す。
+
+\begin{description}[leftmargin=3.7em,labelsep=.8em,style=multiline,font=\sffamily\bfseries\color{tealbook}]
+\item[{[34]}] \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf}{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}（12月19日）。補間や制限のための道具と、有限性を述べる結果を区別する。主原稿 p.7 と \S16.3 では参照の目的が違う。
+\item[{[35]}] \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{The extended Riemann hypothesis for Dedekind zeta functions}（12月11日）。第4巻の原典。Theorem 1.1 が [36] を経て入る。
+\item[{[36]}] \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}{The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers}（12月19日）。素数冪の重み付き和は p.3 の Corollary 1.4。制限の族と位相は Theorem 9.1、混合二次形式は Proposition 9.14、次数の評価は Theorem 11.4 を見る。
+\item[{[66]}] \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}（12月11日）。主原稿 p.11 によると Theorem 5.8 は [34, 36] の制限の族を支える入力の一つである。
+\item[{[67]}] \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{Simultaneous adelic comparison and arithmetic tensor geometry}（12月14日）。同じく Theorem 1.3 が使われる。
+\end{description}
+
+\noindent 年はいずれも2026年。楕円曲線の基礎は [46] J. H. Silverman, \textit{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009, Chapters III, V, VII, VIII を参照。例の照合には LMFDB の \href{https://www.lmfdb.org/EllipticCurve/Q/11/a/2}{11.a2}、\href{https://www.lmfdb.org/EllipticCurve/Q/37/a/1}{37.a1}、\href{https://www.lmfdb.org/EllipticCurve/Q/389/a/1}{389.a1} の各項目を用いた。
+
+\section*{形式命題と検査の範囲}
+\noindent \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/README.md}{公開元の注意書き}では、モデルによる研究原稿には検証の進み方に差があると説明されている。\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md}{Lean の対象一覧 386} は有理数体上の階数等式、Ш の有限性などを掲げる。楕円曲線の完備 $L$ 関数の零点の実部については、一般の高次対称冪まで形式化したとはしていない。
+
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/BSD.lean#L53-L56}{ComparatorChallenges/BSD.lean} は照合先の命題を定める。そこにある \texttt{sorry} は課題側の空欄である。\href{https://math.mit.edu/~drew/openai-bsd/index.html}{Andrew Sutherland の照合記録}（2026年12月20日更新）は、別の解答側モジュール \texttt{OAI.NumberTheory.BSD.WeakBSD} と、出力された証明を検査した範囲を示している。本巻ではその記録を参照した。検査の再実行、自然言語の原稿全行の検証、本巻の形式検証や独立査読は行っていない。
+
+\par\bigskip\noindent{\color{rulegray}\hrulefill}\par
+{\small\sffamily\color{slate}第5巻　算術テンソル幾何とBSD予想\hfill 2026年12月23日　v01}\par
+\end{document}
