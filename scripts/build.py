@@ -13,7 +13,27 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT / "pdf"
 MANIFEST = PDF / "build.json"
-VOLUMES = ("vol1", "vol2", "vol3", "vol4", "vol5")
+
+
+def volumes():
+    # Keep gaps and accidentally deleted sources visible to the build.
+    numbers = {6}
+    for directory, extension in ((ROOT / "src", "tex"), (PDF, "pdf")):
+        for file in directory.glob("vol*." + extension):
+            match = re.fullmatch(r"vol([1-9][0-9]*)", file.stem)
+            if match:
+                numbers.add(int(match[1]))
+    if MANIFEST.exists():
+        for name in json.loads(MANIFEST.read_text()):
+            if re.fullmatch(r"vol[1-9][0-9]*", name):
+                numbers.add(int(name[3:]))
+    for i, number in enumerate(sorted(numbers), start=1):
+        if i != number:
+            raise SystemExit(f"Missing source: vol{i}")
+    return tuple(f"vol{i}" for i in sorted(numbers))
+
+
+VOLUMES = volumes()
 
 
 def digest(path):
