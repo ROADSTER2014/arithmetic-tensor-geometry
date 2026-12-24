@@ -1,0 +1,1669 @@
+% !TeX program = xelatex
+% 2026-12-24 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第14巻　算術テンソル幾何とスペクトル高さ不等式　v01},pdfsubject={素数ごとの近さをどう足すか},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第14巻\quad 算術テンソル幾何とスペクトル高さ不等式}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\orig}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\tensorref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\adref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{#1}}
+\newcommand{\periodref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{#1}}
+\newcommand{\lrref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf}{#1}}
+\newcommand{\pinkref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{#1}}
+\newcommand{\bealref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{#1}}
+\newcommand{\emwref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{#1}}
+\newcommand{\simref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{#1}}
+\newcommand{\heightref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\broref}[1]{\href{https://arxiv.org/pdf/2612.26449v1}{#1}}
+\newcommand{\genref}[1]{\href{https://arxiv.org/pdf/2612.33466v1}{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,14};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第14巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){スペクトル高さ不等式};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){素数ごとの近さをどう足すか};
+\begin{scope}[shift={(91,153)},x=1mm,y=1mm]
+\foreach \x in {-54,-27,0,27,54}{\draw[white,opacity=.16] (\x,-27)--(\x,37);}
+\foreach \y in {-23,4,31}{\draw[white,opacity=.16](-60,\y)--(60,\y);}
+\fill[tealbook,opacity=.65](-54,-23)--(-27,31)--(27,31)--(54,-23)--(0,31)--cycle;
+\draw[->,>=Stealth,white!65!ink](-61,-23)--(64,-23)node[right]{$z$};
+\draw[->,>=Stealth,white!65!ink](-54,-29)--(-54,44);
+\draw[white,densely dashed,line width=.95pt](-54,-23)--(0,31)--(54,-23);
+\draw[sea,line width=1.6pt](-54,-23)--(-27,31)--(27,31)--(54,-23);
+\foreach \x/\k in {-54/0,-27/1,0/2,27/3,54/4}{\node[below,white]at(\x,-24){$\k$};}
+\foreach \x in {-27,0,27}{\fill[sea](\x,31)circle(1.35mm);}
+\draw[sun,line width=1.4pt,{Stealth}-{Stealth}](-18,14)--(-18,30);
+\node[white,anchor=east]at(-55,31){$1$};
+\node[sea,anchor=south]at(0,34){$I_2(z\log 3)/\log 3$};
+\node[white]at(1,-3){$I_1(z\log 3)/\log 3$};
+\end{scope}
+\node[white,font=\large]at(91,214){$\displaystyle t=3^2\qquad\min\{z,\,1,\,4-z\}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+$9$ は $3$ で二回割れる。$9$ を $p^2$ の $p=3$ での値と見て、$p$ を少し動かす。$(3+h)^2$ の $h$ の係数は $6$ である。こちらは $3$ で一回しか割れない。整数を一つ眺めるところから、値と動き方に別々の付値を与えるところへ進んでみよう。
+
+この二つをどの割合で使えば、数の大きさについて強い結論が得られるだろうか。割合を変えるために正の実数の区間を用意する。区間を広げると、一つの素数に対して同じ入力が二度現れる。同じ条件を二度数えていないか、二つ目の条件で何が増えたかを調べるのが本巻の仕事である。
+
+\section*{本巻の範囲}
+\noindent\key{[H]}\enspace OpenAI, \orig{\textit{Absolute spectral height inequalities on the projective line}}（2026年12月14日版、207頁）。目標は p.1 の Theorem 1.1 である。一般の Theorem 2.1 の両辺を組み立て、二層の場合を導く。
+
+\noindent\key{[P]}\enspace OpenAI, \simref{\textit{Simultaneous adelic comparison and arithmetic tensor geometry}}（同日版、162頁）。幾何的な評価が各素数でどれだけ減るかを同時に測る。[P] の Theorem 1.3 と [H] の不等式をつなぐ技術的な定理は引用する。
+
+\section*{読み方}
+\bookref{8}{第8巻}の高さと\bookref{13}{第13巻}の付値を復習しながら読める。初めは序章、第1章、第3章の二層の式、第7章の積分と進むのもよい。$\log$ は自然対数である。
+
+本巻は生成AIを用いた学習用の解説である。引用した研究原稿の結論と、本巻で示す計算・証明・説明用の模型を区別している。原稿の独立査読や本巻の形式検証は行っていない。
+
+\notice{表紙の図}{$t=9$ に対する一層の評価が白の破線、二層の合計が水色の実線である。橙の矢印の長さは、もう一つ条件を加えたときの増分を表す。}
+
+\chapterfree{一つの素数からすべての素数へ}\label{map}
+\noindent 付値で測る近さは素数ごとに変わる。高さにはすべての素数に共通の点を使う。両者の単位をそろえる役を区間の二つの測度が担う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=118mm](a)at(0,0){\hyperref[c1]{第1章　射影直線の高さ}\\代表と体の取り方で変わらない量を作る};
+\node[blk,text width=54mm](b)at(-3.32,-2.36){\hyperref[c2]{第2章　平面上のテンソル}\\点の配置を固定し\\各素数での減少を足す};
+\node[alt,text width=54mm](c)at(3.32,-2.36){\hyperref[c3]{第3章　二つの持ち上げ}\\一つの場所で\\二層の値を計算する};
+\node[blk,text width=54mm](d)at(-3.32,-5.38){\hyperref[c5]{第5章　無限素点での項}\\逆数の区間で\\二つの積分を比べる};
+\node[alt,text width=54mm](e)at(3.32,-5.38){\hyperref[c4]{第4章　共有する入力}\\同じ素数の冪だけ離れた\\周波数の干渉を測る};
+\node[blk,text width=118mm](f)at(0,-8.18){\hyperref[c6]{第6章　絶対スペクトル高さ不等式}\\すべての場所を一緒にし、点に載る重さを点検する};
+\node[alt,text width=118mm](g)at(0,-10.82){\hyperref[c7]{第7章　二層・一区間への帰着}\\重みを選んで誤差を計算し、具体的な数で試す};
+\foreach \i in {b,c}{\draw[go](\i|-a.south)--(\i);}
+\draw[go](b)--(d);\draw[go](c)--(e);
+\foreach \i in {d,e}{\draw[go](\i)--(\i|-f.north);}
+\draw[go](f)--(g);
+\end{tikzpicture}
+\end{center}
+\key{左右の列の読み方}\quad 右列は有限素点での計算、左列は大域的な比較に必要な準備である。第2章のテンソルの定理から第6章の不等式へ進むには、第5章の積分に加えて、体積の比較が必要になる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　九とその隣の係数}\label{zero}
+\noindent $9$ に対して「$3$ で割った余りは幾つか」と問えば、答えは $0$ である。$3$ と $9$ と $27$ を区別するには、もう少し細かく記録する必要がある。非零有理数 $t$ を
+\[
+ t=p^m\frac ab,\quad p\nmid ab,\qquad
+ \ord_p t=m,\quad \nu_p(t)=m\log p
+\]
+と書く。$\nu_p(0)=+\infty$ とする。$p$ で割る一回に $\log p$ の重さを付けたのは、全素数分を足せば整数の大きさの対数に戻るからである。
+
+\section*{値が同じでも係数は違う}\label{model}
+$\delta^2=0$ を満たす記号 $\delta$ を一つ用意する。$\Z[\delta]/(\delta^2)$ の計算では、定数項と一次の係数だけが残る。
+\[
+ (3+\delta)^2=9+6\delta,\qquad
+ (3+\delta)^3=27+27\delta.
+\]
+二乗では定数項より一次係数の方が $3$ で割れる回数が少ない。三乗では両方が同じである。一般に
+\begin{equation}\label{nil}
+ (p+\delta)^m=p^m+m p^{m-1}\delta\quad(m\ge1).
+\end{equation}
+従って一次係数の付値は $(m-1+\ord_p m)\log p$。これを定数項の付値で上から切ると、
+\[
+ c=m\log p,\qquad
+ d=\begin{cases}(m-1)\log p & p\nmid m,\\m\log p &p\mid m.\end{cases}
+\]
+この切り方には理由がある。一次係数を $p^m$ の倍数だけ動かす自由があっても、切った値は変わらない。
+
+\begin{lemma}\label{trunc}
+加法的な非アルキメデス付値 $\nu$ をとる。$\nu(r-r')\ge c$ なら
+$\min\{c,\nu(r)\}=\min\{c,\nu(r')\}$。
+\end{lemma}
+\begin{proof}
+$\nu(r)\ge\min\{\nu(r'),\nu(r-r')\}\ge\min\{\nu(r'),c\}$ である。左側も $c$ で切り、$r,r'$ を逆にした式と合わせる。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1.28cm,y=.45cm,font=\small]
+\draw[ax](0,0)--(8.7,0)node[right]{$m$};\draw[ax](0,0)--(0,9.6);
+\foreach \m in {1,...,8}{
+\pgfmathtruncatemacro{\d}{\m-1+(mod(\m,3)==0?1:0)}
+\fill[tealbook](\m-.28,0)rectangle(\m-.03,\m);
+\fill[coral](\m+.03,0)rectangle(\m+.28,\d);
+\node[below]at(\m,0){$\m$};}
+\foreach \y in {3,6,9}{\draw[rulegray,dashed](0,\y)node[left,text=ink]{$\y$}--(8.5,\y);}
+\node[anchor=west,text=tealbook]at(.4,8){$c/\log3$};
+\node[anchor=west,text=coral]at(2.15,8){$d/\log3$};
+\end{tikzpicture}
+\captionof{figure}{$t=3^m$ の二つの測り方。$m$ が $3$ の倍数のとき、左右の棒の高さが一致する。$m=1$ の右の棒は高さ零である。}
+\end{panel}
+
+\notice{模型の限界}{整数 $9$ を定数の多項式とみなせば一次係数は零である。上では「$3$ を動かして二乗する」という規則を選んだ。数そのものに二つの持ち上げを指定し、その差を測るには第3章の準備が要る。整数環からの通常の導分は $1$ を、従ってすべての整数を零に移す。}
+
+\section*{一つの条件を強くしすぎると}\label{tent}
+次に、座標ごとの割れやすさを反対向きに動かす。$X,Y$ がそれぞれ
+\[
+ \nu_3(X)\ge r,\qquad \nu_3(Y)\ge-r
+\]
+を満たすとする。$X+9Y$ はどこまで小さな付値をとれるだろう。$\nu_3(9)=2\log3$ より
+\[
+ \nu_3(X+9Y)\ \ge\ \min\{r,2\log3-r\}.
+\]
+$r$ が $\log3$ の整数倍なら、$X,Y$ の一方を零にしてもう一方を境界に置けば、右辺に等しくなる。最小値を調べるので、偶然起きる打ち消しはこの評価を変えない。$r$ を増やすと最初は第一項が増えるが、$r>\log3$ では第二項が下がってしまう。
+
+$r=z\log3/2$ と置く。実数 $z\ge0$ に対する連続な折れ線で書くと、第一の測定値は
+\[
+ I_1(z\log3)=\min\{z/2,\,2-z/2\}\log3 .
+\]
+値を零にする条件を課した後、次の係数を測る。第3章で示す二層の合計は
+\[
+ I_2(z\log3)=\min\{z,\,1,\,4-z\}\log3.
+\]
+たとえば $z=1$ では二層が同じだけ寄与する。$z=2$ では第一層だけで $\log3$ に達し、追加の寄与は零。$z=3$ ではまた二層が同じだけ寄与する。表紙で実線と破線が一致するのは $0,2,4$ である。
+
+\section*{積分してから比べる}
+どの $z$ でも一つの層だけ使うか、場所によって層を替えるか。$[1,2)$ で二層、$[2,3)$ で一層とする。[H] p.13 の Example 2.5 で $p=3$ としたときの計算である。この範囲に $z$ と $3z$ は同時には入らない。
+\begin{align*}
+ \frac1{\log3}\left(\int_1^2 I_2(z\log3)\frac{dz}{z^2}
+ +\int_2^3 I_1(z\log3)\frac{dz}{z^2}\right)
+ &=\frac12+\int_2^3\left(\frac2{z^2}-\frac1{2z}\right)dz\\
+ &=\frac56-\frac12\log\frac32.
+\end{align*}
+面積をそのまま使わず、$z$ の大きい側を軽くした。この測度は $s=1/z$ によって通常の長さになる。別の素数で同じ計算をするには何を共通にし、どこを選び直せるか。以後この問いに答えていく。
+
+\section*{演習と解答}
+\begin{exercise}[九乗の切り捨て]
+$p=3,m=9$ で式 \eqref{nil} の二つの係数の付値を求め、切り捨ての効果を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+定数項は $3^9$、一次係数は $9\cdot3^8=3^{10}$ である。$10\log3$ を $9\log3$ まで下げる。もし一次係数に $3^9$ を加えればその付値は $9\log3$ に下がるが、切った値は同じである。
+\end{proof}
+\begin{exercise}[もう一つの表紙]
+$p=2$ で $t=p^2$ とし、$I_2(x)=\min\{x,d,2c-x\}$ とする。$x=z\log2$ のとき最大値をとる $z$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\mid2$ なので $c=d=2\log2$。$\min\{z,2,4-z\}$ は $z=2$ だけで $2$ となる。水平な部分が一点に縮む。
+\end{proof}
+\begin{exercise}[一層にそろえたら]
+$[1,3)$ 全体で一層に替えると、上の積分を $\log3$ で割った値はいくら減るか。正であることを積分と式の両方から示せ。
+\end{exercise}
+\begin{proof}[解答]
+変わるのは $[1,2)$ だけで、差は $\int_1^2(1-z/2)\,dz/z^2=(1-\log2)/2$。内部では被積分関数が正である。また $\log2=\int_1^2 dz/z<1$ からも正と分かる。
+\end{proof}
+\chapter{射影直線の点を一つ測る}\label{c1}
+\noindent $[8:9]=[16:18]$ である。前者の方が書いた数字は小さい。どちらから計算しても同じになるように、実数の大きさから共通の割れ方を引こう。[H] p.7 の最初の段落を、まず $\Q$ で読む。
+
+\section{整数の組を短くする}\label{rational}
+$K$ を体とし、零でない行ベクトル $(x_0,x_1)\in K^2$ の非零スカラー倍を同じものとみなす。これが射影直線 $\PP^1(K)$ の点 $[x_0:x_1]$ である。$x_0\ne0$ のとき $[1:t]$ と書ける。残りの一点を $\infty=[0:1]$ とする。
+
+\begin{definition}[有理点のユークリッド高さ]\label{eur}
+互いに素な整数 $a,b$ で $P=[a:b]$ と表示し
+\[
+ h_2(P)=\log\sqrt{a^2+b^2}
+\]
+と置く。添字の $2$ は座標の二乗和を使うことを表す。$h_2(t)$ と書けば $h_2([1:t])$ を意味する。
+\end{definition}
+整数の組を最小にした後に残る自由は全体の符号だけである。第8巻で使った最大値による高さ $h_{\max}$ とは
+\begin{equation}\label{compareh}
+ h_{\max}(P)\le h_2(P)\le h_{\max}(P)+\tfrac12\log2
+\end{equation}
+の関係にある。誤差が定数で済むとはいえ、後に小さな定数の正負を使うので勝手に交換はできない。
+
+\begin{panel}
+\begin{tikzpicture}[x=.36cm,y=.215cm,font=\small]
+\draw[step=2,rulegray,very thin](0,0)grid(18,20);
+\draw[ax](0,0)--(20,0)node[right]{$x_0$};
+\draw[ax](0,0)--(0,22)node[above]{$x_1$};
+\draw[tealbook,thick](0,0)--(18,20.25);
+\draw[coral,very thick](0,0)--(8,9);
+\draw[coral,dashed](8,0)node[below]{$8$}--(8,9)--(0,9)node[left]{$9$};
+\fill[coral](8,9)circle(2.6pt)node[right]{$(8,9)$};
+\fill[tealbook](16,18)circle(2.6pt)node[left]{$(16,18)$};
+\node[tealbook,align=left,anchor=west]at(22,15){$\log\sqrt{580}$\\[3pt]$-\log2$\\[3pt]$=\log\sqrt{145}$};
+\end{tikzpicture}
+\captionof{figure}{同じ半直線上の格子点。二倍して伸びた長さは、素数 $2$ のところでの共通因子によって補正される。}
+\end{panel}
+
+\begin{prop}\label{productQ}
+任意の有理表示 $(x_0,x_1)$ に対して
+\[
+ h_2([x_0:x_1])=\log\norm{(x_0,x_1)}_2
+   -\sum_p\min\{\nu_p(x_0),\nu_p(x_1)\}.
+\]
+\end{prop}
+\begin{proof}
+$(x_0,x_1)=q(a,b)$ とする。右辺の最小値は $\nu_p(q)$ である。実数での項は $\log|q|+h_2(P)$。素因数分解を分子と分母に施せば $\log|q|=\sum_p\nu_p(q)$ を得る。片方の成分が零でも残る原始成分は $\pm1$ で同じ計算になる。
+\end{proof}
+$[1:9/8]$ を直接使うと、実数の項は $\tfrac12\log145-\log8$、$p=2$ の最小値は $-3\log2$。分母の寄与は引き算によって加算に変わる。
+
+\section{拡大体での重み}\label{deg}
+$\sqrt5$ を扱うには $E=\Q(\sqrt5)$ を使う。実数への埋め込みが二つある。一方、素数の上の場所の数は常に二個とは限らない。$p$ 進数体上で $X^2-5$ がどう分かれるかによる。
+\begin{itemize}
+\item $p=11$ では $4^2\equiv5\bmod11$。導関数 $2\cdot4$ は単元なので二つの単根 $\pm4$ が持ち上がる。
+\item $p=3$ では $5$ は平方剰余でない。剰余体を二次拡大する場所が一つ生じる。
+\item $p=5$ では $\nu_5(\sqrt5)=\tfrac12\log5$。付値の刻みが半分になる。こちらも場所は一つである。
+\end{itemize}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\p/\q in {-4/11/分解,0/3/惰性,4/5/分岐}{
+\node[alt] (a\p)at(\x,0){$p=\p$};
+\node[below]at(\x,-.38){\q};}
+\node[blk](l)at(-5,1.9){$1/2$};\node[blk](r)at(-3,1.9){$1/2$};
+\node[blk](m)at(0,1.9){$1$};\node[blk](n)at(4,1.9){$1$};
+\draw[go](a11)--(l);\draw[go](a11)--(r);\draw[go](a3)--(m);\draw[go](a5)--(n);
+\node[above]at(-4,2.4){$1+1=2$};\node[above]at(0,2.4){$1\cdot 2=2$};\node[above]at(4,2.4){$2\cdot 1=2$};
+\end{tikzpicture}
+\captionof{figure}{上の箱の中の数は場所に与える重み。惰性と分岐を区別するため、上端に局所次数を分岐指数と剰余次数で表した。}
+\end{panel}
+
+一般に有限ガロア拡大 $E/\Q$ をとり $e=[E:\Q]$ とする。$v\mid p$ は $p$ の上の有限素点、$E_v$ はその完備化である。$|p|_v=p^{-1}$ に正規化し
+\[
+ n_v=\frac{[E_v:\Q_p]}{e},\qquad
+ \nu_v(x)=-\log|x|_v,\qquad \sum_{v\mid p} n_v=1
+\]
+と置く。最後の等式には $E\otimes_{\Q}\Q_p\simeq\prod_{v\mid p}E_v$ の次元を使った。この分解は、原始元の最小多項式を $\Q_p$ 上の既約因子に分けて中国剰余定理を適用したものである。
+
+\begin{lemma}[積公式の対数表示]\label{pf}
+$x\in E^\times$ に対して
+\[
+ \sum_v n_v\nu_v(x)=\frac1e\sum_{\sigma:E\hookrightarrow\C}
+                                       \log|\sigma x|.
+\]
+\end{lemma}
+\begin{proof}
+$N=N_{E/\Q}(x)$ を乗算写像の行列式で定義する。上の分解でこの行列式を計算すれば、$N$ は各局所ノルムの積となる。局所ノルムの対数付値は $[E_v:\Q_p]\nu_v(x)$。これは各共役が同じ絶対値を持つためである。実数側では $\log|N|=\sum_\sigma\log|\sigma x|$。有理数 $N$ の積公式を $e$ で割る。
+\end{proof}
+
+\section{行列式一の計量}\label{metric}
+$L\in\mathrm{SL}_2(\R)$ を一つ選ぶ。行に右から掛ける約束で
+\begin{equation}\label{metricform}
+ h_L([x])=\frac1e\sum_{\sigma:E\hookrightarrow\C}
+          \log\norm{\sigma(x)L}_2-\sum_v n_v\min_i\nu_v(x_i).
+\end{equation}
+$L$ が単位行列のときは $h_2$ と書く。補題 \ref{pf} を $x$ の共通因子に適用すれば表示によらない。埋め込みには複素共役を両方とも数える。拡大体へ移ると各埋め込みは同数ずつ現れ、$v$ を延ばした場所の重みの合計は $n_v$ となる。式 \eqref{metricform} は変わらない。これがここで使う「絶対」の一つの意味である。
+
+\begin{example}[一方を縮める]\label{sx}
+$L_s=\diag(e^{-s},e^s)$ とし、$A=[1:0]$, $B=[0:1]$ と置く。$h_{L_s}(A)=-s$, $h_{L_s}(B)=s$ であり、
+\[
+ h_{L_s}([1:\sqrt5])=\frac12\log(e^{-2s}+5e^{2s}).
+\]
+高さが負になるのを許す。$A$ を何度も数えれば右辺をいくらでも小さくできそうである。第6章で「何度も」を正確な条件に変える。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}[shift={(-3.5,0)}]
+\draw[ax](-2,0)--(2,0);\draw[ax](0,-1.7)--(0,1.8);
+\draw[tealbook,thick](0,0)circle(1.3);
+\draw[coral,very thick,->,>=Stealth](0,0)--(1.3,0)node[above right]{$A$};
+\draw[coral,very thick,->,>=Stealth](0,0)--(0,1.3)node[above right]{$B$};
+\end{scope}
+\draw[go](-1,0)--(1,0)node[midway,above]{$L_s$};
+\begin{scope}[shift={(3.5,0)}]
+\draw[ax](-2,0)--(2,0);\draw[ax](0,-2.24)--(0,2.3);
+\draw[tealbook,thick](0,0)ellipse(.845 and 2);
+\draw[coral,very thick,->,>=Stealth](0,0)--(.845,0)node[above right]{$A$};
+\draw[coral,very thick,->,>=Stealth](0,0)--(0,2)node[above right]{$B$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{円の像と二つの方向。横に $0.65$ 倍し、縦にその逆数を掛けると、面積は変わらない。}
+\end{panel}
+
+\section{目標に合わせて座標を替える}\label{flag}
+有限素点ごとに有理直線を一つ選ぶ。これが目標（target）である。原始行 $\alpha=(a,b)$ をとり、$ad-bc=1$ を満たす整数 $c,d$ を求める。$\beta=(c,d)$ を添えた二行を旗の基底（flag basis）という。[H] では行列式 $-1$ も許す。$P=[\lambda]$ の座標は
+\[
+ \lambda=r\alpha+s\beta,\qquad
+ t=\frac sr=\frac{\det(\alpha,\lambda)}{\det(\lambda,\beta)}
+ \quad(r\ne0)
+\]
+となる。ここで $\det(u,v)$ は二行を並べた行列式。$r$ が単元で $s$ が $p$ で割れれば、還元後に $P$ と $[\alpha]$ は重なる。
+
+\begin{example}[第三の目標]\label{third}
+$[8:9]$ を $[1:1]$ に近いかどうかで測る。$\alpha=(1,1)$、$\beta=(0,1)$ とすると $(8,9)=8\alpha+\beta$。差が $1$ なのでどの素数でも二つの点は還元後に異なる。これに対し $(1,9)$ は $p=2$ で $(1,1)$ との差に $2^3$ を含む。目標の高さは $h_2([1:1])=\tfrac12\log2$ で零ではない。
+\end{example}
+
+\begin{prop}[行列式で測る近さ]\label{delta}
+$P=[x],Q=[y]$ は異なる点とする。各有限素点で
+\[
+ \delta_v(P,Q)=\nu_v(\det(x,y))-\min_i\nu_v(x_i)-\min_j\nu_v(y_j)
+\]
+と置く。これは非負で、表示によらず、
+$\sum_v n_v\delta_v(P,Q)\le h_L(P)+h_L(Q)$。
+\end{prop}
+\begin{proof}
+行列式を展開すると二つの積はいずれも引いた二項の和以上の付値を持つ。行のスカラー倍による変化は相殺される。補題 \ref{pf} を行列式に使い、各埋め込みで
+$|\det(\sigma(x)L,\sigma(y)L)|\le\norm{\sigma(x)L}_2\norm{\sigma(y)L}_2$
+を用いる。左辺は $\det L=1$ より $|\sigma(\det(x,y))|$ である。
+\end{proof}
+
+場所ごとに目標 $Q$ を替えるとこの証明は止まる。積公式を適用する行列式が一個に定まらないからである。これからは多くの目標を同時に扱う手段を探す。
+
+\section*{演習と解答}
+\begin{exercise}[二つの高さの差]
+式 \eqref{compareh} の左右で等号になる有理点をすべて挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+左は一方が零のときに限り、$A,B$。右は絶対値が等しいときに限り、$[1:1],[1:-1]$。いずれも共通因子と同時の符号を除いた。
+\end{proof}
+\begin{exercise}[分母を含む平方根]
+$P=[1:\sqrt5/9]$ の $h_2$ を計算し、$[9:\sqrt5]$ で再計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+無限素点で $\tfrac12\log(86/81)$、$3$ の上で $2\log3$ を加え、$\tfrac12\log86$。後者の表示では $9$ と $\sqrt5$ の両方が正の付値を持つ素点がない。各埋め込みで長さ $\sqrt{86}$ となる。
+\end{proof}
+\begin{exercise}[計量の最小値]
+例 \ref{sx} の第三の高さが最小になる $s$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+和を作る二項の積は $5$。相加相乗平均より最小は二項が等しい $s=-(\log5)/4$ で、高さは $\tfrac12\log(2\sqrt5)$。
+\end{proof}
+\begin{exercise}[補う行の自由]
+$\beta$ を $\beta+k\alpha$ に替えたときの $t$ を計算せよ。$k\in\Z$ かつ $\nu_v(t)>0$ のとき、何が変わらないか。
+\end{exercise}
+\begin{proof}[解答]
+$r$ が $r-ks$ に替わるので $t'=t/(1-kt)$。分母は単元、従って付値は変わらない。$\nu_v(t)=0$ のときは分母が消えることもあり、この説明だけでは全ての目標を扱えない。
+\end{proof}
+\chapter{配置したテンソルの局所値}\label{c2}
+\noindent 数を一個測ると積公式になる。行列に広げると等式が不等式になる。その違いは、二つの成分のうち一方しか割れない場合に見える。[P] pp.1--3 を読み、どこまで行列の計算で示せるかを確かめる。
+
+\section{階数だけでは区別できない}\label{smith}
+$T=\left(\begin{smallmatrix}6&6\\0&18\end{smallmatrix}\right)$ とする。第二列から第一列を引くと $\diag(6,18)$ を得る。この操作は整数の範囲で逆に戻せる。法 $2$ と法 $3$ での階数はともに零であるが、法 $9$ では $6$ は残る。体ではない $\Z/9\Z$ の上で階数を数える代わりに、二つの対角成分に対して次の値を調べる。
+
+\begin{definition}[行列に対する損失]\label{loss}
+整数行列 $T$ の $\Q$ 上の階数を $q>0$、零でないスミス標準形の成分を $d_1,\ldots,d_q>0$ とする。すなわち、整数上で可逆な行と列の操作によって得た対角成分で、$d_i\mid d_{i+1}$ を満たす。尺度 $\lambda>0$ を選び、
+\[
+ S_p(\lambda)=\sum_{j=1}^q p^{-\lambda\ord_p d_j},
+ \qquad L_p(\lambda)=\log q-\log S_p(\lambda)
+\]
+と置く。
+\end{definition}
+$0<S_p(\lambda)\le q$ だから $L_p(\lambda)\ge0$。$\lambda\to\infty$ のとき $S_p$ は $\F_p$ 上の階数へ収束する。標準形への操作は $\F_p$ でも可逆であり、$p$ で割れない成分だけが $1$ を寄与するためである。
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$T$ の素数 & $(\ord_p d_1,\ord_p d_2)$ & $S_p(1)$ & $L_p(1)$ & $L_p(2)$\\\midrule
+$2$ & $(1,1)$ & $1$ & $\log2$ & $\log4$\\
+$3$ & $(1,2)$ & $4/9$ & $\log(9/2)$ & $\log(81/5)$\\
+$p\ge5$ & $(0,0)$ & $2$ & $0$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{panel}
+\begin{tikzpicture}[x=2.7cm,y=1.23cm,font=\small]
+\draw[ax](0,0)--(3.6,0)node[right]{$\lambda$};\draw[ax](0,0)--(0,2.52)node[above]{$S_p$};
+\foreach \x in {1,2,3}{\draw[rulegray,dotted](\x,0)node[below,text=ink]{$\x$}--(\x,2);}
+\foreach \y in {1,2}{\node[left]at(0,\y){$\y$};}
+\draw[tealbook,thick,domain=0:3.4,samples=70]plot(\x,{2*exp(-\x*ln(2))});
+\draw[coral,thick,domain=0:3.4,samples=70]plot(\x,{exp(-\x*ln(3))+exp(-2*\x*ln(3))});
+\draw[slate,dashed](0,2)--(3.4,2)node[right]{$p\ge5$};
+\fill[tealbook](1,1)circle(2pt)node[above right]{$p=2$};
+\fill[coral](1,.44444)circle(2pt)node[above right]{$p=3$};
+\end{tikzpicture}
+\captionof{figure}{$6,18$ を対角成分に持つ場合。極限が同じ二曲線を、有限の尺度で区別する。}
+\end{panel}
+
+\begin{prop}[行列での同時評価]\label{smallproof}
+全成分の二乗和の平方根を $\norm T_{\mathrm F}$ とする。すべての $\lambda>0$ で
+\[
+ \sum_p L_p(\lambda)\le\frac\lambda q\log(d_1\cdots d_q)
+ \le\lambda\log\norm T_{\mathrm F}.
+\]
+\end{prop}
+\begin{proof}
+$q$ 個の正の項に相加相乗平均を使うと
+\[
+ \frac{S_p(\lambda)}q\ge
+ \exp\left(-\frac\lambda q\sum_j\nu_p(d_j)\right).
+\]
+両辺の負の対数をとって各素数で足すと、整数 $d_j$ に対する積公式から最初の不等式が出る。
+
+すべての $q$ 次小行列式は $d_1\cdots d_q$ の倍数である。標準形でこれは明らかで、整数の行列を左右から掛けても、積の小行列式はもとの小行列式の整数係数一次結合になる。少なくとも一つの小行列式 $D$ は零でない。それを作る $q$ 本の行の長さの積で $|D|$ を上から押さえ、さらに一本ずつ $\norm T_{\mathrm F}$ で押さえる。ゆえに
+$d_1\cdots d_q\le |D|\le\norm T_{\mathrm F}^q$。
+\end{proof}
+先の $T$ では $\lambda=1$ のとき $\log9\le\tfrac12\log108\le\tfrac12\log396$。右端のノルムは列操作をする前の行列から計算した。左端は操作で変わらず、右端は変わり得る。
+
+\section{添字を置いた場所で操作が決まる}\label{placed}
+\begin{definition}[配置付きテンソル]\label{legs}
+$k$ 上の有限配列を考え、各添字（leg）に平面上の一点を割り当てる。同じ点にある添字は積の添字にまとめる。こうして各点 $x\in S$ にベクトル空間 $V_x$ を対応させると
+$T\in\bigotimes_{x\in S} V_x$ となる。各点で一つずつ線形写像 $f_x$ を選ぶ操作
+\[
+ T\mapsto\left(\bigotimes_{x\in S} f_x\right)T
+\]
+を制限（restriction）という。付値があるとき、各行列の成分の付値がすべて非負なら整な制限である。
+\end{definition}
+
+\begin{panel}
+\begin{tikzpicture}[font=\small]
+\node[blk,minimum width=36mm](a)at(-3.55,0){$e_i\otimes e_j$};
+\node[alt](b)at(-3.55,-1.75){$\delta_{ij}$};
+\draw[go](a)--(b);
+\node[blk](c)at(1.45,0){$e_i$};\node[blk](d)at(4.65,0){$e_j$};
+\node[alt](e)at(1.45,-1.75){$a_i$};\node[alt](f)at(4.65,-1.75){$b_j$};
+\draw[go](c)--(e);\draw[go](d)--(f);
+\node at(3.05,-1.75){$\times$};
+\draw[rulegray](0,.7)--(0,-2.34);
+\node at(-3.55,.88){一点で同時に読む};\node at(3.05,.88){二点で別々に読む};
+\end{tikzpicture}
+\captionof{figure}{二つの添字が同じ点なら、一つの写像の係数を二添字で指定できる。二点で別々にスカラーへ写すと係数は積に限られる。}
+\end{panel}
+
+別々に読む場合、$\delta_{ij}$ を表すには $a_ib_j=\delta_{ij}$ が必要になる。添字が二値なら、左辺は階数が高々一、右辺は階数二で不可能である。従って配列の成分を固定したまま添字の位置を動かすと、許す操作そのものが変わる。
+
+\section{直和の重みを計算する}\label{width}
+\label{direct}
+$S$ は点の有限非空集合。テンソルの直和では各点でベクトル空間の直和をとり、第 $j$ 項の添字はすべて第 $j$ ブロックへ入れる。行列のブロック対角和の多添字版である。$n_\theta=(\cos\theta,\sin\theta)$ に対し
+\[
+ h_S(n)=\max_{x\in S} n\cdot x,\qquad W(S)=\tfrac12\int_0^{2\pi}h_S(n_\theta)\,d\theta.
+\]
+全点を同じ量だけ平行移動しても、付け加わる一次式の積分は零である。二点を原点と $(l,0)$ に置けば、$W(S)=\tfrac l2\int_{-\pi/2}^{\pi/2}\cos\theta\,d\theta=l$ となる。
+
+\begin{lemma}\label{perim}
+凸包が多角形なら $W(S)$ はその周長の半分である。
+\end{lemma}
+\begin{proof}
+周を一巡すると、方向 $n$ への射影は最小値から最大値まで進んで戻る。全変動は $2(h_S(n)+h_S(-n))$。一方、辺のベクトルを $u_j$ とすると全変動は $\sum_j|u_j\cdot n|$ でもある。$\theta$ で一周積分すると、左は $8W(S)$、右は $4\sum_j\norm{u_j}_2$ である。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1.15cm,y=1.05cm,font=\small]
+\fill[mist](0,0)--(4,0)--(4,3)--cycle;
+\draw[thick,tealbook](0,0)--(4,0)node[midway,below]{$4$}--(4,3)node[midway,right]{$3$}--cycle node[midway,above left]{$5$};
+\foreach \x/\y in {0/0,4/0,4/3,3/1}{\fill[coral](\x,\y)circle(2.5pt);}
+\draw[ax](0,-.95)--(5,-.95)node[right]{$n=(1,0)$};
+\draw[slate,dotted](0,0)--(0,-.95) (4,0)--(4,-.95);
+\node[blk,text width=40mm]at(8.25,1.25){$W(S)=6$\\内部の点を動かしても\\凸包は同じ};
+\end{tikzpicture}
+\captionof{figure}{水平に射影すると右に四、左に四だけ進む。斜辺も含めた全方向の変動を平均する。}
+\end{panel}
+
+\begin{definition}[テンソル汎関数、[P] Definition 1.2]\label{func}
+非零の配置付きテンソルに実数 $\Pi(T)$ を、零に $-\infty$ を与える。次を満たすものを使う。
+\begin{enumerate}
+\item テンソル積を和に移し、スカラー $c$ では $-\mathrm{val}(c)$ を返す。
+\item 一点での整な制限で値は増えない。
+\item $S$ 上の直和の値は、$w=W(S)>0$ なら
+$w\log\sum_j\exp(\Pi(T_j)/w)$、$w=0$ なら最大値とする。
+\end{enumerate}
+\end{definition}
+$1$ の $q$ 個の直和は、すべての点で共通の番号をとる対角テンソルである。値は $W(S)\log q$。行列なら二点の距離を一にして $\log q$ となり、スカラー $d_j$ を直和すれば $\mathrm{val}=\lambda\nu_p$ で $\log S_p(\lambda)$ になる。可逆な整操作とその逆で値は変わらない。スミス標準形を使った理由が分かる。
+
+\section{素数ごとに一度だけ選ぶ}\label{sim}
+自明な付値で、配置を正の倍率で拡大すると値もその倍率になるものを幾何的汎関数 $H$ と呼ぶ。局所の汎関数は素点 $v$ と組にして使う。$T$ の成分が数体 $K$ にあれば
+\[
+ h_\infty(T)=\frac1{[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}
+                         \log\norm{\sigma T}_{\mathrm F}.
+\]
+ここではテンソルそのものを測る。第1章の射影高さと違い、スカラー倍を同一視しない。
+
+\begin{theorem}[同時アデール比較、[P] p.3、引用]\label{adel}
+$\Qa$ 上に一つの $H$ と、各素数 $p$ について素点 $v\mid p$ と尺度一の局所汎関数 $P_1$ の組の確率法則を選べる。数体 $K$ に制限した場所の分布は $n_v$ である。法則の台上で
+\[
+ P_\lambda(T;\boldsymbol x)=\lambda P_1(T;\boldsymbol x/\lambda)
+\]
+とすると、付値 $\lambda\nu_v$ に対する局所汎関数となる。成分が代数的整数である任意の非零テンソル $T$ と任意の $\lambda>0$ について
+\begin{equation}\label{global}
+ P_\lambda(T)\le H(T),\quad
+ \sum_p\E_{\lambda,p}\bigl[H(T)-P_\lambda(T)\bigr]\le\lambda h_\infty(T).
+\end{equation}
+最初の不等式は台上のすべての選択について成り立つ。
+\end{theorem}
+
+$\boldsymbol x$ は配置のリストである。距離を先に $\lambda$ で割るから、二点を結ぶ対角テンソルの値は変わらず、スカラーの付値だけが $\lambda$ 倍になる。式 \eqref{global} の左の差は常に非負であり、有限個の素数だけ残しても上界を保つ。
+
+\begin{example}[量化の順序]\label{law}
+二つの測定 $T,U$ の損失が、選択一では $0,2$、選択二では $2,0$ になる模型を考える。それぞれ都合のよい選択なら損失は両方零と報告できる。同じ分布で測れば、選択一の確率を $r$ として期待損失は $2(1-r),2r$ で和は $2$ である。積の比較に個別の最良値を足せないことが分かる。
+\end{example}
+[P] では全尺度、全テンソルで法則を共有する。異なる測定の積を作り、同じ測定を付け足した前後の差を見るときにこの条件を使う。さらに周波数を区切る仕事が残る。先に右側の計算、すなわち有限素点で何を読みたいかを具体化しよう。
+
+\section{測る幅と割れ方の単位}\label{window}
+[H] p.33 の Example 4.3 に現れる計算を先に済ませる。ある角度の範囲で、周波数 $u$ における入力を深さ $h-a$ だけ読む。範囲に共通の正の係数を除き、測定の費用は深さを $du/u$ で積分したものとする。局所的に整な $c\ne0$ を入力に掛けると、必要な深さが $\nu_v(c)/u$ だけ軽くなるという原稿の規則を使う。深さは零より小さくはならないから、節約できた量は
+\[
+ \int_D\min\{h-a,\nu_v(c)/u\}\,\frac{du}{u}.
+\]
+この規則は一般の入力についての主張ではない。最初に高さ $a$ でだけ読まれ、環全体を動く新しい変数という仮定がある。
+
+\begin{panel}
+\begin{tikzpicture}[x=1.85cm,y=1.16cm,font=\small]
+\fill[mist](1,0)--(1,1)--(2,1)plot[domain=2:5](\x,{2/\x})--(5,0)--cycle;
+\draw[ax](.54,0)--(5.6,0)node[right]{$u$};\draw[ax](.7,0)--(.7,2.35);
+\draw[slate,dashed](1,1)--(5,1)node[right]{$1$};
+\draw[coral,dashed,domain=1:2]plot(\x,{2/\x});
+\draw[tealbook,very thick](1,1)--(2,1);
+\draw[tealbook,very thick,domain=2:5]plot(\x,{2/\x});
+\draw[coral,densely dotted](2,0)--(2,1);
+\foreach \i in {1,2,5}{\node[below] at(\i,0){$\i$};}
+\node at(3.6,1.7){$\min\{1,2/u\}$};
+\end{tikzpicture}
+\captionof{figure}{深さを $\log3$ 単位で描く。$u=2$ より右では付値が、左では測定の深さが上限を決める。}
+\end{panel}
+$D=[1,5]$、$h-a=\log3$、$c=9$、$v=3$ とすれば、節約の合計を $\log3$ で割った値は
+\[
+ \int_1^2\frac{du}{u}+2\int_2^5\frac{du}{u^2}
+ =\log2+\frac35 .
+\]
+序章に現れた $du/u^2$ は、$du/u$ で深さを足す際に、付値の前にもう一つ $1/u$ が付いて生じる。
+
+\section*{演習と解答}
+\begin{exercise}[一つの素数だけ]
+$T=\diag(1,12)$ の $L_2(1),L_3(1)$ とその和を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\log(2/(1+1/4))=\log(8/5)$ と $\log(2/(1+1/3))=\log(3/2)$。和は $\log(12/5)$。他の素数での寄与はない。
+\end{proof}
+\begin{exercise}[距離の単位]
+距離 $l>0$ の二点に置いた同じ行列の、幾何値と局所値の差を $L_p$ で書け。
+\end{exercise}
+\begin{proof}[解答]
+直和の規則で $l\log q-l\log\sum_j e^{-\lambda\nu_p(d_j)/l}=lL_p(\lambda/l)$。命題 \ref{smallproof} の右端は総和をとるとき $l$ が消える。
+\end{proof}
+\begin{exercise}[一点極限]
+有限列 $a_j$ の最大値を $A$ とする。$w\downarrow0$ で $w\log\sum_j e^{a_j/w}\to A$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+項数を $m$ とすると $e^{A/w}\le\sum_j e^{a_j/w}\le m e^{A/w}$。対数をとり $w$ 倍すれば $A$ と $A+w\log m$ に挟まれる。
+\end{proof}
+\begin{exercise}[尺度を零に近づける]
+行列の場合に $\lim_{\lambda\downarrow0}L_p(\lambda)/\lambda$ を求め、命題 \ref{smallproof} と比べよ。
+\end{exercise}
+\begin{proof}[解答]
+$S_p(0)=q$、$S_p'(0)=-\sum_j\nu_p(d_j)$。従って極限は $\sum_j\nu_p(d_j)/q$。有限個の素数だけに寄与があり、和の極限は $\log(d_1\cdots d_q)/q$。相加相乗平均による上界は零での接線に当たる。
+\end{proof}
+\chapter{二つの持ち上げを引き算する}\label{c3}
+\noindent 有理数 $p^m$ については、式 \eqref{nil} を展開すればよかった。$t^2=p$ ならどうすればよいか。両辺を同時に少しだけ動かすと分母に $2t$ が現れる。この現象を扱うには、どの環で係数を取り、どの段階で分母を許すかを決める必要がある。
+
+\section{零に戻る方向を一つ残す}\label{lift}
+まず次の一般論を用意する。全射 $B\to k$ があり、核 $J$ が $J^2=0$ を満たすとする。$k$ は体である。$B$ で剰余が零でない元 $u$ は可逆である。実際、剰余の逆数を持ち上げた元 $v$ について $uv=1+j$ なら $u v(1-j)=1$ となる。
+
+\begin{lemma}[単根の持ち上げ]\label{newton}
+$f\in B[X]$ の像が $t\in k$ を単根に持つとする。$t$ に移り、$f$ を零にする元は $B$ に一つだけある。
+\end{lemma}
+\begin{proof}
+$t$ に移る元 $d$ を選ぶ。別の候補は $d+j$ と書け、$f(d+j)=f(d)+f'(d)j$ である。$f(d)\in J$ で $f'(d)$ は可逆だから $j=-f(d)/f'(d)$ が唯一の答えである。
+\end{proof}
+$J^2=0$ なので二次以上の誤差は最初から消える。$p$ 進近似を何度も改善するニュートン法の一歩が、ここでは正確な解を与えた。
+
+\section{根をそろえる側と方程式を保つ側}\label{witt}
+$E$ の有限素点 $v\mid p$ を固定し、$E$ を $\C_p$ に埋め込む。$\C_p$ は $\Q_p$ の代数閉包を完備化した体、$\OO_{\C_p}$ はその付値環である。以下で $\nu=\nu_v$ と略記する。
+
+\paragraph{原稿から使う環}
+[H] pp.7--8 の記法を使う。$\OO_{\C_p}$ の各元を出発点に、両立する $p$ 乗根の列 $b=(b_0,b_1,\ldots)$、$b_{i+1}^p=b_i$ を選べる。このような列は乗法について成分ごとに計算できる。標数 $p$ の付値環
+\[
+ V_0=\OO_{\C_p^\flat}=\varprojlim_{z\mapsto z^p}(\OO_{\C_p}/p)
+\]
+の元をこうして表す。加法を $\OO_{\C_p}$ の列の成分ごとの和と解釈してはいけない。たとえば $1$ の定数列を二つ足した定数列 $2$ は根の条件を満たさない。
+
+$A=W(V_0)$ を $p$ 典型ヴィット環とする。以下は構成の代わりに使う性質である。[W] §2 と [H] §2.1 から引用する。
+\begin{enumerate}
+\item $A$ は整域であり、乗法的なタイヒミュラー持ち上げ $b\mapsto[b]$ がある。積を保つが、一般の和は保たない。
+\item 全射 $\theta:A\to\OO_{\C_p}$ があり、$\theta([b])=b_0$。$b_0=t$ のとき $[b]$ を $\langle t\rangle$ とも書く。根の列の選択を記号から省いている。
+\item $\xi=p-\langle p\rangle$ とすると $\ker\theta=\xi A$。自己同型 $\varphi$ があり、$\varphi([b])=[b^p]$ である。
+\end{enumerate}
+
+\begin{panel}
+\begin{tikzpicture}[font=\small]
+\node[blk,text width=42mm](a)at(-3.4,0){乗法的な選択\\$\langle t\rangle$};
+\node[alt,text width=42mm](b)at(3.4,0){方程式を保つ選択\\$\widetilde t$};
+\node[blk,text width=36mm](c)at(0,-2.35){$t\in\C_p$};
+\draw[go](a)--(c)node[pos=.48,below left]{$\theta$};
+\draw[go](b)--(c)node[pos=.48,below right]{$\theta$};
+\draw[coral,<->,>=Stealth](a)--(b)node[midway,above]{$\xi Z$};
+\end{tikzpicture}
+\captionof{figure}{$A[1/p]/(\xi^2)$ の中の二つの元。下の体では失われた差を、先に $\xi$ で割ってから下へ移す。}
+\end{panel}
+
+\paragraph{もう一つの選択}\label{alg}
+$t$ が $\Q_p$ 上代数的であるとする。
+\[
+ H_{0,b}=A[1/p]/(\xi^b),\qquad H_{0,1}=\C_p.
+\]
+$t$ の最小多項式は分離的なので、補題 \ref{newton} により $H_{0,2}$ に根 $\widetilde t$ が一意に持ち上がる。$p$ を逆にしたので、導関数の付値が正でも剰余が $\C_p$ で零でなければよい。$H_{0,b+1}\to H_{0,b}$ の核も二乗零であり、同じ操作を反復できる。有限拡大の原始元で作ると、多項式の代入によりその体全体の持ち上げが定まり、一意性から拡大どうしで整合する。
+
+\section{深さを切った係数}\label{discrepancy}
+$t$ はさらに整とする。$\widetilde t-\langle t\rangle=\xi Z$ と書く。$Z$ は $\xi$ を法として一意なので
+\begin{equation}\label{partial}
+ \partial t=\theta(Z),\qquad c=\nu(t),\qquad
+ d=\min\{c,\nu(\partial t)\}
+\end{equation}
+が定まる。$\partial t$ は選択を明示して使う。$t\ne0$ に対して二つの根の列を割れば、先頭項 $1$ の単元の列になる。よって二つの $\langle t\rangle$ の比は $1+\xi A$ に属する。差を $\xi$ で割った後の違いは $t\OO_{\C_p}$ に入るので、補題 \ref{trunc} により $d$ は不変である。$\xi$ を別の生成元に替えても、割った係数に付値零の元が掛かるだけである。
+
+\begin{example}[不分岐の場合]\label{unram}
+$v$ が $E/\Q$ で不分岐なら $t\ne0$ は $p^m u$、$u$ は単元、$m\ge0$ と書ける。$u$ の代数的な持ち上げは剰余体のヴィット環を通じて整にとれる（[H] pp.1--2, 11）。特に $\nu(\partial u)\ge0$。$\langle t\rangle=\langle p\rangle^m\langle u\rangle$ と選ぶと、$m\ge1$ に対して
+\[
+ \widetilde t-\langle t\rangle=
+ p^m(\widetilde u-\langle u\rangle)
+       +(p^m-\langle p\rangle^m)\langle u\rangle .
+\]
+第二項を因数分解して $\xi$ で割ると
+$\partial t=p^m\partial u+m p^{m-1}u$。$p\nmid m$ では第二項の付値が真に小さく、$p\mid m$ では両方とも $m\log p$ 以上になる。序章で得た $d$ が単元を含めても成立する。$m=0$ では $d=0$ である。
+\end{example}
+
+\begin{example}[分岐した平方根]\label{ram}
+$t^2=p$ とし $\langle t\rangle^2=\langle p\rangle$ を選ぶ。今度は
+\[
+ (\widetilde t-\langle t\rangle)(\widetilde t+\langle t\rangle)=\xi.
+\]
+和の評価は $2t\ne0$。ゆえに $\partial t=1/(2t)$ であり、
+\[
+ c=\tfrac12\log p,\qquad d=-\tfrac12\log p-\nu_p(2).
+\]
+$2t$ は付値環の単元でない。分母を許すと $d$ が負になる例を得た。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1.55cm,y=.74cm,font=\small]
+\draw[ax](-.45,0)--(6.4,0);\draw[ax](0,-1.87)--(0,2.64);
+\foreach \x/\a/\b/\str in {1/2/1/9,3/.5/-.5/{\sqrt5},5/.5/-1.5/{\sqrt2}}{
+\fill[tealbook](\x-.34,0)rectangle(\x-.03,\a);
+\fill[coral](\x+.03,0)rectangle(\x+.34,\b);
+\node at(\x,-2.25){$\str$};}
+\foreach \y in {-1.5,-.5,.5,1,2}{\draw[rulegray,dotted](0,\y)node[left,text=ink]{$\y$}--(5.8,\y);}
+\node[text=tealbook]at(3,2.43){$c/\log p$};
+\node[text=coral]at(5,2.43){$d/\log p$};
+\end{tikzpicture}
+\captionof{figure}{左から $p=3,5,2$ を使った。青は通常の付値、橙は切った一次係数の付値である。負の項も大域的な和に残る。}
+\end{panel}
+\section{条件を満たした後の最小値}\label{pivot}
+目標を第一座標に選び、$[1:t]$ を測る。入力は二成分の列である。$r$ が $(\log p)\Q$ に属するとき、$T_r$ を評価の付値が $r$ の乗法的な持ち上げとする。負なら逆元を使う。同じ付値なら比は $A$ の単元であり、$r\ge s$ なら $T_r/T_s\in A$。これは根の列を割って各成分の付値を見ると分かる。
+
+測定の強さ $x\ge0$ を固定し、初めは $x/2$ がこの値群にあるとする。入力を
+$(T_{x/2}y_1,T_{-x/2}y_2)^{\mathsf t}$、$y_i\in A$ とする。$H_{0,2}$ での測定行は
+\[
+ (U,V+\xi ZT_{-x/2}),\qquad
+ U=T_{x/2},\quad V=\langle t\rangle T_{-x/2}.
+\]
+第一層で $\theta$ を施した出力の非零なものの最小付値をピボット（pivot）と呼ぶ。次の層では、先の出力が零という制限のもとで $\xi$ で割り $\theta$ を施す。
+
+\begin{prop}[孤立した二層、[H] p.12 の計算]\label{iso}
+$0\ne t\in\OO_{\C_p}$ は代数的とする。第一層のピボットと、第二層までの合計はそれぞれ
+\[
+ I_1(x)=\min\{x/2,c-x/2\},\qquad
+ I_2(x)=\min\{x,d,2c-x\}.
+\]
+\end{prop}
+\begin{proof}
+第一層の像は $\theta(U),\theta(V)$ の生成する $\OO_{\C_p}$ 加群。従って最小付値は $r=I_1(x)$ である。小さい方の列を基準とし、他方からその倍数を引く。
+
+$U$ を選んだ場合、第二列から第一列の $V/U$ 倍を引く。第二列の出力は $\xi ZT_{-x/2}$ になる。元の第一列に $\xi$ を掛けたものと変更した第二列は、第一層の核の基底である。実際、変更後に残る第一列の係数が $\ker\theta=\xi A$ に入ることが唯一の条件である。第二層の二つの出力の付値は $r$ と $\nu(\partial t)-x/2=\nu(\partial t)-r$。
+
+$V$ なら第一列から第二列の $U/V$ 倍を引く。残る項は $-(U/V)\xi ZT_{-x/2}$。$\xi$ で割り評価した付値は
+\[
+ x-c+\nu(\partial t)-x/2=\nu(\partial t)-r .
+\]
+変更しなかった第二列にはやはり $\xi$ を掛ける。どちらの場合も使った比は $A$ にある。従って合計は
+\[
+ r+\min\{r,\nu(\partial t)-r\}
+  =\min\{2r,\nu(\partial t)\}
+  =\min\{x,2c-x,d\}.
+\]
+最後に $2r\le c$ を使った。連続な折れ線なので、値群に属さない実数のずれにも一意に延びる。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1.65cm,y=1.17cm,font=\small]
+\draw[ax](-.2,0)--(6.5,0)node[right]{$x$};\draw[ax](0,-.15)--(0,2.95);
+\fill[mist](0,0)--(2,2)--(4,2)--(6,0)--(3,1.5)--cycle;
+\draw[tealbook,very thick](0,0)--(2,2)--(4,2)--(6,0);
+\draw[coral,thick,dashed](0,0)--(3,1.5)--(6,0);
+\foreach \x in {2,3,4,6}{\draw[rulegray,dotted](\x,0)node[below,text=ink]{$\x$}--(\x,2);}
+\node[above]at(3,2.1){$d=2$};\node[below]at(3,1.47){$I_1$};
+\node[text=tealbook]at(5.22,1.53){$I_2$};
+\end{tikzpicture}
+\captionof{figure}{$c=3,d=2$ の孤立した測定。合計の水平部分は $[d,2c-d]$。中央で二層目の寄与が零になるとは限らない。}
+\end{panel}
+
+式を下界として使うとき、$c,d$ の厳密な値が不明でもよい。$\nu(t)\ge c\ge0,\ \nu(\partial t)\ge d,\ d\le c$ なら、表示式の各引数を下から置き換えられる。これは第15巻で、方程式の根を明示せずに局所量を評価する際の要点となる。
+
+\section*{演習と解答}
+\begin{exercise}[分離性を外す]
+標数 $p$ の体 $k$ で $B=k[\delta]/(\delta^2)$ とする。$X^p-1$ の根 $1$ を $B$ に持ち上げる方法は一意か。
+\end{exercise}
+\begin{proof}[解答]
+任意の $a\in k$ について $(1+a\delta)^p=1$。導関数が零なので一意性を失う。
+\end{proof}
+\begin{exercise}[切る前と切った後]
+$\partial t$ を $\partial t+t\gamma$、$\nu(\gamma)\ge0$ に替える。$\nu(\partial t)<\nu(t)$ の場合と、それ以外で何が言えるか。
+\end{exercise}
+\begin{proof}[解答]
+前者では異なる付値の和なので小さい方が残る。後者では新しい付値は少なくとも $\nu(t)$。どちらでも $d$ は不変だが、後者で元の付値そのものを復元することはできない。
+\end{proof}
+\begin{exercise}[中央での第二層]
+$c=3,d=2$ で $x=3$ とする。第一層と第二層を別々に求め、第二層の付値が $d$ と一致しない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+第一層は $3/2$、第二層は $2-3/2=1/2$。第二層の計算では第一層の出力を消去する。そのとき選んだ列に応じて付値 $r$ を差し引くためである。
+\end{proof}
+\begin{exercise}[負の寄与]
+$t=\sqrt5$、$v\mid5$ で $0\le x\le\log5$ とする。$I_1(x)$ と $I_2(x)$ の符号を比べよ。
+\end{exercise}
+\begin{proof}[解答]
+$c=\tfrac12\log5$ なので $I_1\ge0$。$d=-\tfrac12\log5$ が他の二項以下だから $I_2=d<0$。測定の層を増すことが常に得とはいえない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{一つの入力を二度読む}\label{c4}
+\noindent 区間 $[1,3)$ を使うとき、$3$ 倍して同じ区間に残る点はない。ところが $2$ 倍では $[1,3/2)$ が残る。素数によって測定の関係が変わる。なぜこの倍数が登場するのかを、フロベニウスの作用から見る。
+
+\section{周波数を束ね直す}\label{orbit}
+正の実数 $z$ を周波数と呼ぶ。測定する層数を $a(z)$、調べる点を $P(z)\in\PP^1(E)$ とする。$a$ は非負の整数値をとり、零から離れた有界な範囲の外では零である。$a$ と $P$ は有限個の区間に分けて一定とし、$a=0$ では点を指定しなくてよい。これが [H] の order profile と mark である。端の一点の取り方は積分を変えない。
+
+素数 $p$ のところで
+\[
+ z=p^s u,\qquad 1\le u<p,\qquad s\in\Z
+\]
+と一意に書く。$u$ を固定する。$a_s=a(p^s u)>0$ となる $s$ が一つの枠（slot）を与える。枠の中には $0,\ldots,a_s-1$ と番号を付けた層がある。周波数と層は別々の添字である。
+
+\begin{panel}
+\begin{tikzpicture}[x=1.8cm,y=.85cm,font=\small]
+\foreach \y/\a/\b/\l in {0/1/2/{s=0},1.5/2/4/{s=1},3/4/8/{s=2}}{
+\draw[slate,->,>=Stealth](0,\y)--(5.45,\y)node[right]{$\l$};
+\node[below]at(0,\y){$\a$};\node[below]at(5,\y){$\b$};}
+\draw[tealbook,line width=2pt](0,0)--(5,0);
+\draw[tealbook,line width=2pt](0,1.5)--(5,1.5);
+\draw[tealbook,line width=2pt](0,3)--(1.25,3);
+\draw[coral,densely dashed](.625,-.2)--(.625,3.28);
+\foreach \y/\x in {0/{9/8},1.5/{9/4},3/{9/2}}{
+\fill[coral](.625,\y)circle(2pt);\node[above right,text=coral]at(.625,\y){$\x$};}
+\draw[rulegray,dashed](1.25,0)--(1.25,3);
+\node[above]at(3.68,3){$z\ge5$};
+\end{tikzpicture}
+\captionof{figure}{$p=2$、測る範囲が $[1,5)$ の例。各行の横位置は共通の $u$ である。$u=9/8$ では三つ、$u=3/2$ では二つの枠を読む。}
+\end{panel}
+
+\begin{definition}[二つの測度]\label{measures}
+$dB(z)=dz/z,\ dR(z)=dz/z^2$ とし、$B(f)=\int f\,dB$, $R(f)=\int f\,dR$ と書く。集合にはその指示関数を使う。
+\end{definition}
+$z=p^s u$ と変数を替えると $dB(z)=dB(u)$ だが $dR(z)=p^{-s}dR(u)$ である。従って積分を一周期に集める公式は
+\begin{equation}\label{fold}
+ \int_0^\infty f(z)\,dR(z)=\int_1^p\sum_{s\in\Z}p^{-s}f(p^s u)\,dR(u).
+\end{equation}
+ここでは台が正の範囲のコンパクト集合に含まれ、有効な和は有限である。
+
+\section{フロベニウスが結ぶ二つの核}\label{contact}
+$A$ の自己同型 $\varphi$ を使い、$s\in\Z$ に対し
+\[
+ \theta_s=\theta\varphi^s,\quad \xi_s=\varphi^{-s}(\xi),\quad
+ \ker\theta_s=\xi_s A,\quad H_{s,b}=A[1/p]/(\xi_s^b)
+\]
+とする。乗法的な持ち上げを評価すると、$s$ が一つ増すたびに値が $p$ 乗される。特に $\nu(\theta_s T_r)=p^s r$ である。$s$ が負なら根の列に沿って戻る。
+
+\begin{lemma}[二つの枠の接触]\label{kappa}
+$s\ne t$ について
+\[
+ \kappa_{st}:=p^{-s}\nu(\theta_s(\xi_t))=p^{-\max(s,t)}\log p .
+\]
+\end{lemma}
+\begin{proof}
+$\theta_s(\xi_t)=p-\theta(\varphi^{s-t}\langle p\rangle)$ の二項の付値は $\log p$ と $p^{s-t}\log p$ で異なる。小さい方に $p^{-s}$ を掛けると結果が従う。
+\end{proof}
+
+$p=2$ で $s=1,t=0$ なら $\theta_1(\xi_0)=2-4=-2$。逆の順序では $2-\sqrt2$ の形になり、付値は $\tfrac12\log2$ である。式 \eqref{fold} の重みを掛けるとどちらも $\tfrac12\log2$ となる。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.9cm,font=\small]
+\node[blk,text width=29mm](a)at(-3.8,1.1){$A$};
+\node[alt,text width=29mm](b)at(0,1.1){$\xi_0 A$};
+\node[blk,text width=29mm](c)at(3.8,1.1){$\xi_1\xi_0 A$};
+\draw[go](a)--(b)node[midway,above]{$0$};\draw[go](b)--(c)node[midway,above]{$1$};
+\node[blk,text width=29mm](d)at(-3.8,-.8){$A$};
+\node[alt,text width=29mm](e)at(0,-.8){$\xi_1 A$};
+\node[blk,text width=29mm](f)at(3.8,-.8){$\xi_0\xi_1 A$};
+\draw[go](d)--(e)node[midway,above]{$1$};\draw[go](e)--(f)node[midway,above]{$0$};
+\end{tikzpicture}
+\captionof{figure}{一変数で枠 $0,1$ の第一層を順に零とする。どちらが二番目になるかによって、生の付値と掛ける重みが同時に変わる。}
+\end{panel}
+
+$s\ne t$ で $\theta_s(\xi_t)$ は非零であり、体 $\C_p$ の中では可逆である。従って $A[1/p]$ では二つの核の和は環全体になる。一方 $\OO_{\C_p}$ で見れば付値が正だから単元でない。分母なしで二つの条件を独立に指定できるとは限らない。
+
+\section{読み順とスカラー補正}\label{read}
+有限素点 $v$ で旗の基底 $\alpha_v,\beta_v$ と重み $w_v\ge0$ を定める。重みが正の場所は有限個とする。$u$ を固定して、すべての枠に対し同じ列 $y$ を
+\[
+ \alpha_v y\in T_{uw_v/2}A,\qquad \beta_v y\in T_{-uw_v/2}A
+\]
+から選ぶ。第3章と同じく、ずれをまず値群で扱い、連続性で実数に延ばす。枠 $s$ で評価すると、ずれは $\pm p^su w_v/2$。これが強さ $x=zw_v$ の由来である。
+
+\paragraph{一つの層を読む手順}\label{order}
+枠 $s$ の点を表す行 $\lambda_s$ は成分の付値の最小値が零になるようにとる。$H_{s,a_s}$ へ代数的に持ち上げる。既に読んだ出力がすべて零になるように列を制限してから
+\[
+     y\longmapsto\theta_s(\lambda_s y/\xi_s^j)
+\]
+を読む。枠の中で $j$ は昇順に進むので、$\xi_s^j$ で割れる。非零出力の最小付値を $m_{s,j}(u)$ とし、次の操作のために核に制限する。[H] Lemma 2.2 は各最小値の存在、実数への連続な延長、重み付き合計の順序独立性を与える。個別の最小値まで順序によらないとは述べていない。
+
+\begin{definition}[有限素点での利得、[H] 式 (2.2)]\label{gain}
+\begin{align*}
+ D_v^0&=\int_1^p\sum_s p^{-s}\sum_{j=0}^{a_s-1}m_{s,j}(u)\,dR(u),\\
+ C_p^0(a)&=(\log p)\sum_{k\ge1}\int_0^\infty a(z)a(z/p^k)\,dR(z),\\
+ G_v&=D_v^0-\tfrac12 C_p^0(a).
+\end{align*}
+\end{definition}
+$C_p^0$ は一変数、ずれ零、各行が $1$ のときのピボットの合計である。先に枠 $s$ の層を一つ読めば、その核に移るために基底に $\xi_s$ が掛かる。次に別の枠 $t$ を読むと補題 \ref{kappa} の接触が一回加わる。同じ枠で先に読んだ層は $\xi_t^j$ での除算で消える。従って一つの $u$ では
+$\sum_{s<t}a_sa_t p^{-t}\log p$。$z=p^tu$、$k=t-s$ と置くと上の $C_p^0$ を得る。二次元の利得にはその半分を差し引く。半分という規格化は [H] の比較定理の一部である。
+\section{異なる二点の還元と利得の符号}\label{cross}
+[H] p.11 の Example 2.3 を計算する。$I\subset[1,p)$ と $pI$ で一層ずつ、それぞれ $[1:0],[1:t]$ を測る。$t$ は非零整数、$p$ での重みは零とする。どちらも独立に測れば最初の成分に単元があるのでピボットは零である。
+
+同じ列で最初の条件を課すと、入力の範囲は $\xi A\times A$。二つ目の像は
+\[
+ \theta_1(\xi)\OO_{\C_p}+t\OO_{\C_p}
+       =p\OO_{\C_p}+t\OO_{\C_p}.
+\]
+従って $m_{1,0}$ は $\min\{\log p,\nu_p(t)\}$。$C_p^0=(\log p)R(I)/p$ だから
+\[
+ G_p=\frac{R(I)\log p}{2p}
+ \begin{cases}
+ 1&p\mid t,\\-1&p\nmid t .
+ \end{cases}
+\]
+二つの例 $t=p$ と $t=1$ で、どちらも有理点は相異なる。符号を決めるのは還元後に一致するかどうかである。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ax](-5.6,0)--(5.55,0);
+\draw[coral,very thick](0,0)--(-4,0);
+\draw[tealbook,very thick](0,0)--(4,0);
+\fill[coral](-4,0)circle(2.4pt)node[above]{$p\nmid t$};
+\fill[tealbook](4,0)circle(2.4pt)node[above]{$p\mid t$};
+\foreach \x/\a in {-4/{-C_p^0/2},0/0,4/{C_p^0/2}}{\node[below]at(\x,0){$\a$};}
+\node[above]at(0,.58){$G_p=D_p^0-C_p^0/2$};
+\end{tikzpicture}
+\captionof{figure}{$D_p^0$ は零と接触全体のいずれかをとる。共通の基準を引くと同じ大きさで符号が反対になる。}
+\end{panel}
+
+\begin{prop}[枠を分けたときの誤差]\label{separate}
+枠ごとに孤立したピボットの積分を求め、その総和を $J_v$ とする。すると
+\[
+ J_v-\tfrac12 C_p^0(a)\le G_v\le J_v+\tfrac12 C_p^0(a).
+\]
+\end{prop}
+\begin{proof}
+他の枠の条件を外すと入力範囲が広がり、最小付値は大きくならない。よって $D_v^0\ge J_v$。逆に枠 $s$ だけで最小値を実現する列をとり、ほかの枠 $t$ で先に読んだ層一つにつき $\xi_t$ を一回掛ける。これで他の枠の既出条件を満たし、自分の枠での出力も非零のままである。重み付き付値の増加は接触の和に等しい。全層で足すと一組につき一回だけ数えるので $D_v^0\le J_v+C_p^0(a)$。両側から $C_p^0(a)/2$ を引く。
+\end{proof}
+
+\section*{演習と解答}
+\begin{exercise}[負の枠番号]
+$p=3$、$z=2/9$ のとき $s,u$ と測度の倍率を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$s=-2$、$u=2$。$dR(z)=9\,dR(u)$ に対し $dB(z)=dB(u)$。負の番号を落とすと $1$ より小さい周波数を計算できなくなる。
+\end{proof}
+\begin{exercise}[二層の区間]
+$[1,3)$ で $a=2$、外では零とする。$C_p^0(a)$ をすべて求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$p^k<3$ より可能なのは $2^1$ のみ。$C_2^0=4\log2\int_2^3 dz/z^2=(2/3)\log2$。他は零である。
+\end{proof}
+\begin{exercise}[接触の端]
+$[1,4)$ を一層で測る。$p=2$ の二乗も接触に加えるべきか。さらに $[1,5)$ ならどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$4$ では長さが零。$[1,4)$ で $(1/2-1/4)\log2$。$[1,5)$ で $(1/2-1/5+1/4-1/5)\log2=(7/20)\log2$。
+\end{proof}
+\begin{exercise}[符号の具体例]
+$I=[1,2)$、$p=3$ として $t=6,7$ の二つの利得を求めよ。命題 \ref{separate} のどちらの端か。
+\end{exercise}
+\begin{proof}[解答]
+$R(I)=1/2$。$t=6$ なら $\log3/12$ で上端、$t=7$ なら $-\log3/12$ で下端。どちらも $J_v=0$ である。
+\end{proof}
+\chapter{無限素点で二つの区間を比べる}\label{c5}
+\noindent 正の周波数を逆数に直して横に並べてみる。二つの区間の距離を測るとき、一つはそのままで、もう一つを零の反対側に移してみよう。同じ側の距離なら差、反対側の距離なら和が現れる。[H] pp.8--9 の二つの二次形式をこの図から計算する。
+
+\section{逆数に移ると長さになる}\label{reciprocal}
+$I=[a,b)$、$0<a<b$ とする。本章では区間の端と層数の記号を区別するため、層数には添字 $I$ を付ける。$s=1/u$ による像を、端点の違いを無視して $I^*=[l,h]=[1/b,1/a]$ と書く。
+\[
+ B(I)=\log(b/a),\qquad R(I)=1/a-1/b=h-l .
+\]
+二変数の積分では、向きをそろえた後
+\[
+ \frac{dB(u)dB(u')}{|u-u'|}=\frac{ds\,ds'}{|s-s'|},\qquad
+ \frac{dB(u)dB(u')}{u+u'}=\frac{ds\,ds'}{s+s'}.
+\]
+実際、$|u-u'|=|s'-s|/(ss')$ の分母が、$ds/s$ と $ds'/s'$ の分母を消す。
+
+\begin{panel}
+\begin{tikzpicture}[x=1.46cm,y=1cm,font=\small]
+\draw[ax](-4.2,0)--(4.4,0)node[right]{$s$};
+\foreach \a/\b/\lab/\col in {.62/1.54/{I^*}/tealbook,2.44/3.7/{J^*}/coral,-3.7/-2.44/{-J^*}/coral}{
+\draw[\col,line width=3pt](\a,0)--(\b,0)node[midway,below=4pt]{$\lab$};}
+\draw[<->,>=Stealth,slate](1,.68)--(3,.68)node[midway,above]{$s'-s$};
+\draw[<->,>=Stealth,slate](-3,1.57)--(1,1.57)node[midway,above]{$s+s'$};
+\draw[densely dashed,slate](-3,0)--(-3,1.57) (1,0)--(1,1.57) (3,0)--(3,.68);
+\node[below]at(0,0){$0$};
+\end{tikzpicture}
+\captionof{figure}{$0<s<s'$ のときの二つの距離。反射した側では対角線上でも距離は零にならない。}
+\end{panel}
+
+二つの区間 $U,V$ に対し
+\[
+ J_-(U,V)=\int_{U\times V}\frac{ds\,dt}{|s-t|},
+ \qquad J_+(U,V)=\int_{U\times V}\frac{ds\,dt}{s+t}
+\]
+とする。$J_-$ は内部が重ならない場合にだけ使う。$U=V$ の場合に形式的に書けば、任意の内点の近くで $\int_0^\delta dx/x$ が発散する。
+
+\section{四隅の値から積分を出す}\label{rectangle}
+$F(x)=x\log x$、$F(0)=0$ とする。$F''(x)=1/x$ だから、$U=[l,h], V=[a,b]$ なら
+\begin{equation}\label{fourcorners}
+ J_+(U,V)=F(h+b)-F(l+b)-F(h+a)+F(l+a).
+\end{equation}
+$h\le a$ なら $J_-(U,V)$ は $U$ を反射して $-U=[-h,-l]$ と置き、式 \eqref{fourcorners} の和の核を使えばよい。$a=h$ で分母が零になるのは一つの角である。$a$ を少し増やしてから下げると、単調収束と $F$ の零での連続性が使える。
+
+\begin{panel}
+\begin{tikzpicture}[x=1.36cm,y=1.02cm,font=\small]
+\draw[ax](-.2,0)--(4.5,0)node[right]{$s$};\draw[ax](0,-.17)--(0,3.7)node[above]{$t$};
+\fill[mist](1,1)rectangle(3.5,3);
+\draw[tealbook,thick](1,1)rectangle(3.5,3);
+\foreach \x/\y/\q in {1/1/+,1/3/-,3.5/1/-,3.5/3/+}{\node[fill=white,text=coral]at(\x,\y){$\q$};}
+\foreach \x/\k in {1/l,3.5/h}{\node[below]at(\x,0){$\k$};}
+\foreach \y/\k in {1/a,3/b}{\node[left]at(0,\y){$\k$};}
+\node at(2.25,2){$1/(s+t)$};
+\node[blk,text width=45mm]at(7.05,1.83){二回の積分で\\二方向の差をとる。\\対角の二隅は同符号。};
+\end{tikzpicture}
+\captionof{figure}{長方形の右上と左下が加算、残る二点が減算になる。角での値は $1/(s+t)$ でなく $F(s+t)$ を使う。}
+\end{panel}
+
+\begin{example}\label{touch}
+長さ $b,c$ の隣り合う二区間を考える。接点から左右の距離を $x,y$ とすれば
+\[
+ \int_0^b\int_0^c\frac{dy\,dx}{x+y}
+ =F(b+c)-F(b)-F(c).
+\]
+$b=c=1$ では $2\log2$。発散する対角線全体と、隣り合ったときの角を区別する必要がある。
+\end{example}
+
+\section{同じ側からの項}\label{same}
+各区間 $I$ で点 $P_I$ と層数 $a_I$ が一定とする。$T_I=h/l$ は元の区間の右端と左端の比でもある。オイラー定数を $\gamma$ とし
+\[
+ \Gamma_0=\gamma+\log(2\pi),\qquad
+ \mathcal H(T)=\frac{T\log T-(T-1)\log(T-1)}{T-1}
+\]
+と置く。二つの区間で $P_I=P_J$ なら $\epsilon_{IJ}=1$、異なるなら $-1$ とする。[H] の式 (2.3) は
+\begin{align}
+ C_P(a)={}&\tfrac12\sum_I a_I^2 R(I)\big(\mathcal H(T_I)-\Gamma_0\big)\notag\\
+ &-\tfrac12\sum_{\{I,J\}}\epsilon_{IJ}a_Ia_J J_-(I^*,J^*).
+ \label{C}
+\end{align}
+下の和は異なる二つを順序なしで一回ずつとる。式の先頭の項は発散する自己積分の代わりに原稿の評価が与える有限の式である。
+
+\begin{prop}[余分に切っても同じ]\label{subdiv}
+同じ $P_I,a_I$ のまま $I$ を二つの区間に分けても $C_P(a)$ は変わらない。
+\end{prop}
+\begin{proof}
+$T_I=h/l$ を代入し、$\log l$ を含む項をまとめると
+\[
+ R(I)\mathcal H(T_I)=F(h)-F(l)-F(h-l).
+\]
+$I^*$ を長さ $b,c$ に分ける。内部の端点の $F$ は相殺され、右辺の増分は $F(b+c)-F(b)-F(c)$。$\Gamma_0$ の係数は長さに比例するので加法的である。第一の和の増分は例 \ref{touch} の積分の $a_I^2/2$ 倍になる。新しい二区間では点が等しいので、第二の和でこの量を引く。他の区間との項には積分の加法性を使えばよい。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[tealbook,line width=3pt](-5,1.22)--(5,1.22);
+\node[above]at(0,1.22){$F(h)-F(l)-F(b+c)$};
+\draw[tealbook,line width=3pt](-5,0)--(-1,0);
+\draw[coral,line width=3pt](-1,0)--(5,0);
+\draw[slate,dashed](-1,-.22)--(-1,1.32);
+\node[below]at(-3,0){$b$};\node[below]at(2,0){$c$};
+\node[left]at(-5,0){$l$};\node[right]at(5,0){$h$};
+\draw[<->,>=Stealth,slate](-3,.18)to[bend left=12]node[midway,above]{$J_-$}(2,.18);
+\end{tikzpicture}
+\captionof{figure}{分割の増分と二区間の接触が打ち消される。二つの点が異なると符号が逆になる。}
+\end{panel}
+\section{反射した側との項}\label{opposite}
+$E/\Q$ は有限ガロア拡大。各埋め込み $\sigma:E\hookrightarrow\C$ から $c_\sigma=\sigma^{-1}\circ\text{複素共役}\circ\sigma$ を得る。ここでは $\sigma(E)$ が共役で動かないことを使った。符号を
+\[
+ \eta_{IJ}=\begin{cases}
+ -1&\text{すべての $\sigma$ で }P_J=c_\sigma P_I,\\
+ +1&\text{それ以外}
+ \end{cases}
+\]
+とする。定義の「すべて」を落とすと定理の右辺を過小評価しかねない。
+\begin{equation}\label{D}
+ D_P(a)=\frac14\sum_{I,J}\eta_{IJ}\,a_I a_J\,J_+(I^*,J^*).
+\end{equation}
+今度は順序付きの和で、$I=J$ を含む。異なる区間どうしでは $(I,J)$ と $(J,I)$ が現れる。正の周波数だけを使うので $J_+$ の分母は零から離れている。
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$P_I$ の座標 & $P_J$ の座標 & $-\epsilon_{IJ}$ & $\eta_{IJ}$\\\midrule
+$\sqrt5$ & $\sqrt5$ & $-1$ & $-1$\\
+$\sqrt5$ & $-\sqrt5$ & $+1$ & $+1$\\
+$i$ & $i$ & $-1$ & $+1$\\
+$i$ & $-i$ & $+1$ & $-1$\\\bottomrule
+\end{tabular}
+\end{center}
+行は $I\ne J$ とし、座標 $x$ は $[1:x]$ を指す。$\sqrt5$ と $-\sqrt5$ はガロア共役だが、どの複素共役も両者をそれぞれ固定する。$i$ と $-i$ は複素共役によって交換される。
+
+\begin{example}[対角の寄与]\label{self}
+$[1,2)$ のみで二層を測る。$I^*=[1/2,1]$ より
+\[
+ \tfrac12 C_P(a)=\log2-\tfrac12\Gamma_0,\qquad
+ D_P(a)=\eta_{II}\left(2\log2-3\log(3/2)\right).
+\]
+後者は式 \eqref{fourcorners} に $l=a=1/2,\ h=b=1$ を入れ、$(1/4)\cdot2^2$ を掛けたもの。$J_+$ は正であるから、全実の場合の負号は上界を改善する。
+\end{example}
+
+\section*{演習と解答}
+\begin{exercise}[区間の順序]
+$[1,2)$ と $[2,4)$ の逆数の区間の長さを求め、二つの測度の比を比較せよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $1/2,1/4$。$B$ はともに $\log2$ で比は一、$R$ は二対一である。図で左に移るのは元の大きい周波数の方である。
+\end{proof}
+\begin{exercise}[角を接した正方形]
+$b=c=1$ の例で、先に内側を積分し、$\int_0^1\log x\,dx$ を用いて値を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+内側は $\log(1+x)-\log x$。$\int_0^1\log x\,dx=-1$、$\int_0^1\log(1+x)\,dx=2\log2-1$。差は $2\log2$ となる。
+\end{proof}
+\begin{exercise}[点だけを替える]
+二つの隣接区間で層数は一、それぞれの逆数区間の長さを $b,c$ とする。等しい点から、右の点だけを別の点にしたときの $C_P$ の増分は何か。
+\end{exercise}
+\begin{proof}[解答]
+自己項は不変。区間対の係数が $-1/2$ から $+1/2$ となるから、増分は $F(b+c)-F(b)-F(c)$ である。$D_P$ は別に計算する必要がある。
+\end{proof}
+\begin{exercise}[実数と全実数]
+$x=\sqrt[3]2$ を実根とし、分解体 $E$ を使う。$[1:x]$ と自身の反射符号はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+ある埋め込みでは $x$ は非実根に移る。その像は複素共役で動くので、もとの体でもその埋め込みに対応する $c_\sigma$ が $x$ を動かす。従って $+1$ である。
+\end{proof}
+\chapter{絶対スペクトル高さ不等式}\label{c6}
+\noindent 二つの目標 $[1:0]$ と $[0:1]$ の高さの和は、例 \ref{sx} の計量で零であった。前者に二倍の重みを付ければ $-s$ となり、いくらでも小さくできる。有限素点で測った値は $L$ の選び方にはよらない。すべての計量で成り立つ上界を作るには、特定の方向にどれほど重みを載せてよいかを先に決めなければならない。
+
+\section{半分までという条件}\label{stability}
+次の手順で $\PP^1(E)$ 上に質量を配分する。
+\begin{enumerate}
+\item 各 $v$ の目標 $[\alpha_v]$ に $n_v w_v$ を置く。同じ直線が現れれば足す。
+\item 各区間 $I$ の点 $P_I$ の相異なるガロア共役に、$a_I R(I)$ を均等に配る。有理点なら全量をその点に置く。
+\end{enumerate}
+総質量を $M=\sum_v n_v w_v+R(a)$ と書く。各直線の質量が $M/2$ 以下であるとき安定（stable）と呼ぶ。等号を許す用語法である。
+
+\begin{example}\label{mass}
+$[1,2)$ に $[1:\sqrt5]$ を二層で置く。総質量 $1$ が二つの共役に $1/2$ ずつ分かれる。別に $[1:0]$ に質量 $m$ を置けば条件は $m\le(1+m)/2$、すなわち $m\le1$ である。仮に区間の点自体を $[1:0]$ としたら、$m=0$ でも全量が一つの直線に集まる。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \shift/\a/\name in {-3.2/180/境界,3.2/240/超過}{
+\begin{scope}[shift={(\shift,0)}]
+\pgfmathsetmacro{\b}{(\a+360)/2}
+\fill[tealbook!80](0,0)--(0:1.54)arc(0:\a:1.54)--cycle;
+\fill[coral!75](0,0)--(\a:1.54)arc(\a:\b:1.54)--cycle;
+\fill[slate!70](0,0)--(\b:1.54)arc(\b:360:1.54)--cycle;
+\fill[white](0,0)circle(.86);
+\node at(0,0){\name};
+\draw[ink,dashed](-1.85,0)--(-.9,0) (.9,0)--(1.85,0);
+\end{scope}}
+\node[below]at(-3.2,-1.68){$m=1,\quad M=2$};
+\node[below]at(3.2,-1.68){$m=2,\quad M=3$};
+\end{tikzpicture}
+\captionof{figure}{例 \ref{mass} の質量を円周に並べた。青は目標、残る二色は二つの共役。同じ色の弧の中に対蹠点の組が正の確率で入るかを見る。}
+\end{panel}
+
+\begin{prop}[行列式による下界]\label{circle}
+有限個の非零複素行 $z_i$ に質量 $m_i>0$ を与え、重み付きのリストは複素共役で不変とする。どの直線の質量も $M/2$ 以下なら
+$\sum_i m_i\log\norm{z_i L}_2$ は $L\in\mathrm{SL}_2(\R)$ によらない下界を持つ。超える直線があれば下限は $-\infty$ となる。
+\end{prop}
+\begin{proof}
+円周を長さ一とし、同一直線に属する行を隣り合わせて長さ $m_i/M$ の弧に分ける。点を一様に選び、その対蹠点もとる。端点を除けば二点は異なる直線の弧にある。二点が指す行を $z_i,z_j$ とすれば
+\[
+ \log\norm{z_i L}_2+\log\norm{z_j L}_2\ge\log|\det(z_i,z_j)|.
+\]
+右辺は有限個の実数のいずれかであり最小値を持つ。各点はそれぞれ一様なので、左辺の期待値は求める和の $2/M$ 倍である。
+
+半分を超える直線は一つしかない。複素共役で不変だから実方向である。実の回転で第一座標に移し、その方向を $e^{-s}$ 倍して直交方向を $e^s$ 倍する。質量を $m$ とすると全体は高々 $(M-2m)s+O(1)$。$s\to\infty$ で主張を得る。
+\end{proof}
+これは [H] p.15 の Theorem 3.1 のうち、有限な下限を持つ条件を取り出した証明である。最小化する計量が必ず存在するとまでは言っていない。
+
+\section{何を指定して何を得るか}\label{mainthm}
+\begin{theorem}[絶対スペクトル高さ不等式、[H] Theorem 2.1、引用]\label{absolute}
+$E/\Q$ を有限ガロア拡大とし $L\in\mathrm{SL}_2(\R)$。第4章の段階関数 $P,a$、各有限素点での整数の旗の基底、有限台の非負重みを選ぶ。安定条件を満たすなら
+\begin{equation}\label{master}
+ \boxed{\displaystyle
+ \sum_v n_v\big(G_v-w_v h_L(\alpha_v)\big)
+ \le \int a(u)h_L(P(u))\,dR(u)+
+       \tfrac12\big(C_P(a)+D_P(a)\big).}
+\end{equation}
+\end{theorem}
+
+$G_v$ は定義 \ref{gain} の補正を済ませた値、$C_P,D_P$ は式 \eqref{C}, \eqref{D} である。右辺の積分は実際には有限和 $\sum_I a_I R(I)h_L(P_I)$ になる。有限素点の和も有限である。十分大きい $p$ では周波数の枠が重ならず、重みは零、体は不分岐であり、原始行の持ち上げが整で単元成分を持つためである。この最後の議論は [H] p.11 を参照されたい。
+
+\begin{corollary}[孤立させた入力での上界]\label{usable}
+同じ仮定で、各 $v$ について孤立したピボットの積分の下界を $B_v\le J_v$ とする。$B_v$ は有限個を除き零とする。このとき
+\begin{align*}
+ \sum_v n_v B_v\ \le\ &
+ \sum_v n_v w_v h_L(\alpha_v)+\sum_I a_I R(I)h_L(P_I)\\
+ &+\tfrac12\left(C_P(a)+D_P(a)+\sum_p C_p^0(a)\right).
+\end{align*}
+\end{corollary}
+\begin{proof}
+命題 \ref{separate} の左の不等式を式 \eqref{master} の左辺に入れる。$C_p^0$ は $v\mid p$ によらない。$\sum_{v\mid p}n_v=1$ だから最後の和は素数ごとに一度だけ現れる。
+\end{proof}
+
+\paragraph{安定条件を調べずに使える場合}\label{cutoff}
+すべての $P_I$ が非有理点なら、[H] p.18 の Theorem 3.3 は任意の有限台の非負重みについて同じ評価を与える。ただし目標の高さを
+\begin{equation}\label{cut}
+ h_L(\alpha_v)\ \longmapsto\
+ \max\{h_L(\alpha_v),-B(a)/2\}
+\end{equation}
+に替える。$L$ が単位行列なら原始整数行の長さは一以上で、切り上げの効果はない。$L$ を動かすときは注意が要る。上限を求めるために負の高さをそのまま引き下げ続けることはできない。
+
+\begin{example}[係数を点検する]\label{single}
+$[1,2)$ で一つの非有理点 $P$ を二層で測る。$L$ は単位行列、目標は座標軸のみ。$B(a)=2\log2,\ R(a)=1$ である。$C_p^0$ は全て零。$C_P,D_P$ に例 \ref{self} を入れれば
+\[
+ \sum_v n_v G_v\le h_2(P)+\log2-\tfrac12\Gamma_0+
+  \tfrac{\eta_{II}}2\big(2\log2-3\log(3/2)\big).
+\]
+ここでは高さの係数は一である。第7章で区間の逆数長で割ると二になる。
+\end{example}
+\section{テンソルの比較はどこに入るか}\label{transfer}
+式 \eqref{global} は一つのテンソルに対する不等式であった。式 \eqref{master} の左辺は層ごとに別の写像を読むので、これらを同一の入力の測定として実現する必要がある。さらに、一つの直線に対する出力だけを追うと、体の次数や補助行の大きさが残り得る。主原稿の変換を、実際に計算できる係数を軸に整理する。
+
+\begin{panel}
+\begin{tikzpicture}[font=\small]
+\node[blk,text width=54mm](a)at(-3.3,0){[P] T1.3、[W] T6.6\\共通の法則と区間での積公式};
+\node[alt,text width=54mm](b)at(3.3,0){[H] T5.1、T6.8、T6.21\\無限素点の費用と有限素点の層};
+\node[blk,text width=109mm](c)at(0,-1.96){[H] T7.4、T8.4\\測定の増分と行の付値を結び、旗を備えたジェットの体積を比較};
+\node[alt,text width=109mm](d)at(0,-3.97){[H] §9\\対称冪で共通の倍率を取り出し、補助的な項を小さくする};
+\draw[go](a)--(a|-c.north);\draw[go](b)--(b|-c.north);\draw[go](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{引用する結果の役割。T は定理番号である。二つの上段は構成の異なる段階をまとめたもので、独立性を意味しない。}
+\end{panel}
+
+\paragraph{費用と付値}
+第2章の最後でスカラーによる深さの節約を見た。一般の行ではある入力が他の測定に既に使われている。そこで先に課した条件のもとで残る測定費用を調べる。[W] p.45 の Theorem 6.6 は周波数区間に制限した測定について積公式の役を果たす。[H] pp.39, 81, 97, 105 の諸定理では、無限素点の共役な測定をまとめ、有限素点では先に読んだ部分の重なりを制御して行の係数に合わせる。p.145 の Theorem 8.4 が体積を比較する。この部分は引用である。
+
+\paragraph{なぜ対称冪か}\label{dynkin}
+$P$ の行を $\lambda$ とし、行列式が一になるように $\mu$ を補う。正の偶数 $n$ に対して次数 $n$ の二変数斉次式の空間を使う。この空間には $r=n+1$ 本の行がある。周波数を固定し、非負整数 $t\ge a/2$ を選び、[H] p.166 の式 (9.1) に従って層数を配る。
+\[
+ \lambda^i\mu^{n-i},\qquad q_i=nt+a(i-n/2),\qquad 0\le i\le n.
+\]
+測る順序は $i$ の大きい方からである。最小の $q_0$ も非負。隣り合う次数の差は $a$ で、$t$ は全ての項を同じ量だけ動かす。
+
+\begin{panel}
+\begin{tikzpicture}[x=1.15cm,y=.39cm,font=\small]
+\draw[ax](-.55,0)--(5.4,0)node[right]{$i$};
+\draw[ax](-.55,0)--(-.55,9.6)node[above]{$q_i$};
+\foreach \i in {0,...,4}{
+\fill[tealbook!60](\i-.27,0)rectangle(\i+.27,2*\i);
+\node[below]at(\i,0){$\i$};\node[above]at(\i,{2*\i+.08}){$\the\numexpr2*\i\relax$};}
+\draw[coral,thick,dashed](-.6,4)--(4.7,4)node[right]{平均 $4$};
+\node[blk,text width=35mm]at(8.32,5.5){$n=4,\ a=2$\\$t=1$\\$J=20$};
+\end{tikzpicture}
+\captionof{figure}{$2i-n$ を掛けて足すと、破線より上か下かが効く。すべての棒に同じ高さを足しても結果は変わらない。}
+\end{panel}
+
+$L$ を施した二行で、第二行から第一行への直交射影を引く。行列式の絶対値は一だから、第一行の長さを $b$ とすると第二行の残りの長さは $b^{-1}$。対称冪で現れる積の長さの対数に $(2i-n)\log b$ が入る。厳密には対称冪の商ノルムでさらに $-\tfrac12\log\binom ni$ が加わる。正規直交基底で互いに直交する $\binom ni$ 個の語の平均をとるとその長さが $\binom ni^{-1/2}$ になるからである。この項は $i,n-i$ で共通である。
+
+\begin{lemma}\label{J}
+$\sum_i q_i(2i-n)=Ja$、ただし $J=n(n+1)(n+2)/6$。
+\end{lemma}
+\begin{proof}
+$\sum_i(2i-n)=0$ より $nt$ の部分は消える。残りは $2a\sum_{i=0}^n(i-n/2)^2$。$\sum i=n(n+1)/2,\ \sum i^2=n(n+1)(2n+1)/6$ を代入する。
+\end{proof}
+無限素点での $\log b$ の係数が $Ja$ になる。有限素点の体積でも対応する係数を得るのが [H] pp.168--171 の Lemmas 9.2--9.3 である。補助項を取り除くまでは、直ちに $J$ で割って終えることはできない。
+
+\section{共通部分を消す手順}\label{trace}
+[H] p.174 の Proposition 9.5 は、所定の行を実現したとき式 \eqref{master} の右辺に
+\[
+ \frac{rn^2}{J}W_{\Q}(t)+\frac{\text{四種類の誤差の和}}{eJ}
+\]
+を加えた形を与える。$e$ はこの段階の拡大体の次数。$t=t(u)$ は補助の層数を決める関数である。$W_{\Q}(t)$ は全実な一定点についての $C+D$ に $B(t)R(t)-\sum_p C_p^0(t)$ を加えたもの。$rn^2/J=6n/(n+2)$ は零に向かわない。従って大きな対称冪をとるだけでは足りない。
+
+\begin{example}[桁上がり]\label{carry}
+$g(u)=\floor{2u}-2\floor u$ は $u$ の小数部分が $1/2$ 以上のとき一、それ以外で零。$\mathrm{Re}(s)>1$ では
+\[
+ \int_0^\infty g(u)u^{-s}\,\frac{du}{u}
+    =(2^s-2)\frac{\zeta(s)}s.
+\]
+実際、$\floor u=\sum_{k\ge1}\ind_{[k,\infty)}(u)$ の各項の積分は $k^{-s}/s$、$\floor{2u}$ の方は置換によりその $2^s$ 倍になる。左辺自体は $\mathrm{Re}(s)>0$ で正則である。従って解析接続により非自明零点で消える。$g$ は台が有界でない。途中で切った関数が正確に消えるわけではない。
+\end{example}
+[H] §9.2 はこの性質を出発点に切断の誤差を評価する。任意の $\varepsilon>0$ に対し、まず Corollary 9.7 により $t\ge a/2$ を満たし $|W_{\Q}(t)|<\varepsilon/6$ となるものをとる。さらに原稿の体の拡大と Proposition 9.14 による行の構成を引用し、誤差の和を $\varepsilon eJ$ 以下にする。従って追加項は $2\varepsilon$ を超えない。元の式の両辺は体の拡大で変わらないから、$\varepsilon$ を零に近づければよい。これが p.194 の最後の論法である。
+
+\paragraph{三本の行を並べて確かめる}
+$n=2$、$\lambda=(1,t)$、$\mu=(0,1)$ として、単項式 $X^2,XY,Y^2$ の順に係数を並べる。$a=2,t(u)=1$ の場合の行と層数は
+\[
+ \begin{array}{c|ccc|c}
+ &X^2&XY&Y^2& q_i\\\hline
+ (X+tY)^2&1&2t&t^2&4\\
+ (X+tY)Y&0&1&t&2\\
+ Y^2&0&0&1&0
+ \end{array}
+\]
+になる。ここで $t$ は座標、$t(u)$ は補助関数で別の量である。係数行列の行列式は一定の一である。層数を無視して三本をまとめて測れば、行列式は点を動かしても変化を検出しない。しかし、層数によって順に切れば、第一、第二の段には上二行、第三、第四の段には上の一行しか残らない。
+
+$\lambda$ の長さを $b$ として、直交化後の対数長は順に $2\log b,-\tfrac12\log2,-2\log b$ である。層数で重みを付ければ $8\log b-\log2$。全ての行にさらに同じ二層を足せば定数が $-\log2$ だけ変わり、$8=Ja$ は動かない。無限素点のここだけを見ても、点に依存する項と共通の補助項を分ける必要が分かる。
+
+\section*{演習と解答}
+\begin{exercise}[共役の数]
+$R(a)=3$、唯一の点が三次であり、目標は一つの有理点に集まるとする。目標の総質量 $m$ の許容範囲を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+各共役には一ずつ載る。$1\le(3+m)/2$ は自動的で、$m\le(3+m)/2$ より $0\le m\le3$。
+\end{proof}
+\begin{exercise}[係数の数え上げ]
+$n=4,a=2,t=1$ の図で補題 \ref{J} の和を直接計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$0(-4)+2(-2)+4\cdot0+6\cdot2+8\cdot4=40=20\cdot2$。
+\end{proof}
+\begin{exercise}[半分のときの下限]
+$z_1=(1,0)$、$z_2=(1,1)$ を同じ質量一で測る。計量 $L_s$ のみで和の下限を求め、達するか判定せよ。
+\end{exercise}
+\begin{proof}[解答]
+$-s+\frac12\log(e^{-2s}+e^{2s})=\frac12\log(1+e^{-4s})$ は正で、$s\to\infty$ で零に近づく。この族の中では達しない。計量全体に対する非達成を示したわけではない。
+\end{proof}
+\begin{exercise}[区間の二倍化]
+すべての周波数を二倍し層数を保存すると $B(a),R(a)$ はどうなるか。安定条件も常に保たれるか。
+\end{exercise}
+\begin{proof}[解答]
+新しい関数は $a(u/2)$。置換により $B$ は不変、$R$ は半分。例 \ref{mass} で $m=1$ を固定すると総質量 $3/2$ のうち $1$ が目標に載って条件を破る。
+\end{proof}
+\chapter{二層を一つの区間で使い切る}\label{c7}
+\noindent ここからは一般論を絞る。非有理代数的数 $x$ に対し、$[1,T)$ で $P=[1:x]$ を二層で測り、他では測らない。$T>1$ を共通に選び、各場所で一つずつ重みを決める。目標は [H] Theorem 1.1 の二本の不等式である。
+
+\section{座標軸を目標にする}\label{one}
+$E$ は $x$ を含む有限ガロア拡大、計量は単位行列とする。$\nu_v(x)\ge0$ なら $t_v=x$、そうでなければ座標を交換して $t_v=1/x$ と置く。両方の目標の高さは零。$x$ が非有理なので式 \eqref{cut} の版を使える。
+\[
+ c_v=|\nu_v(x)|,\qquad d_v=\min\{c_v,\nu_v(\partial t_v)\}.
+\]
+有限個を除いて $x$ は単元で、さらに不分岐なので $c_v=d_v=0$。次の量は孤立した二層の利得を平均したものである。
+\begin{equation}\label{average}
+ q=1/T,\quad \ell=1-q,\quad
+ b_T(c,d)=\frac1\ell\max_{w\ge0}\int_1^T
+           \min\{uw,d,2c-uw\}\frac{du}{u^2}.
+\end{equation}
+$R([1,T))=\ell$ だから、積分が区間の長さに比例するだけなら $b_T$ は一定に保たれる。$c=d=0$ のとき $w=0$ が最大値を与えるので、有限台の制約は問題にならない。
+
+\paragraph{接触を足す}
+$k\ge1$ に対し $u$ と $u/p^k$ の両方が $[1,T)$ にあるのは $p^k\le u<T$ のときである。積分する層数の積は四なので
+\begin{equation}\label{contactone}
+ \tfrac12\sum_p C_p^0(a)
+       =2\sum_{p,k\ge1}(\log p)(p^{-k}-q)_+ .
+\end{equation}
+$(y)_+=\max\{y,0\}$ である。区間を長くするたびに、新しい素数冪が入ったかどうかを確かめる。
+
+\begin{panel}
+\begin{tikzpicture}[x=1.93cm,y=.78cm,font=\small]
+\draw[ax](.7,0)--(5.9,0)node[right]{$u$};
+\foreach \x in {1,...,5}{\draw[rulegray,dashed](\x,0)node[below,text=ink]{$\x$}--(\x,4.4);}
+\foreach \a/\y/\txt in {1/4/全体,2/3/{2},3/2/{3},4/1/{2^2}}{
+\draw[tealbook,line width=2.6pt](\a,\y)--(5,\y);
+\fill[tealbook](\a,\y)circle(2pt);
+\draw[fill=white,tealbook](5,\y)circle(2.2pt);}
+\node[left]at(.7,4){全体};\node[left]at(.7,3){$2$};\node[left]at(.7,2){$3$};\node[left]at(.7,1){$2^2$};
+\node[above]at(4.5,1){$\log2$};
+\end{tikzpicture}
+\captionof{figure}{$T=5$ の接触区間。$4$ から始まる区間に掛けるのは $\log2$ である。右端の $5$ は接触に寄与しない。}
+\end{panel}
+
+\paragraph{二つの二次形式をまとめる}
+$F$ を第5章の関数とする。区間の逆数像は $[q,1]$。
+\[
+ D(T)=F(2)-2F(1+q)+F(2q).
+\]
+命題 \ref{subdiv} の証明と式 \eqref{fourcorners} から
+\begin{align*}
+ \tfrac12 C_P(a)&=-\Gamma_0\ell-F(q)-F(\ell),\\
+ \tfrac12 D_P(a)&\le \tfrac12\varepsilon D(T).
+\end{align*}
+$\varepsilon=+1$ はいつでもよく、$x$ が全実のときは $-1$ を選べる。$D(T)$ は一つの二重積分、$D_P(a)$ は符号・層数込みの量を指している。
+
+\begin{prop}[一区間での評価]\label{onebound}
+以上の仮定のもとで
+\begin{align}
+ \sum_v n_v b_T(c_v,d_v)&\le 2h_2(x)+K_\varepsilon(T),\label{oneend}\\
+ K_\varepsilon(T)&=-\Gamma_0+
+ \frac{-F(q)-F(\ell)+\varepsilon D(T)/2}{\ell}\notag\\
+ &\hspace{8mm}+\frac2\ell\sum_{p,k\ge1}(\log p)(p^{-k}-q)_+ .\notag
+\end{align}
+\end{prop}
+\begin{proof}
+各場所で式 \eqref{average} を最大にする重みを選ぶ。存在と値は次節で確かめる。系 \ref{usable} を式 \eqref{cut} の修正のもとで使う。左辺は $\ell\sum_v n_v b_T(c_v,d_v)$。右辺の高さは $2\ell h_2(x)$ だけで、他の項は上で求めた三つで尽きる。$\ell>0$ で割ればよい。
+\end{proof}
+
+\section{線が台に乗る長さを最適化する}\label{optimum}
+\begin{prop}[重みの選択]\label{opt}
+$c\ge0$、$d\le c$ とする。式 \eqref{average} の最大値は
+\begin{equation}\label{bformula}
+ b_T(c,d)=d-\frac{\left(\sqrt{T d_+}-\sqrt{2c-d}\right)_+^2}{T-1}.
+\end{equation}
+\end{prop}
+\begin{proof}
+$A=2c-d$ と置く。$d\le0$ では $w=0$ が全区間で上限 $d$ を実現する。$d>0$ で $Td\le A$ なら、$d\le w\le A/T$ を選べば全区間で $d\le uw\le A$。これも上限を実現する。
+
+残る $Td>A$ の場合を扱う。積分を $J(w)$ とする。三つのアフィン関数の最小値は凹なので $J$ も凹である。$w>0$ について傾きの変わる $u$ は高々二個であり、差商は積分の測度 $du/u$ に直せば絶対値一以下となる。従って
+\[
+ J'(w)=\int_1^T\left(\ind_{uw<d}-\ind_{uw>A}\right)\frac{du}{u}.
+\]
+増える側の対数長と減る側の対数長を等しくするには、
+\[
+ \log\frac dw=\log\frac{Tw}A,\qquad w_*=\sqrt{dA/T}
+\]
+とすればよい。実際 $1<d/w_*\le A/w_*<T$ は $d\le A<Td$ から従う。微分が零で凹だから最大である。
+
+$a=d/w_*,\,b=A/w_*$ として三分割すると
+\[
+ J(w_*)=w_*\log a+d(1/a-1/b)
+         +2c(1/b-1/T)-w_*\log(T/b).
+\]
+$ab=T$ で対数二項が消え、$d/a=A/b=w_*$ より $J=2w_*-2c/T$。$\ell d-J=(\sqrt{Td}-\sqrt A)^2/T$ を展開して確かめ、$\ell$ で割ると式 \eqref{bformula} になる。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1.42cm,y=1.07cm,font=\small]
+\draw[ax](0,0)--(7,0)node[right]{$u$};
+\draw[ax](0,0)--(0,2.55);
+\fill[sand](1,0)--(1,1.2)--(1.66667,2)--(1.66667,0)--cycle;
+\fill[mist](1.66667,0)rectangle(3.6,2);
+\fill[sand](3.6,0)--(3.6,2)--(6,-.88)--(6,0)--cycle;
+\draw[tealbook,very thick](1,1.2)--(1.66667,2)--(3.6,2)--(6,-.88);
+\foreach \x/\k in {1/1,1.66667/a,3.6/b}{\draw[slate,dotted](\x,0)node[below,text=ink]{$\k$}--(\x,2.15);}
+\node[above]at(6,0){$T$};\node[above]at(2.63,2){$d$};
+\node[coral]at(1.27,.52){$+$};
+\node[coral]at(4.05,.45){$-$};
+\node at(5.22,2.13){$ab=T$};
+\end{tikzpicture}
+\captionof{figure}{$d=2,\ A=4.32,\ T=6$ での最適な折れ線。$+$ と $-$ は $w$ を増やしたときの変化の符号。両区間の対数長は等しい。}
+\end{panel}
+\section{二つの数値定数}\label{constants}
+命題 \ref{onebound} の定数を計算する。$T=2$ では $\ell=q=1/2$、接触なしだから
+\[
+ K_{+1}(2)=-\Gamma_0+2\log2+2\log2-3\log(3/2).
+\]
+$T=3$ では $q=1/3$、$p^k=2$ だけが接触を持つ。最後の項は $2(\log2)(1/2-1/3)/(2/3)=(\log2)/2$。$T=4$ では $2,3$ を足す。比較のため、それぞれを小数第六位まで丸める。
+\begin{center}
+\begin{tabular}{crrr}
+\toprule & $T=2$ & $T=3$ & $T=4$\\\midrule
+$K_{+1}$ & $-0.858899$ & $-0.852124$ & $-0.637837$\\
+$K_{-1}$ & $-1.198697$ & $-1.375372$ & $-1.280320$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{丸めの向き}
+厳密な上界を使うなら、右辺を大きくする向きに丸める。[H] p.21 の $\gamma>0.57720,\ \pi>3.14159$ を採用する。係数が負の $\Gamma_0$ にはこの下界を入れ、残りの対数は $z=(x-1)/(x+1)$ によって
+\[
+ \left|\log x-2\sum_{j=0}^{N-1}\frac{z^{2j+1}}{2j+1}\right|
+ \le \frac{2|z|^{2N+1}}{(2N+1)(1-z^2)}
+\]
+で挟める。これは $2/(1-z^2)$ の有限幾何級数と余りを零から積分した式である。$N=40$ で $x=6.28318,2,3,3/2,1/2,1/3,2/3,4/3$ のいずれでも誤差は $10^{-10}$ 未満。代入すると $K_{+1}(2)<-0.85888$、$K_{-1}(3)<-1.37535$。定理ではさらに余裕を残す。
+
+\begin{theorem}[座標軸での二層、[H] p.1]\label{two}
+$x\in\Qa\setminus\Q$ とする。第7章の $c_v,d_v$ に対し
+\[
+ \sum_v n_v b_2(c_v,d_v)<2h_2(x)-0.8588 .
+\]
+さらに $x$ のすべての共役が実数なら
+\[
+ \sum_v n_v b_3(c_v,d_v)<2h_2(x)-1.3753 .
+\]
+\end{theorem}
+\begin{proof}
+式 \eqref{oneend} にそれぞれ $(\varepsilon,T)=(+1,2),(-1,3)$ を入れ、命題 \ref{opt} と上の上界を使う。$T$ を替えると左辺の $b_T$ も替わることに注意する。
+\end{proof}
+
+\section{九と平方根を同時に測る}\label{combine}
+$x=9\sqrt5$ とする。$E=\Q(\sqrt5)$ の両埋め込みで絶対値は $9\sqrt5$。整なので有限素点での分母はなく、
+\[
+ 2h_2(x)=\log(1+81\cdot5)=\log406.
+\]
+$3$ の上は不分岐で $\sqrt5$ は単元。$c_v=2\log3,\ d_v=\log3$ だから $T=3$ で $Td_v=2c_v-d_v$ が成立する。表紙の水平部分がちょうど区間全体を覆い、$b_3=\log3$ である。
+
+一方、$5$ の上で $t_v=9\sqrt5$ を計算する。$9$ は $\Q_5$ の単元で $\nu_5(\partial 9)\ge0$。積に合わせて根を選ぶと
+\[
+ \partial(9\sqrt5)=9\,\partial(\sqrt5)+\sqrt5\,\partial9 .
+\]
+右の二項の付値は順に $-\tfrac12\log5$、$\tfrac12\log5$ 以上なので、小さい方が残る。よって $b_3=-\tfrac12\log5$。他の場所は不分岐で単元である。実際 $\Q(\sqrt5)$ の整数環の基底 $1,(1+\sqrt5)/2$ の判別式は $5$ であり、$2$ でも分岐しない。
+
+\begin{panel}
+\begin{tikzpicture}[x=1.15cm,y=.9cm,font=\small]
+\draw[ax](-.7,0)--(5.2,0);
+\draw[tealbook,line width=1.6pt,->,>=Stealth](0,.64)--(1.09861,.64)node[midway,above]{$\log3$};
+\draw[coral,line width=1.6pt,->,>=Stealth](1.09861,-.7)--(.29389,-.7)node[midway,below]{$-\tfrac12\log5$};
+\draw[rulegray,dashed](1.09861,.64)--(1.09861,-.7);
+\fill[coral](.29389,0)circle(2pt);\draw[coral,dotted](.29389,0)--(.29389,-.7);
+\node[below]at(0,0){$0$};
+\draw[tealbook,thick](4.63105,-.2)--(4.63105,.2)node[above]{$\log406-1.3753$};
+\node[blk,text width=37mm]at(8.06,0){二つの素点は\\どちらも $n_v=1$};
+\end{tikzpicture}
+\captionof{figure}{$x=9\sqrt5$ での左辺は正負の二つの量の和である。図の横軸は自然対数の単位で描いた。}
+\end{panel}
+
+従って全実の場合の不等式は
+\[
+ \underbrace{\log3-\tfrac12\log5}_{0.293893\ldots}
+      <\underbrace{\log406-1.3753}_{4.631053\ldots}
+\]
+となる。この一例だけなら上界にはかなり余裕がある。強みは $x$ の次数に応じた余分な定数が付かないことにある。次巻では一つの整数等式の背後に複数の代数的な点を用意し、素因数の重複度に応じて測り方を替える。
+
+\notice{帰ってきた九}{序章で $9$ を一つの場所でだけ測った。$9$ 自身は有理数だから定理 \ref{two} の $x$ に代入はできない。$9\sqrt5$ で局所の計算を再利用できたのは、$3$ での不分岐性と単元の性質による。}
+
+\section*{演習と解答}
+\begin{exercise}[水平部分に届くか]
+$c=2,d=1$ で $T=2,3,4$ を比べ、最適な $w$ を各一つ求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2c-d=3$。$T=2,3$ は $w=1$ で最大値一。$T=4$ は $w=\sqrt3/2$ で、最大値は $1-(2-\sqrt3)^2/3$。
+\end{proof}
+\begin{exercise}[完全な重複]
+$c=d>0$ の場合 $b_T$ を簡単にせよ。$T$ を無限大にするとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$b_T=c-c(\sqrt T-1)^2/(T-1)=2c/(\sqrt T+1)$。零に近づく。一点で大きいことと区間全体で大きいことは異なる。
+\end{proof}
+\begin{exercise}[逆数]
+非零の $x$ を $1/x$ に替えると定理 \ref{two} の両辺はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+座標交換は長さと有限素点での最小付値を保つ。$\nu_v(x)\ne0$ なら選ばれる $t_v$ は同じ。単元なら積の公式から $\partial(1/x)=-x^{-2}\partial x$ とでき、切った値も同じ。全実性も保たれる。
+\end{proof}
+\begin{exercise}[一つの単元で試す]
+$x=(1+\sqrt5)/2$ で両辺を直接比べよ。$5$ の上での一次係数に注意せよ。
+\end{exercise}
+\begin{proof}[解答]
+$x$ のノルムは $-1$ で全有限素点で単元。$5$ 以外は $d_v=0$。$5$ の上で $f(X)=X^2-X-1$ と置くと $f(\langle x\rangle)\in\xi A$ であり、
+$\partial x=-\theta(f(\langle x\rangle)/\xi)/f'(x)$。従って $-\tfrac12\log5\le d_v\le0$。両共役を $x,x'$ とすると $(1+x^2)(1+x'^2)=5$ より $2h_2(x)=\tfrac12\log5$。全実版の右辺は負である。そこで $d_v$ を厳密に求める。$A/5A=V_0$ で $\langle x\rangle$ の像を $b$ とする。$f(b)=(b-1/2)^2$。$b-1/2$ の最初の剰余は $x-1/2=\sqrt5/2$ の法 $5$ での像である。付値が $\log5$ より小さいときはこの剰余で付値が決まるので、$\nu^\flat(b-1/2)=\tfrac12\log5$。従って $f(b)$ と $\xi$ の還元はともに付値 $\log5$。比の還元は単元であり、$A$ でも単元となる（[H] p.10）。よって左辺は $-\tfrac12\log5$。$1.3753<\log5$ が求める不等式である。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の印刷頁と番号である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。角括弧は巻末の原典案内と共通である。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{高さとテンソル}
+\begin{indexsheet}
+\indexrow{eur}{Euclidean metric}{二乗和から作る高さ}{[H] 2}
+\indexrow{pf}{product formula}{有理表示への依存を消す}{[H] 7}
+\indexrow{metric}{projective height}{座標変換を含めた高さ}{[H] 2}
+\indexrow{flag}{flag basis}{目標に補う整数行}{[H] 7}
+\indexrow{third}{target line}{近さの基準に選んだ直線}{[H] 7}
+\indexrow{smith}{Smith factors}{対角成分ごとの割れ方}{[P] 1}
+\indexrow{loss}{scale}{割れ方の深さを測る倍率}{[P] 1}
+\indexrow{legs}{placed tensor}{添字の位置を指定した配列}{[P] 2}
+\indexrow{placed}{restriction}{点ごとに選ぶ写像}{[P] 2, D1.1}
+\indexrow{direct}{direct sum}{全点でブロックを分ける}{[P] 2, D1.1}
+\indexrow{width}{mean width}{配置が直和に与える重み}{[P] 2}
+\indexrow{perim}{convex hull}{周長の半分をとる}{[P] 2}
+\indexrow{func}{tensor functional}{局所値が従う三規則}{[P] 2, D1.2}
+\indexrow{adel}{simultaneous adelic comparison}{全尺度で共通の法則}{[P] 3, T1.3}
+\indexrow{law}{probability law}{選択を測定ごとに替えない}{[P] 3}
+\indexrow{window}{frequency measures}{測定の深さと付値の積分}{[H] 33, E4.3}
+\end{indexsheet}
+\clearpage
+\section*{持ち上げと局所計算}
+\begin{indexsheet}
+\indexrow{witt}{tilt valuation ring}{両立する根の列を使う環}{[H] 8}
+\indexrow{witt}{Witt ring}{いくつもの評価を備えた環}{[H] 8}
+\indexrow{witt}{Teichmüller lift}{積を保つ持ち上げ}{[H] 8}
+\indexrow{alg}{algebraic lift}{最小多項式の単根を保つ}{[H] 10}
+\indexrow{discrepancy}{bracket}{根の列を一つ選ぶ}{[H] 8}
+\indexrow{unram}{unramified place}{素因数の次数から係数を測る}{[H] 2}
+\indexrow{ram}{ramified place}{一次係数の分母に注意}{[H] 2}
+\indexrow{pivot}{pivot}{非零出力の最小付値}{[H] 8}
+\indexrow{iso}{isolated layers}{一つの枠での二層の合計}{[H] 12, L2.4}
+\indexrow{orbit}{order profile}{各周波数での層数}{[H] 7}
+\indexrow{orbit}{mark}{測定の対象になる点}{[H] 7}
+\indexrow{orbit}{slots}{同じ入力を使う周波数}{[H] 8}
+\indexrow{contact}{Frobenius}{周波数を素数倍する作用}{[H] 8}
+\indexrow{kappa}{contact}{先の核による付値の増加}{[H] 10}
+\indexrow{gain}{local gains}{補正後の有限素点の量}{[H] 7}
+\indexrow{separate}{separating slots}{単独の測定から得る両側評価}{[H] 12}
+\end{indexsheet}
+\clearpage
+\section*{二次形式と大域的な評価}
+\begin{indexsheet}
+\indexrow{reciprocal}{reciprocal frequency}{積分を通常の長さに直す}{[H] 9}
+\indexrow{same}{archimedean terms}{同じ側と反射側を分ける}{[H] 8}
+\indexrow{subdiv}{subdivision}{点を動かさずに区間を分ける}{[H] 9}
+\indexrow{opposite}{complex conjugation}{全埋め込みに対する条件}{[H] 9}
+\indexrow{self}{totally real mark}{反射項で負号を使える点}{[H] 9}
+\indexrow{stability}{stable}{各直線の質量を点検する}{[H] 7}
+\indexrow{circle}{antipode}{異なる直線の行を組にする}{[H] 15}
+\indexrow{absolute}{absolute spectral height inequality}{局所の量を高さと比べる}{[H] 9, T2.1}
+\indexrow{cutoff}{unrestricted weights}{目標の高さを切り上げる}{[H] 18, T3.3}
+\indexrow{transfer}{product formula for windows}{測定と素点の比較をつなぐ}{[W] 45, T6.6}
+\indexrow{dynkin}{monomial flag}{対称冪で順に行を並べる}{[H] 166}
+\indexrow{J}{Dynkin index}{局所と大域に共通の係数}{[H] 166}
+\indexrow{trace}{scalar energy}{補助の層数が残す項}{[H] 172}
+\indexrow{carry}{carry}{整数部分の差が作る関数}{[H] 175}
+\indexrow{onebound}{two layers on one interval}{一つの重みで区間を測る}{[H] 19, C3.5}
+\indexrow{opt}{choosing the weight}{増減する対数長をそろえる}{[H] 20}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent 三つの原稿はいずれも OpenAI の2026年12月14日公開版を参照した。頁は各PDFの印刷頁であり、定理番号は原稿ごとに独立である。題名から本文を開ける。
+
+\paragraph{[H] 二層の式に戻る}
+\orig{\textit{Absolute spectral height inequalities on the projective line}}。p.1 の Theorem 1.1 を手元に置き、p.2 の分岐の例を p.12 の Lemma 2.4 と照合する。p.13 の Example 2.5 は表紙の図のもとになった計算である。p.8 の式 (2.2) と p.9 の式 (2.3), (2.4) を分け、pp.19--21 で係数 $1/2$ と逆数長がどこに入ったかを確認する。
+
+\paragraph{[P] 配置を動かす}
+\simref{\textit{Simultaneous adelic comparison and arithmetic tensor geometry}}。p.1 で行列を使い、pp.2--3 の Definitions 1.1--1.2 と Theorem 1.3 に進む。p.3 の尺度変換では係数の付値と距離の一方だけを変えたときの違いに注意する。より進んだ例は p.19 の Example 2.10 にある。
+
+\paragraph{[W] 同じ入力の再利用}
+\emwref{\textit{The {\normalfont\fontspec{lmroman10-italic.otf}Erdős}--Mollin--Walsh conjecture and gaps in powerful progressions}}。p.10 の Lemma 2.7 では剰余と評価の核を、pp.23--25 では同時比較の使い方を読む。p.45 の Theorem 6.6 は [H] §5 の比較への入力である。本シリーズでは第16巻でこの原稿の整数論への応用を扱う。
+
+\paragraph{[H] 一般の証明を調べる順}
+p.33 の Example 4.3 から p.145 の Theorem 8.4 に進み、必要に応じて pp.39, 81, 97, 105 へ戻る。最後に p.166 の式 (9.1) と p.174 の式 (9.13) を並べる。後者の二つの誤差を小さくする手段は pp.176, 188 で別の結果になっており、結論は p.194 にある。
+
+\notice{読後の問い}{$T$ を一つ選んだ後に素数ごとに選び直せる量は何か。逆に、同じ素数の二つの枠で独立に選ぶことができないものは何か。}
+\par\bigskip\noindent{\color{rulegray}\hrulefill}\par
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月24日　v01}\par
+\end{document}

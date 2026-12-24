@@ -2,7 +2,7 @@
 
 ## ブラウザで修正する
 
-1. [原稿一覧](src) から該当する `vol1.tex` 〜 `vol13.tex` を開き、鉛筆のボタンで編集します。各巻は図や文献を含む一つのファイルです。
+1. [原稿一覧](src) から該当する `vol1.tex` 〜 `vol14.tex` を開き、鉛筆のボタンで編集します。各巻は図や文献を含む一つのファイルです。
 2. 変更内容を短く書いて **Commit changes** を選びます。複数人で同じ章を直すときは新しいブランチを作り、Pull Request で差分を確認してから `main` にマージしてください。
 3. [Actions](https://github.com/ROADSTER2014/arithmetic-tensor-geometry/actions/workflows/books.yml) で完了を確認し、[PDF一覧](pdf) で修正箇所とその前後を確認します。PDFと `pdf/build.json` は自動生成されます。手で書き換える必要はありません。
 
