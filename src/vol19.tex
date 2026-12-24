@@ -1,0 +1,1891 @@
+% !TeX program = xelatex
+% 2026-12-24 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第19巻　算術テンソル幾何とZilber–Pink予想　v01},pdfsubject={特別な交わりをどう数えるか},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第19巻\quad 算術テンソル幾何とZilber–Pink予想}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\orig}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{#1}}
+\newcommand{\tensorref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\adref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{#1}}
+\newcommand{\periodref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{#1}}
+\newcommand{\lrref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf}{#1}}
+\newcommand{\pinkref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{#1}}
+\newcommand{\bealref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{#1}}
+\newcommand{\emwref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{#1}}
+\newcommand{\simref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{#1}}
+\newcommand{\heightref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\broref}[1]{\href{https://arxiv.org/pdf/2612.26449v1}{#1}}
+\newcommand{\genref}[1]{\href{https://arxiv.org/pdf/2612.33466v1}{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\DeclareMathOperator{\Opt}{Opt}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Gr}{Gr}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\pila}[1]{\href{https://swc-math.github.io/aws/2023/2023PilaNotes.pdf}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,19};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第19巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){Zilber–Pink予想};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){特別な交わりをどう数えるか};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x={(31mm,1mm)},y={(-10mm,15mm)},z={(-6mm,-19mm)}]
+\foreach \a in {-1,1}{\foreach \b in {-1,1}{
+\draw[white,opacity=.42,line width=.43pt](-1,\a,\b)--(1,\a,\b)
+ (\a,-1,\b)--(\a,1,\b) (\a,\b,-1)--(\a,\b,1);}}
+\foreach \a in {-.5,0,.5}{
+\draw[sea,opacity=.2,line width=.33pt](\a,-1,-1)--(\a,1,-1)--(\a,1,1)
+ (-1,\a,-1)--(1,\a,-1)--(1,\a,1)
+ (-1,1,\a)--(1,1,\a) (1,-1,\a)--(1,1,\a);}
+\end{scope}
+\draw[sea,opacity=.42,dashed](-58,11.6)--(-15,3) (15,-3)--(58,-11.6);
+\draw[sea,line width=1.45pt](-35,7)--(35,-7);
+\draw[sun,line width=1.35pt](-10.5,-39)--(10.5,39);
+\fill[white](0,0)circle(1.6);
+\draw[white,opacity=.65](0,0)circle(4.35);
+\node[sea,font=\Large,fill=ink,inner sep=2pt]at(48,-11){$\Delta$};
+\node[sun,font=\Large,fill=ink,inner sep=2pt]at(-14,-40){$Y$};
+\node[white,font=\large]at(7,5.6){$x$};
+\end{scope}
+\node[white,font=\large]at(91,214){$\delta(x)=1\ <\ 2=\delta(Y)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+三次元の空間に二本の直線がある。二本が交わることは次元だけからは期待しにくい。それでも、選び方によっては一点を共有する。片方の直線を固定し、もう一方を数論的に決まる無数の曲線から選べるとしたら、交点は何個あるだろう。
+
+本巻の出発点は、楕円曲線を三つ並べてできる空間である。表紙の二直線の交点は、三つの楕円曲線がすべて同型になる点だが、虚数乗法を持たない。この点がなぜ数える対象になるかを、序章と第1章で計算する。
+
+\section*{原典と対象}
+\noindent\key{[Z]}\enspace OpenAI, \orig{\textit{Effective Zilber--Pink for mixed Shimura varieties}}（2026年12月11日版、全156頁）。主定理は Theorems 1.1, 1.2 である。
+
+二つの主張の一方は複素数上の部分多様体を対象とし、次数の総和に計算可能な上限を与える。他方では代数的数で与えられた入力から、最適な部分多様体を一つずつ記述する。仮定がどこで違い、どんな役割を果たすかに注意して読み進めよう。
+
+\section*{読み方}
+\bookref{9}{第9巻}で扱ったホッジ構造とテンソルが後半で登場する。前半は既約成分、次元、次数、射影の基本性質を前提とする。後半で必要な周期比較は、仮定と出力を明示して引用する。原典の第9--16節のすべての技術的補題を証明し直す構成ではない。
+
+本巻は生成AIを用いた学習用解説である。原典の数学的主張、解説のために補った例、形式化の公開検査記録は区別する。原典の独立査読や Lean による再検証は行っていない。
+
+\notice{表紙の図}{$x=(1/2,1/2,1/2)$ を通る対角線 $\Delta$ と方向 $(1,2,3)$ の直線 $Y$ を射影して描いた。奥行きを省略している。}
+
+\chapterfree{上界を求める道と列挙する道}\label{map}
+\noindent どちらの道でも、最も深い入力は一つの最適部分多様体の複雑さを抑えることである。それをどう使うかが二つの主定理で異なる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　直線上の交点}\\$Y(1)^3$ で最小の特別部分多様体を探す};
+\node[blk,text width=117mm](b)at(0,-2.14){\hyperref[c1]{第1章　欠陥と最適性}\\包含関係で最適性を判定し、二つの主定理を読み分ける};
+\node[alt,text width=52mm](c)at(-3.33,-4.91){\hyperref[c2]{第2章　共通の切断}\\すべての複素係数を\\一つの族で扱う};
+\node[alt,text width=52mm](d)at(3.33,-4.91){\hyperref[c3]{第3章　次数の総和}\\一つの上界を\\チャウ形式の個数に移す};
+\node[blk,text width=117mm](e)at(0,-7.66){\hyperref[c4]{第4章　周期とホッジテンソル}\\特別閉包の次元を旗の軌道の次元に読み替える};
+\node[blk,text width=52mm](f)at(-3.33,-10.4){\hyperref[c5]{第5章　有限精度の比較}\\接空間の次元から\\拡大が止まる理由を追う};
+\node[blk,text width=52mm](g)at(3.33,-10.4){\hyperref[c6]{第6章　算術テンソル幾何}\\比較を支える\\共役点と高さの評価を読む};
+\node[alt,text width=117mm](h)at(0,-13.16){\hyperref[c7]{第7章　最適な部分多様体を列挙する}\\有限個の候補を作り、欠陥を測って絞り込む};
+\draw[go](a)--(b);\draw[go](c|-b.south)--(c);\draw[go](c)--(d);\draw[go](d)--(d|-e.north);
+\draw[go](f|-e.south)--(f);\draw[go](f)--(g);\draw[go](f)--(f|-h.north);
+\end{tikzpicture}
+\end{center}
+\key{最短の読み方}\quad 序章、第1章、第3章の数え上げ、第7章の順で、何を数える定理なのかが分かる。個別の上界の証明には第4--6章を使う。
+
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+
+\chapterfree{序章　特別な点でなくても数えたい}\label{zero}
+\noindent 二つの曲線は平面では交わりやすい。三次元になると、交わること自体が情報になる。どちらかの曲線を無数に動かせる場合にも、その情報を保ったまま交点を一括して扱えるだろうか。
+
+\section{次元を足して引く}\label{expected}
+滑らかな $s$ 次元多様体 $S$ に、滑らかな部分多様体 $Y,T$ があるとする。交点 $x$ で接空間の和が全体を張れば、横断的な交わりである。このとき
+\[
+ \dim(T_xY\cap T_xT)=\dim Y+\dim T-s .
+\]
+これは部分空間の和の次元公式である。右辺を期待次元と呼ぶ。負のときは、横断的に交わることはできない。交点があってはならないという主張ではない。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\fill[mist](-2.1,-.84)--(1.6,-.84)--(2.35,.84)--(-1.35,.84)--cycle;
+\draw[tealbook,very thick](-1.4,-.74)--(1.7,.74);
+\draw[coral,very thick](-1.34,.74)--(1.64,-.74);
+\fill[ink](.15,0)circle(2.5pt);
+\node at(.15,-1.5){$1+1-2=0$};
+\end{scope}
+\begin{scope}[shift={(6.6,0)}]
+\foreach \j in {-.67,.67}{
+\filldraw[fill=mist,fill opacity=.6,draw=rulegray](-2,\j-.41)--(1.6,\j-.41)--(2.34,\j+.41)--(-1.26,\j+.41)--cycle;}
+\draw[tealbook,very thick](-1.57,.46)--(1.74,.92);
+\draw[coral,very thick](-1.45,-.41)--(1.94,-.94);
+\node at(.15,-1.5){$1+1-3=-1$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左は平面内の二直線。右は異なる高さにある二直線で、紙面への射影で重なっても空間では交わらない。}
+\end{panel}
+
+一般の既約部分多様体の交わりについても、既約成分 $Z$ が
+\[
+ \dim Z>\dim Y+\dim T-\dim S
+\]
+を満たすとき、期待より大きいと言う。ここでは特に $T$ として数論的な条件で定まる特別部分多様体を選ぶ。同じ大きさの交わりでも、どの $T$ を用いて見つけたかで評価が変わり得る。そこで $Z$ を含む最小の特別部分多様体を調べる。
+
+\section{楕円曲線を三つ並べる}\label{modular}
+複素楕円曲線を同型の違いを無視して分類する座標が $j$ 不変量である。モジュラー曲線 $Y(1)$ を $j$ によりアフィン直線と同一視すれば、$S=Y(1)^3$ の点は三つの複素数 $(j_1,j_2,j_3)$ である。ここでの $Y(1)$ は空間の固有名で、後から選ぶ部分多様体 $Y$ とは別である。
+
+\paragraph{一つの座標の条件}
+$E=\C/\Lambda$ の自己準同型は $\lambda\Lambda\subseteq\Lambda$ を満たす複素数 $\lambda$ に対応する。整数倍以外の自己準同型があるとき、$E$ は虚数乗法を持つといい、CM と略記する。そのような $E$ の $j$ は特異モジュライと呼ばれ、代数的整数である。従って $1/2$ は楕円曲線の $j$ にはなるが、CM の $j$ にはならない。
+
+\paragraph{二つの座標の条件}
+楕円曲線の間の全射準同型で核が有限なものを同種写像という。核が位数 $N$ の巡回群になる同種写像で二曲線を結べる条件は、古典的なモジュラー多項式を用いて $\Phi_N(j_i,j_k)=0$ と書ける。$N=1$ は同型、すなわち座標の一致を表す。
+
+この空間の特別部分多様体は、$j_i$ を特異モジュライに固定する条件と、上の二座標の条件をいくつか課した集合の既約成分である。条件を一つも課さなければ全空間となる。以上の事実は \pila{Pila の講義録、p.6} を参照。
+
+\begin{panel}
+\begin{tikzpicture}
+\foreach \x/\n in {0/1,3.5/2,7/3}{\node[blk,minimum width=16mm](e\n)at(\x,0){$E_{\n}$\\$j_{\n}$};}
+\draw[go](e1)--node[above]{$\Phi_M$}(e2);\draw[go](e2)--node[above]{$\Phi_N$}(e3);
+\node[below,align=center]at(3.5,-1.04){一つの曲線を動かすと、固定した次数の同種先は有限個};
+\end{tikzpicture}
+\captionof{figure}{条件を辺で表す。巡回部分群の候補は有限群 $E[N]$ の部分群なので有限個である。辺の本数だけで独立な条件の個数を決めることはできない。}
+\end{panel}
+
+\begin{example}[対角線]
+$\Delta=\{(j,j,j):j\in\C\}$ は二つの $\Phi_1$ で切り出される特別曲線である。特別点になるには三座標すべてが CM でなければならない。従って $\Delta$ の各点が特別点になるわけではない。
+\end{example}
+
+\section{半分という座標の役割}\label{line}
+[Z] p.2 の例を具体的な直線で調べよう。$a=1/2$ とし、
+\[
+ x=(a,a,a),\qquad Y=\{(a+t,a+2t,a+3t):t\in\C\}
+\]
+とする。$Y\cap\Delta=\{x\}$ は $a+t=a+2t$ だけで分かる。
+
+\begin{prop}\label{lineth}
+$x$ を含む最小の特別部分多様体は $\Delta$、$Y$ を含む最小の特別部分多様体は $S$ である。
+\end{prop}
+\begin{proof}
+$x$ に対応する楕円曲線を $E$ とする。CM を持たないから $\operatorname{End}(E)=\Z$。自己同種写像は零でない整数 $m$ の倍写像で、その核は
+\[
+ (m^{-1}\Lambda)/\Lambda\simeq(\Z/|m|\Z)^2.
+\]
+$|m|>1$ ならこの群は巡回群でない。よって $\Phi_N(a,a)=0$ が起こるのは $N=1$ に限る。従って $x$ で成り立つ特別な条件は座標の一致だけで、全部合わせると $\Delta$ である。
+
+$Y$ に沿って恒等的に成り立つ条件は、特に $t=0$ で成り立つ。候補は上の座標の一致だけである。しかし異なる二座標の差は零でない定数と $t$ の積なので恒等的には消えない。従って $Y$ はどの真の特別部分多様体にも含まれない。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=30mm](x)at(0,0){点 $x$\\次元 $0$};
+\node[blk,text width=30mm](y)at(6.7,0){直線 $Y$\\次元 $1$};
+\node[alt,text width=30mm](d)at(0,2.4){対角線 $\Delta$\\次元 $1$};
+\node[alt,text width=30mm](s)at(6.7,2.4){全空間 $S$\\次元 $3$};
+\draw[go](x)--node[left]{$+1$}(d);\draw[go](y)--node[right]{$+2$}(s);
+\draw[go](x)--node[above]{$\subsetneq$}(y);\draw[go](d)--node[above]{$\subsetneq$}(s);
+\end{tikzpicture}
+\captionof{figure}{横は包含、縦は最小の特別部分多様体を取る操作。次元の増加を欠陥と呼ぶ。}
+\end{panel}
+
+$x$ の欠陥は一である。$Y$ の欠陥は二である。$Y$ の中で $x$ を真に含む既約閉部分多様体は $Y$ 自身しかない。だから $x$ からどのように大きくしても欠陥が増える。次章ではこの性質を「最適」と定義する。$x$ は最適な点だが、欠陥零の特別点ではない。
+
+\notice{ここで分かった範囲}{交点 $x$ が一つの最適点であることを確かめた。別の特別曲線と $Y$ が交わる可能性は残る。$\Opt(Y)$ の全体を求めたわけではない。}
+
+\section*{演習と解答}
+\begin{exercise}[期待次元]
+四次元空間の中の曲面と曲線が一点で交わる。期待次元と実際の交わりの次元の差はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+期待次元は $2+1-4=-1$、実際の次元は零。差は一である。曲線を曲面に替えれば期待次元は零になり、一点での交わりはこの意味で過剰にならない。
+\end{proof}
+\begin{exercise}[非巡回性]
+$|m|=6$ の倍写像の核の位数と元の最大位数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+核は $(\Z/6\Z)^2$ で位数 $36$。任意の元を六倍すると零であり、$(1,0)$ の位数は六。最大位数は六なので巡回群ではない。
+\end{proof}
+\begin{exercise}[二つの傾きを同じにする]
+$Y'=\{(a+t,a+t,a+3t):t\in\C\}$ とする。最小の特別部分多様体と欠陥を計算し、$x$ が $Y'$ の中で最適かを判定せよ。
+\end{exercise}
+\begin{proof}[解答]
+最初の二座標が常に等しいので、最小の特別部分多様体は $j_1=j_2$ の曲面である。追加の条件は命題 \ref{lineth} と同じ論法で排除できる。欠陥は $2-1=1$。$x$ の欠陥と等しいので、厳密な増加がなく最適ではない。
+\end{proof}
+
+
+\chapter{欠陥と最適な部分多様体}\label{c1}
+\noindent 何を数えれば、期待より大きい交わりを同時に扱えるだろうか。交点すべてを点として数えると、一つの曲線に無限個の点が載ってしまう。そこで、ある点を含むより大きな部分多様体に同じ現象が続いているかを調べる。
+
+\section{特別閉包と非常に一般の点}\label{special}
+以下 $S$ は複素混合志村多様体とする。[Z] では Pink の定義を採用し、純粋な志村多様体も含める。特別部分多様体は部分データの連結成分から来る像で、ヘッケ移動も許す。混合の場合に何が加わるかは第4章で見る。ここでは [Z] 第2節から次の事実を使う。
+
+\begin{itemize}
+ \item 特別部分多様体は既約閉代数部分多様体で、標準模型では $\Qa$ 上定義される。全体は高々可算である。
+ \item 各点 $x$ を含む最小の特別部分多様体 $S_x$ がある。ここで最小とは、$x$ を含むどの特別部分多様体にも含まれることをいう。
+\end{itemize}
+二番目の事実は、点を一意化領域に持ち上げ、そのホッジ構造を定める準同型を通す最小の有理代数群を取ることから得られる。群の軌道が部分データを与えることと、その像が閉であることが [Z] Lemmas 2.2, 2.3 の役割である。
+
+\begin{definition}\label{defs}
+空でない既約構成可能集合 $Z\subseteq S$ の閉包を含む最小の特別部分多様体を $S_Z$ と書く。特別次元と欠陥を
+\[
+ a(Z)=\dim S_Z,\qquad \delta(Z)=a(Z)-\dim Z
+\]
+と定める。$S_Z$ が $S$ の連結成分全体であるとき $Z$ はホッジ一般であるという。
+\end{definition}
+
+\begin{lemma}\label{vg}
+$Z$ の非常に一般の点 $x$ で $S_x=S_Z$ が成り立つ。
+\end{lemma}
+\begin{proof}
+$Z$ を含まない特別部分多様体 $T$ との交わり $T\cap Z$ をすべて除く。これは高々可算個の真の相対閉集合を除く操作で、非可算な代数閉体 $\C$ 上では点が残る。そのような点 $x$ を含む特別部分多様体はすべて $Z$ を含む。特に $S_x$ が $Z$ とその閉包を含み、$Z$ を含む他のどの特別部分多様体にも含まれる。これで定義の $S_Z$ の存在も分かる。
+\end{proof}
+
+「非常に一般」は一つの非空開集合の全点という意味より、除外できる集合の数が多い。例えば $Y(1)$ 上で CM の点をすべて除くときにこの違いが現れる。有限個の射影について、像も同時に非常に一般に選べる。除外する真の閉集合の逆像を一緒に除けばよい。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=32mm](z)at(0,0){既約な $Z$};
+\node[blk,text width=32mm](x)at(0,-2){非常に一般の $x$};
+\node[alt,text width=43mm](c)at(6.68,-1){同じ特別閉包\\$S_Z=S_x$};
+\draw[go](z)--(c);\draw[go](x)--(c);
+\draw[go](z)--(x);
+\end{tikzpicture}
+\captionof{figure}{点に移ると特別次元は保たれる。もとの $Z$ が正次元なら、欠陥は $\dim Z$ だけ増える。}
+\end{panel}
+
+\section{何を拡大して比較するか}\label{optimum}
+部分集合 $Y\subseteq S$ が局所閉であるとは、閉包の中で開であることをいう。$Z$ が $Y$ で相対閉であれば $Z=Y\cap\overline Z$。絶対的な閉性は要求しない。
+
+\begin{definition}\label{opt}
+$Y$ の空でない既約相対閉部分多様体 $Z$ が $Y$ の中で最適であるとは、すべての既約相対閉部分多様体 $W$ に対し
+\begin{equation}\label{strict}
+ Z\subsetneq W\subseteq Y\quad\Longrightarrow\quad
+ \delta(Z)<\delta(W)
+\end{equation}
+が成り立つことをいう。これらの全体を $\Opt(Y)$ と記す。
+\end{definition}
+
+$Y$ の既約成分は必ず最適である。比較すべき真の拡大がないからである。欠陥が小さい順に最初の一個を取る定義とは異なる。序章の例では $x\subsetneq Y$ で両方が最適であった。
+
+\begin{prop}[拡大の原理]\label{enlarge}
+$Y$ の任意の既約相対閉部分多様体 $A$ に対して、$A\subseteq Z,\ \delta(Z)\le\delta(A)$ となる $Z\in\Opt(Y)$ が存在する。
+\end{prop}
+\begin{proof}
+二条件を満たす既約相対閉部分多様体のうち次元が最大のものを選ぶ。候補には $A$ 自身がある。さらに真に拡大すると次元が増すので、欠陥は $\delta(A)$ を越えなければならない。
+\end{proof}
+
+\begin{prop}\label{component}
+$Z\in\Opt(Y)$ は $Y\cap S_Z$ の既約成分である。
+\end{prop}
+\begin{proof}
+この交わりで $Z$ を含む成分を $W$ とする。$Z\subseteq W\subseteq S_Z$ から $S_W=S_Z$。真包含なら $\delta(W)<\delta(Z)$ となり、式 \eqref{strict} に反する。
+\end{proof}
+逆は一般に成立しない。序章末の $Y'$ では $x$ は $Y'\cap\Delta$ の唯一の成分だが、$Y'$ と欠陥が同じである。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.96cm]
+\node[blk](x)at(0,0){$x$\quad $\delta=1$};
+\node[blk](y)at(-2.43,2.04){$Y$\quad $\delta=2$};
+\node[alt](z)at(2.43,2.04){$\Delta$\quad $\delta=0$};
+\draw[go](x)--node[left,font=\small]{増加}(y);
+\draw[go](x)--node[right,font=\small]{減少}(z);
+\node[anchor=west,align=left,font=\small]at(4.27,1.08){$Y$ の中なら最適\\$Y\cup\Delta$ では\\右の拡大も調べる};
+\end{tikzpicture}
+\captionof{figure}{可約な入力での注意。ある一成分で最適であっても、別の成分への拡大で最適性を失う。}
+\end{panel}
+
+\section{二つの有効性}\label{main}
+埋め込み $S\hookrightarrow\PP^n$ を固定する。局所閉部分多様体の次数は射影閉包の次数とする。特に一点の次数は一である。空和は零、無限個の正の項の和は $+\infty$ として
+\[
+ \sigma(Y)=\sum_{Z\in\Opt(Y)}\deg Z
+\]
+と置く。既約な $Y$ なら $Y$ 自身の次数も加算する。
+
+\begin{theorem}[{引用、[Z] Theorem 1.1}]\label{bound}
+複素混合志村多様体 $S$ と射影空間への局所閉埋め込みを固定する。ある再帰関数 $F_S$ が存在し、任意の次数 $d$ 以下の既約局所閉複素部分多様体 $Y\subseteq S$ に対し
+\[
+                      \sigma(Y)\le F_S(d)
+\]
+が成り立つ。
+\end{theorem}
+
+\begin{theorem}[{引用、[Z] Theorem 1.2}]\label{list}
+合同レベルの連結混合志村多様体 $S$ を固定し、標準模型に $\Qa$ 上の局所閉射影埋め込みを与える。数体上の多項式方程式の有限ブール結合により局所閉集合 $X\subseteq S$ が与えられたとする。可約でもよい。このとき複素数上の最適部分多様体を、その欠陥と特別閉包とともにすべて列挙でき、多様体を $\Qa$ 上で記述できる。
+\end{theorem}
+
+再帰関数とは、ここでは自然数を入力して必ず有限時間で値を返す計算法があるという意味である。実用的な計算時間の評価は含まない。有限ブール結合は「かつ」「または」「否定」を有限回使って作る条件で、例えば $f=0,\ g\ne0$ を指定できる。ブール結合で書けても局所閉という仮定は残る。
+
+\begin{center}
+\begin{tabular}{l|p{50mm}|p{50mm}}\toprule
+ &定理 \ref{bound}&定理 \ref{list}\\\midrule
+固定するもの&複素多様体と埋め込み&合同レベルの連結成分と代数的埋め込み\\
+入力&次数の上限 $d$&数体係数で与える $X$\\
+対象&任意の複素係数、既約&代数的係数、可約も可\\
+出力&すべてに通用する数値&各 $Z$ と $\delta(Z),S_Z$\\\bottomrule
+\end{tabular}
+\end{center}
+原典は固定した $S$ に必要な周期の有限データがあることを示す。任意の方程式から志村多様体であるかどうかを判定する手続きまでは与えていない。また $F_S$ は埋め込みにも依存する。例えば射影直線を二次曲線として埋め込めば、同じ抽象曲線の次数は一から二に変わる。
+
+\section{非稠密性を取り出す}\label{pink}
+連結な $S$ の中で $Y$ は既約閉かつホッジ一般とする。次の集合を考える。
+\[
+ D(Y)=\bigcup_{\substack{T\ \text{特別}\\ \codim_S T>\dim Y}}(Y\cap T).
+\]
+各 $T$ に対して期待次元は負である。個々の交わりが閉でも、無限和集合が閉とは限らない。定理 \ref{bound} から何が言えるだろうか。
+
+\begin{corollary}\label{nondense}
+$D(Y)$ は $Y$ の真の閉部分集合に含まれ、その既約成分の次数の和を $F_S(\deg Y)$ 以下にできる。
+\end{corollary}
+\begin{proof}
+$x\in Y\cap T$ なら $S_x\subseteq T$ なので
+\[
+ \delta(x)=a(x)\le\dim T<\dim S-\dim Y=\delta(Y).
+\]
+命題 \ref{enlarge} で $x$ を最適な $Z$ に拡大すると $\delta(Z)<\delta(Y)$ であり $Z\ne Y$。定理 \ref{bound} よりそのような $Z$ は有限個である。既約な $Y$ は有限個の真の閉部分集合の和ではない。その和に含まれる冗長な成分を除けば、次数の和は $\sigma(Y)$ 以下である。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}
+\filldraw[fill=mist,draw=tealbook,thick](0,0)ellipse(4.72 and 1.48);
+\draw[coral,very thick](-3.6,-.48)..controls(-1.4,1.59)and(-.24,-.85)..(2.06,.68);
+\foreach \x/\y in {-2.16/-.75,1.85/-.58,3.15/.21}{\fill[coral](\x,\y)circle(2.6pt);}
+\node[tealbook]at(-3,.65){$Y$};
+\node[above,font=\small]at(.15,1.61){正次元の最適部分と孤立した最適点};
+\end{tikzpicture}
+\captionof{figure}{すべての交点が有限個になるとは限らない。有限個の真の閉部分でまとめて覆うのが非稠密性である。}
+\end{panel}
+
+$\dim Y=1$ なら真の既約閉部分は一点だから、$D(Y)$ 自身が有限となる。序章の直線の例では $\deg Y=1$ となる埋め込みを取れば、$Y$ 自身の寄与を引き、該当する点の個数は $F_S(1)-1$ 以下である。上限の存在から $x$ がただ一つという結論は出ない。
+
+\paragraph{特別点が稠密な場合}
+既約閉 $Y$ に特別点が稠密だとする。各特別点は欠陥零なので、これを含む欠陥零の最適部分に拡大できる。有限個で稠密集合を覆うからどれかは $Y$ 自身である。$\dim S_Y=\dim Y$ と閉性から $Y=S_Y$。これはアンドレ・オールト型の結論であり、ここではホッジ一般を仮定しなかった。
+
+\paragraph{交わりそのものの言葉に戻す}
+$Y$ がホッジ一般とは限らないときも、比較する空間を $A=S_Y$ に取れる。$T\subseteq A$ を特別部分多様体とし、$Y\cap T$ の成分 $Z$ が $A$ での期待次元を越えると仮定する。すると
+\[
+ \delta(Z)\le\dim T-\dim Z<\dim A-\dim Y=\delta(Y).
+\]
+逆に、この最後の厳密な不等式を満たす $Z$ で包含に関して極大のものを選べば、それは最適であり、命題 \ref{component} から $Y\cap S_Z$ の成分である。不等式を並べ替えると
+\[
+ \dim Z>\dim Y+\dim S_Z-\dim A .
+\]
+従って大きすぎる交わりを、その上にさらに大きいものがないところまで延ばす操作を、欠陥の比較だけで表せた。
+
+\begin{example}[空間を替える影響]
+$Y=\Delta\subset Y(1)^3$ とする。全空間で $T=\Delta$ との交わりを見ると、次元一は期待次元 $-1$ を越える。ところが $A=S_Y=\Delta$ を基準にすると期待次元は一で、過剰はない。最初から $Y$ の全点にある二つの関係を、例外として数えるかどうかが違うのである。
+\end{example}
+
+\begin{corollary}[稠密な点の特別次元]
+特別次元が $j$ 以下の点からなる集合のザリスキー閉包の各既約成分 $C$ は $\delta(C)\le j$ を満たす。
+\end{corollary}
+\begin{proof}
+他の既約成分との交わりを除いた $C$ の開部分でも、与えられた点は稠密である。$\delta(C)>j$ なら、それらの点を命題 \ref{enlarge} によって $C$ の真の最適部分に拡大できる。定理 \ref{bound} によって有限個の真の閉部分集合で稠密集合を覆うことになり、矛盾する。
+\end{proof}
+
+\section*{演習と解答}
+\begin{exercise}[最小の特別閉包の単調性]
+$A\subseteq B$ なら $a(A)\le a(B)$ を示せ。$\delta$ について同じ単調性が成立するか。
+\end{exercise}
+\begin{proof}[解答]
+$S_B$ が $A$ を含むため $S_A\subseteq S_B$。一方、序章の $x\subset\Delta$ では $\delta(x)=1>0=\delta(\Delta)$、$x\subset Y$ では逆の順序になる。欠陥は二つの次元の差である。
+\end{proof}
+\begin{exercise}[等号を許すと何が起きるか]
+特別曲線 $C$ 上のすべての特別点を考える。定義 \ref{opt} の $<$ を $\le$ にすると、なぜ有限性に不都合があるか。$C=Y(1)$ で考えよ。
+\end{exercise}
+\begin{proof}[解答]
+$C$ と特別点はともに欠陥零なので全特別点が条件を満たしてしまう。$Y(1)$ には無限個の CM 点がある。例えば格子 $\Z+\Z\,ki$ の自己準同型環は $\Z[ki]$ であり、$k=1,2,\ldots$ について判別式 $-4k^2$ が異なるため同型にならない。
+\end{proof}
+\begin{exercise}[可約な集合]
+図の $Y\cup\Delta$ で $x$ が最適にならないことを示し、$Y$ 自身の最適性は失われないことを説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+$\Delta$ は $x$ を真に含み欠陥が小さい。$Y$ は和集合の一つの既約成分なので、これを真に含む既約部分はない。したがって $Y$ は最適である。
+\end{proof}
+\begin{exercise}[次数だけを知ったとき]
+次数四の既約曲線 $C$ が $\sigma(C)\le17$ を満たすとき、$C$ の最適点は何個以下か。次数四の曲面なら真の最適部分はすべて点か。
+\end{exercise}
+\begin{proof}[解答]
+$C$ 自身が四を使い、残りは各一点につき一なので十三個以下。曲面では曲線が最適になる可能性もあり、次数の上限だけで次元を零に限定することはできない。
+\end{proof}
+
+
+\chapter{一つの切断で全体を数える}\label{c2}
+\noindent 次数が一の点も、いくらでも並べれば次数の総和は大きくなる。一つの最適部分多様体の次数を抑えるだけでは、個数の制御が抜け落ちる。[Z] 第3節では、係数の動く族の同じファイバーを何度も使って、一度の切断で全体を抑える。
+
+\section{開集合と二種類の閉包}\label{closure}
+$\overline Y$ はこの節では $S$ 内でのザリスキー閉包とする。特別閉包 $S_Y$ とは別の操作である。$\overline Y$ を作ると開部分の境界が戻る。例えば $Y=\Delta\setminus\{x\}$ なら $\overline Y=\Delta$。境界を加えるとき最適性はどう変わるだろうか。
+
+\begin{lemma}[{[Z] 第3節}]\label{meet}
+局所閉な $Y$ に対し、閉包を取る操作は
+\[
+ \Opt(Y)\longleftrightarrow
+ \{T\in\Opt(\overline Y):T\cap Y\ne\varnothing\}
+\]
+の全単射であり、次数と欠陥を保つ。
+\end{lemma}
+\begin{proof}
+$Z$ が $Y$ の既約相対閉部分なら、$\overline Z\cap Y=Z$。$Z$ は $\overline Z$ において稠密開であり、次元、特別閉包、射影閉包は変わらない。$\overline Z$ を真に含む $\overline Y$ の既約閉部分 $W$ は $Y$ と交わるので、$W\cap Y$ は $W$ の稠密開部分である。次元を比較すれば $Z$ を真に含む。逆に $Y$ 内での真の拡大も閉包を取って真の拡大になる。この二方向の対応と式 \eqref{strict} から従う。
+\end{proof}
+
+ここで必要なのは $Y$ が $\overline Y$ において開であることだけで、既約性は不要である。特に $\sigma(Y)\le\sigma(\overline Y)$。境界を定義する方程式が非常に複雑でも、上限を求める目的には影響しない。
+
+\begin{panel}
+\begin{tikzpicture}
+\draw[tealbook,line width=1.1pt](-.35,1.35)--(10.6,1.35);
+\foreach \x in {.65,4.3,7.64}{\fill[tealbook](\x,1.35)circle(2.5pt);}
+\draw[tealbook,line width=1.1pt](-.35,-.43)--(10.6,-.43);
+\foreach \x in {.65,7.64}{\fill[tealbook](\x,-.43)circle(2.5pt);}
+\draw[coral,thick,fill=white](4.3,-.43)circle(3pt);
+\draw[go](4.3,1.05)--(4.3,-.11);
+\node[right]at(4.62,.47){一点を除く};
+\node[left]at(-.45,1.35){$\overline Y$};\node[left]at(-.45,-.43){$Y$};
+\end{tikzpicture}
+\captionof{figure}{序章の直線から最適点を一つ除く場合。残りの最適点は保たれ、直線の次数も変わらない。点の個数は模式的に描いた。}
+\end{panel}
+
+\section{射影で失う特別次元}\label{projection}
+積の一部の座標を残す射影 $\pi$ を考える。特別閉包を因子ごとに求めて積を取ると、異なる因子の間の関係を落としてしまう。例えば $Y(1)^2$ の対角線 $D$ で
+\[
+ a(D)=1,\qquad a(\pi_1D)+a(\pi_2D)=2 .
+\]
+そこで特別次元の差 $a(A)-a(\pi A)$ に注目する。
+
+\begin{lemma}[{引用、[Z] Lemma 2.4}]\label{drop}
+混合志村多様体の積の中で $A\subseteq B$ は既約構成可能集合、$\pi$ は部分積への射影とする。このとき
+\begin{equation}\label{monotone}
+ a(A)-a(\pi A)\le a(B)-a(\pi B).
+\end{equation}
+\end{lemma}
+
+\paragraph{群で見る証明の要点}
+一意化領域の点 $\xi$ に対応する二重次数分解について、$F^0$ は第一添字が非負の成分の和である。$\xi$ を通る特別な部分領域の群を $H$ として
+\[
+ K_H=\ker(d\pi|_{\Lie H_\C}),\qquad
+ k_\xi(H)=\dim_\C K_H/F^0K_H
+\]
+と書く。領域の次元は $\dim_\C(\Lie H_\C/F^0\Lie H_\C)$。射影が各二重次数で像に全射なので、射影で失う次元が $k_\xi(H)$ である。核は正規部分群のリー環で、同じ連結領域を動くときこの数は変わらない。
+
+$B$ の非常に一般の点から得る最小の群を $H$ とする。その領域の像に $A$ が含まれるので、$A$ の非常に一般の点を同じ領域の $\xi$ に持ち上げられる。ここでの最小の群 $M_\xi$ は $H$ の部分群である。同じ二重次数分解で $K_{M_\xi}$ の負の第一添字の成分を $K_H$ の対応する成分に含めれば
+\[
+ a(A)-a(\pi A)=k_\xi(M_\xi)\le k_\xi(H)=a(B)-a(\pi B).
+\]
+始めから別々の持ち上げで作った部分空間の間には、この包含をそのまま書けない。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=36mm](a)at(0,2.35){$D$\\$a=1$};
+\node[blk,text width=36mm](b)at(6.65,2.35){$Y(1)^2$\\$a=2$};
+\node[alt,text width=36mm](x)at(0,0){$Y(1)$\\$a=1$};
+\node[alt,text width=36mm](y)at(6.65,0){$Y(1)$\\$a=1$};
+\draw[go](a)--node[above]{包含}(b);
+\draw[go](a)--node[right]{差 $0$}(x);\draw[go](b)--node[right]{差 $1$}(y);
+\draw[go](x)--node[above]{等しい}(y);
+\end{tikzpicture}
+\captionof{figure}{第一座標への射影。対角線上では第二座標はすでに決まっており、全空間では独立な一方向を失う。}
+\end{panel}
+
+後で使うのは式 \eqref{monotone} を移項した
+\[
+             a(B)-a(A)\ge a(\pi B)-a(\pi A)
+\]
+でもある。ある一座標で見える増加分は、他の座標を付けたまま測っても少なくともそれだけ残る。
+
+\section{同じファイバーを繰り返す}\label{common}
+$B\subseteq S^u$ を次元 $t$ の局所閉集合、$\calX\subseteq B\times S$ を相対閉とする。ファイバーを $\calX_b$ と書く。$R_0=B$ とし、
+\[
+ R_i=\{(b,x_1,\ldots,x_i): b\in B,\ x_j\in\calX_b\ (1\le j\le i)\}.
+\]
+毎回独立に $b$ を選び直すのでなく、同じ $b$ を使うファイバー積である。積の次数はセグレ埋め込みによるものとする。
+
+\begin{lemma}[{[Z] Lemma 3.2}]\label{shared}
+$m=t+1$ とする。すべての $b\in B$ に対し $\sigma(\calX_b)\le\sigma(R_m)$。
+\end{lemma}
+
+最初に次数に関する準備をする。$T\subset R_m$ が既約相対閉のとき、最初の $u+i$ 因子への射影を $R_i$ の中で閉じたものを $T_i$ とする。$z\in R_{i-1}$ で
+\[
+ T_i(z)=\{x\in S:(z,x)\in T_i\}
+\]
+と置く。$T_i(z)$ の既約成分の次数の和は $\deg T$ 以下である。その理由は二つある。
+
+\begin{enumerate}
+ \item 射影閉包から部分積への射影は次数を増やさない。$k$ 次元から $l$ 次元への射影で、残す因子と忘れる因子の超平面類の和をそれぞれ $H,J$ とする。一般ファイバーを $k-l$ 枚で切ると正の次数を得るので
+ \[
+  \deg(\pi\overline T)\le H^lJ^{k-l}\cdot\overline T
+           \le(H+J)^k\cdot\overline T .
+ \]
+ 最後は多重次数が非負であることによる。ここで上線は射影閉包である。
+ \item 一部の座標を固定するとセグレ空間の線形切断になる。超平面に含まれる成分は残し、他の成分はベズーの不等式で次数の和を抑える。開部分に制限して消える成分があっても総和は増えない。
+\end{enumerate}
+
+\begin{proof}[補題 \ref{shared} の証明]
+$\mathcal L=\Opt(R_m)$ が無限なら右辺は無限大である。有限と仮定する。$\Opt(\calX_b)$ の任意の空でない有限部分集合 $\calF$ を取る。すべての $Z\in\calF$ が、同じ $i,z$ に対して、ある $T\in\mathcal L$ の $T_i(z)$ の成分になればよい。$T$ の選択は $Z$ によって違ってよい。各 $T$ の次数を一回だけ足せば、前述の評価が使えるからである。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=21mm](b)at(0,0){$b_0=b$};
+\node[blk,text width=27mm](c)at(3.98,0){$b_1$\\$(b,x_1)$};
+\node[blk,text width=39mm](d)at(9.02,0){$b_2$\\$(b,x_1,x_2)$};
+\draw[go](b)--node[above]{$Z_1$}(c);\draw[go](c)--node[above]{$Z_2$}(d);
+\foreach \i/\j in {b/1,c/2,d/3}{\draw[go](\i.south)--(\i|-0,-1.46)node[below]{$T_{\j}(b_{\the\numexpr\j-1\relax})$};}
+\end{tikzpicture}
+\captionof{figure}{$t=2$ では三回の機会がある。各段で、固定した先頭部分に続く一座標の切断をすべての $T$ について調べる。}
+\end{panel}
+
+位置 $i$ と $Z\in\calF$ ごとに、点 $x_{i,Z}\in Z$ を非常に一般に選ぶ。具体的にはどんな列 $Z_1,\ldots,Z_i$ でも、先頭部分 $b_i=(b,x_{1,Z_1},\ldots,x_{i,Z_i})$ が
+\[
+ a(b_i)=a(\{b\}\times Z_1\times\cdots\times Z_i)
+\]
+を満たすようにする。位置ごとに別の点を用意するため、同じ $Z$ が二回現れてもよい。条件の列は有限個で、補題 \ref{vg} により同時に実現できる。
+
+$b_0=b$ から始める。第 $i$ 段で、どの $T_i(b_{i-1})$ の成分にもなっていない $Z_i\in\calF$ があればその点を追加する。なければ共通の切断が得られた。$m$ 回とも追加できたと仮定し、初めてここで
+\[
+ P=\{b\}\times Z_1\times\cdots\times Z_m
+\]
+を作る。命題 \ref{enlarge} により $P$ を含む $T\in\mathcal L$ で $\delta(T)\le\delta(P)$ となるものがある。
+
+$T_i(b_{i-1})$ は $Z_i$ を含むので、それを含む既約成分 $W_i$ がある。選び方から $Z_i\subsetneq W_i$。$Z_i$ は $\calX_b$ の中で最適であり、さらに $T_i\to T_{i-1}$ は支配的だから、ファイバーの次元定理より
+\begin{align}
+ a(W_i)-a(Z_i)&\ge 1+\dim W_i-\dim Z_i,\notag\\
+ \dim W_i&\ge\dim T_i-\dim T_{i-1}.\label{dimfiber}
+\end{align}
+最初の一は欠陥が整数であることから出た。
+
+$D=T,P$ に対して $\Delta_i(D)=a(D_i)-a(D_{i-1})$ と書く。式 \eqref{monotone} を最後の座標を忘れる射影に使うと
+\[
+ \Delta_i(T)\ge a(\{b_{i-1}\}\times W_i)-a(b_{i-1}).
+\]
+$P$ では $W_i$ を $Z_i$ に替えて等号になる。切断が $P_i$ に含まれ、しかも $a(P_i)$ を実現する点 $b_i$ を含むからである。差を取り、今度は最後の座標だけを残す射影に式 \eqref{monotone} を使う。
+\begin{align*}
+ \Delta_i(T)-\Delta_i(P)
+ &\ge a(\{b_{i-1}\}\times W_i)-a(\{b_{i-1}\}\times Z_i)\\
+ &\ge a(W_i)-a(Z_i)\\
+ &\ge1+\dim T_i-\dim T_{i-1}-\dim Z_i .
+\end{align*}
+$a(T_0)\ge a(P_0)$ と $\dim P=\sum_i\dim Z_i$ に注意して足すと
+\[
+ \delta(T)-\delta(P)\ge m-\dim T_0\ge(t+1)-t=1 .
+\]
+これは $T$ の選択に矛盾する。従って共通の切断が得られる。任意の有限部分集合 $\calF$ の次数の和が $\sigma(R_m)$ 以下になり、各次数は正整数なので全体も有限で同じ上界を満たす。
+\end{proof}
+
+\section{複素係数を一つの族に入れる}\label{family}
+\begin{theorem}[{[Z] Theorem 3.1}]\label{red}
+$S$ を連結とし、標準模型上 $\Qa$ で定義された $\PP^n$ への局所閉埋め込みを固定する。$d\ge1$ から整数 $r$ と $\Qa$ 上の閉部分多様体 $X_d\subseteq S^r$ を作れ、任意の次数 $d$ 以下の既約局所閉複素部分多様体 $Y\subseteq S$ に対し
+\[
+ \sigma(Y)\le\sigma(X_d)
+\]
+となる。$X_d$ は可約でもよい。
+\end{theorem}
+
+\begin{proof}
+$\dim S=0$ なら $r=1,\ X_d=S$ を取る。以下 $\dim S>0$ とし、
+\[
+ h=\binom{n+d}{n},\quad t=h^2,\quad m=t+1,\quad r=t+m
+\]
+と置く。$h$ は次数 $d$ の斉次単項式の個数である。$h$ 本の次数 $d$ の斉次式を用意すれば、自由な係数は $t$ 個になる。
+
+まず $Y$ の射影閉包 $D$ を集合としてこれらの式の共通零点にできることを示す。$D\ne\PP^n,\ \dim D=k$ とする。外部の点 $v$ に対し $v$ を通り $D$ を避ける次元 $n-k-1$ の線形空間を選ぶ。$D$ と交わる方向は、$v$ から見た $D$ の像の次元が高々 $k$ であることから一般の選択では避けられる。その線形空間の中で $v$ を避ける超平面から $\PP^{k+1}$ に射影する。$D$ が超曲面なら恒等写像とする。
+
+中心は $D$ に交わらず $\mathcal O(1)$ の引き戻しは豊富だから、$D$ 上の写像は有限である。像は次数が $\deg D$ 以下の超曲面で、$v$ の像を含まない。方程式を引き戻し、必要なら $v$ で消えない一次式の冪を掛けて次数を $d$ に合わせる。これで外部の各点を分離できる。$D$ 上で消える次数 $d$ の形式全体の基底を取り、不足分を零で埋める。$D=\PP^n$ ではすべて零にする。
+
+次に係数を $S$ の積の中に置く。非空アフィン開集合でネーターの正規化を取り、$\mathbb A^{\dim S}$ への有限全射を得る。座標直線の逆像を被約にした曲線 $C\subseteq S$ には有限全射 $f:C\to\mathbb A^1$ がある。$B=C^t$ 上で各係数を $f$ の値とした零点族を $\calX\subseteq B\times S$ とする。全射性から複素係数のどの組も現れる。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=28mm](a)at(0,0){$b\in C^t$\\複素点};
+\node[blk,text width=28mm](b)at(4.5,0){$t$ 個の係数\\$f^t(b)$};
+\node[alt,text width=29mm](c)at(9,0){$\calX_b$\\$S$ 内の閉包};
+\draw[go](a)--(b);\draw[go](b)--(c);
+\node[below,align=center,font=\small]at(4.5,-1.05){族の方程式は $\Qa$ 上で固定する。点 $b$ の座標は複素数でよい。};
+\end{tikzpicture}
+\captionof{figure}{一つ一つの複素係数を代数的数で近似する必要はない。係数を変数として扱った族を作る。}
+\end{panel}
+
+この族の $R_m$ の $S^r$ 内の閉包を $X_d$ とする。構成は $\Qa$ 上の消去法で行える。補題 \ref{meet} と補題 \ref{shared} から
+\[
+ \sigma(Y)\le\sigma(\calX_b)\le\sigma(R_m)\le\sigma(X_d)
+\]
+となる。$X_d$ の定義には $b$ は残っていない。
+\end{proof}
+
+\section*{演習と解答}
+\begin{exercise}[開部分で残る点]
+序章の $Y$ から $x$ のみを除くと $\Opt$ のうち何が失われるか。
+\end{exercise}
+\begin{proof}[解答]
+補題 \ref{meet} より $\{x\}$ だけが失われる。$Y$ 自身は $Y\setminus\{x\}$ となり、次数は保たれる。総和が有限なら一だけ減る。
+\end{proof}
+\begin{exercise}[直接積で足してはいけない理由]
+$S=Y(1)$ とし、$a$ は CM でない $j$ 値とする。二点 $a,a$ を別々に見た特別次元の和と、$(a,a)$ の特別次元を比較せよ。
+\end{exercise}
+\begin{proof}[解答]
+一座標ではそれぞれ一で和は二。二座標の点は対角線上で特別点ではないので特別次元は一である。同じ値を使ったことが関係式を生む。
+\end{proof}
+\begin{exercise}[繰り返す回数]
+$t=2$ で $\dim T_0=2$ が起こり得るとする。$m=2$ ではなぜ証明が止まるか。
+\end{exercise}
+\begin{proof}[解答]
+得られる下界が $m-\dim T_0=0$ で、$\delta(T)=\delta(P)$ が排除できない。一回増やすと下界が一になり、初めて矛盾する。
+\end{proof}
+\begin{exercise}[直線を含む族の規模]
+$n=3,d=1$ の構成で $h,t,m,r$ を計算せよ。さらに $S^r$ をセグレ埋め込みで入れる射影空間の次元を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$h=4,\ t=16,\ m=17,\ r=33$。射影空間の次元は $4^{33}-1=2^{66}-1$。一つの直線だけを求めるのに最適な規模を意図した構成ではない。
+\end{proof}
+
+
+\chapter{チャウ形式と次数の総和}\label{c3}
+\noindent 第2章の $X_d$ は代数的数の上で定義できた。今度は一つの入力 $X$ を固定し、その最適部分多様体を方程式の係数で数える。射影直線には代数的数の点だけでも無限個ある。なぜ係数の大きさだけでなく、その係数を含む体の次数も測るのだろうか。
+
+\section{多様体を一つの多項式で記録する}\label{chow}
+$X$ は $\Qa$ 上で定義された局所閉集合とし、$Z\in\Opt(X)$ とする。命題 \ref{component} より $Z$ は $X\cap S_Z$ の成分である。$S_Z$ は標準模型上で $\Qa$ 上定義されるから、埋め込みも $\Qa$ 上なら $Z$ も $\Qa$ 上である。代数閉体からさらに代数閉体へ基礎体を拡大しても、幾何学的既約成分はそれ以上分かれない。
+
+$Z$ の射影閉包を $D\subseteq\PP^N$ として $k=\dim D,\ e=\deg D$ と置く。超平面の係数を $u=(u_0,\ldots,u_N)$ と書き、$H_u$ を $\sum u_jX_j=0$ の零点集合とする。チャウ形式 $\mathcal C_D$ は
+\begin{equation}\label{chowdef}
+ \mathcal C_D(u^{(0)},\ldots,u^{(k)})=0
+ \quad\Longleftrightarrow\quad
+ D\cap H_{u^{(0)}}\cap\cdots\cap H_{u^{(k)}}\ne\varnothing
+\end{equation}
+を表す多重斉次形式である。各ブロックで次数 $e$、定数倍を除き一意であるという基本事実を使う。係数の並び順を決め、最初の零でない係数で割って正規化する。
+
+$k$ 枚の一般の超平面で切った後には、重複度込みで $e$ 点が残る。さらに一枚がそのどれかを通るという条件が、最後のブロックの次数 $e$ に反映される。逆に点 $v$ を通る $k+1$ 枚の超平面について考える。$v\in D$ ならすべての選択で式 \eqref{chowdef} の左辺は消える。$v\notin D$ なら一般の選択で $D$ と交わらず、消えない。従って形式は $D$ を決め、$Z=D\cap X$ も決める。
+
+\begin{panel}
+\begin{tikzpicture}
+\begin{scope}[x=1cm,y=1cm]
+\draw[tealbook,very thick](0,0)ellipse(2 and 1);
+\draw[slate,thick](-2.3,.6)--(2.3,-.6);
+\draw[coral,thick](.96,-1.6)--(2.52,.58);
+\fill[ink](1.7735,-.463)circle(2.5pt);
+\node[below]at(0,-1.65){共通点が曲線上};
+\end{scope}
+\begin{scope}[shift={(6.7,0)}]
+\draw[tealbook,very thick](0,0)ellipse(2 and 1);
+\draw[slate,thick](-2.3,.6)--(2.3,-.6);
+\draw[coral,thick](-1.06,-1.39)--(1.06,1.39);
+\fill[ink](0,0)circle(2.5pt);
+\node[below]at(0,-1.65){共通点が曲線外};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{平面曲線では二直線を動かす。交点を固定したまま直線を動かすと、形式の消滅から交点の所属が分かる。}
+\end{panel}
+
+\begin{example}[表紙の直線のチャウ形式]\label{chowline}
+射影座標を $[X_0:X_1:X_2:X_3]$ とする。序章の $Y$ の閉包は
+\[
+ v=(2,1,1,1)^{\mathsf t},\qquad w=(0,1,2,3)^{\mathsf t}
+\]
+の張る平面の射影化である。二超平面の行ベクトルを $u,u'$ とすると、その共通零点がこの直線上にある条件は
+\[
+ \det\begin{pmatrix}uv&uw\\u'v&u'w\end{pmatrix}=0 .
+\]
+実際、二つの式を満たす $\lambda v+\mu w$ があるとは、$(\lambda,\mu)$ に関する二元斉次方程式が非自明解を持つことである。$u_i u'_j-u_j u'_i,\ i<j$ の係数を辞書順に並べると
+\[
+                (2,4,6,1,2,1).
+\]
+これらは $v_iw_j-v_jw_i$ である。各ブロックに関して一次、直線の次数も一である。
+\end{example}
+
+\section{一つの係数から全体の個数へ}\label{count}
+代数的数 $\alpha$ に対して $q=[\Q(\alpha):\Q]$、原始既約な最小多項式を $a_q\prod_{i=1}^q(T-\alpha_i)$ と書く。絶対対数高さを
+\[
+ h(\alpha)=\frac1q\left(\log|a_q|+\sum_{i=1}^q\log\max(1,|\alpha_i|)\right)
+\]
+とする。例えば既約分数 $b/c$ の高さは $\log\max(|b|,|c|)$。有理数は体次数一でも高さは上限なく増える。逆に一の冪根は高さ零でも体次数が無制限になる。
+
+\begin{lemma}[{[Z] Lemma 4.1}]\label{counting}
+$X\subseteq\PP^N$ の各最適部分多様体について、その次数が $M$ 以下、正規化した各チャウ座標の絶対次数が $Q$ 以下、高さが $H$ 以下とする。$M,Q,H$ は正整数とする。
+\begin{align*}
+ A&=2^{Q+2QH},&
+ L&=\binom{N+M}{N}^{N+1},&
+ J&=Q^2(2A+1)^{Q+1}.
+\end{align*}
+このとき
+\begin{equation}\label{countform}
+                \sigma(X)\le(N+1)M^2(1+J)^L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+根と係数の関係より、最小多項式の各係数の絶対値は
+\[
+ 2^q|a_q|\prod_i\max(1,|\alpha_i|)=2^q e^{qh(\alpha)}
+ \le2^{Q+2QH}=A
+\]
+以下である。部分集合の個数を $2^q$ で抑え、$e<4$ を使った。多項式の次数は $Q$ 通り、係数は高々 $Q+1$ 個で各 $2A+1$ 通り、根は一つの多項式に高々 $Q$ 個。これで座標の候補は一か所当たり $J$ 個以下である。
+
+各ブロックの単項式は $\binom{N+e}{N}$ 個あり、ブロック数は $k+1\le N+1$。従って位置は $L$ 個以下であり、不足する位置に空欄を認めても候補は $(1+J)^L$ 個以下。次元の選択は $N+1$ 通り、次数は $M$ 通りである。各候補が寄与する次数をさらに $M$ で抑えて式 \eqref{countform} を得る。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=25mm](a)at(0,0){最小多項式\\係数 $\le A$\\（絶対値）};
+\node[blk,text width=23mm](b)at(4.32,0){一座標\\高々 $J$ 通り};
+\node[alt,text width=33mm](c)at(8.89,0){正規化した形式\\高々 $(1+J)^L$ 通り};
+\draw[go](a)--(b);\draw[go](b)--(c);
+\node[below,font=\small]at(4.5,-1.19){次元と次数を固定して、各位置の候補を組み合わせる。};
+\end{tikzpicture}
+\captionof{figure}{すべての配列が実際の多様体を表す必要はない。候補の重複も上界を求める段階では許される。}
+\end{panel}
+
+\begin{example}[小さな入力と大きな出力]
+$N=M=Q=H=1$ なら $A=8,\ L=4,\ J=289$ であり、右辺は $2\cdot290^4=14145620000$。ところが $S=Y(1)$ の $\PP^1$ への通常の埋め込みで既約局所閉な $Y$ は一点か非空開部分である。前者の最適部分は自身だけ、後者も欠陥零の $Y$ がすべての真の拡大の比較先にあるので自身だけ。どちらも $\sigma(Y)=1$ である。
+\end{example}
+
+何を実際に評価すればよいか。正規化チャウ座標が生成する体を $K_Z$ とし、係数ベクトルの射影高さを $h_{\rm Ch}(Z)$ と書く。二座標への射影で定まる比の高さは、元の射影高さ以下である。各場所で二座標だけの最大値を取れば元の最大値以下になるからである。従って
+\begin{equation}\label{Bdef}
+ B_Z=\max\{2,\deg Z,[K_Z:\Q],\ceil{h_{\rm Ch}(Z)}\}
+\end{equation}
+を一つの整数 $B$ で抑えれば $M=Q=H=B$ とできる。すべての $Z$ を同時に定義する一つの体を先に求める必要はない。
+
+\section{滑らかなレベル被覆で計算する}\label{level}
+レベルを細かくすると、同じ幾何学的対象に余分な有限の標識を付けた空間が得られる。例えば楕円曲線の捩れ点に基底を選び、後でその基底を忘れる写像を思い浮かべればよい。原典は滑らかな被覆上で周期を扱い、結果を元の空間へ降ろす。
+
+\begin{lemma}[{引用、[Z] Lemma 2.5}]\label{levels}
+連結成分の間の有限全射なレベル変更 $p:\widetilde S\to S$ と上の既約構成可能集合 $A$ に対し
+\[
+ p(\widetilde S_A)=S_{p(A)},\qquad a(A)=a(p(A)),\qquad
+ \delta(A)=\delta(p(A)).
+\]
+さらに $\Opt(Y)=\{p(A):A\in\Opt(p^{-1}Y)\}$ である。
+\end{lemma}
+
+\paragraph{最適性を引き上げる}
+$Z\in\Opt(Y)$ に対し、逆像のうち $Z$ に全射する成分 $A$ を選ぶ。$A\subsetneq B$ なら有限射は次元を保つから $p(A)\subsetneq p(B)$ となる。有限射は閉写像であり、最適性と欠陥の保存から $\delta(A)<\delta(B)$ を得る。
+
+\paragraph{最適性を降ろす}
+最適な $A$ の像に真の拡大 $p(A)\subsetneq W$ があったとする。必要なのは、$W$ の上の成分で、すでに指定した $A$ を含むものである。[Z] は下の空間の正規性と整拡大の下降定理を用いてこの持ち上げを作る。アフィン開集合で包含に対応する素イデアル列を指定した素イデアルの下へ延ばし、閉包を取ってから相対開部分へ戻る。こうして上の最適性を使える。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk](a)at(0,2.14){$A$};
+\node[blk,text width=33mm](b)at(6.52,2.14){$B$ を選ぶ};
+\node[alt](x)at(0,0){$p(A)$};
+\node[alt,text width=33mm](y)at(6.52,0){$W$};
+\draw[go](a)--node[above]{指定した $A$ を含む}(b);
+\draw[go](x)--node[above]{真の拡大}(y);
+\draw[go](a)--node[left]{$p$}(x);\draw[go](b)--node[right]{$p$}(y);
+\end{tikzpicture}
+\captionof{figure}{左上と下の行が先に与えられている。右上に任意の持ち上げを置くだけでは上の横矢印が保証されない。}
+\end{panel}
+
+被覆空間を下の座標も残したグラフとして埋め込めば、$p$ は射影となる。第2章の次数評価から $\deg p(A)\le\deg A$。同じ像が重複したら一つだけ選び、$\sigma(Y)\le\sigma(p^{-1}Y)$ を得る。一般の有限射について埋め込みを指定せずに次数の不等式を使うことはできない。
+
+\section{埋め込みを替える二つの定数}\label{change}
+$\iota:S\hookrightarrow\PP^n$ を代数的な埋め込み、$\iota':S\hookrightarrow\PP^{n'}$ を固定した複素埋め込みとする。両者を合わせたグラフの射影閉包のセグレ次数を $g$ 以下、$s=\dim S$ とし、
+\[
+ c=g\binom{n'+s}{n'},\qquad c'=g\binom{n+s}{n}
+\]
+とする。[Z] 第5節に従えば
+\[
+     \deg_{\iota'}Z\le c\deg_\iota Z,\qquad
+     \deg_\iota Z\le c'\deg_{\iota'}Z .
+\]
+実際、$Z$ 上のグラフの閉包は全グラフの閉包と $\overline{\iota Z}\times\PP^{n'}$ の交わりの一成分である。後者の次数は超平面類の二項展開から $\binom{n'+\dim Z}{n'}\deg_\iota Z$。交わりにベズーの不等式を使い、第二因子へ射影すれば第一式になる。左右を替えると第二式である。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=23mm](a)at(0,0){入力 $d$\\$\iota'$};
+\node[blk,text width=23mm](b)at(4.19,0){入力 $c'd$\\$\iota$};
+\node[alt,text width=33mm](c)at(8.98,0){出力 $F_\iota(c'd)$\\$\iota$};
+\draw[go](a)--node[above]{$c'$}(b);\draw[go](b)--(c);
+\node[alt,text width=44mm](d)at(4.19,-2.05){出力 $c F_\iota(c'd)$\quad $\iota'$};
+\draw[go](c.south)|-node[pos=.6,above]{$c$}(d);
+\end{tikzpicture}
+\captionof{figure}{入力を古い埋め込みに戻す定数と、各最適部分の次数を新しい埋め込みに移す定数の向きは逆になる。}
+\end{panel}
+
+従って $F_{\iota'}(d)=c F_\iota(c'd)$ とできる。固定した複素埋め込みについてはこの整数が存在すれば再帰性が従う。埋め込みを動かす一様な手続きには、グラフの次数の上界を与えるデータが別途必要である。任意の複素数の等号を機械的に判定したわけではない。
+
+\notice{残された入力}{定理 \ref{red} では $d$ によって積の個数 $r$ が変わる。被覆上の $X_d$ の逆像で式 \eqref{Bdef} の上限を計算する手続きを、変化する $r$ にも使えればよい。これを与えるのが [Z] Proposition 8.1 である。}
+
+\paragraph{上界を返す手順}
+ここまでを一つの条件付きの計算にまとめよう。$\iota$ の下で $d$ から $X_d$ を作り、被覆のグラフの $r$ 乗でその逆像を取る。セグレ埋め込みの射影次元を $N_d$ とする。各最適部分の $B_Z$ を抑える整数が求まったとして、それを $B_d$ とする。式 \eqref{countform} の右辺に $N=N_d,\ M=Q=H=B_d$ を代入した数を $F_\iota(d)$ とすればよい。入力が空なら和は零とする。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=26mm](a)at(0,0){$Y$\\複素係数};
+\node[blk,text width=23mm](b)at(4.27,0){$X_d$\\代数的係数};
+\node[blk,text width=35mm](c)at(8.93,0){被覆上の逆像\\$p^{-1}(X_d)$};
+\draw[go](a)--node[above,font=\small]{総和}(b);
+\draw[go](b)--node[above,font=\small]{総和}(c);
+\node[alt,text width=34mm](d)at(8.93,-2.35){各 $Z$ の $B_Z\le B_d$};
+\node[alt,text width=46mm](e)at(2.26,-2.35){$F_\iota(d)$\\総和の上界};
+\draw[go](c)--node[right,font=\small]{個別}(d);
+\draw[go](d)--node[above,font=\small]{係数を数える}(e);
+\end{tikzpicture}
+\captionof{figure}{上段の矢印では左の総和を右の総和で抑える。右下で初めて一つずつの高さに移る。$p$ はここでは積の被覆を表す。}
+\end{panel}
+
+連結成分が複数あってもその個数は有限で、既約な $Y$ は一成分に含まれる。各成分で得た上限の最大値を取ればよい。一方、$r$ には先に一つの上限を設けられない。第2章の $r=2\binom{n+d}{n}^2+1$ が $d$ とともに増えるからである。この違いが、次章で積に対しても同じ方式で周期を記録する理由である。
+
+\section*{演習と解答}
+\begin{exercise}[チャウ形式の評価]
+例 \ref{chowline} で $u=(0,1,0,0),\ u'=(0,0,1,0)$ とする。二超平面とこの直線に共通点はあるか。
+\end{exercise}
+\begin{proof}[解答]
+行列は $\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ で行列式は一。二超平面と直線に共通点はない。二超平面だけの交わりは $\PP^3$ 内で直線である。
+\end{proof}
+\begin{exercise}[射影高さ]
+例 \ref{chowline} の原始整数係数から $K_Y$ と $h_{\rm Ch}(Y)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+係数は有理数なので $K_Y=\Q$。原始整数ベクトルの最大絶対値が六だから高さは $\log6$。全係数を展開して符号違いと零が増えてもこれは変わらない。
+\end{proof}
+\begin{exercise}[絶対次数の必要性]
+$2^k$ 乗根のうち原始的なものを $\zeta$ とする。$k\ge2$ で $T^{2^{k-1}}+1$ が最小多項式であることを用い、高さの制限だけでは候補が有限にならないことを示せ。
+\end{exercise}
+\begin{proof}[解答]
+すべての共役の絶対値が一で首係数も一なので高さは零である。一方、次数は $2^{k-1}$ でいくらでも大きくなる。従ってこれらは無限個の異なる代数的数である。
+\end{proof}
+\begin{exercise}[グラフの次数]
+アフィン直線で $t\mapsto[1:t]$ と $t\mapsto[1:t:t^2]$ を比較する。グラフのセグレ次数と上の $c,c'$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+セグレ座標は重複を除くと $1,t,t^2,t^3$ となり、閉包は有理正規三次曲線である。$g=3,\ n=1,\ n'=2,\ s=1$ なので $c=9,\ c'=6$。実際の次数比が二でも、上の一般評価はそれより大きくなる。
+\end{proof}
+
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{周期とホッジテンソル}\label{c4}
+\noindent 特別閉包の方程式を知らなくても、その次元を求める道がある。点によって動く部分空間の列を取り、その列が代数群の作用で何次元動けるかを測る。ここで、同じテンソルが多くの点で同じ型を保つという条件が群を決める。
+
+\section{混合構造と旗の次元}\label{flag}
+有限次元有理ベクトル空間 $V$ に、増加する重みフィルトレーション $W_\bullet$ と複素化上で減少するホッジフィルトレーション $F^\bullet$ を考える。各 $\Gr^W_j V$ が重み $j$ の純粋ホッジ構造を持つとき混合ホッジ構造という。有限個の異なる部分空間からなる列 $F^\bullet$ を旗と呼ぶ。
+\[
+ W_{j-1}V\subseteq W_jV,\qquad F^{p+1}V_\C\subseteq F^pV_\C.
+\]
+$\Q(0)$ は型 $(0,0)$、$\Q(1)$ は型 $(-1,-1)$ である。$\Q(m)$ をテンソル積する操作はテイト捻りであり、型 $(p,q)$ を $(p-m,q-m)$ に移す。
+
+\begin{definition}
+$V$ のホッジベクトルとは
+\[
+ \Hom_{\rm MHS}(\Q(0),V)=W_0V_\Q\cap F^0V_\C
+\]
+の元である。左辺の射を、$1$ の像に対応させている。選んだ整格子に入るホッジベクトルを [Z] は mark と呼ぶ。
+\end{definition}
+有理性は条件の一部である。例えば純粋な重み零なら、$F^0$ に入る有理ベクトルは共役でも変わらないので $\overline{F^0}$ にも入り、型 $(0,0)$ となる。複素ベクトルを任意に許すとこの議論は成立しない。
+
+$M=\MT(V)$ をマンフォード・テイト群とする。ここでは $V$ から直和、テンソル積、双対、部分商で生成した圏で、基礎となる有理ベクトル空間を取り出す関手のテンソル自己同型群として用いる。ホッジベクトルは対応する表現の固定ベクトルである。$\mathfrak m=\Lie M$ とすると、旗を保つ部分群のリー環は $F^0\mathfrak m_\C$ なので
+\begin{equation}\label{orbit}
+ d(M)=\dim(M_\C\cdot F)=\dim\mathfrak m_\C-\dim F^0\mathfrak m_\C .
+\end{equation}
+
+\begin{example}[動く直線]
+$\C^2$ の直線 $\C e_1$ を保つ $\GL_2$ の部分群は上三角行列からなる。群の次元四から安定化群の次元三を引くと一であり、軌道 $\PP^1$ の次元に一致する。対角行列だけを許せば $\C e_1$ は動かず、軌道は零次元である。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=29mm](a)at(0,0){$\GL_2$\\次元 $4$};
+\node[blk,text width=33mm](b)at(4.72,0){上三角行列群\\次元 $3$};
+\node[alt,text width=27mm](c)at(9.35,0){軌道 $\PP^1$\\次元 $1$};
+\draw[go](a)--node[above]{固定}(b);\draw[go](b)--node[above]{$4-3$}(c);
+\end{tikzpicture}
+\captionof{figure}{線形代数の模型。群が決まっても、旗の安定化群の次元を引くまで軌道の次元は決まらない。}
+\end{panel}
+
+\paragraph{混合の場合に加わる方向}
+混合志村データの群を $P$、ユニポテント根基を $W$、その重み $-2$ の部分を $U$、純粋商を $R=P/W$ とする。この段落の $W$ は群を表す。[Z] 第2節では、リー環の第一添字が負の部分が三箇所に現れる。
+\begin{center}
+\begin{tabular}{l|c|l}\toprule
+部分&型&領域の次元への寄与\\\midrule
+$\Lie R$&$(-1,1)$&純粋領域の次元\\
+$\Lie(W/U)$&$(-1,0)$&$\frac12\dim(W/U)$\\
+$\Lie U$&$(-1,-1)$&$\dim U$\\\bottomrule
+\end{tabular}
+\end{center}
+真ん中は共役な型 $(0,-1)$ と対になり、負の第一添字を持つのは半分である。最後の型は自分自身と共役なので全部を数える。部分データの群 $H$ にも同様の公式を適用すると、第2章で用いた $\dim_\C(\Lie H_\C/F^0\Lie H_\C)$ となる。
+
+\section{有限個のテンソル構成で群を検出する}\label{tensors}
+$V_i$ を直和因子とする。各点でどんなテンソルがホッジか知れば群が分かるとしても、無限に多くのテンソル冪が必要なら個別の上界を作りにくい。先に調べる表現の種類を制限できることが重要である。
+
+\begin{lemma}[{引用、[Z] Lemma 6.1}]\label{detect}
+階数とホッジ指数を有界にすると、マンフォード・テイト群は連結で、その次数と定義方程式の次数も有界である。独立のテイト直線 $\Q(1)$ を加えた群は、有限個のテンソル構成におけるホッジベクトルを一点ずつ固定する群として得られる。構成には
+\[
+          \left(\bigotimes_i V_i^{\otimes n_i}\right)(m),
+ \qquad n_i\ge0,\quad m\in\Z
+\]
+の有限直和を使える。上限と有限リストは階数とホッジ指数から計算できる。
+\end{lemma}
+
+\paragraph{方程式からテンソルへの変換}
+前半の次数評価を受け入れ、後半の考え方を追う。行列の成分の、多項式次数が指定値以下の空間を $E$、そのうち群 $M$ 上で消える部分空間を $J$ とする。行列 $g$ の右移動を $(R_g f)(x)=f(xg)$ とする。
+\[
+ g\in M\quad\Longleftrightarrow\quad R_g J=J .
+\]
+順方向は積で閉じることと逆元から従う。逆に $R_g f\in J$ なら $f(g)=(R_g f)(1)=0$。選んだ次数までの方程式で $M$ が切り出されるから十分である。
+
+$r=\dim J$ として基底 $f_1,\ldots,f_r$ の外積を取ると、基底を替えても行列式倍だけ変わる。さらに
+\[
+ J=\{v\in E:v\wedge(f_1\wedge\cdots\wedge f_r)=0\}.
+\]
+よって $J$ を保つことと外積の張る直線を保つことは同値である。行列座標の各行は右移動で標準表現をなし、対称化と交代化によりこの外積をテンソル冪の直和に置ける。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=28mm](a)at(0,0){消える多項式\\$J\subset E$};
+\node[blk,text width=33mm](b)at(4.65,0){行列式直線\\$\bigwedge^r J$};
+\node[alt,text width=31mm](c)at(9.26,0){捻った生成元\\型 $(0,0)$};
+\draw[go](a)--node[above]{外積}(b);\draw[go](b)--node[above]{捻り}(c);
+\end{tikzpicture}
+\captionof{figure}{直線を保つだけならスカラー倍が残る。型 $(p,p)$ の有理直線を $\Q(p)$ で捻ると、ホッジベクトルを固定する条件が使える。}
+\end{panel}
+
+不変な有理直線は一次元ホッジ構造で型は $(p,p)$。捻った生成元を固定するなら元の直線を保つので、上の議論で元の群に入る。逆に群はホッジベクトルを一点ずつ固定する。ここではテイト直線の作用も一緒に考えた。テイト直線を付加して忘れる際のリー環の核は型 $(0,0)$ のため、式 \eqref{orbit} の軌道次元は変わらない。
+
+\notice{二つの異なる上限}{補題 \ref{detect} は何種類の表現を調べるかを決める。そこで見つかる有理テンソルの基底の分子・分母が小さいという結論は別に必要である。それが算術テンソル幾何を使う理由の一つである。}
+
+
+\section{変動に沿って群を読む}\label{variation}
+滑らかな底空間に沿って $V$ が動く。以下の変動には [Z] 第6節と同じく許容性、重みごとの偏極可能性、無限遠での局所モノドロミーの準ユニポテント性、モノドロミーで保たれる充満格子を仮定する。局所的に平坦な基底を選ぶことを、座標の標識を選ぶと呼ぶ。異なる道に沿って選ぶと同じ点でも基底が変わり得る。
+
+既約な $A$ の滑らかな部分の普遍被覆で座標を固定する。有理テンソル $v$ がホッジである条件は、重みについては平坦で、$F^0$ に入るという条件は正則な方程式である。従って枝の全体で成り立つか、真の閉解析集合上でだけ成り立つ。補題 \ref{detect} の表現にある有理テンソルは可算個なので、非常に一般の点では全体にわたる条件だけが残る。これらのテンソルの固定群を $M_A$、その旗軌道の次元を $d_A$ と記す。
+
+\begin{lemma}[{引用、[Z] Lemma 6.2 の一部}]\label{generic}
+連結な標識付きの枝で、ホッジ旗は一つの $M_A(\C)$ 軌道に入り、その次元は $d_A$ である。群を固定して忠実表現での余指標の指数を制限すると、現れる旗の軌道は有限個である。支配的な引き戻しで一般の群は変わらず、部分多様体への制限では整合的な基底の下で小さくなり得る。
+\end{lemma}
+
+点 $b\in A$ で余分なテンソルがホッジになると、点の群 $M_b$ は $M_A$ より小さくなることがある。一方、そこでの旗を動かす群として $M_A$ を使えば $d_A$ を読める。この使い分けは第7章で、一つの点で部分多様体全体の欠陥を測るときに必要になる。
+
+\begin{prop}[{引用、[Z] Proposition 2.6}]\label{canon}
+連結成分 $S$ には $\Qa$ 上で滑らかな連結有限レベル被覆 $p:\widetilde S\to S$ があり、上のような整混合ホッジ構造の変動を選んで、各既約局所閉 $A\subseteq\widetilde S$ について
+\[
+                       d_A=a(p(A))
+\]
+とできる。積では、各因子から引き戻した変動の直和を用いられる。連結な特別部分領域は、$\Qa$ 上定義される複素旗軌道において開である。
+\end{prop}
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=33mm](a)at(0,2.36){$A\subseteq\widetilde S$};
+\node[blk,text width=38mm](b)at(6.64,2.36){一般の群 $M_A$};
+\node[alt,text width=33mm](c)at(0,0){$a(p(A))$};
+\node[alt,text width=38mm](d)at(6.64,0){$\dim(M_A(\C)\cdot F)$};
+\draw[go](a)--node[above]{変動}(b);\draw[go](a)--node[left]{特別閉包}(c);
+\draw[go](b)--node[right]{旗}(d);\draw[double,slate,thick](c)--node[above]{等しい}(d);
+\end{tikzpicture}
+\captionof{figure}{下段の等号は標準的な変動を選んで初めて得られる。任意の変動を固定してこの等号を仮定することはできない。}
+\end{panel}
+
+直和にするときも、群を因子の群の直積と決めてはいけない。異なる因子の間にホッジ準同型があれば、これも固定する必要がある。例えば同じ変動を二つ重ね、両方を恒等写像 $I$ で同一視できれば、$g_2 I g_1^{-1}=I$ より $g_2=g_1$。第2章の対角線で特別次元が一しかなかったことと対応する。
+
+\section{三つの実現と有限の記録}\label{triple}
+[Z] Definition 6.4 は次の三つの実現を一緒に扱う。底は $\Qa$ 上の滑らかな連結準射影多様体である。
+\begin{center}
+\begin{tabular}{p{28mm}|p{53mm}|p{43mm}}\toprule
+実現&与えるもの&何に使うか\\\midrule
+ベッチ&有理局所系、整格子と許容変動&平坦な座標で有理テンソルを読む\\
+ド・ラーム&代数的な正則特異可積分接続とホッジ濾過&方程式と微分を代数的に扱う\\
+二進&数体上の模型上の滑らかな $\Q_2$ 層&有限被覆上で算術作用を追う\\\bottomrule
+\end{tabular}
+\end{center}
+ベッチの複素化を水平切断と同一視し旗に適合する比較を $c$ と書く。二進の幾何学的な部分も比較同型でベッチの $\Q_2$ 係数への拡大と同一視する。三つの基底が初めから同じ座標を持つわけではない。例えば正の向きのループで $\Q(1)$ の周期は $\theta=2\pi i$ である。
+
+\begin{example}[対数を一つ消す]
+境界変数 $z$ のまわりで $c$ が正の一周によって $c\exp N$ となるとする。$N$ は冪零行列である。$\log z$ の枝を一つ選べば
+\[
+ C_{\rm reg}=c\exp\left(-\frac{\log z}{\theta}N\right)
+\]
+は一周で変わらない。とくに $N^2=0$ では右の因子は $I-(\log z/\theta)N$。一周して $\log z$ が $\theta$ 増える分と $I+N$ が相殺される。境界を越えて正則可逆に延長する事実には、標準対数延長についての理論が要る。一価性だけから延長が出るわけではない。
+\end{example}
+
+\paragraph{コホモロジーから作れること}
+[Z] Definition 6.5 の anchor は重み零の純粋な三つ組で、複素局所系が互いに非同型な単純系の直和となり、指定した一点での有理ベクトルの幾何学的モノドロミー軌道がファイバーを張る。ベクトルは三つ組の射で与え、さらに良い素点での拡張、純粋性、偏極などを仮定する。点上の単位対象は最も簡単な例である。
+
+こうした係数 $L$ を滑らかなアフィン族に引き戻し、相対次元 $r$ のファイバーの $H^r$ とテイト捻りを作る。稠密開集合と有限エタール被覆に移った後に、それらの有限直和の部分商で三つの実現を両立させられるものを原典は path-geometric、略して PG と呼ぶ。相対単純正規交差境界を持つ滑らかな射影コンパクト化も選ぶ。
+
+\begin{prop}[{引用、[Z] Proposition 6.8}]\label{record}
+命題 \ref{canon} の被覆と変動は PG の三つ組を与えるように選ぶことができ、原典の第6.3節の意味で有限記録を持つ。
+\end{prop}
+純粋領域を検出する随伴表現と、純粋商の上のファイバーの道を用いる表現を合わせる。後者では根基の冪零度が高々二であることを使い、相対コホモロジーの二次で作用を記録する。これが原典の第6.4節で構成する部分である。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=46mm](a)at(0,0){純粋商の随伴表現\\純粋領域を検出};
+\node[blk,text width=46mm](b)at(6.57,0){ファイバー内の道\\根基の方向を検出};
+\node[alt,text width=64mm](c)at(3.28,-2.35){引き戻した後で直和を取る\\比較可能な三つ組};
+\draw[go](a)--(c);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{純粋商だけでは、第4章冒頭の表の下二行にある方向が見えない。}
+\end{panel}
+
+\paragraph{入力としての有限記録}
+代数的数は多項式と選んだ根を識別する情報で記録する。代数的な座標、被覆、接続、濾過、比較のための基底と部分商の射を記録し、局所系の自明化と格子の変換は有限分割上の行列で指定する。さらに微分形式、基点のサイクル、対数の枝を選ぶ道、数体の次数の上限などを含める。実際に整合する実現が存在することは入力への仮定である。すべての複素周期の値や無限のガロア表現を数表として入力する必要はない。
+
+\section*{演習と解答}
+\begin{exercise}[平面の旗]
+$\GL_3$ が $\C^3$ の二次元部分空間に作用する。標準の平面 $\langle e_1,e_2\rangle$ の軌道次元を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+安定化群は左下の二成分が零の可逆行列で、次元は $9-2=7$。軌道の次元は二である。双対空間の直線の族と同じ次元になっている。
+\end{proof}
+\begin{exercise}[テイト捻り]
+型 $(2,2)$ の有理直線の生成元を型 $(0,0)$ にするには何を掛ければよいか。重みはいくつ変わるか。
+\end{exercise}
+\begin{proof}[解答]
+$\Q(2)$ をテンソル積する。重みは四から零に下がる。$\Q(-2)$ では両方の添字がさらに増える。
+\end{proof}
+\begin{exercise}[基底の取り替え]
+二つの一次独立なベクトル $u,v$ を $u'=2u+v,\ v'=u+3v$ に替えると $u'\wedge v'$ はどうなるか。保たれるものは何か。
+\end{exercise}
+\begin{proof}[解答]
+$(6-1)u\wedge v=5u\wedge v$。生成元は変わるが、それが張る直線は同じである。これが行列式直線を用いる理由である。
+\end{proof}
+\begin{exercise}[二つの対数]
+二変数の境界で可換な冪零行列 $N_1,N_2$ がある。$z_i=a_it,\ a_i\ne0$ に制限したときの正の一周の作用を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+二つの変数はどちらも一周するので $\exp N_1\exp N_2=\exp(N_1+N_2)$。定数 $\log a_i$ は一周の差には現れないが、極限のホッジ濾過を求める段階には残り得る。
+\end{proof}
+
+
+\chapter{有限精度で方程式を読む}\label{c5}
+\noindent 測った値がほとんど零であっても、方程式が成り立つとは限らない。原典の比較定理では、許す方程式の複雑さと、測定の精度を別々に指定した上で、点をわずかに動かす。動かした先でも周期行列が実際の周期を表すことが核心である。
+
+\section{短い記述と高い精度}\label{scale}
+第3章の整数 $B_Z$ を、与えられた $X$ と被覆上の有限記録から抑えたい。
+\begin{prop}[{引用、[Z] Proposition 8.1}]\label{single}
+レベルを取った有効な有限記録と $\Qa$ 上の局所閉な入力 $X$ に対し、$\Qa$ 上で定義された各最適部分の次数、チャウ体の絶対次数、対数チャウ高さに共通の上界を計算できる。
+\end{prop}
+ここでは有効な記録とは、指定した条件を満たす実現が存在する記録のことである。実際の志村多様体では第3章の冒頭により、複素数上の最適部分もこの命題の対象に入る。
+
+\paragraph{標準と内部}
+[Z] 第7節は非常に大きな量を、通常の自然数すべてより大きい数を持つモデルで扱う。通常の個々の自然数に対応するものを標準整数と呼ぶ。モデルの中で有限とされる列も、その長さがどの標準整数よりも大きいことがある。可算飽和性とは、ここで使う範囲では、可算個の内部条件のどの有限部分も同時に満たせるとき、全条件を満たす元を取れる性質である。
+
+原典には通常の数学的宇宙の一部の初等拡大を使う設定と、固定した有限理論の任意の可算飽和モデルを使う設定がある。後者は第7章で証明探索が止まることを示すために必要になる。以下では原典が両設定で要求する一様性を保った定理を引用し、通常の数列の例を理解の助けに使う。
+
+\begin{definition}[規模 $u$]
+正の無限大の実数 $u$ を一つ取る。$b\ge0$ について $b\le u^{o(1)}$ とは、すべての標準的な正の有理数 $\eps$ に対し $b\le u^\eps$ となることである。$b\le u^{g+o(1)}$ では同様にすべての標準有理数 $r>g$ について $b\le u^r$ を求める。
+\end{definition}
+
+例えば $(\log u)^3$ は $u^{o(1)}$ に収まり、$u^{1/1000}$ は収まらない。原典が low と呼ぶ代数的データでは
+\begin{enumerate}
+ \item 列の長さと多項式の次数、
+ \item 全係数を一緒に含む一つの数体の絶対次数、
+ \item 各係数の絶対対数高さ
+\end{enumerate}
+がすべて $u^{o(1)}$ 以下である。本巻ではこの条件を満たす方程式を低複雑度の方程式と呼ぶ。係数そのものの絶対値に同じ上限を求めてはいない。例えば整数の絶対値が $u$ 以下なら高さは $\log u$ 以下でよい。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=49mm](a)at(0,0){代数的データ\\次数・体次数・対数高さ\\$u^{o(1)}$};
+\node[alt,text width=49mm](b)at(6.74,0){解析的な精度\\標準な指数 $g\ge0$ を選ぶ\\$u^{g+o(1)}$ を対数で使う};
+\draw[go](a)--(b);
+\node[below,font=\small]at(3.4,-1.26){精度を上げても、許す方程式の集合は増やさない。};
+\end{tikzpicture}
+\captionof{figure}{同じ規模 $u$ から二種類の条件を作る。高さが小さいことと複素数として小さいことは別の条件である。}
+\end{panel}
+
+変数の総数に標準的な上限を設けると、消去、各既約成分の取り出し、チャウ形式への変換、微分と階数の計算などは低複雑度を保つ。[Z] Lemma 7.2 がこの安定性を与える。何回でも無制限に演算してよいという主張ではない。
+
+\section{誤差を同一視した後の代表元}\label{gap}
+標準な $g\ge0$ を固定し、$\log^+|z|=\log\max(1,|z|)$ とする。
+\begin{itemize}
+ \item $\log^+|z|\le u^{g+o(1)}$ なら $z$ は moderate であるという。
+ \item 零、または逆数が moderate でない数を negligible と呼び、以下では無視できる誤差と書く。
+\end{itemize}
+零でない場合、後者はある標準有理数 $r>g$ について $|z|<\exp(-u^r)$ であることと同値である。例として $g=2$ とすれば $\exp(-u^2)$ は逆数も moderate で、$\exp(-u^3)$ は無視できる誤差である。二つとも通常の正の定数に比べれば小さい。
+
+moderate な数の環で無視できる誤差は極大イデアルをなす。これを法として座標ごとに取った類を剰余と呼ぶ。低複雑度の零でない代数的数はこの環の単元である。積公式により一つの埋め込みでの絶対値の対数とその負が、体次数と対数高さの積で抑えられるからである。
+
+\begin{definition}[{[Z] Definition 7.4}]\label{gapdef}
+moderate な座標の組 $p$ において、任意の低複雑度多項式 $f$ が
+\[
+             f(p)\ \text{が無視できる誤差}\quad\Longrightarrow\quad f(p)=0
+\]
+を満たすとき、$p$ が gap 条件を満たすという。
+\end{definition}
+
+\begin{example}
+$g=2,\ p=(1,1+\exp(-u^3))$ は $f(X,Y)=Y-X$ のため gap 条件を満たさない。同じ剰余の $q=(1,1)$ ではどの低複雑度多項式も、零か、低複雑度の零でない代数的数に評価される。従って $q$ は gap 条件を満たす。一つの式の誤差だけを見ているのではない。
+\end{example}
+
+[Z] Lemma 7.3 では、指定した低複雑度の周囲の中で、点 $q$ を含む低複雑度の最小の相対閉部分多様体を考える。これを $L(q)$ と書く。最小次元の既約な候補を選び、他の候補との交わりのうち $q$ を含む成分を取ると、次元の最小性からそれ以上小さくならない。ここで成分を取る操作が低複雑度を保つことを使う。
+
+さらに [Z] Lemma 7.5 により、各剰余には gap 条件を満たす代表元 $q$ があり、どれを選んでも $L(q)$ は同じである。これを $L_{\rm res}(p)$ と記す。実際、低複雑度の式が剰余で消えることとその代表元で消えることが同値になる。$p$ 自身がこの集合に属する必要はない。
+
+\begin{panel}
+\begin{tikzpicture}
+\draw[tealbook,thick](-.45,-.4)--(10,.46);
+\draw[coral,thick](-.45,1.85)..controls(3.15,-.96)and(6.2,1.8)..coordinate[pos=.36](rawp)(10,-1.18);
+\draw[slate,dashed](4.59,.69)ellipse(2.11 and 1.31);
+\fill[coral](rawp)circle(2pt);
+\fill[tealbook](5.38,.08)circle(2pt);
+\node[above]at(rawp){$p$};
+\node[below]at(5.38,.01){$q$};
+\node[tealbook,below]at(1.15,-.35){$L_{\rm res}(p)$};
+\node[slate,above,font=\small]at(4.59,2){同じ剰余};
+\end{tikzpicture}
+\captionof{figure}{剰余を固定したときの模式図。一般の代表元を選ぶだけでは、元の点が載っていた解析的なグラフから離れてしまうことがある。}
+\end{panel}
+
+\paragraph{単なる座標の補正では足りない}
+平面のグラフ $y=x^2$ で、$p=(1+\eps,(1+\eps)^2)$ から第一座標だけを一にすれば差 $y-x^2=2\eps+\eps^2$ が残る。代数的な方程式に従って代表元を取り替える操作と、もとのグラフに戻す操作を同時に行う理由はここにある。周期のグラフは一般に代数的な方程式だけでは指定できない。
+
+
+\section{周期のグラフ上で点を動かす}\label{precision}
+底の点 $x$ と、ベッチ座標からド・ラーム座標への可逆な行列の組 $\sigma$ を独立に動かす。必要な逆行列も座標に含める。実際の比較行列を $c(x)$ とすると、グラフの方程式は $\sigma=c(x)$ である。以下の $\sigma$ は第1章の次数の総和とは異なる。
+\begin{equation}\label{discrepancy}
+ \Phi=c(x)^{-1}\sigma,\qquad
+ \Omega=\Phi^{-1}d\Phi=\sigma^{-1}\nabla\sigma .
+\end{equation}
+最後の等号を確かめよう。$\nabla=d+A$ という枠を選ぶと $dc=-Ac$ だから
+\[
+ d(c^{-1}\sigma)=-c^{-1}(dc)c^{-1}\sigma+c^{-1}d\sigma
+ =c^{-1}(d\sigma+A\sigma).
+\]
+左から $\sigma^{-1}c$ を掛ければよい。$\Phi$ は周期を含むが、$\Omega$ は代数的な接続行列を使って書ける。
+
+\begin{theorem}[{引用、[Z] Theorem 7.6 の使用形}]\label{precisionth}
+原典第7節の両設定で、レベルを取りテイト直線を加えた固定 PG 系とその有限表示を用いる。原典第7.3節の標準データの要件、扇形領域と標識を固定し、逆行列と境界の逆座標も含める。標準な $g\ge0$ について次が成り立つ。
+\begin{enumerate}
+ \item 既約な低複雑度の底 $Y$ に対し、扇形領域内の滑らかな点で標識を選ぶ。固定した直和・テンソル積・テイト捻りでの一般のホッジベクトルには、分子分母が $u^{o(1)}$ 以下の有理基底がある。分子分母が $u^{O(1)}$ 以下の一般のホッジベクトルの比較像は、低複雑度の稠密開部分上で低複雑度の有理切断となる。
+ \item グラフ上の moderate な $p=(x,c(x))$ に対し $T=L_{\rm res}(p),\ Y=L_{\rm res}(x)$ と置く。同じ剰余で gap 条件を満たすすべての代表元 $q$ で、$\Phi|_T$ は局所的に $M_Y$ に値を取り、その微分は全射となる。すなわち
+ \[
+                \Omega_q(T_qT)=\Lie(M_Y)_\C .
+ \]
+ さらにこのような $q$ をグラフ上に選べる。
+\end{enumerate}
+\end{theorem}
+ここでは補助座標のない場合を述べた。原典は標準個の自由な補助座標も許す。$q$ の底では少し広い扇形に沿って標識を延長する。底の $Y$ は解析的グラフの射影全体という意味ではない。
+
+\begin{remark}[どこで階数を取るか]
+グラフ上で $\Phi=1$ なので、そのグラフの接方向に限れば微分は零である。定理の全射性は代数的な $T$ の接空間上で主張する。二つの接空間を区別することが次の次元計算の中心である。
+\end{remark}
+
+\begin{panel}
+\begin{tikzpicture}
+\fill[mist](-.25,-.97)--(9.95,-.97)--(11,1.55)--(.8,1.55)--cycle;
+\draw[tealbook,thick](-.25,-.97)--(9.95,-.97)--(11,1.55)--(.8,1.55)--cycle;
+\draw[coral,very thick](.4,.12)..controls(2.2,2.75)and(6.65,-1.96)..coordinate[pos=.46](qv)(10.22,.92);
+\fill[ink](qv)circle(2.7pt);
+\draw[->,>=Stealth,ink,thick](qv)--($(qv)+(3.30,-1.122)$)node[right]{$\Omega=0$};
+\draw[->,>=Stealth,ink,thick](qv)--(5.03,1.93)node[above]{横方向};
+\node[tealbook]at(1.22,-.49){$T$};
+\end{tikzpicture}
+\captionof{figure}{接方向を比べるための線形模型。赤いグラフに沿う方向で零でも、周囲の代数的な方向では階数を持ち得る。}
+\end{panel}
+
+\section{接方向を戻し欠陥を比べる}\label{dimension}
+命題 \ref{single} の証明を追う。入力を $X$、その一つの最適部分を $Z$、$\dim Z=s$ と書く。$Z$ 上の滑らかな代数的な基点を原典の方法で取り、標識を固定する。補題 \ref{detect} の有限リストについて、一般のホッジ空間を張る整格子ベクトルの有理基底を取る。その成分の絶対値の共通上限として取れる最小の整数を、二以上に制限して $H_Z$ とする。
+\begin{equation}\label{scaleu}
+                    u=\max(B_Z,H_Z).
+\end{equation}
+これが無限大だと仮定する。選んだ基底そのものは $u$ 程度でも、成分の対数高さは $\log u$ 以下である。このため群の固定条件はすでに低複雑度の式になる。$Z$ 自体の方程式まで低複雑度だとはまだ言えない。
+
+\paragraph{試す点の選び方}
+[Z] Lemmas 8.2, 8.3 は $Z$ の滑らかな開部分を $z=(z_1,\ldots,z_s)$ でパラメータ付けし、$p(z)=(x(z),c(x(z)))$ 上に次の性質を持つ点を選べることを示す。
+\begin{enumerate}
+ \item 底で $Z$ 上恒等的に消えない低複雑度の式は、選んだ近傍で絶対値が $\exp(-u^C)$ 以上である。$C$ は標準定数で、必要な座標や逆座標にも同様の上限を取る。
+ \item 十分大きい標準 $g$ で低複雑度の式 $P$ に対し、$P(p(z))$ が無視できる誤差なら、すべての $\partial_{z_j}(P\circ p)$ も無視できる誤差である。
+\end{enumerate}
+一般には関数値が小さくても導関数は小さくない。例えば $f(z)=z$ は零点で導関数が一である。原典の第二の主張は点を特別に選ぶことで成立する。
+
+\paragraph{悪い点を避ける長さの計算}
+固定した有限リストに拡大して一斉に調べるとき、リストの長さと二階までの導関数の上限を $\exp(u^{C_1})$ 以下に取る。ここでの有限はモデル内部での有限である。$r>g>C_1,\ \tau=\exp(-u^r)$ として、実の単位区間上で $|f|<\tau$ だが $|f'|>\tau^{1/8}$ となる部分を除く。長さ $\tau^{1/4}$ 以下に分割し、悪い点での導関数の方向に複素値を実射影する。区間内で導関数の変化は $\tau^{1/4}\exp(u^{C_1})<\tau^{1/8}/2$。よって射影した導関数は $\tau^{1/8}/2$ 以上で、幅 $2\tau$ を通過する長さは高々 $4\tau^{7/8}$。全区間でも
+\[
+              2\tau^{-1/4}\cdot4\tau^{7/8}=8\tau^{5/8}
+\]
+以下である。各軸について積分してリスト全体を足しても無限小である。有限個の標準有理数 $r>g$ に対して同時に避けられるので、可算飽和性を使って全部を避ける。$\tau^{1/8}$ 自身も $g$ と $r$ の間の指数を使えば無視できる誤差になる。
+
+\paragraph{上からの次元評価}
+選んだ点を $p=(x,c(x))$ とする。$T=L_{\rm res}(p)$ とし、底の $L_{\rm res}(x)$ を $X$ に制限して相対閉包を取ったものを $Y$ と書き直す。第一の性質により $x$ は gap 条件を満たし、その場所で消える低複雑度の式は $Z$ 上で恒等的に消える。従って $Z\subseteq Y$。定理 \ref{precisionth} によりグラフ上で gap 条件を満たす代表元 $q=(y,c(y))$ が取れる。
+
+ド・ラームの旗を $F_{\rm dR}$ とし
+\[
+            \pi(x',\sigma)=(x',\sigma^{-1}F_{\rm dR}(x'))
+\]
+と置く。$M_Z$ の方程式はすでに低複雑度である。補題 \ref{generic} の有限個の軌道のうち次元が $d_Z$ のものを集め、その和の閉包を取る。旗の基底を選び、指定された指数の対角作用が群に属する条件と、リー作用の階数条件を課し、基底を消去することで、この閉包は低複雑度になる。その次元は $d_Z$ である。
+
+$p$ の旗はその中に入る。従って引き戻した方程式は $q$ で無視できる誤差になり、gap 条件により厳密に消える。$T=L(q)$ の最小性から $T$ 上で全部消える。よって
+\begin{equation}\label{upperdim}
+                    \dim\overline{\pi(T)}\le\dim Y+d_Z .
+\end{equation}
+
+\paragraph{下からの次元評価}
+目標は $T_qT$ に $\Omega_q(v)=0$ で底への射影が独立な $s$ 本のベクトルを作ることである。元の点での $p(z)$ の $s$ 本の偏微分から始める。第二の性質より $T$ の局所方程式の微分をこれらに作用させた誤差は無視できる。周期のグラフ上では $\Omega$ はこれらに対して零である。$q$ へ移って係数を取り直しても誤差は無視できる範囲にとどまる。
+
+両方の線形条件を行列にまとめ、階数と同じ大きさの非零小行列式を選ぶ。分母を払えば低複雑度の式であり、gap 条件からその逆数は moderate。余因子公式により小行列の逆行列も moderate である。独立な行に残った誤差をこれで打ち消すと、残りの行も満たす。補正量は無視できるので、底のパラメータ座標に射影したときの独立性も残る。ここでは、補正前の射影が逆数も moderate なスカラーと単位行列の積になるよう座標を選んである。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=30mm](a)at(0,0){$T_qT$\\接空間};
+\node[blk,text width=39mm](b)at(4.78,0){$\im(d\pi)$\\$(\xi,\eta)$};
+\node[alt,text width=27mm](c)at(9.74,0){旗の速度差\\階数 $d_Y$};
+\draw[go](a)--node[above]{$d\pi$}(b);\draw[go](b)--(c);
+\draw[go](b.south)--(4.78,-1.3)node[below]{核には独立な $s$ 方向};
+\end{tikzpicture}
+\captionof{figure}{速度差を取る写像の定義域は $d\pi$ の像。階数と核の次元の和はこの像の次元である。}
+\end{panel}
+
+$F(x')=c(x')^{-1}F_{\rm dR}(x')$ とする。$q$ で $d\pi(v)=(\xi,\eta)$ と書けば、$\sigma^{-1}F_{\rm dR}=\Phi^{-1}F$ を微分して
+\[
+                   dF_y(\xi)-\eta=\Omega_q(v)\cdot F(y)
+\]
+を得る。右辺は定理 \ref{precisionth} の全射性と旗の軌道次元から階数 $d_Y$。左辺を $\im(d\pi)$ 上の写像と見ると、補正した $s$ 本の像はその核に入る。従って
+\begin{equation}\label{rankineq}
+ d_Y+s\le\rk(d\pi|_{T_qT})\le\dim\overline{\pi(T)}
+       \le\dim Y+d_Z .
+\end{equation}
+中間の不等号には $q$ が滑らかであることと標数零を使った。式を移項すれば $d_Y-\dim Y\le d_Z-\dim Z$。実際の標準変動ではこれは欠陥の比較である。一般の実現内ではこの軌道次元を用いて最適性を定義しておく。いずれも $Z$ の最適性から $Y=Z$ が従う。
+
+\paragraph{二つの大きさを同時に抑える}
+$Y$ の低複雑度の記述が $Z$ にも使えるので $B_Z\le u^{o(1)}$。今度は低複雑度と分かった $Z$ に定理 \ref{precisionth} の第一項を元の標識で使う。有理基底の分母を払う個数は標準的な定数であるから $H_Z\le u^{o(1)}$。式 \eqref{scaleu} による $u$ 自身が $u^{o(1)}$ 以下となり、例えば指数 $1/2$ を取れば無限大という仮定に矛盾する。ここから上界を返す手続きへの移行は第7章で行う。
+
+\section*{演習と解答}
+\begin{exercise}[二種類の大きさ]
+無限大の整数 $u$ を係数として考える。$u$ 自身と、その絶対対数高さのどちらが $u^{o(1)}$ 以下か。
+\end{exercise}
+\begin{proof}[解答]
+後者だけである。$h(u)=\log u$ はすべての標準正冪より小さいが、$u$ は $u^{1/2}$ より大きい。
+\end{proof}
+\begin{exercise}[指数の取り替え]
+$r>g$ が標準有理数で $g<r'<r$ とする。$\exp(-u^r/8)$ が無視できる誤差になる理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$r'$ も標準有理数に取る。$u^{r-r'}>8$ より $u^r/8>u^{r'}$。従って $\exp(-u^r/8)<\exp(-u^{r'})$ である。
+\end{proof}
+\begin{exercise}[階数を取る空間]
+一変数の関数 $c(x)=e^x$ を模型とし $\Phi=e^{-x}\sigma$ と置く。$\Omega$ を計算し、グラフの接方向と行列座標だけを動かす方向で比較せよ。
+\end{exercise}
+\begin{proof}[解答]
+$\Omega=d\sigma/\sigma-dx$。グラフ上では $d\sigma=e^x dx$ なので零。一方 $dx=0$ で $\sigma$ を動かせば任意の値を取る。この模型は式 \eqref{discrepancy} の計算用で、PG 系の仮定を課した例ではない。
+\end{proof}
+\begin{exercise}[欠陥の向き]
+$s=2,\ d_Z=3,\ \dim Y=4$ とする。式 \eqref{rankineq} と $Z$ の最適性は $Z\subsetneq Y$ の下でそれぞれ $d_Y$ に何を要求するか。
+\end{exercise}
+\begin{proof}[解答]
+前者は $d_Y+2\le4+3$ なので $d_Y\le5$。後者は $d_Y-4>3-2$ なので $d_Y\ge6$。両者は両立しない。
+\end{proof}
+
+
+\chapter{算術テンソル幾何と平均消滅次数}\label{c6}
+\noindent 第5章の比較定理には二つの出力があった。ホッジテンソルに小さな有理基底を与えることと、代数的な場所で周期のずれが十分な方向に動くことである。この章では [Z] 第9節を案内に、両方に共通する比較を調べる。第10--16節の測定空間の構成と一様評価は引用し、次元の数え上げと代数的な操作は実際に計算する。
+
+\section{有限群の像と二進格子}\label{bands}
+有限アーベル群の部分群 $U$ を考える。準同型 $e_i$ が合わせて点を分離するなら、$U\to\prod_i e_i(U)$ は単射なので
+\begin{equation}\label{size}
+             \log |U|\le\sum_i\log|e_i(U)|.
+\end{equation}
+各群に有限フィルトレーションを入れ、それを保つ準同型を考える。各次数 $j$ の随伴次数群で誘導写像が合わせて点を分離すれば
+\[
+ \log|U|=\sum_j\log|\Gr_jU|
+ \le\sum_{i,j}\log|(\Gr_j e_i)(\Gr_j U)|\le\sum_i\log|e_i(U)|.
+\]
+像には標的からの誘導フィルトレーションを入れた。途中の像は $\Gr_j(e_i(U))$ に入るため最後の不等号は正しい。写像が一つずつ単射である必要はない。
+
+二進格子 $\Lambda$ で連続したいくつかの桁を取り出すとき、
+\[
+       2^j\Lambda/2^{j+m}\Lambda\simeq\Lambda/2^m\Lambda
+\]
+を使う。左側を原典は band と呼ぶ。何桁目から始めても、幅が $m$ なら同じ桁数の計算である。各区間に式 \eqref{size} を用いた後、同じ行の寄与を足せることが重要になる。
+
+\begin{panel}
+\begin{tikzpicture}[x=.87cm,y=1cm]
+\foreach \x in {0,...,11}{
+\draw[slate!60](\x,0)rectangle++(1,.71);
+\node[below,font=\scriptsize]at(\x+.5,-.04){$\x$};}
+\fill[tealbook!25](3,.04)rectangle(6.99,.68);
+\foreach \x in {3,...,6}{\draw[tealbook,thick](\x,0)rectangle++(1,.71);}
+\draw[thick,tealbook](3,.97)--(3,1.17)--(7,1.17)--(7,.97);
+\node[above]at(5,1.18){$2^3\Lambda/2^7\Lambda$};
+\end{tikzpicture}
+\captionof{figure}{第三桁目を指数 $3$ の位置とすると、指数 $3,4,5,6$ を見る幅四の区間。右端の $7$ は含まない。}
+\end{panel}
+
+\begin{example}[体上で独立でも剰余で重なる]
+$\Lambda=\Z_2^2$ で二行 $e_1=(1,1),\ e_2=(1,-1)$ を取る。行列式は $-2$ で、$\Q_2$ 上では基底だが、法二では二行が一致し $(1,1)$ の類を零に送る。体上の独立性だけでは各区間で点を分離できない。
+\end{example}
+ここでは $L=\Z_2 e_1+\Z_2e_2$ を双対側の格子とし、その双対
+\[
+ L^\vee=\{(x,y)\in\Q_2^2:x+y,x-y\in\Z_2\}
+\]
+に移せばよい。$(1/2,1/2),(1/2,-1/2)$ は二行と双対である。新しい格子の法二で二行は点を分離する。元の格子との指数は二である。[Z] 第16.3節は軌道の整係数での張る空間に対してこの置き換えを行い、指数の項が必要な下界を弱くしないことを示す。
+
+\section{共役点で同じ量を測る}\label{transport}
+一つの数体 $K'$ から $\C$ への埋め込みをいくつかの集合にまとめる。原典の packet は指定された埋め込みを延長する埋め込みの空でない集合で、質量は個数を $[K':\Q]$ で割ったものとする。ここではその最小値を $\delta_0$ と書く。部分多様体の欠陥 $\delta$ とは無関係である。
+
+\paragraph{原典で得る比較}
+[Z] Theorem 11.4 では、許された変動と旗などの有限個の型、十分広い固定範囲、基礎体 $E$ をまず選ぶ。原典第11.1節の規模 $k,N$ と共通の数体 $K'\supset E$ の下で、型を一つ選び代数的点 $x$ で評価した入力を $(V,x)$ と略記する。固定した $0<\alpha<1$ に対して
+\begin{equation}\label{cost}
+ 1+\log k+\sum_{\text{異なる }(V,x)}(1+\log k+h(x))\le\delta_0 k^\alpha
+\end{equation}
+を要求する。繰り返し用いる同一の入力の高さは一回だけ数える。埋め込みの集合の個数と、先に指定した検査の個数は有界とする。
+
+初めに指定した有限の演算による測定値について、各集合から埋め込みを一つずつ取り、共通の指数 $\beta$ と測定データを選び、検査結果を全部一致させられるのが定理の出力の一部である。比較されるのは原典で許される検査の数値である。異なる埋め込みで全ベクトル空間や旗の配置が一致するという仮定は置かない。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=27mm](a)at(0,0){元の標識\\行 $e_i=e g_i$};
+\node[blk,text width=37mm](b)at(5.2,0){共役点の標識\\座標 $v\mapsto g_iv$};
+\node[alt,text width=25mm](c)at(10,0){同じ評価\\行 $e$};
+\draw[go](a)--(b);\draw[go](b)--(c);
+\node[below]at(5.1,-1.04){$e_i v=e(g_iv),\qquad e_i g_i^{-1}=e$};
+\end{tikzpicture}
+\captionof{figure}{行ごとに標識を替えて同じ形の評価に戻す。一行の異なる桁区間には同じ共役点が必要である。}
+\end{panel}
+
+\paragraph{効いている長さ}
+補助的な変形の半径は $\exp(-k^\beta)$。$\beta_*$ を $\beta$ の標準部分とする。第12節では旗が変化しても測定がその変化を検出する割合を active length として測る。[Z] Theorem 12.3 から
+\[
+                 1-\beta_*\le\eta\le1
+\]
+を得る。第13節の算術的な移送には $2\beta_*>1+\alpha$ という余裕が要る。定理 11.4 では $\beta_*$ を $(\max(7/10,(1+\alpha)/2),1)$ の中のあらかじめ指定した空でない標準開区間に取ることができる。
+
+\begin{example}[二条件を両立させる]
+十分小さい $\lambda>0$ に対し $\alpha=1-8\lambda,\ 1-2\lambda<\beta_*<1-\lambda$ とすれば、
+\[
+ 2\beta_*>2-4\lambda>1+\alpha,\qquad \eta\ge1-\beta_*>\lambda .
+\]
+例えば指数同士の比較だけなら $\lambda=1/40$ で $\alpha=.8$、区間は $(.95,.975)$ となる。$\lambda$ の実際の選択には共役点の存在に必要な条件もある。
+\end{example}
+
+\paragraph{各節で引き受ける問題}
+\begin{itemize}
+ \item 第10節は、重み零の変動から出発し極限と部分商により必要な系を構成する。接続で一段まで下がる横断的な旗を作ることが Theorems 10.8, 10.11 の役割である。
+ \item 第11--13節は、旗と格子の測定、検出できる長さ、共役点の間の移送を扱う。全埋め込みでの非負誤差の平均が $\eps$ 以下なら、質量 $\delta_0$ 以上の集合での平均は $\eps/\delta_0$ 以下である。式 \eqref{cost} に質量が現れる理由の一つである。
+ \item 第14節は、解析的に望む点の近くに入り、しかも有限被覆上で指定した枝を通る共役点をそろえる。原典の Lemma 14.1 と Corollary 14.3 の仮定の下で使う。任意の代数的点の共役を自由に動かせるという事実はない。
+\end{itemize}
+
+
+\section{共役点と小さなホッジテンソル}\label{short}
+定理 \ref{precisionth} の第一項には、ベッチ側の基底とド・ラーム側の切断という二つの主張が含まれていた。[Z] 第15節でこの二つがどのようにつながるかを追う。
+
+\begin{theorem}[{引用、[Z] Theorem 15.3}]\label{groupcompare}
+原典のレベル条件を満たす PG 系を取り、二進格子を安定にし、算術作用が法四で自明になるよう定義体を選ぶ。定義された滑らかな既約底の上で、二進算術像のザリスキー閉包は一般のマンフォード・テイト群を $\Q_2$ に拡大したものである。$\Qa$ 上の滑らかな既約部分多様体に制限しても、定義体を適切に拡大して同様の結論を得る。
+\end{theorem}
+
+$M$ をこの一般の群とする。行列上の有理係数の多項式で次数を固定して、算術像のすべての元 $g$ における評価 $f\mapsto f(g)$ を考える。算術像で消える多項式はザリスキー閉包でも消える。そのため、係数を $\Q_2$ に拡大した後、評価の張る空間の消去空間は群の方程式の空間になる。行列の右移動によって単位元での評価を移せば、すべての評価が得られる。
+
+\paragraph{大きさは別に抑える}
+稠密性から係数の大きさまでは出ない。[Z] Proposition 15.1 の軌道評価を単位元での評価に用い、固定次数の方程式に小さい有理基底を作るのが Proposition 15.4 である。次に $gv-v$ の各成分がこれらの方程式の空間に入ることを、未知数 $v$ の線形条件として解く。テイト成分に負冪が出れば分母を払う。行列の大きさは固定されているから、小行列式で求める解の分子分母にも $u^{o(1)}$ の上限が残る。
+
+\begin{example}[分母を払える個数]
+二変数の一条件 $av_1+bv_2=0$ で $a=A/C,\ b=B/D$ とすれば、零でない行に対し $(BC,-AD)$ は解の基底になる。四整数の絶対値が $u^{o(1)}$ 以下ならこの二成分もそうなる。ただし $u$ 個の分母をまとめて掛ける操作に同じ推論は使えない。
+\end{example}
+
+\paragraph{二乗写像の二枚の枝}
+低複雑度の点 $x$ で、ホッジベクトル $v$ は分子分母が $u^{O(1)}$ 以下とする。比較行列の像の一座標 $z=\ell(c_x(v))$ が低複雑度でないと仮定すると、特に $z\ne0$ である。[Z] Theorem 15.5 の証明では、規模を調整して第14節の近似を使い、一つの代数的数の共役が $z$ の近くにある組と、$-z$ の近くにある組を得る。底では同じ $x$ を保つ。二乗写像で $z^2$ の上にある二枚の枝を使うためである。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=25mm](a)at(0,0){$z^2$};
+\node[blk,text width=26mm](b)at(4.41,1.26){$y=z$};
+\node[blk,text width=26mm](c)at(4.41,-1.26){$y=-z$};
+\node[alt,text width=32mm](d)at(9.06,1.26){$z-y=0$\\指数 $1$};
+\node[alt,text width=32mm](e)at(9.06,-1.26){$z-y=2z$\\指数 $0$};
+\draw[go](a)--(b);\draw[go](a)--(c);\draw[go](b)--(d);\draw[go](c)--(e);
+\end{tikzpicture}
+\captionof{figure}{二つの中心で同じ超平面条件を評価する。実際に使う共役と中心の間の近似精度は原典の評価で保証する。}
+\end{panel}
+
+自明な一次元を加えた座標 $(w,s)$ で、超平面 $\ell(w)=ys$ に指数一、全体に指数零を与える。$(c_x(v),1)$ における左辺と右辺の差は $z-y$。二つの中心で指数が変わり、測定値の差は $2\eta_+>0$ となる。一方、算術作用がホッジベクトルを固定することと測定の比較を合わせると、選んだ共役では同じ数値でなければならない。この矛盾により一座標の上限を得る。任意に近い二点で等号判定をしているのではない。中心で計算できるだけの誤差評価がここで不可欠である。
+
+[Z] Proposition 15.6 は、低複雑度の既約な底上で、こうして有理切断の低複雑度を確保する。固定される基底 $v$ に対する比較像を $s_v$ とすれば、表現を $\rho$ として
+\[
+    \rho(m)v=v,\qquad \rho(\sigma)v=s_v
+\]
+はそれぞれ $M$ と比較行列の属する集合 $cM$ を与える。後者に一つ解 $c$ があり、別解との差 $c^{-1}\sigma$ はすべての $v$ を固定する。これが比較の第一項から第二項に進む準備となる。
+
+\section{平均消滅次数で階数不足を除く}\label{mean}
+第5章の $T$ 上で $\Phi$ は局所的に $M$ に値を取る。$h=\dim M$ として、その階数が $r_0<h$ だと仮定する。すると $h\ge1$ である。$\Omega$ の小行列式は代数的に書け、gap 条件を満たす代表元は $T$ の低複雑度の稠密開部分のすべてに属する。従って代表元の近くで階数は一定である。
+
+近くの中心 $b$ を取り、
+\[
+        z\longmapsto\Phi(z)^{-1}\Phi(b)
+\]
+で多項式を引き戻す。この写像は $b$ を単位元へ送り、像の次元は $r_0$。$M$ 上に制限した行列成分の次数 $d_0$ 以下の多項式の空間を $Q$、次元を $q$ とする。$h$ 個の代数的独立な成分を選べるので $q\ge\binom{d_0+h}h$。複素化後、引き戻しが $b$ で $j$ 次以上消える空間を $F_j$ と置く。$n$ 次で打ち切った平均消滅次数は
+\[
+                  \mu=\frac1q\sum_{j=1}^n\dim F_j .
+\]
+フィルトレーションに適合する基底の一元が $a$ 次までの消滅次数を持てば、その元はちょうど $\min(a,n)$ 回寄与する。
+
+\begin{prop}[階数が足りないときの下界]\label{meanlower}
+\[
+          \mu\ge n-\frac{\binom{n+h-1}{h}}{\binom{d_0+h}{h}} .
+\]
+\end{prop}
+\begin{proof}
+正則写像の定階数定理により、像の芽では局所的に $r_0$ 変数だけを使えばよい。$j-1$ 次までのテイラー係数の個数から
+\[
+ q-\dim F_j\le\binom{j+r_0-1}{r_0}\le\binom{j+h-2}{h-1}.
+\]
+$j=1,\ldots,n$ で和を取り、パスカルの関係式で右辺の和を $\binom{n+h-1}h$ とすれば結論を得る。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=.96cm,y=.52cm]
+\foreach \x/\n in {1/6,2/5,3/3,4/3,5/1}{
+\fill[tealbook!72](\x-.35,0)rectangle(\x+.35,\n);
+\node[above,font=\scriptsize]at(\x,\n){$\n$};\node[below,font=\small]at(\x,0){$\x$};}
+\draw[ax](.4,0)--(5.86,0)node[right]{$j$};
+\node[align=left,font=\small]at(9.46,3.2){六本の消滅次数\\$1,2,2,4,4,5$\\$\mu=(6+5+3+3+1)/6$\\$=3$};
+\end{tikzpicture}
+\captionof{figure}{数え方の例。各棒はその次数以上消える基底の個数であり、高さの和が打切り次数の総和になる。}
+\end{panel}
+
+\paragraph{上からの比較}
+[Z] 第16節で、単位元での評価 $e$ は $F_j,\ j\ge1$ をすべて零に送る。その算術的な移動で得る $q$ 行が双対を張る。第6章冒頭の格子の調整を行い、一つの測定値 $S_0$ を各共役での一行の像の測定値 $S_i$ によって抑える。原典第9.1節にある形で、区間の上端を $B$、$d_0,n$ に依存しない定数を $C$ として
+\begin{equation}\label{meansize}
+ 2Bq+2\eta q\mu-4Cd_0q
+ \le S_0\le\sum_{i=1}^q S_i\le q(2B+4Cd_0).
+\end{equation}
+指数による非負項は下界から落とした。二は複素一座標の実二次元に対応する。右端では評価を単位元で計算するため正の段が消え、$n$ が誤差に入らない。$2Bq$ を両側から引くと
+\[
+                 \mu\le\frac{4C}{\eta}d_0\le\frac{4C}{\lambda}d_0 .
+\]
+式 \eqref{meansize} が成り立つような共通の中心の選択と、その場での算術的測定がここで引用した深い部分である。
+
+$A>4C/\lambda$ の整数を先に固定して $n=A d_0$ とする。下界の誤差の比は
+\[
+ \frac{\binom{A d_0+h-1}h}{\binom{d_0+h}h}
+       =\prod_{i=0}^{h-1}\frac{A d_0+i}{d_0+1+i}\le A^h .
+\]
+従って $\mu\ge A d_0-A^h$。$d_0$ を十分大きくしてから比較用の点を作れば、同じ中心で上界と矛盾する。これで $\Phi$ の階数不足は排除される。
+
+\paragraph{動く方程式をどう扱うか}
+最後に式 \eqref{meansize} を使う際の難所を一つ見る。ファイバー $X=t$ 上で $X-t$ は恒等的に零だが、係数を $t$ で微分すると $-1$ である。各ファイバーの消滅次数から作る旗が、変数 $t$ の方向にも横断性を持つとは言えない。原典は固定した周囲の空間のジェット、すなわち有限次数で打ち切ったテイラー展開から出発する。
+
+整数多項式を $P=\sum_{i=1}^r\eps_i\mu_i$ とし、$\eps_i=\pm1$、$\mu_i$ は二の冪と単項式の積とする。外積代数上で $L$ を $\sum\mu_i e_i$ による左外積、$D$ を $\sum\eps_i e_i^\vee$ による縮約とすれば
+\[
+                        DL+LD=P\,\id .
+\]
+縮約の積の公式 $D(v\wedge w)=D(v)w-v\wedge D(w)$ を一次の $v$ に使えば分かる。これにより全部分集合を添字とする $2^r$ 個の位置で一斉に $P$ を掛けられる。第16.6節では逆座標を入れ、対角変換でこの外積を共通の演算に移す。異なる入力だけを数える式 \eqref{cost} が、ここで多数の複製に効いてくる。
+
+\notice{第5章へ戻る}{平均消滅次数は群への全射性を証明するために使った。全射性が分かれば [Z] Lemma 7.7 の局所補正でグラフ上の代表元が取れる。そこで初めて式 \eqref{rankineq} の次元比較に進める。}
+
+\section*{演習と解答}
+\begin{exercise}[格子の指数]
+本章最初の二行 $(1,1),(1,-1)$ が $\Z_2^2$ に張る部分格子を成分の合同条件で記述せよ。
+\end{exercise}
+\begin{proof}[解答]
+$(a+b,a-b)$ の二成分は法二で等しい。逆に同じ偶奇なら和と差を二で割れるため $a,b$ を戻せる。従って指数は二である。
+\end{proof}
+\begin{exercise}[平均の計算]
+$q=5$ で基底の消滅次数が $0,1,1,4,\infty$ であった。$n=3$ に打ち切ると $\mu$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+打切り後の和は $0+1+1+3+3=8$。各段では $4,2,2$ 次元となり、どちらでも平均は $8/5$。
+\end{proof}
+\begin{exercise}[順番の効用]
+説明用に $4C/\lambda=4,\ h=2$ と置く。$A=5$ としたとき、$d_0=40$ で矛盾が出ることを確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$n=200$ で $\mu\ge200-5^2=175$。上界は $4\cdot40=160$ で小さい。直接二項係数を使えば下界は $200-20100/861>176$ である。
+\end{proof}
+\begin{exercise}[縮約を実行する]
+$r=2$、$L$ は $\mu_1e_1+\mu_2e_2$ による外積、$D$ は $e_1^\vee-e_2^\vee$ による縮約とする。$e_1$ に $DL+LD$ を作用させよ。
+\end{exercise}
+\begin{proof}[解答]
+$Le_1=-\mu_2e_1\wedge e_2$、$D(e_1\wedge e_2)=e_2+e_1$。また $De_1=1$ なので和は $-\mu_2(e_2+e_1)+\mu_1e_1+\mu_2e_2=(\mu_1-\mu_2)e_1$。
+\end{proof}
+
+
+\chapter{最適な部分多様体を列挙する}\label{c7}
+\noindent 大きさの上限があっても、候補の中から正しいものを選ぶ方法が要る。逆に判定法だけあっても、候補が無限ならいつ探索を終えてよいか分からない。ここでは個別の上界を計算できる理由から始めて、欠陥の判定と特別閉包の復元までをつなぐ。
+
+\section{上界を与える証明の探索}\label{search}
+第5章の終わりでは、標準的な入力について、あるモデル内で一つの最適部分の $B_Z$ が無限大になると矛盾することを見た。ここからすべての実現とすべての $Z$ に共通の整数を一つ取り出したい。
+
+\begin{lemma}[{[Z] Lemma 7.1 の形}]\label{proofsearch}
+有限文字列を扱う初等的な規則を含む、真な集合論の一階文からなる固定した有限理論 $\mathcal T$ を取る。標準的な正しい入力 $b$ と実現などの証人 $z$ について、条件 $A(b,z)$ の下で $E(b,z,n)$ が $n$ に関して単調増加であることを $\mathcal T$ が証明できるとする。$\mathcal T$ のどの可算飽和モデルでも、各 $A(\bar b,z)$ に対し、ある標準整数 $n$ で $E(\bar b,z,\bar n)$ が成り立つと仮定する。すると次が真となる $n$ を計算できる。
+\[
+         \forall z\ \bigl(A(\bar b,z)\Longrightarrow E(\bar b,z,\bar n)\bigr).
+\]
+上線は自然数を書き表す式を指す。
+\end{lemma}
+\begin{proof}[証明の骨格]
+$\mathcal T$ からの証明を順に調べ、ある具体的な数を結論に持つ上の文の証明を探す。見つからないと仮定し、新しい定数 $c$ と
+\[
+ A(\bar b,c),\qquad \neg E(\bar b,c,\bar n)\quad(n=0,1,\ldots)
+\]
+を理論に加える。有限部分を取れば最大の $n$ に対する反例を持つモデルが完全性定理から存在する。同じ反例がそれ以下の整数にも使えるのは単調性による。コンパクト性定理で全条件を満たすモデルを作り、可算飽和な初等拡大に移れば仮定に反する。従って探索は止まる。見つかった証明の健全性について原典は有限個の文を一つの階層 $V_\alpha$ に反映して通常の一階論理の健全性を使う。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=29mm](a)at(0,0){どの数にも\\反例がある};
+\node[blk,text width=32mm](b)at(4.56,0){有限個の条件に\\共通の反例};
+\node[alt,text width=33mm](c)at(9.32,0){全標準整数を\\超える反例};
+\draw[go](a)--node[above,font=\scriptsize]{単調性}(b);\draw[go](b)--node[above,font=\scriptsize]{コンパクト性}(c);
+\node[below,font=\small]at(4.61,-1.03){証明探索が止まらないと仮定した場合の帰結};
+\end{tikzpicture}
+\captionof{figure}{モデル内部の「ある整数」と標準整数とを区別する。内部で有限の上限しか分からなければ最後の矛盾が出ない。}
+\end{panel}
+
+$z$ に実現と代数的な最適部分を入れ、$E$ を $B_Z\le n$ とすれば、第5章の矛盾が補題の前提を与える。これが命題 \ref{single} の計算可能性である。入力に応じて都合のよい公理を後から付け足してはならない。変化する積の個数を含め、一つの固定した有限理論のもとで処理する点が重要である。
+
+\begin{proof}[定理 \ref{bound} の証明の組み立て]
+命題 \ref{record} の有限記録を固定し、定理 \ref{red} で必要になる積に引き戻して直和を取る。被覆のグラフ上の $X_d$ の逆像に命題 \ref{single} を適用し、補題 \ref{counting} にその上限を入れる。レベルを降ろすときは補題 \ref{levels}、任意の固定複素埋め込みに戻るときは第3章の二定数を使う。有限個の連結成分の上限の最大を取ればよい。
+\end{proof}
+
+\section{周期の零判定}\label{separation}
+$\Qa$ 上の既約局所閉な候補 $A$ の滑らかな代数的点 $x$ を選ぶ。その点で周期の複素行列 $c(x)$ を任意の精度で近似できたとしても、極めて小さな非零の値と厳密な零を区別できるとは限らない。
+
+\begin{lemma}[{引用、[Z] Lemma 17.2}]\label{sep}
+指定した標識で、補題 \ref{detect} の各構成における $A$ 上の一般のホッジベクトルの基底について、分子分母の上限を計算できる。さらに $\Qa$ 上の各多項式 $P$ について、ある整数 $n$ を計算して
+\[
+              P(c(x))=0\qquad\text{または}\qquad |P(c(x))|\ge2^{-n}
+\]
+とできる。
+\end{lemma}
+
+\paragraph{なぜ零から離れるか}
+標準の入力に対し、ある実現で値が零でないのに全標準整数 $n$ で $|P(c(x))|<2^{-n}$ と仮定する。$u=-\log|P(c(x))|$ は無限大。精度 $g=0$ を使うと、$P$ は低複雑度で値は無視できる誤差となる。$x$ は固定した代数的点で、境界からの距離や正則化した比較行列には原典の標準的な評価がある。従ってグラフの点は moderate である。
+
+定理 \ref{precisionth} の第二項から、同じ剰余で gap 条件を満たすグラフ上の代表元がある。底の座標を固定する式 $X_i-x_i$ も低複雑度だから、代表元の底は $x$ 自身である。同じ枝での行列は $c(x)$ に決まる。すると gap 条件が $P(c(x))=0$ を強制して矛盾する。補題 \ref{proofsearch} から $P$ ごとの整数 $n$ を得る。
+
+\paragraph{誤差を決めてから計算する}
+$\eps=2^{-n-2}$ と置き、$P(c(x))$ の近似値 $w$ を誤差 $\eps$ 未満で求める。値が零なら $|w|<\eps$、零でなければ $|w|>3\eps$。閾値を $2\eps$ にすればよい。
+\begin{panel}
+\begin{tikzpicture}[x=1.93cm,y=1cm]
+\fill[tealbook!14](0,0)rectangle(1,.82);
+\fill[coral!13](3,0)rectangle(5.3,.82);
+\draw[ax](0,0)--(5.68,0)node[right]{$|w|$};
+\foreach \k/\lbl in {0/0,1/{\eps},2/{2\eps},3/{3\eps},4/{4\eps}}{\draw[slate](\k,.08)--(\k,-.08)node[below]{$\lbl$};}
+\draw[dashed,ink,thick](2,0)--(2,1.24)node[above]{判定線};
+\node[tealbook]at(.5,.41){零};\node[coral]at(4.2,.41){非零};
+\end{tikzpicture}
+\captionof{figure}{正確な値の非零下限は $4\eps$。計算誤差を差し引いても、近似値の二つの範囲の間に幅が残る。}
+\end{panel}
+
+原典第17.2節では、代数的な接続の平行移動を有限個の道に沿って近似する。例えば $Y'=B(t)Y$ で $0\le t\le1,\ \|B(t)\|\le b$ とする。反復積分の $j$ 次の項は順序付き単体の体積から $b^j/j!$ 以下である。$m+2\ge2b$ なら項の比の上界が以後 $1/2$ 以下だから、$m$ 次まで取った残りは高々
+\[
+                         \frac{2b^{m+1}}{(m+1)!}.
+\]
+これと有限記録のサイクル上での誤差つき積分を組み合わせ、指定された基底での $c(x)$ を近似する。積分の精度を決める手順と、補題 \ref{sep} で必要精度を知る手順は別である。
+
+
+\section{一点から近傍での条件を調べる}\label{germ}
+$x$ のホッジベクトルが $A$ の一般の点でもホッジとは限らない。例えば対角線上の CM 点では余分な自己準同型がある。$x$ の近くで条件が保たれるかを調べるには、平坦に延長したときの微分を使う。
+
+滑らかなアフィン開集合でエタール座標 $z_1,\ldots,z_m$ を選び、接続を $d+\sum B_i\,dz_i$ と書く。枠の束の座標環上の水平微分 $D_i$ は、底で $\partial/\partial z_i$ として、枠の行列では $D_i\sigma=-B_i\sigma$ として作用する。条件を与える正則関数 $f_1,\ldots,f_s$ に対し
+\begin{equation}\label{ideal}
+ I_0=(f_1,\ldots,f_s),\qquad I_{j+1}=I_j+\sum_i(D_i f:f\in I_j)
+\end{equation}
+を作る。ライプニッツ則により、各段で生成元の微分だけを加えればよい。座標環はネーター環なので昇鎖は止まり、グレブナー基底により等号を検出できる。
+
+\begin{example}[二回目で初めて分かる]
+$\Qa[t,w]$ で $Dt=1,\ Dw=0$、水平曲線は $w$ 一定とする。$f=w-t^2$ から
+\[
+ I_0=(w-t^2),\quad I_1=(w-t^2,-2t)=(w,t),\quad I_2=(1)
+\]
+を得る。$(0,0)$ では関数と一階微分が零である。しかし二階微分が $-2$ なので、この点を通る水平曲線全体での等式ではない。対して $f=w$ なら $I_1=I_0=(w)$ で、同じ点を通る水平曲線上で恒等的に零である。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1.43cm,y=.79cm]
+\draw[ax](-3,0)--(3.38,0)node[right]{$t$};\draw[ax](0,-.6)--(0,3.73)node[above]{$w$};
+\draw[tealbook,very thick,domain=-1.78:1.78,samples=65]plot(\x,{\x*\x});
+\draw[coral,very thick](-2.73,0)--(2.86,0);
+\fill[ink](0,0)circle(2.3pt);
+\node[tealbook,right]at(1.55,2.34){$w=t^2$};
+\node[coral,below]at(2,-.08){$w=0$};
+\end{tikzpicture}
+\captionof{figure}{水平曲線が放物線に接している。接点での一次までの情報だけでは、同じ芽であることは結論できない。}
+\end{panel}
+
+安定した $I_j$ の全生成元を $(x,c(x))$ で評価する。補題 \ref{sep} によりこれが可能である。すべて零なら高階の水平微分もすべて零で、正則性から水平な芽で恒等的に消える。逆方向は微分すれば明らかである。零次元なら初期のイデアルだけでよい。
+
+補題 \ref{sep} の基底の上限内の有理ベクトル $v\in W_0$ を調べ、各表現で $\rho(\sigma)v\in F^0_{\rm dR}$ をこの方法で検査する。残るベクトルは解析接続により一般のホッジベクトルであり、上限のおかげで全体を張る。固定群 $M_A$ を取り、$F^j=F^j_{\rm dR}(x)$ と略記すると
+\[
+ \Lie(M_A)_\C\longrightarrow\bigoplus_j\Hom(F^j,V_{{\rm dR},x}/F^j),
+ \qquad T\longmapsto
+ \left(c(x)T c(x)^{-1}|_{F^j}\bmod F^j\right)_j
+\]
+の階数が $a(A)$ である。逆行列の分母を払って小行列式を検査すれば、補題 \ref{sep} がここでも使える。点 $x$ の群に替えると、一般の軌道次元を過小評価する可能性がある。
+
+\section{候補を捨てる条件と特別閉包}\label{sieve}
+\begin{proof}[定理 \ref{list} の証明の組み立て、{[Z] Proposition 17.1}]
+まず滑らかなレベル被覆に入力の逆像を取る。ここでは上の空間と入力を改めて $S,X$ と書く。命題 \ref{single} と補題 \ref{counting} により、次元、次数、チャウ係数の候補を有限個にできる。代数的数は最小多項式と、その根を特定する有理端点の領域を指定して扱う。
+
+\paragraph{候補を多様体に戻す}
+チャウ形式らしい配列 $F$ が与えられたら、点 $y$ を通るすべての超平面の組で $F$ が消える条件を作る。各ブロックに独立な交代行列 $M_i$ による $M_i y$ を代入し、行列成分に関する係数をすべて零と置けばよい。実際、$y^{\mathsf t}M_i y=0$。逆に $f^{\mathsf t}y=0$ なら $w^{\mathsf t}y=1$ となる $w$ を選び
+\[
+                    f=(fw^{\mathsf t}-wf^{\mathsf t})y
+\]
+と書ける。得られた閉集合と $X$ を交わらせ、既約成分を取り重複を消す。余分な配列があっても、本物のチャウ形式からすべての最適部分が得られる。
+
+\paragraph{候補の間を比較する}
+前節により各 $A$ の $\delta(A)=a(A)-\dim A$ を計算し、候補 $B$ が
+\[
+                 A\subsetneq B,\qquad\delta(B)\le\delta(A)
+\]
+を満たせば $A$ を捨てる。なぜ候補外の拡大を調べなくてよいのか。$A$ が最適でなければ、条件を満たす何らかの拡大 $B'$ がある。命題 \ref{enlarge} によってこれをさらに最適な $B$ に拡大でき、欠陥は増えない。最適な $B$ は必ず一覧に入っている。$B'$ が超越的な係数で記述されていてもこの議論が通用する。
+
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=29mm](a)at(0,0){候補 $A$};
+\node[blk,text width=34mm](b)at(4.73,0){ある拡大 $B'$\\候補外でもよい};
+\node[alt,text width=29mm](c)at(9.53,0){最適な $B$\\必ず候補};
+\draw[go](a)--node[above]{$\subsetneq$}(b);\draw[go](b)--node[above]{$\subseteq$}(c);
+\node[below]at(4.73,-1.14){$\delta(A)\ge\delta(B')\ge\delta(B)$};
+\end{tikzpicture}
+\captionof{figure}{最適でないことの証拠は、すべての最適部分を含む候補表の中から必ず見つかる。}
+\end{panel}
+
+\paragraph{特別閉包を復元する}
+残った $A$ を含む $\Qa$ 上の既約閉部分多様体 $Y\subseteq S$ を順に調べ、
+\[
+                         \dim Y=a(Y)=a(A)
+\]
+で止める。最初の等号と閉性から $Y=S_Y$、次に $S_A\subseteq Y$ と次元の等号から $Y=S_A$。特別閉包は $\Qa$ 上定義されるからいずれ見つかる。開部分の情報を戻した上で元のレベルへ写し、重複像を除いて射影閉包のチャウ形式を求め直す。補題 \ref{levels} が欠陥と特別閉包の対応を保証する。空入力からは空の一覧を得る。
+\end{proof}
+
+\begin{example}[二直線の和集合の全出力]\label{twolines}
+序章の $a=1/2$ を使い、$\Delta$ と
+\[
+ L=\{(a,t,a):t\in\C\},\qquad X=\Delta\cup L
+\]
+を取る。$L$ を含む最小の特別部分多様体は $D=\{j_1=j_3\}$ である。固定された値は CM でなく、動く第二座標と固定座標との非自明なモジュラー関係が恒等的に成立することもない。固定した次数での同種先は有限個だからである。
+\begin{center}
+\begin{tabular}{c|rrr|l}\toprule
+最適部分&次元&特別次元&欠陥&特別閉包\\\midrule
+$\Delta$&1&1&0&$\Delta$\\
+$L$&1&2&1&$D$\\\bottomrule
+\end{tabular}
+\end{center}
+$\Delta$ 上の点は欠陥零の $\Delta$ に拡大できる。$L$ 上の点は第一座標が非 CM だから特別次元は少なくとも一で、欠陥一の $L$ に拡大できる。従って最適点はなく、両既約成分だけで表は完結する。標準アフィン座標から $\PP^3$ に入れた次数では $\sigma(X)=2$。共通の点 $x$ は序章の $Y$ では最適だが、ここでは最適でない。
+\end{example}
+
+\section*{演習と解答}
+\begin{exercise}[零判定の精度]
+補題 \ref{sep} が $n=8$ を返した。誤差を $2^{-10}$ 未満に抑えた近似値の絶対値が $1/2048$ ならどう判定するか。
+\end{exercise}
+\begin{proof}[解答]
+閾値 $2^{-9}=1/512$ より小さいので零である。非零なら近似値の絶対値は $3/1024$ を越える必要がある。
+\end{proof}
+\begin{exercise}[平行移動の誤差]
+$b=2$ で十二次まで取ったとき、残りが $10^{-5}$ 未満であることを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$m+2=14\ge4$。上界は $2\cdot2^{13}/13!=16384/6227020800<3\cdot10^{-6}$ である。
+\end{proof}
+\begin{exercise}[一点での判定と芽での判定]
+式 \eqref{ideal} の例で $f=w-t^3$ に替えると $(0,0)$ でどの段で判定が変わるか。
+\end{exercise}
+\begin{proof}[解答]
+順に $-3t^2,-6t,-6$ を加える。二階までは零で、三階では定数の非零値を得る。安定したイデアルは単位イデアルである。
+\end{proof}
+\begin{exercise}[開部分を入力する]
+例 \ref{twolines} で $X$ から共通の点 $x$ を除いたとする。最適部分と特別閉包をすべて答えよ。
+\end{exercise}
+\begin{proof}[解答]
+補題 \ref{meet} により $\Delta\setminus\{x\},L\setminus\{x\}$ が最適である。射影閉包と特別閉包は変わらない。特別閉包はそれぞれ $\Delta,D$ であり、欠陥も零と一のままである。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の印刷頁と番号である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。角括弧は巻末の原典案内と共通である。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{特別閉包と次数の総和}
+\begin{indexsheet}
+\indexrow{expected}{atypical}{期待を越える交わり}{[Z] 14}
+\indexrow{modular}{modular curve}{楕円曲線を分類する直線}{[Z] 2}
+\indexrow{line}{complex multiplication}{対角線上の非 CM 点}{[Z] 2}
+\indexrow{special}{special closure}{最小の特別部分多様体}{[Z] 1}
+\indexrow{special}{special dimension}{特別閉包の次元}{[Z] 1}
+\indexrow{special}{very general point}{可算個の除外と射影}{[Z] 8}
+\indexrow{optimum}{defect}{二つの次元の差}{[Z] 1}
+\indexrow{optimum}{optimal}{すべての既約な真の拡大と比較}{[Z] 1}
+\indexrow{main}{recursive function}{次数の総和に対する上限}{[Z] 1, T1.1}
+\indexrow{main}{congruence level}{列挙のための仮定}{[Z] 2, T1.2}
+\indexrow{pink}{Hodge generic}{閉包が連結成分の全体}{[Z] 1}
+\indexrow{closure}{locally closed}{閉包と開部分を行き来する}{[Z] 10}
+\indexrow{projection}{drop}{射影で失う特別次元}{[Z] 6}
+\indexrow{common}{same section}{すべての最適部分を同時に切る}{[Z] 11}
+\indexrow{common}{Segre degree}{射影と切断での次数}{[Z] 11}
+\indexrow{family}{universal family}{複素係数を動かす族}{[Z] 12}
+\end{indexsheet}
+\clearpage
+\section*{個別の上限と周期}
+\begin{indexsheet}
+\indexrow{chow}{Chow form}{多様体と超平面の組の関係}{[Z] 13}
+\indexrow{count}{Mahler measure}{最小多項式の係数を抑える}{[Z] 13, L4.1}
+\indexrow{count}{Chow field}{係数をまとめて含む体}{[Z] 14}
+\indexrow{level}{change of level}{有限被覆での最適性}{[Z] 9, L2.5}
+\indexrow{change}{graph closure}{埋め込みを替えたときの次数}{[Z] 15}
+\indexrow{flag}{Hodge vector}{重みとホッジ濾過の共通部分}{[Z] 16}
+\indexrow{flag}{mark}{整格子に入るホッジベクトル}{[Z] 16}
+\indexrow{tensors}{pointwise stabilizer}{各ベクトルを固定する群}{[Z] 17, L6.1}
+\indexrow{tensors}{Tate twists}{型の二添字を同時にずらす}{[Z] 17}
+\indexrow{variation}{generic group}{枝全体で保たれる条件}{[Z] 17}
+\indexrow{variation}{orbit dimensions}{旗が動ける次元}{[Z] 17, L6.2}
+\indexrow{triple}{three realizations}{平坦基底、接続、二進の比較}{[Z] 19, D6.4}
+\indexrow{triple}{anchor}{生成に用いる重み零の係数}{[Z] 19, D6.5}
+\indexrow{triple}{path-geometric}{コホモロジーによる表示}{[Z] 20, D6.7}
+\indexrow{triple}{finite record}{入力として固定するデータ}{[Z] 20}
+\indexrow{scale}{subpower bound}{任意の標準正冪より小さい上界}{[Z] 26}
+\end{indexsheet}
+\clearpage
+\section*{有限精度の比較と列挙}
+\begin{indexsheet}
+\indexrow{gap}{exact low locus}{点を含む最小の低複雑度の場所}{[Z] 31, L7.3}
+\indexrow{gap}{gap}{誤差と等号を結ぶ条件}{[Z] 32, D7.4}
+\indexrow{precision}{comparison graph}{実際の周期を与える行列}{[Z] 33}
+\indexrow{precision}{submersion}{ずれの微分が全射になる}{[Z] 33, T7.6}
+\indexrow{dimension}{tangent directions}{水平な接ベクトルの補正}{[Z] 37}
+\indexrow{bands}{band}{二進格子の桁の区間}{[Z] 39}
+\indexrow{transport}{packet}{埋め込みの集合と質量}{[Z] 77, T11.4}
+\indexrow{transport}{active length}{旗の変化が測定に寄与する割合}{[Z] 87, T12.3}
+\indexrow{short}{arithmetic image}{二進算術像のザリスキー閉包}{[Z] 136, T15.3}
+\indexrow{short}{short generic tensors}{有理基底の分子分母を抑える}{[Z] 138, P15.4}
+\indexrow{mean}{mean truncated order}{打ち切った消滅次数の平均}{[Z] 38}
+\indexrow{mean}{exterior multiplication}{複数のジェットに同時に掛ける}{[Z] 41}
+\indexrow{search}{proof search}{上界を保証する証明を探す}{[Z] 26}
+\indexrow{separation}{separation test}{周期の式の零判定}{[Z] 151, L17.2}
+\indexrow{germ}{horizontal germ}{全微分を有限段階で調べる}{[Z] 153}
+\indexrow{sieve}{skew-symmetric matrices}{超平面の条件を方程式にする}{[Z] 153}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{[Z]}\enspace OpenAI, \orig{\textit{Effective Zilber--Pink for mixed Shimura varieties}}（2026年12月11日版）。索引は原典の印刷頁に従う。
+
+\paragraph{定義に戻るとき}
+pp.1--2 で Theorems 1.1, 1.2 の入力を比べる。$Y(1)^3$ の具体例には \pila{Jonathan Pila の講義録 p.6} のモジュラー方程式による記述を併用した。p.8 の Lemma 2.4 は p.12 の証明で二度登場する。二回の射影で残す因子が違うところを確かめたい。
+
+\paragraph{幾何から計算へ}
+pp.10--13 の $R_i,X_d$ の構成を追い、pp.13--15 のチャウ形式、レベル被覆、埋め込みの比較に進む。p.21 の Proposition 6.8 は必要なデータの存在を述べ、p.35 の Proposition 8.1 は記録が与えられた場合の個別の上界を述べる。p.151 の Proposition 17.1 は上限を実際の一覧に替える段階である。
+
+\paragraph{算術テンソル幾何が入るところ}
+p.33 の Theorem 7.6 の二つの項から pp.35--37 の次元不等式へ進む。証明の構造は pp.38--41 にまとまっている。pp.77--78 の Theorem 11.4 で何がすべての埋め込みで比較されるかを確認し、pp.133--141 の有理基底と比較切断、pp.142--150 のジェットの平均次数を読み分ける。背景には \adref{アデール比較とホッジ濾過}と \periodref{モノドロミーと周期の代数関係}がある。
+
+\paragraph{形式化の対象}
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/383.md}{公開された形式化の範囲}には総次数の上限と列挙が挙がる。\href{https://math.mit.edu/~drew/zilber-pink/}{A. Sutherland の検査報告}（12月19日更新）は対象課題の検査が通ったとし、全体の補足的な再検査の一つが中断したことも記している。形式命題と論文の主張の一致はこの検査の対象外である。
+
+\notice{読後の問い}{序章の点 $x$ に対して、$Y$ 上で最適と判定するのに必要だった条件と、$Y$ の最適部分をすべて列挙するのに必要な条件を分けて挙げてみよう。}
+\par\bigskip\noindent{\color{rulegray}\hrulefill}\par
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月24日　v01}\par
+\end{document}
