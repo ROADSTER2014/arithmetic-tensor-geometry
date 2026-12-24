@@ -1,0 +1,2115 @@
+% !TeX program = xelatex
+% 2026-12-24 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第20巻　算術テンソル幾何とGross予想・p進L関数　v01},pdfsubject={単数の階数から零点の先頭項へ},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第20巻\quad 算術テンソル幾何とGross予想・p進L関数}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\orig}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf}{#1}}
+\newcommand{\tensorref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\adref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{#1}}
+\newcommand{\periodref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{#1}}
+\newcommand{\lrref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf}{#1}}
+\newcommand{\pinkref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{#1}}
+\newcommand{\bealref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{#1}}
+\newcommand{\emwref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{#1}}
+\newcommand{\simref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{#1}}
+\newcommand{\heightref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\broref}[1]{\href{https://arxiv.org/pdf/2612.26449v1}{#1}}
+\newcommand{\genref}[1]{\href{https://arxiv.org/pdf/2612.33466v1}{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\Sp}{S_p}
+\newcommand{\B}{B_p}
+\newcommand{\Gm}{\mathcal G}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\newcommand{\Rch}{\mathcal R_\chi}
+\newcommand{\dkv}[1]{\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v188-n3-p03-s.pdf}{#1}}
+\newcommand{\grossref}[1]{\href{https://doi.org/10.15083/00039619}{#1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,20};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第20巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){Gross予想・p進L関数};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){単数の階数から零点の先頭項へ};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[shift={(-37,0)},x=10mm,y=10mm]
+\foreach \a in {-3,...,3}{
+ \draw[sea,opacity=.17] (\a,-3)--(\a,3) (-3,\a)--(3,\a);
+ \foreach \b in {-3,...,3}{\fill[sea,opacity=.42](\a,\b)circle(.34mm);}
+}
+\draw[white,opacity=.65,->,>=Stealth](-3.26,0)--(3.35,0);
+\draw[white,opacity=.65,->,>=Stealth](0,-3.27)--(0,3.35);
+\draw[white,opacity=.58,dashed](0,0)circle(22.36mm);
+\draw[sea,very thick,->,>=Stealth](0,0)--(2,-1);
+\draw[sun,very thick,->,>=Stealth](0,0)--(2,1);
+\fill[sea](2,-1)circle(1.1mm);\fill[sun](2,1)circle(1.1mm);
+\fill[white](0,0)circle(.59mm);
+\node[sea,font=\large,fill=ink,inner sep=1pt]at(2.14,-1.65){$2-i$};
+\node[sun,font=\large,fill=ink,inner sep=1pt]at(2.14,1.65){$2+i$};
+\node[white,font=\small,below left]at(0,0){$0$};
+\end{scope}
+\draw[sun,opacity=.75,thick](-17,10)..controls(-3,8)and(-4,18)..(10,18);
+\draw[sea,opacity=.75,thick](-17,-10)..controls(-3,-8)and(-4,-18)..(10,-18);
+\foreach \k/\co/\val/\lg in {18/sun/-1/-2a,-18/sea/1/2a}{
+ \draw[\co,rounded corners=3pt,thick](10,\k-8)rectangle(67,\k+8);
+ \node[font=\Large,\co]at(24,\k){$\val$};
+ \node[font=\Large,\co]at(52,\k){$\lg$};
+ \draw[\co,opacity=.4](38,\k-5)--(38,\k+5);
+}
+\node[white,font=\large]at(24,0){$o(u)$};
+\node[white,font=\large]at(52,0){$\lambda(u)$};
+\node[white,font=\large]at(-37,-40){$5=(2-i)(2+i)$};
+\node[white,font=\large]at(38,-40){$u=(2-i)/(2+i)$};
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle [s^r]\,L_p(V\otimes\omega,s)=\iota_p\big(A(V)\big)\,R_p(V)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+
+\noindent 有理数体の上で、同じ指標に対して素数を三から五に替える。三進の $L$ 関数は原点で値一を取る。五進の $L$ 関数はそこで零になる。零点は単純だろうか。微分した値を、ガウス整数の素因数分解から求められるだろうか。
+
+\bookref{13}{第13巻}で求めた $\log_5(2+\iota)$ がその微分の値になる。ここで $\iota^2=-1$ かつ $\iota\equiv2\bmod 5$ である。本巻はこの一例から始め、複数の素点や高次元の表現を同時に扱う。最後は負の整数での特殊値だけから、同じ微分を五進の有限精度で計算し直す。
+
+\section*{原典と位置づけ}
+\noindent\key{[L]}\enspace OpenAI, \orig{\textit{The conjectures of Leopoldt and Gross--Kuz'min}}（原稿の日付は2026年12月8日、同月11日公開版）。中心は第13--15節、とくに Corollaries 13.4, 15.3 である。
+
+ここでいう Gross 予想は \grossref{Gross [Gr] の Conjecture 2.12} である。第13巻で取り上げた Gross--Kuz'min 予想の局所ノルムの階数は、本巻で行列式が零にならないことを示すための入力になる。一次元指標の係数公式には \dkv{Dasgupta・Kakde・Ventullo [DKV]} を用いる。
+
+\section*{前提と範囲}
+体の拡大、付値、線形代数と有限群の表現の初歩を仮定する。指標の例から読む場合、誘導表現と重複度空間は後回しにできる。$p$ 進 $L$ 関数の構成、[DKV] の証明、対数の代数的独立性の証明の全体は原典に委ねる。
+
+本巻は生成AIを用いた学習用解説である。原典から引用した結果と、本巻で補った証明や計算を区別した。原典の独立査読や Lean による再検証は行っていない。
+
+\notice{表紙の図}{上の行は $2+i$、下の行は $2-i$ で定まる素点。$u$ の付値と局所ノルムの負の対数を並べた。$a=\log_5(2+\iota)$ とすると、右列は左列の $2a$ 倍である。}
+
+\chapterfree{零点の位数と先頭係数を読む道順}\label{map}
+\noindent 位数は最初に零でなくなる項の次数、先頭係数はその項の係数である。位数を求める段階ですでに、ある係数が零でないことを示す必要がある。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　五が二つに分かれる}\\二次指標で微分の値を予想する};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　オイラー因子と補間}\\複素側で消える因子を数え、$p$ 進側で問うべきことを決める};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　指標と行列式}\\付値と負の対数から\\係数を取り出す};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　対数の代数関係}\\算術テンソル幾何から\\行列の階数へ進む};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　位数の公式}\\一次元からブラウアー誘導で一般の表現へ};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　先頭項の公式}\\共通の作用素を作り\\規約の違いを解く};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　係数どうしの関係}\\重複度を数え\\素点の追加を調べる};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　五進の微分を二通りに計算する}\\補間値から得た桁と単数から得た桁を照合する};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\draw[go](f|-e.south)--(f);\draw[go](f)--(g);\draw[go](f)--(f|-h.north);
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 序章と第1章のあと、第2章の五進の例から第7章へ進める。一般の定理のどこに算術テンソル幾何が必要かを知りたいときは、第3章と第4章を続けて読もう。
+
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+
+\chapterfree{序章　五が二つに分かれる}\label{zero}
+
+\section{原点で何回微分するか}\label{first}
+複素数あるいは $p$ 進数を係数とする収束冪級数 $f(s)$ が零級数でなければ、
+\[
+ f(s)=a_rs^r+a_{r+1}s^{r+1}+\cdots,\qquad a_r\ne0
+\]
+と一意に書ける。$\ord_0 f=r$ を原点での\key{位数}、$a_r=[s^r]f$ を原点での\key{先頭係数}と呼ぶ。$r=0$ も許す。$r>0$ なら $f(0)=0$ であり、逆も成り立つ。係数体の標数が零なので
+\[
+       a_r=\frac{f^{(r)}(0)}{r!}.
+\]
+例えば $f=s^2(5+s)$ の位数は二、先頭係数は五で、二階微分の値は十である。五進数の中でも五は零ではない。係数そのものの五進付値と、変数 $s$ についての位数を混同しないようにしよう。
+
+\begin{panel}
+\begin{tikzpicture}[x=1.16cm,y=.82cm]
+\foreach \k in {0,...,6}{
+ \node[slate]at(\k*1.28,1.15){$s^{\k}$};
+ \draw[rulegray,rounded corners=2pt](\k*1.28-.5,-.46)rectangle(\k*1.28+.5,.46);
+}
+\foreach \k in {0,1,4,5,6}{\node[slate]at(\k*1.28,0){$0$};}
+\fill[coral!13,rounded corners=2pt](2.06,-.46)rectangle(3.06,.46);
+\node[coral]at(2.56,0){$5$};\node[tealbook]at(3.84,0){$1$};
+\draw[go](2.56,-1.58)node[below,ink]{最初の非零係数}--(2.56,-.5);
+\draw[thick,tealbook](-.49,-.75)--(-.49,-.99)--(1.78,-.99)--(1.78,-.75);
+\node[tealbook,below]at(.65,-1.01){二項};
+\end{tikzpicture}
+\captionof{figure}{$s^2(5+s)$ の係数を小さい次数から並べた。最初の二項が零であることと、次の項が零でないことの両方が要る。}
+\end{panel}
+原点のまわりで $s$ の負の冪を有限個許したローラン級数にも同じ記法を用いる。例えば $f/g$ の位数は $f,g$ の位数の差、先頭係数は先頭係数どうしの商になる。第4章では、途中の積に分母が現れる。
+
+\section{法四の指標と二つの素数}\label{quartic}
+奇数が四で割って一余るか三余るかを区別するディリクレ指標
+\[
+ \chi(n)=\chi_{-4}(n)=
+ \begin{cases} 0 & 2\mid n,\\ 1 & n\equiv1\pmod4,\\
+               -1 & n\equiv3\pmod4
+ \end{cases}
+\]
+を考える。$\chi(-1)=-1$ である。複素 $L$ 関数は $\Re s>1$ で
+\[
+ L(\chi,s)=\sum_{n\ge1}\frac{\chi(n)}{n^s}
+   =1-\frac1{3^s}+\frac1{5^s}-\frac1{7^s}+\cdots
+\]
+と書ける。$s=0$ をそのまま代入すると項は零に近づかない。フルヴィッツゼータ関数 $\zeta(s,b)=\sum_{j\ge0}(j+b)^{-s}$ の解析接続と特殊値 $\zeta(0,b)=1/2-b$ を用いると
+\begin{align*}
+ L(\chi,s)&=4^{-s}\{\zeta(s,1/4)-\zeta(s,3/4)\},\\
+ L(\chi,0)&=(1/2-1/4)-(1/2-3/4)=1/2.
+\end{align*}
+
+$p$ でのオイラー因子を外した複素関数を $L^*(\chi,s)$ と書く。積の中の因子は $(1-\chi(p)p^{-s})^{-1}$ だから、その逆数を掛ける。
+\begin{center}
+\begin{tabular}{c|cccl}\toprule
+$p$ & $\chi(p)$ & 掛ける式 & $L^*(\chi,0)$ & 原点での先頭項\\\midrule
+$3$ & $-1$ & $1+3^{-s}$ & $1$ & $1$\\
+$5$ & $1$ & $1-5^{-s}$ & $0$ & $\tfrac12(\ln5)s$\\\bottomrule
+\end{tabular}
+\end{center}
+下段は $5^{-s}=\exp(-s\ln5)=1-s\ln5+O(s^2)$ による。$\ln$ は実数の自然対数とする。
+
+\paragraph{五進側の問題}
+対応する $p$ 進関数を $L_p(\chi\omega,s)$ と書く。$\omega$ は第1章で導入する指標である。一次元では補間公式から原点の値が上表の数と一致する。五進での問いは
+\[
+     L_5(\chi\omega,0)=0,\qquad L'_5(\chi\omega,0)\stackrel{?}{\ne}0
+\]
+の右側である。五進対数は $\log_5 5=0$ と定める。実数の微分に現れた $\ln5$ をこれで置き換えても答えにはならない。
+
+\section{五進数の中の虚数単位}\label{split}
+ガウス整数の中で $5=(2-i)(2+i)$ である。法五では $X^2+1$ の根は $2,-2$。法 $5^k$ での根 $b$ が分かると、次の根は $b+5^kt$ の形に求められる。実際、
+\[
+           (b^2+1)/5^k+2bt\equiv0\pmod5
+\]
+を解けばよい。$2b$ は五進単数なので $t$ は法五で一意である。$b=2$ から始めて、最初の二回は $1+4t\equiv0$ と $2+14t\equiv0$。それぞれ $t=1,2$ と選べる。得られた極限を $\iota$ とする。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\m/\a/\b in {0/5/2/3,3.18/25/7/18,6.36/125/57/68,9.54/625/182/443}{
+ \node[slate]at(\x,1.18){法 $\m$};
+ \node[blk,text width=17mm]at(\x,0){$\a$};
+ \node[alt,text width=17mm]at(\x,-1.5){$\b$};}
+\foreach \x in {0,3.18,6.36}{\draw[go](\x+1.1,0)--(\x+2.08,0);
+ \draw[->,>=Stealth,thick,coral](\x+1.1,-1.5)--(\x+2.08,-1.5);}
+\node[tealbook,left]at(-1.21,0){$\iota$};
+\node[coral,left]at(-1.21,-1.5){$-\iota$};
+\end{tikzpicture}
+\captionof{figure}{二つの根を一桁ずつ持ち上げる。一列の上下を足すとその列の法になる。}
+\end{panel}
+
+$\Q(i)$ の五の上には二つの素点がある。$i\mapsto\iota$ で定まる素点を $w$、$i\mapsto-\iota$ で定まる素点を $\bar w$ とする。$w$ で $2-i$ が五で割れ、$2+i$ は単数である。両者の積は五だから $2-i$ の付値はちょうど一だ。$\bar w$ では逆になる。
+\[
+ u=\frac{2-i}{2+i}\in\Z[i,1/5]^\times,\qquad
+ a=\log_5(2+\iota)
+\]
+と置く。$u$ は五以外で零も極も持たない。両方の素点で付値と対数を測ると、
+\begin{equation}\label{startcols}
+ o(u)=\binom{1}{-1},\qquad
+ \lambda(u)=\binom{2a}{-2a}.
+\end{equation}
+第二列には\key{負の}対数を使った。例えば $w$ では
+$\log_5(2-\iota)=-\log_5(2+\iota)$ なので $-\log_5 u=-(-a-a)=2a$。どちらの列の和も零になっている。
+
+\paragraph{一桁だけ先に求める}
+$-(2+\iota)\equiv-9=1-10\bmod25$ であり、$\log_5(-1)=0$。$x\in5\Z_5$ に対し $\log_5(1+x)\equiv x\bmod25$ だから $a\equiv15\bmod25$。従って $a\ne0$ である。
+
+\notice{本巻の一つ目の目標}{$L'_5(\chi\omega,0)=a$ を示す。予想される係数は、複素側の $L(\chi,0)=1/2$ と、式 \eqref{startcols} の二つの列の比 $2a$ の積である。第2章で公式を使って導き、第7章で別々に桁を確かめる。}
+
+\section*{演習と解答}
+\begin{exercise}[係数と微分]
+$f(s)=s^3(2+s)$、$g(s)=s(5-s)$ とする。$f/g$ の位数、先頭係数、原点での二階微分を $\Q_5$ の中で求めよ。
+\end{exercise}
+\begin{proof}[解答]
+位数は $3-1=2$、先頭係数は $2/5$、二階微分は $2!\cdot2/5=4/5$。先頭係数の五進付値は $-1$ だが、関数は原点で正則である。
+\end{proof}
+\begin{exercise}[根の一桁]
+$\iota\equiv182\bmod625$ から、法 $3125$ での値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(182^2+1)/625=53$ なので $53+364t\equiv0\bmod5$。$3+4t\equiv0$ から $t=3$ を得る。$182+3\cdot625=2057$。
+\end{proof}
+\begin{exercise}[素点の並べ方]
+式 \eqref{startcols} で二つの素点の順序を交換すると、列の比は変わるか。$u$ を $u^{-3}$ に替えたときはどうか。
+\end{exercise}
+\begin{proof}[解答]
+行交換により両列が同時に符号を変えるので、比は $2a$ のまま。冪乗では付値も対数も $-3$ 倍されるので同じ比になる。
+\end{proof}
+
+
+\chapter{オイラー因子と補間}\label{c1}
+
+\section{総実体と総奇表現}\label{artin}
+数体 $F$ の複素数体への埋め込みがすべて実数体に入るとき、$F$ を\key{総実体}という。$G_F=\Gal(\overline F/F)$ の連続な有限像表現
+\[
+                  \rho:G_F\longrightarrow\GL(V)
+\]
+を考える。$V$ は $\Qa$ 上の有限次元ベクトル空間である。このような表現をここではアルティン表現と呼ぶ。$\Qa$ の $\C$ と $\Cp$ への埋め込みを固定し、後者を $\iota_p$ と記す。$\Cp$ は $\Qp$ の代数閉包を完備化した体である。
+
+$F$ の各実素点に対応する複素共役は、$G_F$ の中で共役の違いを除いて定まる。どれも $V$ 上で $-I$ として作用するとき、$V$ は\key{総奇}（totally odd）であるという。例えば $\Q(i)/\Q$ の非自明な一次元指標は総奇である。自明表現との直和は複素共役の行列式が $-1$ でも総奇ではない。
+
+\begin{lemma}\label{cmfield}
+$V\ne0$ が総奇なら、$\ker\rho$ の固定体 $K$ は CM 体である。すなわち総実体の総虚二次拡大である。
+\end{lemma}
+\begin{proof}
+$G=\Gal(K/F)$ 上で $\rho$ は忠実だから、すべての複素共役の像はただ一つの元 $c$ である。$-I$ は中心にあり位数二なので $c$ もそうである。$K$ のどの複素埋め込みについても、像を複素共役に移す作用は $c$ で与えられる。従って $K^{\langle c\rangle}$ は総実であり、$K$ は実埋め込みを持たない。拡大次数は二である。
+\end{proof}
+
+有限素点 $v$ での分解群を $D_v$、惰性群を $I_v$ とする。$K$ の $v$ 上の素点を固定して、$D_v$ はこれを保つ元、$I_v$ はその剰余体で恒等的に作用する元の群である。$v$ の剰余体の大きさを $Nv$ と書く。$D_v/I_v$ は $x\mapsto x^{Nv}$ で与えられる\key{算術フロベニウス} $\Frob_v$ で生成される。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=25mm](a)at(0,0){$V$\\表現空間};
+\node[blk,text width=32mm](b)at(4.54,0){$V^{I_v}$\\惰性群の不変部分};
+\node[alt,text width=32mm](c)at(9.5,0){$V^{D_v}$\\局所不変部分};
+\draw[go](a)--node[above,font=\small]{$I_v$}(b);
+\draw[go](b)--node[above,font=\small]{$\Frob_v$}(c);
+\draw[thick,tealbook](b.south)--++(0,-.45)node[below,ink,font=\small]{全固有値を使う};
+\draw[thick,coral](c.south)--++(0,-.45)node[below,ink,font=\small]{固有値一だけ数える};
+\end{tikzpicture}
+\captionof{figure}{二段階で不変部分を取る。分岐しているとき、まず惰性群を取り除く段階を省けない。}
+\end{panel}
+
+$V^{D_v}$ は、絶対ガロア群の記法では $V^{G_{F_v}}$ である。素点の延長を替えると分解群は共役になるので、固定部分の次元は変わらない。
+
+\section{複素側で消える因子}\label{euler}
+$P_v(T)=\det(1-\Frob_vT\mid V^{I_v})$ と置く。$I_v$ はこの空間で自明に作用するから代表元の取り方に依存しない。アルティン $L$ 関数と $p$ の上を除く関数の関係は
+\begin{equation}\label{imprim}
+ L(V,s)=\prod_{v\ {\rm finite}}P_v((Nv)^{-s})^{-1},
+ \qquad L^*(V,s)=L(V,s)\prod_{v\mid p}P_v((Nv)^{-s}).
+\end{equation}
+最初の積は $\Re s>1$ で考え、その後の値には有理型接続を使う。記号 $*$ は本巻では除いた素点の指定である。先頭係数には $[s^r]$ を用いる。
+
+\begin{prop}\label{localcount}
+$P_v((Nv)^{-s})$ の原点での位数は $h_v=\dim V^{D_v}$。先頭係数は
+\[
+       (\ln Nv)^{h_v}\prod_{\alpha\ne1}(1-\alpha)
+\]
+である。$\alpha$ は $\Frob_v$ の $V^{I_v}$ 上での固有値を重複度込みで走る。
+\end{prop}
+\begin{proof}
+$\Frob_v$ は有限位数なので標数零の下で対角化できる。一に等しい固有値の個数は $\dim(V^{I_v})^{\Frob_v}=h_v$ である。$\alpha\ne1$ の因子は原点で $1-\alpha\ne0$。$\alpha=1$ では
+$1-(Nv)^{-s}=(\ln Nv)s+O(s^2)$ であり、$Nv>1$ だから一次の係数が消えない。各因子の先頭項を掛け合わせればよい。
+\end{proof}
+
+\begin{example}[固有値の重複を数える]\label{localeg}
+不分岐で $\Frob_v$ が四つの座標の最初の三つを巡回置換し最後を固定するとする。固定ベクトルは $(x,x,x,y)$ で二次元。多項式は
+\[
+ P_v(T)=(1-T^3)(1-T),\qquad
+ P_v((Nv)^{-s})=3(\ln Nv)^2s^2+O(s^3).
+\]
+これは局所表現の例で、総奇性に関する主張を含まない。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\x/\y in {1/0/0,2/2.2/0,3/1.1/-1.8,4/4.17/-.86}{
+ \node[draw=tealbook,fill=mist,circle,minimum size=7.8mm](n\i)at(\x,\y){$\i$};}
+\draw[go](n1)--(n2);\draw[go](n2)--(n3);\draw[go](n3)--(n1);
+\draw[go](n4.north west)..controls(3.23,.45)and(5.1,.45)..(n4.north east);
+\node[alt,text width=44mm]at(8.66,-.86){$\#\{\text{軌道}\}=2$\\$\dim V^{D_v}=2$};
+\end{tikzpicture}
+\captionof{figure}{置換表現の固定ベクトルは各軌道上で一定。固有値一の重複度は固定点の個数と異なることがある。}
+\end{panel}
+
+\paragraph{一次元のとき}
+$\chi$ を総奇な一次元指標とする。不分岐なら $\chi(v)=\chi(\Frob_v)$、分岐なら $\chi(v)=0$ と書く。後者では $V^{I_v}=0$ だから $P_v=1$。よって $h_v=1$ は $\chi(v)=1$ と同値であり、これは $\chi$ が切り出す巡回拡大で $v$ が完全分解することと同値である。
+
+\begin{lemma}[{古典的な入力、[L] p.64}]\label{nonzeroL}
+総実体上の総奇な一次元指標に対し $L(\chi,0)\in\Qa^\times$ である。
+\end{lemma}
+\begin{proof}[理由]
+導手を正確に取った狭義射類の部分ゼータ値の有理性を用いる。$\Q$ の場合は序章と同様にフルヴィッツゼータ関数で計算できる。指標値との線形結合は代数的である。指標は非自明で、各実素点でのガンマ因子は原点で有限かつ零でない。関数等式と $L(\chi^{-1},1)\ne0$ から非消滅が従う。ここでは部分ゼータ値の定理、関数等式、一での非消滅を引用した。
+\end{proof}
+
+従って $\ord_0 L^*(\chi,s)$ は $\chi(v)=1$ を満たす $v\mid p$ の個数である。一般の $V$ への移行は第4章で扱う。
+
+\section{ねじりのある補間公式}\label{interp}
+$\Zp^\times$ の元 $x$ を次のように分解する。
+\[
+       x=\omega(x)\langle x\rangle,\qquad
+       \langle x\rangle\in
+       \begin{cases}
+       1+p\Zp &(p\ne2),\\
+       1+4\Z_2 &(p=2).
+       \end{cases}
+\]
+奇素数では $\omega(x)$ は $x$ と法 $p$ で一致する $(p-1)$ 乗根、二では法四で一致する $\pm1$ を取る。ガロア群が $p$ 冪乗根の系に作用して得られる円分指標の有限部分も $\omega$ と書く。固定した埋め込みを通じて有限位数の値を代数的数と同一視する。複素共役では $\omega(c)=-1$ である。
+
+\begin{definition}[{本巻の補間規約、[Gr] (2.4)、[L] pp.63--64}]\label{interpolation}
+総実体上の総奇な $V$ に対し、次の値を持つ有理型の $p$ 進アルティン $L$ 関数を用いる。
+\begin{equation}\label{int}
+ L_p(V\otimes\omega,n)=\iota_p\!\left(L^*(V\otimes\omega^n,n)\right),
+ \qquad n\in\Z,\quad n<0 .
+\end{equation}
+一次元なら原点でも正則で $L_p(\chi\omega,0)=\iota_p(L^*(\chi,0))$ である。
+\end{definition}
+
+ここでは存在と特殊値の代数性を引用する。右辺で $\iota_p$ を適用するのは特殊値全体である。複素変数を $p$ 進変数に直接送る操作は使わない。左辺は固定した総偶表現 $V\otimes\omega$ の関数であり、右辺の表現は整数 $n$ とともに変わる。
+
+\begin{example}[五進の二本の列]
+$\omega^4=1$ のとき、$n=-4\cdot5^j$ を使えば $\omega^n=1$ である。これに対し $n=-5^j$ を使えば $\omega^n=\omega^{-1}$。両列とも五進で零に収束する。前者は序章と同じ複素指標のまま計算できるので、第7章ではこちらを使う。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\n/\m/\j in {0/-4/-1/0,3.08/-20/-5/1,6.16/-100/-25/2,9.24/-500/-125/3}{
+ \node[slate]at(\x,1.17){$v_5(n)=\j$};
+ \node[blk,text width=17mm]at(\x,0){$\n$};
+ \node[alt,text width=17mm]at(\x,-1.53){$\m$};
+}
+\foreach \x in {0,3.08,6.16}{
+ \draw[go](\x+1.09,0)--(\x+1.99,0);
+ \draw[->,>=Stealth,coral,thick](\x+1.09,-1.53)--(\x+1.99,-1.53);}
+\node[left,tealbook]at(-1.18,0){$\omega^n=1$};
+\node[left,coral]at(-1.18,-1.53){$\omega^n=\omega^{-1}$};
+\end{tikzpicture}
+\captionof{figure}{五進の距離で零に近づく二つの列。右辺で使う指標の違いを記した。各列の数は実数の距離では原点から遠ざかる。}
+\end{panel}
+
+
+\paragraph{補間値が決めるもの}
+零のまわりで有理型の二関数が式 \eqref{int} の値を共有すれば、両者の差は恒等的に零となる。実際、分母を払い、零に収束する $n=-p^j$ で差の分子が零になることを使う。解析関数の冪級数に最初の非零係数があれば、原点に十分近い零でない点で、その項が他の項すべてより絶対値で大きくなる。なぜなら収束円板内の半径を一つ固定すれば、各項をその半径で評価した絶対値は有界で、半径を縮めると高次の項ほど余分な小因子を持つからである。
+
+\section{位数と先頭項の二つの公式}\label{goals}
+ここから第5章までは、無限素点と $p$ の上の素点だけを除く規約を守る。
+\[
+             r=r_p(V)=\sum_{v\mid p}\dim V^{G_{F_v}} .
+\]
+[Gr] の予想の二つの部分を [L] の記法で述べよう。
+
+\begin{theorem}[{原典の主張、[L] Corollaries 13.4, 15.3}]\label{gross}
+$F$ を総実体、$V$ をその上の総奇なアルティン表現、$p$ を任意の素数とする。このとき
+\begin{equation}\label{ords}
+       \ord_0 L_p(V\otimes\omega,s)=\ord_0 L^*(V,s)=r.
+\end{equation}
+さらに
+\begin{equation}\label{coeffs}
+ a_p(V)=[s^r]L_p(V\otimes\omega,s),\qquad
+ A(V)=\frac{[s^r]L^*(V,s)}{(-\ln p)^r}
+\end{equation}
+と置くと、$A(V)\in\Qa^\times$ であり、第5章の行列式 $R_p(V)$ を用いて
+\begin{equation}\label{main}
+                     a_p(V)=\iota_p(A(V))R_p(V)
+\end{equation}
+となる。
+\end{theorem}
+
+式 \eqref{ords} から、$p$ 進関数が原点で極を持たないことも分かる。これは任意の $s$ での正則性を述べるものではない。式 \eqref{coeffs} の分母には実数の対数がある。$[s^r]L^*(V,s)$ 全体の代数性を要求していない点に注意しよう。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=39mm](a)at(0,0){複素側\\$[s^r]L^*(V,s)$};
+\node[blk,text width=28mm](b)at(7.37,0){$A(V)\in\Qa^\times$};
+\node[alt,text width=28mm](c)at(7.37,-2.52){$\iota_p(A(V))$};
+\node[alt,text width=39mm](d)at(0,-2.52){$p$ 進側\\$a_p(V)$};
+\draw[go](a)--node[above]{$\div(-\ln p)^r$}(b);
+\draw[go](b)--node[right]{$\iota_p$}(c);
+\draw[go](c)--node[above]{$\times R_p(V)$}(d);
+\end{tikzpicture}
+\captionof{figure}{係数を比較する順序。上で代数的な部分を取り出してから、下で別の対数を含む行列式を掛ける。}
+\end{panel}
+
+\begin{example}[符号の予告]
+序章では $A(\chi)=(\ln5/2)/(-\ln5)=-1/2$。式 \eqref{startcols} の比は $2a$ だが、Gross の規約での $R_5(\chi)$ は $-2a$ であり、二つの負号が消える。$p=3$ なら $r=0$、$A(\chi)=1$ で、零次の行列式は一とする。
+\end{example}
+
+\section*{演習と解答}
+\begin{exercise}[分岐した素点]
+二次元表現で惰性群の生成元が $\diag(1,-1)$ として作用する。第一座標で $\Frob_v$ が $-1$ として作用するとき $P_v(T)$ と $h_v$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+惰性群が固定するのは第一座標である。$P_v(T)=1+T$、$h_v=0$。第二座標のフロベニウス作用はこの多項式には現れない。
+\end{proof}
+\begin{exercise}[置換の巡回型]
+例 \ref{localeg} の置換を長さ二の巡回が二つある置換に替える。位数と先頭係数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$P_v(T)=(1-T^2)^2$。位数は二で変わらないが、先頭係数は $4(\ln Nv)^2$ になる。
+\end{proof}
+\begin{exercise}[二進でのねじり]
+$p=2$ で $x=7$ の $\omega(x),\langle x\rangle$ を求め、$\omega(x)^n x^{-n}$ を $n=-3$ で計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$7\equiv-1\bmod4$ だから $\omega(7)=-1$、$\langle7\rangle=-7$。積は $-343$ となり、$\langle7\rangle^3$ と一致する。
+\end{proof}
+\begin{exercise}[直和の位数]
+$\chi_{-4}$ の二つのコピーの直和に対し、$p=5$ の $r$ と $A$ を複素側から求めよ。
+\end{exercise}
+\begin{proof}[解答]
+固定部分は二次元で $r=2$。複素関数は二乗され、二次の係数は $(\ln5)^2/4$ となる。$(-\ln5)^2$ で割るので $A=1/4$。二階微分の値を直接用いると二倍になってしまう。
+\end{proof}
+
+
+\chapter{指標と二つの測り方}\label{c2}
+
+\section{素点を基底にしたベクトル空間}\label{units}
+この章では一次元の総奇指標 $\chi$ に限り、$H/F$ をその核に対応する巡回 CM 拡大とする。$G=\Gal(H/F)$ と書き、$\chi$ を忠実な指標とみなす。$H$ の $p$ の上の素点全体を $\Sp(H)$ とする。
+\[
+     U_0=\OO_H[1/p]^\times\otimes_\Z\Cp,\qquad
+     X_0=\bigoplus_{w\in\Sp(H)}\Cp\, e_w .
+\]
+$U_0$ は $p$ 単数の乗法を加法に移した空間である。$u\otimes 1$ を $[u]$ と書けば $[uv]=[u]+[v]$、$[u^{-1}]=-[u]$、一の冪根の像は零となる。$G$ は $U_0$ の第一因子と $X_0$ の基底の添字に作用し、係数は動かさない。
+
+\begin{definition}\label{chiinv}
+$G$ の表現 $Y$ に対し
+\[
+       Y^{\chi^{-1}}=\{y\in Y:\ gy=\chi(g)^{-1}y\ (g\in G)\}
+\]
+と書く。右辺の指標値には $\iota_p$ を用いる。以後 $U=U_0^{\chi^{-1}},\ X=X_0^{\chi^{-1}}$ と置く。
+\end{definition}
+
+なぜ逆指標を使うかは第5章で $V^\vee$ が現れるところで分かる。射影は
+\[
+       P_{\chi^{-1}}=\frac1{|G|}\sum_{g\in G}\chi(g)g
+\]
+である。実際、左から $h$ を掛け $g'=hg$ と変数を替えると $\chi(h)^{-1}$ 倍になる。すでに $\chi^{-1}$ で変換するベクトルには恒等写像である。$p$ が $|G|$ を割っても、係数体の標数は零なのでこの割り算ができる。
+
+\begin{prop}\label{dimx}
+$X$ の次元は $r=\#\{v\mid p:\chi(v)=1\}$ である。
+\end{prop}
+\begin{proof}
+$v$ の上の素点は一つの $G$ 軌道をなす。代表を $w$ とする。$x\in X$ の座標は $x_{gw}=\chi(g)x_w$ だから $x_w$ だけで決まる。$w$ を固定する $g$ に $\chi(g)\ne1$ があれば $x_w=0$。逆に $\chi$ が固定群上自明なら、この式は同じ素点に同じ値を与え、$x_w$ は自由に選べる。これを $v$ について足せばよい。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=30mm](v)at(0,0){$v_1$ は分解};
+\node[blk,text width=30mm](u)at(7.15,0){$v_2$ は素のまま};
+\node[alt,text width=16mm](a)at(-1.55,1.94){$b$};
+\node[alt,text width=16mm](b)at(1.55,1.94){$-b$};
+\node[alt,text width=20mm](c)at(7.15,1.94){$0$};
+\draw[go](v)--(a);\draw[go](v)--(b);\draw[go](u)--(c);
+\draw[<->,>=Stealth,tealbook,thick](a)--node[above]{$c$}(b);
+\draw[go](c.east)..controls(9.57,1.83)and(9.57,2.9)..(c.north east);
+\node[slate]at(9.38,2.68){$c$};
+\node[below]at(0,-.6){寄与は一};
+\node[below]at(7.15,-.6){寄与は零};
+\end{tikzpicture}
+\captionof{figure}{二次拡大での負の固有空間。共役 $c$ が入れ替える二点には逆符号の値が載る。固定する点では $b=-b$ となり、零しか載らない。}
+\end{panel}
+
+
+\section{付値が同型になる理由}\label{maps}
+$\ord_w$ は局所一様化元で一を取る整数値付値とする。$e(w/p)$ を分岐指数とすれば $\ord_w(p)=e(w/p)$ である。$\Lp$ は $\Lp p=0$ とする岩澤対数である。二つの写像 $U_0\to X_0$ を
+\begin{equation}\label{twomaps}
+ \begin{aligned}
+ o([u])_w&=\ord_w(u),\\
+ \lambda([u])_w&=-\Lp N_{H_w/\Qp}(u)
+ \end{aligned}
+\end{equation}
+と定めて線形に延ばす。局所ノルムは $H_w$ での乗法写像の $\Qp$ 上の行列式である。$g\in G$ による $H_w\simeq H_{gw}$ は付値を保ち、局所ノルムに影響しない。従って両写像は $G$ 同変であり、$U\to X$ に制限できる。
+
+\begin{lemma}\label{ois}
+$o:U\longrightarrow X$ は同型である。
+\end{lemma}
+\begin{proof}
+まず $\OO_H[1/p]^\times\longrightarrow\Z^{\Sp(H)}$ で付値を並べる。核はすべての有限素点で付値が零の元、すなわち通常の単数群である。各 $w\mid p$ の素イデアルの類は類群で有限位数 $h_w$ を持つ。$\frp_w^{h_w}=(\pi_w)$ とすれば $\pi_w$ は $p$ 単数で、その付値ベクトルは $h_w e_w$。従って余核は有限で、$\Cp$ とテンソルした後には零になる。
+
+通常の単数 $u$ に対して $u/c(u)$ は代数的整数で、そのすべての共役は絶対値一である。よって一の冪根である。実際、その正整数冪の最小多項式は次数が有界で、係数は共役の基本対称式なので絶対値も有界である。整数係数の候補は有限個だから二つの冪が一致する。従って $[u]=[c(u)]$ であり、核上の $c$ の作用は自明になる。
+
+$U$ 上では $c$ は $-1$ として作用するので核との共通部分は零である。全射性は $x\in X$ の逆像を一つ選んで $P_{\chi^{-1}}$ を施せば分かる。
+\end{proof}
+
+\paragraph{引き戻して測る}
+$X$ の座標 $x$ を指定すると、$U$ にはそれと同じ付値を持つベクトルがちょうど一つある。それを対数で測り直すことができる。
+\begin{equation}\label{dkvreg}
+               \Rch=\det(\lambda o^{-1}:X\to X).
+\end{equation}
+この規約の行列式を本巻では $\Rch$ と記す。[DKV] の $\mathcal R_p(\chi)$ に相当する。第5章で用いる [Gr] の $R_p(\chi)$ と区別するためである。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=31mm](a)at(0,0){$X$\\付値ベクトル $x$};
+\node[blk,text width=26mm](b)at(4.62,0){$U$\\$o^{-1}x$};
+\node[alt,text width=32mm](d)at(9.4,0){$X$\\対数ベクトル};
+\draw[go](a)--node[above]{$o^{-1}$}(b);
+\draw[go](b)--node[above]{$\lambda$}(d);
+\draw[go](a.south)..controls(0,-2.4)and(9.4,-2.4)..node[below]{$\lambda o^{-1}$}(d.south);
+\end{tikzpicture}
+\captionof{figure}{二つの写像の比。一方が同型であることを先に示すと、同じ空間の自己準同型の行列式になる。}
+\end{panel}
+
+\begin{example}[基底を自由に取る]\label{basischange}
+$U,X$ に基底を取って $o,\lambda$ の行列を $O,M$ とする。このとき $\Rch=\det M/\det O$。基底変換で $O,M$ が同じ $P,Q$ を用いて $Q^{-1}OP,Q^{-1}MP$ に変わっても比は同じである。
+\[
+ O=\begin{pmatrix}2&1\\0&3\end{pmatrix},\qquad
+ M=\begin{pmatrix}a&b\\c&d\end{pmatrix}
+ \quad\Longrightarrow\quad \Rch=(ad-bc)/6.
+\]
+これは行列計算の例で、任意の $a,b,c,d$ が数体で実現するとは仮定していない。
+\end{example}
+
+\section{係数公式から何が言えるか}\label{dkv}
+$R=\{v\mid p:\chi(v)=1\}$、$R'=\{v\mid p:\chi(v)\ne1\}$ とする。$r=|R|$ である。ここで二つの解析的な結果を使う。
+
+\begin{theorem}[{引用、[DKV] (4), (6), Theorem 1}]\label{dkvth}
+総実体上の総奇な一次元指標について $[s^j]L_p(\chi\omega,s)=0$ が $0\le j<r$ に対して成り立つ。次数 $r$ では
+\begin{equation}\label{dkvid}
+ \frac{L_p^{(r)}(\chi\omega,0)}{r!}
+ =\iota_p\!\left(L(\chi,0)\prod_{v\in R'}(1-\chi(v))\right)\Rch .
+\end{equation}
+ここで $p=2$ も許す。$r=0$ では空の行列式を一とする。
+\end{theorem}
+
+不等式 $\ord_0\ge r$ は [DKV] が (4) で挙げる先行結果であり、同論文の Theorem 1 が (6) の等式を与える。$F=\Q$ では $r\le1$ なので、下界だけなら原点の補間値で十分である。$[F:\Q]>1$ では原点での値だけでなく、低次の導関数の消滅が問題になる。
+
+\paragraph{平滑化が位数に影響しない理由}
+[L] p.64 の説明に従う。下界を与える先行研究では、例えば $p$ と導手に素な補助イデアル $\mathfrak c$ を選び、$m=N\mathfrak c$ が素数となる場合に
+\[
+            1-\chi(\mathfrak c)m\langle m\rangle^{-s}
+\]
+を掛けた関数を扱う。原点でこの因子は零でない。実際、$\chi(\mathfrak c)$ は一の冪根であり $\chi(\mathfrak c)m=1$ は複素絶対値を取れば不可能である。従ってこの因子は原点の冪級数環で可逆で、掛ける前と後で位数は変わらない。
+
+\begin{corollary}\label{iff}
+$\ord_0 L_p(\chi\omega,s)=r$ であることと $\lambda:U\to X$ が全射であることは同値である。
+\end{corollary}
+\begin{proof}
+補題 \ref{nonzeroL} と $R'$ の定義から、式 \eqref{dkvid} で行列式に掛かる数は零でない。下位の係数はすべて零だから、位数が $r$ に等しいことは $\Rch\ne0$ と同値である。補題 \ref{ois} により $\dim U=\dim X$ であり、$o$ は同型なので、これは $\lambda$ の全射性と同値になる。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=49mm](a)at(0,0){低次の消滅\\$[s^j]=0\ (j<r)$};
+\node[blk,text width=49mm](b)at(6.76,0){係数公式と全射性\\$[s^r]\ne0$};
+\node[alt,text width=57mm](c)at(3.38,-2.37){原点での位数が $r$ に等しい};
+\draw[go](a)--(c);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右側の係数公式だけを使うと、行列式が零かどうかが残る。本巻の算術テンソル幾何からの入力はここに現れる。}
+\end{panel}
+
+\section{五進の一次係数を取り出す}\label{five}
+$H=\Q(i),F=\Q,p=5$ に戻ろう。$X$ は $e_w-e_{\bar w}$ で張られる。序章の $u$ は $c(u)=u^{-1}$ だから $[u]\in U$。式 \eqref{startcols} から
+\[
+ o^{-1}(e_w-e_{\bar w})=[u],\qquad
+ \lambda([u])=2a(e_w-e_{\bar w}).
+\]
+従って $\Rch=2a$。$R'$ は空で、式 \eqref{dkvid} より
+\begin{equation}\label{derivative}
+          L'_5(\chi_{-4}\omega,0)=\tfrac12\cdot2a
+                   =\log_5(2+\iota).
+\end{equation}
+序章で得た $a\equiv15\bmod25$ はこの零点が単純であることの直接の証拠になる。この一例には対数の一般的な代数的独立性を必要としない。
+
+\begin{remark}[どこまでが古典的か]
+$\Q$ 上の一次元の場合、[Gr] pp.993--994 による証明がある。$r=1$ の行列式の非消滅も [Gr] Proposition 2.13 にある。さらに [DKV] は任意の $r$ で式 \eqref{dkvid} を示した。一般の階数での非消滅や複数の先頭係数の代数関係は別の問いであり、ここから [L] の議論に進む。
+\end{remark}
+
+\paragraph{三進と二進}
+$p=3$ のとき $\chi(3)=-1$ であり、$r=0$、$R'$ に三が入る。式 \eqref{dkvid} の積は二で、値は一となる。$p=2$ では分岐して $\chi(2)=0$ なので積は一、値は $1/2$ である。これが二進整数である必要はない。
+\begin{center}
+\begin{tabular}{c|cccc}\toprule
+$p$ & $r$ & $\prod_{v\in R'}(1-\chi(v))$ & $\Rch$ & $[s^r]L_p(\chi\omega,s)$\\\midrule
+$2$&0&1&1&$1/2$\\
+$3$&0&2&1&$1$\\
+$5$&1&1&$2a$&$a$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{演習と解答}
+\begin{exercise}[逆指標の座標]
+$G=\langle g\rangle$ が位数四で、一つの素点の軌道が $w,gw,g^2w,g^3w$ である。$\chi(g)=i$ とするとき、$x_w=1$ となる $X$ のベクトルの四座標を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(1,i,-1,-i)$ である。$g$ による基底の巡回で座標列は $(-i,1,i,-1)$ となり、元の列の $-i=\chi(g)^{-1}$ 倍である。
+\end{proof}
+\begin{exercise}[類数の影響]
+$\frp_w^{h_w}=(\pi_w)$ とする。有理数とのテンソル積の中で、付値ベクトルが $e_w$ になる元を与えよ。
+\end{exercise}
+\begin{proof}[解答]
+$[\pi_w]/h_w$ である。$H$ の中で実際の $h_w$ 乗根が存在することは使わない。
+\end{proof}
+\begin{exercise}[行列式の比]
+例 \ref{basischange} の $M$ を $\left(\begin{smallmatrix}1&4\\2&5\end{smallmatrix}\right)$ とする。$\Rch$ を求めよ。$U$ の基底の順を逆にするとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$\det M=5-8=-3$、$\det O=6$ なので $-1/2$。両行列の列が同時に入れ替わるため比は変わらない。
+\end{proof}
+\begin{exercise}[一方の素因数だけを使う]
+$H=\Q(i),p=5$ で $\pi=2-i$ とする。$P_{\chi^{-1}}[\pi]$ とその付値ベクトルを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+射影は $(1-c)/2$ なので $[\pi/c(\pi)]/2=[u]/2$ である。付値は $(1/2,-1/2)$。負の対数は $(a,-a)$ となるから、同じ比 $2a$ を得る。
+\end{proof}
+
+
+\chapter{対数の代数関係と局所ノルム}\label{c3}
+
+\section{どの置き換えで等式が保たれるか}\label{kernel}
+ここでは $L(a)=\Lp\iota_p(a)$ と書く。引数が一つだけの $L$ は対数である。$\Qa$ は $\iota_p$ による像と同一視し、$v_p(p)=1$ とする。
+
+\begin{lemma}[{[L] Lemma 2.1}]\label{kerlog}
+$a\in\Qa^\times$ について $L(a)=0$ と、ある $m>0$ に対し $a^m\in p^\Z$ であることは同値である。
+\end{lemma}
+\begin{proof}
+一方向は両辺の対数を取ればよい。逆に $L(a)=0$ とする。$d>0$ を取り、$b=dv_p(\iota_p(a))$ を整数にする。$u=a^dp^{-b}$ は局所単数である。有限剰余体の乗法群は有限だから、適当な冪を取れば主単数になる。$v_p(x-1)=c>0$ なら
+\[
+            v_p(x^p-1)\ge\min(c+1,pc)
+\]
+が二項定理から従う。$p$ 乗を繰り返せば右辺は際限なく大きくなり、$u$ のある正整数冪は対数と指数が互いに逆になる円板 $v_p(x-1)>1/(p-1)$ に入る。対数は零なので、その冪は一である。$u$ の定義に戻ればよい。
+\end{proof}
+
+\begin{theorem}[{弱い $p$ 進シャヌエル予想、[L] Theorem 1.1}]\label{weak}
+非零代数的数の対数 $L(a_1),\ldots,L(a_s)$ が $\Q$ 上一次独立なら、$\Qa$ 上代数的独立である。
+\end{theorem}
+
+この定理は [L] が証明を提示している。任意の $p$ 進数とその指数を同時に扱う強い形は以下の議論には必要ない。
+
+\begin{prop}[{[L] Proposition 2.2、Corollary 2.3}]\label{specialization}
+$\eta:\Qa^\times\to(K,+)$ を $\eta(p)=0$ となる準同型とする。$K$ は $\Qa$ を含む標数零の体とする。$L(a_i)$ の間に成り立つ $\Qa$ 係数の多項式等式は、すべての $L(a_i)$ を同時に $\eta(a_i)$ へ替えても成り立つ。
+\end{prop}
+\begin{proof}
+有理係数の一次関係があるとする。分母を払って $\sum m_iL(a_i)=0$ とすれば $b=\prod a_i^{m_i}$ は $\ker L$ に属する。補題 \ref{kerlog} から $\eta(b)=0$。よって $\sum m_i\eta(a_i)=0$ である。
+
+次に対数の有理基底を部分列から選び、残りの対数をその一次結合で表す。もとの多項式の変数をこれらの一次式に置き換えると、基底の対数で消える。定理 \ref{weak} により置き換えた多項式は零多項式である。$\eta$ の値についても同じ一次式が使えるから結論を得る。
+\end{proof}
+
+\begin{example}[逆の向きに使う]\label{subexample}
+$x=L(a),y=L(b)$ とし、行列の右下に $L(ab)=x+y$ があるとする。
+\[
+ \det\begin{pmatrix}x&y\\ y&x+y\end{pmatrix}
+       =x^2+xy-y^2.
+\]
+$\eta(a)=1,\eta(b)=-1$ のような準同型が一つあれば、置き換えた行列式は $-1$ である。従って元の行列式も非零である。実際、序章の $2-i,2+i$ と二つの付値の差がその例になる。右下の値だけを独立に選び直すことはできない。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=37mm](a)at(0,0){対数を入れた小行列式\\零と仮定};
+\node[blk,text width=27mm](b)at(5,0){基底の変数で\\恒等的に零};
+\node[alt,text width=32mm](c)at(9.77,0){付値を入れた式も\\零になるはず};
+\draw[go](a)--(b);\draw[go](b)--(c);
+\node[below,coral]at(9.77,-.69){実際には非零};
+\end{tikzpicture}
+\captionof{figure}{非消滅の証明は対偶を使う。置き換えた後で階数が下がっても、元の階数が低いとは限らない。}
+\end{panel}
+
+\section{算術テンソル幾何が与える制約}\label{tensor}
+定理 \ref{weak} の証明への入口を記す。詳細は \bookref{13}{第13巻} と [L] §§3--11 を参照されたい。ここで使うテンソルの添字は、素点の添字とは役割が違う。
+
+二点 $A=(0,0),C=(4,0)$ の間で一ビットを共有するテンソルと、途中で $B=(0,3)$ でも同じビットを読むテンソルを比べる。
+\[
+      Y_2=\sum_{j=0}^1 e_j^A\otimes e_j^C,\qquad
+      Y_3=\sum_{j=0}^1 e_j^A\otimes e_j^B\otimes e_j^C.
+\]
+共有する点の凸包の周長の半分を $\Delta$ とする。線分では長さとする。共有ビットごとにこの値を足したものが、こうしたテンソルの積の重み $w$ である。$w(Y_2)=4$、$w(Y_3)=(3+4+5)/2=6$ だから、$t$ 個の独立なビットでは差は $2t$ になる。
+
+\begin{panel}
+\begin{tikzpicture}[x=.97cm,y=.8cm]
+\foreach \a in {0,7}{
+ \fill[ink](\a,0)circle(2pt)node[below]{$A$};
+ \fill[ink](\a+4,0)circle(2pt)node[below]{$C$};
+ \draw[very thick,tealbook](\a,0)--node[above]{$4$}(\a+4,0);}
+\draw[dashed,slate](0,0)--(0,3)--(4,0);
+\draw[coral,very thick](7,0)--node[left]{$3$}(7,3)--node[above right]{$5$}(11,0);
+\fill[coral](7,3)circle(2pt)node[above]{$B$};
+\draw[slate](0,3)circle(2pt)node[above]{読まない};
+\node[tealbook]at(2,-1.23){$w=4$};
+\node[coral]at(9,-1.23){$w=6$};
+\end{tikzpicture}
+\captionof{figure}{同じ添字を使う場所を増やしたときの重み。三角形の形は本巻の計算例である。}
+\end{panel}
+
+\paragraph{小さい誤差と割り切れる誤差}
+共有添字テンソルの積 $Y$ を積基底で書き、配置に用いる点全体を $I$、零成分を含む全成分数を $D_Y$ とする。$Z$ に対する $\mathcal P(Z)$ は、配置全体で定義された複素平面上のスペクトル汎関数の値の上限である。各汎関数はテンソルの制限で増加せず、同じ配置でのテンソル積を和に移す。共有添字の積では $\mathcal P(Y)=w(Y)$ となる。ここでは [L] 第5節の定義と性質を用いる。
+
+\begin{theorem}[{引用、[L] (5.4)、[G] Theorem 1.1}]\label{twoerror}
+少なくとも一つの共有添字を持つ上記の $Y$ に対し、同じ形のテンソルで
+\[
+       Y=Z+A+E,\quad Z\in2^{-b}\Z^{D_Y},\quad A\in2^q\Z^{D_Y}
+\]
+と書けたとする。$b\ge0,q\ge1$ は整数とし
+\[
+ \alpha=\log_2\!\left(1+3\,\frac{\norm{E}_F}{\norm{Y}_F}\right),\qquad
+ \beta=\frac{b}{b+q}
+\]
+と置く。ここで $\norm{E}_F^2=\sum |E_i|^2$。$\alpha+\beta<1$ の下で
+\begin{equation}\label{err}
+ (1-\alpha-\beta)\bigl(w(Y)-\mathcal P(Z)\bigr)
+ \le(\alpha+\beta)\operatorname{diam}(I)\log_2 D_Y+\Delta(I)\log_2 3.
+\end{equation}
+\end{theorem}
+
+$A$ は実数として大きくてよい。$q$ を大きくするとき $b$ も同じ速さで増えれば $\beta$ は小さくならない。さらに誤差には $\log_2D_Y$ が掛かる。例えば先の $Y_3^{\otimes t}$ で $D_Y=2^{3t}$。$\alpha+\beta\le1/(6t)$ とすれば、式 \eqref{err} の右辺は $5/2+6\log_2 3$ 以下である。$w(Y)-\mathcal P(Z)$ が $2t$ 以上なら $t$ が大きいと矛盾する。
+
+\paragraph{対数の関係から矛盾まで}
+これは三角形一つから対数の独立性が出るという議論ではない。原典の補間の二段階を確認しよう。
+
+\begin{enumerate}[leftmargin=2em]
+\item 対数が有理一次独立であるとする。引数の共通の冪と $p$ の冪で局所単数にし、さらに共通の冪で一に十分近づける。対数は共通の正整数倍 $\ell_i=cL(a_i)$ になる。[L] Proposition 3.3 は複素側で指標を分離し、特定の有理部分空間に対して指数の下限を持つ補間データを与える。
+\item これらの条件の下で [L] Proposition 3.4 は、規模 $M$ を無限大にするとき、次数が固定した上限以下で高さ $D^{o(1)}$ の非零原始整数多項式 $P$ が $|P(\ell)|_p\le2^{-M^2}$ を満たし続けることを排除する。$D$ は原典 (3.6) の増大する量である。
+\end{enumerate}
+
+
+いずれの段階でも、指標の区別がつかなくなることで生じる行列の反復部分を使う。反復のある模型を組み合わせた $Z$ では、複写のテンソル $Y$ に比べ、冪を取った後の値の差が際限なく増えるはずである。一方、体のトレースと丸めにより先の $A,E$ の条件が成立し、[L] Lemma 5.3 で同じ差は有界となる。原典で反復を導く仕組みは、前半が複素の場所での補間の悪条件、後半が有限素点での小さな多項式値である。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=49mm](a)at(0,0){複素の場所で分離に失敗\\{}[L] 第10節の背理法};
+\node[blk,text width=50mm](b)at(6.89,0){有限素点で多項式が小さい\\{}[L] 第11節の背理法};
+\node[alt,text width=64mm](c)at(3.44,-2.37){反復する行列の部分から\\値の差が大きい};
+\node[blk,text width=64mm](d)at(3.44,-4.73){二種類の誤差の不等式から\\値の差が有界};
+\draw[go](a)--(c);\draw[go](b)--(c);
+\draw[<->,>=Stealth,coral,thick](c)--node[right]{矛盾}(d);
+\end{tikzpicture}
+\captionof{figure}{上の二つは別々の背理法である。左で得た補間の性質を右で用いる。}
+\end{panel}
+
+もし代数的係数の関係式があれば、係数体のすべての埋め込みで共役を取り、多項式どうしを掛けて有理係数にできる。積の中に元の式があるため、同じ対数で零になる。分母を払い、変数を $X_i/c$ に替えて再度分母を払い、係数の最大公約数を除く。こうして得た固定多項式は $\ell$ で零であり、高さが一定なので第二段階と矛盾する。これが定理 \ref{weak} への帰着である。
+
+\section{局所ノルムの対数を射影に替える}\label{projection}
+ここでは一旦、任意の数体 $K$ に戻る。$n=[K:\Q]$、$g=|\Sp(K)|$ とし、
+\[
+ d_v=[K_v:\Qp]=e_v^{\rm ram}f_v,\quad
+ v_v(x)=\frac{\ord_v(x)}{e_v^{\rm ram}},\quad
+ \ell_v(x)=\Lp N_{K_v/\Qp}(x)
+\]
+と書く。$f_v$ は剰余次数、$e_v^{\rm ram}$ は分岐指数、$v_v(p)=1$ である。$\ell_v$ には負号を付けていない。$p$ 単数 $u$ に対し
+\[
+        \sum_{v\mid p}\ell_v(u)=L(N_{K/\Q}u)=0
+\]
+が成り立つ。最後はノルムが符号を除き $p$ の整数冪だからである。
+
+\begin{theorem}[{Gross--Kuz'min の階数、[L] Theorem 1.2 (ii)}]\label{gk}
+$p$ 単数の局所ノルムの対数ベクトルは、$\Qp$ 上で座標和が零の超平面を張る。従ってその階数は $g-1$ である。
+\end{theorem}
+\begin{proof}
+$a\in\Qa^\times$ の属する数体を $K'$ とし、
+\begin{equation}\label{eta}
+ \eta_p(a)=v_p(\iota_p(a))-\frac{v_p(N_{K'/\Q}a)}{[K':\Q]}
+\end{equation}
+と置く。$K'$ を大きくしてもノルムの推移性により商は不変である。ゆえにこれは乗法から加法への準同型で、$\eta_p(p)=1-1=0$。命題 \ref{specialization} を適用できる。
+
+$v$ を誘導する $K$ の埋め込み $\sigma:K\hookrightarrow\Qa$ は $d_v$ 個ある。$\ell_v(u)=\sum_{\sigma\leadsto v} L(\sigma u)$ である。各項を $\eta_p(\sigma u)$ で置き換えると
+\begin{align}
+ \sum_{\sigma\leadsto v}\eta_p(\sigma u)
+ &=d_v\frac{\ord_v u}{e_v^{\rm ram}}
+    -\frac{d_v}{n}v_p(N_{K/\Q}u)\notag\\
+ &=f_v\ord_v u-\frac{d_v}{n}\sum_{w\mid p}f_w\ord_w u .
+ \label{subst}
+\end{align}
+第二項の平均は全素点に共通の平均を埋め込みの数だけ足したものである。
+
+補題 \ref{ois} の証明と同様に $(\pi_w)=\frp_w^{h_w}$ を選ぶ。行列 $M_K=(\ell_v(\pi_w))_{v,w\mid p}$ の第 $w$ 列は、$d=(d_v)_v$ とし、座標ベクトルを $\bm e_w$ と書くと
+\[
+            f_wh_w(\bm e_w-d/n)
+\]
+へ移る。$\sum d_v=n$ だから
+\begin{equation}\label{projector}
+                  P(x)=x-\Big(\sum_v x_v\Big)d/n
+\end{equation}
+は $d$ 方向に沿って座標和零の超平面に射影する。列の倍率は零でないので置き換えた行列の階数は $g-1$。非零小行列式を一つ選ぶと命題 \ref{specialization} の対偶から、元の行列の対応する小行列式も非零である。最初に得た階数の上限と一致する。$g=1$ の場合は座標和の条件だけで十分である。
+\end{proof}
+
+\begin{example}[次数がそろわない場合]\label{projexample}
+$n=4,d=(1,1,2)^{\mathsf t}$ という数値で式 \eqref{projector} を書き下す。列の倍率を取り除くと
+\[
+ P=\frac14
+ \begin{pmatrix}
+ 3&-1&-1\\-1&3&-1\\-2&-2&2
+ \end{pmatrix},\qquad
+ P d=0,\qquad P^2=P .
+\]
+左上の二次小行列式は $(9-1)/16=1/2$。全列の和は零にならないが、各列の座標和は零である。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\filldraw[fill=mist,draw=tealbook](-.3,-1.6)--(6.8,-1.6)--(9.76,.57)--(2.65,.57)--cycle;
+\draw[go](1.6,-.58)--(6.04,-.58)node[midway,below]{$P(x)$};
+\draw[go](1.6,-.58)--(7.18,2.45)node[above]{$x$};
+\draw[->,>=Stealth,coral,thick](7.18,2.45)--node[right]{$-\frac{\sum x_v}{n}d$}(6.04,-.58);
+\draw[dashed,slate](1.6,-.58)--(2.74,2.45)node[above]{$d$ 方向};
+\fill[ink](1.6,-.58)circle(1.8pt)node[below]{$0$};
+\node[tealbook]at(7.94,-.08){$\sum z_v=0$};
+\end{tikzpicture}
+\captionof{figure}{射影の方向は局所次数のベクトルである。各成分から同じ数を引く直交射影になるとは限らない。}
+\end{panel}
+
+\section{単数の対数を固定したまま動かす}\label{bp}
+本章では最後に、非零性より強い結論を得るための準備をする。$\mathcal L_p=L(\Qa^\times)$ と置く。これは $\Q$ ベクトル空間である。
+\begin{definition}[{[L] §13.1}]\label{bfield}
+$\B$ を、$\Qa$ に次の条件を満たす $a$ の $L(a)$ をすべて添加した体とする。$a$ を含む数体で $p$ 上のすべての素点について、$v_w(p)=1$ と正規化した付値 $v_w(a)$ が同じである。
+\end{definition}
+拡大体を取ると同じ値が各延長先で繰り返されるので、条件は数体の選択によらない。通常の代数的単数の対数はすべて $\B$ に属する。$q\ne p$ が有理素数なら $\Lp q$ も属する。$\B$ は代数的数よりずっと多くの数を含む。
+
+\begin{lemma}[{[L] Lemma 13.1}]\label{relind}
+$a_1,\ldots,a_s\in K^\times$ とする。$L(a_i)$ が $\B$ 上代数的独立となる必要十分条件は、付値ベクトル
+\[
+                 (v_w(a_i))_{w\mid p}\in\Q^{\Sp(K)}/\Q\ind
+\]
+が $\Q$ 上一次独立であること。ここで $\ind$ は全座標が一のベクトルである。
+\end{lemma}
+\begin{proof}
+従属なら、ある非自明な整数係数での積 $\prod a_i^{m_i}$ が一定付値を持つ。その対数は $\B$ に属し、$L(a_i)$ の一次関係を定数項付きで与える。
+
+逆に独立とする。$\B$ 上の多項式関係があれば、係数に登場する生成元は有限個である。その対数の有理基底を生成元の中から $L(b_1),\ldots,L(b_e)$ と選ぶ。$a_i,b_j$ を含む共通の体でも、$a_i$ の付値は定数ベクトルを除いて独立である。両方の対数の一次関係で分母を払い、補題 \ref{kerlog} を使うと対応する積は一定付値を持つ。$b_j$ の寄与は定数ベクトルなので、まず $a_i$ の係数がすべて零、続いて $b_j$ の係数もすべて零となる。定理 \ref{weak} による二つの列を合わせたときの代数的独立性は、分母を払った最初の関係式と矛盾する。
+\end{proof}
+
+\begin{lemma}[{[L] Lemma 13.2}]\label{variation}
+不定元 $t$ を用い
+\[
+        \tau_t:\Qa(\mathcal L_p)\longrightarrow\Cp(t),\qquad
+           L(a)\longmapsto L(a)+t\eta_p(a)
+\]
+と置くと、$\B$ を固定する体の埋め込みが定まる。$\tau_t(z)$ が定数でなければ $z$ は $\B$ 上超越的である。
+\end{lemma}
+\begin{proof}
+命題 \ref{specialization} を右辺の準同型に適用すれば、代入は多項式等式を保つ。零でない分母は $t=0$ で元の値になるので、零多項式に移ることはない。式 \eqref{eta} の二項は一定付値の元で等しい。従って $\B$ は固定される。もし $z$ が $\B$ 上代数的なら、$\tau_t(z)$ は同じ多項式を満たすが、非定数の有理関数は $\Cp$ 上超越的である。
+\end{proof}
+
+
+\begin{corollary}[{余因子への応用、[L] Corollary 13.3}]\label{cof}
+$g>1$ のとき、定理 \ref{gk} の証明の $M_K$ のどの余因子も $\B$ 上超越的である。
+\end{corollary}
+\begin{proof}
+$\tau_t$ を作用させた余因子の $t^{g-1}$ の係数は、式 \eqref{subst} で置き換えた行列の対応する余因子である。一本の列を除くと、残る座標ベクトルは座標超平面を張る。除いた座標で $d$ は非零だから、この超平面は $\Q d$ と零でしか交わらない。従って射影した $g-1$ 本は独立である。さらに座標和零の空間ではどの一座標も残りから復元できるので、どの行を消しても行列式は非零である。最高次の係数が消えず $g-1>0$ だから補題 \ref{variation} が使える。
+\end{proof}
+
+\section*{演習と解答}
+\begin{exercise}[対数の核と置き換え]
+$L(a)=2L(b)$ ならばどんな整数関係が得られるか。それが $\eta_p(a)=2\eta_p(b)$ を導くことを示せ。
+\end{exercise}
+\begin{proof}[解答]
+補題 \ref{kerlog} により $(ab^{-2})^m=p^n$ となる整数 $m>0,n$ がある。$\eta_p$ を作用させると $m(\eta_p(a)-2\eta_p(b))=0$ である。
+\end{proof}
+\begin{exercise}[誤差を縮める速さ]
+式 \eqref{err} で $\log_2 D_Y=t^3$ とする。配置を固定し、$\alpha+\beta=t^{-2}$ の場合と $t^{-4}$ の場合で、右辺の第一項を比べよ。
+\end{exercise}
+\begin{proof}[解答]
+直径を $c$ とすれば $ct$ と $c/t$ である。$c>0$ なら前者は無限大に発散し、後者は零に近づく。
+\end{proof}
+\begin{exercise}[射影による余因子]
+例 \ref{projexample} で一行目と三列目を消した余因子を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+符号は $(-1)^{1+3}=1$。$((-1)(-2)-3(-2))/16=1/2$ となる。
+\end{proof}
+\begin{exercise}[二つとも超越的なら独立か]
+$K=\Q(i),p=5$ とし、$L(2+i)$ と $L(2-i)$ のそれぞれについて $\B$ 上の超越性を判定し、二つを合わせた超越次数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+各付値ベクトルは $(0,1)$ と $(1,0)$ であり、どちらも定数ベクトルではない。従って各対数は超越的である。和は $L(5)=0$ なので合わせた超越次数は一である。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{何次で初めて消えなくなるか}\label{c4}
+
+\section{指標の空間に全射性を移す}\label{surj}
+第2章の $H/F,\chi,U_0,X_0,U,X$ に戻る。第3章の結果を $K=H$ に適用すると、$\Cp$ に係数を拡大して
+\[
+ \lambda(U_0)=X_0^0,\qquad
+ X_0^0=\Big\{\sum_w x_w e_w:\sum_w x_w=0\Big\}
+\]
+となる。ここでは負号を付けた $\lambda$ を使っているが、像は符号では変わらない。
+
+\begin{prop}\label{chorder}
+総実体上の総奇な一次元指標では $\lambda:U\to X$ は同型であり、
+\[
+                   \ord_0 L_p(\chi\omega,s)
+                   =\ord_0 L^*(\chi,s)=r .
+\]
+\end{prop}
+\begin{proof}
+$\Sigma(x)=\sum x_w$ は置換で変わらない。$x\in X$ とすると、複素共役 $c$ によって $cx=-x$ だから
+\[
+                 \Sigma(x)=\Sigma(cx)=\Sigma(-x)=-\Sigma(x).
+\]
+従って $X\subseteq X_0^0$。上で見た全射性により $\lambda(y)=x$ となる $y\in U_0$ が存在する。$\lambda$ と指標への射影は可換なので
+\[
+         \lambda(P_{\chi^{-1}}y)=P_{\chi^{-1}}\lambda(y)=x .
+\]
+左辺は $U$ の元の像であり、$\lambda:U\to X$ は全射となる。補題 \ref{ois} で両次元は等しい。系 \ref{iff} と第1章の複素側の計算を合わせれば結論となる。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=35mm](a)at(0,0){$U_0\ni y$};
+\node[blk,text width=35mm](b)at(7.62,0){$X_0^0\ni x$};
+\node[alt,text width=35mm](c)at(0,-2.6){$U\ni P_{\chi^{-1}}y$};
+\node[alt,text width=35mm](d)at(7.62,-2.6){$X\ni x$};
+\draw[go](a)--node[above]{$\lambda$ は全射}(b);
+\draw[go](a)--node[right]{$P_{\chi^{-1}}$}(c);\draw[go](b)--node[right]{$P_{\chi^{-1}}$}(d);
+\draw[go](c)--node[below]{$\lambda$ は同型}(d);
+\end{tikzpicture}
+\captionof{figure}{右下から出発して、同じ $x$ を右上に置く。上で逆像を取ってから左を下りれば、欲しい指標を持つ逆像が得られる。}
+\end{panel}
+
+\paragraph{何のための総奇性か}
+通常の単数の成分を消して付値を同型にすることと、座標和が零であることを保証するために使った。さらに複素 $L(\chi,0)$ の非消滅にも用いた。仮に偶指標で同じ式を書けば、この三つをもう一度点検する必要がある。
+
+\section{先頭係数を動かすと次数が分かる}\label{varying}
+同じ指標に対し $\tau_t$ を式 \eqref{dkvid} の右辺に作用させたい。行列の基底には $\Qa$ 上で選んだものを用いる。これは $U_0$ と $X_0$ の有理構造を $\Qa$ に拡大して射影 $P_{\chi^{-1}}$ を作用させれば得られる。従って $o$ とその逆の行列は固定される。
+
+$w$ の $\Q$ 上の剰余次数を $f_w$ とする。式 \eqref{subst} の平均項は $U$ 上で消える。実際、$\sum_w f_w\ord_w$ は $G$ 不変であり、$c$ が $-1$ として作用する部分では零だからである。負号を忘れずに式 \eqref{twomaps} に代入すると
+\begin{equation}\label{varlambda}
+       \tau_t(\lambda o^{-1})=\lambda o^{-1}
+                    -t\,\diag(f_w)\big|_X .
+\end{equation}
+対角写像は $G$ 軌道上で同じ値を持つから $X$ を保ち、その逆も $X$ を保つ。
+\begin{prop}\label{transchi}
+$\tau_t(a_p(\chi))$ は次数がちょうど $r$ の多項式である。$r>0$ なら $a_p(\chi)$ は $\B$ 上超越的である。
+\end{prop}
+\begin{proof}
+式 \eqref{varlambda} の行列式の $t^r$ 係数は $(-1)^r\det(\diag(f_w)|_X)$ であり、非零である。式 \eqref{dkvid} の残りは非零代数的数で動かない。最後に補題 \ref{variation} を適用する。
+\end{proof}
+
+\begin{example}[五進対数の移動の向き]
+$i\mapsto\iota$ のとき $\eta_5(2+i)=0-1/2=-1/2$。従って $\tau_t(a)=a-t/2$ である。式 \eqref{varlambda} の行列は一次元で $2a-t$。係数 $1/2$ を掛けると同じ変化を与える。$t$ は形式的な不定元であり、解析変数 $s$ や素数 $p$ を動かしてはいない。
+\end{example}
+
+
+\section{総奇性を保つブラウアー誘導}\label{oddind}
+$V\ne0$ を一般の総奇表現とし、補題 \ref{cmfield} の $K/F$ と $G$ を取る。有限群の表現環では、直和を和に置き換え、形式的な差を取る。ブラウアーの誘導定理を次の形で用いる。
+\begin{equation}\label{brauer}
+       [V]=\sum_i n_i\big[\Ind_{J_i}^G\chi_i\big],\quad
+       n_i\in\Z,\quad c\in J_i,\quad \chi_i(c)=-1 .
+\end{equation}
+各 $\chi_i$ は $J_i$ の一次元指標である。$F_i=K^{J_i}$ は $K^{\langle c\rangle}$ の部分体だから総実である。
+
+\paragraph{部分群が複素共役を含まない場合}
+通常のブラウアー分解を取り、各項を $c$ の負の固有空間に射影する。$c$ を含む部分群からの項は $\chi_i(c)=-1$ のときに限り残る。$J$ が $c$ を含まない場合、$c$ は中心にあるので $J'=J\times\langle c\rangle$ と書ける。$J$ の指標 $\chi$ を $J'$ に誘導すると
+\[
+            \Ind_J^{J'}\chi=\chi^+\oplus\chi^-,
+ \qquad      \chi^\pm(c)=\pm1
+\]
+となる。二つの剰余類に対応する成分を $c$ が交換するので、その和と差に分ければよい。誘導の推移性を使い、負の部分だけを残す。左辺の $V$ は初めから全体が負の部分である。これで式 \eqref{brauer} が従う。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=24mm](a)at(0,0){$J,\chi$};
+\node[blk,text width=34mm](b)at(4.85,1.13){$J',\chi^+$};
+\node[alt,text width=34mm](c)at(4.85,-1.13){$J',\chi^-$};
+\node[alt,text width=30mm](d)at(9.53,-1.13){$G$ に誘導};
+\draw[go](a)--(b);\draw[go](a)--(c);\draw[go](c)--(d);
+\node[slate]at(9.53,1.13){射影で消える};
+\draw[dashed,slate](b.east)--++(1.06,0);
+\end{tikzpicture}
+\captionof{figure}{$c\notin J$ のときは部分群を一段拡大する。二通りの延長のうち、総奇性に合うのは一方である。}
+\end{panel}
+
+\begin{lemma}\label{reciploc}
+$r_p(V)=\dim\Hom_G(V^\vee,\Qa^{\Sp(K)})$。従って $r_p$ は直和で加法的で、誘導の前後で変わらない。
+\end{lemma}
+\begin{proof}
+$v\mid p$ ごとに素点の置換表現は $\Ind_{D_v}^G\ind$ である。フロベニウス相互律から
+\[
+        \Hom_G(V^\vee,\Ind_{D_v}^G\ind)
+                   \simeq \Hom_{D_v}(V^\vee,\ind)
+                   \simeq V^{D_v}.
+\]
+すべての $v$ で足せば初めの等式を得る。$\Ind_J^G U$ の双対は $\Ind_J^G(U^\vee)$ である。再び相互律を使えば右辺は $\Hom_J(U^\vee,\Qa^{\Sp(K)})$ の次元となる。同じ素点集合を今度は $J$ 軌道に分けると、各軌道は $K^J$ の $p$ 上の素点に対応する。
+\end{proof}
+
+\begin{example}[分母のある分解を作る]\label{cubic}
+$f(X)=X^3-4X+1$ の分解体を $K_0$ とする。有理根の候補 $\pm1$ は根ではない。判別式 $256-27=229$ は正で平方数ではないので、根はすべて実でガロア群は $S_3$ である。$K=K_0(i)$ では $G=S_3\times C_2$ となる。実際 $K_0\cap\Q(i)=\Q$ である。
+
+三つの根を置換する三次元表現を $\ind\oplus W$ に分ける。$W$ は座標和零の平面である。$C_2$ の非自明な指標を $\epsilon$ として $V=W\otimes\epsilon$ と置く。根を一つ固定する部分群を $J=S_2\times C_2$ とすると
+\begin{equation}\label{cubicrep}
+          [V]=[\Ind_J^G(\epsilon|_J)]-[\epsilon] .
+\end{equation}
+従って $\Q$ 上の $V$ の $L$ 関数は、三次体 $K^J$ 上の指標の $L$ 関数を $\Q$ 上の指標の $L$ 関数で割る形になる。
+\end{example}
+
+\section{有理型関数の商で位数を計算する}\label{quotient}
+\begin{prop}[{[L] pp.65--66}]\label{prodind}
+式 \eqref{brauer} の下で、原点での有理型関数の芽として
+\begin{equation}\label{product}
+ \begin{aligned}
+ L_F^*(V,s)&=\prod_i L_{F_i}^*(\chi_i,s)^{n_i},\\
+ L_{p,F}(V\otimes\omega,s)&=\prod_i L_{p,F_i}(\chi_i\omega,s)^{n_i}
+ \end{aligned}
+\end{equation}
+が成り立つ。添字は基礎体を指定する。
+\end{prop}
+\begin{proof}
+第一式はアルティン $L$ 関数の誘導と直和に関する公式を用いる。各基礎体で $p$ の上をすべて除くことは誘導と両立する。第二式ではまず負の整数 $n$ で比較する。$\omega$ を絶対ガロア群の指標として制限すれば、誘導と $\omega^n$ によるねじりは可換である。よって複素側の公式をねじったものに式 \eqref{int} を使える。
+
+ここで負の $n_i$ が現れるので、各一次元因子が $n$ で零にならないことを補う。ねじった指標の各実素点での符号は $(-1)^{1-n}$ である。例えば $n$ が負の偶数なら指標は奇で、ガンマ因子は $\Gamma((n+1)/2)$ を含む。負の奇数なら偶で、$\Gamma(n/2)$ を含む。いずれも負の半整数で有限かつ非零である。関数等式の反対側の $1-n>1$ では絶対収束するオイラー積が零にならない。外した因子も $1$ または $1-\alpha(Nv)^{-n}$ で、後者の $\alpha$ は一の冪根、$(Nv)^{-n}>1$ だから零にならない。
+
+両辺の分母を払うと、原点の近くで解析的な関数が $n=-p^j$ で一致する。第1章の一意性から原点での芽は等しい。
+\end{proof}
+
+\begin{proof}[定理 \ref{gross} の位数の部分と正の位数での超越性]
+$r_i=r_p(\chi_i)$ と置く。どちらの積についても命題 \ref{chorder} によって位数は $\sum_i n_i r_i$ であり、補題 \ref{reciploc} によりこれは $r_p(V)$ である。零表現では両関数が一で同じ結論となる。
+
+$p$ 進の先頭係数は $\prod_i a_p(\chi_i)^{n_i}$ となる。命題 \ref{transchi} と式 \eqref{product} から $\tau_t$ での像は有理関数で、分子の次数から分母の次数を引いた値は $\sum_i n_i r_i=r$ である。共通因子を約分してもこの差は変わらない。$r>0$ なら像は非定数だから、$a_p(V)$ は $\B$ 上超越的である。
+\end{proof}
+
+\begin{example}[三つの素数での位数]\label{threeprimes}
+例 \ref{cubic} の $p=5,13,37$ はいずれも $1\bmod4$ なので $\epsilon$ は局所的に自明になる。判別式 $229$ と互いに素だから、$f\bmod p$ の既約因子の個数は三次体の $p$ 上の素点の個数である。式 \eqref{cubicrep} により、その個数から一を引く。
+\begin{center}
+\begin{tabular}{c|lccc}\toprule
+$p$&法 $p$ での根&分子の位数&分母の位数&$r_p(V)$\\\midrule
+$5$&なし&1&1&0\\
+$13$&$8$&2&1&1\\
+$37$&$8,13,16$&3&1&2\\\bottomrule
+\end{tabular}
+\end{center}
+例えば法十三では $(X-8)(X^2+8X+8)$ であり、二次因子の判別式は $6\bmod13$ で平方剰余ではない。五の場合、分子も分母も零になる。原点の値どうしを割ろうとすると必要な情報を失う。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\p/\a/\b in {0/5/1/0,4.42/13/2/1,8.84/37/3/2}{
+ \node[ink]at(\x,2.3){$p=\p$};
+ \foreach \k in {1,...,\a}{\fill[tealbook](\x-.35,1.74-.41*\k)rectangle(\x+.35,2.07-.41*\k);}
+ \draw[coral,thick](\x-.67,1.49)--(\x+.67,1.49);
+ \node[below]at(\x,.23){$r=\a-1=\b$};}
+\end{tikzpicture}
+\captionof{figure}{三次体上の零点の次数から、分母の一重の零点を差し引く。上の横線は差し引く一項を表す。}
+\end{panel}
+
+\section*{演習と解答}
+\begin{exercise}[射影と逆像]
+全射 $\lambda:U_0\to X_0^0$ から取った $x\in X$ の逆像を $y_1,y_2$ とする。$P_{\chi^{-1}}y_1=P_{\chi^{-1}}y_2$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+差の射影は $U$ に入り、$\lambda$ で零に写る。命題 \ref{chorder} の同型性から零である。
+\end{proof}
+\begin{exercise}[変形した行列式]
+$X$ が二次元で式 \eqref{varlambda} の対角行列が $\diag(2,3)$ とする。$\lambda o^{-1}=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ のとき、変形後の行列式を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(a-2t)(d-3t)-bc=ad-bc-(3a+2d)t+6t^2$。非対角成分は最高次に寄与しない。
+\end{proof}
+\begin{exercise}[複素共役と剰余類]
+$c$ が中心で $c\in J$ とする。$G/J$ の各剰余類が $c$ によって固定されることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$cgJ=gcJ=gJ$。従って $\Ind_J^G\chi$ で $c$ は各成分を保ち、$\chi(c)$ 倍する。
+\end{proof}
+\begin{exercise}[負の符号のある場合]
+例 \ref{cubic} で $p=7$ とする。$f\bmod7$ の根は $4$ だけである。$\epsilon(\Frob_7)=-1$ に注意して $r_7(V)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+置換は長さ一と二の巡回なので、置換表現の固有値は $1,1,-1$。定数部分を除くと $1,-1$。さらに $-1$ を掛けると $-1,1$ だから位数は一である。
+\end{proof}
+
+
+\chapter{先頭項の公式と符号}\label{c5}
+
+\section{同じ体の中で素点を比べる}\label{common}
+第4章で $a_p(V)$ は一次元の係数の積と商で書けることが分かった。しかしブラウアー分解は一意ではない。$V$ を与えただけで定まる一つの行列式を作り、その行列式が誘導とどう両立するかを調べよう。
+
+\begin{lemma}[{[L] p.76}]\label{enlarge}
+総実体 $F$ 上の総奇表現 $V$ に対し、$F$ を含む有限次ガロア CM 拡大 $E/\Q$ が存在し、$V$ は $J=\Gal(E/F)$ を経由する。
+\end{lemma}
+\begin{proof}
+$V\ne0$ とする。$\Ind_{G_F}^{G_\Q}V$ は有限像である。実際、$G_F$ での核の共役の共通部分は $G_\Q$ で開正規部分群であり、誘導表現の核に入る。$F$ が総実なので複素共役はすべての剰余類を固定する。各成分では $F$ の実素点に対応する複素共役で作用するから、誘導表現でも $-I$ になる。補題 \ref{cmfield} を適用し、誘導表現の核の固定体を $E$ とする。
+
+核の元は恒等剰余類も保つので $G_F$ に属し、その成分で $V$ に自明に作用する。従って $E$ は $F$ を含み、$V$ は $J$ を経由する。$V=0$ の場合は $F$ の総実な正規閉包に $i$ を添加すればよい。
+\end{proof}
+
+$G=\Gal(E/\Q)$ とし、$\iota_p$ で定まる $E$ の素点の分解群を $D$ とする。$E$ の $p$ 上の素点は左剰余類 $G/D$ と対応する。次の二空間を考える。
+\begin{equation}\label{aw}
+ \begin{aligned}
+ A&=(\OO_E[1/p]^\times\otimes_\Z\Q)/\Q[p],\\
+ W&=\Q[G/D]^0=\{(x_w)_{w\mid p}:\ \textstyle\sum_w x_w=0\}.
+ \end{aligned}
+\end{equation}
+ここで $\Q[p]$ は元 $[p]$ が張る直線である。$E/\Q$ がガロアだから $p$ 上の各素点の局所次数はそろっている。$g=|\Sp(E)|$ と置こう。
+
+\begin{prop}\label{sequence}
+$v_w(p)=1$ として
+\[
+     \nu([u])_w=v_w(u)-\frac1g\sum_{w'\mid p}v_{w'}(u)
+\]
+と定めると、$G$ 表現の完全列
+\begin{equation}\label{exact}
+   0\longrightarrow\OO_E^\times\otimes_\Z\Q
+       \longrightarrow A\xrightarrow{\nu}W\longrightarrow0
+\end{equation}
+を得る。この列には有理 $G$ 同変な切断 $j:W\to A$ がある。
+\end{prop}
+\begin{proof}
+全付値を記録する写像は、類群の有限性と有理係数化により全射で、核は通常の単数である。正規化した後の $[p]$ の像は $\ind$。この二直線でそれぞれ商を取り、右辺の商を平均を引くことで $W$ に同一視する。これが式 \eqref{exact} である。任意の有理線形な右逆写像 $j_0$ を取って
+\[
+           j=\frac1{|G|}\sum_{\gamma\in G}
+                            \gamma j_0\gamma^{-1}
+\]
+とすればよい。各項に $\nu$ を合成すると $\id_W$ である。
+\end{proof}
+
+\paragraph{部分体での重み}
+$F=E^J$ で考え直すと、$W^J$ のベクトルは $J$ 軌道で一定である。各軌道を一座標で表せば
+\[
+        W^J\simeq W(F)
+          =\{(x_v)_{v\mid p}:\sum_v d_vx_v=0\},
+         \qquad d_v=[F_v:\Qp].
+\]
+実際、$v$ 上の $E$ の素点数は $[E:F]d_v/|D|$ だからである。$A^J$ も $F$ の $p$ 単数の有理空間を $\Q[p]$ で割ったものになる。$J$ 平均を取ることが $E/F$ のノルムを $[E:F]$ で割ることに対応するためである。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\v in {0/1,3.5/2,8/3}{
+ \node[blk,text width=18mm](n\v)at(\x,0){$v_{\v}$};}
+\foreach \x/\v/\k in {0/1/1,3.5/2/2,6.84/3/3,9.16/3/4}{
+ \node[alt,text width=13mm](m\k)at(\x,1.98){$x_{\v}$};
+ \draw[thin,tealbook](m\k)--(n\v);}
+\node[right]at(10.13,1.98){$E$};\node[right]at(10.13,0){$F$};
+\node[below]at(4.69,-.81){$x_1+x_2+2x_3=0$};
+\end{tikzpicture}
+\captionof{figure}{軌道の大きさが $1,1,2$ の場合。上の四座標の和を取ると、下では三座標の重み付きの和になる。}
+\end{panel}
+
+\section{正の対数と負の固有空間}\label{normalized}
+$\lambda_D$ を、$A$ の代表元の局所ノルムの対数を\key{正の符号}で足し、局所次数で割る写像とする。$A_{\Cp}=A\otimes_\Q\Cp$ などと書く。
+\[
+            \lambda_D([u])_w=\frac{\Lp N_{E_w/\Qp}(u)}{[E_w:\Qp]} .
+\]
+$\Lp p=0$ だから 商の代表元の取り方に依存せず、すべての局所次数が等しいので値は $W_{\Cp}$ に入る。$G$ 同変性より
+\begin{equation}\label{Tj}
+                 T=\lambda_D j\in\End_G(W_{\Cp})
+\end{equation}
+を得る。以下、スカラーの拡大は記法から省略する。
+
+\paragraph{分解群上で平均する式}
+$f([u])=L(u)$ とすると [L] §14.1 では
+\begin{equation}\label{avg}
+       \lambda_D(x)_{\gamma D}
+       =\frac1{|D|}\sum_{\delta\in D}
+                    f(\delta^{-1}\gamma^{-1}x)
+\end{equation}
+と書いている。$\gamma$ を $\gamma\delta_0$ に替えても $\delta$ の順序が変わるだけである。これは同じ素点を定める埋め込み上での平均である。部分体の元に制限したときは、同じ埋め込みが同じ回数ずつ現れるから、その部分体の局所次数で割った対数となる。局所ノルムの推移性からも分かる。
+
+\begin{lemma}\label{minus}
+$c$ が $-1$ として作用する部分を上付き $-$ で表す。$\nu:A^-\to W^-$ は同型であり、$T|_{W^-}$ は切断 $j$ の選択によらない。
+\end{lemma}
+\begin{proof}
+$c$ は中心にあるので $(1-c)/2$ で式 \eqref{exact} の各項を射影できる。通常の単数の負の部分は補題 \ref{ois} の証明により零である。よって $\nu$ は負の部分で同型となり、$j$ の制限はその逆写像に限られる。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=22mm](a)at(0,0){$W^-$};
+\node[blk,text width=22mm](b)at(4.51,0){$A^-$};
+\node[alt,text width=22mm](c)at(9.35,0){$W^-_{\Cp}$};
+\draw[go](a)--node[above]{$j=\nu^{-1}$}(b);
+\draw[go](b)--node[above]{$\lambda_D$}(c);
+\draw[go](b.south)..controls(4.5,-2.25)and(0,-2.25)..node[below]{$\nu$}(a.south);
+\end{tikzpicture}
+\captionof{figure}{負の部分では持ち上げ方に自由度がない。局所ノルムの対数を取る前に、通常の単数の曖昧さが消える。}
+\end{panel}
+
+\begin{definition}[{Gross のレギュレーター、[L] §15.4}]\label{regdef}
+$J=\Gal(E/F)$、$V^\vee$ を $V$ の双対表現とし、
+\begin{equation}\label{rp}
+       R_p(V)=\det\!\left(\phi\longmapsto T\circ\phi
+                   \ \middle|\ \Hom_J(V^\vee,W_{\Cp})\right)
+\end{equation}
+と置く。$V^\vee$ の係数は $\iota_p$ によって拡大する。
+\end{definition}
+
+$V^\vee$ が総奇なので同変写像の像は必ず $W^-_{\Cp}$ にある。$\Q[G/D]$ から自明表現を除く操作もこの空間を変えない。補題 \ref{reciploc} によって行列の大きさは $r_p(V)$ である。[Gr] (2.10) には無限素点の項もあるが、CM 体の複素素点は共役な埋め込みの対であり、$c$ に固定されるので負の部分に寄与しない。
+
+\paragraph{大きい体に移ってもよい理由}
+$E$ をさらに大きいガロア CM 体 $E'$ に替え、$N=\Gal(E'/E)$ とする。$V$ 上で $N$ は自明に作用する。従って同変写像の像は $W(E')^N$ に入る。付値と対数の正規化により、この不変部分での $\nu,\lambda_D$ は $E$ の写像に一致する。負の部分で逆写像も一致するから行列式は変わらない。二つの選択は合成体で比較できる。合成体でも複素共役は各因子で中心にある同じ複素共役に制限され、全体で中心にある。
+
+
+\section{二つの規約で行列式を比較する}\label{sign}
+一次元の $\chi$ と、それが切り出す巡回 CM 拡大 $H/F$ に戻る。$H$ が $\Q$ 上ガロアとは限らない。$H\subseteq E$ を満たす前節の体で $N=\Gal(E/H)$ を取ると
+\[
+ \Hom_J(\chi^{-1},W_{\Cp})
+       \simeq \big((W_{\Cp})^N\big)^{\chi^{-1}}
+       \simeq X .
+\]
+最後の同一視では $H$ の素点座標を用いる。重み付き座標和は $\Gal(H/F)$ 不変だから、$\chi^{-1}$ の成分で自動的に零である。$\chi$ の双対が $\chi^{-1}$ になることが、第2章の射影の理由である。
+
+$w\mid p$ を $H$ の素点として、対角行列
+\[
+      E_0=\diag(e_w^{\rm ram}),\qquad D_0=\diag(d_w)
+\]
+を用意する。$d_w=[H_w:\Qp]=e_w^{\rm ram}f_w$ である。両者は各 $v$ の上で一定だから $X$ を保つ。
+\begin{center}
+\begin{tabular}{l|cc}\toprule
+規約&付値を取る写像&対数を取る写像\\\midrule
+第2章、[DKV] & $o$ & $\lambda$\\
+{[Gr]} の写像 & $\diag(f_w)o$ & $-\lambda$\\
+本章の正規化 & $E_0^{-1}o$ & $-D_0^{-1}\lambda$\\\bottomrule
+\end{tabular}
+\end{center}
+第二行の両写像に左から $D_0^{-1}$ を掛けると第三行になる。両方に左から同じ可逆行列 $C$ を掛ければ、比は $(CM)(CO)^{-1}=CMO^{-1}C^{-1}$ と共役されるだけで、行列式は変わらない。ここでは負の部分に制限しているので平均を引く項も消える。
+
+\begin{prop}\label{match}
+$R=\{v\mid p:\chi(v)=1\}$ とすると
+\begin{equation}\label{rcompare}
+          R_p(\chi)=(-1)^r\Big(\prod_{v\in R} f_v^{-1}\Big)\Rch ,
+\end{equation}
+ここで $f_v$ は $F$ の素点 $v$ の $\Q$ 上の剰余次数である。
+\end{prop}
+\begin{proof}
+式 \eqref{rp} の行列式は
+\[
+     \det(-D_0^{-1}\lambda o^{-1}E_0\mid X)
+       =(-1)^r\det(D_0^{-1}E_0\mid X)\Rch .
+\]
+命題 \ref{dimx} により $X$ は $R$ の各 $v$ から一本ずつ直線を受け取る。各 $v\in R$ は $H/F$ で完全分解するので、その上では $H_w=F_v$ と同一視でき、$e_w^{\rm ram}/d_w=1/f_v$ である。これらの直線上での値を掛ければよい。
+\end{proof}
+
+\notice{脚注と照らし合わせるとき}{[DKV] p.836 の脚注1では剰余次数の積が $p$ 上の全素点で印刷されている。[L] pp.77--78 の比較および上の計算では、$X$ に実際に寄与する $v\in R$ だけが現れる。式 \eqref{dkvid} 自体の積はこれと別で、$R'$ を走る。}
+
+\paragraph{複素側では逆の因子が現れる}
+$v\in R$ で消える因子の一次係数は $\ln Nv=f_v\ln p$ である。補題 \ref{nonzeroL} と式 \eqref{coeffs} より
+\begin{equation}\label{avalue}
+ A(\chi)=(-1)^r L(\chi,0)\prod_{v\in R'}(1-\chi(v))
+                             \prod_{v\in R} f_v\in\Qa^\times .
+\end{equation}
+この式と式 \eqref{rcompare} を掛けると、符号は $(-1)^{2r}=1$、剰余次数は $f_v f_v^{-1}=1$。残るのは式 \eqref{dkvid} の右辺である。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=31mm](a)at(0,0){$A(\chi)$};
+\node[alt,text width=31mm](b)at(0,-1.91){$R_p(\chi)$};
+\node[text=tealbook](c)at(4.12,0){$\displaystyle (-1)^r\prod_{v\in R}f_v$};
+\node[text=coral](d)at(4.12,-1.91){$\displaystyle (-1)^r\prod_{v\in R}f_v^{-1}$};
+\node[blk,text width=36mm](e)at(9.19,-.95){二つの積は一\\残る係数は式 \eqref{dkvid}};
+\draw[go](a)--(c);\draw[go](b)--(d);
+\draw[go](c)--(e);\draw[go](d)--(e);
+\end{tikzpicture}
+\captionof{figure}{符号と剰余次数だけを抜き出した図。各素点で対になって消える。}
+\end{panel}
+
+\section{一般の表現への移行と剰余次数二の例}\label{leading}
+\begin{proof}[定理 \ref{gross} の先頭項の部分]
+まず $R_p$ は直和を積に移す。式 \eqref{rp} の $\Hom$ 空間が直和に分かれ、作用素が各成分を保つからである。また $J'\le J$ とし、その上の総奇表現 $U$ を取る。相互律の同型
+\[
+ \Hom_J((\Ind_{J'}^J U)^\vee,W_{\Cp})
+            \simeq\Hom_{J'}(U^\vee,W_{\Cp})
+\]
+は、どちらの側でも $T$ を後から合成する作用を保つ。従って $R_p$ は誘導で変わらない。必要なすべての表現を共通の $E$ 上で扱っている。
+
+$A,a_p$ も式 \eqref{product} と補題 \ref{reciploc} によって直和で乗法的、誘導で不変である。式 \eqref{brauer} の負の項を左辺に移し、実際の直和の同型とする。一次元での $A(\chi_i)$ は式 \eqref{avalue} により非零代数的数で、$R_p(\chi_i)$ は命題 \ref{chorder} と式 \eqref{rcompare} により非零。従って左辺に移した分を割り戻すことができる。各 $\chi_i$ で示した式を掛け合わせて
+\[
+ A(V)=\prod_i A(\chi_i)^{n_i}\in\Qa^\times,\qquad
+ a_p(V)=\iota_p(A(V)) R_p(V)
+\]
+を得る。零表現についてはどの値も一である。
+\end{proof}
+
+
+\begin{example}[剰余次数二の因子を残して計算する]\label{fdegree}
+$F=\Q(\sqrt5),\ H=F(i),\ p=3$ とし、$H/F$ の非自明な二次指標を $\chi$ とする。三は $F$ で素のままである。実際、$5\equiv2\bmod3$ は平方剰余でない。従って三の上の唯一の素点 $v$ で $e_v^{\rm ram}=1,\ f_v=2$。剰余体 $\F_9$ の乗法群は位数八の巡回群なので $-1$ の平方根を持つ。これを持ち上げると $i\in F_v$ となり、$v$ は $H/F$ で分解する。従って $r=1$ である。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=48mm](h)at(0,2.25){$H=\Q(\sqrt5,i)$};
+\node[alt,text width=32mm](f)at(-3.82,0){$F=\Q(\sqrt5)$};
+\node[alt,text width=21mm](i)at(0,0){$\Q(i)$};
+\node[alt,text width=36mm](k)at(4.15,0){$\Q(\sqrt{-5})$};
+\node[blk,text width=25mm](q)at(0,-2.2){$\Q$};
+\foreach \n in {f,i,k}{\draw[slate,thick](h)--(\n)--(q);}
+\node[tealbook,font=\small]at(-4.17,1.57){分解};
+\node[coral,font=\small]at(-3.62,-1.46){剰余次数二};
+\node[tealbook,font=\small]at(3.6,-1.46){分解};
+\end{tikzpicture}
+\captionof{figure}{三を左の経路で持ち上げると先に剰余次数が増え、右の経路では先に二つの素点に分かれる。}
+\end{panel}
+
+$\Q_3$ で $z^2=-5,\ z\equiv1\bmod3$ を取る。$z\equiv7\bmod9$ である。$H$ の上の一方の素点で $\sqrt{-5}$ が $z$ に移るようにする。
+\[
+          u=\frac{2+\sqrt{-5}}{2-\sqrt{-5}},\qquad b=\log_3(2-z).
+\]
+分子と分母の積は九である。$2-z$ は単数で $2+z$ の付値は二、$u$ の像の対数は $-2b$ になる。しかも $u$ のこの局所像は $\Q_3$ に入るため、二次拡大 $F_v/\Q_3$ でのノルムは二乗である。二つの素点で取り出す列は
+\[
+             o([u])=\binom{2}{-2},\qquad
+             \lambda([u])=\binom{4b}{-4b}.
+\]
+従って $\Rch=2b$、$R_3(\chi)=-b$。ここでは剰余次数の二を落とすと誤答になる。
+
+\paragraph{複素側の値も求める}
+$\chi$ を $\Q$ へ誘導すると $H$ の二つの虚二次部分体に対応する指標 $\chi_{-4},\chi_{-20}$ の直和になる。実際、四元群の四つの一次元指標のうち、$\Gal(H/F)$ に非自明に制限される二つがこれらである。$\chi_{-20}$ は法二十で $1,3,7,9$ に一、$11,13,17,19$ に負一を取り、非可逆な類で零である。従って
+\[
+ L(\chi_{-20},0)=
+ -\frac{(1+3+7+9)-(11+13+17+19)}{20}=2 .
+\]
+よって $L_F(\chi,0)=(1/2)\cdot2=1$。式 \eqref{avalue} から $A(\chi)=-2$ を得る。二つの規約から計算した先頭係数は
+\[
+      \underbrace{1\cdot2b}_{\text{第2章}}
+          =\underbrace{(-2)(-b)}_{\text{第5章}}=2b .
+\]
+$2-z\equiv4\bmod9$ だから $b\equiv3\bmod9$、従って $a_3(\chi)\equiv6\bmod9$ である。
+
+\section*{演習と解答}
+\begin{exercise}[重み付きの平均]
+$d=(1,1,2)$ で $x=(2,0,1)$ の重み付き平均を引いたベクトルを求め、式 \eqref{projector} の $P(x)$ と区別せよ。
+\end{exercise}
+\begin{proof}[解答]
+平均は $(2+0+2)/4=1$。従って $x-\ind=(1,-1,0)$ で重み付き座標和が零。一方 $P(x)=x-3d/4=(5/4,-3/4,-1/2)$ は通常の座標和が零である。
+\end{proof}
+\begin{exercise}[同じ規約にそろえる]
+$r=2$ で $R$ の二素点の剰余次数が二と三なら、$\Rch$ から $R_p(\chi)$ を求める倍率は何か。$R'$ に剰余次数四の素点がもう一つあればどうか。
+\end{exercise}
+\begin{proof}[解答]
+$(-1)^2/(2\cdot3)=1/6$。$R'$ からは $X$ に直線が入らないので、この倍率は変わらない。
+\end{proof}
+\begin{exercise}[剰余体からの持ち上げ]
+例 \ref{fdegree} の $z$ を法 $27$ で求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$z=7+9t$ と置くと $(7^2+5)/9+14t\equiv6+14t\equiv0\bmod3$。従って $t\equiv0\bmod3$ で $z\equiv7\bmod27$。
+\end{proof}
+\begin{exercise}[誘導後に位数を数える]
+例 \ref{fdegree} で $\chi_{-4}$ と $\chi_{-20}$ が三で与える位数の和を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$\chi_{-4}(3)=-1$ で零次、$\chi_{-20}(3)=1$ で一次。和は一で、$F$ 上で得た位数と一致する。
+\end{proof}
+
+
+\chapter{先頭係数どうしの関係}\label{c6}
+
+\section{一つの作用素をいくつもの表現で読む}\label{generic}
+第4章では $r>0$ のとき、一つの先頭係数が $\B$ 上超越的であることを示した。二つの超越数が代数的に独立とは限らない。例えば $V$ と $V\oplus V$ の先頭係数が $z$ と $z^2$ なら、後者から前者の二乗を引くと零である。どの表現を選べば独立な係数を得られるだろうか。
+
+第5章の $G,D,A,W,j,T$ を用いる。$\rho$ は $\Qa$ 上の既約表現を走るとし、
+\[
+ \mathcal I=\{\rho\ne\ind:\ m_\rho=\dim\rho^D>0\}
+\]
+と置く。同型類ごとに一つの代表を取る。$W$ は置換表現から自明な直線を除いたものだから、フロベニウス相互律より
+\begin{equation}\label{blocks}
+ W_{\Qa}\simeq\bigoplus_{\rho\in\mathcal I}\rho\otimes M_\rho,\qquad
+ M_\rho=\Hom_G(\rho,W_{\Qa}),\qquad\dim M_\rho=m_\rho .
+\end{equation}
+実際、$\dim(\rho^\vee)^D=\dim\rho^D$ は平均射影の階数を双対に移せば分かる。$M_\rho$ は $\rho$ が何個入るかを表す\key{重複度空間}である。
+
+シューアの補題により、$G$ 同変な $T$ は係数を拡大すると
+\[
+           T=\bigoplus_\rho\id_\rho\otimes X_\rho,\qquad
+           X_\rho:M_{\rho,\Cp}\to M_{\rho,\Cp}
+\]
+と書ける。$\Delta_\rho=\det X_\rho$ と記す。$m_\rho=0$ の非自明表現では $\Delta_\rho=1$ と約束する。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k in {0,1,2,3,4,5}{
+ \foreach \j in {0,1,2,3,4,5}{
+  \draw[rulegray](.67*\k,-.67*\j)rectangle++(.67,-.67);}}
+\foreach \x in {0,1.34}{
+ \filldraw[fill=mist,draw=tealbook,thick](\x,-\x)rectangle++(1.34,-1.34);
+ \node[tealbook]at(\x+.67,-\x-.67){$X_\rho$};}
+\foreach \x in {2.68,3.35}{
+ \filldraw[fill=sand,draw=coral,thick](\x,-\x)rectangle++(.67,-.67);
+ \node[coral]at(\x+.335,-\x-.335){$b$};}
+\node[blk,text width=53mm]at(8,-.73){$\dim\rho=2,\ m_\rho=2$\\同じ二次行列が二度};
+\node[alt,text width=53mm]at(8,-2.48){$\dim\sigma=2,\ m_\sigma=1$\\同じスカラー $b$ が二度};
+\node[ink]at(8,-3.83){$\det T=\Delta_\rho^2 b^2$};
+\end{tikzpicture}
+\captionof{figure}{分解の見方を示す六次行列の模型。小行列の大きさと、それを並べる回数を区別する。空欄は零である。}
+\end{panel}
+
+\begin{theorem}[{[L] Theorem 15.1 の一部}]\label{genT}
+有理 $G$ 同変な切断 $j$ を一つ固定する。代数的な基底について $X_\rho$ の全成分をすべての $\rho\in\mathcal I$ にわたって並べると、$\B$ 上代数的に独立である。従って $\Delta_\rho$ も $\B$ 上代数的に独立である。
+\end{theorem}
+\begin{proof}
+$W$ の有理基底 $w_1,\ldots,w_b$ を選ぶ。$\nu j(w_i)=w_i$ なので $j(w_i)$ の付値は定数ベクトルを除いて独立である。有理係数の分母を払えば実際の $p$ 単数で表せる。$[p]$ を足すことは全付値に定数を足すだけで、対数も変えない。従って補題 \ref{relind} により $f(j(w_i))$ は $\B$ 上代数的独立である。
+
+次に任意の有理線形汎関数 $l$ から、$w\mapsto(l(\gamma^{-1}w))_{\gamma\in G}$ という正則表現への同変写像を作る。逆は単位元の座標での評価である。各剰余類 $\gamma D$ の上で平均すれば
+\begin{equation}\label{averageepi}
+ W^\vee \simeq\Hom_G(W,\Q[G])
+      \longrightarrow\Hom_G(W,\Q[G/D])=\End_G(W)
+\end{equation}
+を得る。平均は全射である。実際、剰余類の関数をそのまま各元で繰り返す持ち上げがある。最後の等号は、$W$ から自明表現への同変写像が零であることによる。
+
+式 \eqref{avg} により、$l=f\circ j$ の像が $T$ である。独立な変数の列に対する全射線形写像の出力座標は代数的独立になる。もし出力の多項式関係があれば入力では恒等式であり、右逆写像で戻せば出力でも零多項式だからである。$\Qa$ 上で式 \eqref{blocks} の基底に替えると、出力座標は $X_\rho$ の成分そのものである。
+
+行列式どうしに関係があれば、それは全成分に関する多項式恒等式になる。各 $X_\rho$ に $\diag(z_\rho,1,\ldots,1)$ を代入し、別々の変数 $z_\rho$ を残すと、元の関係式が零多項式でなければならない。
+\end{proof}
+
+\paragraph{部分体の行列式}
+任意の部分群 $J\le G$ に対して、式 \eqref{blocks} の $J$ 不変部分を取ると
+\begin{equation}\label{detres}
+          \det(T|W^J_{\Cp})=
+             \prod_{\rho\in\mathcal I}\Delta_\rho^{\dim\rho^J}.
+\end{equation}
+この比較には同じ $j$ を使う。一般の部分体で別々に単数を掛け直すと、付値は変わらなくても対数が変わり得る。一方、総奇な表現の比較では補題 \ref{minus} によってこの曖昧さがない。
+
+\section{重複度行列から超越次数を求める}\label{relations}
+まず $G_\Q$ の奇な既約表現 $\rho$ を一つ取る。第5章の定義では重複度空間に $\rho^\vee$ が現れるので
+\begin{equation}\label{delta}
+             R_p(\rho)=\Delta_{\rho^\vee},\qquad
+             r_p(\rho)=\dim\rho^D .
+\end{equation}
+ここで $\rho$ を通す共通の $E$ を選んでいる。$r_p(\rho)=0$ なら $a_p(\rho)$ は非零代数的数である。
+
+\begin{corollary}[{[L] Corollary 15.3 後半}]\label{distinct}
+$G_\Q$ の互いに非同型な奇既約表現を取り、すべての $r_p$ が正であるとする。それらの $p$ 進先頭係数は $\B$ 上代数的に独立である。
+\end{corollary}
+\begin{proof}
+代数関係には有限個しか登場しないから、有限個の表現の核の固定体の合成体を取る。これはガロア CM 体である。双対を取っても互いに非同型であり、式 \eqref{delta} の行列式は定理 \ref{genT} により独立である。各係数に現れる $\iota_p(A(\rho))$ は非零代数的数なので独立性に影響しない。
+\end{proof}
+
+\begin{theorem}[{[L] Corollary 15.4}]\label{relth}
+総実体 $F_i$ の上の総奇表現 $V_i$ を有限個取る。$\Q$ 上に誘導して
+\[
+      \Ind_{G_{F_i}}^{G_\Q}V_i
+         \simeq\bigoplus_\rho\rho^{\oplus n_{i,\rho}}
+\]
+と既約分解し、$r_p(\rho)>0$ の列だけを残した行列を $N_+$ とする。このとき
+\begin{equation}\label{relformula}
+         \td_{\B}\B(a_p(V_1),\ldots,a_p(V_k))
+                        =\rk_\Q N_+ .
+\end{equation}
+\end{theorem}
+\begin{proof}
+誘導表現は奇で、$a_p$ は誘導で不変である。位数零の因子を定数にまとめて
+\[
+    a_p(V_i)=b_i\prod_{\rho:\,r_p(\rho)>0}
+               \Delta_{\rho^\vee}^{n_{i,\rho}},\qquad b_i\in\Qa^\times .
+\]
+行ベクトルの中から一次独立な極大部分を選ぶ。それらの単項式に関する異なる冪積は異なる指数を持つので、行列式の独立性から多項式関係はない。他の各行は有理一次結合で表せる。分母を払えばその単項式の適当な正整数冪が、選んだ単項式の積と商で書ける。従って体の拡大は代数的である。
+\end{proof}
+
+\notice{消す列の意味}{位数が零の既約成分は係数に代数的な倍率を与え得る。超越次数の計算では列を外せるが、具体的な等式を書くときはその倍率を残す。}
+
+
+\section{三つの指標で関係式を見つける}\label{exponents}
+$p=5$ とし、
+\[
+       \epsilon=\chi_{-4},\qquad \psi=\chi_{-11},\qquad
+       \theta=\chi_{-3}
+\]
+を取る。それぞれ虚二次体 $\Q(i),\Q(\sqrt{-11}),\Q(\sqrt{-3})$ の指標である。五を法として $-4,-11,-3$ は $1,4,2$。初めの二つは平方、最後は非平方である。従って $\epsilon(5)=\psi(5)=1,\ \theta(5)=-1$。
+\[
+             x=a_5(\epsilon),\qquad y=a_5(\psi)
+\]
+と置くと、系 \ref{distinct} によって $x,y$ は $B_5$ 上代数的に独立である。一方、$L(\theta,0)=-(1-2)/3=1/3$ なので $a_5(\theta)=2/3$。
+
+\begin{example}\label{matrixexample}
+次の三つの直和を比べる。
+\begin{center}
+\begin{tabular}{l|rrr|cl}\toprule
+表現&$\epsilon$&$\psi$&$\theta$&位数&先頭係数\\\midrule
+$V_1=\epsilon\oplus\psi$ &1&1&0&2&$xy$\\
+$V_2=\epsilon^{\oplus2}\oplus\psi$ &2&1&0&3&$x^2y$\\
+$V_3=\epsilon^{\oplus3}\oplus\psi^{\oplus2}\oplus\theta$ &3&2&1&5&$\tfrac23x^3y^2$\\\bottomrule
+\end{tabular}
+\end{center}
+$N_+$ の上二行の行列式は $-1$ で、第三行はこの二行の和である。三つの係数の超越次数は二である。$z_i=a_5(V_i)$ とすると
+\[
+             3z_3=2z_1z_2,\qquad
+             x=z_2/z_1,\quad y=z_1^2/z_2.
+\]
+三列すべてを使うと階数は三となり、係数の独立性を過大に数えてしまう。
+\end{example}
+
+\begin{panel}
+\begin{tikzpicture}[x=1.83cm,y=1.31cm]
+\foreach \i in {0,...,3}{\draw[rulegray](\i,0)--(\i,2.39);}
+\foreach \i in {0,...,2}{\draw[rulegray](0,\i)--(3.54,\i);}
+\draw[ax](0,0)--(3.83,0)node[right]{$n_\epsilon$};
+\draw[ax](0,0)--(0,2.63)node[above]{$n_\psi$};
+\draw[go](0,0)--(1,1);\draw[go](0,0)--(2,1);
+\draw[tealbook,dashed,thick](1,1)--(3,2)--(2,1);
+\draw[->,>=Stealth,coral,very thick](0,0)--(3,2);
+\fill[tealbook](1,1)circle(2pt)node[above left]{$(1,1)$};
+\fill[tealbook](2,1)circle(2pt)node[below right]{$(2,1)$};
+\fill[coral](3,2)circle(2pt)node[above right]{$(3,2)$};
+\foreach \i in {1,2,3}{\node[below,slate]at(\i,0){$\i$};}
+\foreach \i in {1,2}{\node[left,slate]at(0,\i){$\i$};}
+\node[alt,text width=35mm]at(5,1.54){指数の加法\\$\downarrow$\\単項式の乗法};
+\end{tikzpicture}
+\captionof{figure}{第三の指数ベクトルは平行四辺形の対角線である。図からは代数的な倍率 $2/3$ は読めない。}
+\end{panel}
+
+\paragraph{関係式がこれですべてだと分かるか}
+$P(Z_1,Z_2,Z_3)\in B_5[Z_1,Z_2,Z_3]$ が三つの係数で消えたとする。$Z_3-(2/3)Z_1Z_2$ で $Z_3$ に関して割ると、余りは $Z_1,Z_2$ だけの多項式である。これも $z_1,z_2$ で消える。二つは独立だから余りは零である。従ってこの例では関係式のイデアルは上の一つの式で生成される。
+
+一般にも $b_i$ で割って単項式に直せば、同じ指数になる項どうしをまとめた組ごとに、係数の和が零でなければならない。一組から代表の単項式を一つ決め、各項から同じ係数の代表項を引く。代表項の総和は零だから、この操作で式を二項式の和に書ける。[L] Theorem 15.1 の部分体の行列式に関する議論も同じ仕組みである。
+
+\section{外す素点を増やしたとき}\label{more}
+ここまでの $S$ は無限素点と $p$ の上の素点であった。さらに $q\ne p$ の上の一つの素点 $v$ を加え、$Nv=q^{f_v}$ とする。$V^{I_v}$ 上の算術フロベニウスの固有値を $\alpha$ とする。対応する因子を外すために掛ける式は
+\begin{equation}\label{newEuler}
+        1-\alpha (Nv)^{-s},\qquad
+        1-\iota_p(\alpha)\langle Nv\rangle^{-s}
+\end{equation}
+である。後者は原点の近くで $p$ 進指数を用いて定義する。負の整数 $n$ では $\omega(Nv)^n(Nv)^{-n}=\langle Nv\rangle^{-n}$ だから式 \eqref{int} と一致する。
+
+\begin{prop}[{[L] pp.78--79}]\label{addition}
+$h=\dim V^{G_{F_v}}$ とする。両側の位数はともに $h$ 増える。$p$ 進先頭係数は
+\begin{equation}\label{multiplier}
+          (f_v\Lp q)^h\prod_{\alpha\ne1}(1-\iota_p(\alpha))
+\end{equation}
+倍になる。$\alpha$ は重複度込みで数える。
+\end{prop}
+\begin{proof}
+$\alpha=1$ は $h$ 回現れる。複素側の対応する一次係数は $f_v\ln q$、$p$ 進側では $\Lp\langle Nv\rangle=f_v\Lp q$ である。$q\ne p$ は有理素数だから補題 \ref{kerlog} によって $\Lp q\ne0$。他の固有値では定数項が非零である。
+\end{proof}
+
+\paragraph{行列式にも増えた場所を入れる}
+$S$ 単数とは $S$ の外のすべての有限素点で付値零の元をいう。拡大体 $E$ で $v$ 上の素点を新たに許すと、古い単数空間で割った商は、有理係数化した後、新しい素点の置換表現になる。各付値を指定できるのは類群が有限だからである。その負の部分に $\Hom_J(V^\vee,-)$ を施すと新しい次元は $h$ となる。
+
+[Gr] の写像では、新しい座標の基準は $f_w\ord_w$ で、それに対し二つの対数写像は $-\ln q$ 倍と $-\Lp q$ 倍である。古い空間は保たれるから、行列はこれに沿ってブロック三角形にできる。よって複素および $p$ 進レギュレーターには $(-\ln q)^h$ と $(-\Lp q)^h$ がそれぞれ掛かる。先頭係数を対応する行列式で割った商には、両方で同じ代数的数
+\[
+                    (-f_v)^h\prod_{\alpha\ne1}(1-\alpha)
+\]
+が、各埋め込みを通じて掛かる。これを繰り返せば、指定した有限個の素点をさらに除いた場合の公式を得る。式 \eqref{coeffs} の分母を機械的に $(-\ln p)^{r+h}$ と替えると、$q$ の寄与を取り違える。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=39mm](a)at(0,0){$S$ の先頭係数\\$a$};
+\node[alt,text width=39mm](b)at(8.17,0){$S\cup\{v\}$ の係数\\$a\cdot b$};
+\draw[go](a)--node[above]{$b\in B_p^\times$}(b);
+\draw[thick,slate](-1.83,-1.11)--(10.03,-1.11);
+\node[below]at(0,-1.19){位数 $r$};
+\node[below]at(8.17,-1.19){位数 $r+h$};
+\node[below,tealbook]at(4.07,-2.08){$B_p(a)=B_p(a\cdot b)$};
+\end{tikzpicture}
+\captionof{figure}{式 \eqref{multiplier} は $B_p$ にすでに含まれている。位数は増えても、この体の上の超越次数は変わらない。}
+\end{panel}
+
+\begin{example}[新しい零点だけを作る]\label{newzero}
+$\chi=\chi_{-4}$、$p=3$ とする。原点の値は一である。五の因子をさらに外すと $\chi(5)=1$ なので位数は一に増え、先頭係数は $\log_3 5$ となる。これは $B_3$ の元である。従って追加後の位数が正というだけでは、$B_3$ 上超越的であるとは言えない。一方、定理 \ref{weak} によればこの数は $\Qa$ 上超越的である。基礎体の選択が結論を変える。
+\end{example}
+
+\section*{演習と解答}
+\begin{exercise}[何回行列式が現れるか]
+式 \eqref{detres} で $m_\rho=3,\ \dim\rho^J=2$ とする。$\Delta_\rho$ の行列の大きさと冪指数を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+行列は三次である。$J$ 不変部分ではこの行列を二つ並べるので、寄与は $\Delta_\rho^2$ である。
+\end{proof}
+\begin{exercise}[指数ベクトルの分母]
+$x,y$ は $B_p$ 上代数的独立とする。$x^2,y^2,xy$ の超越次数と一つの関係を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+指数は $(2,0),(0,2),(1,1)$ で有理階数二。第三の二倍が最初の二行の和なので $(xy)^2=x^2y^2$。第三の量は最初の二つの生成する体上代数的になる。
+\end{proof}
+\begin{exercise}[定数の回収]
+例 \ref{matrixexample} の $V_3$ に $\theta$ をもう一つ足したときの位数と等式を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+位数は五のまま。先頭係数は $z'_3=(2/3)z_3$ だから $9z'_3=4z_1z_2$。超越次数も二のままである。
+\end{proof}
+\begin{exercise}[追加因子が消えない例]
+$\chi_{-4}$ の三進関数で、七の因子を外す場合と、五と七の両方を外す場合を比較せよ。
+\end{exercise}
+\begin{proof}[解答]
+$\chi_{-4}(7)=-1$ なので七は原点で二を掛ける。七だけなら位数零、値二。五と七なら位数一、先頭係数 $2\log_3 5$ となる。
+\end{proof}
+
+
+\chapter{五進の微分を二通りに計算する}\label{c7}
+
+\section{ガウス整数から九桁を求める}\label{logcompute}
+$\chi=\chi_{-4}$ とし、$F(s)=L_5(\chi\omega,s)$ と置く。この章では $F$ は関数を表す。$F(0)=0$、式 \eqref{derivative} により
+\[
+            F'(0)=a=\log_5(2+\iota),\qquad
+            \iota^2=-1,\quad \iota\equiv2\pmod5.
+\]
+これを単数から計算し、次に式 \eqref{derivative} を使わず、補間値から同じ精度で求める。本章の二つの具体的な計算と誤差評価は解説のために補ったものである。第1章の補間規約だけは両方で共通にする。
+
+序章の方法で根を持ち上げる。表では $0\le b_h<5^h$ とし、$b_{h+1}=b_h+5^ht_h$ によって次の桁を表す。
+\begin{center}
+\begin{tabular}{r|rrr|r}\toprule
+$h$ & $5^h$ & $b_h$ & $t_h$ & $a\bmod 5^h$\\\midrule
+1&5&2&1&0\\
+2&25&7&2&15\\
+3&125&57&1&15\\
+4&625&182&3&390\\
+5&3125&2057&4&390\\
+6&15625&14557&2&3515\\
+7&78125&45807&3&3515\\
+8&390625&280182&0&3515\\
+9&1953125&280182&---&394140\\\bottomrule
+\end{tabular}
+\end{center}
+
+最後の列の算出方法を示す。$z=-3-\iota$ と置けば、$1+z=-(2+\iota)$ で $v_5(z)=1$。よって
+\[
+           a=\sum_{n\ge1}\frac{(-1)^{n+1}z^n}{n}.
+\]
+$z$ を $z_9=-3-b_9=-280185$ に替えても対数は法 $5^9$ で変わらない。実際、$(1+z)/(1+z_9)\in 1+5^9\Z_5$ だからである。
+
+\begin{lemma}\label{logtail}
+$n\ge9$ なら $n-v_5(n)\ge9$。従って法 $5^9$ では第八項までで十分である。
+\end{lemma}
+\begin{proof}
+$n=9,10,11$ は直接確かめる。$k=v_5(n)$ なら $5^k\ge1+4k$ であるから $k\le(n-1)/4$。$n\ge12$ では $n-k\ge(3n+1)/4>9$。各項の付値は $n-k$ なので、超距離不等式により残りの和も $5^9$ で割り切れる。
+\end{proof}
+
+\begin{center}
+\begin{tabular}{c|rr@{\qquad}c|rr}\toprule
+$n$ & 第 $n$ 項 & 部分和 & $n$ & 第 $n$ 項 & 部分和\\\midrule
+1&1672940&1672940&5&651875&144140\\
+2&1112575&832390&6&562500&706640\\
+3&1478000&357265&7&468750&1175390\\
+4&1088125&1445390&8&1171875&394140\\\bottomrule
+\end{tabular}
+\end{center}
+表の数はすべて法 $1953125$ の最小非負剰余である。第五項だけは分母が五なので、$z_9^5/5=5^4(z_9/5)^5$ と整数に直してから剰余を取った。これで
+\begin{equation}\label{result}
+                        a\equiv394140\pmod{5^9}
+\end{equation}
+となる。
+
+\begin{panel}
+\begin{tikzpicture}[x=1.27cm,y=1cm]
+\foreach \j/\u in {0/0,1/3,2/0,3/3,4/0,5/1,6/0,7/0,8/1}{
+ \node[slate]at(\j,1.04){$5^{\j}$};
+ \draw[rounded corners=2pt,draw=tealbook,fill=mist](\j-.38,-.44)rectangle(\j+.38,.44);
+ \node[ink]at(\j,0){$\u$};}
+\draw[go](-.34,-.9)--(8.33,-.9)node[midway,below]{小さい冪から大きい冪へ};
+\end{tikzpicture}
+\captionof{figure}{$394140=3\cdot5+3\cdot5^3+5^5+5^8$。途中に零の桁が続いても、その先まで零とは限らない。}
+\end{panel}
+
+
+\section{負の整数での値とオイラー数}\label{special}
+以下では式 \eqref{derivative} の右辺をいったん忘れる。$m_k=4\cdot5^k$ と置き、$n=-m_k$ に式 \eqref{int} を適用する。$\omega^{m_k}=1$、$\chi(5)=1$ より
+\begin{equation}\label{negvalues}
+              F(-m_k)=(1-5^{m_k})L(\chi,-m_k).
+\end{equation}
+右辺の特殊値は有理数なので、$\iota_5$ を記号から省いた。$n$ が五進で零に収束し、$F(0)=0$ なので
+\[
+              F'(0)=\lim_{k\to\infty}\frac{F(-m_k)}{-m_k}.
+\]
+どの速さで収束するかもこの例では明示的に求められる。
+
+\begin{lemma}\label{eulernumbers}
+オイラー数の符号を
+\[
+   \frac1{\cosh t}=\frac{2e^t}{e^{2t}+1}
+       =\sum_{m\ge0} E_m\frac{t^m}{m!}
+\]
+で定める。このとき $L(\chi_{-4},-m)=E_m/2$ が $m\ge0$ で成り立つ。
+\end{lemma}
+\begin{proof}
+ベルヌーイ多項式を $\sum_{j\ge0} B_j(b)t^j/j!=te^{bt}/(e^t-1)$ で定める。\href{https://dlmf.nist.gov/25.11.E14}{DLMF (25.11.14)} の特殊値 $\zeta(-m,b)=-B_{m+1}(b)/(m+1)$ と序章の表示を使うと
+\[
+       L(\chi,-m)=\frac{4^m}{m+1}
+                      \big(B_{m+1}(3/4)-B_{m+1}(1/4)\big).
+\]
+両辺に $t^m/m!$ を掛けて形式的に足す。$B_0(3/4)-B_0(1/4)=0$ なので
+\begin{align*}
+ \sum_{m\ge0}L(\chi,-m)\frac{t^m}{m!}
+   &=\frac1{4t}\left(\frac{4te^{3t}}{e^{4t}-1}
+                     -\frac{4te^t}{e^{4t}-1}\right)\\
+   &=\frac{e^{3t}-e^t}{e^{4t}-1}
+     =\frac{e^t}{e^{2t}+1}.
+\end{align*}
+係数比較で結論を得る。
+\end{proof}
+
+偶数次だけなら $E_0=1$ から始めて
+\begin{equation}\label{recur}
+       E_{2n}=-\sum_{j=0}^{n-1}\binom{2n}{2j}E_{2j}\qquad(n\ge1)
+\end{equation}
+と計算できる。生成関数に $\cosh t$ を掛けると直ちに従う。例えば $E_2=-1,\ E_4=5,\ E_6=-61$ である。
+\begin{equation}\label{difference}
+    D_k:=\frac{F(-m_k)}{-m_k}
+       =\frac{(5^{m_k}-1)E_{m_k}}{2m_k},\qquad
+    D_0=\frac{(625-1)\cdot5}{8}=390 .
+\end{equation}
+$D_0$ は式 \eqref{result} と法 $3125$ で一致する。最初の一項でその精度を保証できるかどうかは別途調べる必要がある。
+
+\section{交代和にして誤差を抑える}\label{moments}
+$m\ge0$ を固定し、奇数 $N=5^h$ に対し
+\[
+ S_h(m)=\sum_{j=0}^{5^h-1}(-1)^j(2j+1)^m,\qquad
+ S_h^\times(m)=\sum_{\substack{0\le j<5^h\\5\nmid2j+1}}(-1)^j(2j+1)^m
+\]
+と置く。右の和は五の倍数だけを除いたものである。
+\begin{lemma}\label{moment}
+五進の極限で
+\[
+              S_h(m)\longrightarrow E_m,\qquad
+              S_h^\times(m)\longrightarrow (1-5^m)E_m .
+\]
+さらに $S_h^\times(0)=0$ が $h\ge1$ で成り立つ。
+\end{lemma}
+\begin{proof}
+形式冪級数で有限等比和を取り、
+\[
+      \sum_{j=0}^{N-1}(-1)^j e^{(2j+1)t}
+              =\frac{e^t(1+e^{2Nt})}{1+e^{2t}}
+              =\frac{1+e^{2Nt}}{2\cosh t}
+\]
+を得る。固定した次数については $N=5^h$ が五進で零に近づくとき、$e^{2Nt}$ の正の次数の係数は零に近づく。従って左の $t^m/m!$ の係数は $E_m$ に近づく。
+
+除く添字は $j=5b+2$ に限られる。このとき $2j+1=5(2b+1)$、$(-1)^j=(-1)^b$。従って $S_h^\times(m)=S_h(m)-5^mS_{h-1}(m)$。$m=0$ のときは奇数個の交代和が二つあり、その差は零である。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1.18cm,y=1cm]
+\foreach \j/\x in {0/1,1/3,2/5,3/7,4/9,5/11,6/13,7/15,8/17,9/19}{
+ \draw[tealbook,fill=mist,rounded corners=2pt](\j-.38,-.38)rectangle(\j+.38,.38);
+ \node[ink]at(\j,0){$\x$};}
+\foreach \j in {0,2,4,6,8}{\node[slate]at(\j,.89){$+$};}
+\foreach \j in {1,3,5,7,9}{\node[slate]at(\j,.89){$-$};}
+\foreach \j in {2,7}{\draw[coral,very thick](\j-.44,-.43)--(\j+.44,.43);}
+\node[below,coral]at(2,-.49){$+5^m\cdot1^m$};
+\node[below,coral]at(7,-.49){$-5^m\cdot3^m$};
+\end{tikzpicture}
+\captionof{figure}{底 $2j+1$ を並べ、除く項に斜線を引いた。除いた部分だけでも符号が交互になるため、同じ和が一段小さい法で現れる。}
+\end{panel}
+
+\begin{prop}[差分商の精度]\label{precision}
+$k\ge0$ に対して
+\begin{equation}\label{dkaccuracy}
+                  D_k\equiv F'(0)\pmod{5^{k+2}} .
+\end{equation}
+\end{prop}
+\begin{proof}
+五進単数 $x$ について $u=\log_5 x\in5\Z_5$ と置く。$4\mid m_k$ なので有限位数の部分が消え、$x^{m_k}=\exp_5(m_ku)$ である。よって
+\[
+ Q_k(x):=\frac{x^{m_k}-1}{m_k}
+      =u+\sum_{n\ge2}\frac{m_k^{n-1}u^n}{n!}.
+\]
+第 $n$ 項の付値は $(n-1)k+n-v_5(n!)$ 以上である。$v_5(n!)=\sum_{j\ge1}\lfloor n/5^j\rfloor\le n/4$ であり、$n\ge2$ なら $n-v_5(n!)\ge2$。従って単数 $x$ によらず
+\begin{equation}\label{uniform}
+               Q_k(x)\equiv\log_5 x\pmod{5^{k+2}}.
+\end{equation}
+
+補題 \ref{moment} と式 \eqref{difference} を使い、定数項を引いて
+\[
+ D_k=-\frac12\lim_{h\to\infty}
+      \sum_{\substack{0\le j<5^h\\ 5\nmid2j+1}}
+                           (-1)^j Q_k(2j+1)
+\]
+と書く。$l\ge k$ として同じ表示を $D_l$ にも用いる。式 \eqref{uniform} から各 $h$ で差の各項が $5^{k+2}$ で割り切れる。有限和と極限を取っても合同は保たれ、$D_l\equiv D_k\bmod 5^{k+2}$。最後に $l\to\infty$ とすると $D_l\to F'(0)$ なので主張を得る。
+\end{proof}
+
+\paragraph{最初の検算}
+$k=0$ だけで $F'(0)\equiv390\equiv15\bmod25$。式 \eqref{derivative} を使わずに微分の非消滅が分かった。さらに $k=1$ では $m_1=20$ である。式 \eqref{recur} により
+\[
+        E_{20}=370371188237525\equiv25\pmod{625}
+\]
+となるので、$D_1\equiv-5/8\equiv15\bmod125$。五で一度割るため、初めから法 $125$ だけで計算すると精度が一桁不足する。
+
+
+\section{有限和をどこで止めるか}\label{finite}
+差分商の精度は分かったが、$k=7$ では $m_k=312500$ であり、巨大なオイラー数を漸化式で順に作る必要があるように見える。実際には、補題 \ref{moment} の交代和を法に合わせて打ち切ればよい。
+
+\begin{prop}[有限和による計算]\label{finiteprop}
+$k\ge0$、$h=k+2$、$m=4\cdot5^k$ とする。整数 $s_k$ を
+\[
+      s_k=S_h^\times(m)\bmod 5^{h+k},\qquad
+      0\le s_k<5^{h+k}
+\]
+で定める。$5^k$ は $s_k$ を割り、
+\begin{equation}\label{algo}
+          F'(0)\equiv -\frac18\left(\frac{s_k}{5^k}\right)
+                              \pmod{5^h}
+\end{equation}
+である。括弧の中は整数として割り、八は法 $5^h$ の逆元を用いる。
+\end{prop}
+\begin{proof}
+五進単数 $x,y$ に対し $x\equiv y\bmod 5^h$ なら $x/y\in1+5^h\Z_5$ である。四乗した後で五乗を $k$ 回行うと、二項定理により
+\[
+        (x/y)^m\equiv1\pmod{5^{h+k}} .
+\]
+従って $x^m\equiv y^m\bmod 5^{h+k}$。
+
+和の範囲を $5^h$ から $5^{h+1}$ へ広げ、添字を $j+b5^h$、$0\le b<5$ と書く。底は法 $5^h$ で $2j+1$ と等しく、除くべき項かどうかも変わらない。符号は $(-1)^j(-1)^b$ である。固定した $j$ に対し五個の項は、法 $5^{h+k}$ で元の項の
+\[
+                      1-1+1-1+1=1
+\]
+倍になる。これを繰り返し極限を取れば
+\[
+           s_k\equiv(1-5^m)E_m\pmod{5^{h+k}}
+\]
+を得る。単数の $m$ 乗は法 $5^{k+1}$ で一であり、$S_h^\times(0)=0$ だから $s_k$ は $5^{k+1}$ でさえ割り切れる。式 \eqref{difference} と命題 \ref{precision} により結論を得る。
+\end{proof}
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=24mm](a)at(0,1.96){添字 $j$};
+\foreach \k/\v in {0/+,1/-,2/+,3/-,4/+}{
+ \node[alt,text width=14mm](n\k)at(-5.12+2.56*\k,0){$b=\k$};
+ \draw[go](a)--(n\k);
+ \node[below,ink]at(-5.12+2.56*\k,-.44){$\v x^m$};}
+\draw[tealbook,thick](-5.92,-1.37)--(-5.92,-1.55)--(5.92,-1.55)--(5.92,-1.37);
+\node[below,tealbook]at(0,-1.63){合わせて $x^m$};
+\end{tikzpicture}
+\captionof{figure}{$x=2j+1$ を五進単数とする。共通の符号 $(-1)^j$ を除いた。法を一段上げたときの追加分は、必要な精度で相殺される。}
+\end{panel}
+
+\paragraph{追試の手順}
+計算機では $s$ を零から始める。$j=0,\ldots,5^h-1$ のうち $j\equiv2\bmod5$ を飛ばす。各 $j$ で $s$ に $(-1)^j(2j+1)^m$ を加えて法 $5^{h+k}$ の剰余に戻す。冪も各乗算のたびに同じ法で剰余に戻せる。最後の $s$ が $s_k$ である。
+\begin{center}
+\begin{tabular}{r|rrrrr}\toprule
+$k$ & $m$ & $5^h$ & $s_k$ & $s_k/5^k$ & 式 \eqref{algo}\\\midrule
+0&4&25&5&5&15\\
+1&20&125&25&5&15\\
+2&100&625&125&5&390\\
+3&500&3125&625&5&390\\
+4&2500&15625&1956250&3130&3515\\
+5&12500&78125&156265625&50005&3515\\
+6&62500&390625&5664140625&362505&3515\\
+7&312500&1953125&58838281250&753130&394140\\\bottomrule
+\end{tabular}
+\end{center}
+
+最終行では $5^{16}=152587890625$ を法に使い、$5^7=78125$ で割る。得られた $753130$ について
+\[
+              8\cdot394140+753130=3906250=2\cdot5^9 .
+\]
+従って確かに $F'(0)\equiv394140\bmod5^9$ である。式 \eqref{result} では $\iota$ から出発したが、ここで用いた和には $\iota$ も $u$ も現れない。
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=47mm](a)at(0,0){素因数 $2\pm i$\\根を持ち上げる};
+\node[blk,text width=47mm](b)at(6.84,0){補間値 $F(-m)$\\奇数の冪の交代和};
+\node[alt,text width=47mm](c)at(0,-2.31){対数級数の第八項まで\\$a\equiv394140$};
+\node[alt,text width=47mm](d)at(6.84,-2.31){$s_7$ を $5^7$ で割る\\$F'(0)\equiv394140$};
+\draw[go](a)--(c);\draw[go](b)--(d);
+\draw[<->,>=Stealth,tealbook,thick](c)--node[above,font=\small]{$5^9$}(d);
+\end{tikzpicture}
+\captionof{figure}{二通りの有限計算で一致したのは九桁である。五進数としての等号は第2章の式 \eqref{derivative} が与える。}
+\end{panel}
+
+\notice{この一例から一般の場合へ}{一次元では一つの単数の対数から微分を求めた。高い位数では複数の素点で測った列の行列式が必要になる。そこで第3章の対数の代数関係の定理が、第4章の位数と第6章の独立性にそれぞれ別の形で働く。}
+
+\section*{演習と解答}
+\begin{exercise}[切り捨ててはいけない項]
+法 $5^5$ で $z\in5\Z_5,\ v_5(z)=1$ とするとき、対数級数の第四項までを取れば十分か。
+\end{exercise}
+\begin{proof}[解答]
+第五項の付値は $5-1=4$ なので足りない。第六項以後は $n-v_5(n)\ge5$ だから第五項までなら十分である。
+\end{proof}
+\begin{exercise}[オイラー数の符号]
+式 \eqref{recur} で $E_8$ を求めて $L(\chi,-8)$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$E_8=-(1-28+70\cdot5-28\cdot61)=1385$。よって $L(\chi,-8)=1385/2$。
+\end{proof}
+\begin{exercise}[負の符号を確かめる]
+式 \eqref{negvalues} で $m=4$ の値と差分商を計算し、法二十五で最初の検算を再現せよ。
+\end{exercise}
+\begin{proof}[解答]
+$F(-4)=(1-625)\cdot5/2=-1560$。差分商は $(-1560)/(-4)=390$。$390-15=15\cdot25$ なので法二十五で十五となる。
+\end{proof}
+\begin{exercise}[六桁を確保する]
+式 \eqref{algo} で法 $5^6$ の値を保証する最小の $k$ と、交代和の計算に使う法を求めよ。残す項は何個か。
+\end{exercise}
+\begin{proof}[解答]
+$k=4$、$m=2500$、法は $5^{6+4}=9765625$。$5^6=15625$ 個中五の倍数が $3125$ 個あるので残る項は $12500$ 個。$s_4/5^4=3130$ と $8\cdot3515+3130=2\cdot15625$ より $3515$ を得る。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の印刷頁と番号である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。角括弧は巻末の原典案内と共通である。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{指標と零点}
+\begin{indexsheet}
+\indexrow{first}{order of vanishing}{最初の非零項の次数}{[L] 64, C13.4}
+\indexrow{first}{leading coefficient}{その次数での係数}{[L] 66}
+\indexrow{quartic}{Euler factors}{積から除く局所因子}{[L] 64}
+\indexrow{artin}{totally real}{全埋め込みが実になる数体}{[L] 63}
+\indexrow{artin}{Artin representation}{有限像を持つガロア表現}{[L] 63}
+\indexrow{artin}{totally odd}{すべての複素共役が負の恒等写像}{[L] 64, C13.4}
+\indexrow{artin}{decomposition group}{一つの素点を保つ部分群}{[L] 63}
+\indexrow{artin}{arithmetic Frobenius}{剰余体での冪乗作用}{[L] 63}
+\indexrow{euler}{inertia invariants}{惰性群が固定する部分}{[L] 78}
+\indexrow{euler}{locally trivial}{局所で指標が自明になる条件}{[L] 64}
+\indexrow{interp}{cyclotomic character}{ねじりの有限部分を取る}{[L] 63}
+\indexrow{interp}{interpolation}{特殊値から関数を決める}{[L] 64}
+\indexrow{interp}{principal-unit part}{有限位数の因子を除く}{[L] 64}
+\indexrow{goals}{leading term formula}{二つの先頭項を比較する公式}{[L] 77, C15.3}
+\indexrow{units}{permutation module}{素点を基底に取る表現}{[L] 65}
+\indexrow{units}{eigenspaces}{逆指標で変換する部分}{[L] 65}
+\end{indexsheet}
+\clearpage
+\section*{単数とテンソル}
+\begin{indexsheet}
+\indexrow{maps}{integral valuation}{一様化元で一になる付値}{[L] 65}
+\indexrow{maps}{ordinary units}{付値写像の核となる単数}{[L] 65}
+\indexrow{maps}{class group}{有理係数での全射性に使う}{[L] 65}
+\indexrow{maps}{local norm}{局所体で乗法の行列式を取る}{[L] 65}
+\indexrow{dkv}{smoothing factor}{位数を変えない補助因子}{[L] 64}
+\indexrow{dkv}{empty determinant}{零次元の規約}{[L] 65}
+\indexrow{kernel}{kernel of the logarithm}{対数が零となる引数}{[L] 10, L2.1}
+\indexrow{kernel}{specialization}{対数を別の準同型の値に替える}{[L] 11, C2.3}
+\indexrow{tensor}{shared indices}{複数の場所で使う添字}{[G] 1}
+\indexrow{tensor}{geometric tensor functional}{配置を用いて測る量}{[L] 2}
+\indexrow{tensor}{two-error bound}{二種類の誤差を同時に制御する}{[L] 22}
+\indexrow{tensor}{Frobenius norm}{成分の絶対値の二乗和の平方根}{[L] 8}
+\indexrow{tensor}{finite-place obstruction}{小さな多項式値の排除}{[L] 18, P3.4}
+\indexrow{projection}{sum-zero hyperplane}{局所ノルムの対数の像}{[L] 12}
+\indexrow{bp}{variation of the logarithm}{付値の差で対数を動かす}{[L] 62, L13.2}
+\indexrow{bp}{cofactor}{一行一列を除いた行列式と符号}{[L] 63, C13.3}
+\end{indexsheet}
+\clearpage
+\section*{誘導と先頭係数}
+\begin{indexsheet}
+\indexrow{surj}{complex conjugation}{座標和を零にする対称性}{[L] 65}
+\indexrow{varying}{residue degree}{対角成分に現れる次数}{[L] 65}
+\indexrow{oddind}{Brauer induction}{一次元指標の誘導で分解する}{[L] 65}
+\indexrow{oddind}{Frobenius reciprocity}{誘導と制限の間の同型}{[L] 66}
+\indexrow{quotient}{meromorphic germs}{分母を許す原点付近の関数}{[L] 66}
+\indexrow{quotient}{functional equation}{負の整数での非消滅に使う}{[L] 66}
+\indexrow{common}{equivariant section}{群作用と両立する持ち上げ}{[L] 71}
+\indexrow{normalized}{minus part}{複素共役の負の固有空間}{[L] 76}
+\indexrow{sign}{ramification index}{付値を正規化する倍率}{[L] 77}
+\indexrow{generic}{multiplicity space}{同じ既約表現の重複を記録}{[L] 72}
+\indexrow{generic}{generic}{座標がすべて代数的独立}{[L] 67}
+\indexrow{relations}{irreducible constituents}{誘導表現を構成する既約表現}{[L] 78, C15.4}
+\indexrow{relations}{transcendence degree}{係数のうち独立なものの最大数}{[L] 78, C15.4}
+\indexrow{exponents}{exponent vectors}{積を冪指数の列で表す}{[L] 73}
+\indexrow{more}{removing further Euler factors}{除く素点を増やす効果}{[L] 78}
+\indexrow{special}{Hurwitz zeta formula}{負の整数での値の計算に使う}{[L] 64}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{[L]}\enspace OpenAI, \orig{\textit{The conjectures of Leopoldt and Gross--Kuz'min}}（2026年12月8日付、12月11日公開版）。索引は印刷頁に従う。
+
+\paragraph{位数と係数を分けて読む}
+\grossref{[Gr] B.~H. Gross, \textit{$p$-adic $L$-series at $s=0$}}（1981、刊行1982）の pp.985--988 で補間式 (2.4)、予想 2.12、式 (2.15), (2.16) を見る。次に \dkv{[DKV] S.~Dasgupta, M.~Kakde, K.~Ventullo, \textit{On the Gross--Stark Conjecture}}（2018）pp.834--837 の (3), (4), (6) と Theorem 1 を読む。[L] pp.63--66 の Corollary 13.4 で非消滅を補い、pp.76--78 の Corollary 15.3 で規約を合わせている。
+
+\paragraph{算術テンソル幾何から追う}
+[L] pp.1--3 の Theorems 1.1, 1.2 と pp.10--12 の対数の置き換えを読む。p.18 の二つの補間の役割から p.28 の式 (5.4) に戻り、\tensorref{[G] OpenAI, \textit{Arithmetic tensor geometry}} の Theorem 1.1 と照合する。複写テンソルと補間の仕組みは \bookref{13}{第13巻} に詳しい。
+
+\paragraph{別の表現と比べる}
+[L] pp.61--63 で $B_p$ と $\tau_t$ を確認する。p.67 の分解群による平均、pp.71--73 の共通の切断と Theorem 15.1、p.78 の Corollary 15.4 の順に進むと、重複度を数える二つの場面を比べられる。素点を追加するときは pp.78--79 を参照する。
+
+\paragraph{第7章の計算}
+\href{https://dlmf.nist.gov/24.2.E6}{DLMF (24.2.6)} と \href{https://dlmf.nist.gov/25.11.E14}{同 (25.11.14)} でオイラー数の符号とフルヴィッツゼータの特殊値を確認できる。交代和で九桁を照合する計算は本巻の例である。
+
+\paragraph{形式化の対象}
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/382.md}{公開された形式化の範囲}には対数の独立性や局所ノルムの階数が含まれる。Gross の先頭項公式は対象外と明記されている。\href{https://math.mit.edu/~drew/leopoldt/}{A. Sutherland の検査報告}は対象命題の検査結果を記し、原稿との一致は別問題としている。
+
+\notice{読後の問い}{$p=3$ で五の因子を外したときと、初めから $p=5$ としたときの単純零点は、どちらの対数によって生じたか。係数の属する体も比べてみよう。}
+\par\bigskip\noindent{\color{rulegray}\hrulefill}\par
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月24日　v01}\par
+\end{document}
