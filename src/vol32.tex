@@ -1,0 +1,1310 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第32巻　算術テンソル幾何と相対シャヌエル定理　v01},pdfsubject={周期を係数に加えて指数を調べる},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第32巻\quad 算術テンソル幾何と相対シャヌエル定理}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Mref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{#1}}
+\newcommand{\Sref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{#1}}
+\newcommand{\Uref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{#1}}
+\newcommand{\Zref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.01535v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\Fab}{F_{\rm ab}}
+\newcommand{\Fone}{F_{\rm one}}
+\newcommand{\FK}{F_{\rm KZ}}
+\newcommand{\Lt}{\mathcal L}
+\newcommand{\ZetaSet}{\mathcal Z}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\Om}[1]{\Omega^1_{\C/#1}}
+\newcommand{\exdiff}[2]{\omega_{#1}(#2)}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Test}{\mathcal T}
+\newcommand{\jet}{\mathfrak m}
+\newcommand{\Ad}{A_d}
+\newcommand{\Idd}{I_d}
+\newcommand{\Qd}{Q_d}
+\newcommand{\Vdual}{V^\vee}
+\newcommand{\hzero}{H_0}
+\newcommand{\mum}{\mathbb G_m}
+\newcommand{\gad}{\mathbb G_a}
+\newcommand{\LieG}{\operatorname{Lie}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bigG}{\mathcal G}
+\newcommand{\ecl}{\operatorname{ecl}}
+\newcommand{\up}{\mathbf u}
+\newcommand{\vp}{\mathbf v}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\jp}{(\FF'_p)}
+\newcommand{\germ}{\mathcal B}
+\newcommand{\mean}{\operatorname{mean}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,32};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第32巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){相対シャヌエル定理};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){周期を係数に加えて指数を調べる};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=10mm,y=10mm]
+\foreach \x/\field in {-4.52/k,0/\Fab,4.52/\Fone}{
+ \draw[white,opacity=.36](\x,0)circle(1.83);
+ \draw[white,opacity=.25](\x-1.5,0)--(\x+1.5,0);
+ \node[white]at(\x,-2.64){$\displaystyle\field$};
+ \draw[sun,very thick,->,>=Stealth](\x,0)--(\x+1.32,.7);
+ \fill[sun](\x,0)circle(2.4pt);}
+\foreach \x in {-4.52,0}{
+ \draw[sea,thick,->,>=Stealth](\x,0)--(\x-.43,1.49);
+ \draw[white,opacity=.4,->,>=Stealth](\x+1.95,0)--(\x+2.56,0);}
+\draw[white,thick,->,>=Stealth](-4.52,0)--(-5.5,-1.1);
+\draw[white,dashed,opacity=.3](0,0)--(-.98,-1.1);
+\draw[white,dashed,opacity=.3](4.52,0)--(3.54,-1.1);
+\draw[sea,dashed,opacity=.35](4.52,0)--(4.09,1.49);
+\node[white]at(-4.52,2.69){$\displaystyle 3$};
+\node[white]at(0,2.69){$\displaystyle 2$};
+\node[white]at(4.52,2.69){$\displaystyle 1$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \omega_F(z)=\mathrm dz-\frac{\mathrm d(\exp z)}{\exp z}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $e$ は有理数係数の多項式の根にはならない。では係数に $\pi$ や $\log 2$ を使えるようにしたらどうか。さらに、代数的なデータから得られる通常の周期を全て使えるようにしたら、何が必要になるだろうか。
+
+同じ複素数でも、係数体に何を入れるかで微分の値が変わる。まず $2\pi i,\log 2,1$ の三つを並べ、その変化を一方向ずつ追っていこう。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Christopher D. Long・Antoine-Auguste Le Blanc, \orig{\textit{A relative Schanuel theorem over fields of periods}}（Hexagon 2612.01535v1）。定理1.1と命題8.1を中心に読む。原典は第2節に列挙した外部結果からの帰結を示す。通常の周期の体で一つの指数を扱う命題には、任意の組についての主張より少ない入力で足りる。
+\section*{前提と範囲}
+\bookref{6}{第6巻}第2章の体の微分と第5章の消滅次数、\bookref{7}{第7巻}第3・6章の周期と軌道を使う。比較定理、算術的近似、固定系の群に関する結果を入力とし、形式化からの翻訳は原典の議論として扱う。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{白、水色、橙は順に $2\pi i,\log2,1$ の微分の差を表す。上の数字は原典の仮定の下での階数。円は模式図で、矢印同士の角度に数学的な意味はない。}
+\chapterfree{周期を加えるとどの方向が消えるか}\label{map}
+\noindent 第1〜5章で二つの係数体について階数を求める。第7章では必要な入力を減らし、より大きな体で一つの指数を扱う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　三つの入力}\\体の微分を使って、指数関数との差を測る};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　固定する周期}\\比較行列にまとめ、群の次元と体の超越次数を比べる};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　共通の対数}\\経路を加え、動く群の\\次元の減少を数える};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　ずれの写像}\\解析的な経路と\\代数座標を比較する};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　消滅条件の補正}\\同じ数の一次条件を使い、必要な係数の個数を減らす};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　平均消滅次数}\\二つの次数の差を\\矛盾に変える};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　中間の体}\\残る対数の方向を\\相対微分で数える};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　通常の周期}\\一つの終点に対する議論から自然対数の底の超越性を読む};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 序章で三つの入力の表を作ったら、第6章で $\log 2$ だけを加える例を確かめる。第7章は終点が一つのときに省ける仮定に注意して読もう。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　体を変えて同じ三つの数を見る}\label{zero}
+\Cl{原典 pp.1–2、式(1.1)。以下 $k=\Qa\subset\C,\ \tau=2\pi i$ とし、代数閉包は $\C$ の中で取る。$\log 2$ は実対数とする。}
+\section{何を微分しているか}\label{differentials}
+部分体 $F\subset\C$ を固定する。$\Om{F}$ は記号 $dx$、$x\in\C$ を生成元とし、
+\[
+  d(x+y)=dx+dy,\qquad d(xy)=x\,dy+y\,dx,\qquad da=0\quad(a\in F)
+\]
+を関係に課した $\C$ ベクトル空間である。$x$ は変数の関数ではなく体の元であり、無限和を項別微分する規則は含まれていない。
+\begin{prop}[零になる元]
+$dx=0$ と $x$ が $F$ 上代数的であることは同値である。有限組 $x$ を取ると $dx_i$ が張る次元は $\td_F F(x)$ に等しい。
+\end{prop}
+\begin{proof}
+標数零だから最小多項式 $P$ は分離的である。$P(x)=0$ を微分すれば係数の微分は零で、$P'(x)dx=0$ から $dx=0$。より一般に、有限組から超越基底を抜き出すと他の元の微分は同じ計算で基底の微分の線形結合になる。逆に基底を $\C/F$ の超越基底まで延長する。各座標偏微分は有理関数体上で定まり、分離代数拡大に一意に延長できる。これらを作用させると基底の微分の独立性が分かる。
+\end{proof}
+\begin{definition}[指数関数とのずれ]
+\[
+                \omega_F(z)=dz-\frac{d(\exp z)}{\exp z}
+                   \quad\text{in }\Om{F}.
+\]
+$\exp(z+w)=\exp z\exp w$ と積の微分から加法的で、従って $\Q$ 線形である。
+\end{definition}
+たとえば $\omega_k(1)=-de/e$。$e$ が超越数であることからこれは零ではない。もし解析的な微分の規則を初めから課せばこの量は常に零になり、調べたい独立性の情報を失う。
+\section{どの係数を許すか}\label{threefields}
+$\ZetaSet$ を収束する多重ゼータ値の集合とする。原典で使う体は
+\[
+ \begin{aligned}
+ \Fab&=\acl\,k\bigl(H^1(A)\text{ の周期 }(A/k\text{ はアーベル多様体}),
+                                           \ZetaSet,\tau\bigr),\\
+ \Fone&=\acl\,k\bigl(k\text{ 上の Deligne の一モチーフの周期},\ZetaSet\bigr).
+ \end{aligned}
+\]
+周期の意味は第1章で説明する。さらに $\FK$ を Kontsevich–Zagier の通常の周期環の分数体の代数閉包とする。$\Fab\subseteq\Fone\subseteq\FK$ である。三つの体に対し、それぞれを定める数を全て同時に扱うことはしない。
+\begin{definition}[全ての枝を含む対数]
+$\Lt=\{z\in\C:\exp z\in k^\times\}$ と置く。$\exp(\tau)=1$ なので $\Q\tau\subset\Lt$。任意の有理倍の指数は代数的数の冪根になり、積でも閉じるので $\Lt$ は $\Q$ ベクトル空間である。$\Lt\subset\Fone$ は乗法群上の経路積分から分かる。
+\end{definition}
+有限組 $z=(z_1,\ldots,z_s)$ と $\Q$ 部分空間 $D$ について、商 $\C/D$ 内での有理階数を
+\[
+              r_D(z)=\dim_{\Q}\bigl((\Span_{\Q}\{z_i\}+D)/D\bigr)
+\]
+と書く。$D=\Lt$ ならこれは $e^{z_i}$ を $k^\times$ で割った乗法的な階数である。整数関係を調べるには指数の積が代数的になるかを見ればよい。
+\section{主定理を正確に読む}\label{relative}
+\begin{theorem}[原典の定理1.1]
+原典第2節の外部入力を仮定する。$(F,D)=(\Fab,\Q\tau)$ または $(\Fone,\Lt)$ とする。任意の有限な複素数の組 $z$ について
+\[
+     \td_F F(z,\exp z)\ \ge\
+     \dim_\C\Span_\C\{\omega_F(z_i)\}_i
+                           \ =\ r_D(z).                              \tag{0.1}
+\]
+\end{theorem}
+左辺の不等号は微分を数えるだけでも分かる。難しいのは右辺の等号である。$\omega_F$ はどちらの $D$ でも消えるので、次元は最初から $r_D(z)$ 以下である。従って $D$ を法として独立な組で、必要なだけ独立な微分を取り出せばよい。
+\subsection{表紙の三つの入力}
+$\tau,\log2,1$ は $\Q$ 上一次独立である。虚部で $\tau$ の係数が消え、残る二数が従属なら $\log2$ が有理数になる。すると $\log2$ は非零な代数的数だが、その指数関数の値も $2$ という代数的数になってしまう。ここでは Hermite–Lindemann の定理を使った。
+\begin{center}
+\begin{tabular}{llllr}
+\toprule
+体&$\omega(\tau)$&$\omega(\log2)$&$\omega(1)$&階数\\
+\midrule
+$k$&$d\tau$&$d\log2$&$-de/e$&3\\
+$\Fab$&0&$d\log2$&$-de/e$&2\\
+$\Fone$&0&0&$-de/e$&1\\
+$\FK$&0&0&$-de/e$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+一行目の階数には \Sref{絶対微分独立性定理}、次の二行には (0.1)、最後の行には第7章の命題を用いる。それぞれに必要な外部結果を仮定した表である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\s/\field in {0/3/k,3.15/2/{\Fab},6.3/1/{\Fone},9.45/1/{\FK}}{
+ \node[ink]at(\x,-.7){$\field$};
+ \foreach \j in {1,...,\s}{\fill[tealbook!78](\x-.65,\j*.55-.54)rectangle(\x+.65,\j*.55-.09);}}
+\foreach \x in {0,3.15,6.3}{\draw[go](\x+.84,.22)--(\x+2.3,.22);}
+\end{tikzpicture}
+\captionof{figure}{左から係数体を広げる。この三数では最後の段階でさらに次元が落ちないことが、まさに $e$ の問題である。}
+\end{panel}
+\notice{対数と経路}{$\tau$ は零とみなすべき方向だが、$\log 2$ は最初の相対定理ではまだ一方向を与える。両方とも指数が代数的という情報だけでは二つの係数体の違いは分からない。}
+\exercises
+\begin{exercise}[対数の枝]
+$e^z=2$ の二つの解で $\omega_F$ が同じになるには、何が十分か。
+\end{exercise}
+\begin{proof}[解答]
+差が整数倍の $\tau$ なので $d\tau=0$ なら十分である。特に $\tau\in F$ ならよい。$k$ 上で同じとは限らない。
+\end{proof}
+\begin{exercise}[加法性]
+$\omega_F(3z-2w)$ を $\omega_F(z),\omega_F(w)$ で書け。
+\end{exercise}
+\begin{proof}[解答]
+指数は $(e^z)^3/(e^w)^2$ だから対数微分が $3d(e^z)/e^z-2d(e^w)/e^w$。答えは $3\omega_F(z)-2\omega_F(w)$。
+\end{proof}
+\begin{exercise}[乗法的な階数]
+$(1,2+\log2,\tau)$ の $\Lt$ を法とした階数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+二番目は一番目の二倍と同じ類、三番目は零。$1$ は $e$ が超越的なため $\Lt$ に属さず、階数は一である。
+\end{proof}
+\chapter{固定する周期を有限個にする}\label{c1}
+\Cl{原典第2節と補題2.1。原典の番号では \Mref{[28]} が周期とモノドロミー、\Sref{[29]} がシャヌエル予想、\Uref{[30]} が Mumford–Tate 予想の原稿である。以下では各々が述べる結果を、原典が指定した条件で用いる。}
+\section{一つの行列が持つ三つの情報}\label{comparison}
+周期は二つの線形空間の基底の間を翻訳する行列の成分として現れる。例えば $\C^\times$ 上の $dt/t$ を正向きの単位円で積分すると $\tau$、一から二までの正の実軸で積分すると $\log2$ になる。前者には閉じた道、後者には両端を指定した相対的な道が必要である。
+\begin{definition}[固定系]
+原典の $V$ は有限個の実現をまとめたものである。Betti 側では有理基底、代数的 de Rham 側では代数的基底を取り、複素数上で両者を結ぶ比較行列を $P$ とする。Tate 直線 $\Q(1)$ を常に含め、$\tau$ がそのブロックに現れるようにする。
+\end{definition}
+比較の向きを逆にしても $k(P)$ は変わらない。逆行列の成分は行列式で割った余因子であり、もう一度逆を取れるからである。一方、二進実現のガロア作用から算術的な群を得る。有限な基礎体拡大を行って Zariski 閉包を連結にした後、有理 Betti 座標で定義された群を $G$ とし $h=\dim G$ と書く。この有理性も引用する結果の一部である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1){Betti 側\\有理基底};
+\node[blk](b)at(6.1,1){de Rham 側\\代数的基底};
+\node[blk](c)at(0,-1.15){二進実現\\ガロア像};
+\node[alt](d)at(6.1,-1.15){算術群 $G$\\次元 $h$};
+\draw[go](a)--node[above]{$P$}(b);
+\draw[go](a)--node[left]{標識を固定}(c);
+\draw[go](c)--node[below]{連結な閉包}(d);
+\draw[ax,dashed](d)--node[right]{次元の比較}(b);
+\end{tikzpicture}
+\captionof{figure}{一つの有限系に対し、複素数としての行列成分と二進の算術像を同じ基底の情報を使って比較する。}
+\end{panel}
+\section{同じ次元を上下から挟む}\label{orbit}
+\begin{theorem}[{周期軌道の下界、原典 [28] 定理7.3}]
+適合する表示を持つ数体上の固定系について、$P^{-1}$ で消える代数的係数の全ての多項式が $G(\C)P^{-1}$ 上で消える。特に
+\[
+                             d_0=\td_k k(P)\ge h .
+\]
+\end{theorem}
+\begin{proof}[下界の導出]
+$P^{-1}$ の $k$ 上の代数的な軌跡、すなわち全ての $k$ 係数関係式が定める最小の代数集合の次元は $\td_k k(P^{-1})$。これが $h$ 次元の軌道を含むのでよい。軌道を含むこと自体がここでの外部入力である。
+\end{proof}
+他方、原典の式(2.1)は最初の二つの体に用いる系について
+\[
+         d_0\le h,\qquad \text{混合 Hodge 作用は }G_\C\text{ を経由する}
+                                                                  \tag{1.1}
+\]
+という二条件を置く。例えば比較行列が $k$ 上で定義された次元 $h$ のトーサーに属せば第一の上界を得る。トーサーとは、基準点を選ぶと群そのものになり、基準点を変えると群の平行移動で記述が変わる空間である。第二の条件は、後に群上で消える多項式を Hodge 構造と両立する部分空間として使うために必要である。
+\notice{二つの向き}{$P^{-1}$ の軌跡が軌道を含むことから上界までは出ない。第7章の一つの終点の議論では $d_0-h$ を零と仮定せず、実際に余った次元を数える。}
+\section{二つの固定系をどう作るか}\label{choices}
+\paragraph{アーベル多様体の部分}
+有限個のアーベル多様体を積にまとめ $H_1(A)$ を使う。双対化と偏極で必要な $H^1$ の比較成分を回収できる。原典は算術群について \Uref{[30] 定理1.1} と、上界について絶対 Hodge 類に関わる結果を使う。複素乗法を持つ場合にはその場合の既存の結果を使う道も挙げている。
+\paragraph{一モチーフの部分}
+格子から半アーベル多様体への写像を含む一モチーフでは端点付きの対数も表現できる。原典は \Uref{[30] 定理1.2} とモチーフの群についての結果を入力としている。実際に比較定理で使う表示は、滑らかなアフィン曲線と有限個の点の組 $(C,D)$ の相対ホモロジー $H_1(C,D)$ から作る。有限和の部分商に移るときの基底変換と行列の抽出に有理数または代数的数しか使わない点が重要である。
+\paragraph{多重ゼータ値の部分}
+有限個の収束する多重ゼータ値を含むよう \Zref{[26] の有限系 $V_N$} を取る。余分な成分もこの系の周期として扱える。対応する群 $H_N$ は Tate 直線に作用する $\mum$ への商を持つ。この作用を $\chi$ と書くと、ユニポテント根基の可換化には奇数 $j\ge3$ についての $\chi^j$ だけが現れるという入力を使う。
+\subsection{なぜ Tate の次元は一度だけか}
+幾何側の群を $G_0$ とする。両群が Tate 直線に同じように作用するため、共通部分を無視した直積は大きすぎる。原典の補題2.1は同じ作用を持つ対の群
+\[
+   G_0\times_{\mum} H_N
+   =\{(g,h'):\chi_0(g)=\chi_N(h')\}
+\]
+が両者を合わせた群であると述べる。ここで $\chi_0,\chi_N$ は対応する商写像を表す。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$G_0\times_{\mum}H_N$};
+\node[blk](b)at(4,1.04){幾何側 $G_0$};
+\node[blk](c)at(4,-1.04){ゼータ側 $H_N$};
+\node[alt](d)at(8,0){$\mum$\\$\tau$ の作用};
+\draw[go](a)--(b);\draw[go](a)--(c);
+\draw[go](b)--node[above,sloped]{$\chi_0$}(d);
+\draw[go](c)--node[below,sloped]{$\chi_N$}(d);
+\end{tikzpicture}
+\captionof{figure}{一次元の共通商を介するファイバー積。左右いずれの経路をたどっても Tate 直線に同じ作用を与える。}
+\end{panel}
+\begin{proof}[共通商を調べる論法]
+両因子へ全射な部分群が与えられると、一方への射影の核をもう一方で割り、共通商を得る。ゼータ側の簡約商は Tate の一次元トーラス。さらに共通のユニポテント部分があるなら、その可換化は両方から得られる。
+
+一モチーフの重みは $0,-1,-2$ で、重みを真に下げる自己準同型には差 $-1,-2$ しか現れない。アーベル多様体だけなら幾何側は簡約である。他方、Tate の余指標を $t\mapsto t^{-2}$ と測ればゼータ側の可換化の重みは $-2j\le-6$。共通な重みがないので共通商のユニポテント根基の可換化は零になる。非自明なユニポテント群は非自明な可換商を持つため、この根基は自明である。既に共有する $\mum$ がちょうど共通商となる。
+\end{proof}
+これで群の次元は二つの次元の和から一を引いたものとなる。行列成分の体も共通の超越数 $\tau$ を含む。従って二つの超越次数の上界を足して一を引ける。Hodge 作用も Tate 上で一致する。これが (1.1) を合わせた系に移す仕組みである。
+\section{有限個で十分な理由}\label{finite}
+代数閉包を取る前の生成体に含まれる一つの数は有限個の生成元の有理式である。代数閉包を取った後も、一つの数の最小多項式には有限個の係数しかない。さらに微分の関係を考えても、線形結合は常に有限和である。従って想定した従属関係を表すのに足りる有限系を先に選べる。
+\begin{example}[有限個の成分を取り出す]
+仮に $e$ が $\FK$ 上で代数的なら、ある有限個の周期 $p_1,\ldots,p_a$ に対して $e$ は $k(p_1,\ldots,p_a)$ 上で代数的になる。まず多項式の各係数が有限個の周期の上で代数的であることを使い、最後に代数性の推移性を使う。この時点では係数体の超越次数を計算する必要はない。
+\end{example}
+\exercises
+\begin{exercise}[逆行列での確認]
+$P=\vct{\tau&u\\0&1}$ の逆行列を書き、両方で生成される体が一致することを確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$P^{-1}=\vct{1/\tau&-u/\tau\\0&1}$。第一成分の逆数と第二成分の比から $\tau,u$ を回収できる。
+\end{proof}
+\begin{exercise}[共通商]
+二つの群の次元が五と七、共通商が一次元のトーラスで両射が全射のとき、ファイバー積の次元を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+第一の群上の各ファイバーは第二の核の平行移動で次元六。合計十一になる。
+\end{proof}
+\begin{exercise}[この論法の限界]
+二つの可換化に同じ重みが現れたら、共通なユニポテント商が必ずあるといえるか。
+\end{exercise}
+\begin{proof}[解答]
+いえない。重みの不一致から共通商を排除できるが、一致だけで実際の準同型や両方に共通する作用が与えられるわけではない。
+\end{proof}
+\begin{exercise}[代数拡大と微分]
+$u$ が $F$ 上代数的であれば $\Om{F}$ から $\Omega^1_{\C/F(u)}$ に移るとき新たな関係を課す必要があるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。$du=0$ は既に従い、$F(u)$ の全ての元の微分も零である。従って二つの空間は自然に同型である。
+\end{proof}
+\chapter{経路を加えたときの次元}\label{c2}
+\Cl{原典第3節、式(3.1)–(3.4)。$r$ は固定した対数の個数、$s$ は動く対数の個数とする。$s$ 個を加えても次元はちょうど $s$ 増えるとは限らない。}
+\section{一つの経路の比較行列}\label{kummer}
+$\C^\times$ で一から $Y_i\ne0,1$ までの経路と、原点を一周する閉じた道を選ぶ。局所的な対数を $\ell_i$ とし、経路に沿った積分値を用いる。原典の規約は
+\[
+ C_i=\vct{\tau&\ell_i\\0&1},\qquad
+           \nabla=d+\vct{0&-dY_i/Y_i\\0&0}.
+\]
+$Y_i$ を局所的に動かせば解析的な対数の微分は $dY_i/Y_i$ なので、$\nabla C_i=0$。これは解析関数の等式である。序章の体の微分とはここで既に使い分けている。
+\begin{definition}[経路の群]
+$j$ 個の経路に対して
+\[
+    M_j=\mum\ltimes\gad^j,\qquad
+    (a,b)(a',b')=(aa',b+ab')
+\]
+を使う。$M_0=\mum$ である。$a$ は共有する Tate 方向、$b$ は各経路の平行移動に対応する。$\dim M_j=1+j$。
+\end{definition}
+\subsection{一の冪根となる積}
+整数行 $\lambda=(\lambda_1,\ldots,\lambda_j)$ について
+$Y^\lambda=\prod_iY_i^{\lambda_i}$ と書く。これが関数体で一の冪根なら $\lambda\ell/\tau$ は有理数で、連結な標識付きの近傍で一定である。原典は \Sref{[29] 補題3.1} を使い、二進像の閉包を定める式として
+\[
+        \lambda b=r_\lambda(a-1),\qquad
+                 r_\lambda=\frac{\lambda\ell}{\tau}\in\Q             \tag{2.1}
+\]
+をそのような全ての行に対して取る。これは Kummer 像に関する入力であり、経路の積分の等式だけから閉包の大きさまでは従わない。
+\begin{example}[同じ終点を二回使う]
+$Y_1=T,\ Y_2=T^2$ とし、$T$ は変数とする。$\ell_2=2\ell_1+\tau$ という枝を選ぶと $\lambda=(-2,1)$ で $r_\lambda=1$。従って $b_2-2b_1=a-1$。$\ell_2=2\ell_1$ とした場合には右辺が零になる。両者とも $a$ を固定したとき平行移動は一方向である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-1.6,0)--(3.35,0)node[right]{$b_1$};
+\draw[ax](0,-1.65)--(0,2.65)node[above]{$b_2$};
+\draw[tealbook,thick](-.76,-1.52)--(1.22,2.44);
+\draw[coral,thick](-1.28,-1.56)--(.74,2.48);
+\draw[slate,<->,>=Stealth](1.66,0)--node[right]{$a-1$}(1.66,1);
+\draw[slate,dashed](0,1)--(1.66,1);
+\node[blk]at(6.72,1.22){$\ell_2=2\ell_1$\\$b_2=2b_1$};
+\node[alt]at(6.72,-.56){$\ell_2=2\ell_1+\tau$\\$b_2=2b_1+(a-1)$};
+\end{tikzpicture}
+\captionof{figure}{$a=2$ とした実断面。枝を変えると直線は平行移動するが、その次元は変化しない。}
+\end{panel}
+\section{追加する定数を先に選ぶ}\label{minimization}
+固定系 $V_*$ から始める。$\Fone$ の場合、捩れを除いて乗法的に独立な代数的終点 $\alpha_1,\ldots,\alpha_r$ と対数 $u_i$ を有限個加えることを許す。$G_\alpha$ を加えた後の連結な算術群とする。$G_\alpha$ は $M_r$ に全射なので
+\[
+                           \dim G_\alpha-(1+r)\ge0 .
+\]
+要素数を好きなだけ増やせるのに、ここで最適な選択を有限個で実現できる。
+\begin{lemma}[原典の補題3.1]
+上の非負整数を最小にする有限リストを取る。その後さらに加える任意の有限個の定数経路について、合わせた系の算術像の閉包は $G_\alpha$ と全経路の Kummer 像の $M_r$ 上のファイバー積になる。
+\end{lemma}
+\begin{proof}
+空のリストも含めるから値の集合は空でなく、非負整数の整列性で最小値がある。新たな終点の中から独立な方向を $b$ 個選び、先のリストと合わせて基底を作る。最小性より
+\[
+               \dim G_{\rm new}-(1+r+b)\ge\dim G_\alpha-(1+r).
+\]
+一方、合わせた系の群は $G_\alpha\times_{M_r} M_{r+b}$ に入る。後者は $G_\alpha$ の上で各ファイバーが $b$ 次元のアフィン空間となる既約な群であり、次元は $\dim G_\alpha+b$。閉部分群が同次元なので全体に一致する。残りの従属な終点の経路は (2.1) により平行移動成分が決まる。ゆえにそれらを戻しても主張は保たれる。
+\end{proof}
+\subsection{アーベルの場合}
+$\Fab$ では先に対数を係数に加えることはできない。原典の補題2.1によれば、独立な代数的終点に対する $b$ 個の対数はこの固定系の群の次元を $b$ だけ増やす。実際、Kummer の平行移動は指標 $\chi$ を持つが、アーベル側の簡約群と多重ゼータ側の可換化のどちらにも共有するこの方向はない。前章と同じ共通商の議論で、ここでは $r=0$ とできる。
+\section{終点を動かす成分}\label{moving}
+以降 $V,P,G,h$ は選んだ固定対数を含めた後のデータとする。ある滑らかで幾何学的に整な成分上で、$Y=(Y_1,\ldots,Y_s)$ を一とは異なる正則な単元の組とする。$H$ を $(\alpha,Y)$ に対する経路の群とし、(2.1) の行の格子の階数を $c$ とする。
+$\alpha$ が独立だから、関係の最後の $s$ 座標への射影は単射である。従って $0\le c\le s$。さらに $a$ と定数経路の成分を固定すると、$s$ 個の変数に $c$ 個の独立な一次条件が課される。
+\begin{prop}[原典の命題3.2]
+同じ標識を取ったもとで、算術像の閉包を与える連結有理群は
+\[
+               J=G\times_{M_r}H,\qquad \dim J=h+s-c .                \tag{2.2}
+\]
+各点での Hodge 作用は $J_\C$ に入る。
+\end{prop}
+\begin{proof}[次元がこれ以上減らない理由]
+関数として一定となる単項式の格子を
+\[
+                    L_0=\{\nu\in\Z^s:Y^\nu\text{ は定数}\}
+\]
+とし $v=\rank L_0$。格子は飽和している。ある正の冪が定数なら元も幾何学的に整な成分上で定数である。従って整数可逆行列で座標を変えて、最初の $v$ 個を定数の単項式にできる。
+最初の $v$ 個と固定部分に前の補題を使うと、そこには全ての $c$ 個の関係があり次元は $h+v-c$。残る成分での幾何学的な平行移動を調べる。正規な射影モデル上の素因子 $D$ に対して
+\[
+               (\ord_DY_1,\ldots,\ord_DY_s)
+\]
+を並べる。共通の零化空間は $L_0\otimes\Q$ である。分母を払って、全ての付値が零となる単項式は射影モデル上で定数だからである。
+
+各素因子の一般の滑らかな点を回る小さな道は、この付値ベクトルを巻き数に持つ。原典は冪被覆での比較を使い、その張る $s-v$ 方向を幾何学的な二進像に移す。これは定数側を固定したまま動けるので、全次元は少なくとも $(h+v-c)+(s-v)=h+s-c$。先の一次条件からの上界と一致する。Hodge 作用については、捩れ関係の経路の和から $r_\lambda$ 倍の閉路を引いたものが積分零の有理な $(0,0)$ 型の持ち上げになるという原典の比較を用いる。その保存が (2.1) に当たる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.88cm,y=1cm]
+\fill[mist](0,0)rectangle(4.2,.82);
+\fill[tealbook!28](4.2,0)rectangle(6.8,.82);
+\fill[sand](6.8,0)rectangle(10.6,.82);
+\draw[slate](0,0)rectangle(10.6,.82);
+\foreach \a in {4.2,6.8}{\draw[slate](\a,0)--(\a,.82);}
+\node at(2.1,.41){$h$};
+\node at(5.5,.41){$v-c$};
+\node at(8.7,.41){$s-v$};
+\node[below]at(2.1,0){固定系};
+\node[below]at(5.5,0){定数経路};
+\node[below]at(8.7,0){巻き数};
+\draw[ax,<->](0,1.22)--node[above]{$h+s-c$}(10.6,1.22);
+\end{tikzpicture}
+\captionof{figure}{定数になる全ての関係の数 $v$ と、一の冪根まで落ちる関係の数 $c$ を分ける。}
+\end{panel}
+\begin{example}[二種類の定数関係]
+固定経路を持たないアーベル側で、$(Y_1,Y_2,Y_3)=(T,2T,T^2)$ を考える。一と零になる点は除く。$Y_2/Y_1=2$ と $Y_3/Y_1^2=1$ により $v=2$、前者の二は一の冪根でないので $c=1$。巻き数は $(1,1,2)$ の一方向で、定数経路からも一方向が増える。
+\end{example}
+\notice{後で動く数}{$c$ は近似の成分ごとに変わりうる。後で次数を選ぶときは全ての $0\le c\le s$ に一度で使える不等式を用意する。}
+\exercises
+\begin{exercise}[群の逆元]
+$M_j$ で $(a,b)$ の逆元を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(a^{-1},-a^{-1}b)$。右から掛けても左から掛けても単位元 $(1,0)$ になる。
+\end{proof}
+\begin{exercise}[半周の例]
+$Y_2=-Y_1$ で $\ell_2=\ell_1+\tau/2$ とする。どの一次条件が出るか。
+\end{exercise}
+\begin{proof}[解答]
+$\lambda=(-1,1)$ は積を $-1$ にする。$b_2-b_1=(a-1)/2$ となる。一の冪根には一以外も含める必要がある。
+\end{proof}
+\begin{exercise}[巻き数の行列]
+$(T,1-T,T(1-T))$ で零と一の上の付値を並べ、$v,c$ を求めよ。固定経路はないとする。
+\end{exercise}
+\begin{proof}[解答]
+$(1,0,1),(0,1,1)$ の二行で階数二。定数関係は $Y_3/(Y_1Y_2)=1$ の一方向だから $v=c=1$。
+\end{proof}
+\begin{exercise}[有限選択の意味]
+最小化した $\dim G_\alpha-(1+r)$ が零であると証明する必要があるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。基準の値が何であっても、これ以上小さくできないことが追加した $b$ 方向への下界を与える。
+\end{proof}
+\chapter{二つの座標で測るずれ}\label{c3}
+\Cl{原典第4節。ここから第5章まで、有限系に対する下界を示す。代数的な座標の間の関係を残したまま、指数関数を表す解析的なデータを別に用意する。}
+\section{一般点としての複素数の組}\label{locus}
+$z_1,\ldots,z_s$ は $D$ を法として独立とし、$s\ge1$ とする。$y_i=\exp z_i$ と置くと $y_i\ne1$。しかも
+\[
+                            \tau,u_1,\ldots,u_r,z_1,\ldots,z_s          \tag{3.1}
+\]
+は有理数上独立である。アーベル側では $r=0$。一モチーフ側では $u_i\in\Lt$ なので関係式の $z_i$ の係数はまず零で、残りは指数を取って $\alpha_i$ の独立性を使えばよい。
+
+$x=(P,\tau,u,z,y)$ の $k$ 上の軌跡の滑らかな開集合を $W$ とし、この座標を順に $X,t,U,Z',Y$ と書く。$x$ は $k$ 上の一般点なので、零でない関数の分母、ヤコビ行列の必要な小行列式などを有限個指定して開集合を縮めても残る。$X$ の行列式、$t,Y_i,Y_i-1$ は単元としてよい。$X$ にも現れる $t,U$ は同じ値を持つ重複座標である。
+\begin{example}[解析関係と代数関係]
+$x=(1,e)$ の $k$ 上の軌跡は第一座標が一の直線。$Y=e^{Z'}$ がその直線上の全ての点で成り立つわけではない。点 $x$ の近くで $\log Y$ を選べば、$Z'-\log Y$ は $x$ で零だが、その微分は $-dY/Y$ で、直線上の非零な一次形式である。
+\end{example}
+\section{近くの二点を比べる}\label{discrepancy}
+単連結な小近傍で $\ell_i=\log Y_i$ を $\ell_i(x)=z_i$ となるように選び、
+\[
+       C=(P,(\tau,u,\ell)),\qquad \sigma=(X,(t,U,Z')),\qquad
+                             \Phi=C^{-1}\sigma
+\]
+とする。値は $\GL(V)\times M_{r+s}$ にある。$C$ は経路を水平に動かした比較、$\sigma$ は代数的な枠である。両者は $x$ で一致し $\Phi(x)=1$。任意の近い点 $p$ を原点にした写像 $\Phi_p(w)=\Phi(p)^{-1}\Phi(w)$ の成分は
+\[
+ \left(X(p)^{-1}X(w),\ \frac{t(w)}{t(p)},\
+       \frac{U(w)-U(p)}{t(p)},\
+       \frac{Z'(w)-Z'(p)-\ell(w)+\ell(p)}{t(p)}\right).               \tag{3.2}
+\]
+$M$ での逆元は平行移動に $-1/a$ を掛ける。$\Phi$ の分母 $\tau$ が、$p$ の値で割り直すと $t(p)$ になることも確認しよう。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate,thick](-.35,-.2)..controls(-.2,.01)and(-.1,.048)..(0,.134)..controls(.68,.7)and(1,.67)..(1.8,.362)..controls(2.42,.1)and(2.64,0)..(3,.005)..controls(3.34,.01)and(3.69,.04)..(4,.16);
+\fill[tealbook](0,.134)circle(2pt)node[below=4pt]{$x$};
+\fill[coral](1.8,.362)circle(2pt)node[above]{$p$};
+\fill[ink](3,.005)circle(2pt)node[below=4pt]{$w$};
+\draw[go](4.48,.25)--node[above]{$\Phi_p$}(6.4,.25);
+\draw[ax](6.9,0)--(10.9,0);
+\draw[ax](8.18,-1.27)--(8.18,1.56);
+\draw[tealbook,very thick](7.26,-.91)..controls(7.68,-.49)and(7.98,-.17)..(8.18,0)..controls(8.96,.66)and(9.45,.89)..(9.84,.938)--(10.6,1);
+\fill[coral](8.18,0)circle(2.1pt)node[below right]{$1$};
+\fill[ink](9.84,.938)circle(2pt)node[below=3pt]{$\Phi_p(w)$};
+\node[slate]at(1.8,-1.06){$W$ の小近傍};
+\end{tikzpicture}
+\captionof{figure}{$\Phi$ が単位元を取るのは基準点 $x$。消滅次数を測る際は $p$ を単位元に送るように平行移動する。}
+\end{panel}
+\section{二つの階数評価}\label{rankmap}
+(3.2) を $w=p$ で微分する。定数の可逆行列や非零のスカラーは階数に影響しないので、階数は
+\[
+   \rho=\rank\left(dX,dt,dU,dZ'-dY/Y\right) .
+\]
+ここで $dY/Y$ は成分ごとの対数微分である。微分した後は代数的な一次形式しか残らない。開集合を縮め、その階数と最後の三組だけの階数を一定にできる。
+\begin{prop}[原典の式(4.3)]
+\[
+ \rank(dt,dU,dZ'-dY/Y)=1+r+s,\qquad
+ \rho\le d_0+s\le h+s.                                               \tag{3.3}
+\]
+さらに $\rho=d_0+s$ なら$k$ 上有限生成の体 $k(P)$ について目的の独立性を得る。
+\end{prop}
+\begin{proof}
+一般点 $x$ での微分を $\Om{k}$ で計算できる。実際 $k(W)\to\C$ は $x$ による埋め込みで、分離性と超越基底の延長により微分の独立性を保つ。$e^\tau=1,\ e^{u_i}=\alpha_i\in k$ だから、最初の式に現れる一次形式はちょうど (3.1) に対する $\omega_k$。従って \Sref{絶対定理1.5} を仮定すれば第一式が分かる。
+
+$dX$ が張る次元は $d_0$ であり、$dt,dU$ はその中にある。あとは $s$ 個なので第二式が出る。$dX$ の張る空間を零にした商は $\Om{k(P)}$。そこで残る $s$ 個の形式の階数は $\rho-d_0$ である。
+\end{proof}
+(3.3) の第一式は $\Phi_p$ のアフィン群への射影が局所的に全ての方向を動けることを意味する。これが次章で $c$ を引ける理由になる。
+\section{群上の多項式を数える}\label{test}
+$\Mat(V)\times\bA^{1+r+s}$ 上で総次数 $d$ 以下の多項式の空間を $\Ad$ とする。左移動 $R(g)f(B)=f(g^{-1}B)$ は各変数を一次以下の式に移すので、次数の上限を保つ。原典ではこの表現を行列の列に対応する $V^\vee$ の複数のコピー、Tate の双対、各経路の双対で実現する。$1,b_1,\ldots,b_{r+s}$ をまとめるのは、$b_i$ の変換で定数項が現れるためである。定数一で斉次化して対称冪を使えば、重みと Hodge 指数の絶対値は、固定定数 $C_V\ge1$ で $C_Vd$ 以下になる。
+
+算術群 $J$ の上で消える多項式と制限の像を
+\[
+             \Idd=\{f\in\Ad:f|_J=0\},\qquad \Qd=\Ad/\Idd,\qquad
+                            q=\dim\Qd
+\]
+と書く。$J$ 上の座標は関数体を生成するから、その中から超越基底を $h+s-c$ 個選べる。その総次数 $d$ 以下の単項式は独立である。ゆえに
+\[
+                          q\ge\binom{d+h+s-c}{h+s-c}.                 \tag{3.4}
+\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\r in {0/3,6.55/2}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[ax](-.3,0)--(3.86,0)node[right]{$i$};
+ \draw[ax](0,-.3)--(0,2.93)node[above]{$j$};
+ \draw[coral,thick](0,\r*.8)--(\r,0);
+ \foreach \i in {0,...,\r}{
+ \pgfmathtruncatemacro{\m}{\r-\i}
+ \foreach \j in {0,...,\m}{\fill[tealbook](\i,\j*.8)circle(2pt);}}
+ \end{scope}}
+\node at(1.63,-.77){$i+j\le3$};
+\node at(8.15,-.77){$i+j<3$};
+\end{tikzpicture}
+\captionof{figure}{二変数で左は十個、右は六個。次数の上限を含む多項式と、指定次数の直前までを残す展開とを区別する。}
+\end{panel}
+\subsection{軌道から見た商}
+単位元での評価を $e_0$ とすると $e_0R(g)$ は $g^{-1}$ での評価である。算術像 $\Gamma$ が $J$ に稠密だから、全ての移動で消える空間は二進係数に移した $\Idd$。左移動で安定で、前章の Hodge 作用の包含から混合 Hodge 部分構造でもある。
+原典は \Mref{[28] 定理6.1} を双対と所要の Tate 捻りに適用し、$\Idd$ に小さい有理基底を得て、評価の軌道格子の飽和格子内での指数を $K^{o(1)}$ に抑える。$K$ は後に大きく取る近似の尺度である。次元が分かることと、剰余を取っても十分な数の評価が残ることは別々に必要である。
+\clearpage
+\exercises
+\begin{exercise}[二点での平行移動]
+(3.2) の最後の成分で $\ell$ の枝を一斉に $\tau$ の整数倍だけ変えるとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$\ell(w)$ と $\ell(p)$ に同じ定数が加わり打ち消し合う。基準の選択は (3.1) や群の記述では依然として必要である。
+\end{proof}
+\begin{exercise}[一つの不足]
+$d_0=h=4,s=2,\rho=5$ なら $k(P)$ 上で残る独立な方向はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$\rho-d_0=1$。有限系の場合にこの不足を排除するのが第4・5章の目的である。
+\end{proof}
+\begin{exercise}[次数を保つ作用]
+一経路で左移動を $b^2$ に作用させ、結果を書け。移動する元を $(a_0,b_0)$ とする。
+\end{exercise}
+\begin{proof}[解答]
+$(b-b_0)^2/a_0^2$。一次項と定数項が生じるが、総次数は増えない。
+\end{proof}
+\begin{exercise}[超越基底による下界]
+$h+s-c=3,d=4$ のとき下界はいくつか。座標が全て独立である必要はあるか。
+\end{exercise}
+\begin{proof}[解答]
+$\binom73=35$。独立な三つを選べばよく、他の座標が与える関数によっては実際の次元が大きくなる。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{消滅条件の数を補正する}\label{c4}
+\Cl{原典第5節、補題5.1。群の次元が $c$ だけ小さくなった分だけ、測定する側の次元も小さくする。近くの点で得た局所像が群に含まれるという仮定は置かない。}
+\section{消滅の条件を係数で表す}\label{jets}
+滑らかな $b$ 次元の芽に座標 $\xi_1,\ldots,\xi_b$ を入れる。点で消える関数のイデアルを $\jet$ とし、$\jet^j$ を法として取る展開を、ここでは次数 $j$ 未満のジェットと呼ぶ。係数の個数は
+\[
+                         N_b(j)=\binom{b+j-1}{b}\quad(j\ge1).
+\]
+実際、$i_1+\cdots+i_b\le j-1$ に余りの変数を足すと、$b+1$ 個の非負整数の和が $j-1$ である場合を数えればよい。$b=0$ でも定数項一個となる。
+\begin{example}[斜めの方向を落とす]
+二変数 $u,v$ の平面で $L=v-2u$ を取る。三次未満で
+\[
+ f(u,v)=v^2-uv-2u^2+u^3,\quad f(u,2u)=u^3,\quad
+                            f-(v+u)L=u^3 .
+\]
+$f$ は平面で二次しか消えないが、直線上では三次消える。直線を定める一次式に一次の係数を掛けて引けば、平面でも三次消える代表ができた。条件数は六から三に下がる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.86cm]
+\draw[ax](-1.3,0)--(2.26,0)node[right]{$u$};
+\draw[ax](0,-1.55)--(0,2.7)node[above]{$v$};
+\draw[tealbook,very thick](-.69,-1.38)--(1.17,2.34)node[right]{$L=0$};
+\draw[coral,thick,->,>=Stealth](.85,-.7)--node[right]{$L$}(.85,1.7);
+\fill[ink](0,0)circle(2pt);
+\node[blk](a)at(7.25,1.88){$1,\ u,\ v,\ u^2,\ uv,\ v^2$};
+\node[alt](b)at(7.25,-.75){$1,\ u,\ u^2$};
+\draw[go](a)--node[right]{$v=2u$}(b);
+\end{tikzpicture}
+\captionof{figure}{制限した後のジェットを調べ、核にあるものを補正して全空間でも消す。}
+\end{panel}
+\section{補正に使える空間を先に用意する}\label{flag}
+$W$ の固定した局所エタール座標で次数 $n$ 未満の単項式を集めた集合を $\Test$ とする。一も含める。$n$ はこれから使う最大の消滅次数である。成分や $c$ によらない空間
+\[
+                            \mathcal U=\Ad\oplus\Ad^{\Test}
+\]
+を用意する。成分が選ばれてから、Betti 側に二つの部分空間
+\[
+           B_0=\Idd\oplus\Idd^{\Test}\subset
+           B_1=\Ad\oplus\Idd^{\Test}\subset\mathcal U_B
+\]
+を入れる。第一成分を除く全ての成分は $J$ 上で消え、$B_1/B_0=\Qd$ である。
+\subsection{先に作る旗}
+de Rham 側で枠 $R(\sigma)$ を使い、行
+\[
+                      f(1)+\sum_{T\in\Test}T(w) f_T(1)
+\]
+と対にする。$p$ から水平に延長した切断について、この値が $p$ で $j$ 次以上消えるという条件が $\FF^j(p)$。$1\le j\le n$ で定め、$j\le0$ で全体、$j>n$ で零とする。定数多項式 $f_T$ だけを使っても全てのスカラーのジェットが得られる。$T$ が $p$ を中心とする展開でなくても、座標の平行移動が総次数を保つからである。
+
+各階の核の次元は一定である。また行とその $j-1$ 階までの共変微分で消える切断を一回微分すると、$j-2$ 階までの行の上で消える。これは積の微分で行の側の項が $j-1$ 階までに収まるためである。従って $\nabla\FF^j\subset\FF^{j-1}\otimes\Omega^1_W$。算術的な比較には、この全空間での横断性を用いる。
+\section{基底変換と商の順番}\label{replace}
+(3.2) から、水平移動をこの枠で書けば
+\[
+ R(\sigma(w)^{-1}C(w)C(p)^{-1}\sigma(p))
+                             =R(\Phi(w)^{-1}\Phi(p)).
+\]
+多項式には引数を逆移動する作用を使う。単位元で評価して、具体的なテストは
+\[
+             f(\Phi_p(w))+\sum_{T\in\Test}T(w)f_T(\Phi_p(w))
+                                               \in\jet_p^j.          \tag{4.1}
+\]
+Betti 座標に直すとき、原典は $R(C(p))^{-1}\FF(p)$ を $R(\sigma(p))^{-1}\FF(p)$ に取り替える。$C(x)=\sigma(x)$ であり、原典の精密近似で選んだ点の集まりの上では、この変換と恒等変換との差が任意の固定 $C'>0$ に対し $o(e^{-C'K})$ となることを使う。これは近似定理の入力に依存する。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$\mathcal U_B$\\元の旗};
+\node[blk](b)at(3.33,0){$\mathcal U_B$\\新しい旗};
+\node[blk](c)at(6.67,0){$B_1$\\補正を許す};
+\node[alt](d)at(10.08,0){$\Qd$\\像を取る};
+\draw[go](a)--node[above]{変換}(b);\draw[go](b)--node[above]{交わり}(c);
+\draw[go](c)--node[above]{射影}(d);
+\end{tikzpicture}
+\captionof{figure}{変換を済ませてから有理部分空間と交わる。最後の空間で得られた旗を $\jp^j$ とする。}
+\end{panel}
+平面で水平な直線とわずかに傾いた直線の交わりは零である。どれほど傾きが小さくても、水平な直線二本が一致するときの一次元とは違う。先に交わりを取っておくと微小な変換に対してさえ階数が変わる。上の順番を守る理由である。
+
+$\jp^j$ に属するとは、与えられた類に (4.1) を満たす代表と補正項 $f_T\in I_{d,\C}$ が存在することをいう。$w=p$ を代入すると $\Phi_p(p)=1\in J$。よって $e_0$ は $\jp^1$ 上で消える。
+\section{失った次元を消滅条件からも引く}\label{correction}
+\begin{lemma}[原典の補題5.1]
+精密近似で選んだ各点 $p$ において
+\[
+                    \codim_{Q_{d,\C}}\jp^j\le N_{\rho-c}(j)
+                                     \qquad(1\le j\le n).
+\]
+\end{lemma}
+\begin{proof}
+$\Phi_p$ の単位元における局所像の芽を $B$ とする。定階数定理によりこれは滑らかで次元 $\rho$。第2章の $c$ 本の関係 (2.1) を独立に選び、その一次式を $L_1,\ldots,L_c$ とする。(3.3) から $B$ からアフィン群への射影の微分は全射になる。従って平行移動変数だけで独立なこれらの式は $B$ 上でも微分が独立である。$B'=B\cap\{L_1=\cdots=L_c=0\}$ は $\rho-c$ 次元の滑らかな芽になる。
+
+$A_{d,\C}$ から $B'$ 上の次数 $j$ 未満のジェットを取る。核 $K_j$ の余次元は $N_{\rho-c}(j)$ 以下である。$f\in K_j$ とすると $L_a$ を局所座標の一部に採用できるから、$B$ 上で
+\[
+                       f\equiv\sum_{a=1}^c h_a L_a\pmod{\jet_{B,1}^j}.
+\]
+実際、テイラー展開で $L_a$ を一つも含まない項は次数 $j$ 未満にはない。残りをどれかの $L_a$ でくくればよい。
+これを $W$ に引き戻し、$-h_a\circ\Phi_p$ を $T$ の線形結合 $\sum_T b_{aT}T$ で $\jet_p^j$ を法として表す。$d\ge1$ だから $f_T=\sum_a b_{aT}L_a\in I_{d,\C}$ であり (4.1) を満たす。
+最後に射影 $\pi:A_{d,\C}\to Q_{d,\C}$ について
+\[
+ \codim\jp^j\le\codim\pi(K_j)=
+                   \codim(K_j+I_{d,\C})\le\codim K_j .
+\]
+これで示された。
+\end{proof}
+\notice{制限の出発点}{$I_d$ の全ての元が $B'$ で消えるとは示していない。従って最初から $\Qd$ 上の関数を $B'$ に制限しようとすると、代表によって値が変わるおそれがある。}
+\clearpage
+\exercises
+\begin{exercise}[余りの変数]
+$b=3,j=4$ のとき条件数を次数ごとに数えて式を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+定数一個、一次三個、二次六個、三次十個。合計は二十で $\binom63$ に等しい。
+\end{proof}
+\begin{exercise}[補正に必要な次数]
+$L=v-u$ で $f=v^3-u^3$ を恒等的に打ち消す係数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$-(v^2+uv+u^2)$。補正に使う一次式と、その乗数を別の空間から取ることができる。
+\end{proof}
+\begin{exercise}[射影の必要性]
+平面で $B$ が曲線 $v=u^2$、$L=v$ のとき、原点でどの議論が使えないか。
+\end{exercise}
+\begin{proof}[解答]
+$dL|_B=0$ であり、$L$ を局所座標に選べない。実際 $\C\{u\}/(u^2)$ に冪零元が残り、滑らかな点の環にならない。
+\end{proof}
+\begin{exercise}[余次元が減る例]
+$A=\C^3,\ I=\C e_1,\ K=\C e_2$ で商 $A/I$ における $K$ の像の余次元を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$K+I$ は二次元なので余次元一。$A$ 内の $K$ の余次元二より小さい。
+\end{proof}
+\chapter{平均消滅次数から下界を得る}\label{c5}
+\Cl{原典第6節と第4節第2項。比較定理を使う部分と、そこから二項係数だけで結論する部分を分けて読む。}
+\section{選択の順番}\label{uniform}
+$A_d$ の次元は $d$ とともに増え、$\mathcal U$ の次元は $n$ とともにも増える。もし平均消滅次数の上界の定数がこれらとともに増えてもよいなら、これから行う矛盾の議論は使えない。
+\begin{definition}[原典が使う尺度]
+基準点 $x$ で超越的な値を持つ正則関数を一つ指定する。例えば $t$ の値は $\tau$ である。\Mref{[28] 第4節} の精密近似で $K$ を大きくし、$x$ への距離が任意の固定 $C'>0$ に対して $o(e^{-C'K})$ の点を使う。固定次元で有理数の分子・分母が $K^{o(1)}$ 以下であるとき「小さい」と呼ぶ。ここで指数の $o(1)$ は $K\to\infty$ に関するものである。
+\end{definition}
+原典の算術近似で先に決まる $0<\alpha_0,\gamma<1$ に対し
+\[
+ \alpha_0<\alpha_*<1,\qquad
+ \max\{\gamma,7/10,(1+\alpha_*)/2\}<\beta_-<\beta_+<1
+\]
+を選ぶ。これで比較定理の $\eta_0=\eta_0(\beta_+)>0$ が固定できることが外部入力である。
+$C_V$ は第3章で固定したので、次の定数が決まる。
+\[
+                     C_*=\frac{3-\eta_0}{2\eta_0}C_V .
+\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){近似\\$\alpha_0,\gamma$};
+\node[blk](b)at(3.16,0){比較\\$\eta_0,C_*$};
+\node[alt](c)at(6.32,0){次数\\$d,n$};
+\node[blk](e)at(9.55,0){成分\\$K,J,c$};
+\draw[go](a)--(b);\draw[go](b)--(c);\draw[go](c)--(e);
+\draw[slate,dashed](4.74,.96)--(4.74,-.98);
+\node[slate]at(1.58,-1.3){表現を大きくする前};
+\node[slate]at(7.94,-1.3){比較に使う系を具体化};
+\end{tikzpicture}
+\captionof{figure}{$d,n$ を選び、必要な固定の被覆、数体、格子を決めてから算術的な成分を選ぶ。その後で変動する $c$ を先の選択に使えない。}
+\end{panel}
+\section{条件を点の間で運ぶ}\label{return}
+ここでは \Mref{[28] 命題7.1} に渡すデータを整理する。各評価を別の点に運んだとき、受け取る側では一つの行 $e_0$ による消滅条件があればよいというのが仕組みである。
+\subsection{有理部分空間と基底の大きさ}
+$B_0\subset B_1$ は第3章の軌道の評価により小さな有理基底を持つ。整数格子ではまず交わりを飽和させてから商を取る。このとき原始ベクトルへの拡張 Euclid 法と小行列式で得る基底変換は、次元を固定すれば小さい。重みの旗には各商上で基底を合わせてから持ち上げる。二つの旗を同時に整数上で分裂させることは要求されない。
+
+複素数上では Deligne の二重次数分解を使い、有理な基底との比較では重み $m$ の列に $K^{-m/2}$ に比例する尺度を使う。重みを保つ基底変換で $m$ の列に現れる行は $m'\le m$。両側で尺度を合わせた変換には $K^{(m'-m)/2}$ が掛かり、発散しない。逆変換についても同様である。商では Hodge 構造の射の厳密性により Hodge 指数の上限 $C_Vd$ が残る。
+\subsection{一様に使える交わり}
+取り替えた旗の条件は代数的である。$d,n$ が固定された後では交わりの階数を決める小行列式は、分母を払うと有界な次数で対数的高さ $K^{o(1)}$ の多項式になる。ここでは $\Idd$ に対する小さい基底を使う。原典の近似の隔たりの評価によれば、精密な近似の領域でそれぞれ零か、絶対値が $e^{-K^\gamma}$ 以上かである。連結性から同一の小行列式を軸にでき、Cramer の公式で基底と逆の大きさは $\exp(O(K^\gamma))$。前章の局所的な証明で選んだ $L_a$ の係数の大きさは使っていない。
+\subsection{戻りを与える有限の標識}
+二進の軌道格子を生成する $q$ 本の移動 $e_0R(g_i)$ を取る。格子を二倍したものを法に基底を選んでから持ち上げればよい。$r_0=\dim\mathcal U$ として
+\[
+       m=\floor{\eps\log_2 K},\qquad
+                       0<\eps r_0^2<\alpha_*-\alpha_0 .
+\]
+$2^m$ を法とする標識を記録した被覆の次数は $D'\le2^{mr_0^2}$。行列の全成分の取り方で上から数えた値である。
+原典では同一閉点の埋め込みを、元の標識と移動した標識に応じて組に分ける。最小の組の割合を $\delta$、固定したモデルでの高さを $H$ と書く。引用する戻りの評価は
+\[
+       \frac{1+H+\log K}{\delta}\le D'K^{\alpha_0}\le K^{\alpha_*}.
+\]
+$\ell\le m$ の各段階で輸送は $g_i$ と $2^\ell$ を法として一致し、受け取り側の $e_0$ は第4章の第一段を消す。標識用の小さい群を使って元の算術軌道を定義し直してはいけない。
+\section{上界と矛盾}\label{meanbound}
+\begin{theorem}[平均消滅次数の入力]
+以上の条件を備えた系について、原典は比較、軌道、旗の評価を仮定し、元の組の中に次を満たす点 $p=p(K)$ を得る。
+\[
+              \limsup_{K\to\infty} \frac1q
+                 \sum_{j=1}^{n}\dim\jp^j\ \le\ C_*d .                \tag{5.1}
+\]
+$q$ と旗は $K$ に依存してよい。
+\end{theorem}
+旗に適合する基底で、各ベクトルの属する最後の段をその消滅次数と読む。$\sum_j\dim\jp^j$ は基底の各ベクトルをその次数だけ数えるので、左辺の中身は次数の平均である。
+\begin{theorem}[有限系の結論]
+(5.1) が上の順序で使えれば $\rho=h+s$ である。
+\end{theorem}
+\begin{proof}
+$H_0=h+s$ と置き、$\rho<H_0$ と仮定する。整数 $L>2C_*$ を選び
+\[
+                d>2H_0!\,(H_0+L)^{H_0},\qquad n=Ld
+\]
+とする。どの成分に対しても $m'=H_0-c,\ r'=\rho-c$ と置けば $0\le r'<m'\le H_0$。従って $1\le j\le n$ に対し
+\[
+ \begin{aligned}
+ 2\codim\jp^j&\le 2\binom{r'+j-1}{r'}
+                  \le 2(H_0+L)^{H_0} d^{r'}\\
+              &<\frac{d^{m'}}{m'!}
+                  \le\binom{d+m'}{m'}\le q .
+ \end{aligned}                                                     \tag{5.2}
+\]
+最初の行は第4章の補題と $r'+j-1\le(H_0+L)d$。二行目の厳密な不等号は、$m'-r'\ge1$ なので $d$ の因子を少なくとも一つ余分に使えることによる。最後が (3.4) である。
+従って全ての点で平均が $n/2=Ld/2$ を超える。極限上限は少なくとも $Ld/2>C_*d$ だから (5.1) と矛盾する。逆向きの $\rho\le h+s$ は (3.3) で得ていた。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](0,0)--(10.2,0)node[right]{$j$};
+\draw[ax](0,0)--(0,3.35);
+\foreach \j in {1,...,9}{\pgfmathsetmacro{\v}{3-.012*\j*\j}
+\fill[tealbook!70](\j-.73,0)rectangle(\j+.03,\v);}
+\draw[slate,dashed](0,3)node[left]{$q$}--(9.6,3);
+\draw[coral,thick](0,1.5)node[left]{$q/2$}--(9.6,1.5);
+\node[below]at(8.63,0){$n$};
+\end{tikzpicture}
+\captionof{figure}{不足が一つでもあると全ての段で半分を超える。平均消滅次数の上界を満たせる点が一つも残らない。}
+\end{panel}
+\begin{example}[具体的な余裕]
+$H_0=3,\rho=2,c=1,L=3$ とする。$m'=2,r'=1$ なので、$d=20$ なら $q\ge231$ で余次元は高々 $60$。従って各段は半分を超える。これは一つの $c$ についての試算である。(5.2) の $d$ は最適さより一様性を優先している。
+\end{example}
+\section{係数体全体へ}\label{passage}
+$\rho=h+s\le d_0+s\le h+s$ なので $d_0=h$、よって $\Om{k(P)}$ で $s$ 個が独立である。もし $\Om{F}$ で従属なら、$\Om{k}$ へ戻した一次関係は $F$ の有限個の元の微分の一次結合で書ける。それら全てを $k(P)$ 上代数的にする有限系を第1・2章のように選び直せば $\Om{k(P)}$ に同じ従属が生じ、矛盾する。一般の組は $D$ を法として基底を抜き出せばよい。これで仮定の下で (0.1) が得られた。
+\exercises
+\begin{exercise}[比較に使う被覆]
+$r_0=10,\alpha_*-\alpha_0=1/10$ なら $\eps=1/2000$ は使えるか。
+\end{exercise}
+\begin{proof}[解答]
+使える。$\eps r_0^2=1/20<1/10$。$m$ が無限に増えることも必要で、$\eps=0$ は使えない。
+\end{proof}
+\begin{exercise}[旗の平均]
+五次元で正の段の次元が順に $4,4,2,1$ なら平均と、最後の段が二である基底ベクトルの本数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+平均は $11/5$。二段目にはいるが三段目にはいないものは適合基底のうち $4-2=2$ 本。
+\end{proof}
+\begin{exercise}[一次元分の補正]
+$H_0=3,\rho=2,c=1$ で、補正がなく $r'=\rho$ としか評価できない場合、$j=3d$ で何が困るか。
+\end{exercise}
+\begin{proof}[解答]
+余次元上界は $\binom{3d+1}2$ で、$q$ の下界 $\binom{d+2}2$ より大きくなる。次数の差が失われている。
+\end{proof}
+\begin{exercise}[極限の注意]
+各 $K$ で平均が $Ld/2$ を超えても極限で等号になり得る。なぜ矛盾は残るか。
+\end{exercise}
+\begin{proof}[解答]
+$L$ は $2C_*$ より真に大きい固定整数。極限で $Ld/2$ と等しくても上界 $C_*d$ をなお超える。
+\end{proof}
+\chapter{係数体を途中で止める}\label{c6}
+\Cl{原典命題7.1、系7.3。超越次数の下界から微分の独立性を取り戻すには、どの組について下界が必要かを調べる。次に、中間体について残る方向を計算する。}
+\section{相対的な判定法}\label{axcriterion}
+$F\subset\C$ を任意の部分体、$D\subset\C$ を任意の有理部分空間とする。$D$ が $F$ に入ることさえひとまず仮定しない。
+\begin{prop}[原典の命題7.1]
+次の二条件は同値である。いずれも $D$ を法として独立な全ての有限組 $(z_1,\ldots,z_n)$ を対象にする。
+\begin{enumerate}
+\item $\td_F F(z,\exp z)\ge n$。
+\item $\omega_F(z_i)$ は $\C$ 上一次独立である。
+\end{enumerate}
+さらに $\omega_F(D)=0$ ならどちらからも (0.1) と同じ形の階数公式を得る。
+\end{prop}
+二から一は序章の微分の次元による。一から二を示す。原典の証明を三つの段階に分ける。
+\subsection{最短の一次関係}
+反例の長さ $n$ を最小とする。$y_i=e^{z_i},\ \theta_i=dz_i-dy_i/y_i$ と置き、$\sum b_i\theta_i=0$ の非自明な関係を一つ取る。零の係数が一つでもあれば短い反例になるから、全て非零である。一つを一に正規化しておく。
+
+$dz_i,dy_i$ が張る次元は一により $n$ 以上、$\theta_i$ の張る次元は $n$ 未満である。全ての $dy_i$ が後者に入るなら $dz_i=\theta_i+dy_i/y_i$ も入るから矛盾。そこで、ある $j$ と $F$ 導分 $\delta$ を
+\[
+                      \theta_i(\delta)=0\quad(\text{全ての }i),
+                  \qquad\delta(y_j)\ne0
+\]
+となるように選べる。これは微分空間の双対を取る操作である。
+\subsection{係数を定数にする}
+任意の $F$ 導分 $E$ について
+\[
+       \delta(\theta_i(E))-E(\theta_i(\delta))=\theta_i([\delta,E]).
+\]
+実際、$\delta(E(y_i)/y_i)$ に現れる二つの一階微分の積は $\delta,E$ を交換しても変わらない。第二項は零。関係を $E$ で評価し $\delta$ を作用させると、交換子に対する元の関係が消えて
+\[
+                               \sum_i\delta(b_i)\theta_i=0 .
+\]
+正規化した一の微分は零である。最小性により他の全ての $\delta(b_i)$ も零になる。従って $K=\ker\delta$ と置けば $F\subset K,\ b_i\in K$。一方 $y_j$ は $K$ 上超越的である。代数的なら微分して $\delta(y_j)=0$ となるためである。
+\section{留数で長さを一つ落とす}\label{residue}
+$K(y,z)$ の $K$ 上の関数体としての微分で関係を読む。ここで関係が残るのは、係数体を広げた後、標数零の拡大により微分の関係をこの有限生成体に戻せるためである。正規射影モデルで $y_j$ が零点か極を持つ素因子を選び $m_i=\ord(y_i)$ とする。$m_j\ne0$。
+局所パラメータ $T$ で $y_i=T^{m_i}v_i$、$v_i$ は単元と書くと
+\[
+                 dy_i/y_i=m_i\,dT/T+dv_i/v_i .
+\]
+完全微分の留数は零である。局所展開の定数項を微分しても $T^{-1}dT$ の項はできないからである。$K$ の元は留数体に埋め込まれる。従って原典が用いる留数補題で
+\[
+                               \sum_i b_i m_i=0 .                    \tag{6.1}
+\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){複素係数\\$\sum b_i\theta_i=0$};
+\node[blk](b)at(4.34,0){$b_i\in K$\\$y_j$ は超越的};
+\node[alt](c)at(8.8,0){整数の行 $m$\\$\sum b_i m_i=0$};
+\node[blk](d)at(4.34,-2.27){$n-1$ 個の関係\\$z_i-(m_i/m_j)z_j$};
+\draw[go](a)--node[above]{導分}(b);\draw[go](b)--node[above]{留数}(c);
+\draw[go](c.south)|-(d.east);\draw[go](a.south)|-(d.west);
+\end{tikzpicture}
+\captionof{figure}{最初の係数は複素数。導分で定数体を見つけてから留数を取り、有理係数で入力を短くする。}
+\end{panel}
+$i\ne j$ に対して $z'_i=z_i-(m_i/m_j)z_j$ と置く。この $n-1$ 個は $D$ を法として独立である。ところが (6.1) と有理線形性から
+\[
+             \sum_{i\ne j} b_i\omega_F(z'_i)
+                    =\sum_{i\ne j} b_i\theta_i+b_j\theta_j=0 .
+\]
+最小性から $i\ne j$ の係数は全て零、(6.1) から $b_j$ も零となり矛盾する。$n=1$ のときにも最後の等式 (6.1) だけで矛盾となる。これで判定法が示された。
+\notice{全称の重要性}{短くした組は元の組の部分列とは限らない。下界を一つの組について検査しただけでは上の最小性は使えない。また $k$ 上の数値的下界だけでは、より大きな体 $F$ 上の下界は得られない。}
+\section{任意の中間体}\label{intermediate}
+ここから $k\subset B\subset\Fone$ とする。$B$ がどのような生成元を持つかを知らなくても、次の分解ができる。
+\begin{corollary}[原典の系7.3]
+$\Fone$ に対する (0.1) を仮定し $U_z=\Span_\Q\{z_i\}$ と置けば
+\[
+   \dim_\C\Span_\C\{\omega_B(z_i)\}
+      =r_{\Lt}(z)+\td_B B(U_z\cap\Lt).                               \tag{6.2}
+\]
+\end{corollary}
+\begin{proof}
+$U_z\cap\Lt$ の有理基底 $\ell_1,\ldots,\ell_a$ を $U_z$ の基底に延長して $w_1,\ldots,w_b$ を付け加える。$b=r_\Lt(z)$。$\omega_B(\ell_i)=d\ell_i$ だからその階数は第二項である。
+$\Om{B}\to\Om{\Fone}$ によって $d\ell_i$ は零に写り、$\omega_B(w_j)$ の像は独立である。従って $w_j$ の与える方向は最初の空間を法としても独立であり、階数は和になる。
+\end{proof}
+\subsection{追加した対数が分かっている場合}
+$\Q\tau\subset D'\subset\Lt$ とし、$B=\acl\,\Fab(D')$ とする。さらに $\Fab$ の場合の (0.1) を仮定する。$\Q\tau$ を法として独立な代数的数の対数は $\Fab$ 上代数的に独立である。実際、指数は代数的なので微分の差は通常の微分に等しい。
+$D'/\Q\tau$ の基底を $\Lt/\Q\tau$ の基底へ延長して必要な有限部分でこの事実を使えば、(6.2) の第二項は
+\[
+               \dim_\Q (U_z\cap\Lt)/(U_z\cap D')
+\]
+である。よって全体はちょうど $r_{D'}(z)$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate](-.4,0)rectangle(10,1.13);
+\fill[mist](0,.04)rectangle(2.8,1.09);
+\fill[tealbook!25](2.8,.04)rectangle(6.35,1.09);
+\fill[sand](6.35,.04)rectangle(9.96,1.09);
+\node at(1.33,.58){$\tau,\log2$};
+\node at(4.58,.58){$\log3$};
+\node at(8.14,.58){$1$};
+\node[below]at(1.33,-.14){係数体へ};
+\node[below]at(4.58,-.14){残る対数};
+\node[below]at(8.14,-.14){対数空間の外};
+\draw[ax,<->](2.8,1.58)--node[above]{独立な二方向}(9.96,1.58);
+\end{tikzpicture}
+\captionof{figure}{$B=\acl\,\Fab(\log2)$ における計算。残る二つは (6.2) で異なる項から寄与する。}
+\end{panel}
+\begin{example}[一つの対数を加える]
+$z=(1,\log2,\log3,\tau)$ とする。$e$ の超越性から $1\notin\Lt$、また $2^a3^b=1$ となる整数は $a=b=0$ に限る。従って (6.2) の第一項は一で、$B=\acl\,\Fab(\log2)$ なら第二項も一。もし $B$ を $\acl\,\Fab(\log6)$ に変えても階数は二である。ただし残る関係は $d\log2+d\log3=0$ に変わる。
+\end{example}
+\exercises
+\begin{exercise}[留数が零の理由]
+$T^{-2}+4T^{-1}+7+3T$ の微分の $T^{-1}dT$ の係数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+微分は $(-2T^{-3}-4T^{-2}+3)dT$ だから零。負の冪があっても結論は変わらない。
+\end{proof}
+\begin{exercise}[長さを減らす式]
+$m=(2,-3,1),j=2$ で $z'_1,z'_3$ を書け。
+\end{exercise}
+\begin{proof}[解答]
+$z'_1=z_1+2z_2/3,\ z'_3=z_3+z_2/3$。両者の線形結合では $z_1,z_3$ の係数がそのまま見える。
+\end{proof}
+\begin{exercise}[別の中間体]
+上の例で $\acl\,\Fab(\log(3/2))$ に変えると、二つの実対数の微分の間にどの関係ができるか。
+\end{exercise}
+\begin{proof}[解答]
+$d\log3-d\log2=0$。$2,3$ の独立性から二つとも消えるわけではない。階数はやはり二。
+\end{proof}
+\begin{exercise}[代数的な終点だけ]
+$z_i\in\Lt$ のとき (6.2) を原典の定理なしで確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+第一項は零で、全ての $\omega_B(z_i)$ は $dz_i$ に等しい。第二項は $z_i$ の生成する体の超越次数なので、序章の命題そのものである。
+\end{proof}
+\chapter{通常の周期と一つの指数}\label{c7}
+\Cl{原典第8節、とくに命題8.1。ここでは $F=\FK$ とする。算術群の次元に関する上界を使わずに済む場合を丁寧に追う。}
+\section{周期を与える有限系}\label{ordinary}
+Kontsevich–Zagier の通常の周期には、有理係数の多項式不等式で決まる領域で有理関数を絶対収束する形で積分して得る数の実部・虚部による記述がある。$\int_1^2 dx/x=\log2$ のような数はその例である。これに対し指数関数を自由に被積分関数に加えることは、ここでの定義に含めていない。
+$e$ がそのような積分に見えないという理由だけでは、周期の比やその代数的な組合せとして書けないことは証明できない。
+\subsection{相対コホモロジーの表示}
+原典第8節第1項は、通常の周期を Tate 直線と滑らかな準射影多様体 $X$ 上の単純正規交差因子 $D$ に対する組の周期に帰着する定理を使う。そこから比較に使える滑らかな多様体を作る一歩を見よう。$D_i$ を成分、$\sigma_i$ を $\OO_X(D_i)$ の標準切断とし、成分数を $b$ とする。各 $i$ について新たに
+\[
+                 u_i\in\bA^1,\quad v_i\in\OO_X(D_i),\qquad
+                                  u_iv_i=\sigma_i
+\]
+を課して $R$ を作る。$\sigma_i$ が局所座標 $t_i$ のとき $t_i$ を $u_iv_i$ で置き換えられ、$\sigma_i$ が単元なら $u_i\ne0$ で $v_i$ を解ける。従って $R$ は滑らかである。
+
+$(u_i,v_i)$ を $(1,\sigma_i)$ に戻す可換なレトラクションを $r_i$ とする。射影子 $\epsilon=\prod_i(1-r_i^*)$ を使って、原典では
+\[
+                         \epsilon H^{a+b}(R)\simeq H^a(X,D)(-b)
+\]
+を得る。$D_i$ の上で $u_iv_i=0$ の二軸を原点に縮めてから $(1,0)$ に動かせるため、その部分を射影子で取り除ける。一方、全ての $u_i$ が非零なら $R$ のその開集合は $X\times\mum^b$ で、各乗法群の一次の部分が残る。この説明には境界での相対直像の比較が必要であり、その部分と各実現での整合性には原典第8節第1項を用いる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-1.6,0)--(1.95,0)node[right]{$u$};
+\draw[ax](0,-1.47)--(0,1.72)node[above]{$v$};
+\draw[tealbook,very thick](-1.48,0)--(1.68,0);
+\draw[tealbook,very thick](0,-1.25)--(0,1.55);
+\fill[coral](1,0)circle(2pt)node[below]{$1$};
+\begin{scope}[shift={(6.15,0)}]
+\draw[ax](-1.95,0)--(2.06,0)node[right]{$u$};
+\draw[ax](0,-1.47)--(0,1.72)node[above]{$v$};
+\draw[tealbook,thick,domain=.36:1.75,samples=55]plot(\x,{.5/\x});
+\draw[tealbook,thick,domain=-1.75:-.37,samples=55]plot(\x,{.5/\x});
+\fill[coral](1,.5)circle(2pt)node[above right]{$(1,t)$};
+\end{scope}
+\node at(0,-1.98){$t=0$};
+\node at(6.15,-1.98){$t=1/2$};
+\end{tikzpicture}
+\captionof{figure}{$uv=t$ の実断面。左のファイバーに交点があっても、全空間は $u,v$ を座標に持ち滑らかである。}
+\end{panel}
+\section{算術群だけで比較する}\label{sandwich}
+有限個の係数のために必要な系を選ぶ。ここでは \Mref{[28] 定理7.3} による
+\[
+                            d_0=\td_k k(P)\ge h=\dim G
+\]
+を用いる。逆方向の不等式も、$G$ が Hodge 作用を含むことも、この段階で仮定しない。そのため、第4章の $B_0\subset B_1$ を Hodge 構造の部分空間として扱って得た (5.1) を、そのまま使うことはできない。
+\subsection{二つの補助的な旗}
+原典第8節第2項では算術比較に使う状態の順序と大きさの公式を引用する。横断的な消滅条件の旗を全空間で取り替えてから残し、一方の Hodge 側を最も粗い一段の旗にして上下から挟む。$a_*=C_Vd$ と置く。下側は重み $a_*$、Hodge 側の指数 $-a_*$、上側は重み $-a_*$、指数 $a_*$ である。これなら二つの補助的な状態に限って、部分空間に制限した後で商に誘導される旗の大きさを計算できる。元の状態が $\Qd$ 上の旗として表せるとは主張しない。
+
+$[-R,R]$ を比較に使う十分大きな区間とし、$S=\sum_{j=1}^n\dim\jp^j$ とする。原典が極限で用いる三つの評価を並べる。添字零は出発点、$i$ は移動先、$X_i$ は実際の状態の部分商、$s(\cdot)$ はその大きさを表す。
+\[
+ \begin{aligned}
+    2Rq-3a_*q+2\eta_0 S&\le s(X_0),\\
+                     s(X_0)&\le\sum_{i=1}^q s((e_0)_!X_i),\\
+                  s((e_0)_!X_i)&\le 2R+3a_* .
+ \end{aligned}
+\]
+第一式は下の補助状態、第三式は上の補助状態と $e_0$ が第一段を消すことから得る。中央の輸送は実際の算術的な状態だけに対して行う。$q$ と各段の次元を一定とする部分列で極限をとるというのが原典の扱いである。$2Rq$ を引き $2\eta_0q$ で割ると
+\[
+                \limsup_{K\to\infty}\frac{S}{q}
+                                      \le\frac{3C_V}{\eta_0}d .       \tag{7.1}
+\]
+必要なのは係数が $d,n$ を選ぶ前に決まることだった。この変更は以降の矛盾を妨げない。
+\section{一つの指数なら上界を使わずに済む}\label{single}
+\begin{prop}[原典の命題8.1]
+原典第2節の (i)–(ii) の算術近似・比較と \Mref{周期軌道の下界}を、その適用に必要な表示を含めて仮定する。$y=e^z$ が $k$ 上超越的なら $\omega_{\FK}(z)\ne0$。特に
+\[
+                          e\ \text{は }\FK\text{ 上超越的},\qquad
+                                      \ker\omega_{\FK}=\Lt .
+\]
+\end{prop}
+\begin{proof}
+有限系で $\omega_{k(P)}(z)=0$ と仮定する。第3章で $s=1,r=0$ とし、指定する超越的な座標を $Y$ にする。$dZ'-dY/Y$ が $dX$ の張る空間にあるため、局所像 $B$ の次元は $\rho=d_0$ であり、行列側への射影の微分の階数も $d_0$ である。
+一方、原典の精密近似によって $Y$ は各成分上で非定数であり、第2章の巻き数から平行移動は一方向全て現れる。従って $J=G\times_{\mum} M_1$ の次元は $h+1$ である。
+
+$G$ を定義する方程式を行列式の分母を払って固定し、その次数の最大を $D_0$ とする。単位元での共通接空間は $h$ 次元の $\Lie G_\C$。従ってこれらの微分を $B$ に制限すれば、少なくとも $d_0-h$ 本は独立に取れる。選んだものの共通零点の芽は $B$ 内で滑らかで次元 $h$。$d\ge D_0$ とすれば各式が $I_{d,\C}$ に入るので、第4章の補正が使える。補正項の次数を増やす必要はない。乗数の展開は別の $T$ が引き受けるからである。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1.16){局所像\\$d_0$ 次元};
+\node[alt](b)at(5.48,1.16){補正した芽\\$h$ 次元};
+\node[blk](c)at(0,-1.05){算術群 $G$\\$h$ 次元};
+\node[alt](d)at(5.48,-1.05){経路を含む群 $J$\\$h+1$ 次元};
+\draw[go](a)--node[above]{$d_0-h$ 本}(b);
+\draw[go](c)--node[above]{巻き数}(d);
+\draw[ax,<->](8,1.15)--node[right]{一つの差}(8,-1.05);
+\end{tikzpicture}
+\captionof{figure}{左で $d_0$ と $h$ が異なっていても、右で比較するべき二つの間には一つの差が残る。}
+\end{panel}
+これで
+\[
+           \codim\jp^j\le\binom{h+j-1}h,\qquad
+                          q\ge\binom{d+h+1}{h+1}.
+\]
+$L>3C_V/\eta_0$ を整数に取り、$n=Ld$ とする。各段で失う割合は $O_L(d^{-1})$ 以下なので $S/q\ge Ld-O_L(1)$。$d$ を十分大きく固定し、その後 $K$ を大きくすると (7.1) と矛盾する。有限支持の議論で $\FK$ に移れる。
+
+$z=1$ では Hermite–Lindemann の定理から $e$ は $k$ 上超越的。従って $-de/e\ne0$ が $\Om{\FK}$ で成立し、序章の判定で第一の帰結を得る。最後は $\Lt\subset\FK$ と $e^\Lt\subset k^\times$ より $\omega_{\FK}(\Lt)=0$。逆の包含は今示した命題の対偶である。
+\end{proof}
+\section{複数の指数に移るとき}\label{endpoints}
+\begin{theorem}[原典の定理8.2と系8.3の区別]
+前の命題の入力に \Sref{Kummer 像の補題3.1} を加える。$y_i=e^{z_i}$ とし、各 $z_i$ が $\FK(y_1,\ldots,y_s)$ 上代数的であれば、定理8.2の結論は
+\[
+          \td_{\FK}\FK(z,y)=\td_{\FK}\FK(y)
+                  =\dim_\C\Span_\C\{\omega_{\FK}(z_i)\}=r_\Lt(z)
+\]
+である。任意の組に対する (0.1) へ進む系8.3では、原典の指定する追加の入力と、滑らかな準射影多様体のコホモロジーの全ての有限和で $d_0\le h$ とする仮説 G を置く。
+\end{theorem}
+\subsection{一つの方向をどこに見つけるか}
+定理8.2の論点を記しておく。乗法的に独立な終点に絞り、代数関係があるとすると、単項式の個数が最小の関係を選べる。二指数の差 $\lambda$ に対し $Y^\lambda$ の巻き数から群内の直線が生まれる。原典は $Z'_i$ の代数性と Ax の微分定理を使って、その直線全体が局所像の芽に入ると元の関係がさらに短い部分和に分かれることを示す。代数性がないと $Y$ を固定して $Z'$ だけ動かせる可能性がある。
+局所像の方程式を群に制限したものの消滅次数を $u$、群の次元を $m$ とする。原典 p.20 で $u$ の一様な上界を Noether 性から得た後に使うのは
+\[
+            N_m(j)-N_m(\max\{j-u,0\})=O(j^{m-1}),\qquad N_m(0)=0 .
+\]
+先頭次数の相殺である。原典 pp.21 以降の形式化された結果から仮説 G を読み取る議論は、実現の比較を含む別の段階であり、本巻ではその同定を独立に検証していない。
+\clearpage
+\exercises
+\begin{exercise}[入力の比較]
+命題8.1で第3章の絶対微分独立性定理を使わなくてよいのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+消えると仮定すれば $\rho=d_0$ が直ちに分かる。補正に使うのも行列への射影で、経路群への射影の階数を求める必要がない。
+\end{proof}
+\begin{exercise}[次元の計算]
+$d_0=8,h=5$ のとき、少なくとも何本の式を取り、どの二つの次数を比べるか。
+\end{exercise}
+\begin{proof}[解答]
+三本を取る。条件数は $O_L(d^5)$、商の次元は少なくとも $d^6/6!$。各段の割合は $O_L(1/d)$。
+\end{proof}
+\begin{exercise}[指数を代数的に指定する]
+$w e^w=2$ なら $e^w$ が $k$ 上超越的であることを示し、命題8.1の帰結を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$e^w$ が代数的なら $w=2/e^w$ は非零な代数的数となり矛盾。よって $\omega_{\FK}(w)\ne0$。$w$ と $e^w$ は互いに有理式で書けるので、一方が $\FK$ 上代数的なら両方の微分が零となってしまう。仮定の下でどちらも超越的。
+\end{proof}
+\begin{exercise}[差を取る意味]
+$m=2,u=2,j\ge2$ のとき最後の二項係数の差を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$j(j+1)/2-(j-2)(j-1)/2=2j-1$。二次の項が消えた。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{係数体と算術群}
+\begin{indexsheet}
+\indexrow{differentials}{field differentials}{体の微分}{1 要旨}
+\indexrow{threefields}{abelian periods}{アーベル多様体の周期}{1 要旨}
+\indexrow{threefields}{multiple zeta values}{多重ゼータ値}{1 要旨}
+\indexrow{threefields}{ordinary periods}{通常の周期}{1 要旨}
+\indexrow{relative}{rational rank}{有理数上の階数}{1 要旨}
+\indexrow{comparison}{Tate line}{テイト直線}{3 §2.2}
+\indexrow{orbit}{torsor}{群の主等質空間}{4 §2.2}
+\indexrow{choices}{unipotent radical}{ユニポテント根基}{4 §2.2}
+\indexrow{choices}{common quotient}{共通商}{5 補題2.1}
+\indexrow{kummer}{Kummer paths}{乗法群の経路}{5 §3}
+\indexrow{kummer}{loop}{閉じた経路}{5 §3}
+\indexrow{minimization}{modulo torsion}{捩れを法として}{5 補題3.1}
+\indexrow{moving}{geometric fundamental group}{幾何的基本群}{7 命題3.2}
+\indexrow{moving}{prime divisors}{素因子}{7 命題3.2}
+\indexrow{moving}{winding number}{巻き数}{7 命題3.2}
+\end{indexsheet}
+\clearpage
+\section*{局所像と算術的な比較}
+\begin{indexsheet}
+\indexrow{locus}{smooth affine open}{滑らかなアフィン開集合}{7 §4.1}
+\indexrow{discrepancy}{horizontal paths}{水平に動かした経路}{8 式(4.2)前}
+\indexrow{rankmap}{algebraic one-forms}{代数的な一次形式}{8 式(4.3)前}
+\indexrow{test}{total degree}{総次数}{8 §4.3}
+\indexrow{test}{transcendence basis}{超越基底}{9 式(4.4)前}
+\indexrow{test}{orbit lattice}{軌道の張る格子}{9 §4.3}
+\indexrow{jets}{scalar jets}{スカラー値の有限展開}{9 §5.1}
+\indexrow{flag}{transversality}{旗に対する横断性}{9 §5.1}
+\indexrow{replace}{horizontal transport}{水平移動}{9 §5.1}
+\indexrow{correction}{smooth germ}{滑らかな芽}{10 補題5.1}
+\indexrow{correction}{local coordinate system}{局所座標系}{10 補題5.1}
+\indexrow{uniform}{order of choices}{選択の順番}{8 §4.2}
+\indexrow{return}{simultaneous frame}{同時に適合する枠}{11 §6}
+\indexrow{return}{returns}{標識への戻り}{11 §6}
+\indexrow{meanbound}{mean order bound}{平均消滅次数の上界}{11 式(6.1)}
+\end{indexsheet}
+\clearpage
+\section*{階数公式の適用範囲}
+\begin{indexsheet}
+\indexrow{passage}{differential sequence}{微分の完全列}{12 §6}
+\indexrow{axcriterion}{least length}{最小の長さ}{12 命題7.1}
+\indexrow{axcriterion}{derivation}{導分}{12 命題7.1}
+\indexrow{residue}{residue field}{留数体}{13 命題7.1}
+\indexrow{residue}{exact differentials}{完全微分}{12 命題7.1}
+\indexrow{intermediate}{intermediate coefficient fields}{中間の係数体}{13 §7.3}
+\indexrow{ordinary}{strict normal crossings}{単純正規交差}{16 §8.1}
+\indexrow{ordinary}{retractions}{レトラクション}{16 §8.1}
+\indexrow{ordinary}{projector}{射影子}{16 §8.1}
+\indexrow{sandwich}{auxiliary states}{補助状態}{17 §8.2}
+\indexrow{sandwich}{dormant filtration}{ホッジ側の旗}{17 §8.2}
+\indexrow{single}{tangent kernel}{微分の共通核}{18 命題8.1}
+\indexrow{endpoints}{multiplicative basis}{乗法的な基底}{19 定理8.2}
+\indexrow{endpoints}{uniform contact}{接触次数の一様性}{20 定理8.2}
+\indexrow{endpoints}{Hypothesis G}{固定系への追加仮説}{21 §8.4}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Christopher D. Long・Antoine-Auguste Le Blanc, \orig{\textit{A relative Schanuel theorem over fields of periods}}（Hexagon 2612.01535v1）。
+
+\paragraph{二つの体を区別する}
+p.1 の式(1.1)の右辺に出る商をまず計算する。pp.3–5 の入力のうち、式(2.1) の上界と \Mref{[28] 定理7.3} は逆を向いている。次いで pp.5–7 で定数経路を先に選ぶ理由と、算術像の閉包を決める巻き数を確認する。
+\paragraph{同じ数を二度引く}
+pp.8–10 の式(4.3)、(4.4)、(5.3) を縦に並べる。$c$ を群の次元だけでなくジェットを取る空間の次元からも引けることが要点である。pp.11–12 では次数を固定する時点に戻って、式(6.1) の定数の依存関係を確認する。
+\paragraph{全ての周期を係数にする}
+p.13 の系7.2は一つの終点を先に扱う例である。pp.16–19 で、通常の周期に広げても残る入力を見極める。命題8.1が $d_0-h$ の本数を取り直す理由を説明できれば、序章の表の最終行まで読めている。
+\paragraph{先の議論へ}
+原典 pp.19–21 の定理8.2と系8.3では対象と仮定の両方が変化する。原典第8節第5項以降で形式化された結果との対応を調べる際は、比較行列の生成する体の包含と算術群の次元の同定を別々に確認したい。
+\notice{読後の問い}{$\FK$ 上で一つの $\omega(z)$ が消える状況と、二つの非零な $\omega(z_i)$ の間に複素係数の関係がある状況を比べよう。前者の証明のどこが、そのままでは後者に使えないか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
