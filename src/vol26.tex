@@ -1,0 +1,1707 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第26巻　算術テンソル幾何とディオファントス四つ組　v01},pdfsubject={六つの平方から正則性へ},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第26巻\quad 算術テンソル幾何とディオファントス四つ組}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Wref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://arxiv.org/pdf/2612.31374v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\Prev}[1]{\href{https://arxiv.org/pdf/2610.18912v1}{#1}}
+\newcommand{\dpn}{d_+}
+\newcommand{\dmn}{d_-}
+\newcommand{\De}{\Delta}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ddv}{\mathcal D}
+\newcommand{\trace}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\near}{\operatorname{nint}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cost}{\mathcal B}
+\newcommand{\vabs}[2]{\left|#1\right|_{#2}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\ww}{\omega}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,26};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第26巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){ディオファントス四つ組};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){六つの平方から正則性へ};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\coordinate(a)at(-36,30);
+\coordinate(b)at(36,30);
+\coordinate(c)at(-36,-30);
+\coordinate(d)at(36,-30);
+\draw[sea,thick](a)--(b)--(c)--(a);
+\draw[sun,thick](a)--(d)--(b)(c)--(d);
+\node[sea,above]at(0,30){\large$2^2$};
+\node[sea,left]at(-36,0){\large$3^2$};
+\node[sea,above right]at(14,17){\large$5^2$};
+\node[sun,above left]at(-14,17){\large$11^2$};
+\node[sun,right]at(36,0){\large$19^2$};
+\node[sun,below]at(0,-30){\large$31^2$};
+\foreach \i/\v in {a/1,b/3,c/8}{\node[circle,fill=ink,draw=sea,line width=1pt,minimum size=14mm,text=white]at(\i){\LARGE$\v$};}
+\node[circle,fill=ink,draw=sun,line width=1.2pt,minimum size=17mm,text=white]at(d){\LARGE$120$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle d=a+b+c+2abc+2\sqrt{(ab+1)(ac+1)(bc+1)}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $1,3,8$ のうち二つを選び、掛けて一を足すと必ず平方数になる。三つ目の数より大きな整数を一つ加えて、この性質を保ちたい。$120$ はその答えである。ほかに答えがないことをどのように示すだろうか。
+
+任意の三つ組についてこの問いを扱う。反例を仮定し、二つのペル方程式から一つの添字 $m$ を取り出す。整数の降下と合同式は $m\ge100$ を与え、高さの比較は $m\le98$ を与える。両側で同じ添字を測っていることが証明の要となる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Bo He, \orig{\textit{The regularity of Diophantine quadruples via arithmetic tensor geometry}}（arXiv 2612.31374v1）。定理1.2は補題7.1、7.2に記された二つの比較を仮定する。整数の議論で使う先行研究 [10] の正規化と添字の下界も明示する。第4章では原典第5節の有限計算を本巻のために別に実装して照合した。
+\section*{前提と範囲}
+\bookref{14}{第14巻}の高さと局所条件、\bookref{16}{第16巻}のスペクトル比較につながる。第4章までは初等整数論、行列と微積分を用いる。後半では数体の絶対値と高さを導入する。比較定理そのものの証明は引用に委ねる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{頂点の二数を $u,v$ とすると、辺に付けた数は $uv+1$ である。水色の三辺はもとの条件、黄色の三辺は加えた $120$ が満たすべき条件である。}
+\chapterfree{二つの方向から添字を挟む}\label{map}
+\noindent 同じ三つ組に対して、正則な第四数の作り方と、ほかに作れないことの証明を順に学ぶ。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　六辺の平方}\\四つの正整数から六つの平方根を取り出す};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　正則な二根と降下}\\二次方程式を展開し、根を入れ替えて小さい組へ戻る};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　ペル方程式の添字}\\単数の偶数冪で\\二列の共通項を調べる};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　小さい二数を探す}\\合同式で降下を制御し\\有限個の種に戻す};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　有限計算の証明}\\実数の根を整数で挟んで候補を作り、合同式で除外する};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　三平方と高さ}\\二つの逆数の組から\\局所的な近さを測る};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　二つの比較を使う}\\十二次の被覆と\\重みから上界を得る};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　同じ添字を挟む}\\定数を追い、二段階の代入で $100\le m\le98$ に至る};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad まず序章と第1章の $1,3,8,120$ を計算しよう。証明の全体を先に知りたいときは、第2章で $m$ を定義した後、第7章で上下二本の不等式を突き合わせるとよい。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　六辺の平方}\label{zero}
+\section{何を数えているか}\label{six}
+異なる正整数の組で、任意の異なる二数 $u,v$ について $uv+1$ が平方数であるものを考える。三つならディオファントス三つ組、四つならディオファントス四つ組という。集合として同じものを一度だけ書くため、順序を
+\[
+                       0<a<b<c<d
+\]
+に固定する。
+\begin{example}[六つの検算]
+$\{1,3,8,120\}$ で全ての辺を調べる。
+\begin{center}
+\begin{tabular}{@{}rcrcr@{\qquad}rcrcr@{}}
+\toprule
+$1\cdot3+1$&$=$&$4$&$=$&$2^2$&
+$1\cdot120+1$&$=$&$121$&$=$&$11^2$\\
+$1\cdot8+1$&$=$&$9$&$=$&$3^2$&
+$3\cdot120+1$&$=$&$361$&$=$&$19^2$\\
+$3\cdot8+1$&$=$&$25$&$=$&$5^2$&
+$8\cdot120+1$&$=$&$961$&$=$&$31^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+左側の三つの正の平方根を上から $r,s,t$、右側を $x,y,z$ とする。例えば $s$ は $a,c$ の間、$y$ は $b,d$ の間を結ぶ。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\j/\k in {a/-3/1.47,b/-3/-1.47,c/0/0,d/4.9/0}{\coordinate (\i) at (\j,\k);}
+\draw[tealbook,thick](a)--node[left]{$r$}(b)--node[below right]{$t$}(c)--node[above right]{$s$}(a);
+\draw[coral,thick](a) to[bend left=22]node[above]{$x$}(d);
+\draw[coral,thick](b) to[bend right=22]node[below]{$y$}(d);
+\draw[coral,thick](c)--node[above]{$z$}(d);
+\foreach \i in {a,b,c}{\node[circle,fill=mist,draw=tealbook,minimum size=8mm]at(\i){$\i$};}
+\node[circle,fill=sand,draw=coral,minimum size=8mm]at(d){$d$};
+\end{tikzpicture}
+\captionof{figure}{表紙の辺のラベルを正の平方根に替えた。最初から $c$ までが固定されていれば $r,s,t$ は既知であり、$x,y,z$ が未知である。}
+\end{panel}
+\section{正則とは何か}\label{regularity}
+\begin{definition}[正則な拡張]
+三つ組の平方根 $r,s,t$ を使って
+\[
+                 d_\pm=a+b+c+2abc\pm2rst
+\]
+と置く。$d=\dpn$ となる四つ組を正則という。この形でないものを非正則という。
+\end{definition}
+先ほどの例では $a+b+c=12,\ 2abc=48,\ 2rst=60$ である。足せば $120$、引けば零。小さい根は正の第四数には使えない。第1章では大きい根がいつでも使えることを証明する。
+\begin{example}[もう一つの組]
+$2\cdot4+1=9,\ 2\cdot12+1=25,\ 4\cdot12+1=49$。従って $\{2,4,12\}$ は三つ組で
+\[
+                    \dpn=18+192+2\cdot3\cdot5\cdot7=420.
+\]
+実際、$2\cdot420+1=29^2,\ 4\cdot420+1=41^2,\ 12\cdot420+1=71^2$ である。
+\end{example}
+\subsection{一意性の難しさ}
+$a=1$ なら $d=x^2-1$。$b=3,\ c=8$ を入れると
+\[
+                      y^2-3x^2=-2,\qquad z^2-8x^2=-7 .
+\]
+第一式だけなら $(x,y)=(1,1),(3,5),(11,19),(41,71),\ldots$ と続く。二つの式で同じ $x$ を使えることが必要である。例えば $41$ から得る $d=1680$ は
+\[
+                  115^2<8\cdot1680+1=13441<116^2
+\]
+となり、$8$ と組にできない。二通りの第四数が仮にあっても、その二数の間の辺が平方になるとは限らない。五つ組が存在しないことだけから第四数の一意性は従わない。
+\section{主張の範囲}\label{statement}
+\begin{theorem}[原典の定理1.2]
+原典第7節で述べる局所比較とスペクトル高さ不等式を仮定すると、正整数のディオファントス四つ組は全て正則である。
+\end{theorem}
+この二つは \Wref{原典の文献 [12] の補題2.7と定理3.5} に対応する。本巻で扱う版では仮定として書かれている。次の二命題のうち、前者でこれらの比較を使うことはない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=65mm](a)at(0,0){非正則な四つ組を仮定する\\同じ添字 $m$ を選ぶ};
+\node[blk,text width=47mm](b)at(-3.2,-2.02){全ての六平方を使う\\降下と有限検査};
+\node[alt,text width=47mm](c)at(3.2,-2.02){$d$ に関する三平方を使う\\高さの比較};
+\node[blk,text width=47mm](d)at(-3.2,-4){命題2.1\\$m\ge100$};
+\node[alt,text width=47mm](e)at(3.2,-4){成長率と合わせて命題8.1\\$m\le98$};
+\draw[go](a.south)--++(0,-.32)-|(b);\draw[go](a.south)--++(0,-.32)-|(c);
+\draw[go](b)--(d);\draw[go](c)--(e);
+\end{tikzpicture}
+\captionof{figure}{右側で三平方だけを必要とするのは $d$ の上界を得る部分である。そこから添字に戻すには左側と同じ正規化が要る。}
+\end{panel}
+\exercises
+\begin{exercise}[辺の数]
+五数の組で検査すべき条件は幾つか。既に四数まで検査済みなら何個追加するか。
+\end{exercise}
+\begin{proof}[解答]
+全体は $\binom52=10$ 個。新しい頂点からもとの四頂点まで四本が増える。
+\end{proof}
+\begin{exercise}[正則な拡張]
+$\{1,8,120\}$ について $r,s,t$ と $d_\pm$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$r=3,\ s=11,\ t=31$。$129+1920=2049$ と $2rst=2046$ から $\dpn=4095,\ \dmn=3$。小さい根は表紙の組を復元する。
+\end{proof}
+\begin{exercise}[二つの候補]
+$\{1,3\}$ に対し $8$ と $1680$ はそれぞれ三つ組を作る。この二つを同時に加えられないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+相互の積に一を足した $13441$ が平方数でないからである。二数の組にそれぞれ付け足せることと、二数を同時に付け足せることは異なる。
+\end{proof}
+\chapter{正則な二根と降下}\label{c1}
+\Cl{原典 pp.1–3、式(1)、(4)。三つ組の最大の数を小さな根で置き換え、逆にたどるための公式を準備する。}
+\section{三つの平方を同時に作る}\label{construct}
+三つ組 $a<b<c$ に対して
+\[
+              r^2=ab+1,\qquad s^2=ac+1,\qquad t^2=bc+1
+\]
+を満たす正整数を取る。二つの異なる辺に共通する頂点を $a$ とすると、その二辺のラベルの積は $rs$ である。平方を展開すれば
+\[
+          (rs)^2=(ab+1)(ac+1)=a^2bc+a(b+c)+1.
+\]
+ここに $(at)^2=a^2bc+a^2$ を加えると、$a(a+b+c+2abc)+1$ になる。最後に交差項 $\pm2arst$ を加えれば、序章の式が現れる。
+\begin{prop}[二つの補い方]
+正負の符号をそろえて
+\[
+         ad_\pm+1=(rs\pm at)^2,\qquad
+         bd_\pm+1=(rt\pm bs)^2,\qquad
+         cd_\pm+1=(cr\pm st)^2 .
+\]
+特に $\dpn>c$ なので $\{a,b,c,\dpn\}$ は四つ組である。
+\end{prop}
+\begin{proof}
+第一の恒等式は上の計算で示した。第二は $a$ と $b$ の交換、第三は $a$ と $c$ の交換で従う。第三の差は逆の順になるが二乗は同じである。
+\end{proof}
+\begin{example}[根の側から第四数を予測する]
+$\{1,3,8\}$ では $rs+at=2\cdot3+1\cdot5=11$。従って $d=(11^2-1)/1=120$。残りは $rt+bs=10+9=19$、$cr+st=16+15=31$。一度求めた $d$ を順に代入する代わりに、三つの根を並行に求められる。
+\end{example}
+\section{差の符号}\label{descent}
+$e=\dmn(a,b,c)$ と置く。$ce+1=(cr-st)^2$ から $e$ の符号を調べたい。整数 $cr,st$ の差が零でないことを見る。
+\[
+            (cr)^2-(st)^2=c^2(ab+1)-(ac+1)(bc+1)
+                           =c(c-a-b)-1.
+\]
+$c>1$ なので最後の数は零でない。従って $(cr-st)^2\ge1$、すなわち $e\ge0$ である。
+\begin{lemma}[二根の積と三つ組の下限]
+\[
+        \dpn e=(c-a-b)^2-4r^2,\qquad c\ge a+b+2r>4a .
+\]
+等号 $c=a+b+2r$ が成り立つことと $e=0$ は同値である。
+\end{lemma}
+\begin{proof}
+二根の積は
+\[
+ (a+b+c+2abc)^2-4(ab+1)(ac+1)(bc+1)
+ =a^2+b^2+c^2-2ab-2bc-2ca-4 .
+\]
+これをまとめ直すと第一式になる。左辺が非負なので $|c-a-b|\ge2r$。一方 $c>b$ より $c-a-b>-a$、かつ $r>a$。従って負の側は取れない。$b>a,\ r>a$ から最後の狭義不等式と等号条件が従う。
+\end{proof}
+$b\ge3$ も従う。実際 $b=2$ なら $a=1$ しかなく $ab+1=3$ は平方数ではない。従って $c\ge1+3+4=8$ である。
+\begin{definition}[オイラー三つ組]
+$c=a+b+2r$ の場合をオイラー三つ組という。このとき
+\[
+                 s=a+r,\qquad t=b+r,\qquad cr-st=1 .
+\]
+\end{definition}
+最初の二式は $ac+1=(a+r)^2,\ bc+1=(b+r)^2$ から従う。最後は $(a+b+2r)r-(a+r)(b+r)=r^2-ab$ である。
+\begin{prop}[小さい根は最大値より小さい]
+$0\le e<c$。$e>0$ なら $\{a,b,e\}$ も三つ組である。
+\end{prop}
+\begin{proof}
+$c-a-b\ge2r$ より $cr>st$。また $st>c\sqrt{ab}$ であるから
+\[
+         0<cr-st<c(r-\sqrt{ab})=\frac{c}{r+\sqrt{ab}}<c .
+\]
+$ce+1<c^2$ より $e<c$。$e$ が $a$ や $b$ と等しければ、正整数 $u$ で $u^2+1$ が平方数になり矛盾する。正のとき三辺の条件は最初の命題で確かめられる。
+\end{proof}
+\section{なぜ元に戻せるか}\label{symmetric}
+$w$ を未知数として
+\[
+                     (a+b-c-w)^2=4(ab+1)(cw+1)
+\]
+を解く。左辺から右辺を引くと
+\[
+ w^2-2(a+b+c+2abc)w+(c-a-b)^2-4r^2 .
+\]
+根の和と積から、この二根は $d_\pm$ である。さらに四文字を対称に書けば
+\[
+              \sum_i u_i^2-2\sum_{i<j}u_i u_j-4\prod_i u_i-4,
+                        \qquad u=(a,b,c,w).
+\]
+従って文字を入れ替えても同じ方程式である。
+\begin{corollary}[降下の逆]
+$e>0$ のとき
+\[
+                     c=\dpn(a,b,e)>4abe+a+b+e .
+\]
+$e=0$ のときも平方根の式に零を入れると $c=\dpn(a,b,0)=a+b+2r$。
+\end{corollary}
+\begin{proof}
+対称性により $c$ は $\{a,b,e\}$ の正則な二根の一方である。$c$ は $a,b,e$ の全てより大きいため小さい根ではあり得ない。三つの平方根の積は
+$\sqrt{(ab+1)(ae+1)(be+1)}>abe$ なので不等式も従う。零のときは直接代入する。
+\end{proof}
+\notice{逆向きの根の選択}{$e$ は必ずしも $b$ より大きくない。$\{1,8,120\}$ なら $e=3$ なので順序を整えて $\{1,3,8\}$ にする。対称式で書いたことにより、整列した後も逆の計算を使える。}
+\section{何回で止まるか}\label{chains}
+$e>0$ の間、最大値を小さい根に替え、整列し直す。最大値が真に減少する正整数列なので無限に続かない。停止時の三つ組は $e=0$ のオイラー三つ組である。原典でいう三つ組の次数は、そこに至るまでに正の小さい根に取り替えた回数である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](p)at(0,0){$\{1,3,8\}$\\次数 $0$};
+\node[blk](q)at(4.48,0){$\{1,3,120\}$\\次数 $1$};
+\node[blk](r)at(9.31,0){$\{1,3,1680\}$\\次数 $2$};
+\draw[go](p.north)to[bend left=33]node[above]{$d_+$}(q.north);
+\draw[go](q.north)to[bend left=33]node[above]{$d_+$}(r.north);
+\draw[go,coral](r.south)to[bend left=33]node[below]{$d_-$}(q.south);
+\draw[go,coral](q.south)to[bend left=33]node[below]{$d_-$}(p.south);
+\end{tikzpicture}
+\captionof{figure}{二数 $1,3$ を固定できる場合。左端でもう一度小さい根を求めると零となるので、正の三つ組としてはそこで止まる。}
+\end{panel}
+\begin{example}[二根の和からの漸化式]
+$a,b$ を固定できる間、三番目の数を $c_j$ とし、前後の二つを小さい根と大きい根に取る。根の和より
+\[
+            c_{j+1}=(4ab+2)c_j+2(a+b)-c_{j-1}.
+\]
+$a=1,\ b=3$、$c_0=0,\ c_1=8$ なら $c_2=14\cdot8+8=120$、$c_3=14\cdot120+8-8=1680$、$c_4=14\cdot1680+8-120=23408$。これは三つ組を動かす列である。次章では三つ組を固定し、未知の第四数を探す別の列を使う。
+\end{example}
+\exercises
+\begin{exercise}[後ろの三辺]
+$\{1,3,120\}$ に $\dpn$ を加えたときの三つの新しい平方根を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(r,s,t)=(2,11,19)$。従って $(x,y,z)=(22+19,38+33,240+209)=(41,71,449)$。$d=41^2-1=1680$。
+\end{proof}
+\begin{exercise}[積の恒等式]
+$\{1,3,120\}$ で $\dpn\dmn$ を二通りで計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$1680\cdot8=13440$。また $(120-1-3)^2-4\cdot2^2=13456-16=13440$。
+\end{proof}
+\begin{exercise}[三つ組を無限に作る]
+$a\ge1,\ b=a+2$ としてオイラー三つ組を作れ。
+\end{exercise}
+\begin{proof}[解答]
+$ab+1=(a+1)^2$ より $r=a+1$。$c=a+b+2r=4a+4$ と置くと、他の平方根は $2a+1,2a+3$。$c>b$ である。
+\end{proof}
+\begin{exercise}[対称式の役割]
+同じ四数で $c,d$ を入れ替えたとき、二根の方程式を満たすことと $d$ が大きい根になることのうち、どちらが保たれるか。
+\end{exercise}
+\begin{proof}[解答]
+方程式は対称なので保たれる。新しい第四数はもとの $c$ で、三つ組にそれより大きいもとの $d$ がある。従って今度は小さい根を取ったことになる。
+\end{proof}
+\chapter{ペル方程式の添字}\label{c2}
+\Cl{原典 補題2.2–2.4。先行研究 \Prev{He–Togbé [10] 補題2.5、3.2、5.1} の入力から始める。添字は指数そのものとは異なる。}
+\section{未知数を消去する}\label{pell}
+非正則な四つ組があると仮定する。$x^2=ad+1,\ y^2=bd+1,\ z^2=cd+1$ より
+\[
+                     cx^2-az^2=c-a,\qquad cy^2-bz^2=c-b .
+\]
+この二式の第二座標 $z$ が一致する必要がある。逆に正の整数解が一致すれば $d=(z^2-1)/c$ という有理数が得られるが、そのままでは整数性や $d>c$ は保証されない。以下では必要条件の方向だけを使う。
+
+まず $A<C,\ S^2=AC+1$ として $CX^2-AZ^2=C-A$ を扱う。$S+\sqrt{AC}$ のノルムは一である。これを $X\sqrt C+Z\sqrt A$ に掛けた結果は
+\[
+                 (SX+AZ)\sqrt C+(CX+SZ)\sqrt A .
+\]
+従って列ベクトルに作用する行列は
+\[
+       M=\vct{S&A\\ C&S},\qquad M^2=\vct{2AC+1&2AS\\2CS&2AC+1}.
+\]
+直接展開しても $C(SX+AZ)^2-A(CX+SZ)^2=CX^2-AZ^2$ と分かる。
+\begin{prop}[二段ずつ進む]
+初期値 $(X_0,Z_0)$ から $M^{2j}$ で得た第二座標を $Z_j$ と書けば
+\[
+              Z_{j+2}=(4AC+2)Z_{j+1}-Z_j,\qquad
+              Z_1=2CSX_0+(2AC+1)Z_0 .
+\]
+\end{prop}
+\begin{proof}
+$\det M^2=1,\ \tr M^2=4AC+2$。二次の特性方程式に $M^2$ を入れて $M^{2j}$ を掛け、第二成分を読めばよい。
+\end{proof}
+\section{二通りの出発点}\label{normalize}
+\[
+             \alpha=r+\sqrt{ab},\quad
+             \beta=s+\sqrt{ac},\quad
+             \gamma=t+\sqrt{bc}.
+\]
+$\beta$ は $(a,c)$、$\gamma$ は $(b,c)$ での単数である。次の主張は初期値の可能性を絞る先行結果である。
+\begin{lemma}[原典の正規化]
+非正則なら $b>4000,\ d>\dpn$ であり、ある共通の符号 $\lambda\in\{1,-1\}$ と非負整数 $m,n$ によって次のいずれかに書ける。
+\[
+\begin{array}{ll}
+\text{型 I}&
+ \begin{aligned}
+ x\sqrt c+z\sqrt a&=(\sqrt c+\lambda\sqrt a)\beta^{2m},\\
+ y\sqrt c+z\sqrt b&=(\sqrt c+\lambda\sqrt b)\gamma^{2n}.
+ \end{aligned}\\[6pt]
+\text{型 II}&
+ \begin{aligned}
+ x\sqrt c+z\sqrt a&=(r\sqrt c+\lambda t\sqrt a)\beta^{2m+1},\\
+ y\sqrt c+z\sqrt b&=(r\sqrt c+\lambda s\sqrt b)\gamma^{2n+1}.
+ \end{aligned}
+\end{array}
+\]
+型 II では $e=\dmn>0$。オイラー三つ組では型 I を取り、さらに正整数 $\ell$ があって $x\sqrt b+y\sqrt a=(\sqrt b+\sqrt a)\alpha^{2\ell}$ とできる。
+\end{lemma}
+ここで $\lambda$ を二式で勝手に別々には選べない。型 II の指数の余分な一乗を初期ベクトルに吸収してみよう。第一の式では
+\[
+ (r\sqrt c+\lambda t\sqrt a)\beta
+     =(rs+\lambda at)\sqrt c+(cr+\lambda st)\sqrt a .
+\]
+第二の式でも第二成分は $h=cr+\lambda st$ となる。$cr>st$ は前章で示した。第一成分は正で、例えば $(rs)^2-(at)^2=ab+ac+1-a^2>0$ である。もう一方も $ab+bc+1-b^2>0$ である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,...,6}{
+ \node[slate]at({1.58*\i},1.18){$\i$};
+ \fill[rulegray]({1.58*\i},0)circle(1.2pt);
+ \fill[rulegray]({1.58*\i},-1.2)circle(1.2pt);}
+\foreach \i in {0,1,2,3}{\node[blk]at({3.16*\i},0){$V_{\i}$};}
+\foreach \i in {0,1,2}{\node[alt]at({1.58+3.16*\i},-1.2){$V_{\i}$};}
+\foreach \i in {0,1,2}{\draw[go]({.52+3.16*\i},0)--({2.64+3.16*\i},0);}
+\foreach \i in {0,1}{\draw[go]({2.10+3.16*\i},-1.2)--({4.22+3.16*\i},-1.2);}
+\node[left]at(-.84,1.18){指数};
+\node[left]at(-.84,0){型 I};
+\node[left]at(-.84,-1.2){型 II};
+\end{tikzpicture}
+\captionof{figure}{$\beta$ の指数と $V$ の添字の対応。型 II の $V_0$ でも指数は一である。いずれも一つ進むたびに同じ二乗行列を使う。}
+\end{panel}
+\section{共通項の必要条件}\label{sequences}
+$a,c$ の側の第二成分を $V_j$、$b,c$ の側を $W_j$ とする。二つの漸化式は
+\[
+ V_{j+2}=(4ac+2)V_{j+1}-V_j,\qquad
+ W_{j+2}=(4bc+2)W_{j+1}-W_j.
+\]
+初期値は次の通りである。
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+型 & $V_0=W_0$ & $V_1$ & $W_1$\\
+\midrule
+I & $\lambda$ & $2cs+\lambda(2ac+1)$ & $2ct+\lambda(2bc+1)$\\
+II & $h$ & $(4ac+1)h+2cr$ & $(4bc+1)h+2cr$\\
+\bottomrule
+\end{tabular}
+\end{center}
+例えば型 II の $V_1$ は $2cs(rs+\lambda at)+(2ac+1)h$。$s^2=ac+1$ を使うと $s(rs+\lambda at)=ah+r$ だから表の値になる。必要な共通項は $V_m=W_n=z$ である。
+\begin{example}[正則な答えが現れる位置]
+$a=1,\ b=3,\ c=8$、型 I、$\lambda=-1$ とする。係数は $34,98$ だから
+\[
+\begin{array}{c|rrrr}
+ j&0&1&2&3\\\hline
+ V_j&-1&31&1055&35839\\
+ W_j&-1&31&3039&297791
+\end{array}
+\]
+$j=1$ の共通項から $d=(31^2-1)/8=120$ を得る。これは正則な答えで、非正則な答えを探すときは検査対象から外す既知の一致である。
+\end{example}
+\section{同じ添字を比べる}\label{compare}
+\begin{lemma}[非正則な場合には $m>n\ge1$]
+二列はともに狭義に増加する。$W_1\ge V_1$、$j\ge2$ では $W_j>V_j$ となる。
+\end{lemma}
+\begin{proof}
+型 I で $s\ge a+1$ より $V_1\ge2c-1$。同様に $W_1\ge2c-1$。また
+\[
+                 W_1-V_1=2c(b-a)\left(\frac{c}{s+t}+\lambda\right).
+\]
+$c=a+b+2r$ なら $s+t=c$。$\sqrt{Ac+1}/c=\sqrt{A/c+1/c^2}$ は $c$ について狭義減少するから、それ以降は $s+t\le c$ である。型 II では表から $W_1>V_1>h$。以下は各漸化式で係数が二より大きいことから正の項の増加が続く。
+
+差 $D_j=W_j-V_j$ には
+\[
+ D_{j+1}-D_j=(D_j-D_{j-1})+4bcD_j+4c(b-a)V_j
+\]
+が成り立つ。$D_0=0,\ D_1\ge0$ より $D_j>0$ が $j\ge2$ で従う。型 I の $j=0$ は $z>1$ を与えない。型 II で一方の添字が零なら共通の初期値から両方零であり、$z=cr+\lambda st$ は前章の二根に対応する。$m=n=1$ が可能なのは型 I の $\lambda=-1$、オイラー三つ組の場合だけで、そのとき $z=2cr-1=cr+st$ は大きい根に対応する。従って非正則なら $m>n\ge1$ である。
+\end{proof}
+\section{指数を比べる}\label{expbound}
+共通の初期値を $v=V_0=W_0$ とする。$A=a,b$ の各々について
+\[
+              F_A(u)=v\cosh u+\sqrt{v^2+c/A-1}\sinh u
+\]
+と置く。最初の方程式から $cX_0^2=Av^2+c-A$ なので、第二項の係数は $\sqrt{c/A}\,X_0$ となる。単数とその逆数の和と差を取ると
+\[
+                 z=F_a(2m\log\beta)=F_b(2n\log\gamma).
+\]
+$F_A$ は $u\ge0$ で増加する。$v<0$ の場合も第二項の係数は $|v|$ より大きいからである。$a<b$ より $u>0$ で $F_a(u)>F_b(u)$。従って
+\[
+                         m\log\beta<n\log\gamma .
+\]
+$\gamma<2c<\beta^2$ から $m<2n$、従って $n\ge2$。また $\gamma/\beta<\sqrt{b/a}$ は $\sqrt{c+1/b}<\sqrt{c+1/a}$ から分かる。$\Delta=m-n$ とすれば
+\[
+              (4ac)^\Delta<\beta^{2\Delta}
+                   <(\gamma/\beta)^{2n}<(b/a)^n .
+\]
+\begin{corollary}[添字差の平方の評価]
+$4a(m^2-n^2)<(b-a)n^2$。
+\end{corollary}
+\begin{proof}
+$b>4000$ から $\log(4ac)>8$。$q=\log(b/a)>0$ とすれば $m/n<1+q/8$。従って
+\[
+      m^2/n^2-1<q/4+q^2/64<(e^q-1)/4
+\]
+である。最後は $e^q>1+q+q^2/2$ から従う。
+\end{proof}
+\section{添字から第四数の下限へ}\label{grow}
+型 II で一乗を吸収した後も $X_0\ge1,\ V_0\ge-1$ である。$u=2m\log\beta$ とすれば
+\[
+        x=X_0\cosh u+V_0\sqrt{a/c}\sinh u
+          >\cosh u-\tfrac12\sinh u>\tfrac14 e^u
+\]
+を得る。$c>4a$ を使った。$x\ge2$ なので $x^2-1>x^2/2$。$\beta^2>4ac$ と合わせて
+\[
+                 \boxed{\displaystyle d>\frac{(4ac)^{2m}}{32a}.}
+\]
+第7章ではこの式を高さから得た上界と直接ぶつける。型 II でも指数を $2m+1$ に戻す必要がない。
+\clearpage
+\exercises
+\begin{exercise}[行列を二乗する]
+$(A,C)=(1,8)$ のとき $M^2$ とそのトレースを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$S=3$ だから $M^2=\vct{17&6\\48&17}$。トレースは $34$ である。$(1,-1)$ に施すと $(11,31)$ を得る。
+\end{proof}
+\begin{exercise}[型 II の初期値]
+$\{1,3,120\}$ の型 II で $\lambda=-1$ とする。$h,V_1,W_1$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$h=240-209=31$。$V_1=481\cdot31+480=15391$、$W_1=1441\cdot31+480=45151$。初期値は $d=8$ に当たる。
+\end{proof}
+\begin{exercise}[取り得る添字]
+$n=3$ なら不等式 $n<m<2n$ から $m$ は何か。対応する型 II の指数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$m=4,5$。$\beta$ の指数は $9,11$、$\gamma$ はいずれも $7$ である。
+\end{proof}
+\begin{exercise}[指数関数の係数]
+$\cosh u-\tfrac12\sinh u$ を指数関数で書き、下界に使った係数を確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$e^u/4+3e^{-u}/4$。第二項は正である。第一項を二乗して十六で割る因子が生じ、さらに $x^2-1>x^2/2$ を使って分母が三十二になる。
+\end{proof}
+\chapter{小さい二数を探す}\label{c3}
+\Cl{原典 命題2.5、式(13)–(15)、補題3.1、§5.1。ここから第4章の終わりまで、非正則解で $m\le99$ と仮定して矛盾を導く。}
+\section{一つの添字で第三数を制限する}\label{degree}
+先行研究 \Prev{[10] 命題5.3、6.2、補題7.3、命題7.5} の下界を原典の命題2.5は次のように用いる。$\kappa=(\sqrt{17}-1)/2>39/25$ とする。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+三つ組の次数と型 & 先行研究の不等式 & $m\le99$ の帰結\\
+\midrule
+零、$c\ge10^7$ & $m^5>c\log c/32$ & $c<2\cdot10^{10}$\\
+一 & $m>c^{1/8}$ & $c<10^{16}$\\
+二以上、型 I & $m>\kappa c^{1/12}$ & $c<5\cdot10^{21}$\\
+二以上、型 II & $m>c^{1/16}/\sqrt3$ & $c<10^{36}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+一行目では $\log c>16$ なので $c<2\cdot99^5=19019800998$。二行目以降は順に $99^8,\ (25\cdot99/39)^{12},\ 3^8\cdot99^{16}$ と比較する。小さいオイラー三つ組を含めて、共通の上限として $c<10^{36}$ を取れる。ここには $d$ の上限を一度も使っていない。
+
+このまま全ての $c$ を一ずつ試すには多すぎる。必要なのは三つ組を生成するための小さい二数である。$ab<10^4$ なら既に二数がある。そうでないときは、三つ組の形に応じて二つの方法を用いる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$m\le99,\quad c<10^{36}$};
+\node[blk](b)at(-3.1,-1.64){$ab<10^4$};
+\node[blk](c)at(3.1,-1.64){$ab\ge10^4$};
+\node[blk,text width=25mm](d)at(-3.1,-3.54){$(a,b)$\\を使う};
+\node[alt,text width=36mm](e)at(.67,-3.54){非オイラー\\$(a,e)$ か $(a,f)$};
+\node[alt,text width=36mm](f)at(5.1,-3.54){オイラー\\実数から整数へ};
+\draw[go](a)--(b);\draw[go](a)--(c);
+\draw[go](b)--(d);\draw[go](c)--(e);\draw[go](c)--(f);
+\end{tikzpicture}
+\captionof{figure}{右端のみ次章の方法を用いる。三つ組を作る数の積に制約がなくても、降下して得られる二数の積なら小さくなる。}
+\end{panel}
+\section{二段の漸化式を合同式にする}\label{congruence}
+第2章の $Z_j$ の初期値を $Z_0=v$、対応する第一成分を $X$ とする。
+\begin{lemma}[原典の式(15)]
+\[
+                Z_j\equiv v+2Cj(SX+Ajv)\pmod{2C^2}.
+\]
+\end{lemma}
+\begin{proof}
+$j=0,1$ で成立する。漸化式は
+\[
+              Z_{j+2}-2Z_{j+1}+Z_j=4ACZ_{j+1}
+\]
+の形になる。$Z_{j+1}\equiv v\bmod C$ なら右辺は $4ACv\bmod 2C^2$。候補の二次式の二階差分も $4ACv$ だから帰納法が使える。
+\end{proof}
+$J=bn^2-am^2,\ \Delta=m-n$ とする。型 I で $V_m=W_n$ とすれば
+\[
+          2cm(s+am\lambda)\equiv2cn(t+bn\lambda)
+                                                     \pmod{2c^2}.
+\]
+法も含めて $2c$ で割り、$\lambda^2=1$ を使う。得られる条件は
+\[
+                       c\mid J+\lambda(tn-sm).
+\]
+\subsection{型 II での変形}
+$h=cr+\lambda st$、初期の第一成分はそれぞれ $rs+\lambda at,\ rt+\lambda bs$。従って
+\[
+  s(rs+\lambda at)\equiv r+\lambda ast,\qquad
+  t(rt+\lambda bs)\equiv r+\lambda bst\pmod c .
+\]
+補題を使って差を取ると
+\[
+            r\Delta+\lambda st\{am(m+1)-bn(n+1)\}\equiv0\pmod c .
+\]
+両辺に $2\lambda st$ を掛け、$(st)^2\equiv1$ と $2rst\equiv a+b-e$ を使う。全体の符号を替えて
+\[
+ \begin{aligned}
+             c&\mid H,\\
+             H&=2J+2(bn-am)+\lambda(e-a-b)\Delta .
+ \end{aligned}
+\]
+この $e$ の係数が、型 II で二段目まで降りる可能性を生む。
+\section{非オイラーの場合の一段目}\label{firstdrop}
+ここでは $ab\ge10^4,\ e>0$ とする。第1章により $c>4abe$。第2章末の系から
+\[
+ \begin{aligned}
+        J&=(b-a)n^2-a(m^2-n^2)>\tfrac34(b-a)n^2,\\
+        0&<m^2-n^2<J/(3a),\qquad 2a\Delta<\tfrac14(b-a)n .
+ \end{aligned}
+\]
+最後の式には $m+n>2n$ を使う。
+\begin{prop}[型 I では $0<ae<10^4$]
+\end{prop}
+\begin{proof}
+仮に $J+\lambda(tn-sm)=0$ なら、$J$ は $(sm)^2-(tn)^2$ を割る。ところが
+\[
+                (sm)^2-(tn)^2=m^2-n^2-cJ
+\]
+だから $J$ は正の $m^2-n^2<J$ を割ることになり矛盾する。
+
+もし $c\ge4bn^2$ なら、$0<J<bn^2\le c/4$。さらに $am^2<bn^2$ と $a,b\ge1$ から
+\[
+                 \max(s^2m^2,t^2n^2)\le(c+1)bn^2\le(c+1)c/4 .
+\]
+よって $sm,tn<3c/4$。いずれも正なので差の絶対値も $3c/4$ より小さい。従って
+\[
+                      0<|J+\lambda(tn-sm)|<c
+\]
+となり、合同式に反する。結局 $4abe<c<4bn^2$ なので $ae<n^2<10^4$。
+\end{proof}
+\section{型 II で二段目が必要になる場合}\label{seconddrop}
+$K=2(J+bn-am)$ とする。$bn-am=(b-a)n-a\Delta>0$。かつ $\Delta<n$ と $n\ge2$ から
+\[
+ (a+b)\Delta<\tfrac54(b-a)n<J.
+\]
+これより
+\[
+       2(a+b)\Delta<K,\qquad
+       K+(a+b)\Delta=2J+(b-a)(m+n)<2b(n^2+m)<2bm^2 .
+\]
+$H$ が零であるかによって分ける。
+\paragraph{$H\ne0$ の場合}
+$H$ は $c$ の非零倍だから
+\[
+                   4abe<c\le|H|<2bm^2+e\Delta .
+\]
+$\Delta<100<2ab$ より $2abe<2bm^2$、すなわち $ae<m^2<10^4$。
+\paragraph{$H=0$ の場合}
+ここでは $|e-a-b|=K/\Delta>2(a+b)$。$e>0$ だから $e>3(a+b)$ となり、$\lambda=-1$。特に $e>b$ で、$f=\dmn(a,b,e)$ は正である。もし零なら $e=a+b+2r<3(a+b)$ だからである。そこで一段前と同じ逆公式を使うと
+\[
+               4abf<e,\qquad e\Delta=K+(a+b)\Delta<2bm^2 .
+\]
+$\Delta\ge1$ だから $af<m^2/2<10^4$ である。
+\begin{corollary}[原典の補題3.1]
+$ab\ge10^4$ の非オイラー三つ組では、$m\le99$ の下で $p=e$ または $p=f$ を選び、
+\[
+                   0<ap<10^4,\qquad b>\max(a,p)
+\]
+とできる。$p=f$ を使う場合には $e>b$ である。
+\end{corollary}
+実際、$ap<10^4\le ab$ が $p<b$ を与える。$p$ はここでは正整数の記号であり、素数を要求していない。
+\section{小さい二数からの列挙}\label{smallpairs}
+$(u,v)$ を $u<v,\ uv<10^4,\ uv+1=r_0^2$ となる正整数の組とする。$2\le r_0\le100$ を回し、$r_0^2-1$ を割る $u<r_0$ を全て取ればよい。$v=(r_0^2-1)/u$ とし、$u<v$ を確かめる。この列挙で $879$ 組が得られる。
+\begin{lemma}[固定した二数に付け加える方法]
+$w>v$ で三つ組をなす全ての $w$ は、$0\le w_0<v$ で $uw_0+1,vw_0+1$ が平方数となるものから
+\[
+                          w_{j+1}=\dpn(u,v,w_j)
+\]
+を繰り返せば現れる。
+\end{lemma}
+\begin{proof}
+$w>v$ の間、$\dmn(u,v,w)$ で置き換える。非負で真に減り、$v$ に等しくはなれない。従っていずれ $v$ より小さくなる。二数への平方条件は各段で保たれる。逆は前章の逆公式である。
+\end{proof}
+最初の値は $uw_0+1=i^2$ として $1\le i<r_0$ の範囲で得られる。$u=1,\ v=3$ なら $w_0=0$ だけで、第1章の列が戻ってくる。全ての枝で増加するので $10^{36}$ に達したらその枝を止める。
+\subsection{何回戻すか}
+各 $w>v$ で $(u,v,w)$ を記録する。これが小さい $ab$ の場合である。さらに $(a,p)=(u,v)$ または $(v,u)$ として $aw\ge10^4$ なら
+\[
+                 u_1=\dpn(a,w,p),\qquad u_2=\dpn(a,w,u_1)
+\]
+を作り、$u_i<10^{36}$ の範囲で $(a,w,u_i)$ を記録する。$w=b$ としたとき、$p=e$ なら $c=u_1$、$p=f$ なら $e=u_1,\ c=u_2$ になるからである。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$a,p$ と $w=b$\\$ap<10^4\le ab$};
+\node[alt](b)at(4.23,0){$u_1=d_+(a,b,p)$};
+\node[blk](c)at(8.6,0){$u_2=d_+(a,b,u_1)$};
+\draw[go](a)--(b);\draw[go](b)--(c);
+\node[slate]at(4.23,-1.17){$p=e$ なら $c$};
+\node[slate]at(8.6,-1.17){$p=f$ なら $c$};
+\end{tikzpicture}
+\captionof{figure}{整列前の $a,p$ の両方の順序を試す。小さい方が必ず $a$ であるという仮定は使えない。}
+\end{panel}
+\exercises
+\begin{exercise}[法を小さくする]
+$V_j$ について $a=1,\ c=8,\ \lambda=-1$ の型 I で $j=2$ の合同式を確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+右辺は $-1+2\cdot8\cdot2(3-2)=31$。$V_2=1055$ との差は $1024=8\cdot128$。法 $2c^2=128$ で一致する。
+\end{proof}
+\begin{exercise}[小さい組の列挙]
+$r_0=5$ から得られる $(u,v)$ を全て求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$24$ の五未満の正の約数は $1,2,3,4$。従って $(1,24),(2,12),(3,8),(4,6)$ である。
+\end{proof}
+\begin{exercise}[零以外の種]
+$(u,v)=(3,8)$ で $w_0=1$ が種になることを示し、次に出る値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$3+1=4,\ 8+1=9$ は平方数で、$\dpn(3,8,1)=120$ である。
+\end{proof}
+\begin{exercise}[等号を先に区別する理由]
+型 II で $c\mid H$ だけから $c\le|H|$ とできない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$H=0$ は全ての $c$ の倍数である。ここでは上限を得る代わりに、零という等式から $e$ が大きいことを示し、もう一段降下した。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{有限計算を証明にする}\label{c4}
+\Cl{原典 §§4–5、式(16)–(18)。オイラー三つ組で $ab\ge10^4$ の枝を扱った後、全枝を同じ漸化式で検査する。計算結果はこの版の手順を別に実装して照合した。}
+\section{三つの単数から大きさを消す}\label{euler}
+この章の前半では $c=a+b+2r$ とする。第2章の $\ell$ を用いる。原典補題2.3で得られる追加の制約は
+\[
+          n<m<\ell<2n,\qquad
+          \ell\log\alpha<m\log\beta,\qquad
+          m>(\ell-m)\sqrt{b/a}\log\alpha .
+\]
+最後の式で比の向きに注意する。一つ前の式から
+\[
+ (\ell-m)\log\alpha<m(\log\beta-\log\alpha)
+                   =m\int_r^{r+a}\frac{\dd u}{\sqrt{u^2-1}}
+                   <m\sqrt{a/b}.
+\]
+ここで $s=r+a$ と $\sqrt{r^2-1}=\sqrt{ab}$ を使った。最初の二つの制約は、共通の $x$ を表す二つの式を第2章の $z$ と同様に比較した結果である。
+\subsection{残る添字}
+\[
+    R_0=\sqrt{ab},\quad v=\sqrt{a/b},\quad L_0=\log(2R_0),\qquad
+    h=\ell-m,\quad k=\ell-n .
+\]
+前章の型 II の初期値とは区別して、この章では $h$ を添字差とする。$R_0\ge100$ なので $\log\alpha>\log200>5$。従って
+\[
+  \boxed{\quad 6\le m<100,\quad 1\le h<m/5,\quad
+              (m+h)/2<n<m,\quad \lambda=\pm1 .\quad}
+\]
+これを満たす組の数は
+\[
+             2\sum_{m=6}^{99}\ \sum_{h=1}^{\floor{(m-1)/5}}
+                     \left(m-1-\floor{(m+h)/2}\right)
+                   =54848 .
+\]
+この段階では実際に平方条件を満たすかはまだ分からない。
+\section{二つの単調関数}\label{logarithms}
+$j=m,n$ に対して $w>0$ 上の関数
+\[
+            F_j(w)=(j-1)\log(1+w)+\tfrac12\log(1+(1+\lambda)w)
+\]
+を定める。原典の補題4.1は、$E_0=(\ell+2)/(4R_0^2)$ として
+\[
+              |hL_0-F_m(v)|<E_0,\qquad
+              |kL_0-F_n(1/v)|<E_0
+\]
+を与える。どのように対数が現れるかを確かめる。
+\subsection{$x$ を二通りに表す}
+$u=a$ のとき $j=m,\ X=x$、$u=b$ のとき $j=n,\ X=y$ とする。$w=u/R_0,\ D_u=\sqrt{uc},\ \eta=u/D_u,\ \beta_u=r+u+D_u$ と置く。正規化の式で共役を加えれば
+\[
+ \begin{aligned}
+ 2X&=(1+w)\alpha^{2\ell}
+                        \left(1+\frac{1-w}{1+w}\alpha^{-4\ell}\right)\\
+   &=(1+\lambda\eta)\beta_u^{2j}
+                        \left(1+\frac{1-\lambda\eta}{1+\lambda\eta}
+                                      \beta_u^{-4j}\right).
+ \end{aligned}
+\]
+ここで $\alpha\simeq2R_0,\ \beta_u\simeq2R_0(1+w)$ である。実際 $r-R_0=1/(r+R_0)$、$D_u^2-(R_0+u)^2=2u(r-R_0)$。$\eta$ の主項を $\eta_0=w/(1+w)$ に取ると、対数を二で割った後の $w$ の項は
+\[
+               j\log(1+w)+\tfrac12\log\frac{1+\lambda\eta_0}{1+w}
+                         = F_j(w)
+\]
+となる。誤差を無視して整数を決めることはできない。以下で使うのは上記補題の明示的な $E_0$ である。
+\begin{prop}[大きさを消去した一点]
+方程式 $kF_m(\rho)=hF_n(1/\rho)$ は $0<\rho<1$ にただ一つの解を持つ。
+\end{prop}
+\begin{proof}
+左辺は狭義増加、右辺は狭義減少。左端で差は負の無限大に近づく。$1$ では $k>h$、$F_m(1)>F_n(1)>0$ なので差は正になる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=8.65cm,y=.67cm]
+\draw[ax](0,0)--(1.13,0)node[right]{$w$};
+\draw[ax](0,0)--(0,6.88);
+\draw[tealbook,very thick,domain=.001:1,samples=62]plot(\x,{(15*ln(1+\x)+.5*ln(1+2*\x))/2});
+\draw[coral,very thick,domain=.059:1,samples=72]plot(\x,{(13*ln(1+1/\x)+.5*ln(1+2/\x))/6});
+\draw[slate,dashed](.42031,0)node[below]{$\rho$}--(.42031,2.784)--(0,2.784);
+\fill[ink](.42031,2.784)circle(2.1pt);
+\node[tealbook]at(.79,5.73){$F_m(w)/h$};
+\node[coral]at(.8,.95){$F_n(1/w)/k$};
+\node[below]at(1,0){$1$};
+\end{tikzpicture}
+\captionof{figure}{$(m,n,h,\lambda)=(16,14,1,1)$ の例。縦は両関数をそれぞれ二で割って描いた。交点の横座標は約 $0.42031$。}
+\end{panel}
+\section{最近接整数を二回取る}\label{rounding}
+$L_*=F_m(\rho)/h,\ R_*=\tfrac12e^{L_*}$ と置く。交点の高さ $L_*$ は $F_m(v)/h$ と $F_n(1/v)/k$ の間にある。$k>h$ より
+\[
+                 |L_*-L_0|<E_0/h\le25.5/R_0^2 .
+\]
+最後は $(\ell+2)/h=(m+2)/h+1\le102$ から従う。そこで
+\[
+             |R_*-R_0|<\frac{25.5}{R_0}e^{25.5/R_0^2}<\frac{26}{R_0}.
+\]
+$r-R_0<1/(2R_0)$ より $|r-R_*|<27/R_0<1/2$。一方で
+\[
+   |F_m(v)-F_m(\rho)|<2E_0,\qquad F_m'(w)\ge(m-1)/2\quad(0<w<1)
+\]
+だから
+\[
+        |v-\rho|<\frac{\ell+2}{(m-1)R_0^2}\le\frac2{R_0^2}.
+\]
+$R_0v=a$ を用いて $|a-r\rho|<3/R_0<1/2$ を得る。$\near$ を最近接整数として、原典の命題4.2の結論は
+\[
+           r=\near(R_*),\qquad a=\near(r\rho),\qquad
+           b=(r^2-1)/a,\qquad c=a+b+2r .
+\]
+\begin{example}[一組の復元]
+図の例で $R_*\simeq130.98050$、$131\rho\simeq55.06081$。従って $r=131,\ a=55$ で、$b=17160/55=312,\ c=629$。残りの二つの平方根は $186$ と $443$ になる。これは候補であり、この添字で実際に $V_m=W_n$ となるわけではない。
+\end{example}
+\section{丸めを整数だけで検査する}\label{certificate}
+浮動小数点の表示で $0.5$ から十分離れて見えても、全件を保証するには根を含む区間が必要である。$\epsilon=(1+\lambda)/2$、$Q=2^{144}$ とする。方程式の両辺の差を二倍して指数を取ると、その符号を検査する式は
+\[
+  (1+X)^{2(\ell-1)(m-n)}(1+2X)^{\epsilon k}
+               -X^{-h(2n-2+\epsilon)}(2+X)^{\epsilon h}.
+\]
+例えば $\log(1+1/X)=\log(1+X)-\log X$ を展開すると、この $X$ の負の指数が現れる。二つの分数 $p_0/Q,\ p_1/Q$ で厳密に負と正ならその間に根がある。
+\subsection{外側へ丸める}
+非負の $x/Q,\ y/Q$ の積を分母 $Q$ の区間で挟む。下端と上端の分子は
+\[
+                 \floor{xy/Q},\qquad \ceil{xy/Q}.
+\]
+逆数では $x>0$ に対し $Q^2/x$ を切り下げ、切り上げる。非負の範囲なら積は両変数について単調なので、二乗を繰り返しても下限と上限が保たれる。引き算だけは引く側の上下を交換する。
+\subsection{第一の丸め}
+$T(X)=(1+X)^{2m-2}(1+2X)^\epsilon$ とすると $T(\rho)=(2R_*)^{2h}$。$L\le T(p_0/Q)$、$T(p_1/Q)\le U$ を上の区間計算で得たとする。
+\[
+                 (2r-1)^{2h}\le L,\qquad U<(2r+1)^{2h}
+\]
+を検査すればよい。下端の等号を許せるのは $p_0/Q<\rho$ が厳密で $T$ が増加するからである。$r<101$ は $ab\ge10^4$ と両立しないので除く。
+\subsection{第二の丸め}
+次に
+\[
+                (2a-1)Q<2rp_0<2rp_1<(2a+1)Q
+\]
+を検査する。最後に $0<a<r,\ a\mid r^2-1$ を要求する。ここまで来れば $b,c$ は整数として求まる。根を提案するところには実数の近似を使えても、採用するところでは整数だけを使える。
+\section{集合にまとめて検査する}\label{enumeration}
+本巻の追試では二分法とニュートン法で端点の候補を用意し、直前の整数の不等式と外側への丸めによって全件を検査した。$54848$ 通りから $r\ge101$ が $10613$ 通り、$a$ の条件も通るものが $354$ 通り。重複を除くと $303$ 組である。前章の三枝との合計は次の通りである。
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+作り方 & 異なる三つ組の数\\
+\midrule
+小さい二数を直接補う & $14638$\\
+大きい根を一度使う & $25058$\\
+大きい根を二度使う & $9979$\\
+オイラー三つ組の復元 & $303$\\
+\midrule
+和集合 & $49978$\\
+\bottomrule
+\end{tabular}
+\end{center}
+ここからは $P=2^{61}-1$ を法とする。全三つ組について型 I の二符号、非オイラー三つ組については型 II の二符号も使う。共通項の検査手順を示す。
+\begin{enumerate}
+ \item $V_0,V_1,W_0,W_1$ を第2章の表から求め、空集合 $S$ を作る。
+ \item $j=1,\ldots,149$ の各段で、$V_j\bmod P$ が $S$ に入っていないことを確認する。
+ \item 確認してから $W_j\bmod P$ を $S$ に加え、二列をそれぞれ漸化式で一つ進める。
+\end{enumerate}
+\begin{panel}
+\begin{tikzpicture}[x=1.03cm,y=.72cm]
+\foreach \i in {1,...,6}{
+ \node[above,slate]at(\i,0){$\i$};
+ \node[left,slate]at(.45,-\i){$\i$};
+ \foreach \j in {1,...,6}{
+  \ifnum\i>\j
+   \fill[tealbook](\i,-\j)circle(2.4pt);
+  \else\ifnum\i=\j
+   \draw[coral](\i,-\j)circle(2.5pt);
+  \else\fill[rulegray](\i,-\j)circle(1pt);\fi\fi}}
+\node[above]at(3.5,.78){$m$};
+\node[left]at(-.24,-3.5){$n$};
+\node[blk]at(9.12,-2.1){$V_m$ の検査時には\\$W_1,\ldots,W_{m-1}$};
+\node[alt]at(9.12,-4.47){対角線の\\一致は許す};
+\end{tikzpicture}
+\captionof{figure}{青点が比較すべき組。$W_j$ を先に追加すると、$m=n$ の正則な一致まで拾ってしまう。}
+\end{panel}
+各段の開始時に $S$ は $W_1,\ldots,W_{j-1}$ の剰余全体である。従って $1\le n<m\le149$ の全範囲を漏れなく調べられる。型 I の $99956$ 件、型 II の $97592$ 件で一致は一つもなかった。これは原典補題5.1の集計と一致する。整数で等しければどの法でも等しいので、一つの法で異なれば十分である。
+\begin{theorem}[原典の命題2.1]
+非正則なら第2章の正規化で $m\ge100$ である。
+\end{theorem}
+\begin{proof}
+$m\le99$ なら上の和集合に入る。$1\le n<m\le99$ の共通項が必要だが、剰余の検査結果に反する。
+\end{proof}
+\notice{検査範囲と論証範囲}{候補の作成に $m\le99$ を使ったため、検査を $149$ まで行っても一般に $m\ge150$ とは結論できない。追試は有限計算部分の確認であり、候補が尽きる理由には先行研究の評価も使っている。}
+\exercises
+\begin{exercise}[交点の位置]
+$\rho$ の式で $k>h$ が保証される理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$k-h=(\ell-n)-(\ell-m)=m-n>0$。$F_m(1)>F_n(1)$ と組み合わせると右端で左辺が大きい。
+\end{proof}
+\begin{exercise}[小さな区間演算]
+$Q=16$ として $7/16$ と $11/16$ の積を外側に丸めよ。
+\end{exercise}
+\begin{proof}[解答]
+$77/16$ の床と天井は四と五。従って $4/16\le77/256\le5/16$。
+\end{proof}
+\begin{exercise}[候補からの平方根]
+$(55,312,629)$ で $s=186$、$t=443$ を、$629$ を直接掛けずに求めよ。
+\end{exercise}
+\begin{proof}[解答]
+オイラー三つ組なので $s=a+r=55+131$、$t=b+r=312+131$。$r=131$ は $55\cdot312+1=17161$ から得られる。
+\end{proof}
+\begin{exercise}[一件の検査で扱う対の数]
+上限が $149$ のとき、集合を使った検査一件は何対の比較をまとめたものか。
+\end{exercise}
+\begin{proof}[解答]
+$\sum_{j=1}^{149}(j-1)=149\cdot148/2=11026$ 対。比較対象が集合になっても、同じ剰余を持つ添字を区別する必要はない。
+\end{proof}
+\chapter{三つの平方と局所的な近さ}\label{c5}
+\Cl{原典 第6節。ここからは上界を作る。$0<a<b<c<d$ と $x^2=ad+1,\ y^2=bd+1,\ z^2=cd+1$ だけで始める。$ab+1,ac+1,bc+1$ の平方性はこの段階で必要ない。}
+\section{ペル曲線の逆数座標}\label{conic}
+$cy^2-bz^2=c-b$ の左辺は
+\[
+                      (y\sqrt c+z\sqrt b)(y\sqrt c-z\sqrt b)
+\]
+と分解できる。二つの因子の積が定数なので比を取る。
+\[
+               U=\frac{y\sqrt c+z\sqrt b}{y\sqrt c-z\sqrt b}
+                     =\frac{(y\sqrt c+z\sqrt b)^2}{c-b}>1.
+\]
+$z$ の符号を替えれば $U^{-1}$ になる。$U+U^{-1}$ と $U-U^{-1}$ はそれぞれ $z^2$ と $yz$ を表す。以下
+\[
+                      B=bc,\qquad D=a(c-b),\qquad G=bc(b-a)(c-a)
+\]
+と略記すると
+\[
+  U+U^{-1}=2+\frac{4b(cd+1)}{c-b},\qquad
+  U-U^{-1}=\frac{4ayz\sqrt B}{D}.
+\]
+最初の式を $d$ について解くと
+\[
+                    d=\frac{c-b}{4bc}\frac{(U-1)^2}{U}-\frac1c.
+\]
+$U=1$ で $d=-1/c$、$U=-1$ で $d=-1/b$ である。正整数の範囲の外にあるこれらの値は、二つの平方が消える位置を教えてくれる。
+\section{三番目の平方が消える二点}\label{target}
+$x^2=ad+1$ が消えるのは $d=-1/a$ である。上の式でこの値に対応する二点を求めたい。
+\[
+         L=\sqrt{c(b-a)},\qquad N=\sqrt{b(c-a)},\qquad V=\frac{L-N}{L+N}.
+\]
+$N^2-L^2=D>0$ だから $-1<V<0$。直接計算すると
+\[
+             V+V^{-1}=2-\frac{4b(c-a)}D,\qquad
+             V-V^{-1}=\frac{4\sqrt G}D .
+\]
+$U+U^{-1}$ で $d=-1/a$ とすると第一式に一致する。$V$ と $V^{-1}$ が求める二点である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.95cm]
+\draw[ax](-5.25,0)--(5.65,0)node[right]{$U$};
+\foreach \x/\v in {-4.5/V^{-1},-2.7/-1,-1.1/V,0/0,1.2/U^{-1},2.55/1,4.76/U}{
+ \fill[tealbook](\x,0)circle(2pt)node[below]{$\v$};}
+\draw[coral,thick,<->](-4.5,.13)to[bend left=45]node[above]{$d=-1/a$}(-1.1,.13);
+\draw[tealbook,thick,<->](1.2,.13)to[bend left=45]node[above]{$d>0$}(4.76,.13);
+\end{tikzpicture}
+\captionof{figure}{実軸上の順序だけを示す。逆数で移り合う二点は同じ $d$ の上にある。$U=0$ はここでは使わない。}
+\end{panel}
+\begin{prop}[第三の平方の分解]
+$q=U/V,\ q'=UV$ とすると
+\[
+              (q-1)(q'-1)=\frac{4B}D\,Ux^2,\qquad qq'=U^2 .
+\]
+\end{prop}
+\begin{proof}
+トレースの差を二通りで書く。
+\[
+ \begin{aligned}
+  (U+U^{-1})-(V+V^{-1})
+       &=\frac{(U-V)(U-V^{-1})}{U}\\
+       &=\frac{4b}{D}\{a(cd+1)+(c-a)\}
+         =\frac{4B}D x^2 .
+ \end{aligned}
+\]
+分子は $(q-1)(q'-1)$ なので主張を得る。積 $qq'$ は定義による。
+\end{proof}
+\begin{example}[表紙の数値]
+$(B,D,G)=(24,5,336)$ である。$U$ は約 $2308.40$、$V$ は約 $-0.067879$。従って $q$ は約 $-34007.62$、$q'$ は約 $-156.69$ となる。この例には大きさの仮定を置かず、代数的な恒等式だけを確かめている。
+\end{example}
+\section{どれだけ大きい座標か}\label{height}
+ここから原典命題6.1を背理法で読むため
+\[
+                         d\ge(100ac)^{150}
+\]
+と仮定する。数体 $E$ の場所 $v$ の重みを $n_v=[E_v:\Q_v]/[E:\Q]$ とし、$v\mid p$ では $|p|_v=p^{-1}$、無限の場所では通常の絶対値を使う。記号 $\Q_v$ は下にある場所での完備化を表す。
+\begin{definition}[絶対対数高さ]
+\[
+                    h(\xi)=\sum_v n_v\log\max(1,|\xi|_v).
+\]
+体を拡大しても高さは同じである。$\xi\ne0$ について積公式 $\sum_vn_v\log|\xi|_v=0$ から $h(\xi^{-1})=h(\xi)$。また $h(\xi^j)=|j|h(\xi)$ である。
+\end{definition}
+\begin{lemma}[原典の補題6.2]
+$H=h(q)$ とすると
+\[
+                      \tfrac12\log(4bd)<H<2\log d .
+\]
+$q$ の共役は全て負で、その絶対値は $ad$ より大きいか $(ad)^{-1}$ より小さい。
+\end{lemma}
+\begin{proof}
+$y>\sqrt{bd},\ z>\sqrt{cd}$ から、また $L,N<\sqrt{bc}$ から
+\[
+             U>\frac{4bcd}{c-b}>4bd,\qquad
+             |V|^{-1}=\frac{(L+N)^2}{D}<\frac{4B}{D}.
+\]
+ゆえに $U|V|>ad$。共役は $q,q',q^{-1},(q')^{-1}$ の中にある。$\Q(U,V)$ が四次なら $q,q'$ はともに現れ、高さの無限部分だけで $4H\ge\log|qq'|=2\log U$。二次以下なら $2H\ge\log|q|>\log U$ である。
+
+有限の場所で $|\xi|_v>1$ なら $|\xi+\xi^{-1}|_v=|\xi|_v$。$U,V$ について先に書いた二つのトレースは分母が $D$ の約数なので、それぞれの高さの有限部分は $\log D$ 以下である。無限部分で $y^2<2bd,\ z^2<2cd$ とすると $U<8abcd/D$。従って
+\[
+          H\le h(U)+h(V)<\log(32abcdB)<2\log d .
+\]
+最後には $32abcB\le32ac^4<d$ を使った。これは背理法の大きさの仮定から十分に従う。
+\end{proof}
+\section{十二乗根の役割}\label{twelfth}
+$\omega^{12}=q,\ (\omega')^{12}=q'$ と置く。$\mu_{12}$ は一の十二乗根の集合である。数体を
+\[
+        E=\Q(\mu_{12},\sqrt B,\sqrt G,\omega,\omega'),\qquad
+        F=\Q(\sqrt3),\qquad k=[E:F]
+\]
+とする。$E$ は $q$ の全ての共役の十二乗根を含み、$\Q$ 上の総虚ガロア拡大である。$F\subset\Q(\mu_{12})$ で、二つの平方根を付けた段階で次数は高々 $4\cdot2\cdot2=16$。$\omega$ で高々十二倍、$(\omega\omega')^6=\pm U$ より最後は高々六倍となる。従って
+\[
+                    [E:\Q]\le1152,\qquad 2\le k\le576.
+\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \j in {0,...,11}{
+ \draw[thin,rulegray](0,0)--({30*\j}:2);
+ \fill[tealbook]({30*\j}:2)circle(2.15pt);}
+\draw[slate](0,0)circle(2);
+\fill[coral](30:2)circle(3.3pt)node[above right]{$\epsilon_v$};
+\node[blk](a)at(5.45,.91){高さは $H/12$\\$\omega^{12}=q$};
+\node[alt](b)at(5.45,-.89){目標は十二個\\$\omega^{12}-1=\prod_\epsilon(\omega-\epsilon)$};
+\draw[go](a)--(b);
+\end{tikzpicture}
+\captionof{figure}{根の集合を複素平面に描いた。有限の場所でどの根が近いかはその場所での絶対値に従い、図のユークリッド距離では測らない。}
+\end{panel}
+$j$ 乗根を取れば高さは $1/j$ 倍になる。ここでは $j=12$、目標が $1$ から十二個へ増える。そのうち最も近いものだけを場所ごとに選んでも、総量をほぼ保てることを次に示す。
+\section{有限の場所での接触}\label{contact}
+有限の場所で $\nu_v(\xi)=-\log|\xi|_v$ とし、$\nu_v(0)=+\infty$。$\xi=\omega,\omega'$ に対し
+\[
+        C_v(\xi)=\max_{\epsilon\in\mu_{12}}
+                  \{\nu_v(\xi-\epsilon)-\min(0,\nu_v(\xi))\}.
+\]
+$|\xi|_v\ne1$ なら全ての項が零であり、単数の場合にだけ目標への接触を測る。$C_v=C_v(\omega),\ C=\sum_{v\nmid\infty}n_v C_v$ と置く。
+\begin{prop}[良い素数、原典の補題6.3]
+$p\nmid6D,\ v\mid p$ とし、$u=v_p(B),\ i=v_p(x),\ j=v_p(yz)$ とする。二つの接触を $\log p$ で割ったものの順不同の組は
+\[
+       \left\{\tfrac u2+i-(i-j)_+,\quad
+                   \tfrac u2+i+(i-j)_+\right\},
+           \qquad z_+=\max(z,0)
+\]
+である。さらに $p\nmid G$ なら $0,2i$ となる。
+\end{prop}
+\begin{proof}
+二つのトレースは整なので $U,V$ は単数である。$p\nmid12$ なので一の十二乗根は剰余体で相異なる。従って積の付値が正なら寄与する根は一つで、二つの接触の規格化した値は $q-1,q'-1$ の位数 $t_1,t_2$ になる。分解式より $t_1+t_2=u+2i$。一方
+\[
+           q'(q-1)+(q'-1)=U^2-1=4aUyz\sqrt B/D
+\]
+の位数は $u/2+j$。二つの位数が異なれば小さい方が和の位数に等しい。$j\ge i$ なら異なることはできず、$j<i$ なら同じことはできない。二場合をまとめると求める式になる。$p\nmid G$ なら $u=0$ で $q'-q=4U\sqrt G/D$ が単数となるから小さい方が零である。
+\end{proof}
+\begin{example}[十一で見る]
+表紙の例で $11\nmid6DG$、$x=11$ なので $i=1$。接触の組は $0,2$ である。一方だけが二次で一に近づく。どちらかを調べる前に、まず順不同の組として分かる。
+\end{example}
+\section{十二個の目標から一つを選ぶ損失}\label{total}
+\begin{prop}[原典の補題6.4]
+各 $v$ で最大を達成する根 $\epsilon_v$ を一つ取ると
+\[
+       H-\log12\le C\le H+\log2,\qquad
+       \sum_{\epsilon_v=\epsilon}n_v C_v\le H/12+\log2 .
+\]
+最後の和は有限の場所のうち、指定した $\epsilon$ が選ばれたものだけを走る。
+\end{prop}
+\begin{proof}
+最大を取る前に十二個を全て足せば、各場所で
+$\log\max(1,|q|_v)-\log|q-1|_v$ となる。積公式により総和は $H$ の有限部分に無限の各場所の $\log(1+|q|_v)$ の加重和を加えたもの。共役が負であることを使った。この値は $H$ 以上 $H+\log2$ 以下である。
+
+最大以外を捨てる損失を見る。単数の場合、強三角不等式と最大性より
+$\nu_v(\omega-\epsilon)\le\nu_v(\epsilon_v-\epsilon)$ が $\epsilon\ne\epsilon_v$ で成り立つ。十一個の差の積は $X^{12}-1$ を微分して $\epsilon_v$ を入れた $12\epsilon_v^{11}$ である。従って全体の損失は $\log12$ 以下。最後の不等式は一つの根に固定し、全ての有限の場所に和を広げて積公式と $|\omega-\epsilon|_v\le2\max(1,|\omega|_v)$ を無限の場所で使えば得られる。
+\end{proof}
+\exercises
+\begin{exercise}[逆数の変換]
+$U\mapsto U^{-1}$ で $d$ が変わらないことを確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$(U-1)^2/U=U+U^{-1}-2$ は逆数への交換に不変である。
+\end{proof}
+\begin{exercise}[有理数の高さ]
+互いに素な正整数 $u,v$ で $h(-u/v)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+有限部分は分母から $\log v$、無限部分は $\log\max(1,u/v)$。和は $\log\max(u,v)$ である。
+\end{proof}
+\begin{exercise}[順不同の組]
+$u=2,\ i=3,\ j=1$ の値を補題の式に形式的に入れて検算せよ。
+\end{exercise}
+\begin{proof}[解答]
+平均は四、そこから二ずつ離れて二と六。和は八で $u+2i$ に等しい。これは式の数値の確認で、こうした整数解の存在を主張していない。
+\end{proof}
+\begin{exercise}[重なる可能性のある素数]
+異なる十二乗根が剰余体で一致し得る有理素数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$X^{12}-1$ とその導関数が共通根を持つ必要がある。零はもとの根でないので標数が二または三の場合に限られる。
+\end{proof}
+\chapter{二つの比較を使う}\label{c6}
+\Cl{原典 §§7.1–7.5、式(25)–(31)。この章では原典の補題7.1と7.2を仮定する。引用元は \Wref{[12] の補題2.7と定理3.5} である。添字の証明で使った符号 $\lambda$ は、ここからは原典第7節に合わせて行ベクトルの記号となる。}
+\section{十二個の方向を二次体上に作る}\label{directions}
+前章では $C$ がほぼ $H$、$\omega$ の高さが $H/12$ であった。異なる目標への近さを一つの高さに対して同時に比較したい。$\zeta=e^{\pi i/6}$ とし、
+\[
+               P_0=\vct{1&\zeta\\1&\zeta^{-1}},\qquad
+               L(t)=(t,1)P_0,\qquad
+               \alpha_j=(1+\zeta)^{-j}L(\zeta^j)
+\]
+とする。$0\le j\le12$ で考え、最後の方向を最初と同じにする。
+\begin{lemma}[隣り合う二行が整基底になる]
+$\alpha_j$ は $F=\Q(\sqrt3)$ 上の整数の行で、$0\le j<12$ のとき $(\alpha_j,\alpha_{j+1})$ を行に持つ行列は $\GL_2(\OO_F)$ に属する。
+\end{lemma}
+\begin{proof}
+$\ol{L(\zeta^j)}=\zeta^{-j}L(\zeta^j)$ であり、$\ol{1+\zeta}=\zeta^{-1}(1+\zeta)$ だから $\alpha_j$ は共役不変である。$\Q(\zeta)$ の実部分は $F$。さらに $\Phi_{12}(X)=X^4-X^2+1$ が $\pm1$ で一になるので $1\pm\zeta$ は単数である。従って各成分は整で、
+\[
+       \det\vct{\alpha_j\\\alpha_{j+1}}
+          =(1+\zeta)^{-2j-1}\zeta^j(1-\zeta)\det P_0
+\]
+は $\det P_0=-i$ より単数である。
+\end{proof}
+$C_v$ を実現する目標 $\zeta^j$ に対し $\alpha_v=\alpha_j,\ \beta_v=\alpha_{j+1}$ を取る。$\lambda$ を $L(\omega)$ の非零倍とし $\lambda=r_v(\alpha_v+s_v\beta_v)$ と書く。二つの行列式の比を取れば
+\[
+              s_v=-\frac{\det(\lambda,\alpha_v)}
+                               {\det(\lambda,\beta_v)} .
+\]
+符号は分子の二行の順序による。分子と分母は単数と共通因子を除けば $\omega-\zeta^j,\ \omega-\zeta^{j+1}$。一番近い目標とその隣の差は単数だから、$C_v>0$ のとき隣での接触は零。$C_v=0$ なら両方とも零である。従って $\nu_v(s_v)=C_v$ を得る。
+\section{接触の一次係数}\label{firstorder}
+局所比較には $s_v$ の値と一次の係数の両方が必要である。その区別を、$\xi^2=0$ という形式的な環でまず見る。
+\[
+       (s+\xi b)(u+\xi v)=su+\xi(bu+sv),\qquad
+                     \vct{s&0\\b&s}\vct{u\\v}=\vct{su\\bu+sv}.
+\]
+$s$ の大きさだけを知っても左下の成分は制御できない。
+\subsection{原典の補題7.1で使う部分}
+$K$ を $F$ の $v$ の下での完備化とする。原典は分岐 Witt 環 $A_K$ と評価 $\theta_K$、その核の生成元 $\xi_K$ を使う。$A_K[1/p]/(\xi_K^2)$ で代数的な数の標準的な持ち上げと、整合する $p$ 冪根を選んだ代表元の差を
+\[
+                (s_v)_{\mathrm{can}}-[s_v^\flat]=\xi_K b_v
+\]
+と書く。比較に入れるのは $\nu_v(\theta_K b_v)$ の下限 $D'_v$ である。一次係数には負の付値も許さなければならない。
+\subsection{大きい体で測って戻す}
+$J=K(\zeta,\sqrt B,\sqrt G,\omega)$、$e_v=e(J/\Q_p)$、$m_v=e(J/K)$ と置く。この定義には $\omega'$ が入っていない。$[J:K]$ は $2^3\cdot12=96$ の約数である。原典 p.17 は $s_v$ を含む $J$ で先に差を $\xi_J$ で割る。その評価の付値は
+\[
+                       \max\{0,C_v-(\log p)/e_v\}
+\]
+以上である。$K$ に戻す際、$\xi_K$ が $\eta\xi_J$ に移り、$\nu_v(\theta_J\eta)$ が相対差積 $\mathfrak D_{J/K}$ の付値となる。従ってここからその分を引く。
+\[
+     \frac{\nu_v(\mathfrak D_{J/K})}{\log p}
+          \le v_p(m_v)+\frac{m_v-1}{e_v}
+          \le \kappa_p-\frac1{e_v},\qquad
+                  \kappa_p=1+v_p(96).
+\]
+最初の不等式は原典のアイゼンシュタイン多項式の導関数の評価による。$t=C_v/\log p$ とすれば、以上から
+\[
+                D'_v=\left(\max\{t,1/e_v\}-\kappa_p\right)\log p
+\]
+が下限として使える。この式は重みを零に取る場所でも必要である。
+\section{スペクトル高さ不等式を読む}\label{inequality}
+$I=[\iota_0,\iota_1]$ に対し $R=1/\iota_0-1/\iota_1,\ \cost=\log(\iota_1/\iota_0)$。各有限の場所の重み $w_v\ge0$ から
+\[
+ \Psi_v=\int_I\min\{2w_v,\,2C_v/u,\,w_v+D'_v/u\}\frac{\dd u}u
+                                  -\cost w_v
+\]
+を作る。$W=\sum n_v w_v$ とし、$F^2$ の直線 $\ell$ ごとにその方向に割り当てた重みを集計する。必要な安定性は
+\[
+                  \rho=\frac W2-\max_{\ell}
+                   \sum_{F\alpha_v=\ell}n_v w_v>R/2 .
+\]
+この章で場所だけが添字の和は、断らない限り有限の場所を走る。
+\subsection{無限の場所の記号}
+$e_E=[E:\Q]$、$\lambda$ は整な行、$\mathcal T$ は $\tau\in\Gal(E/F)$ に対し $\tau(\lambda)$ を重複込みで並べた行列とする。複素埋め込み $\sigma$ ごとに
+\[
+        \Xi_\sigma=I_2+e^{-4\cost/e_E}\sigma(\mathcal T)^*\sigma(\mathcal T).
+\]
+星は共役転置である。全埋め込みでの算術平均を $\op{avg}_\sigma$ と書いて
+\[
+ \begin{aligned}
+ J_0&=\tfrac12\op{avg}_\sigma\log\det\Xi_\sigma,\\
+ S_v&=\tfrac12 J_0+
+            \op{avg}_\sigma\log\norm{\sigma(\alpha_v)\Xi_\sigma^{-1/2}}_2,\qquad
+ \delta_v^0=\min_i\nu_v(\lambda_i).
+ \end{aligned}
+\]
+\begin{theorem}[原典の補題7.2から、基礎体が $F$ の場合]
+整基底、局所係数、有限台、安定性、行列の階数二、原典式(25)の $\Theta$ の条件の下で
+\[
+ \sum_v n_v(\Psi_v+2R\delta_v^0-2w_v S_v)
+ \le R\left(J_0+\cost+4\cost/e_E+\log12+4\Theta\right).
+\]
+\end{theorem}
+ここでは $[F:\Q]=2$、$|\operatorname{disc}F|=12$ を代入した。次の区間では $\Theta=-9/10$ と取れる。原典式(25)の右辺は約 $-0.97725$ である。
+\section{三本の直線の最小値}\label{gain}
+$w_v=C_v$ とする場所は $t\ge2\kappa_p$ の場所に限る。ここでは $D'_v\ge C_v/2$。$\cost=\int_I\dd u/u$ を使って
+\[
+       \frac{\Psi_v-w_v\log2}{C_v}
+              \ge\int_I\min\{u,2-u,1/2\}\frac{\dd u}{u^2}-\log2.
+\]
+\begin{panel}
+\begin{tikzpicture}[x=4.96cm,y=3.82cm]
+\draw[ax](0,0)--(2.17,0)node[right]{$u$};
+\draw[ax](0,0)--(0,.87);
+\fill[mist](.20833,0)--(.20833,.20833)--(.5,.5)--(1.5,.5)--(1.8,.2)--(1.8,0)--cycle;
+\foreach \x/\y/\v in {.20833/.20833/{5/24},.5/.5/{1/2},1.5/.5/{3/2},1.8/.2/{9/5}}{
+ \draw[dashed,slate](\x,0)node[below]{$\v$}--(\x,\y);}
+\draw[tealbook,very thick](0,0)--(.5,.5)--(1.5,.5)--(2,0);
+\node[tealbook]at(1,.68){$g(u)=\min\{u,1/2,2-u\}$};
+\node[left]at(0,.5){$\tfrac12$};
+\end{tikzpicture}
+\captionof{figure}{色を付けた区間が積分範囲である。実際の積分では高さ $g(u)$ に $1/u^2$ を掛ける。}
+\end{panel}
+左端を $l<1/2$、右端を $3/2<r'<2$ とする。三つに分けて積分すると
+\[
+ \begin{aligned}
+  &\int_l^{1/2}\frac{\dd u}u+
+     \int_{1/2}^{3/2}\frac{\dd u}{2u^2}
+      +\int_{3/2}^{r'}\frac{2-u}{u^2}\dd u-\log2\\
+  &\hspace{23mm}=2-\frac2{r'}+\log\frac3{8lr'}.
+ \end{aligned}
+\]
+$l=5/24,\ r'=9/5$ とすれば積は $3/8$ で対数が消える。よって
+\[
+    R=\frac{191}{45},\quad\cost=\log\frac{216}{25},\quad
+    Y=\frac89,\qquad \Psi_v-w_v\log2\ge Y C_v.
+\]
+このとき $Y/R-2/12=49/1146>0$。高さの側の $2h(\omega)=H/6$ を超える余裕が生まれた。
+\section{重みを掛けない場所も調べる}\label{losses}
+$t<2\kappa_p$ なら $w_v=0$ とする。しかし $\Psi_v=R\min(0,D'_v)$ は負になり得る。そこで
+\[
+     \frac{YC_v-\Psi_v}{\log p}
+       =Yt+R(\kappa_p-\max(t,1/e_v))_+\le R\kappa_p
+\]
+を使う。$t\le\kappa_p$ なら $Y<R$、それより大きければ $2Y<R$ である。原典 p.18 の場合分けは次の通りである。
+\begin{itemize}
+\item $p\nmid6DG$ では $e_v=1$ で、前章の接触は零か二以上。重みを掛けないなら $t=0$ で損失も零である。
+\item $p\mid G,\ p\nmid6D$ では $e_v\le2$。重みを掛けない場合の $t=0,1/2,1,3/2$ に対する上限はそれぞれ $R/2,(R+Y)/2,Y,3Y/2$。$R/2$ を超える二番目では $v_p(B)=1$ が必要である。
+\item $p>3,\ p\mid D$ には $R\log p$、二と三には合わせて $R(6\log2+2\log3)<27$ を使う。
+\end{itemize}
+最初の二例での分岐指数の評価は、単数の十二乗根の添加がここでは不分岐であり、残る二つの平方根から来る惰性群が巡回で指数二以下になることを使う。$p$ の上での $n_v$ の和は一である。従って
+\[
+       YC-\sum_v n_v(\Psi_v-w_v\log2)
+          \le R\log D+\tfrac R2\log G+\tfrac Y2\log B+27 .
+\]
+これが原典の式(30)である。
+\section{目標への偏りと無限の場所}\label{stability}
+正の接触で重みを落とすのは $6DG$ の上だけで、
+\[
+              C-W\le2\log(DG)+12\log2+4\log3<12\log c+13 .
+\]
+前章で一つの目標には $H/12+\log2$ までしか集まらないと分かった。十二方向は相異なるので
+\[
+         \rho\ge W/2-H/12-\log2>5H/12-6\log c-9>R/2 .
+\]
+最後に $H>\tfrac12\log(4bd)$ と $d\ge(100ac)^{150}$ を使う。$C_v$ が正なら $q-1$ の有限個の素因子に支えられ、例外を含めてもデータの台は有限である。
+\subsection{共役の組を並べる}
+$M=d^{1/12}$ として、分母を払う十分大きい整数 $N\ge M$ を取り
+\[
+                \lambda=N\frac{L(\omega)}{1+\omega}
+\]
+と置く。第一成分は $N$ である。原典 p.19 で行列を $P=\sigma(P_0)$ の逆で右から変換すると各行は $N(t,1)/(1+t)$ の形になる。$|t|>M$ または $|t|<1/M$ で、複素共役により $t$ と $1/\ol t$ が対になる。これらは異なるから階数は二である。
+\subsection{積分との接合}
+原典 p.19 の行列の評価から
+\[
+  2S_v\le\log2+18/M,\qquad
+  J_0-2\sum_v n_v\delta_v^0
+       \le H/6+\log(k/2)-4\cost/e_E+10/M .
+\]
+大きい $N$ による伸びは差を取ると打ち消される。前者に $w_v$ を掛けて足し、後者とともに補題7.2へ代入する。$4\cost/e_E$ の項が消え、原典式(31)は
+\[
+  \sum_v n_v(\Psi_v-w_v\log2)
+       \le R\left(H/6+\log(k/2)+\cost+\log12+4\Theta\right)
+                  +\frac{10R+18W}{M}.
+\]
+第7章では式(30)とこの式の共通の和を消去する。
+\clearpage
+\exercises
+\begin{exercise}[方向が実部分に属する理由]
+$L(\zeta^j)$ の二成分の共役を取って係数 $\zeta^{-j}$ を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+第一成分は $1+\zeta^j$、第二は $\zeta^{j+1}+\zeta^{-1}$。各々に $\zeta^{-j}$ を掛けると $1+\zeta^{-j},\ \zeta+\zeta^{-j-1}$ となる。
+\end{proof}
+\begin{exercise}[積分区間]
+$[5/24,9/5]$ の逆数の差と端点の比を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$24/5-5/9=191/45$。比は $(9/5)(24/5)=216/25$ である。
+\end{proof}
+\begin{exercise}[重み零での損失]
+$p\nmid6D,\ e_v=2,\ t=1/2$ なら $(YC_v-\Psi_v)/\log p$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$\kappa_p=1,\ D'_v=-(\log p)/2$ なので $Y/2+R/2$。$w_v=0$ を理由に $\Psi_v$ を捨ててはいけない。
+\end{proof}
+\begin{exercise}[係数の比較]
+$Y/R$ を既約分数で計算し、$1/6$ と比較せよ。
+\end{exercise}
+\begin{proof}[解答]
+$(8/9)(45/191)=40/191$。差は $(240-191)/1146=49/1146$ で正である。
+\end{proof}
+\chapter{同じ添字を両側から挟む}\label{c7}
+\Cl{原典 第7.6節と第8節。原典の式(30)、(31)から高さを消し、式(12)と同時に使う。最後の二度の丸めは整数の冪の比較でも確認できる。}
+\section{共通の和を消す}\label{elimination}
+第6章で得た和を $S=\sum_{v\nmid\infty}n_v(\Psi_v-w_v\log2)$ と書く。二つの評価は
+\[
+ \begin{aligned}
+ YC-S&\le R\log D+\tfrac R2\log G+\tfrac Y2\log B+27,\\
+ S&\le R\left(H/6+\log(k/2)+\cost+\log12+4\Theta\right)
+                    +(10R+18W)/M .
+ \end{aligned}
+\]
+辺々加えて $C\ge H-\log12$ を使うと、左に残る $H$ の係数が
+\[
+              Y-R/6=\frac89-\frac{191}{270}=\frac{49}{270}
+\]
+となる。この係数が正であるから高さの上限を得られる。
+\subsection{定数を一つずつ抑える}
+まず $Y\log12<3$。$k\le576,\ \Theta=-9/10$ なので
+\[
+  R\left(\log(k/2)+\cost+\log12+4\Theta\right)
+     \le \frac{191}{45}\left(\log\frac{288\cdot216\cdot12}{25}
+                                        -\frac{18}5\right)<29 .
+\]
+また $W\le C\le H+\log2<2\log d+\log2$。$L=\log d$ とすれば、仮定 $d\ge(100ac)^{150}$ から $L>690$ であり
+\[
+                  \frac{10R+18W}{M}
+                     <(56+36L)e^{-L/12}<1.
+\]
+最後の関数は $L\ge690$ で減少し、左端で既に一未満である。従って $D,G,B$ の対数以外の項は $27+3+29+1=60$ より小さい。
+\begin{panel}
+\begin{tikzpicture}[x=.115cm,y=1cm]
+\fill[mist](0,0)rectangle(60,1.0);
+\fill[tealbook!75](0,0)rectangle(27,1);
+\fill[coral!65](27,0)rectangle(30,1);
+\fill[tealbook!50](30,0)rectangle(59,1);
+\fill[coral](59,0)rectangle(60,1);
+\foreach \x/\v in {13.5/27,28.5/3,44.5/29,59.5/1}{
+ \draw[slate](\x,1)--(\x,1.3);\node[above]at(\x,1.3){$\v$};}
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](0,-.14)--(60,-.14)node[midway,below=6pt]{$60$};
+\node[blk]at(79,.45){全体に $540$ を掛け\\$32400$ になる};
+\end{tikzpicture}
+\captionof{figure}{左から有限の例外、目標選択の誤差、無限の場所での定数、$M$ で割る誤差に対応する上限である。}
+\end{panel}
+\section{対数から指数百五十へ}\label{exponent}
+前章までと同じく $B=bc,\ D=a(c-b),\ G=bc(b-a)(c-a)$。第5章の評価 $2H>\log(4bd)$ と $D<ac,\ G<(bc)^2$ によって
+\[
+        \frac{49}{540}\log(bd)
+                  < R\log(ac)+(R+Y/2)\log(bc)+60.
+\]
+$540R=2292,\ 540(R+Y/2)=2532$ なので
+\[
+               49\log(bd)<2292\log(ac)+2532\log(bc)+32400 .
+\]
+左の $49\log b$ は、$b<c$ を使う前に引く。すると
+\[
+ \begin{aligned}
+   49\log d&<2292\log a+2483\log b+4824\log c+32400\\
+            &<2292\log a+7307\log c+32400\\
+            &<7350\log(100ac).
+ \end{aligned}
+\]
+最後の差は $5058\log a+43\log c+7350\log100-32400$ で正である。$7350/49=150$ だから、これは仮定に矛盾する。
+\begin{theorem}[原典の命題6.1]
+補題7.1、7.2の比較を仮定すると、$0<a<b<c<d$ で $ad+1,bd+1,cd+1$ が全て平方数ならば
+\[
+                              d<(100ac)^{150}.
+\]
+\end{theorem}
+\notice{小さな係数の差}{先に $\log(bc)\le2\log c$ として、左側でも $49\log b$ を捨てると、$\log c$ の係数は $2292+5064=7356$ になる。これでは $7350$ を超えてしまう。引いてから比べる順序には意味がある。}
+\section{一度目の上界}\label{bootstrap}
+非正則な四つ組に戻る。第2章の成長率と直前の定理により
+\[
+                  \frac{(4ac)^{2m}}{32a}<d<(100ac)^{150}.
+\]
+第1章から $c\ge8$ なので $32a\le4ac$ である。$\log(100ac)=\log(4ac)+\log25$ に注意すると
+\[
+              (2m-1)\log(4ac)<150\log(4ac)+150\log25,
+\]
+すなわち
+\[
+              m<\frac{151}{2}+\frac{75\log25}{\log(4ac)} .
+\]
+$b>4000$ だったから $ac>4000$。従って
+\[
+          m<\frac{151}2+\frac{75\log25}{\log16000}
+                           \simeq100.43875<101 .
+\]
+$m$ は整数だから今の段階で $m\le100$。第4章から $m\ge100$ だったので、まだ $m=100$ が残っている。
+\section{百を除くための一手}\label{feedback}
+\begin{lemma}[原典の補題2.4の後半]
+非正則な四つ組で $m\le100$ なら $ac\ge10^4$。
+\end{lemma}
+\begin{proof}
+反対に $ac<10^4$ とする。$c>b>4000$ より $a\le2$。非オイラーなら第1章の $c>4abe$ で $e\ge1$ なので $ac>4a^2b>16000$ となる。従ってオイラー三つ組である。第4章の冒頭の添字差の評価は、$ab\ge10^4$ を使う前の段階でも成立する。$\ell-m\ge1$、$\alpha>2\sqrt{ab}$ だから
+\[
+             m>(\ell-m)\sqrt{b/a}\log\alpha
+                       >\sqrt{2000}\log(2\sqrt{4000})>200 .
+\]
+$m\le100$ と矛盾する。
+\end{proof}
+この補題を今得た $m\le100$ に使い、同じ分母を今度は $\log40000$ で下から抑える。
+\[
+             m<\frac{151}2+\frac{75\log25}{\log40000}
+                             \simeq98.28230<99 .
+\]
+ゆえに $m\le98$ である。二つの近似値を証明に使う必要はない。例えば最初の比較が $101$ 未満という主張は、正の $2\log16000$ を掛けて整理すると $25^{150}<16000^{51}$ に等しい。同様に二度目は $25^{150}<40000^{47}$。両方とも整数の反復二乗で検査できる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.97cm]
+\node[blk,text width=37mm](a)at(0,0){$ac>4000$\\先行研究の $b$ の下限};
+\node[blk,text width=37mm](b)at(5.54,0){$m\le100$\\一度目の対数比較};
+\node[alt,text width=37mm](c)at(5.54,-2.12){$ac\ge10000$\\小さい場合を排除};
+\node[alt,text width=37mm](d)at(0,-2.12){$m\le98$\\二度目の対数比較};
+\draw[go](a)--(b);\draw[go](b)--(c);\draw[go](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{初めの不等式から直接 $m\le98$ とすることはできない。一度出た添字の上限を使って $ac$ の下限を引き上げる。}
+\end{panel}
+\section{二つの議論の接点}\label{contradiction}
+\begin{theorem}[原典の定理1.2の結論]
+第6章で挙げた二つの比較を仮定する。正整数のディオファントス四つ組 $a<b<c<d$ は
+\[
+                   d=a+b+c+2abc+2\sqrt{(ab+1)(ac+1)(bc+1)}
+\]
+を満たす。
+\end{theorem}
+\begin{proof}
+反例に第2章の正規化を施す。第3、4章からその添字 $m$ は $100$ 以上。一方、第5、6章の比較と本章の二段の評価から同じ $m$ が $98$ 以下。従って反例はない。
+\end{proof}
+\subsection{仮定と検算を整理する}
+二つの正則根を作る恒等式は比較定理に依存しない。非正則解の正規化や次数別の下界には先行研究 [10] を使う。有限個の候補と漸化式の不一致は本巻でも計算した。高さに関する結論にはさらに [12] の二つの入力が必要である。これらを区別しておけば、仮に別の上界が得られたときにも、どこから先の議論を利用できるかが分かる。
+\exercises
+\begin{exercise}[定数の集計]
+$\log c$ の係数 $7307$ はどの三項から得られるか。
+\end{exercise}
+\begin{proof}[解答]
+$\log(ac)$ の $2292$、$\log(bc)$ の $2532$、移項した後で $\log b$ を $\log c$ に替えた $2532-49=2483$ の和である。
+\end{proof}
+\begin{exercise}[分母の取り方]
+$d<(100ac)^{150}$ と $c\ge8$ から $2m-1$ が現れる理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$(4ac)^{2m}/(32a)\ge(4ac)^{2m-1}$ である。分母を大きくして下限を弱め、底をそろえて対数を取る。
+\end{proof}
+\begin{exercise}[二度目の比較]
+$151/2+75\log25/\log40000<99$ と $25^{150}<40000^{47}$ の同値を示せ。
+\end{exercise}
+\begin{proof}[解答]
+両辺から $151/2$ を引けば右辺は $47/2$。正の $2\log40000$ を掛けて指数を取ればよい。操作は全て可逆である。
+\end{proof}
+\begin{exercise}[別の上界を試す]
+同じ条件で $d<(100ac)^A$ が使えたとする。$m$ の上限を $A$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$(2m-1)\log(4ac)<A(\log(4ac)+\log25)$ なので
+\[
+                     m<\frac{A+1}{2}+\frac{A\log25}{2\log(4ac)}.
+\]
+$A$ が減ると第一の項も補正項も小さくなる。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{三つ組とペル方程式}
+\begin{indexsheet}
+\indexrow{chains}{degree}{降下して止まるまでの回数}{6 §2.4}
+\indexrow{descent}{descent}{最大値を小さい根で置き換える}{3 §2.1}
+\indexrow{six}{Diophantine quadruple}{四数の六つの辺が平方を作る}{1 §1}
+\indexrow{six}{Diophantine triple}{三数の三つの辺が平方を作る}{1 §1}
+\indexrow{descent}{Euler triple}{小さい根が零の三つ組}{1 §1}
+\indexrow{grow}{growth}{単数の冪から第四数を抑える}{20 §8}
+\indexrow{expbound}{indices}{二列で異なる添字を比較する}{4 §2.3}
+\indexrow{normalize}{initial values}{共通の第二成分を選ぶ}{4 (8)}
+\indexrow{regularity}{irregular}{大きい正則根と異なる場合}{1 §1}
+\indexrow{pell}{matrix}{単数を掛ける行列}{4 §2.3}
+\indexrow{normalize}{normalization}{指数から添字を取り出す}{3 §2.2}
+\indexrow{pell}{Pell equations}{第四数を消して得る二次式}{2 (3)}
+\indexrow{sequences}{recurrence}{二段ずつ進む漸化式}{4 (8)}
+\indexrow{construct}{regular roots}{三辺の平方根から作る二根}{1 (1)}
+\indexrow{symmetric}{symmetric}{四文字の入れ替えに対する対称性}{3 §2.1}
+\end{indexsheet}
+\clearpage
+\section*{降下と有限計算}
+\begin{indexsheet}
+\indexrow{certificate}{certificates}{根の区間と丸めを保証する}{10 L5.1}
+\indexrow{congruence}{congruences}{二階差分で証明する合同式}{6 §2.5}
+\indexrow{certificate}{dyadic endpoints}{分母が二の冪である端点}{10 §5.2}
+\indexrow{euler}{Euler triples}{三つの単数を同時に用いる}{8 §4}
+\indexrow{enumeration}{finite reduction}{候補を尽くすための手順}{9 §5}
+\indexrow{logarithms}{increasing function}{拡大率の対数の主要な項}{8 L4.1}
+\indexrow{enumeration}{integer arithmetic}{剰余の一致を整数で検査する}{11 L5.1}
+\indexrow{smallpairs}{inverse formula}{降下の向きを反転させる式}{9 §5.1}
+\indexrow{rounding}{nearest integer}{誤差を半分未満に抑える}{9 P4.2}
+\indexrow{certificate}{Newton iteration}{根の候補を近似する}{10 §5.2}
+\indexrow{firstdrop}{non-Euler triples}{一段目の降下で得られる二数}{7 §3}
+\indexrow{enumeration}{residues}{先に現れた剰余を集合にする}{10 L5.1}
+\indexrow{euler}{signed index choice}{共通符号を含む添字の組}{9 P4.2}
+\indexrow{smallpairs}{small pairs}{積が一万未満の二数}{9 §5.1}
+\indexrow{seconddrop}{type II}{小さい根が合同式に現れる型}{7 §3}
+\end{indexsheet}
+\clearpage
+\section*{局所比較と高さ}
+\begin{indexsheet}
+\indexrow{stability}{archimedean estimates}{共役を組にして行列を抑える}{18 §7.5}
+\indexrow{firstorder}{different}{一次係数の評価で引く分}{17 §7.4}
+\indexrow{directions}{directions}{二次体上の十二方向}{16 §7.2}
+\indexrow{firstorder}{first-order coefficient}{値に加えて比較する係数}{15 L7.2}
+\indexrow{inequality}{flag basis}{二方向を並べた局所の整基底}{15 L7.2}
+\indexrow{height}{height}{全ての場所で大きさを測る}{12 §6.2}
+\indexrow{contact}{local contact}{一の根への近さの最大値}{13 §6.3}
+\indexrow{firstorder}{local comparison}{一次の情報を小さい体に戻す}{14 L7.1}
+\indexrow{elimination}{lower bound}{局所寄与の和の下限を使う}{20 §7.6}
+\indexrow{total}{product formula}{目標別の上限を大域的に求める}{13 L6.4}
+\indexrow{conic}{reciprocal coordinate}{符号を替えると逆数に移る座標}{11 §6.1}
+\indexrow{twelfth}{roots of unity}{一の十二乗根へ接触を分ける}{13 §6.3}
+\indexrow{inequality}{spectral height inequality}{局所寄与と高さの比較}{15 L7.2}
+\indexrow{stability}{stability}{一方向に過度に集中させない}{18 §7.4}
+\indexrow{bootstrap}{upper bound}{二度の代入で添字を抑える}{20 P8.1}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Bo He, \orig{\textit{The regularity of Diophantine quadruples via arithmetic tensor geometry}}（arXiv 2612.31374v1）。
+
+\paragraph{平方条件から入る}
+原典 pp.1–3 で式(1)、(2)、(3)を書き、$r,s,t$ と $x,y,z$ を別の色で区別する。p.3 の補題2.2でどの平方根が初期値に入るかを確認する。型 II で指数の一乗を吸収すると p.4 の表現になる。
+\paragraph{引用元の添字を照合する}
+\Prev{He–Togbé, \textit{There are only finitely many irregular Diophantine quadruples}（arXiv 2610.18912v1）} の pp.4–5 と p.7 で正規化を確認する。pp.8、9、11、13 が、原典 p.6 の命題2.5の四行にそれぞれ対応する。
+\paragraph{有限計算をたどる}
+原典 pp.7–11 の順で、オイラー三つ組以外を小さい二数に戻し、オイラー三つ組の残りを最近接整数から求める。p.10 の集計表では符号付きの添字の数と三つ組の数が別に数えられている。検査の順は $V_j$ の比較が先、$W_j$ の追加が後である。
+\paragraph{比較の仮定を点検する}
+\Wref{原典 [12] の補題2.7と定理3.5} を原典 pp.14–15 と見比べる。pp.16–19 では二方向の整基底、一次係数、重み零の場所、安定性、共役の行列の順に照合する。p.20 の式(32)で高さから添字に戻る。
+\notice{読後の問い}{大きさの上界の証明が、最初の三辺の平方性を必要としないことはどこで分かるだろうか。逆に添字を作るときには、この三辺の情報をどこで取り戻しているだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
