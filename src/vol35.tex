@@ -1,0 +1,1508 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第35巻　算術テンソル幾何と数体上の強いBSD公式　v01},pdfsubject={アーベル多様体の先頭係数とその符号},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第35巻\quad 算術テンソル幾何と数体上の強いBSD公式}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Rref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{#1}}
+\newcommand{\Tref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf}{#1}}
+\newcommand{\Yref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}{#1}}
+\newcommand{\artref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{#1}}
+\newcommand{\sacref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{#1}}
+\newcommand{\sacbref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf}{#1}}
+\newcommand{\saccref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf}{#1}}
+\newcommand{\strongref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf}{#1}}
+\newcommand{\sacdref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\Sha}{\text{Ш}}
+\newcommand{\QB}{\mathcal B}
+\newcommand{\UK}{\mathcal U}
+\newcommand{\et}{\text{ét}}
+\newcommand{\GM}{\mathbb G_m}
+\newcommand{\Fq}{\F_q}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\gK}{G_K}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\Fz}{F_0}
+\newcommand{\Fo}{F_1}
+\newcommand{\Jz}{J_0}
+\newcommand{\Jo}{J_1}
+\newcommand{\Jt}{J_2}
+\newcommand{\trF}{\operatorname{tr}}
+\newcommand{\chicy}{\chi_{\rm cyc}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Lstar}{L^*}
+\newcommand{\bmu}{\boldsymbol\mu}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,35};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第35巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){数体上の強いBSD公式};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){アーベル多様体の先頭係数とその符号};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=10mm,y=10mm]
+\foreach \y in {0,1,2,3}{\draw[white,opacity=.15](-5.45,\y-1.85)--(5.45,\y-1.85);}
+\draw[->,white,opacity=.6](-5.7,-1.85)--(5.78,-1.85)node[right]{$z$};
+\draw[->,white,opacity=.6](-5.45,-1.85)--(-5.45,2.65);
+\draw[sea,line width=1.2pt,domain=0:1,samples=69,smooth]plot({-5.45+10.5*\x},{-1.85+2.11732*\x^2});
+\draw[sun,line width=1.2pt,domain=0:1,samples=69,smooth]plot({-5.45+10.5*\x},{-1.85+4.05273*\x^3});
+\foreach \x in {.2,.4,.6,.8,1}{
+\fill[sea](-5.45+10.5*\x,-1.85+2.11732*\x^2)circle(1.7pt);
+\fill[sun](-5.45+10.5*\x,-1.85+4.05273*\x^3)circle(1.7pt);}
+\node[white,below]at(-5.45,-1.99){$0$};
+\node[white,below]at(5.05,-1.99){$1$};
+\node[sea]at(-2.75,1.65){$\Q(\sqrt{-2})$};
+\node[sun]at(-2.75,.53){$\Q(\ii)$};
+\node[sea]at(-.2,1.65){$2.11732\,z^2$};
+\node[sun]at(-.2,.53){$4.05273\,z^3$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \displaystyle\lim_{z\to0}\frac{L(A/K,1+z)}{z^{\rank A(K)}}=\mathcal B(A/K)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 一つの楕円曲線を二つの虚二次体に移す。どちらも拡大次数は二だが、一方で有理点の階数が一つ増し、他方では動かない。中心での $L$ 関数を比べるには、それぞれ何乗で割り、残った値を何で測ればよいだろうか。
+
+この巻では、式の左辺を解析の側から、右辺を局所と大域の体積の側から作る。両辺の絶対値を突き合わせた後にも、符号を決めるという問題が残る。ここに素点を動かしたときの跡の和が現れる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace OpenAI, \orig{\textit{The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields}}（OpenAI 2026年12月25日版）。定理1.1と定理1.3を軸に、原典第1節の二つの証明と第4–8節の相殺の仕組みを読む。数体上の任意次元のアーベル多様体が対象である。
+\section*{前提と範囲}
+\bookref{5}{第5巻}第7章の階数等式と \bookref{11}{第11巻}の有限性を参照する。\bookref{10}{第10巻}第7章の基礎体は大域関数体である。合成算術コホモロジーの体積比較とグラフ上の評価は、原典とその引用原稿の結果として明示する。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{第3章で求める先頭項だけを描いた。横軸は $z=s-1$。縦軸の目盛りは一。二曲線の交点は先頭項の交点であり、元の関数の交点を示すものではない。}
+\chapterfree{位数と先頭係数を別々に調べる}\label{map}
+\noindent 序章で公式を先に見てから、第1–3章で例を計算し、第4–7章で正の値が得られる仕組みを追う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　中心での問題}\\零の位数、絶対値、符号の三つを分ける};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　算術の側}\\双対との高さ、局所成分、判別式の寄与を求める};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　係数制限}\\素数の上の置換を\\行列式で読む};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　二つの二次体}\\階数と先頭係数を\\具体的に計算する};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　解析の側}\\滑らかな重みで足し、対数を右半平面に延長する};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　二つのグラフ}\\平行移動を作り\\桁を割り振る};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　変化量の比較}\\長さと分散を結び\\矛盾を導く};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　中心での一致}\\比較の二つの道をたどり、最後の定数を決める};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第3章の係数の表から出発してもよい。一般の数体に関する主張を読むときは、第4章で使う相殺の強さと第7章で使う体積比較の範囲を確認する。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　何を割れば正の値が残るか}\label{zero}
+\Cl{原典 pp.1–2、定理1.1。$\overline K$ は数体 $K$ の代数閉包。有限素点 $v$ の剰余体を $k_v$、その元の個数を $q_v$ と書く。}
+\section{原点に移してから考える}\label{germ}
+$A$ は数体 $K$ 上の次元 $g$ のアーベル多様体とする。有理点の群を
+\[
+          A(K)\simeq \Z^r\oplus A(K)_{\tor}
+\]
+と書けることは Mordell--Weil の定理である。$r$ は $K$ を広げると増えるかもしれない。一方、$s=1$ の近くで関数 $L(A/K,s)$ が正則で恒等的に零でないと仮定すれば、ある $d\ge0$ を用いて
+\[
+         L(A/K,1+z)=z^d(u_0+u_1 z+\cdots),\qquad u_0\ne0
+\]
+となる。$d$ と $r$ が一致するかを問うのが階数に関する部分である。
+\begin{definition}[先頭係数]
+この展開が存在するとき、$\Lstar(A/K)=u_0=L^{(d)}(A/K,1)/d!$ と書く。ここで微分は $s$ に関するもの。階数が二なら、階数等式を仮定しても二階微分の値を二で割る必要がある。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\n in {0/0,3.46/1,6.92/2,10.38/3}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[ax](-1.4,0)--(1.39,0);
+ \draw[ax](0,-1.14)--(0,1.4);
+ \ifnum\n=0 \draw[coral,thick](-1.08,.93)--(1.08,.93);
+ \else \draw[tealbook,very thick,domain=-1:1,samples=55] plot(\x,{(\x)^\n});\fi
+ \node at(0,-1.54){$d=\n$};
+ \end{scope}}
+\end{tikzpicture}
+\captionof{figure}{左から定数、一乗、二乗、三乗の例で、いずれも先頭係数は正とした。中心で値が零になるという情報だけでは、右の三つを区別できない。}
+\end{panel}
+\section{中心の外で定義する}\label{product}
+$V=H^1_{\et}(A_{\overline K},\Ql)$ とし、各 $v$ で $\ell\nmid q_v$ とする。$I_v$ は惰性群、$F_v$ は幾何的フロベニウスである。原典の $L$ 関数は
+\[
+ P_v(T)=\det(1-TF_v\mid V^{I_v}),\qquad
+ L(A/K,s)=\prod_{v\nmid\infty}P_v(q_v^{-s})^{-1}
+\]
+で、全ての有限素点の因子を含む。無限の場所のガンマ因子は付けない。良い還元なら $P_v$ は次数 $2g$ で、逆根の絶対値は $\sqrt{q_v}$。悪い還元では不変部分を先に取るため次数が下がり得る。
+\begin{lemma}[絶対収束する範囲]
+$\sigma=\Rea s>3/2$ の各コンパクト集合上でオイラー積の対数は絶対かつ一様に収束する。
+\end{lemma}
+\begin{proof}
+各素点で逆根を $\alpha$ とすれば $|\alpha|\le\sqrt{q_v}$ を使える。悪い素点については原典補題3.3を使う。$-\log(1-\alpha q_v^{-s})$ を冪級数で展開すると、絶対値の和は定数倍の $q_v^{1/2-\sigma}$ 以下である。有理素数 $p$ 上には高々 $[K:\Q]$ 個の素点があり $q_v\ge p$。コンパクト集合では $\sigma-1/2$ が一より一様に大きいので収束する。
+\end{proof}
+中心 $s=1$ はここから離れている。良い還元で $P_v(q_v^{-1})=\#A(k_v)/q_v^g$ と書けることも、定義した積が中心まで素点順に収束することを意味しない。
+\section{原典の結論を三つに分ける}\label{claim}
+\begin{theorem}[原典の定理1.1]
+原典が引用する諸結果の下で、$\Sha(A/K)$ は有限であり、$r=\rank A(K)$ に対し $L(A/K,s)/(s-1)^r$ は半平面 $\Rea s>1$ と $1$ のまわりのある円板との和集合に、一価で零点を持たない正則関数として延長される。さらに
+\[
+ \Lstar(A/K)=\frac{\Omega_K(A)R_K(A)\,\#\Sha(A/K)}
+             {\# A(K)_{\tor}\,\#A^\vee(K)_{\tor}}\prod_{v\nmid\infty}c_v(A)
+             =:\QB(A/K).                                      \tag{0.1}
+\]
+\end{theorem}
+右辺は第1章で定義する。有限性は \Tref{原典 [57] 定理1.1} からの入力である。延長の主張が $d=r$ を含むのは、取り去った $z^r$ の後に零点が残らないためである。最後の等式は $|u_0|$ の決定と $u_0>0$ の決定に分けて考える。
+\begin{example}[符号を変えるもの]
+$\zeta(s-\tfrac12)$ の各素因子を $s=1$ に代入すると全て正である。一方、交代級数 $\eta(t)=\sum_{n\ge1}(-1)^{n-1}n^{-t}$ を用いれば
+\[
+            \zeta(1/2)=\frac{\eta(1/2)}{1-\sqrt2}<0.
+\]
+分子は隣り合う二項をまとめると正である。途中の $s=3/2$ に極があり、正の値を保って右から進めるという前提が崩れている。
+\end{example}
+\notice{解析接続の範囲}{この巻が中心値に必要とするのは右半平面と小さな円板での情報である。任意の $A/K$ について複素平面全体への延長や関数等式を先に仮定しない。}
+\exercises
+\begin{exercise}[三階微分]
+$L(1+z)=4z^3-7z^4+O(z^5)$ であった。先頭係数と三階微分を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$d=3$ で先頭係数は四。三階微分は $3!\cdot4=24$ である。
+\end{proof}
+\begin{exercise}[中心での逆因子]
+良い還元を持つ楕円曲線で $q_v=7,\ \#E(k_v)=9$ とする。オイラー因子そのものの $s=1$ での値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$a_v=8-9=-1$ より $P_v(1/7)=1+1/7+1/7=9/7$。因子はその逆数 $7/9$ である。
+\end{proof}
+\begin{exercise}[位数だけが分かる場合]
+正則な二関数が同じ位数 $r$ を持ち、商の絶対値が中心に近づくにつれ一に近づく。このとき先頭係数は等しいか。
+\end{exercise}
+\begin{proof}[解答]
+$z^r$ と $-z^r$ が反例。先頭係数の絶対値は等しい。両方とも小さな正の $z$ に対して正の実数値を取るという条件を加えれば、先頭係数の比が正で絶対値一となり等しい。
+\end{proof}
+\chapter{右辺の正の実数を作る}\label{c1}
+\Cl{原典 pp.1, 5、\sacdref{合成算術コホモロジー IV（以下 [S4]）} pp.2, 13–15。$\Omega$ と $R$ の規格を途中で変えずに、式(0.1) の各因子を定める。}
+\section{二つの群の間で面積を測る}\label{height}
+双対アーベル多様体 $A^\vee$ は、原点で自明化した代数的に自明な直線束を分類する。$A\times A^\vee$ 上の Poincaré 束から高さの双線形形式
+\[
+                   h_K:A(K)\times A^\vee(K)\longrightarrow\R
+\]
+が得られる。原典は各場所から足した値を用いる。有限拡大 $M/K$ では、もとの二点について $h_M(P,Q)=[M:K]h_K(P,Q)$ となる規格である。絶対高さのように最初から $[K:\Q]$ で割っておくと最後の行列式に違いが出る。
+
+双線形性により、どちらか一方が捩れ点なら高さは零である。偏極による $K$ 上の同種写像 $A\to A^\vee$ を使えば二つの自由部分は同じ階数 $r$ を持ち、Néron--Tate 理論によって高さは実数に拡大して非退化になる。
+\begin{definition}[レギュレーター]
+捩れを除いた二つの群の整基底を $P_1,\ldots,P_r$ と $Q_1,\ldots,Q_r$ とする。
+\[
+                 R_K(A)=|\det(h_K(P_i,Q_j))_{i,j}|.
+\]
+階数零での値は空の行列式の一である。基底の取り替えで左右に行列式が $\pm1$ の行列を掛けても値は変わらない。
+\end{definition}
+\begin{example}[二種類の指数]
+高さ行列が $H=\vct{2&1\\1&3}$ の模型では $R=5$。左の第二ベクトルを二倍し、右の第一ベクトルを三倍すると
+\[
+                 \vct{1&0\\0&2}H\vct{3&0\\0&1}
+                   =\vct{6&1\\6&6}.
+\]
+その行列式は $30$ である。二つの指数の積で割る必要がある。一つの群を両側に用いて同じ部分格子を選ぶ楕円曲線の例では指数の平方になる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=.82cm,y=.72cm]
+\foreach \x/\a/\b/\col in {0/1/2/tealbook,8/3/1/coral}{
+\begin{scope}[shift={(\x,0)}]
+\draw[step=1,rulegray](-.05,-.05)grid(6.05,2.05);
+\fill[\col,opacity=.13](0,0)rectangle(\a,\b);
+\draw[\col,line width=1pt](0,0)rectangle(\a,\b);
+\foreach \u in {0,1,...,6}{\foreach \v in {0,1,2}{
+\pgfmathtruncatemacro{\flag}{mod(\u,\a)+mod(\v,\b)}
+\ifnum\flag=0 \fill[\col](\u,\v)circle(2.7pt);\else\fill[slate,opacity=.5](\u,\v)circle(1.2pt);\fi}}
+\end{scope}}
+\node at(3,-.82){$P_1,\ 2P_2$};
+\node at(11,-.82){$3Q_1,\ Q_2$};
+\end{tikzpicture}
+\captionof{figure}{座標はそれぞれの整基底で測った。左の部分格子の指数は二、右は三。二つの面積の積が高さ行列の行列式の倍率になる。}
+\end{panel}
+\section{全ての場所で消える類}\label{local}
+\begin{definition}[Tate--Shafarevich 群]
+$\gK=\Gal(\overline K/K)$ とし $H^1(K,A)=H^1(\gK,A(\overline K))$ と書く。
+\[
+       \Sha(A/K)=\ker\left(H^1(K,A)\longrightarrow
+                                 \prod_{v}H^1(K_v,A)\right).
+\]
+ここで $v$ は無限の場所も走る。捩れ点群を $A[n]$ と書くときの $n$ と、先頭係数で必要な $\Sha$ 全体の位数を区別する。
+\end{definition}
+$A$ の主等質空間が $A$ 自身と同型かを、全ての完備化で調べる。どこでも同型なのに大域的に同型とならない例が核の非零元である。Kummer 完全列と局所化を比べると
+\[
+      0\to A(K)/nA(K)\to\operatorname{Sel}_n(A/K)
+             \to \Sha(A/K)[n]\to0.
+\]
+中央は $H^1(K,A[n])$ のうち全ての場所で点から来る類である。右への全射は、$\Sha$ の $n$ で消える類を大域で持ち上げると局所では元の像が零となり、局所の Kummer 像に入ることから従う。
+
+各 $n$ で得る有限群の情報だけで、全群が有限とは限らない。例えば $\bigoplus_{p}\Z/p\Z$ は、固定した正整数 $n$ で消える部分が有限でも全体は無限である。原典は \Tref{[57] 定理1.1} を呼んでから、全群の位数を一つの整数として使う。
+\section{有限素点の成分を数える}\label{components}
+$v$ における Néron モデル $\mathcal A$ は、滑らかな試験対象からの一般ファイバー上の射を一意に延長できる滑らかな群スキームである。特殊ファイバーの単位連結成分と成分群を
+\[
+         0\to\mathcal A^0_{k_v}\to\mathcal A_{k_v}\to\Phi_v\to0
+\]
+と書く。$c_v(A)=\#\Phi_v(k_v)$ が Tamagawa 数である。良い還元なら連結だから一。有限個の悪い素点だけを調べれば積が決まる。
+\begin{prop}[一成分あたりの点数]
+$n_v=\#\mathcal A^0(k_v)$ とすると $\#\mathcal A(k_v)=n_vc_v(A)$ である。
+\end{prop}
+\begin{proof}
+$k_v$ 上の成分に対応するファイバーは単位連結成分の主等質空間である。有限体上の連結滑らかな代数群についての Lang の定理により有理点を持つ。そこからの平行移動で $n_v$ 点を得る。幾何的な成分の全てに有理点があるとは限らない。
+\end{proof}
+\begin{example}[四つの幾何的な成分]
+$\Phi_v(\overline k_v)=\Z/4\Z$ とし、フロベニウスが $a\mapsto-a$ と作用すれば、固定点は $0,2$ で $c_v=2$。成分群の位数四をそのまま入れると二倍の違いが生じる。
+\end{example}
+\section{積公式と複素の場所の二}\label{period}
+$\omega$ を $A$ 上の不変な最高次微分形式の非零元とし、$\omega_v$ を各有限素点の Néron モデルで対応する直線の生成元とする。有限素点で一様化元 $\pi_v$ を $|\pi_v|_v=q_v^{-1}$ と測る。$D_K$ は整数環 $\OO_K$ の判別式である。
+\begin{definition}[数体上の周期]
+\[
+  \Omega_K(A)=|D_K|^{-g/2}
+    \prod_{v\mid\infty}\int_{A(K_v)}|\omega|_v
+                  \prod_{v\nmid\infty}|\omega/\omega_v|_v .
+                                                      \tag{1.1}
+\]
+実の場所では全成分にわたって積分する。複素の場所で $\omega=f\,dz_1\wedge\cdots\wedge dz_g$ なら、測度は $|f|^2\prod_{j=1}^g 2\,dx_j\,dy_j$ である。
+\end{definition}
+$\omega_v$ は単元倍まで決まり、ほとんど全ての $v$ で $\omega$ 自身が生成元になる。$\omega$ を $a\omega$ に変えると (1.1) の倍率は $\prod_v |a|_v$ である。複素の場所で通常の絶対値の二乗を取る規格だから、数体の積公式により一である。
+\begin{example}[ガウス整数の基本領域]
+$K=\Q(\ii)$ では $D_K=-4$。$1,\ii$ の張る正方形の面積は $2\,dx\,dy$ で二である。$\Q(\sqrt{-2})$ では $1,\sqrt{-2}$ が整基底で、長方形の測度は $2\sqrt2=\sqrt8$。どちらも $\sqrt{|D_K|}$ を得る。$g$ 座標でこれを打ち消す因子が (1.1) の冒頭にある。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\h/\t in {0/1/4,6.9/1.414214/8}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[tealbook,opacity=.12](0,0)rectangle(2,2*\h);
+ \draw[ax](-.6,0)--(3.5,0)node[right]{$x$};
+ \draw[ax](0,-.3)--(0,3.55)node[left]{$y$};
+ \draw[tealbook,thick](0,0)rectangle(2,2*\h);
+ \node[below]at(2,0){$1$};
+ \node at(1,\h){$\sqrt{\t}$};
+ \end{scope}}
+\node[left]at(0,2){$\ii$};\node[left]at(6.9,2.8284){$\sqrt{-2}$};
+\end{tikzpicture}
+\captionof{figure}{各領域の中に $2\,dx\,dy$ での測度を記した。虚軸方向の長さを変えても、判別式による補正の後の余体積は一である。}
+\end{panel}
+\notice{公式の右辺が正となる理由}{周期は正の測度の積、レギュレーターは非退化な行列の行列式の絶対値、残りは有限群の位数から作る正の有理数である。中心への進み方を決めるまで、左辺と符号が一致するかは別に確かめる必要がある。}
+\exercises
+\begin{exercise}[平均した高さ]
+全ての高さを $[K:\Q]$ で割る規格に変えた。$[K:\Q]=3,\ r=2$ のとき (0.1) に代入するにはどう戻すか。
+\end{exercise}
+\begin{proof}[解答]
+各行が三分の一になり、行列式は九分の一。得た行列式の絶対値を九倍する。
+\end{proof}
+\begin{exercise}[九で消える元を追う]
+$A(K)=\Z^2\oplus\Z/6\Z$、$\#\operatorname{Sel}_3=3^5,\ \#\operatorname{Sel}_9=3^7$ とする。$\Sha$ に位数九の元があるか。
+\end{exercise}
+\begin{proof}[解答]
+自由部分の商が九、捩れ部分の商が三で、点からの像は $3^3$。従って $\#\Sha[3]=3^2=9$。九で割る場合は点からの像が $9^2\cdot3=3^5$ で、$\#\Sha[9]=9$ も同じ。包含が等号となり位数九の元はない。
+\end{proof}
+\begin{exercise}[二を掛ける]
+$\Q(\ii)$ で $\omega$ を $2\omega$ に替える。複素と有限の場所での倍率を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+複素で四。$(2)$ は $(1+\ii)^2$ と同じイデアルで、この素点のノルムは二だから有限部分は $2^{-2}$ 倍。他は単元である。
+\end{proof}
+\begin{exercise}[省いた一因子]
+$P_v(q_v^{-1})=9/7$ で、この素点を省いた積を使うと先頭項はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+全積に $P_v(q_v^{-s})$ を掛ける。中心で正則で零でないので位数は同じ、先頭係数が $9/7$ 倍となる。
+\end{proof}
+\chapter{数体での問題を有理数体へ移す}\label{c2}
+\Cl{原典 pp.3–5 と \sacdref{[S4] 第2節第2項、pp.14–15}。$n=[K:\Q]$ とする。係数制限のことを Weil 制限とも呼ぶ。}
+\section{点が同じになる構成}\label{weil}
+$\Q$ 代数 $R$ に対し $A(K\otimes_\Q R)$ を与える対象が $B=\Res_{K/\Q}A$ である。とくに $B(\Q)=A(K)$。体を $\Qa$ に広げると、$K\otimes_\Q\Qa$ は $n$ 個の $\Qa$ の積になる。この分解を使うと
+\[
+            B_{\Qa}\simeq\prod_{\sigma:K\hookrightarrow\Qa} A^\sigma .
+                                                        \tag{2.1}
+\]
+従って $\dim B=ng$。積の上のガロア作用は因子を置換しながら点に作用する。各因子が $\Q$ 上で個別に定義されていると決めてはならない。
+\begin{example}[二つの座標]
+$K=\Q(\ii)$ なら $x=x_0+\ii x_1,\ y=y_0+\ii y_1$ と書き、楕円曲線の一つの方程式を実部と虚部の二式に分けられる。このアフィン部分の変数は四個、式が二個ある。$\C$ に移して $x_\pm=x_0\pm\ii x_1$ と置けば $y_\pm$ と組んだ二つの曲線になる。共役の作用には二つを入れ替える操作が含まれる。
+\end{example}
+一階のエタールコホモロジーを $H^1_\ell$ と書く。積の一階は直和なので、(2.1) から
+\[
+        H^1_\ell(B)\simeq
+          \Ind_{\gK}^{G_\Q}H^1_\ell(A)
+\]
+を得る。以下では誘導表現の局所因子を直接計算する。
+\section{分岐指数が冪にならない理由}\label{inertia}
+$p$ の上の素点 $v$ で $[K_v:\Qp]=e_v f_v$ とする。$e_v$ は分岐指数、$f_v$ は剰余次数で $q_v=p^{f_v}$ である。$\ell\ne p$ として $p$ の分解群に制限すれば、埋め込みの集合は $v\mid p$ に対応する部分に分かれる。
+\begin{prop}[惰性群を先に取る]
+$v$ に対応する部分で、$I_p$ 不変空間は $H^1_\ell(A)^{I_v}$ と同型な空間 $f_v$ 個の直和である。幾何的フロベニウス $F_p$ はこれらを一巡し、一周の合成が $F_v$ となる。
+\end{prop}
+\begin{proof}
+埋め込みを剰余体上で見たときの $f_v$ 通りの違いは、最大不分岐部分への制限で決まる。どの一つを選んでも残りの拡大は全分岐であり、上にある $e_v$ 個の埋め込みを $I_p$ が推移的に動かす。一軌道での不変ベクトルを指定するには、一つの埋め込みでの成分を選び、他の成分を群作用で決めればよい。選び方が矛盾しない条件が安定化群 $I_v$ による不変性である。
+
+$F_p$ は剰余体の埋め込みを巡回させる。$f_v$ 回作用させて元の埋め込みに惰性群で戻せば、剰余体上で $q_v$ に対応する幾何的フロベニウスである。戻す際の曖昧さは $I_v$ 不変性により消える。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\i in {0/0,4.1/1,8.2/2}{
+ \draw[rounded corners=3pt,rulegray,fill=mist](\x-1.16,-.63)rectangle(\x+1.16,.63);
+ \foreach \u in {-.48,.48}{\fill[tealbook](\x+\u,0)circle(3pt);}
+ \draw[tealbook,->](\x-.42,.11)to[bend left=34](\x+.42,.11);
+ \draw[tealbook,->](\x+.42,-.11)to[bend left=34](\x-.42,-.11);
+ \node[below]at(\x,-.73){$W_{\i}$};}
+\draw[go](1.16,0)--node[above]{$F_p$}(2.94,0);
+\draw[go](5.26,0)--node[above]{$F_p$}(7.04,0);
+\draw[->,coral,thick,rounded corners](8.2,.63)--(8.2,1.5)--node[above]{一巡すると $F_v$}(0,1.5)--(0,.63);
+\end{tikzpicture}
+\captionof{figure}{$e_v=2,\ f_v=3$ のとき六つの埋め込みが三軌道になる。各 $W_i$ では点一個分の成分を $I_v$ 不変に選べばよい。}
+\end{panel}
+\section{一巡の行列式}\label{cycle}
+\begin{lemma}[巡回するブロック]
+$W^{\oplus f}$ 上で $C(w_0,\ldots,w_{f-1})=(Dw_{f-1},w_0,\ldots,w_{f-2})$ とする。このとき
+\[
+                         \det(1-TC)=\det(1-T^fD).
+\]
+\end{lemma}
+\begin{proof}
+$f=1$ は直ちに従う。$f=3$ の場合、
+\[
+          1-TC=\begin{pmatrix}I&0&-TD\\-TI&I&0\\0&-TI&I\end{pmatrix}.
+\]
+第二行に第一行の $T$ 倍、次いで第三行に新しい第二行の $T$ 倍を足す。対角に $I,I,I-T^3D$ が並ぶ上三角ブロック行列になる。一般にも一行ずつ $-TI$ を消すたび右端に $T$ が一つ加わる。
+\end{proof}
+最初の $f_v-1$ 個の同型に従って基底を運ぶと、最後だけが一周の行列 $D=F_v$ になる。従って
+\[
+        P_{B,p}(T)=\prod_{v\mid p}P_{A,v}(T^{f_v}),\qquad
+        L(B/\Q,s)=L(A/K,s).                           \tag{2.2}
+\]
+第二式はまず絶対収束域での等式で、分岐素点、悪い還元の素点も含む。
+\notice{双対を取る順序}{良い還元で Tate 加群の算術的フロベニウスと一階コホモロジーの幾何的フロベニウスは同じ跡を持つ。分裂乗法的還元では前者の不変直線上の固有値は $q_v$、後者の不変直線では一である。オイラー因子の分母は $1-q_v^{-s}$。不変部分と双対化の順を固定する。}
+\section{算術の側を同時に移す}\label{transfer}
+\begin{theorem}[原典第1節第2項の比較]
+$\QB(B/\Q)=\QB(A/K)$。特に右辺に拡大次数の冪は余分に残らない。
+\end{theorem}
+\begin{proof}
+点群の同一視に加え、(2.1) の双対により $B^\vee(\Q)=A^\vee(K)$ である。$K$ を含む有限ガロア拡大 $M/\Q$ で対応する点の高さを計算する。各埋め込みに伴う共役点の高さは同じなので
+\[
+      [M:\Q]h_\Q=\sum_{\sigma:K\hookrightarrow M}[M:K]h_K
+                       =[M:\Q]h_K.
+\]
+従って自由格子とその高さ、二つの捩れ部分が対応する。大域と局所の Shapiro 同型により
+\[
+ \begin{array}{ccc}
+ H^1(\Q,B)&\longrightarrow&\prod_w H^1(\Q_w,B)\\
+ \big\downarrow{\scriptstyle\simeq}&&\big\downarrow{\scriptstyle\simeq}\\
+ H^1(K,A)&\longrightarrow&\prod_v H^1(K_v,A)
+ \end{array}
+\]
+が可換であり、横の写像の核も同型である。
+
+有限素点では [S4] の用いる Néron モデルの比較により、$\F_p$ 上で点を数えるには各 $v\mid p$ のモデルを $\OO_v/\frp_v^{e_v}$ 上で数える。剰余体から一段持ち上げるごとに、滑らかさにより次元 $g$ のベクトル群が核になる。核は連結なので、成分数に影響しない。単位連結成分の点数を第1章の記号で書くと
+\[
+       n_{B,p}=\prod_{v\mid p}q_v^{(e_v-1)g}n_v,\qquad
+       c_p(B)=\prod_{v\mid p}c_v(A).
+\]
+実際 $p^{ng}=\prod_{v\mid p}q_v^{e_v g}$ であり、$n_{B,p}/p^{ng}$ は $n_v/q_v^g$ の積となる。
+
+最後に $\omega$ が係数一になるように $\Lie A$ の基底を選ぶ。各座標で $\OO_K$ の整基底を使って $\Lie B$ の有理基底を作り、それに一を取る形式を $\eta$ とする。有限素点では局所の行列式のノルムを掛けるので
+\[
+        |\eta/\eta_p|_p
+          =\prod_{v\mid p}|N_{K_v/\Qp}(\omega/\omega_v)|_p
+          =\prod_{v\mid p}|\omega/\omega_v|_v .
+\]
+無限の場所では整基底の全埋め込みの行列式の絶対値が $\sqrt{|D_K|}$。共役な二行を実部と虚部に移すと半分になるが、複素の測度の二で元に戻る。$\eta$ はその基底で体積を一と測るので $g$ 座標で $|D_K|^{-g/2}$ を掛ける。これで $\Omega_\Q(B)=\Omega_K(A)$ が得られた。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$A/K,\ \dim A=g$};
+\node[blk](b)at(7.6,0){$B/\Q,\ \dim B=ng$};
+\node[alt](c)at(0,-1.87){$L(A/K,s),\ \QB(A/K)$};
+\node[alt](d)at(7.6,-1.87){$L(B/\Q,s),\ \QB(B/\Q)$};
+\draw[go](a)--node[above]{係数制限}(b);
+\draw[go](a)--(c);\draw[go](b)--(d);
+\draw[tealbook,thick,<->](c)--node[above]{各々一致}(d);
+\end{tikzpicture}
+\captionof{figure}{体と次元が変わる上段に対して、下段では両側がそれぞれ変わらない。左辺と右辺が等しいという結論はまだ使っていない。}
+\end{panel}
+\exercises
+\begin{exercise}[惰性群の一軌道]
+二次拡大で $p$ が全分岐する。一つの素点で $P_v(T)=1-aT+pT^2$ のとき $P_{B,p}$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$f_v=1$ なので同じ多項式になる。$e_v=2$ は $T$ の冪には入らない。
+\end{proof}
+\begin{exercise}[惰性群の二軌道]
+二次拡大で剰余次数が二であり、$P_v(T)=1-aT+p^2T^2$ である。$B$ の局所の跡は何か。
+\end{exercise}
+\begin{proof}[解答]
+$P_{B,p}(T)=1-aT^2+p^2T^4$ の一次係数は零。二つの空間を入れ替える作用なので跡も零。
+\end{proof}
+\begin{exercise}[連結な核]
+$e_v=3,\ f_v=1,\ g=2$ であれば単位連結成分の点数には幾つの倍率が付くか。
+\end{exercise}
+\begin{proof}[解答]
+二段で各段が $p^2$ 倍。合計 $p^4$ 倍となる。成分群の点数にはこの倍率は付かない。
+\end{proof}
+\begin{exercise}[拡大に伴う二種類の高さ]
+$K/\Q$ が二次のとき、$\Q$ 上の楕円曲線の有理点を $K$ へ移すことと、$K$ 上の曲線を係数制限することを区別せよ。
+\end{exercise}
+\begin{proof}[解答]
+もとの有理点を拡大体で測ると和の規格で高さは二倍。係数制限では $K$ 上で測った点の高さと $\Q$ 上の二次元多様体の対応する点の高さが一致する。
+\end{proof}
+\chapter{二つの虚二次体で係数を求める}\label{c3}
+\Cl{\strongref{有理数体上の楕円曲線についての原稿（以下 [Ell]）} pp.160–165, 169–170。\bookref{34}{第34巻}第1章の三曲線を使う。二つの体の比較と以下の区間計算は本巻で加えた。}
+\section{拡大後の点を二群に分ける}\label{twofields}
+有理数体上の曲線を
+\[
+ \begin{aligned}
+      E &: y^2+y=x^3+x^2-2x,\\
+    \Fz &: y^2=x^3-2x^2-8x-2,\\
+    \Fo &: y^2=x^3-4x^2-32x-16
+ \end{aligned}
+\]
+とする。$Y=y+1/2$ として $E$ を $Y^2=f(x)$ に直す。$d^3 f(x/d)$ は $d=-2,-4$ のとき順に $\Fz,\Fo$ の右辺になる。$-4$ と $-1$ は同じ平方類なので後者は $-1$ による二次捻りである。
+\begin{prop}[二次拡大の階数]
+$K=\Q(\sqrt d)$ が二次体なら
+\[
+               \rank E(K)=\rank E(\Q)+\rank E^{(d)}(\Q).
+\]
+\end{prop}
+\begin{proof}
+$\sigma$ を非自明な共役とする。$E(K)\otimes\Q$ には射影 $(1+\sigma)/2$ と $(1-\sigma)/2$ がある。前者の像は $E(\Q)\otimes\Q$ である。実際 $P+\sigma P$ は有理点であり、逆に有理点は射影で固定される。後者の像は $P-\sigma P$ で生成される。$E^{(d)}\to E$ の $K$ 上の同型 $(x,y)\mapsto(x/d,y/(d\sqrt d))$ は共役で符号が変わる。従って反不変な点を逆写像で移せば有理点になり、捻りの有理点は反不変な点に移る。
+\end{proof}
+[Ell] 補題20.1 の二降下による階数 $2,0,1$ をここで用いる。$K_0=\Q(\sqrt{-2})$ では階数二、$K_1=\Q(\ii)$ では階数三である。この時点では数体上の強い公式を使っていない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.94cm]
+\foreach \x/\t/\n in {0/0/2,6.8/1/3}{
+ \begin{scope}[shift={(\x,0)}]
+ \node[above]at(1.8,1.38){$E(K_\t)\otimes\Q$};
+ \foreach \i in {0,1}{\draw[tealbook,fill=mist](1.32*\i,0)rectangle(1.32*\i+1.16,1.04);
+ \node at(1.32*\i+.58,.52){$+$};}
+ \ifnum\n=3 \draw[coral,fill=sand](2.64,0)rectangle(3.8,1.04);\node at(3.22,.52){$-$};
+ \else\draw[rulegray,dashed](2.64,0)rectangle(3.8,1.04);\fi
+ \node[below]at(1.9,-.23){$\rank=\n$};
+ \end{scope}}
+\end{tikzpicture}
+\captionof{figure}{一つの箱が一次元を表す。破線は反不変部分が零であることを示す。二で割ったので、整格子の指数が一であることまでは言えない。}
+\end{panel}
+\section{二つの関数の積}\label{splitlocal}
+$\chi_d$ を $K/\Q$ の二次指標とする。第2章の誘導表現はこの場合
+\[
+    \Ind_{G_K}^{G_\Q}\Res_{G_K}^{G_\Q}V
+           \simeq V\otimes(\ind\oplus\chi_d),\qquad V=H^1_\ell(E)
+\]
+である。二つの埋め込みを置換する表現を和と差に分けた。捻りのコホモロジーは $V\otimes\chi_d$ であり、不変部分は直和と交換するから
+\[
+           L(E/K_j,s)=L(E/\Q,s)L(F_j/\Q,s)
+                        \qquad(j=0,1) .              \tag{3.1}
+\]
+分岐点でもこの証明は使える。特に二では $E$ の還元が良く、どちらの二次指標も分岐する。従って捻りの惰性不変部分は零、追加の因子は一となる。
+\begin{example}[三の上]
+$\#E(\F_3)=6$ から $a_3=-2$。$-2$ は三で平方、$-1$ は非平方なので、(3.1) の右辺で $T=3^{-s}$ とおいた分母は
+\[
+ \begin{array}{ll}
+     K_0:&(1+2T+3T^2)^2,\\
+     K_1:&(1+2T+3T^2)(1-2T+3T^2)=1+2T^2+9T^4 .
+ \end{array}
+\]
+後者は剰余体 $\F_9$ での跡 $a_3^2-2\cdot3=-2$ とも一致する。
+\end{example}
+\section{中心で使う三つの積分}\label{derivatives}
+曲線を一つ $C$ とし、導手を $N$、関数等式の符号を $w$、$c=2\pi/\sqrt N$ とする。$L(C,s)=\sum a_n n^{-s}$ の係数は第34巻の局所計算と同じである。以後 [Ell] のモジュラー性、導手および符号を使う。式(21.1) をこの規格に直すと
+\[
+ \begin{split}
+ G(z)&=c^{-z}\Gamma(1+z)L(C,1+z)\\
+     &=c\sum_{n\ge1}a_n\int_1^\infty (t^z+w t^{-z})e^{-cnt}\dd t .
+ \end{split}                                           \tag{3.2}
+\]
+$z=0$ で前に掛けた因子は一なので、先頭項は変わらない。以下の非先頭の係数は $G$ で計算しており、$L$ にそのまま移せるとは限らない。
+\begin{lemma}[三つの係数]
+$x>0$ について
+\[
+ \Jz(x)=e^{-x},\qquad
+ \Jo(x)=\int_1^\infty e^{-xt}\frac{\dd t}{t},\qquad
+ \Jt(x)=\int_1^\infty e^{-xt}\log t\frac{\dd t}{t}
+\]
+とおく。$0\le k\le2$ で
+\[
+              [z^k]G(z)=(1+(-1)^k w)
+                         \sum_{n\ge1}\frac{a_n}{n}J_k(cn).       \tag{3.3}
+\]
+\end{lemma}
+\begin{proof}
+コンパクトな $z$ の範囲では $t$ の固定冪と $\exp(-cnt)$ の積で各微分を抑えられる。$|a_n|\le 2n$ も使えば項別微分ができる。積分には $(\log t)^k/k!$ が現れる。$k=0$ は直接、$k=1,2$ は一度部分積分する。下端で $\log1=0$、微分で係数 $k$ が出るため $k=2$ の二も消える。積分の前には $c/(cn)=1/n$ が残る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$\Jz=e^{-x}$};
+\node[blk](b)at(4.48,0){$\Jo$};
+\node[blk](c)at(8.96,0){$\Jt$};
+\draw[go](a)--node[above]{$\int_x^\infty(\cdot)\,\dd u/u$}(b);
+\draw[go](b)--node[above]{$\int_x^\infty(\cdot)\,\dd u/u$}(c);
+\node[below]at(0,-.62){$\Fz,\ k=0$};
+\node[below]at(4.48,-.62){$\Fo,\ k=1$};
+\node[below]at(8.96,-.62){$E,\ k=2$};
+\end{tikzpicture}
+\captionof{figure}{左から順に積分する。下段は各積分を先頭項で使う曲線。右端に必要な二重の積分を、同じ分割に沿って一緒に計算できる。}
+\end{panel}
+\section{途中の丸めと残りの誤差}\label{certification}
+$\Jo'(x)=-\Jz(x)/x,\ \Jt'(x)=-\Jo(x)/x$ は積分を微分して得られる。後者は $\log t$ を部分積分する。$M=\lceil90/c\rceil,\ \rho=e^{-c}$ とすれば、$x\ge90$ で $0<J_1(x),J_2(x)\le e^{-x}/x$ である。従って
+\[
+ \text{(3.3) の }n>M\text{ の誤差}
+                     \ \le\ \frac{4\rho^{M+1}}{1-\rho}.      \tag{3.4}
+\]
+$J_1(cM),J_2(cM)$ はともに区間 $[0,\rho^M/(cM)]$ から始める。
+\subsection{大きい添字から小さい添字へ}
+$0\le y\le1$、$x=c(n+1-y)$ とする。二つの積分の増分に必要な関数を
+\[
+ \frac{e^{cy}}{n+1-y}=\sum b_k y^k,\qquad
+ \frac{\Jo(c(n+1-y))}{n+1-y}=\sum h_k y^k
+\]
+とする。$\Jo(c(n+1-y))=\sum j_k y^k$ と書く。$b_{-1}=h_{-1}=0$、$j_0=\Jo(c(n+1))$ から
+\[
+ \begin{aligned}
+ b_k&=(c^k/k!+b_{k-1})/(n+1),\\
+ h_k&=(j_k+h_{k-1})/(n+1),&
+ j_{k+1}&=\rho^{n+1} b_k/(k+1).
+ \end{aligned}
+\]
+第一の等式と第二の等式は分母を掛けて係数を比べればよく、最後は微分公式による。$j_{k+1}$ の和を $j_0$ に加え、$h_k/(k+1)$ の和を $\Jt(c(n+1))$ に加えると $n$ での値が得られる。
+\begin{prop}[一区間あたりの誤差]
+二つの和を $0\le k\le156$ で止めたとき、各々で残る量は $3\cdot 2^{-157}$ 以下である。
+\end{prop}
+\begin{proof}
+$n+1\ge2,\ c<1/3$ なので $b_k\le e^{2c}/2^{k+1}<3/2^{k+1}$。第二の和では定数項 $j_0$ を別に見積もる。ここで $n\ge1$、三曲線で $c>1/26$ であるから
+\[
+     \Jo(c(n+1))\le\Jo(1/13)
+       \le\int_{1/13}^1\frac{\dd u}u+\int_1^\infty e^{-u}\dd u
+       =\log 13+e^{-1}<3.
+\]
+従って $h_k\le(3+3\sum_{j=1}^k1/j)/2^{k+1}\le3(k+1)/2^{k+1}$。積分で $k+1$ が消え、幾何級数を足せばよい。
+\end{proof}
+\subsection{計算結果}
+第34巻と同じく小数点以下六十七桁の格子で両端を外側に丸め、各段階の誤差を次の区間に入れた。導手を決めてから $c$ と $\rho$ も区間で扱う。各行の係数の最終区間の幅は $10^{-32}$ 未満であった。表示は小数第十二位までである。
+\begin{center}
+\begin{tabular}{c r c r c r}
+\toprule
+$C$&$N$&$w$&$M$&$k$&$[z^k]G$\\\midrule
+$E$&$389$&$+$&283&2&$0.759316500288$\\
+$\Fz$&$389\cdot64$&$+$&2261&0&$2.788458198977$\\
+$\Fo$&$389\cdot16$&$-$&1131&1&$5.337339684967$\\
+\bottomrule
+\end{tabular}
+\end{center}
+独立の数値照合では $\Gamma(a,x)=\int_x^\infty t^{a-1}e^{-t}\dd t$ を使い、$\Jo(x)=\Gamma(0,x)$ および $\Jt(x)=\partial_a(x^{-a}\Gamma(a,x))|_{a=0}$ から再計算して小数二十桁までの一致を確認した。
+\section{どこに階数等式を使ったか}\label{result}
+$\Fo$ の定数項は符号により零である。$E$ では符号から消えるのは一次の項であり、定数項については計算区間が零を含んだだけである。ここでは \bookref{5}{第5巻}で扱った有理数体上の階数等式を入力とし、$E$ の定数項が厳密に零であることを使う。これで各行の係数は $L$ 自身の先頭係数になる。
+
+(3.1) の二つの先頭項を掛ければ、
+\[
+ \begin{array}{c|c|r}
+  \text{体}&\ord_{s=1}L(E/K_j,s)&\Lstar(E/K_j)\\\hline
+  K_0&2&2.117322320848\\
+  K_1&3&4.052730090439
+ \end{array}
+\]
+を得る。下段では $L'''(E/K_1,1)$ はこの六倍である。一般の数体上の公式が主張するのは、この表の右列が、それぞれの体で測った第1章の量に等しいことである。
+\clearpage
+\exercises
+\begin{exercise}[余分な二]
+$E(K)$ の点を不変な点と反不変な点の和に書こうとしたとき、なぜ指数に二の冪が現れ得るか。
+\end{exercise}
+\begin{proof}[解答]
+$2P=(P+\sigma P)+(P-\sigma P)$。和で割った商は二で消え、有限生成なので有限な二群である。二で割る操作は整点群の中で常にできるとは限らない。
+\end{proof}
+\begin{exercise}[積の微分]
+$f(1)=f'(1)=g(1)=0$ なら $(fg)'''(1)$ はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+Leibniz の公式で $3f''(1)g'(1)$ だけが残る。六で割れば $f''(1)g'(1)/2$ である。
+\end{proof}
+\begin{exercise}[先頭項の保存]
+$G(z)=(1+bz+\cdots)L(1+z)$ とする。$L(1)\ne0$ の場合に一次の係数も必ず一致するか。
+\end{exercise}
+\begin{proof}[解答]
+一次係数の差は $bL(1)$ なので一般には一致しない。定数項だけが必ず一致する。
+\end{proof}
+\begin{exercise}[誤差の向き]
+$\Jt$ の増分で $h_k$ を全て正として上端だけを補正できる理由と、(3.4) で両端を補正する理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+局所展開では全ての係数が非負なので打ち切ると小さくなる。$n$ の和では $a_n$ の符号が混じり、上下両方に動き得る。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{オイラー積の対数を中心の右へ運ぶ}\label{c4}
+\Cl{原典 pp.4, 6, 9、命題3.1、補題3.3。$s=\sigma+\ii t$ とする。良い素点の跡は $a_v$、成分群の点数は $c_v(A)$ と書く。}
+\section{どの項で相殺が必要か}\label{firstpower}
+$\alpha_{v,j}$ を $P_v(T)$ の逆根とする。絶対収束域では
+\[
+       \log L(A/K,s)
+         =\sum_v\sum_{m\ge1}
+                \frac{\sum_j\alpha_{v,j}^m}{m q_v^{ms}} .
+                                                        \tag{4.1}
+\]
+右辺には有限素点だけが現れる。右へ実数に沿って進むと零に近づく対数を選んでいる。良い素点では $\sum_j\alpha_{v,j}=a_v$。$m\ge2$ の部分に絶対値を取ると
+\[
+          2g\sum_v\frac{q_v^{1-2\sigma}}
+                             {1-q_v^{1/2-\sigma}}
+\]
+以下であり、$\sigma>1$ のコンパクト集合で一様に収束する。残るのは $m=1$ の部分である。$|a_v|\le2g\sqrt{q_v}$ だけでは、素点を足すところに $1/2$ の不足がある。
+\begin{theorem}[原典の定理1.3]
+有限ガロア商上の複素類関数 $b$ と滑らかなコンパクト台の関数 $\psi$ に対して、良い還元を持ち商で不分岐な素点について
+\[
+ \left|\sum_v\frac{\log q_v}{q_v}a_v b(\Frob_v)
+        \psi(\log(q_v/X))\right|
+                  \ll_{\eps,A,K,b,\psi}X^\eps\qquad(X\ge2) . \tag{4.2}
+\]
+$\Frob_v$ は算術的フロベニウスである。$\eps>0$ は任意、台が一定のコンパクト区間に入るとき、定数に必要なのは有限階までの微分を含む $L^2$ ノルムの上界である。
+\end{theorem}
+\subsection{一様性をどこで使うか}
+定理を各 $\psi$ に対して個別に知るだけでは、これから使う $\psi_{m,s}$ に依存する定数の増大が問題になる。固定した台の上なら有限階までの一様ノルムで各 $L^2$ ノルムを上から抑えられる。線形性により、最大のノルムで割って単位球に入れてから適用できる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.86cm]
+\draw[ax](-.3,0)--(11.48,0)node[right]{$\log q_v$};
+\foreach \x/\t/\col in {2/m-1/slate,5/m/tealbook,8/m+1/coral}{
+\draw[\col,thick,domain=-1:1,variable=\u,samples=61]plot({\x+3*\u},{2.3*(1+cos(180*\u))/2});
+\draw[dashed,\col](\x,0)--(\x,2.3);
+\node[below]at(\x,0){$\t$};}
+\draw[slate,dotted](.2,2.3)--(11,2.3);
+\end{tikzpicture}
+\captionof{figure}{三つの重みの重なりを描いた模式図。中心間の中点では左右が半分ずつを負担する。本文では必要な階数の微分が取れる滑らかな分割を作る。}
+\end{panel}
+\section{対数の軸上で一を分ける}\label{window}
+$(-1,1)$ で正、その外で零の滑らかな関数 $\eta$ を一つ取る。例えば内部で $\exp(-1/(1-u^2))$ とおく。
+\[
+                w(u)=\frac{\eta(u)}{\sum_{j\in\Z}\eta(u-j)}
+\]
+とすれば分母は正で一周期、$\sum_m w(u-m)=1$ である。大きな整数 $m$ で $X=e^m$、$u=\log(q_v/X)$ とおく。
+\begin{lemma}[一区間の見積もり]
+任意のコンパクト集合 $D\subset\{\sigma>1\}$ と $\eps>0$ について、一様に
+\[
+       \left|\sum_{v\ {\rm good}}
+            w(\log q_v-m)a_v q_v^{-s}\right|
+           \ll_{D,\eps,A,K}m^{-1}e^{(1-\sigma+\eps)m}.      \tag{4.3}
+\]
+\end{lemma}
+\begin{proof}
+(4.2) で $b=1$、商は自明とする。$m\ge2$ のとき
+\[
+              \psi_{m,s}(u)=\frac{w(u)e^{(1-s)u}}{m+u}
+\]
+を台の外では零と定める。$m+u=\log q_v$ なので、(4.2) の和に $e^{(1-s)m}$ を掛けると (4.3) の絶対値の中身になる。$\psi_{m,s}$ の固定階数までの微分には、有界な $w$ の各微分、$1-s$ の冪、有界な指数関数と $(m+u)^{-1}$ 以上の逆冪が現れる。$|u|\le1$ かつ $s\in D$ なので $O_D(1/m)$ となる。
+\end{proof}
+\begin{example}[中心に近づく費用]
+$\sigma\ge1+\delta$ なら $\eps=\delta/2$ を取り、(4.3) の上界の和は定数倍の
+\[
+                \sum_{m\ge1}e^{-\delta m/2}/m
+                   =-\log(1-e^{-\delta/2})
+\]
+以下。$\delta$ を零まで下げたときの一様な上界にはならない。さらに定数自体も $\eps$ に依存する。中心での位数を読むには別の入力が要る。
+\end{example}
+\section{正の実軸に沿う枝}\label{ray}
+\begin{prop}[原典の定理1.2の自明な捻りの場合]
+(4.2) を仮定する。$\sigma>1$ で $L(A/K,s)$ は零点のない正則関数へ延長され、実数 $s>1$ では正となる。
+\end{prop}
+\begin{proof}
+大きい $m$ の重み付きの和を (4.3) で足すと、正則関数の局所一様収束が得られる。小さい $m$ で残る有限和、$m\ge2$ の素数冪に当たる (4.1) の部分、悪い素点で未加算の一次の項を加え、これを $H(s)$ とする。ここで重みを番号付けする $m$ と (4.1) の冪を表す $m$ は別の添字である。
+
+絶対収束域で $H$ は (4.1) と一致する。多項式の係数が実なので $\overline{H(\bar s)}=H(s)$ がそこで成り立ち、一致の定理で半平面全体に移る。$e^{H(s)}$ は一価で零点を持たない正則関数で、実軸上では実数の指数関数だから正である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.95cm]
+\fill[mist](3.1,-1.7)rectangle(10.72,1.7);
+\fill[tealbook,opacity=.14](7,-1.7)rectangle(10.72,1.7);
+\draw[ax](.1,0)--(11.48,0)node[right]{$\sigma$};
+\foreach \x in {3.1,7}{
+ \draw[slate,dashed](\x,-1.72)--(\x,1.72);}
+\node[below left]at(3.1,0){$1$};\node[below left]at(7,0){$3/2$};
+\draw[->,coral,line width=1.4pt](10.19,0)--(3.24,0);
+\node at(8.88,1.07){絶対収束};
+\node at(5,1.07){対数を延長};
+\node[coral]at(5.15,-1.04){$L>0$};
+\draw[tealbook,thick](3.1,0)circle(.99);
+\node at(1.09,1.08){第7章};
+\draw[ax](1.48,.94)--(2.29,.62);
+\end{tikzpicture}
+\captionof{figure}{濃い領域から対数を延長する。円板の中では $L$ から $z^r$ を除いた関数の対数を使う。円の大きさは説明のためのものである。}
+\end{panel}
+\section{一つの素数で円分指標を除く}\label{translate}
+原典は $b=1$ の場合を、$B=\Res_{K/\Q}A$ に移して命題1.4から直接にも導く。$V_\ell B$ は有理 Tate 加群、$c(g)=\tr(g\mid V_\ell B)$ とする。良い $p\ne\ell$ で $c_p=c(\Frob_p)$ は整数で $O_B(p^{1/2})$。ここでの $c_p$ は成分数を表す $c_p(B)$ と区別する。
+\begin{definition}[平行移動の張る空間]
+$\chicy:G_\Q\to\Zl^\times$ が円分指標である。$\Frob_p$ の値は $p$。
+\[
+                 W_c=\Span_{\Ql}\{g\mapsto c(hg): h\in G_\Q\}.
+\]
+表現の行列成分の有限個の線形結合で書けるから有限次元である。
+\end{definition}
+\begin{lemma}[重み一の排除条件]
+$W_c$ はどの整数 $j\ge0$ に対しても $\chicy^j$ を含まない。
+\end{lemma}
+\begin{proof}
+一つの良い $p\ne\ell$ で $F=\Frob_p$ を固定する。$D_p(X)=\det(X-F\mid V_\ell B)$ とし、右移動を $R_F f(g)=f(gF)$ とする。Cayley--Hamilton により
+\[
+              D_p(R_F)c(h\,\cdot)(g)
+                        =\tr(hgD_p(F))=0.
+\]
+他方 $R_F\chicy^j=p^j\chicy^j$ なので、同じ多項式は $D_p(p^j)$ 倍として作用する。固有値は複素絶対値 $\sqrt p$ を持ち、整数冪 $p^j$ は根にならない。
+\end{proof}
+原典命題1.4は、有限集合の外で不分岐な連続表現の類関数となる行列係数に、今の排除条件とフロベニウス値の整性・増大条件を課す。値の選んだ複素埋め込みでの上界が $O(p^{\alpha_*})$ のとき、固定した台で (4.2) 型の和を $X^{\alpha_*-1/2+\eps}$ と有限階の微分の上界の積で抑える。ここでは $\alpha_*=1/2$ だから (4.3) を $B/\Q$ に適用できる。
+\notice{素数をどこで切るか}{この証明では滑らかな重みの和を取る。$q_v\le Y$ で鋭く止めた積が同じ半平面全体で収束するとまでは示さない。原典系2.8と命題3.1は最後の不完全な一区間のために追加の評価を使う。}
+\exercises
+\begin{exercise}[自明な表現]
+$c_p=1$ が続く表現で、指数 $\alpha_*=0$ の評価を無条件に期待できない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+平行移動の空間に $\chicy^0$ がある。素数定理によれば固定された非負で零でない重みの場合、和は $\int\psi(u)\dd u>0$ に近づき、$X^{-1/2+\eps}$ へは落ちない。
+\end{proof}
+\begin{exercise}[有限個の素点]
+悪い素点を取り戻すときに (4.2) が不要な理由を式で示せ。
+\end{exercise}
+\begin{proof}[解答]
+$|\alpha q_v^{-s}|\le q_v^{1/2-\sigma}<1$ なので各逆根に対し対数級数は局所一様に収束する。有限個の和でよい。
+\end{proof}
+\begin{exercise}[類関数の逆元]
+有限像の表現 $\tau$ をコホモロジーにテンソルしたい。算術的フロベニウスで書いた (4.2) ではどの $b$ を使うか。
+\end{exercise}
+\begin{proof}[解答]
+幾何的フロベニウスが逆元だから $b(g)=\tr\tau(g^{-1})$。複素指標が実数値を取らない場合は、この逆元が重要である。
+\end{proof}
+\begin{exercise}[垂直方向]
+$1+\delta\le\sigma\le M$ に固定し、$t$ を動かす。$k$ 階までの微分が必要なら $\psi_{m,s}$ の評価はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+指数関数を一回微分するたびに $1-s$ が掛かる。よって $O_{\delta,M,k}((1+|t|)^k/m)$ が使え、対数の高々多項式の増大につながる。
+\end{proof}
+\chapter{一つの素数を二種類の情報で読む}\label{c5}
+\Cl{原典 pp.9, 21–28, 34–38。係数体を $\Q$、跡の大きさを $O(\sqrt p)$ とした命題1.4の場合を詳しく扱う。原典の平行移動の次元 $r$ は階数との混同を避けて $r_0$ と書く。}
+\section{有限個の列にまとめる}\label{table}
+$G_\Q$ 上の第4章の関数 $c$ を考え、零関数の場合を除く。必要なら定数倍して、$\Zl$ に値を取り少なくとも一つの値が単元になるようにする。整数のフロベニウス値を共通の $\ell$ 冪で正確に割るだけなので、その整性は残る。
+\begin{lemma}[原典の式(4.1)]
+平行移動の空間の次元を $r_0$ とすると
+\[
+     c(g^{-1}h)=R(h)C(g),\qquad
+      R(h)\in\Zl^{1\times r_0},\quad C(g)\in\Zl^{r_0\times1}.
+\]
+$R(h)$ には全ての座標行が現れ、各 $C(g)$ に単元成分がある。
+\end{lemma}
+\begin{proof}
+$h$ を固定して $g$ の関数を一行と見る。反転 $g\mapsto g^{-1}$ と $c(xy)=c(yx)$ によりこれらの行の張る空間の次元は $r_0$。点での評価が関数を区別するから、評価を $r_0$ 個選んで双対の基底にできる。その評価で行の $\Zl$ 線形包は $\Zl^{r_0}$ の部分加群として実現される。有限生成で捩れがないので自由である。
+
+$\ell$ で割った商で基底となる実際の行を選べば、局所環上の中山の補題により整基底となる。それらを $g$ で評価して並べたものが $C(g)$、一般の行の基底に関する係数が $R(h)$ である。固定した $g$ で $h$ を動かすと $c(g^{-1}h)$ に単元が現れるから列の全成分が非単元ということはない。
+\end{proof}
+\subsection{列に時刻の情報を付ける}
+整数 $k\ge1$ を固定して列の下に $1,\chicy(g)^{-1},\ldots,\chicy(g)^{-k}$ を加える。得た列の張る格子は階数 $r_0+k+1$ である。もし一次関係があれば、$g$ を逆元に替えることで $W_c$ に円分指標の冪の非零な線形結合が入る。冪を一つずつ取り出すには、一つのフロベニウスによる移動 $T$ の固有値 $1,p,\ldots,p^k$ が異なることを使い
+\[
+               \prod_{0\le j\le k,\ j\ne i}
+                        \frac{T-p^j}{p^i-p^j}
+\]
+を適用すればよい。$W_c$ は移動に安定なので第4章の補題に反する。ここで示したのは階数であり、標準格子における指数一は要求しない。
+\section{一つの辺で時刻と群を動かす}\label{edges}
+$\ell$ 進の桁を $M$ 個読み取れる有限商 $G$ をとり、対応するガロア拡大を $F/\Q$ とする。原典ではさらに円分指標の精度と、前節の格子の基底に対応する剰余類を指定する。頂点は小区間と $G$ の元の組である。出発側の中心と元を $t_y,g_y$、到着側では $t_z,h_z$ と書く。
+\begin{definition}[素数に対応する辺]
+$p$ が例外集合の外にあり、$t_y+\log p$ が到着区間に入り、ある $w\mid p$ に対して $h_z=g_y\Frob_w$ なら辺 $e=(y,z)$ を結ぶ。$c_p=0$ でも辺を作る。重みは
+\[
+      f_e=b_z\frac{\log p}{p}
+         \sum_{\substack{w\mid p\\g_y\Frob_w=h_z}}
+                    \frac{[F_w:\Qp]}{[F:\Q]} .             \tag{5.1}
+\]
+$b_z$ は到着側の密度で、その側全体で積分すると一になる。時間には長さ、群には一様確率を用いる。
+\end{definition}
+共役類に $m$ 個の元があり、全ての到着色が許されるとき、素点上のガロア作用の推移性により重みは $m$ 等分される。密度は同一区間の各色で共通なので、和は $b_z(\log p)/p$。各辺で
+\[
+   R(h_z)C(g_y)\equiv c_p\pmod{\ell^M},\qquad
+   e^{-t_y}\simeq p\,e^{-t_z}.
+\]
+二式目の誤差は区間の幅から来る。円分指標を併記したのは、$p$ 倍を剰余環でも同じ辺で扱うためである。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){出発 $y$\\$t_y,\ g_y$};
+\node[alt](b)at(7.56,1.29){$t_y+\log p$ の区間\\$g_y F$};
+\node[alt](c)at(7.56,-1.29){同じ時刻の区間\\$g_y F'$};
+\draw[go](a)--node[above,sloped]{$b_z\log p/(2p)$}(b);
+\draw[go](a)--node[below,sloped]{$b_z\log p/(2p)$}(c);
+\node[right]at(9.41,0){$\left.\vphantom{\begin{matrix}a\\a\\a\\a\\a\end{matrix}}\right\}c_p$};
+\end{tikzpicture}
+\captionof{figure}{共役類が $F,F'$ の二元からなる場合。同じ素数で着く点が違っても、類関数 $c$ を読むと同じ値が出る。}
+\end{panel}
+\section{大きさの違う素数を用意する}\label{scales}
+$n=\log_\ell X$ と置く。この章から $n$ は体の次数を表さない。出発側は
+\[
+             e^{-t_y}=1+dW_y,\quad |W_y|\le1,\qquad d=X^{-\eta}
+\]
+という短い範囲にそろえる。$0<\eta<1$ は小さい定数である。到着時間を変えて二種類の二部グラフを作る。
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+ & 素数の大きさ $L$ & 幅 $H$ & 主な役割\\\midrule
+近い方 & $n^{10}/d$ & $n^4/d$ & 小さい跡で桁を残す\\
+遠い方 & $X$ & $\asymp\sqrt{X/d}$ & 求める和を読む\\
+\bottomrule
+\end{tabular}
+\end{center}
+近い方でも素数は無限大に向かう。幅は後で使う束の階数であり、遠い方を近い方の幅の整数倍に取る。遠い方では $n/(dH)$ と $nH/X$ が釣り合う。原典が用いる誤差の尺度を $\epsilon_X=n^3/\sqrt{Xd}$ とする。
+\subsection{桁の長さ}
+$\ell^b$ を法とする値を $b$ 桁の語という。小さい方の素数なら $|c_p|\ll n^5 X^{\eta/2}$。固定した $\theta>0$ と $\kappa=\eta/2+\theta$ に対しこれは $o(X^\kappa)$ である。$b_0=\sigma_0 n+O(1)$ 桁の語を代表元で取って $c_p$ を掛けても、追加で $\kappa n+O(1)$ 桁あれば収まる。この余分な桁は $r_0$ 座標に必要になる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y in {0,1}{
+ \fill[mist](0,\y)rectangle(6.4,\y+.82);
+ \fill[sand](6.4,\y)rectangle(9.4,\y+.82);
+ \draw[slate,thin](0,\y)rectangle(9.4,\y+.82);
+ \foreach \x in {1,...,7}{\draw[rulegray](.8*\x,\y)--(.8*\x,\y+.82);}
+ \draw[coral](6.4,\y)--(6.4,\y+.82);}
+\node[above]at(3.2,1.9){語 $b_0$ 桁};
+\node[above]at(7.9,1.9){追加 $\kappa n+O(1)$};
+\node[right]at(9.6,.41){第二座標};
+\node[right]at(9.6,1.41){第一座標};
+\end{tikzpicture}
+\captionof{figure}{二座標のとき、追加の長さは合わせて $2\kappa n+O(1)$。後で使う独立な語の長さと比べる。}
+\end{panel}
+\section{桁の配分から跡の和を抑える}\label{allocation}
+原典の補題4.5を、応答を一行だけ使う形にして述べる。$Q=\ell^{b_0}$ とし、$0<\eta,\kappa,\sigma_0<1$ とする。$P$ は次数が $k-1$ 以下で、係数が一様に有界、ある次数の係数が一である多項式とする。
+\begin{lemma}[原典補題4.5の一行の場合]
+原典のグラフ・桁数の条件の下で $\sigma_0>r_0\kappa$ とする。遠い方の第一到着側について $|a_z|\le A$、$S>0$ で
+\[
+       \frac1S\sum_{e=(y,z)} f_e c_p a_z
+                     =P(W_y)+O(Q^{-2})                  \tag{5.2}
+\]
+が全ての出発点で成立するとき、$S/A\ll n^4 X^{\eta/2+\sigma_0}$。
+\end{lemma}
+実際、次数 $i$ の係数を一としたら単位行列の第 $i$ 行だけをその係数行に置き換える。他の行は単項式のままで、逆行列は非対角の成分の符号を変えるだけで有界。原典の配分では第 $i$ 行のみに $b_0$ 桁を与える。結論 $n\epsilon_X X^{1/2} Q A/S\gg1$ に代入すると上の評価になる。補題そのものに必要な入力を次章で追う。
+\begin{prop}[補題から第4章の評価へ]
+各 $\eps>0$ に対し、固定した台上の $C^k$ ノルムが一以下の実関数 $\psi$ について
+\[
+              \left|\mathcal L_X(\psi)\right|
+   :=\left|\sum_{p\notin S_{\rm bad}}\frac{\log p}{p}
+                     c_p\psi(\log(p/X))\right|\ll X^\eps
+\]
+となる $k$ がある。$S_{\rm bad}$ は除いた素数の有限集合である。
+\end{prop}
+\begin{proof}
+まず $0<\sigma_0<\min(1,\eps/2)$ を取り、$\eta,\theta>0$ を小さくして
+\[
+             r_0(\eta/2+\theta)<\sigma_0,\qquad
+                         \eta/2+\sigma_0<\eps
+\]
+とする。最後に $k\eta>3$ とする。発散する $X$ の列で左辺が $X^\eps$ 以上になったと仮定する。
+\[
+       \mathcal L_X\bigl(\psi(\,\cdot-\log(1+dW))\bigr)
+\]
+を $W=0$ で $k-1$ 次まで展開する。$k$ 階微分の各項には $d^k$ が現れ、各跡の評価と $\sum_{p\asymp X}(\log p)/p=O(1)$ から剰余は $O(X^{1/2}d^k)$。最大絶対値の係数を選ぶ。その絶対値 $S$ は定数項の絶対値以上で、$S\ge X^\eps$ である。その係数で割って $P$ を作る。
+
+(5.2) の $a_z$ は到着区間の中心でのテスト関数の値に選んだ係数の符号を掛け、一定にした密度で割る。台より少し広い区間で全色を取る。(5.1) を色について足すと平行移動した和が得られる。原典は到着区間の幅を $O(X^{-K_0})$、$K_0=8+1/2$ とし、標本化と展開の相対誤差を順に
+\[
+             O(X^{2-K_0-\eps}),\qquad
+             O(X^{1/2-k\eta-\eps})
+\]
+と抑える。いずれも $o(X^{-2})$ であり (5.2) が成立する。$A=O(1)$ なので補題から
+\[
+                  X^\eps\le S\ll n^4 X^{\eta/2+\sigma_0}.
+\]
+これは指数の選び方に反する。複素関数は実部と虚部に適用すればよい。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}[係数が最大の行]
+定数項で必ず割ると何が問題になるか。
+\end{exercise}
+\begin{proof}[解答]
+高次の係数との比が一様に有界とは限らない。最大絶対値の係数で割れば各係数の絶対値は一以下になる。
+\end{proof}
+\begin{exercise}[三元の共役類]
+全色の到着側で共役類の元が三つなら、各辺の重みを記せ。
+\end{exercise}
+\begin{proof}[解答]
+$b_z(\log p)/(3p)$。分解群の位数に由来する局所次数で重みを付けた結果が共役類上の一様測度である。
+\end{proof}
+\begin{exercise}[指数の順序]
+$r_0=4,\ \eps=1/10,\ \sigma_0=1/25$ で $\eta=\theta=1/200$ とできるか。
+\end{exercise}
+\begin{proof}[解答]
+$r_0\kappa=4\cdot3/400=3/100<1/25$、$\eta/2+\sigma_0=17/400<1/10$ だからよい。$k>600$ とする。
+\end{proof}
+\begin{exercise}[二つの誤差]
+遠い方で $H$ を $\sqrt{X/d}$ の二倍にすると、$n/(dH)$ と $nH/X$ はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+前者が半分、後者が二倍になる。最大値を小さくするには両者が同程度になる幅を選べばよい。
+\end{proof}
+\chapter{同じ観測の変化を二度測る}\label{c6}
+\Cl{原典 pp.27–63。補題5.2、6.5、6.14、6.15、命題7.3と補題8.3、8.6–8.9を用いる。原典の算術的切断の構成と解析的な一様評価は入力とし、各評価をつなぐ部分を示す。}
+\section{一様なまま相関を変える}\label{observation}
+有限環 $\Z/\ell^b\Z$ の中で $x,m$ を独立かつ一様に選ぶ。二回の観測を最初は $x,x$ とし、変更後は $x,x-m$ とする。各観測の分布は変わらない。一方、後者の組は独立である。実際 $(x,x-m)=(a,b')$ の逆像は $(a,a-b')$ 一つである。
+
+平均零、分散一の実関数 $f$ を用い二観測の得点の平均をとると、その二乗の期待値は
+\[
+ \E\left(\frac{f(x)+f(x)}2\right)^2=1,\qquad
+ \E\left(\frac{f(x)+f(x-m)}2\right)^2=\frac12 .
+\]
+この計算が以下の比較の出発点になる。同時に使える座標がない場面で、右辺のような量をどう定めるかが問題になる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\mode in {0/0,6/1}{
+\begin{scope}[shift={(\dx,0)}]
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+ \ifnum\mode=1 \fill[tealbook](.86*\i,.72*\j)circle(3pt);
+ \else \ifnum\i=\j\fill[coral](.86*\i,.72*\j)circle(6pt);\else\fill[rulegray](.86*\i,.72*\j)circle(.9pt);\fi\fi}}
+\end{scope}}
+\node[below]at(1.29,-.42){$(x,x)$};
+\node[below]at(7.29,-.42){$(x,x-m)$};
+\draw[go](3.4,1.1)--node[above]{第二成分}(5.17,1.1);
+\end{tikzpicture}
+\captionof{figure}{四元での模型。色つきの円の面積はその組の確率に比例する。各列にある確率の和を左右で比べよ。}
+\end{panel}
+\section{算術的な切断から辺の長さを得る}\label{lengths}
+原典第5節は \sacref{[S1] 命題19.6と第31–32節} の制限写像、Riemann--Roch 公式、局所の接触の計算を使う。ここが数論的テンソル幾何に由来する主要な入力の一つである。解析の側には原典 p.9 に明記された \artref{[Ar] 定理1.1} と \Rref{[56] 定理1.1} も入る。
+\begin{lemma}[原典補題5.2から使う部分]
+幅 $H$ で長さを割り $|U|_H=|U|/H$ とする。共通の対象 $\mathcal V$ は長さ一で、各辺 $e=(y,z)$ について全射の可換図がある。$\mu_y$ を出発側の中での頂点 $y$ の相対体積とする。$\epsilon_H=n/(dH)$ のとき
+\[
+  |\mathcal V_y|_H=\mu_y(1+O(\epsilon_H)),\qquad
+  |\mathcal V_e|_H=\mu_y f_e .
+\]
+$y$ から出る辺を任意に選び、重みの和を $a$ として、その商への同時制限を $r_y$ とすれば
+\[
+             |\im r_y|_H=\mu_y\{\min(1,a)+O(\epsilon_H)\}.
+\]
+\end{lemma}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$\mathcal V$};
+\node[blk](b)at(4.12,0){$\mathcal V_y$};
+\node[blk](c)at(0,-1.78){$\mathcal V_z$};
+\node[alt](d)at(4.12,-1.78){$\mathcal V_e$};
+\draw[go](a)--(b);\draw[go](a)--(c);\draw[go](b)--(d);\draw[go](c)--(d);
+\begin{scope}[shift={(6.33,-2.31)}]
+\draw[ax](0,0)--(4.71,0)node[right]{$a$};
+\draw[ax](0,0)--(0,2.84);
+\draw[tealbook,very thick](0,0)--(2,2)--(4.21,2);
+\draw[slate,dashed](0,2)node[left]{1}--(2,2)--(2,0)node[below]{1};
+\node at(3.41,1.1){$\min(1,a)$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左は辺を読む二経路の一致。右は同時制限の長さを $\mu_y$ で割った主項で、辺の重みを足し続けても一で止まる。}
+\end{panel}
+一辺ごとの長さだけからこの式は従わない。二つの写像が同じ核を持てば、別々に測った像の長さを足しただけでは同時に読める分を過大評価する。原典補題5.10は選択した全ての辺の核を一度に評価する。誤差を辺の本数倍せずに済むことが重要である。
+\section{共通の基底を使わない二乗平均}\label{energy}
+上位集合 $F_s$ が減少する旗を得点と呼ぶ。$s\le-h$ で全体、$s>h$ で零となるように切り詰める。以下の長さは既に規格化済みとする。有限分布に従って $F$ を選び
+\[
+ \begin{split}
+  d_F(U)&=\int_{-h}^h|U\cap F_s|\dd s-h|U|,\qquad
+  d(U)=\E d_F(U),\\
+  Z(t)&=\sup_{U\subseteq V}\{d(U)-t|U|\},\\
+  \mathsf E&=2\int_{-h}^h
+   \bigl(Z(t)-\ind_{t<0}(d(V)-t|V|)\bigr)\dd t
+ \end{split}                                             \tag{6.1}
+\]
+と定める。最後の量が原典定義6.2のエネルギーである。$Z(t)$ は部分対象を選ぶことで、全て採るか全て捨てるかの二択からどれだけ改善できるかを測るのに使われる。
+\begin{example}[共通分解のある場合]
+共通の直和分解で第 $j$ 成分の長さが $l_j$、得点の平均が $a_j$ とする。原典補題6.8の直和則により
+\[
+        Z(t)=\sum_j l_j(a_j-t)_+,\qquad
+        \mathsf E=\sum_j l_j a_j^2 .
+\]
+実際 $a_j\ge0$ なら $0\le t\le a_j$ で高さ $a_j-t$ の三角形が残り、$a_j<0$ なら $a_j\le t\le0$ で高さ $t-a_j$ の三角形が残る。面積を二倍すると同じ平方になる。
+\end{example}
+原典は一様な桁列を同じ大きさの組に分ける観測に対し、桁ごとの対象のテンソル積上の旗を作る。ここに \Yref{[61] 定理4.41} で同時に選ぶ持ち上げが使われる。観測同士を比べる補題6.14によれば、追加で $o(n)$ 桁だけ明かす変更は固定した $h$ で無視できる。近い方の共通対象を幅に応じて直和で繰り返すと、遠い方の出発側との比較で失う核の長さは合計 $O(n/(dH_{\rm near}))=O(n^{-3})$。同じ観測のエネルギーは二つのグラフで $o(1)$ しか違わない。
+\section{近い方で差を下から抑える}\label{omission}
+$u=k+1,\ N=r_0+u$ とし、第5章の一行の場合を考える。$M$ 桁の $r_0$ 個の語 $v$、$b_0$ 桁の $u$ 個の語 $x$ と同数の予備の語を用意する。能動的に用いる桁の総数は $T=r_0M+2ub_0$。原典はこれに移動のための桁を添える。$C(g_y)$ には単元成分があるので、$\ell^{b_0}$ を法として $l_y(C(g_y))=1$ となる線形形式を選べる。
+\[
+             m=l_y(v)\pmod{\ell^{b_0}},\qquad
+             o=v-C(g_y)m\pmod{\ell^M}.
+\]
+$m$ は定めた整数代表で読む。$o$ を観測し $m$ を隠す。$i$ 番の語は、初めに $x_i$、最後に $x_i-[P(W_y)m]$ を読む。角括弧は最も近い整数への丸めで中間なら上へ取る。他の $x_j$ はどちらでも $x_j-[W_y^j m]$ とし、予備の語は全て読む。観測と $m$ を与えれば $v,x$ を復元でき、逆に $m$ は自由に動く。
+\subsection{最初の読み取り}
+各辺で $R(h_z)v=R(h_z)o+c_pm$ が法 $\ell^M$ で成り立つ。近い方では $b'=b_0+\kappa n+O(1)$ に対し $|c_pm|/\ell^{b'}=o(1)$。従って $R(h_z)v$ の上位 $M-b'$ 桁は、繰り上がりの有界個の可能性を除いて決まる。原典補題7.4で使う補助観測は、このような桁を $r_0$ 座標で取り、これに予備の $u b_0$ 桁と $x_i$ の $b_0$ 桁を加える。残る位置は
+\[
+            F_0=T-r_0(M-b')-ub_0-b_0
+                     =r_0 b'+(u-1)b_0
+\]
+個である。ここだけの $F_0$ は桁数である。
+\subsection{最後の読み取り}
+終点で $p\simeq e^{t_z-t_y}$ と $p\equiv\chicy(h_z)/\chicy(g_y)$ を併用する。原典補題7.5の予備の語への座標変換により、隠れる方向は第5章で作った $N$ 成分の列になる。格子の指数による固定桁の調整後、$N$ 個の出発側から一つを一様に選ぶと、各層の $N$ 桁のうち隠れる位置が一つずつ異なる。各位置を読む確率は $1-1/N$ である。
+\begin{prop}[原典命題7.3の差]
+$\gamma=\sigma_0-r_0\kappa>0$ とする。近い方の最初と最後のエネルギーには
+\[
+     \mathsf E_0-\mathsf E_1\ge
+       \sigma_0\left(\frac1{N-\gamma/\sigma_0}-\frac1N\right)
+                            -o_*(1)                         \tag{6.2}
+\]
+という差がある。$o_*(1)$ は切り詰めの高さを十分大きく選び、次いで $X$ を大きくして小さくできる誤差である。
+\end{prop}
+\begin{proof}
+原典の対の評価と共通の接頭部分の比較を入力として数を整理する。初めは、残った $F_0$ 箇所に合計 $b_0$ の不足分を等分すると
+\[
+      D_0=\frac{T-F_0+F_0(1-b_0/F_0)^2}{n}
+                   =\frac{T-2b_0+b_0^2/F_0}{n}
+\]
+を得る。具体的には各補助観測に重み $b_0/F_0$、全桁の観測に $1-b_0/F_0$ を与え、合計 $A_0=1+r_0b_0/F_0$ で割る。補題6.15によるエネルギーの上界は $D_0/A_0^2$、補題7.4による最初の観測との平均内積の下界は $D_0/A_0$ である（いずれも $o_*(1)$ を除く）。補題6.5の Cauchy--Schwarz 型の不等式で $\mathsf E_0\ge D_0-o_*(1)$。
+
+最後は補題6.15による上界が
+\[
+     \mathsf E_1\le\frac{T-Nb_0+Nb_0(1-1/N)^2}{n}+o_*(1).
+\]
+引き算し、$b_0/n\to\sigma_0$、$F_0/b_0\to N-\gamma/\sigma_0$ を使えば (6.2) が得られる。
+\end{proof}
+\section{遠い方では差を消せるか}\label{transport}
+(5.2) が強すぎると仮定する。すなわちある列で $n\epsilon_X X^{1/2} Q A/S\to0$ とする。原典第8節は閾値 $t$ ごとに全ての出発点を使う費用
+\[
+                            C_t=h-t-Z(t)
+\]
+を考える。これは原典定義8.1の極小化で $|P_{i,s}U|=|U|-|U\cap\ker P_{i,s}|$ と書き、全体の長さ一と (6.1) を代入した式である。
+\subsection{端点を変えずに滑らかにする}
+出発点を一つずつ有効にした費用の増分を $m_y$、到着点での各辺の増分を $m_e$ とする。原典補題8.3では同時制限の評価を用い、二つの到着側を合わせて
+\[
+                       \sum_e |m_e-f_e m_{y(e)}|
+                                 =O_h(\epsilon_X)
+\]
+を得る。これが平均化した費用の微分を出発側から到着側へ移すときの誤差を抑える。到着点 $z$ で入る辺の跡を並べたベクトルを $\mb c_z$ とする。補題8.6によれば同じ $z$ の観測に共通な変数変換によって、滑らかにした局所費用には周期 $\mb c_z$ がある。従って
+\[
+       \int_0^1\partial_{\mb c_z}F_z(\zeta+t'\mb c_z)\dd t'
+                     =F_z(\zeta+\mb c_z)-F_z(\zeta)=0 .
+\]
+局所の周期で平均した導関数が消えるという計算である。
+\subsection{出発側へ戻す}
+移動のための法の生成元を $\Pi_D$ とする。各到着点で速度 $\Pi_D(a_z/S)\mb c_z$ を選ぶと、(5.2) によって出発側の対応する速度は $\Pi_D P(W_y)+O(|\Pi_D|Q^{-2})$ になる。原典補題8.7、8.9と第8節第6項の速度の上界を用いると、平均費用のこの方向の微分は
+\[
+               O_h\left(n\epsilon_X\,QX^{1/2}A/S\right)=o(1)
+\]
+である。両端の近似は補題8.6による。線分上で積分すると変更前後の $C_t$ は $|t|\le h$ に一様に $o(1)$ しか違わない。両者の一次の平均 $d(V)$ も $o(1)$ だから (6.1) によりエネルギーの差は $o(1)$。
+\notice{二つの極限の順序}{先に (6.2) の正の差が残るよう $h$ を固定する。その上で $X$ を大きくする。補題6.14により遠い方の差が消えれば近い方でも消え、矛盾となる。これが第5章で用いた一行の配分の結論である。}
+\clearpage
+\exercises
+\begin{exercise}[三回の観測]
+三回の得点が独立で各々平均零、分散一なら平均の二乗の期待値は何か。
+\end{exercise}
+\begin{proof}[解答]
+対角項の三つが一で、他の項は零。九で割って $1/3$。
+\end{proof}
+\begin{exercise}[重みの飽和]
+選んだ辺の重みが $0.9,0.8$ のとき、像の長さの主項は $1.7\mu_y$ か。
+\end{exercise}
+\begin{proof}[解答]
+$\min(1,1.7)=1$ より $\mu_y$。元の空間の長さを超えない。
+\end{proof}
+\begin{exercise}[最後の二乗]
+$N=4$ で一層の位置ごとの読み取り確率の二乗を足せ。
+\end{exercise}
+\begin{proof}[解答]
+四箇所で各 $3/4$、二乗和は $4(3/4)^2=9/4$。読み取った総数三との違いがエネルギーに現れる。
+\end{proof}
+\begin{exercise}[一様性を失う場合]
+微分の評価の定数が $h$ に依存するとき、初めから $h=X$ として同じ結論を出してよいか。
+\end{exercise}
+\begin{proof}[解答]
+よくない。定数が $X$ とともに大きくなり得る。固定した $h$ で $X$ を動かす順序が必要である。
+\end{proof}
+\chapter{中心の係数を決める二つの道}\label{c7}
+\Cl{原典 pp.4–5, 63、第1節第1–2項と第8節第7項。\sacdref{[S4] 定理1.2、1.3、系32.6} を使う。$z=s-1$、$r=\rank A(K)$、$B=\Res_{K/\Q}A$ とする。}
+\section{同種で変わらない差を取り出す}\label{discrepancy}
+第4章で得た正の実軸に沿う延長を $L(A/K,1+z)$ と書く。まず中心の小円板への移行を [S4] の相対的な比較から行う。
+\begin{theorem}[{入力、[S4] 定理1.2と原典の式(1.3)}]
+$G_\Q$ 不変かつ直積に関して加法的な実数値関数 $\delta$ が、$\Qa$ 上のアーベル多様体の同種類に定まる。原典が扱う延長の枝は中心の近くで
+\[
+       L(A/K,1+z)=z^r u(z),\qquad
+        \frac1{[K:\Q]}\log\frac{|u(0)|}{\QB(A/K)}
+                     =\delta(\bar A)                     \tag{7.1}
+\]
+となる。$u$ は正則で零点を持たない。第4章の枝にもこの主張を適用できる。
+\end{theorem}
+ここで $\bar A$ は代数閉包に係数を拡大したものを表す。正の実数 $z$ から近づけば $u(z)>0$ であり、連続性と $u(0)\ne0$ から $u(0)>0$ が従う。半平面で $L/z^r$ を取り、小円板で $u$ を取る。共通部分が右半円板で連結なので、一致の定理により二つの正則関数は貼り合わさる。
+\begin{corollary}[拡大での比]
+$[M:K]=d$ とし、同じ多様体を $M$ に移したときの先頭係数を $\Lstar(A/M)$ と書く。相対比較と正値性だけで
+\[
+        \frac{\Lstar(A/M)}{\Lstar(A/K)^d}
+                    =\frac{\QB(A/M)}{\QB(A/K)^d}
+\]
+が得られる。
+\end{corollary}
+\begin{proof}
+(7.1) を $M$ に適用した式から、対数を分母の次数で割る前の $K$ の式の $d$ 倍を引く。$[M:\Q]=d[K:\Q]$ で $\delta$ が消える。二つの体で階数が一致する必要はない。
+\end{proof}
+\begin{example}[二次体に戻る]
+第3章の $E$ なら、$j=0,1$ のそれぞれで
+\[
+       \frac{\QB(E/K_j)}{\QB(E/\Q)^2}
+                   =\frac{\Lstar(F_j/\Q)}{\Lstar(E/\Q)} .
+\]
+これは (3.1) と上の系による。三曲線は幾何的に同型であるため、$[K_j:\Q]$ を考慮した後には差が残らない。だが一般の単純アーベル曲面の $\delta$ を、楕円曲線の値だけから加法性で決めることはできない。
+\end{example}
+\section{絶対比較を使う場所}\label{absolute}
+\begin{theorem}[{入力、[S4] 定理1.3}]
+(7.1) の関数 $\delta$ は恒等的に零である。
+\end{theorem}
+原典は係数制限した $B/\Q$ で絶対比較を用いる。第2章の分解とガロア不変性により
+\[
+           0=\delta(\bar B)=\sum_{\sigma:K\hookrightarrow\Qa}
+                    \delta(\bar A^\sigma)=[K:\Q]\delta(\bar A).
+\]
+ゆえに $u(0)=\QB(A/K)$。この等式と (7.1) の $z^r$ が式(0.1) を与える。最初の零は絶対比較の結論である。加法性の計算だけで零を得たわけではない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){相対比較\\$z^r u(z)$};
+\node[blk](b)at(0,-2.02){絶対比較\\$\delta=0$};
+\node[alt](c)at(4.75,-1.01){$\displaystyle |u(0)|=\QB(A/K)$};
+\node[blk](d)at(4.75,-3.27){滑らかな跡の和\\$L(1+z)>0,\ z>0$};
+\node[alt](e)at(9.49,-1.01){$u(0)=\QB(A/K)$};
+\draw[go](a.east)--(c.north west);
+\draw[go](b.east)--(c.south west);
+\draw[go](c)--(e);
+\draw[go,rounded corners](d.east)-|(e.south);
+\end{tikzpicture}
+\captionof{figure}{縦に異なる二種類の比較と、右から来た枝の正値性を用いる。最後の矢印で絶対値を外す。}
+\end{panel}
+\section{もう一つの規格化}\label{residue}
+第二の計算では、階数一つに対して乗法群 $\GM$ が一つ現れる。$B$ とその双対の点で Poincaré 束を使い、直線束の零切断を除くと各繊維には $\GM$ が作用する。原典が用いる標識付き拡大 $G$ のトーラス部分は分裂しており、その次元が $r$ である。ここでは [S4] の系32.6に出る対数の補正を確かめる。
+\subsection{省いた素数を明記する}
+有限集合 $S_f$ を用い
+\[
+ \zeta^S(1+z)=\zeta(1+z)\prod_{p\in S_f}(1-p^{-1-z}),
+      \qquad b_S=\prod_{p\in S_f}(1-1/p)
+\]
+とおく。原典の $S$ は比較のため選んだ集合で、$S_f$ はその有限部分である。$\zeta$ の留数が一なので $\zeta^S(1+z)=b_S/z+O(1)$。
+\begin{lemma}[分裂トーラスの補正]
+$\zeta^S(1+z)^r$ を積から取り除く操作は、その絶対値の対数に
+\[
+                    r\log|z|-r\log b_S+o(1)
+\]
+を加える。
+\end{lemma}
+\begin{proof}
+$z\zeta^S(1+z)/b_S$ は零で一の値を取る正則関数であり、近くで絶対値の対数は零に近づく。残る二項の符号は積から外すために逆になる。
+\end{proof}
+\subsection{体積と局所の補正を合わせる}
+$D_{B,S}(0)=\prod_{p\in S_f}P_{B,p}(p^{-1})$ とする。これは正である。[S4] p.214 で \saccref{[S3] 定理5.3} を使って得る標識付きの体積は
+\[
+              V_S(G)=\QB(B/\Q)D_{B,S}(0)b_S^r .
+\]
+従って補正後の正則な部分の候補は
+\[
+     \log V_S(G)-r\log b_S-\log D_{B,S}(0)=\log\QB(B/\Q).
+\]
+第二項はゼータ関数を取り除くため、第三項は省いた $B$ の因子を戻すためである。
+\begin{example}[小さい集合で符号を見る]
+補正の計算例として $S_f=\{2,3\}, r=2$ を取れば $b_S=1/3$。標識付き体積の側に $-2\log 3$ が現れ、外す操作の側に $+2\log 3$ が現れる。この二素数が原典の系を構成する十分な集合だという主張は含めない。
+\end{example}
+\section{円周の比較と調和関数}\label{circle}
+実際にこの定数が得られるには、体積の局所的な移動の和が零であることが必要になる。[S4] の系32.6は $C=\ker(\Res_{\Q(\ii)/\Q}\GM\to\GM)$ というノルム一のトーラスを使う。$C(\R)$ は単位円である。原典の規格では実周期 $2\pi$、二での格子の寄与 $1/8$ が合わさって
+\[
+               2\pi\cdot\tfrac18=\tfrac\pi4
+                   =L(\chi_{-4},1)
+\]
+となる。最後の等号は $1-1/3+1/5-\cdots=\arctan1$ による。省く因子を両側に反映すると、円の局所移動の総和は零となる。
+
+[S4] は Lie 代数の完全列を使ってアーベル部分と各トーラス方向を分ける。後者を円の比較に移し、二通りの経路の差に \sacbref{[S2] 定理7.10} を適用して、$G$ の移動の総和が円の総和の $r$ 倍になることを導く。さらに \strongref{[Ell] 定理1.4} の調和性などを使う。ここで楕円曲線の先頭係数を既知の定数としては使わない。
+\begin{theorem}[{入力、[S4] 系32.6、p.214}]
+省いた因子を戻した半ポテンシャル $P_B$ について、原点近くの局所可積分関数の等式として
+\[
+          P_B(z)=r\log|z|+H(z),\qquad
+          H(0)=\log\QB(A/K)                              \tag{7.2}
+\]
+が成り立つ。$H$ は調和関数である。
+\end{theorem}
+ここで $P_B$ は局所多項式 $P_{B,p}$ と異なる。[S4] が算術的切断から作る実数値の量で、絶対収束域における対数絶対値と比較される。関数を割り算する前に、この比較が中心の右近くまで届くかを調べる。
+\section{絶対値一の商を決定する}\label{quotient}
+[S4] 補題7.2によれば比較のための領域 $O$ と $\Rea z>0$ との共通部分は連結で、正の実軸を含む。そこにある絶対収束域では (2.2) が成立する。[S4] 系11.3により、共通部分で $P_B=\log|L(A/K,1+z)|$ が局所 $L^1$ の意味で成立する。円板を $O$ に収まるよう縮める。
+\begin{prop}[第二の計算の結末]
+第4章の延長と比較 (7.2) を用いれば $L(A/K,1+z)/z^r$ は原点で正則で値 $\QB(A/K)$ を持つ。
+\end{prop}
+\begin{proof}
+円板は単連結なので $\Rea h=H,\ h(0)=H(0)$ を満たす正則関数 $h$ がある。右半円板で
+\[
+              U(z)=\frac{L(A/K,1+z)}{z^r e^{h(z)}}
+\]
+を取ると、$\log|U|=0$ がほとんど至る所で成り立つ。もし絶対値が一でない点があれば連続性からその近傍でも一でなくなり、正の面積を持つので矛盾。よって $|U|=1$ が至る所で成り立つ。開写像定理から $U$ は定数である。
+
+実数 $z>0$ で分子と $z^r$ は正。さらに $\Ima h(z)\to0$ なので、$U(z)/|U(z)|\to1$。従って定数は一である。右半円板で $L/z^r=e^h$ が成立し、右辺は原点まで正則で $e^{h(0)}=\QB(A/K)$ となる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[mist](0,-1.65)rectangle(2.79,1.65);
+\draw[slate,thick](0,0)circle(1.34);
+\draw[ax](-1.9,0)--(3.07,0)node[right]{$z$};
+\draw[coral,very thick,->](1.23,0)--(.08,0);
+\node at(1.94,1.19){$\Rea z>0$};
+\draw[go](3.87,0)--node[above]{$U$}(6.02,0);
+\draw[tealbook](8.3,0)circle(1.34);
+\draw[ax](6.31,0)--(10.25,0);
+\fill[coral](9.64,0)circle(3pt)node[below right]{$1$};
+\node at(8.3,-1.78){$|U|=1$};
+\end{tikzpicture}
+\captionof{figure}{商が円周に値を取るところまでが絶対値の比較。像が一点になることと、その点が右端の一になることには別々の理由がある。}
+\end{panel}
+\exercises
+\begin{exercise}[一価性]
+円板内で得た正則関数が右半平面のものと小さな正の実数で一致する。右半円板全体で一致するのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+正の実数の区間は右半円板の内部に集積点を持つ。共通部分は連結だから一致の定理が適用できる。
+\end{proof}
+\begin{exercise}[規格化した調和共役]
+$h(0)=H(0)+\ii\theta$ と選んだときの商の定数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+商の絶対値は一のまま、偏角の極限は $-\theta$。従って $e^{-\ii\theta}$ となり、$e^{h(0)}$ と掛けると同じ正の数を得る。
+\end{proof}
+\begin{exercise}[留数が別の数なら]
+取り除く因子の留数が $b_S$ から $2b_S$ になるとき、他を固定して対数の正則部分がどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+$-r\log 2$ だけ変わる。従って体積の規格を固定せず因子だけを二倍することはできない。
+\end{proof}
+\begin{exercise}[階数零]
+$r=0$ のときの二つの計算で消える項と、残る仕事を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$z^r=1$ で対数特異項と $r\log b_S$ が消える。レギュレーターも一である。周期や成分数、捩れ、$\Sha$ の比較、そして中心値の正の符号は依然として必要である。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{先頭係数を測る量}
+\begin{indexsheet}
+\indexrow{germ}{central order}{中心での零の位数}{1 序}
+\indexrow{germ}{leading coefficient}{テイラー展開の先頭係数}{1 定理1.1}
+\indexrow{product}{finite Euler factors}{有限素点のオイラー因子}{1 式(1.1)前}
+\indexrow{product}{geometric Frobenius}{幾何的フロベニウス}{1 定理1.1前}
+\indexrow{claim}{single-valued}{一価の}{1 定理1.1}
+\indexrow{height}{height pairing}{高さの双線形形式}{1 式(1.1)後}
+\indexrow{height}{empty determinant}{零行零列の行列式}{1 式(1.1)後}
+\indexrow{local}{kernel of localization}{局所化の核}{4 §1.1}
+\indexrow{components}{component group}{成分群}{1 式(1.1)後}
+\indexrow{period}{invariant top differential}{不変な最高次微分形式}{1 式(1.1)後}
+\indexrow{period}{field discriminant}{数体の判別式}{1 式(1.1)後}
+\indexrow{weil}{restriction of scalars}{係数制限}{4 §1.1}
+\indexrow{inertia}{ramification index}{分岐指数}{3 §1.1}
+\indexrow{cycle}{return map}{一巡して戻る写像}{3 §1.1}
+\indexrow{transfer}{integral basis}{整数環の整基底}{5 §1.2}
+\end{indexsheet}
+\clearpage
+\section*{跡の和とグラフ}
+\begin{indexsheet}
+\indexrow{splitlocal}{inertia invariants}{惰性群の不変部分}{3 §1.1}
+\indexrow{derivatives}{Taylor coefficient}{テイラー係数}{63 §8.7}
+\indexrow{firstpower}{reciprocal roots}{局所多項式の逆根}{4 §1.1}
+\indexrow{firstpower}{class function}{共役類上一定の関数}{6 定理1.3}
+\indexrow{window}{smooth windows}{滑らかな重みの区間}{6 定理1.3後}
+\indexrow{ray}{holomorphic logarithm}{正則な対数}{6 定理1.2}
+\indexrow{translate}{cyclotomic character}{円分指標}{9 命題1.4}
+\indexrow{table}{translation rank}{平行移動で張る次元}{10 定義2.1}
+\indexrow{table}{full lattice}{最大階数の格子}{22 式(4.2)後}
+\indexrow{edges}{time interval}{時刻の区間}{23 定義4.2}
+\indexrow{edges}{prime edges}{素数に対応する辺}{24 定義4.3}
+\indexrow{edges}{edge weights}{辺の重み}{24 §4.4}
+\indexrow{scales}{source sides}{出発側の集合}{23 §4.3}
+\indexrow{allocation}{polynomial responses}{移動に対する多項式応答}{25 定義4.4}
+\indexrow{allocation}{allocation of digits}{桁の配分}{25 補題4.5}
+\end{indexsheet}
+\clearpage
+\section*{エネルギーと比較}
+\begin{indexsheet}
+\indexrow{observation}{independent uniform residues}{独立一様な剰余}{2 序}
+\indexrow{lengths}{normalized lengths}{規格化した長さ}{27 定義5.1}
+\indexrow{lengths}{commuting squares}{可換な正方形}{28 補題5.2}
+\indexrow{energy}{law of scores}{得点を選ぶ分布}{40 定義6.2}
+\indexrow{energy}{clipping height}{切り詰めの高さ}{39 図1}
+\indexrow{energy}{comparison of readings}{読み取りの比較}{47 補題6.14}
+\indexrow{omission}{common prefixes}{共通の接頭部分}{48 補題6.15}
+\indexrow{omission}{energy gap}{エネルギーの差}{52 命題7.3}
+\indexrow{transport}{cost at a threshold}{閾値での費用}{57 定義8.1}
+\indexrow{transport}{local periods}{局所の周期}{60 補題8.6}
+\indexrow{discrepancy}{geometric isogeny classes}{幾何的な同種類}{4 式(1.3)後}
+\indexrow{absolute}{absolute comparison}{絶対比較}{4 §1.1}
+\indexrow{residue}{zeta residue}{ゼータ関数の留数}{5 §1.2}
+\indexrow{circle}{norm-one circle}{ノルム一の円周}{5 §1.2}
+\indexrow{quotient}{open mapping theorem}{開写像定理}{5 §1.2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace OpenAI, \orig{\textit{The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields}}（OpenAI 2026年12月25日版）。
+
+\paragraph{三つの等式を結ぶ}
+p.1 の式(1.1) から p.4 の式(1.3) に進む。途中で使う式(1.2) は $s=1$ の右側の評価である。p.6 の定理1.2では捻りを自明とし、定理1.3では類関数を一として、必要な部分を抜き出せる。
+\paragraph{曲線の例を再計算する}
+\strongref{[Ell] 補題20.1、式(21.1)、系21.1、系22.3} を順に参照する。第3章では階数、符号、導手を確かめた後、中心で最初に残る積分を一つずつ選んだ。$L$ 関数とガンマ因子を付けた関数で、その次の係数も同じとは限らない。
+\paragraph{相殺の証明を追う}
+p.9 の命題1.4、pp.25–26 の補題4.5と一行への配分、p.39 の図1を先に見る。p.28 の補題5.2の第三項が二つの幅を結ぶ。p.52 の命題7.3から p.63 の第8節第6項へ進み、固定した切り詰めの高さで矛盾になることを確かめる。
+\paragraph{絶対値と符号を照合する}
+\sacdref{[S4] p.3 の定理1.2と1.3} が第一の計算、同じ原稿の pp.28, 46, 214 の補題7.2、系11.3、系32.6が第二の計算の入力となる。原典 p.5 の商が定数となるところで、さらに符号を使う。
+\notice{読後の問い}{右半平面で零点がなく、中心での位数と先頭係数の絶対値が決まっているとする。係数が実数と分からない捻りでは、どこまで同じ証明を進められるだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
