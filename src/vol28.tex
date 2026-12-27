@@ -1,0 +1,1618 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第28巻　算術テンソル幾何と根判別式が有界な拡大での高さ　v01},pdfsubject={無限拡大での相対Bogomolov性},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第28巻\quad 算術テンソル幾何と根判別式が有界な拡大での高さ}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Href}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://arxiv.org/pdf/2612.33963v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\DF}{D^*(\mathcal F)}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Diff}{\mathfrak D}
+\newcommand{\dis}{\mathfrak d}
+\newcommand{\pv}{\mathfrak p_v}
+\newcommand{\tiltO}{\OO_{\Cp^\flat}}
+\newcommand{\Ainf}{A_{\rm inf}}
+\newcommand{\Vt}{\mathcal V}
+\newcommand{\Np}{N_S}
+\newcommand{\alc}{\alpha_n}
+\newcommand{\Nv}{\nu_v}
+\newcommand{\Nw}{\nu_w}
+\newcommand{\Ov}{\OO_{K_v}}
+\newcommand{\Over}{\OO_{L_w}}
+\newcommand{\liftb}[1]{\langle #1\rangle}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\logp}{\log^+}
+\newcommand{\Drel}{D_{L/K}}
+\newcommand{\Wcal}{W_R}
+\newcommand{\Ns}{\mathcal K_S^{\rm t}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,28};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第28巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){根判別式が有界な拡大での高さ};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){無限拡大での相対Bogomolov性};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[shift={(-54,-32)},x=10mm,y=10mm]
+\foreach \j in {0,1,...,6}{
+ \draw[opacity=.19,white](0,\j)--(10.85,\j);
+ \node[white,left]at(-.05,\j){$\j$};}
+\foreach \i/\n in {0/1,1/2,2/4,3/8,4/16,5/32}{
+ \pgfmathsetmacro{\u}{.91+1.79*\i}
+ \pgfmathsetmacro{\h}{1/\n}
+ \pgfmathsetmacro{\d}{\i+1-\h}
+ \fill[sea,opacity=.48](\u-.53,0)rectangle(\u+.53,\d);
+ \draw[sea,thick](\u-.53,\d)--(\u+.53,\d);
+ \fill[sun,opacity=.87](\u-.53,\d)rectangle(\u+.53,\i+1);
+ \draw[sun,thick](\u-.53,\i+1)--(\u+.53,\i+1);
+ \node[white,below]at(\u,-.11){$\n$};}
+\node[white]at(11.25,-.45){$n$};
+\node[sea,anchor=west]at(.43,6.69){$\displaystyle D_{\Q(\alpha_n)}/\log2$};
+\node[sun,anchor=west]at(4.78,6.69){$\displaystyle h(\alpha_n)/\log2$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \alpha_n=2^{1/n},\qquad D_{\Q(\alpha_n)}+h(\alpha_n)=\log(2n)\quad(n=2^a)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $2$ の平方根、その平方根、さらにその平方根と進むと、絶対対数高さは毎回半分になる。一方、各段の体の判別式を体の次数で規格化しても、その対数は際限なく大きくなる。
+
+無限拡大の中のどの有限部分体でも、この最後の量が一定の範囲に収まるとしよう。一の冪根を除いて、零でない数の高さは零から一様に離れるだろうか。その拡大の外にある二次の元、三次の元についてはどうだろうか。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Piyush Kumar Jha・R. Thangadurai, \orig{\textit{Heights in algebraic extensions of bounded root discriminant}}（arXiv 2612.33963v1）。定理Aと系B、Cを目標にする。高さの下界には \Href{原典 [29] の定理2.1} を仮定する。判別式を生成元の高さで抑える定理Dにはこの仮定はなく、第5章で証明する。
+\section*{前提と範囲}
+\bookref{8}{第8巻}の高さの局所分解、\bookref{14}{第14巻}のスペクトル高さ不等式に続く。局所体の整数環、相対判別式、ケーラー微分を復習しながら使う。原典後半の正規閉包に関する群論的議論は、適用範囲を知るために結論の一部だけを紹介する。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{$n=2^a$ に対して高さを黄、対数根判別式を青緑で表し、どちらも $\log2$ を単位とした。二色の和の公式を第1章で示す。}
+\chapterfree{小さい高さと分岐}\label{map}
+\noindent 体を上げると変わる量と、どの体でも同じ値を取る量を整理してから、二つの不等式を組み合わせる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　高さの小さい数}\\絶対次数が増大するときの反例と、相対次数という条件};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　根判別式}\\局所の分岐を測り、有限拡大の塔で足し合わせる};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　微分が測る量}\\元を冪乗したときの\\消滅イデアルを計算};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　一次係数の評価}\\付値環の持ち上げから\\微分の項を取り出す};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　二つの区間}\\積分と接触項を計算して、定数を有理数で挟む};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　行列式と判別式}\\同次式で共役の差を\\一度に評価する};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　相対次数}\\ノルムで体を小さくし\\下界を元に戻す};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　無限拡大へ}\\有限部分体に共通な整数を選び、相対次数を保って降りる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 序章の二の冪根と第1章の二次体から始めよう。定理Aの骨格を先に見たい場合は、第2章末と第4章末の不等式を認めて、第5章から第7章へ進むこともできる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　高さの小さい数}\label{zero}
+\Cl{原典 第1.1–1.5節。対数は自然対数とする。体は一つの代数閉包 $\Qa$ の中で考える。}
+\section{冪根を繰り返し取る}\label{weird}
+正整数 $n$ に対して $\alc$ を正の実数で $\alc^n=2$ を満たすものとする。多項式 $X^n-2$ は素数二で Eisenstein の条件を満たすから既約である。共役は一の $n$ 乗根を掛けた $n$ 個で、絶対値は全て $2^{1/n}$ となる。
+\begin{definition}[絶対対数高さ]
+零でない代数的数 $x$ について、整数係数の原始既約多項式を
+\[
+         f_x(X)=a\prod_{i=1}^{d}(X-x_i),\qquad a>0
+\]
+と書く。$d=d(x)=[\Q(x):\Q]$ として
+\[
+ M(x)=a\prod_{i=1}^d\max(1,|x_i|),\qquad
+ h(x)=\frac{\log M(x)}{d(x)}
+\]
+と定める。$M(x)$ をマーラー測度という。零については $h(0)=0$ とする。
+\end{definition}
+$\alc$ の場合は $M(\alc)=2$。従って
+\[
+             h(\alc)=\frac{\log 2}{n},\qquad
+             d(\alc)h(\alc)=\log 2.
+\]
+測度のほうは一定であっても、高さは零にいくらでも近づく。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \n/\u in {2/0,4/4.12,8/8.24}{
+\begin{scope}[shift={(\u,0)}]
+\pgfmathsetmacro{\r}{2^(1/\n)}
+\draw[slate,opacity=.55](-1.65,0)--(1.65,0);
+\draw[slate,opacity=.55](0,-1.56)--(0,1.56);
+\draw[tealbook,dashed](0,0)circle(1);
+\draw[coral](0,0)circle(\r);
+\foreach \j in {1,...,\n}{\fill[coral]({360*\j/\n}:\r)circle(2pt);}
+\node[ink]at(0,-1.98){$n=\n$};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{二、四、八次の共役。点の個数は増えるが、実線の半径は破線の単位円に近づいていく。}
+\end{panel}
+\section{高さ零と正の下界}\label{bogo}
+\begin{theorem}[Kronecker]
+零でない代数的数について $h(x)=0$ と $x$ が一の冪根であることは同値である。
+\end{theorem}
+\begin{proof}
+一の冪根は代数的整数で、全ての共役の絶対値が一だから高さは零である。逆に高さが零なら $a=1$ かつ全ての $|x_i|\le1$。各 $m\ge1$ について
+\[
+                   \prod_i(X-x_i^m)
+\]
+の係数は共役に関して対称で有理数かつ代数的整数、従って整数である。$X^{d-j}$ の係数の絶対値は $\binom dj$ 以下なので、これらの多項式は有限個しかない。根の和集合も有限集合である。従って二つの異なる冪が等しく、$x\ne0$ より結論を得る。
+\end{proof}
+\begin{definition}[Bogomolov 性]
+集合 $X\subset\Qa$ に対して、ある定数 $c>0$ が存在し、乗法位数が無限の全ての $x\in X\setminus\{0\}$ で $h(x)\ge c$ ならば、$X$ は Bogomolov 性をもつという。
+\end{definition}
+数体 $K$ はこの性質をもつ。実際、$[K:\Q]=d_0$ として $h(x)\le1$ の範囲を考えると $M(x)\le e^{d_0}$。多項式の各係数は絶対値が $2^{d_0}e^{d_0}$ 以下の整数で次数は $d_0$ 以下だから、やはり根の候補は有限である。この中の正の高さと一の最小値を取ればよい。
+
+無限拡大 $\FF$ では次数を固定できない。特に $\FF=\bigcup_{a\ge0}\Q(2^{1/2^a})$ は体の増大列の和で体となるが、冒頭の計算により Bogomolov 性をもたない。
+\section{体の外にある元}\label{relative}
+$\FF/\Q$ を代数拡大とする。正整数 $R$ を固定して
+\[
+                 X_R(\FF)=\{x\in\Qa:[\FF(x):\FF]\le R\}
+\]
+と置く。$X_1(\FF)=\FF$ である。一般には $X_R$ は集合で、元の和や積について閉じているとは限らない。例えば $\sqrt2,\sqrt3\in X_2(\Q)$ だが、その和 $\xi$ は
+\[
+                  \xi^{-1}=\sqrt3-\sqrt2
+\]
+より両方の平方根を生成し、次数は四である。
+\begin{theorem}[本巻で読む原典の定理Aの定性的な形]
+$\FF/\Q$ の全ての有限部分体 $K$ に対し
+\[
+                D_K=\frac{\log|\Disc K|}{[K:\Q]}
+\]
+が上に有界であるとする。\Href{[29] 定理2.1} を仮定すると、各 $R\ge1$ に対し $X_R(\FF)$ は Bogomolov 性をもつ。
+\end{theorem}
+ここで $|\Disc K|^{1/[K:\Q]}$ が根判別式で、$D_K$ はその対数である。条件は $\FF$ の有限部分体についてだけ要求される。$x$ を加えた拡大の判別式の上界が初めから与えられているわけではない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.9cm]
+\node[blk](a)at(0,0){$\Q$};
+\node[blk](b)at(0,1.87){$K$};
+\node[blk](c)at(0,3.89){$\FF$};
+\node[alt](d)at(5.44,1.87){$K(x)$};
+\node[alt](e)at(5.44,3.89){$\FF(x)$};
+\draw[go](a)--(b);\draw[go](b)--(c);\draw[go](d)--(e);
+\draw[go](c)--node[above]{$r\le R$}(e);
+\draw[go](b)--node[above]{$r$}(d);
+\node[tealbook,left,font=\small]at(-.68,1.87){$D_K$ を抑える};
+\node[coral,right,font=\small]at(6.32,1.87){分岐は未知};
+\end{tikzpicture}
+\captionof{figure}{$x$ ごとに適当な有限部分体 $K$ を取れば二つの横の次数を等しくできる。右下の分岐は後から評価する。}
+\end{panel}
+\section{マーラー測度との関係}\label{versus}
+高さの下界が $h(x)\ge c$ であれば、同じ元について
+\[
+                             \log M(x)\ge c\,d(x)
+\]
+となる。Lehmer の問題で問われる $\log M(x)$ の正の定数下界よりも、指定した集合では次数の分だけ強い。しかし $R$ を増やして全ての代数的数を取ると、定数は $R$ に依存する。これで全体にわたる一様な下界を得たとはいえない。
+\notice{読み分け}{$x$ の絶対次数と $\FF$ 上の相対次数は異なる。$\FF$ の中の元なら後者は一である。絶対次数の増加に耐える定数を作るには、$\FF$ の有限部分体ごとの情報をまとめる必要がある。}
+\clearpage
+\subsection{一つの体で下界を求める}
+$\Q(i)$ の場合には最良の値も求まる。ガウス整数はユークリッド整域なので、$x\in\Q(i)^\times$ を互いに素なガウス整数の比 $a/b$ と書ける。第1章で学ぶ局所表示から
+\[
+                          h(x)=\log\max(|a|,|b|)
+\]
+となる。実際、有限の場所での寄与の和は $\log |b|$、二つの複素埋め込みに対応する寄与の平均は $\log\max(1,|a|/|b|)$ である。$a,b$ が両方とも単数なら比は一の冪根となる。そうでなければどちらかのノルムは二以上であり、$x=1+i$ のときに最小の正の値 $(\log2)/2$ が達成される。
+
+このように一つの体に限れば整数環の性質から鋭い下界を得られる場合もある。本巻では整数環の単数の構造やイデアル類群が変わっても有効な下界を目指す。
+\exercises
+\begin{exercise}[分母の寄与]
+$x=2/3$ と $x=3/2$ の高さを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+原始多項式は $3X-2$ と $2X-3$。前者では先頭係数だけから、後者では $2\cdot(3/2)$ から、いずれも $M=3$、$h=\log3$。
+\end{proof}
+\begin{exercise}[単数の高さ]
+$\phi=(1+\sqrt5)/2$ の高さと $\phi^{-1}$ の高さを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\phi$ の多項式は $X^2-X-1$、他方の根は $-1/\phi$。逆数の多項式は $X^2+X-1$ で、絶対値が一を超える根は $-\phi$。ともに $(\log\phi)/2$。
+\end{proof}
+\begin{exercise}[一様性の限界]
+$\FF=\Q$ で $X_R(\FF)$ に使えるどの定数も $(\log2)/R$ 以下になることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$\alpha_R$ は次数 $R$ で乗法位数が無限、その高さは $(\log2)/R$ だからである。これだけでは固定した $R$ で下界が達成される元を特定したことにはならない。
+\end{proof}
+
+\chapter{根判別式を場所ごとに測る}\label{c1}
+\Cl{原典 第2節。ひとつの素数の上にいくつもの場所があるとき、全ての場所で同じ重みを使うと体を替えるたびに高さが変わってしまう。}
+\section{体を替えても変わらない平均}\label{weights}
+数体 $K$ の場所 $v$ が有理数体の場所 $p$ の上にあるとき、
+\[
+         n_v=\frac{[K_v:\Q_p]}{[K:\Q]},\qquad
+         \Nv(x)=-\log|x|_v
+\]
+と置く。$p=\infty$ では $\Q_p=\R$ と読み、絶対値は通常のものとする。複素の場所は局所次数に二を数えるので、絶対値をさらに二乗しない。有限の場所では分岐指数を $e_v$、剰余次数を $f_v$ として
+\[
+             n_v=\frac{e_v f_v}{[K:\Q]},\qquad
+             \Nv(x)=\frac{\ord_{\pv}(x)}{e_v}\log p.
+\]
+ここで $\pv$ は対応する素イデアルである。特に $\Nv(p)=\log p$ である。
+\begin{lemma}[相対次数の和]
+$L/K$ が有限拡大のとき $\sum_{w\mid v}n_w=n_v$、特に $\sum_{v\mid p}n_v=1$。
+\end{lemma}
+\begin{proof}
+$L\otimes_K K_v$ は $L_w$ の直積で、次元を取って $\sum_{w\mid v}[L_w:K_v]=[L:K]$。各 $w$ の重みは $n_v[L_w:K_v]/[L:K]$ だからよい。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$p$\\$1$};
+\node[blk](b)at(-2.5,1.68){$v_1$\\$1/3$};
+\node[blk](c)at(2.25,1.68){$v_2$\\$2/3$};
+\node[alt](d)at(-4,3.36){$w_1$\\$1/6$};
+\node[alt](e)at(-1,3.36){$w_2$\\$1/6$};
+\node[alt](f)at(2.25,3.36){$w_3$\\$2/3$};
+\draw[go](d)--(b);\draw[go](e)--(b);\draw[go](f)--(c);\draw[go](b)--(a);\draw[go](c)--(a);
+\node[anchor=west]at(3.58,3.36){$[L:K]=2$};
+\node[anchor=west]at(3.58,1.68){$[K:\Q]=3$};
+\node[anchor=west]at(3.58,0){$\Q$};
+\end{tikzpicture}
+\captionof{figure}{局所次数が一と二に分かれ、さらに左だけが二つに分かれる例。矢印の先で重みを合算する。}
+\end{panel}
+\section{高さの局所表示}\label{formula}
+$x\in K^\times$ について、有限の場所での和は
+\[
+ \sum_{v\nmid\infty}n_v\Nv(x)
+   =\frac{\log|\Norm_{K/\Q}(x)|}{[K:\Q]}
+   =\sum_{v\mid\infty}n_v\log|x|_v .
+\]
+第一の等号は分数イデアル $(x)$ のノルム、第二の等号は埋め込みでの積による。これが積公式 $\sum_v n_v\log|x|_v=0$ である。
+\begin{prop}[局所表示]
+$\logp u=\max(0,\log u)$ とすると $h(x)=\sum_v n_v\logp|x|_v$。
+\end{prop}
+\begin{proof}
+右辺は前節により体を広げても変わらないので、ここでは $K=\Q(x)$ とする。無限の場所からは定義の共役の寄与が得られる。有限の場所を素数 $p$ ごとに計算するため、$p$ 進絶対値による多項式の係数の最大値を $\norm{\cdot}_p$ とする。係数が全て整で少なくとも一つが単数となるように各因子を規格化すれば、剰余体上で二つの非零多項式の積は非零である。従ってこのノルムは乗法的である。
+
+原始多項式 $f_x$ はどの $p$ に対しても $\norm{f_x}_p=1$。$\ol{\Q}_p$ への埋め込みで根を数えると
+\[
+   1=|a|_p\prod_{i=1}^d\max(1,|x_i|_p),\qquad
+   \sum_{v\mid p} n_v\logp|x|_v=-\frac{\log|a|_p}{d}.
+\]
+最後の式では一つの $v$ を与える埋め込みは $[K_v:\Q_p]$ 個あることを使った。全ての素数について足せば $(\log a)/d$ になり、主張が従う。
+\end{proof}
+特に $h(x^k)=k h(x)$（$k\ge1$）、$h(\zeta x)=h(x)$（$\zeta$ は一の冪根）である。さらに $\logp u-\logp u^{-1}=\log u$ だから積公式により $h(x^{-1})=h(x)$ である。
+\section{ディファレントと判別式}\label{diff}
+有限の場所 $v$ におけるディファレントを $\Diff_{K_v/\Qp}$ と書く。これはトレースによる双対格子
+\[
+      \Diff_{K_v/\Qp}^{-1}
+        =\{z\in K_v:\Tr_{K_v/\Qp}(z\Ov)\subset\Zp\}
+\]
+の逆イデアルである。付値をイデアルに適用するときは局所生成元の付値を取る。単数倍で変わらないから意味をもつ。
+\begin{definition}[局所量]
+$S_v(K)=\Nv(\Diff_{K_v/\Qp})$ と置く。$\Diff_{K_v/\Qp}=\pv^a\Ov$ なら $S_v(K)=(a/e_v)\log p$ である。
+\end{definition}
+ディファレントのノルムが判別式イデアルであるという公式を使う。素数 $p$ の上の一つの $v$ はこのノルムに $p^{af_v}$ を与え、
+\[
+           n_v S_v(K)=\frac{af_v\log p}{[K:\Q]}.
+\]
+従って全有限場所の和は $D_K$ にほかならない。
+\subsection{拡大の塔での加法性}
+$L/K$ の次数を $b$、相対判別式イデアルを $\dis_{L/K}$ とする。ディファレントの推移律から
+\[
+  S_w(L)=S_v(K)+S_w(L/K),\qquad
+  S_w(L/K)=\Nw(\Diff_{L_w/K_v})\ge0.
+\]
+$w$ について重みを付けて足すと
+\[
+ \begin{aligned}
+  \Drel&:=D_L-D_K=\sum_{w\nmid\infty}n_w S_w(L/K)\\
+    &=\frac{\log\Norm_{K/\Q}(\dis_{L/K})}{[L:\Q]}
+      =\frac1b\sum_{v\nmid\infty} n_v\Nv(\dis_{L/K})\ge0 .
+ \end{aligned}
+\]
+最後の等号の $1/b$ は第5章で必要になる。全ての有限の場所で不分岐なら $\Drel=0$ である。
+\section{緩分岐と野生分岐}\label{tame}
+$K_v$ の最大不分岐部分体を $K_v^0$ とする。一様化元 $\pi$ の $K_v^0$ 上の最小多項式は次数 $e=e_v$ の Eisenstein 多項式
+\[
+               g(X)=X^e+\sum_{j=0}^{e-1}a_jX^j
+\]
+で、$\Ov=\OO_{K_v^0}[\pi]$、$\Diff_{K_v/\Qp}=(g'(\pi))$ である。ここでは局所体のこれらの事実を引用する。
+\begin{lemma}[原典の補題2.3]
+\[
+     (1-1/e)\log p\le S_v(K)
+       \le (1-1/e+\ord_p(e))\log p.
+\]
+特に $p\nmid e$ のとき両端は一致する。
+\end{lemma}
+\begin{proof}
+一様化元を一とする整数値付値で測る。$g'(\pi)$ の最高次項は $e-1+e\ord_p(e)$、他の非零項 $ja_j\pi^{j-1}$ は少なくとも $e+j-1$ の付値をもつ。各項の付値は $e$ を法として相異なるから和の付値は最小値である。この最小値を両側から抑え、$\log p/e$ 倍すればよい。
+\end{proof}
+\begin{example}[二つの二次体]
+$\Q(\sqrt5)$ では $(1+\sqrt5)/2$ が整基底の生成元で判別式は $5$。素数五で $e=2$ の緩分岐があり $D_K=(\log5)/2$ となる。$\Q(\sqrt2)$ の整基底は $1,\sqrt2$ で判別式は $8$。素数二では $g'=2X$ から $S_v(K)=(3/2)\log2$ を得る。
+\end{example}
+\section{表紙の等式を確かめる}\label{cover}
+$n=2^a$、$K=\Q(\alc)$ と置く。$n>1$ のとき $X^n-2$ は二で Eisenstein なので二の上には一つの場所しかなく、そこで全分岐し $\alc$ は一様化元である。奇素数は分岐しない。実際、多項式の判別式の絶対値は根ごとの導関数の積より $n^n2^{n-1}$ であり、体の判別式はそれを割る。従って
+\[
+ \begin{aligned}
+ D_K&=\Nv(n\alc^{n-1})=\left(a+1-\frac1n\right)\log2,\\
+ h(\alc)&=\frac{\log2}{n},\qquad D_K+h(\alc)=\log(2n).
+ \end{aligned}
+\]
+$n=1$ でも直接確かめられる。こうして高さの小さい例が、定理Aの有界性の仮定を満たさないことが分かる。
+\exercises
+\begin{exercise}[局所次数]
+次数六の体で $p$ の上に $(e_v,f_v)=(2,1),(1,1),(1,3)$ の三つの場所がある。重みを求めよ。$p$ は奇素数として $D_K$ への寄与を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $1/3,1/6,1/2$。最初だけが緩分岐し、寄与は $(\log p)/6$。
+\end{proof}
+\begin{exercise}[判別式の指数]
+$\Q(2^{1/4})$ の判別式の絶対値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$a=2$ で $D_K=(11/4)\log2$。次数四を掛けてから指数を取ると $2^{11}$。
+\end{proof}
+\begin{exercise}[上段を測る]
+$K=\Q(\sqrt2)$、$L=\Q(2^{1/4})$ として $\Drel$ と $\Norm_{K/\Q}(\dis_{L/K})$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\Drel=(11/4-3/2)\log2=(5/4)\log2$。分母は $[L:\Q]=4$ なのでノルムは $2^5$。
+\end{proof}
+\begin{exercise}[緩分岐の集合]
+有限集合 $S$ の外で不分岐、$S$ の中で緩分岐する数体の $D_K$ に共通の上界を与えよ。
+\end{exercise}
+\begin{proof}[解答]
+一つの $p\in S$ で重み付き和は $\sum_{v\mid p}n_v\log p=\log p$ 未満。従って $\sum_{p\in S}\log p$ 以下で、$S\ne\emptyset$ なら不等号は狭義である。
+\end{proof}
+
+\chapter{元の微分と体の分岐}\label{c2}
+\Cl{原典 第3節。体の分岐の全てが一つの元に現れるとは限らない。局所の微分を零にするのに必要な係数を調べる。}
+\section{一様化元の微分}\label{omega}
+有限拡大 $K_v/\Qp$ におけるケーラー微分加群
+\[
+                         \Omega_v=\Omega^1_{\Ov/\Zp}
+\]
+を考える。$t\mapsto \mathrm dt$ は和と積の微分法則を満たし $\Zp$ 上で零である。不分岐部分 $\OO_{K_v^0}$ は $\Zp$ 上有限エタールで、ここでも微分は零になる。前章の表示 $\Ov=\OO_{K_v^0}[X]/(g)$ から
+\[
+                 \Omega_v=\Ov\,\mathrm d\pi/
+                                (g'(\pi)\,\mathrm d\pi)
+                       \simeq \Ov/\Diff_{K_v/\Qp}
+\]
+を得る。関係式 $g(\pi)=0$ を一度微分した関係が、生成元 $\mathrm d\pi$ をどれだけの係数で消せるかを表すのである。
+\begin{definition}[元ごとの局所量]
+$t\in\Ov$ とする。$\mathrm dt$ の消滅イデアルを用いて
+\[
+  j_v(t)=\Nv(\Ann(\mathrm dt)),\qquad
+  \Ann(\mathrm dt)=\{c\in\Ov:c\,\mathrm dt=0\}
+\]
+と定める。$\Ann(\mathrm dt)$ は $\Diff_{K_v/\Qp}$ を含むため、
+$0\le j_v(t)\le S_v(K)$ である。
+\end{definition}
+\begin{lemma}[原典の補題3.1]
+$t=f(\pi)$、$f\in\OO_{K_v^0}[X]$ とすると
+\[
+                    j_v(t)=\pos{S_v(K)-\Nv(f'(\pi))}.
+\]
+ただし $s_+=\max(0,s)$、$\Nv(0)=+\infty$ とする。
+\end{lemma}
+\begin{proof}
+上の同型で $\mathrm dt$ は $f'(\pi)$ の剰余類である。その $c$ 倍が零であることは $\Nv(c)+\Nv(f'(\pi))\ge S_v(K)$ と同値である。$\Nv(c)$ は非負なので必要な最小値は右辺に等しい。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.2,0)--(10.9,0)node[right]{$\nu_v$};
+\foreach \i in {0,...,9}{\draw[slate](\i,.09)--(\i,-.09)node[below]{$\i$};}
+\draw[tealbook,line width=2pt](0,.67)--(3,.67)node[midway,above]{$\Nv(f'(\pi))$};
+\draw[coral,line width=2pt](3,.67)--(8,.67)node[midway,above]{$j_v(t)$};
+\draw[slate,dashed](3,0)--(3,.67);
+\draw[slate,dashed](8,0)--(8,2.2);
+\draw[go](0,1.84)--(8,1.84)node[midway,above]{$S_v(K)$};
+\node[ink,anchor=west]at(8.18,1.15){$\mathrm d t$ を消す境界};
+\end{tikzpicture}
+\captionof{figure}{付値の最小単位で測った例。係数の付値三からディファレントの付値八に達するには、もう五が必要になる。}
+\end{panel}
+\section{拡大しても変わらない理由}\label{base}
+$K_v\subset L_w$ とし、$\Over$ に係数を拡大する。微分の基本完全列は
+\[
+ \Over\otimes_{\Ov}\Omega_v
+             \longrightarrow \Omega_w
+             \longrightarrow\Omega^1_{\Over/\Ov}\longrightarrow 0 .
+\]
+一般の基本完全列で左端の写像の単射性は仮定できない。ここでは三項が離散付値環上の有限長加群なので、長さを測ることができる。
+\begin{prop}[原典の補題3.2]
+$t\in\Ov$ とすると $j_w(t)=j_v(t)$。
+\end{prop}
+\begin{proof}
+長さを $L_w$ の付値の最小正値倍して測る。左から順に
+\[
+                       S_v(K),\quad S_w(L),\quad S_w(L/K)
+\]
+である。最後の加群も相対ディファレントによる剰余で表されることを用いた。第1章の推移律により中央の長さは両端の長さの和なので、第一写像の核の長さは零である。
+
+従って $\mathrm dt$ が消える条件を左の加群で調べてよい。そこでは $\Over/\Diff_{K_v/\Qp}\Over$ の元 $f'(\pi)$ にあたり、$\Nw$ は $K_v$ 上で $\Nv$ と一致する。補題の式と同じ値を得る。
+\end{proof}
+これは $S_w(L)$ 自体が同じという主張ではない。例えば小さい体に属する有理整数は、大きな分岐のある拡大の中で見ても微分は零である。
+\section{冪を取る操作}\label{powers}
+$\mathrm d Q(t)=Q'(t)\,\mathrm dt$ より $Q\in\Zp[X]$ に対して
+\[
+                 j_v(Q(t))=\pos{j_v(t)-\Nv(Q'(t))}.
+\]
+特に $t\ne0$ で $k\ge1$ ならば
+\[
+            j_v(t^k)=\pos{j_v(t)-\Nv(k)-(k-1)\Nv(t)}.
+\]
+$t$ が単数のときは最後の項が消え、かつ $\mathrm d(t^{-1})=-t^{-2}\mathrm dt$ より $j_v(t^{-1})=j_v(t)$。
+\begin{example}[同じ体の一様化元と単数]
+$K=\Q(\sqrt5)$、$v\mid5$ とする。$\pi=\sqrt5$、$\phi=(1+\pi)/2$ と置く。$S_v=(\log5)/2$ で二は単数なので $j_v(\pi)=j_v(\phi)=S_v$。一方 $\Nv(\pi)=S_v$、$\Nv(\phi)=0$ である。従って次の表を得る。
+\begin{center}
+\begin{tabular}{c|cccccc}
+\toprule
+$k$ &1&2&3&4&5&6\\ \midrule
+$j_v(\pi^k)/S_v$ &1&0&0&0&0&0\\
+$j_v(\phi^k)/S_v$ &1&1&1&1&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\pi^3=5\pi$ は依然として $K$ を生成する。それでも $\mathrm d(\pi^3)=0$。また $\phi^5$ も $K$ を生成するが、その微分は零である。体を生成することと整数環を生成することの差が見えている。
+\end{example}
+\section{有限の場所で足す}\label{globalj}
+$x\in K^\times$ が整でない場所では逆数を使う。記号を
+\[
+ \begin{aligned}
+ t_v(x)&=\begin{cases}x&(|x|_v\le1),\\ x^{-1}&(|x|_v>1),\end{cases}\\
+ J(x)&=\sum_{v\nmid\infty}n_v j_v(t_v(x)),\\
+ E_K(k)&=\sum_{v\nmid\infty}n_v\pos{S_v(K)-\Nv(k)}
+ \end{aligned}
+\]
+とする。$J(x)$ は体の拡大で変わらない。実際、整な座標は保たれ、局所量は前節の命題で不変、重みは和を取ればもとの値になる。これに対して $E_K(k)$ は体に残る分岐の量であって $x$ に依存しない。
+\begin{prop}[原典の命題3.4]
+全ての正整数 $k$ について
+\[
+                   J(x^k)\le E_K(k)\le D_K,\quad E_K(1)=D_K .
+\]
+\end{prop}
+\begin{proof}
+$t_v(x^k)=t_v(x)^k$ と $\Nv(t_v(x))=|\Nv(x)|$ から
+\[
+ j_v(t_v(x^k))=\pos{j_v(t_v(x))-\Nv(k)-(k-1)|\Nv(x)|}.
+\]
+最後の減算を省き $j_v\le S_v(K)$ を使う。残りは $0\le\Nv(k)$ と $\Nv(1)=0$ による。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=28mm](a)at(0,0){元に依存\\$J(x^k)$};
+\node[alt,text width=32mm](b)at(4.48,0){体と整数に依存\\$E_K(k)$};
+\node[blk,text width=28mm](c)at(8.96,0){体に依存\\$D_K$};
+\path(a)--node{$\le$}(b);\path(b)--node{$\le$}(c);
+\end{tikzpicture}
+\captionof{figure}{右端だけを使うと、どんな整数を選んで冪を取ったかが失われる。}
+\end{panel}
+\section{塔で残る量を抑える}\label{trunc}
+\begin{lemma}[原典の補題3.6]
+$L/K$ が有限拡大なら、任意の正整数 $k$ に対し
+\[
+                 0\le E_L(k)-E_K(k)\le D_L-D_K.
+\]
+\end{lemma}
+\begin{proof}
+$w\mid v$ とし $a=S_v(K)-\Nv(k)$、$b=S_w(L/K)\ge0$ と置く。$\Nw(k)=\Nv(k)$ より $S_w(L)-\Nw(k)=a+b$。従って $0\le(a+b)_+-a_+\le b$ に重みを付けて足せばよい。
+\end{proof}
+\subsection{体ごとに選べる整数}
+\[
+               q_K=\prod_{p\mid\Disc K}
+                   p^{\ceil{\max_{v\mid p} S_v(K)/\log p}}
+\]
+であれば $E_K(q_K)=0$ である。各 $p$ で必要な指数を上に丸めたからである。これにより、$K$ に含まれる全ての $x\ne0$ に対して $J(x^{q_K})=0$ となる。例えば $\Q(\sqrt5)$ では $q_K=5$、$\Q(\sqrt2)$ では $q_K=4$ である。
+\notice{第7章への準備}{体を上げると $q_K$ は大きくなるかもしれない。しかし $D_L-D_K$ が小さければ、同じ $q_K$ で $E_L(q_K)$ を小さく保てる。次の二章で、どの程度小さければ役に立つかを決める。}
+\clearpage
+\exercises
+\begin{exercise}[定数と一様化元]
+$t=c+\pi^2$、$c\in\Zp$ として $j_v(t)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\mathrm dt=2\pi\,\mathrm d\pi$ から $\pos{S_v(K)-\Nv(2)-\Nv(\pi)}$。
+\end{proof}
+\begin{exercise}[二の上の計算]
+$K=\Q(\sqrt2)$ における $E_K(1),E_K(2),E_K(4),E_K(6)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\log2$ を単位として順に $3/2,1/2,0,1/2$。大小よりも割り切れる二の冪が重要である。
+\end{proof}
+\begin{exercise}[逆数の選び方]
+$x$ が単数の場所で、定義中の $t_v(x)$ を $x^{-1}$ に替えてもよいのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+微分は単数 $-x^{-2}$ 倍されるだけなので消滅イデアルは変わらない。冪を取る場合にも同じである。
+\end{proof}
+\begin{exercise}[高さの小さい元]
+表紙の $\alc$ について $J(\alc)=D_{\Q(\alc)}$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$n\ge2$ のとき分岐する素数は二だけであり、$\alc$ がその一様化元である。従って導関数一で $j_v=S_v$ となる。$n=1$ では両辺とも零。
+\end{proof}
+
+\chapter{一次係数の評価と高さ}\label{c3}
+\Cl{原典 第4.1–4.3節、\Href{[29] 第2節}。スペクトル高さ不等式の中で、前章の $j_v$ は二回目の評価に現れる。まず一つの場所でこの対応を調べる。}
+\section{無限の場所で測り方を替える}\label{htwo}
+射影直線の点 $[1:y]$ では、無限の場所において大きい方の絶対値を使う代わりに、二座標のユークリッドノルムを使う高さ
+\[
+ H_2(y)=\frac1{2[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}
+                     \log(1+|\sigma(y)|^2)
+            +\sum_{v\nmid\infty}n_v\pos{-\Nv(y)}
+\]
+を考える。$K$ は $y$ を含む任意の数体である。全ての $z\in\C$ で
+\[
+            \max(1,|z|)^2\le 1+|z|^2\le2\max(1,|z|)^2
+\]
+だから
+\[
+                         h(y)\le H_2(y)\le h(y)+\tfrac12\log2.
+\]
+例えば $y=i$ では右側が等号になる。この定数の二倍が最後に失われるので、最初から $H_2$ を $h$ に置き換えることはできない。
+\section{二つの持ち上げの差}\label{lift}
+有限の場所 $v\mid p$ を固定して $K_v$ を $\Cp$ に入れる。$\Cp$ は $\Qp$ の代数閉包の完備化である。以下の環と写像を \Href{[29] 第2節の準備} から用いる。
+\[
+ \Ainf=W(\tiltO),\qquad
+ \theta:\Ainf\onto\OO_{\Cp},\qquad
+ \ker\theta=(\xi),\quad \xi=p-\liftb p .
+\]
+ここで $\tiltO$ は傾体の整数環である。$t\in\OO_{\Cp}$ に整合する $p$ 冪根系を選び、その Teichmüller 代表を $\liftb t$ と書く。$\theta(\liftb t)=t$ である。この選択の下で冪乗は扱いやすいが、和の保存は一般には期待できない。
+
+一方、$t$ が $\Qp$ 上代数的なときには
+\[
+                    B=\Ainf[1/p]/(\xi^2)
+\]
+に $t$ を最小多項式の根のまま持ち上げた元 $\wt t$ が一意にある。実際、$B\to\Cp$ の核は二乗零で、最小多項式の導関数は $t$ で零にならない。任意の持ち上げ $z$ に対して $z-f(z)/f'(z)$ と一回補正すればよい。こうして
+\[
+                         \wt t=\liftb t+\xi\del t,\qquad \del t\in\Cp
+\]
+と書く。右辺で $\Cp$ の係数を掛けられるのは $\xi B$ が $B/(\xi)=\Cp$ 上の一次元空間だからである。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.92cm]
+\node[blk](a)at(0,2.3){根系の代表\\$\liftb t$};
+\node[blk](b)at(7.1,2.3){方程式を満たす根\\$\wt t$};
+\node[alt](c)at(3.55,0){$t\in\Cp$};
+\draw[go](a)--node[above]{$+\xi\del t$}(b);
+\draw[go](a)--node[left]{$\theta$}(c);
+\draw[go](b)--node[right]{$\theta$}(c);
+\end{tikzpicture}
+\captionof{figure}{二つの元を評価すると同じ値になる。差を $\xi$ で割ってから評価すると、残っている一次の情報を取り出せる。}
+\end{panel}
+$\liftb t$ を別の整な持ち上げに替えると差は $\xi\Ainf$ の元で、$\del t$ が整数だけ変わる。特に $\pos{-\Nv(\del t)}$ は変わらない。ここで「整数」は $\OO_{\Cp}$ の元をいう。
+\section{一様化元で一次係数を測る}\label{pivotj}
+\begin{lemma}[原典の補題4.2]
+$t\in\Ov$ であれば $j_v(t)=\pos{-\Nv(\del t)}$。
+\end{lemma}
+\begin{proof}
+$g$ を前章の一様化元 $\pi$ の Eisenstein 多項式とする。係数は不分岐部分の整数なので、Witt ベクトルの定数として $\Ainf$ に、$\theta$ が指定する埋め込みと両立して持ち上げられる。$g(\liftb\pi)$ は $\theta$ で消えるから $\xi U$ と書ける。
+\subsection{係数が単数になる理由}
+$\Ainf$ を $p$ で割ると傾体の整数環になる。そこで $g(\liftb\pi)$ は $\liftb\pi^e$ の像に等しく、傾体の付値は $e\Nv(\pi)=\log p$。一方、$\xi$ の像は $-\liftb p$ の像で付値は $\log p$。従って $U\bmod p$ は単数、$p$ 進完備性から $U$ 自身が単数で $\Nv(\theta U)=0$ である。
+\subsection{代数的な根での展開}
+$B$ において $g(\wt\pi)=0$ を展開し、一次係数を比較して
+\[
+         0=\theta U+g'(\pi)\del\pi,\qquad
+         \Nv(\del\pi)=-S_v(K).
+\]
+$t=f(\pi)$ と書けば、$\wt t=f(\wt\pi)$ である。これは有限分離拡大の埋め込みの二乗零イデアルを通した一意な持ち上げによる。$f(\liftb\pi)-\liftb t\in\xi\Ainf$ なので
+\[
+             \del t\equiv f'(\pi)\del\pi\pmod{\OO_{\Cp}} .
+\]
+両辺の付値の負の部分を取り、前章の式を使って結論を得る。
+\end{proof}
+\section{核に制限してから読む}\label{layers}
+$y\notin\Q$ とし、$y$ を含む有限ガロア拡大 $K/\Q$ を取る。場所 $v$ では $[1:y]$ の座標を必要なら入れ替えて $t=t_v(y)$ とし、行 $(1,t)$ を使える。標準の二つの基底への重みを零とする。列 $Y=(Y_1,Y_2)^{\mathsf t}\in\Ainf^2$ に対する最初の読み取りは
+\[
+                         \theta(Y_1)+t\theta(Y_2)
+\]
+であり、非零出力の最小付値は零。これが消える列は
+\[
+                Y_1=-\liftb t Y_2+\xi Z,\qquad Z\in\Ainf
+\]
+と書ける。そこで $\wt t$ を用いた次の読み取りをすると
+\[
+ \theta\left(\frac{Y_1+\wt t Y_2}{\xi}\right)=
+                 \theta(Z)+\del t\,\theta(Y_2)
+\]
+となる。$\theta$ の全射性によりこの最小付値は $\min(0,\Nv(\del t))=-j_v(t)$ である。これらの最小付値を原典ではピボットと呼ぶ。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){全ての列\\$Y_1,Y_2$};
+\node[blk](b)at(4.25,0){最初の核\\$Z,Y_2$};
+\node[alt](c)at(8.8,0){二回目の出力\\$\theta Z+\del t\,\theta Y_2$};
+\draw[go](a)--node[above,font=\small]{零に制限}(b);
+\draw[go](b)--node[above,font=\small]{$\xi$ で割る}(c);
+\node[below]at(0,-.69){$m_0=0$};
+\node[below]at(8.8,-.69){$m_1=-j_v(t)$};
+\end{tikzpicture}
+\captionof{figure}{単独の周波数での二回の評価。他の周波数で消滅条件を先に課せば、取り得る列は減る。}
+\end{panel}
+\section{安定性と周波数の指定}\label{input}
+原典の比較定理で使う周波数を $z$ とし、その逆数を $u=1/z$ と書く。正の長さの閉区間 $J_0\subseteq I\subset(0,\infty)$ を選び、
+\[
+        a(u)=\ind_I(u)+\ind_{J_0}(u),\qquad R(a)=|I|+|J_0|
+\]
+とする。全ての印を $[1:y]$ に取る。重みが零なので、総質量 $R(a)$ はこの点の相異なる共役に等分される。$y\notin\Q$ より共役の個数は二以上であり、各点の質量は半分以下になる。これが安定性である。
+
+有限の場所では $z=p^s z_0$、$1\le z_0<p$ と書く。同じ $z_0$ で列を共有し、$\theta$ の代わりに Witt のフロベニウスで移した $\theta_s=\theta\varphi^s$ を使う。各周波数単独なら環の自己同型で上の計算に戻せる。既に課した条件は最小付値を下げない。$p^{-s}\dd z_0/z_0^2=\dd z/z^2$ は向きを替えれば $\dd u$ だから、ピボットの積分和 $V_v^0$ は
+\[
+                       V_v^0\ge -|J_0|j_v(t_v(y)).
+\]
+二回読む周波数の長さが $|J_0|$ であるためである。
+\section{外部定理を一度使う}\label{compare}
+同一の素数冪で移り合う周波数の補正を
+\[
+       C_p(a)=(\log p)\sum_{s\ge1}\int_0^\infty
+                       a(u)a(p^su)\dd u,\qquad C(a)=\sum_p C_p(a)
+\]
+とする。$I$ の端点の比で $p^s$ は抑えられるので有限和である。無限の場所で反射の符号を全て正に取った量を $A_+(a)$ とする。次章で明記する。
+\begin{theorem}[絶対スペクトル高さ不等式の特殊化]
+上の安定なデータに対し、\Href{[29] の定理2.1} から
+\[
+   \sum_{v\nmid\infty}n_v\left(V_v^0-\frac{C_p(a)}2\right)
+                     \le R(a)H_2(y)+\frac{A_+(a)}2 .
+\]
+\end{theorem}
+ここで $p$ は $v$ の下にある素数。左辺は $-|J_0|J(y)-C(a)/2$ 以上である。両辺を整理し
+\[
+        \rho=\frac{R(a)}{2|J_0|},\qquad
+        b=-\frac{A_+(a)+C(a)}{2|J_0|}
+\]
+とすれば $J(y)+2\rho H_2(y)\ge b$。$\rho\ge1$、$J(y)\ge0$、$2H_2\le2h+\log2$ より
+\[
+                  \boxed{2h(y)+J(y)\ge b/\rho-\log2.}
+\]
+原典の命題4.3である。ここまでは右辺が正になるかどうかをまだ調べていない。
+\clearpage
+\exercises
+\begin{exercise}[整数だけ異なる場合]
+$a-b\in\OO_{\Cp}$ のとき $\pos{-\Nv(a)}=\pos{-\Nv(b)}$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+一方が整なら他方も整。そうでなければ付値が負の項に付値が非負の項を加えても、その負の値が保たれる。
+\end{proof}
+\begin{exercise}[二つの層]
+$t^2=p$ で $p$ は奇素数とする。最初と二回目のピボットを単独で求めよ。
+\end{exercise}
+\begin{proof}[解答]
+最初は零。$g'=2X$、$\Nv(t)=(\log p)/2$ であり、二回目は $-(\log p)/2$ である。
+\end{proof}
+\begin{exercise}[安定性の境界]
+$y=\sqrt2$ と $y=2$ に同じ正の質量のデータを使うとどう違うか。
+\end{exercise}
+\begin{proof}[解答]
+前者では各共役に半分ずつ分配されて安定である。後者では一点に全てが載るので、この選択では安定性の条件を満たさない。
+\end{proof}
+\begin{exercise}[一つの重なり]
+$I=[1,5/2]$、$J_0=[1,2]$ として $C(a)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$p^s=2$ のみ。区間 $[1,5/4]$ で $a(u)=2$、端点を除いて $a(2u)=1$ なので $(\log2)/2$ である。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{二つの区間と下界の定数}\label{c4}
+\Cl{原典 第4.4節、命題4.5、定理1.2の証明。今度は体を固定せず、実数の区間に関する計算だけを行う。}
+\section{三つの無限項}\label{aplus}
+前章で得た下界は
+\[
+                \frac b\rho-\log2
+             =-\frac{A_+(a)+C(a)}{R(a)}-\log2 .
+\]
+$C(a)$ は非負であるから、$A_+(a)$ は十分大きな負の値を取る必要がある。$a$ が正で一定値 $m_i$ を取る極大区間を $I_i=[l_i,r_i]$ とし、端点での値は積分に影響しないものとする。$\ell_i=r_i-l_i$、$f(t)=t\log t$、$f(0)=0$、$\Gamma_0=\gamma+\log(2\pi)$ と置く。$\gamma$ はオイラー定数である。原典の式(4.3)は
+\[
+ \begin{aligned}
+   A_+(a)&=A_0+A_1+A_2,\\
+   A_0&=\frac12\sum_i m_i^2
+     \big(f(r_i)-f(l_i)-f(\ell_i)-\Gamma_0\ell_i\big),\\
+   A_1&=-\frac12\sum_{i<j}m_im_j
+               \iint_{I_i\times I_j}\frac{\dd u\dd v}{|u-v|},\\
+   A_2&=\frac14\sum_{i,j}m_im_j
+               \iint_{I_i\times I_j}\frac{\dd u\dd v}{u+v}.
+ \end{aligned}
+\]
+$A_1$ は異なる二つの区間を一度ずつ数える。$A_2$ は同一区間の組も含め、異なる区間では順序を替えて二度数える。これは反射させた周波数との相互作用である。符号を全て正にすれば無限の場所の上界を弱めることになるので、非実の $y$ についても同じ式が使える。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+\ifnum\i<\j \fill[tealbook!30](\i,\j)rectangle++(1,1);\fi
+\ifnum\i=\j \fill[sand](\i,\j)rectangle++(1,1);\fi
+\draw[rulegray](\i,\j)rectangle++(1,1);}}
+\node at(1.5,-.5){$A_0,\ A_1$};
+\end{scope}
+\begin{scope}[shift={(5.6,0)}]
+\fill[coral!20](0,0)rectangle(3,3);
+\draw[rulegray](0,0)grid(3,3);
+\node at(1.5,-.5){$A_2$};
+\end{scope}
+\foreach \i in {1,2,3}{
+\node[left]at(0,\i-.5){$I_{\i}$};
+\node[above]at(\i-.5,3){$I_{\i}$};
+\node[left]at(5.6,\i-.5){$I_{\i}$};
+\node[above]at(5.6+\i-.5,3){$I_{\i}$};}
+\end{tikzpicture}
+\captionof{figure}{三分割した場合の和の範囲。左の対角成分は積分の特異点をそのまま代入せず、$A_0$ の公式を使う。}
+\end{panel}
+\section{積分を四隅の値に戻す}\label{kernels}
+区間を $[l,r]$、$[u,w]$ とする。$r\le u$ ならば
+\[
+ \int_l^r\int_u^w\frac{\dd t\dd s}{t-s}
+        = f(w-l)+f(u-r)-f(u-l)-f(w-r).
+\]
+まず $t$ で積分すれば $\log(w-s)-\log(u-s)$ となり、次に $\log t$ の原始関数 $f(t)-t$ を使うと一次の項は相殺する。$r=u$ では間を少し空けてから極限を取ればよい。$f(0)=0$ で有限な値を得る。和の核のほうは区間の位置によらず
+\[
+ \int_l^r\int_u^w\frac{\dd t\dd s}{s+t}
+        = f(r+w)+f(l+u)-f(l+w)-f(r+u).
+\]
+\begin{example}[基本の区間]
+$I=J_0=[1,2]$ とする。$R=2$、$\rho=1$ であり、区間は一個、重みは二である。$a(u)a(p^su)$ はどの素数冪についてもほとんど至る所で零である。$p^s=2$ のときの重なりも端点だけだから $C=0$。
+\[
+ \begin{aligned}
+   A_0&=2(2\log2-\Gamma_0),\qquad A_1=0,\\
+   A_2&=f(4)+f(2)-2f(3)=10\log2-6\log3 .
+ \end{aligned}
+\]
+よって
+\[
+         -\frac{A_+}2-\log2=\Gamma_0-8\log2+3\log3
+                        =0.1657521528\ldots .
+\]
+この時点でも正の定数が取れた。
+\end{example}
+\section{外側だけを広げる}\label{enlarged}
+原典の二つ目の選択は
+\[
+                  I=[0.937,2.163],\qquad J_0=[1,2].
+\]
+表示された有限小数はこの先すべて厳密な有理数として用いる。$R=2.226$、$\rho=1.113$。最大の端点と最小の端点の比は三より小さく、接触が生じる素数冪は二だけである。
+\begin{panel}
+\begin{tikzpicture}[x=7.3cm,y=1cm]
+\begin{scope}[shift={(-.8,0)}]
+\draw[ax](.7,0)--(2.38,0)node[right]{$u$};
+\fill[tealbook!13](.937,0)rectangle(2.163,1);
+\fill[tealbook!13](1,1)rectangle(2,2);
+\draw[tealbook,thick](.937,0)--(.937,1)--(1,1)--(1,2)--(2,2)--(2,1)--(2.163,1)--(2.163,0);
+\node[tealbook]at(1.5,1.5){$a(u)$};
+\draw[coral,line width=1pt](.7,2)--(1,2)--(1,1)--(1.0815,1)--(1.0815,0);
+\node[coral,above]at(.82,2){$a(2u)$};
+\draw[slate,dashed](1,0)--(1,1);
+\node[below left,font=\small]at(.937,0){$0.937$};
+\node[below,font=\small]at(1,0){$1$};
+\node[below right,font=\small]at(1.0815,0){$1.0815$};
+\node[below,font=\small]at(2,0){$2$};
+\node[below right,font=\small]at(2.163,0){$2.163$};
+\draw[coral,thick](.937,-.78)--(1.0815,-.78);
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{赤い短い線が積の台。$a(2u)$ は図の左側にも続くが、そこでは $a(u)$ が零である。}
+\end{panel}
+\[
+\begin{array}{c|ccc}
+    u&a(u)&a(2u)&a(u)a(2u)\\ \hline
+    (0.937,1)&1&2&2\\
+    (1,1.0815)&2&1&2
+\end{array}
+\]
+従って $C=2(0.063+0.0815)\log2=0.289\log2$。三つの区間に重み $1,2,1$ を付け、前節の積分を使う。例えば最初と中央の対が $A_1$ に与える項は
+\[
+          -\big(f(1.063)+f(0)-f(0.063)-f(1)\big).
+\]
+全て足すと次の値になる。表の表示だけを小数に丸めた。
+\begin{center}
+\begin{tabular}{c r@{\qquad}c r}
+\toprule
+$A_0$ &$-1.923863124879$ & $A_+$ &$-2.223609956250$\\
+$A_1$ &$-0.715037080223$ & $C$ &$0.200319535182$\\
+$A_2$ &$0.415290248852$ & $b$ &$1.011645210534$\\
+\bottomrule
+\end{tabular}
+\end{center}
+接触項は損になる。それでも異なる区間の間の積分が右辺を十分に改善し、最終的な定数は約三割大きくなる。これが最適な区間だとは主張していない。
+\section{最後の一桁の保証}\label{rigorous}
+本巻では原典 p.11 の計算を、項数を変えて有理数の区間で再計算した。まず二の整数冪をくくり出し、$1\le t\le2$ とする。$z=(t-1)/(t+1)$ ならば $0\le z\le1/3$ で
+\[
+  0\le\log t-2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1}
+       \le\frac{2z^{65}}{65(1-z^2)} .
+\]
+$\log t$ は $2/(1-z^2)$ の積分であり、打ち切り後の分母を全て $65$ に置き換えると右端になる。$\pi$ については
+\[
+                   \pi=16\arctan(1/5)-4\arctan(1/239)
+\]
+とし、交代級数をそれぞれ二十四項足し、次項を誤差の上界とした。$\gamma$ には原典と同じ調和和の展開を $n=80$ で使う。$H_n=\sum_{j=1}^n1/j$ として
+\[
+ \begin{aligned}
+ \gamma={}&H_n-\log n-\frac1{2n}+\frac1{12n^2}
+          -\frac1{120n^4}+\frac1{252n^6}-\frac1{240n^8}+\delta,\\
+          &\hspace{26mm}0<\delta<1/(132n^{10}).
+ \end{aligned}
+\]
+この剰余評価は Euler–Maclaurin の展開に対する既知の評価を使った。
+\subsection{区間の計算順}
+対数と逆正接の級数で得た端点を $10^{-27}$ の倍数で外向きに丸め、$\log(2\pi)$ は単調性で両端を評価する。残りは有理数の和と積である。負の係数を掛けるときは上下を入れ替える。最後に $-(A_++C)/R-\log2$ を作るときにも反転が必要である。こうして
+\[
+             0.215788318572119 < \frac b\rho-\log2
+                          <0.215788318572120 .
+\]
+以後、左端を厳密な有理数 $\kappa$ として用いる。
+\section{有理数になる冪も含めた結論}\label{spectral}
+\begin{theorem}[原典の定理1.2]
+\Href{[29] 定理2.1} を仮定する。$y\in\Qa\setminus\Q$ ならば $2h(y)+J(y)>\kappa$。さらに数体 $K$、無限位数の $x\in K^\times$、正整数 $k$ に対して
+\[
+                        \boxed{2k h(x)+E_K(k)>\kappa.}
+\]
+\end{theorem}
+\begin{proof}
+第一の文は前章末の不等式と今の数値評価による。$y=x^k$ が有理数でなければ、$h(y)=kh(x)$ と $J(y)\le E_K(k)$ を使う。有理数ならば $y\notin\{0,1,-1\}$ なので、既約分数の分子と分母の絶対値の最大値は二以上。従って $kh(x)\ge\log2$ となり同じ結論が成り立つ。
+\end{proof}
+定理を $k=q_K$ に適用すれば $h(x)>\kappa/(2q_K)$ となる。これを無限拡大で使うには整数の選択を一様にする必要がある。さらに相対次数が一より大きい場合は、$x$ を加えた後の分岐を抑えなければならない。
+\clearpage
+\exercises
+\begin{exercise}[隣り合う区間]
+$[1,2]$ と $[2,3]$ の差の核の積分を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$f(2)+f(0)-2f(1)=2\log2$。一点で接していても発散しない。
+\end{proof}
+\begin{exercise}[区間を一斉に拡大]
+全ての端点を $\lambda>0$ 倍すると下界は変わるか。
+\end{exercise}
+\begin{proof}[解答]
+$R,C$ は $\lambda$ 倍、二重積分も測度から二乗、分母から逆数が出て $\lambda$ 倍。$f(\lambda t)=\lambda f(t)+\lambda t\log\lambda$ の最後の項は $r_i-l_i-\ell_i=0$ で消える。従って下界は不変。
+\end{proof}
+\begin{exercise}[有理数になる場合]
+$x=\sqrt2$、$k=2$ に、なぜ無理数の不等式を直接使えないのか。
+\end{exercise}
+\begin{proof}[解答]
+$y=x^2=2$ では共役が一点で、今回の安定性が使えない。しかし $2kh(x)=2\log2$ だけで十分である。
+\end{proof}
+\begin{exercise}[緩分岐する二次体]
+$\Q(\sqrt5)$ で今得た下界と $\phi$ の実際の高さを比べよ。
+\end{exercise}
+\begin{proof}[解答]
+$q_K=5$ より $\kappa/10=0.0215788\ldots$、一方 $h(\phi)=(\log\phi)/2=0.2406059\ldots$。下界は全ての無限位数の元に共通に使える。
+\end{proof}
+
+\chapter{共役の差をまとめる行列式}\label{c5}
+\Cl{原典 第5節。ここではスペクトル高さ不等式を用いない。整数環そのものを生成する元に限らず、体を生成する元から判別式を評価する。}
+\section{どの冪で体が生成されるか}\label{dst}
+\begin{theorem}[原典の定理D、定理5.3]
+数体 $K$ と $y\in\Qa^\times$、$L=K(y)$、$b=[L:K]$ を取る。整数 $T\ge2$ が
+\[
+                      K(y^j)=L\qquad(1\le j<T)
+\]
+を満たすとする。このとき
+\[
+        \boxed{\Drel\le(b-1)\left(\frac{\log T}{T-1}+2(T-1)h(y)\right).}
+\]
+\end{theorem}
+例えば $y=i$、$K=\Q$ では $D_L=\log2$、$b=2$、$h(y)=0$ である。$T=2$ なら等号になる。$T=3$ を許してしまうと $\log2\le(\log3)/2$ という誤った結論になる。$i^2=-1$ で体が縮んだためである。
+
+以下では $b\ge2$ とする。$y$ の相異なる共役を $y_1,\ldots,y_b$ とすると、仮定は $1\le j<T$ のときに $y_i^j$ がなお相異なるという条件である。一つの判別式の代わりに、これらの冪の判別式を重み付きでまとめる。
+\section{差が同じになる組の個数}\label{vand}
+$N=\binom T2$ とし、$0\le a,i<T$ で添字を付けた正方行列
+\[
+           H_{a,i}=x^{ai}z^{a(T-1-i)}
+\]
+を取る。ここで $x,z$ は後で相異なる共役を代入する変数である。$T=3$ ならば
+\[
+        H=\vct{1&1&1\\ z^2&xz&x^2\\z^4&x^2z^2&x^4},
+           \qquad \det H=xz(x-z)^2(x^2-z^2).
+\]
+\begin{lemma}[同次ヴァンデルモンド行列式]
+\[
+           \det H=\prod_{0\le a<c<T}(xz)^a(x^{c-a}-z^{c-a}).
+\]
+\end{lemma}
+\begin{proof}
+$z\ne0$ として各行から $z^{a(T-1)}$ を出す。残りは $(x/z)^a$ を点とするヴァンデルモンド行列で、行列式は $\prod_{a<c}((x/z)^c-(x/z)^a)$。分母を戻すと各対が $x^cz^a-x^az^c$ を与える。多項式の等式なので $z=0$ でも成立する。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.79cm]
+\foreach \a in {0,1,2,3}{
+ \node[left]at(-.42,-\a){$a=\a$};
+ \foreach \c in {1,2,3,4}{
+  \ifnum\c>\a
+  \pgfmathtruncatemacro{\j}{\c-\a}
+  \node[blk,minimum width=12mm,inner sep=4pt,fill=tealbook!\j0]at(1.5*\c-1.18,-\a){$\j$};
+  \fi}}
+\foreach \c in {1,...,4}{\node[above]at(1.5*\c-1.18,.47){$c=\c$};}
+\node[alt,text width=34mm]at(7.97,-1.5){$T=5,\quad N=10$\\重みは\\$4,3,2,1$ を\\十で割った値};
+\end{tikzpicture}
+\captionof{figure}{各ますに $j=c-a$ を入れた。$1\le j<T$ は $T-j$ 回ずつ現れる。}
+\end{panel}
+そこで
+\[
+        w_j=\frac{T-j}{N}\quad(1\le j<T),\quad A=\frac{T-2}3 ,
+\]
+と置く。$xz$ の指数は $\sum_{a=0}^{T-1}a(T-1-a)=NA$、また
+\[
+ \sum_jw_j=1,\qquad
+ \sum_j j w_j=\frac{T+1}3,\qquad \sum_j j w_j+A=\frac{2T-1}3\le T-1.
+\]
+各場所で $x,z$ とその $j$ 乗の差が非零のとき
+\[
+ V_v(x,z):=\frac1N\log|\det H|_v
+    =\sum_jw_j\log|x^j-z^j|_v +A\log|xz|_v .
+\]
+\section{無限の場所で列の長さを測る}\label{hadamard}
+$M_x=\max(1,|x|_v)$、$M_z=\max(1,|z|_v)$ とする。第 $i$ 列の各成分は絶対値が
+\[
+                       M_x^{(T-1)i}M_z^{(T-1)(T-1-i)}
+\]
+以下であるから、列の長さはこの $\sqrt T$ 倍以下。Hadamard の行列式不等式から
+\[
+ \log|\det H|_v\le\frac T2\log T+N(T-1)\log(M_xM_z).
+\]
+これを $N$ で割ると、定理の $\log T/(T-1)$ が出る。個別に $|x^j-z^j|$ を三角不等式で抑えると、この小さくなる項は得られない。
+
+場所 $v$ ごとに $K$ 上の埋め込み $\sigma_i:L\to\ol{K_v}$ を取り、$y_i=\sigma_i(y)$、$M_i=\max(1,|y_i|_v)$ と書く。共役の全ての対で
+\[
+                        \Vt_v=2\sum_{i<l}V_v(y_i,y_l)
+\]
+とする。一つの添字は $b-1$ 対に現れるため、無限の場所では
+\[
+         \Vt_v\le b(b-1)\frac{\log T}{T-1}
+                    +2(T-1)(b-1)\sum_i\log M_i .
+\]
+\section{有限の場所で整数環の基底を使う}\label{finite}
+今度の行列の大きさは $T$ ではなく $b$ である。有限の場所 $v$ を固定し、$\OO_{L,v}=\OO_L\otimes_{\OO_K}\Ov\simeq\prod_{w\mid v}\Over$ の $\Ov$ 上の基底 $\omega_1,\ldots,\omega_b$ を取る。判別式の定義から
+\[
+                    |\det(\sigma_i(\omega_l))|_v^2
+                         =\exp(-\Nv(\dis_{L/K})) .
+\]
+$y$ が $v$ の上の全場所で整であれば $y$ の冪をそのまま基底で展開できる。一般の $y$ には次の工夫をする。
+\subsection{各成分で分母を取り除く}
+$\prod_{w\mid v}L_w$ の元 $c$ を、$|y|_w\le1$ の成分で一、$|y|_w>1$ の成分で $y^{-1}$ とする。$c_i=\sigma_i(c)$ と書くと $|c_i|_v=M_i^{-1}$ である。$1\le j<T$ を固定し、
+\[
+                         u_a=c^{j(b-1)}y^{ja},\qquad 0\le a<b
+\]
+を取る。第一の場合には非負冪、第二の場合には $y^{j(a-b+1)}$ で指数が非正だから、$u_a\in\OO_{L,v}$ である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=43mm](a)at(0,0){$|y|_w\le1,\quad c=1$\\$1,\ y^j,\ y^{2j}$};
+\node[alt,text width=43mm](b)at(6.85,0){$|y|_w>1,\quad c=y^{-1}$\\$y^{-2j},\ y^{-j},\ 1$};
+\node[blk,text width=65mm](c)at(3.42,-1.88){$\OO_{L,v}$ の三元を基底で展開する};
+\draw[go](a)--(c);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$b=3$ のときの各成分。分母を取り除くための乗数は、同じ成分の三つの列で共通である。}
+\end{panel}
+\subsection{二通りの行列式}
+$u_a$ の基底展開の係数行列は整なので、行列式の絶対値は一以下。一方、埋め込み行列から各行に共通な $c_i^{j(b-1)}$ を出せば
+\[
+ \begin{aligned}
+ |\det(\sigma_i(u_a))|_v^2
+    &\le \exp(-\Nv(\dis_{L/K})),\\
+ |\det(\sigma_i(u_a))|_v^2
+    &=\prod_i M_i^{-2j(b-1)}
+                \prod_{i<l}|y_i^j-y_l^j|_v^2 .
+ \end{aligned}
+\]
+この二式を比較する。行列式が非零であることが、対数を取るために必要である。よって
+\[
+       2\sum_{i<l}\log|y_i^j-y_l^j|_v
+         \le -\Nv(\dis_{L/K})+2j(b-1)\sum_i\log M_i.
+\]
+$j$ について重み $w_j$ で平均し、さらに $2A\sum_{i<l}\log|y_iy_l|_v$ を加えると $\sum_j jw_j+A\le T-1$ から
+\[
+              \Vt_v\le -\Nv(\dis_{L/K})+2(T-1)(b-1)\sum_i\log M_i .
+\]
+\section{積公式を使う量を確かめる}\label{add}
+$\Delta_j=\prod_{i<l}(y_i^j-y_l^j)^2$ と置く。これは $y^j$ の $K$ 上の最小多項式の判別式で $K^\times$ に入る。体の相対判別式イデアルとは別の量である。従って
+\[
+       \Vt_v=\sum_jw_j\log|\Delta_j|_v
+                   +2A(b-1)\log|\Norm_{L/K}(y)|_v
+\]
+に重みを付けて足すと、各項が積公式で消える。右辺のこの表示により、場所ごとの埋め込みの並べ方にも依存しないことが分かる。
+
+一方、$w\mid v$ を通る埋め込みは $[L_w:K_v]$ 個なので
+\[
+           \sum_v n_v\sum_i\log M_i
+                =\sum_v n_v\sum_{w\mid v}[L_w:K_v]\logp |y|_w
+                =b h(y).
+\]
+有限の場所の判別式の項は合計で $-b\Drel$。無限の場所の重みの和は一なので
+\[
+      0=\sum_v n_v\Vt_v
+       \le -b\Drel+b(b-1)\frac{\log T}{T-1}
+                       +2b(T-1)(b-1)h(y).
+\]
+両辺を $b$ で割って定理の証明が終わる。
+\clearpage
+\exercises
+\begin{exercise}[行列式の符号]
+$T=2$ の行列を書き、$V_v(x,z)$ を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$\vct{1&1\\z&x}$ の行列式は $x-z$。$N=1$、$A=0$ なので $V_v=\log|x-z|_v$。
+\end{proof}
+\begin{exercise}[重みの平均]
+$\sum_{j=1}^{T-1}j(T-j)$ を計算して $\sum_j jw_j$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$T\cdot T(T-1)/2-(T-1)T(2T-1)/6=T(T-1)(T+1)/6$。$N$ で割れば $(T+1)/3$。
+\end{proof}
+\begin{exercise}[三乗で縮む体]
+$y=e^{2\pi i/3}$、$K=\Q$ では $T=4$ を選べない。誤って選ぶと何が起こるか。
+\end{exercise}
+\begin{proof}[解答]
+$y^3=1$ で $\Delta_3=0$。$D_L=(\log3)/2$ に対し $(\log4)/3$ が上界になるはずだが、$3^3>4^2$ なので成立しない。
+\end{proof}
+\begin{exercise}[二つの行列]
+$T=5,\ b=3$ のとき、無限と有限の場所で使った二つの行列の大きさと個数を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+無限の場所では共役の三対について五次正方行列を三個、有限の場所では $j=1,2,3,4$ について三次正方行列を四個取った。それぞれ一つの場所あたりの個数である。
+\end{proof}
+
+\chapter{ノルムで相対次数を下げる}\label{c6}
+\Cl{原典 補題6.1、定理7.1、系7.2。前章での制約は $T$ を大きく取るときに問題になる。先に生成元と体を一緒に取り替えよう。}
+\section{小さい体へ移る一段}\label{descent}
+$x$ を零でない無限位数の代数的数、$K$ を数体、$r=[K(x):K]$ とする。ある正整数 $j$ で
+\[
+                    K\subseteq L'=K(x^j)\subsetneq L=K(x)
+\]
+となったとする。$x^j$ の高さは $jh(x)$ である。$j$ が非常に大きければ、高さを何倍にしたのかが問題になる。そこで $s=[L:L']$ として
+\[
+                         x'=\Norm_{L/L'}(x)
+\]
+を使う。$L'$ 上の埋め込み $\sigma_1,\ldots,\sigma_s$ に対し $\sigma_i(x)^j=x^j$ だから、$\sigma_i(x)=\zeta_i x$ となる一の $j$ 乗根 $\zeta_i$ が存在する。従って
+\[
+                  x'=\zeta x^s,\qquad \zeta=\prod_i\zeta_i,\qquad
+                  h(x')=s h(x).
+\]
+$x'$ は無限位数である。$x'\in L'$ だから $[K(x'):K]\le r/s$ であり
+\[
+                  [K(x'):K]h(x')\le r h(x).
+\]
+右の体を小さくした分だけ高さが増えても、積が増えないところが重要である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$K$};
+\node[blk](b)at(3.45,0){$K(x')$};
+\node[blk](c)at(6.84,0){$K(x^j)$};
+\node[alt](d)at(10.17,0){$K(x)$};
+\draw[go](a)--node[above]{$\le r/s$}(b);
+\draw[go](b)--node[above]{$\subseteq$}(c);
+\draw[go](c)--node[above]{$s>1$}(d);
+\draw[go](d.south)to[out=-130,in=-50]node[below]{$x\longmapsto\zeta x^s$}(b.south);
+\end{tikzpicture}
+\captionof{figure}{ノルムは $K(x^j)$ に属するが、それ自体が生成する体はさらに小さくてもよい。}
+\end{panel}
+\section{正の冪で不変になるまで}\label{stable}
+\begin{lemma}[原典の補題6.1]
+$y\in K(x)^\times$ で無限位数のものを、$b=[K(y):K]\le r$ かつ
+\[
+              K(y^j)=K(y)\quad(j\ge1),\qquad b h(y)\le r h(x)
+\]
+となるように取れる。
+\end{lemma}
+\begin{proof}
+最初から全ての冪で生成する体が変わらなければ $y=x$ でよい。変わる正整数 $j$ があれば前節の操作により次数が真に減る。各段で新しい次数は前の次数の半分以下。正整数の減少は有限回で止まり、最後の元について上の条件が成立する。
+\end{proof}
+\begin{example}[正の二の四乗根]
+$K=\Q$、$x=2^{1/4}$ とする。$j=2$ を取ると $\Q(x^2)=\Q(\sqrt2)$、ノルムは $x'=-\sqrt2$ である。もう一度 $j=2$ を選ぶと $\Q((x')^2)=\Q$、ノルムは $-2$。結果は次のようになる。
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+元&次数&高さ&積\\ \midrule
+$2^{1/4}$&4&$(\log2)/4$&$\log2$\\
+$-\sqrt2$&2&$(\log2)/2$&$\log2$\\
+$-2$&1&$\log2$&$\log2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+この例では一段目から $j=4$ を選んでも最終的に $-2$ に移る。どちらの道でも次数と高さの積の評価を保てる。
+\end{example}
+\subsection{共役の商での判定}
+異なる二つの共役の商が一の冪根ならば、その位数まで冪乗すると両者は重なる。逆に $K(y^j)\subsetneq K(y)$ なら、$K(y^j)$ の上の二つの異なる埋め込みがあり、その下での $y$ の像の商は一の冪根である。全ての正の冪で体が不変という条件は、有限個の共役の間のこの関係で言い換えられる。
+\section{二つの不等式を合わせる}\label{join}
+ここから \Href{[29] 定理2.1} を仮定する。上で得た $y$ に対して $L=K(y)$ と置く。正整数 $k$ と整数 $T\ge2$ を独立に選ぶ。第4章、第2章、第5章を順に使うと
+\[
+ \begin{aligned}
+ \kappa
+  &<2k h(y)+E_L(k)\\
+  &\le 2k h(y)+E_K(k)+D_L-D_K\\
+  &\le E_K(k)+(b-1)\frac{\log T}{T-1}
+                     +2\big(k+(b-1)(T-1)\big)h(y).
+ \end{aligned}
+\]
+第5章を全ての $T$ について使えるのが今回のノルムの効果である。右辺の定数部分を左に移す。負になる場合は $h(y)\ge0$ を使い、$h(x)\ge bh(y)/r$ で元に戻す。
+\begin{theorem}[原典の定理7.1]
+$L_T=(\log T)/(T-1)$ と書く。上の仮定の下で
+\[
+ \begin{aligned}
+ h(x)&\ge\min_{1\le b\le r}
+       \frac{b\pos{\kappa-E_K(k)-(b-1)L_T}}{2r(k+(b-1)(T-1))}\\
+     &\ge\frac{\pos{\kappa-E_K(k)-(r-1)L_T}}{2r\max(k,T-1)} .
+ \end{aligned}
+\]
+\end{theorem}
+第二の不等式では $b\le r$ だから正の部分の中を $b=r$ の値で下から抑え、分母では
+\[
+                k+(b-1)(T-1)\le b\max(k,T-1)
+\]
+を使った。$b$ はノルムで降りた後の次数である。その値を知らない場合に、全ての可能な $b$ について最小値を取っている。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=32mm](a)at(0,0){第4章\\$2kh(y)+E_L(k)$};
+\node[blk,text width=32mm](b)at(4.15,0){第2章\\$E_L(k)-E_K(k)$};
+\node[blk,text width=32mm](c)at(8.3,0){第5章\\$D_L-D_K$};
+\node[alt,text width=65mm](d)at(4.15,-1.98){$h(y)$ を下から抑え、$bh(y)\le rh(x)$ を使う};
+\foreach \n in {a,b,c}{\draw[go](\n)--(d);}
+\end{tikzpicture}
+\captionof{figure}{$k$ は体 $K$ の分岐を抑え、$T$ は新しい元 $y$ を加えたときの分岐を抑える。}
+\end{panel}
+\section{二次拡大で整数を選ぶ}\label{optimize}
+$K=\Q(\sqrt5)$、$r=2$、$k=5$ とする。$E_K(5)=0$ なので、第一の下界に現れる $b=1,2$ の二項は
+\[
+           B_1=\frac{\kappa}{20},\qquad
+           B_2(T)=\frac{\pos{\kappa-L_T}}{2(T+4)} .
+\]
+一方、第二の簡便な下界は $B(T)=\pos{\kappa-L_T}/(4\max(5,T-1))$。数値を比較する。
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$T$&$L_T$&$\min(B_1,B_2(T))$&$B(T)$\\ \midrule
+12&0.225901&0&0\\
+13&0.213746&0.0000601&0.0000426\\
+20&0.157670&0.0012108&0.0007647\\
+27&0.126763&0.0014359&0.0008560\\
+30&0.117283&0.0014486&0.0008492\\
+35&0.104569&0.0014259&0.0008178\\
+58&0.071236&0.0011657&0.0006340\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{本巻での検算}
+第一の下界では $T=30$ が最良になることまで確かめよう。$t>1$ に対して
+\[
+                  L(t)=\frac{\log t}{t-1}
+                       =\int_0^1\frac{\dd s}{1+(t-1)s}
+\]
+は狭義単調減少かつ $L''(t)>0$。分子が正の範囲で $B_2$ の導関数の符号は
+\[
+             U(t)=-(t+4)L'(t)-\kappa+L(t)
+\]
+の符号であり、$U'(t)=-(t+4)L''(t)<0$。第4章の対数評価で $0.00556<U(29)<0.00558$、$-0.000083<U(30)<-0.000082$。従って整数の候補は二十九と三十である。前者では $B_2<0.0014474$、後者では $0.0014486<B_2<0.0014487$。両者とも $B_1$ より小さい。これで最大値が決まる。ここでの最良とは、$k=5$ に固定したこの下界の中での比較である。
+\section{相対次数に上限しかない場合}\label{uniform}
+\begin{corollary}[原典の系7.2]
+$E_K(q)\le\theta<\kappa$ とし、$R\ge1$ に対して
+\[
+                    (R-1)L_W\le(\kappa-\theta)/2
+\]
+となる整数 $W\ge2$ を取る。$[K(x):K]\le R$、$x$ は無限位数とすると
+\[
+                       h(x)\ge\frac{\kappa-\theta}
+                                       {4R\max(q,W-1)}.
+\]
+\end{corollary}
+\begin{proof}
+定理の第二式で $T=W$、$k=q$ とすると分子は $(\kappa-\theta)/2$ 以上である。分母は $2R\max(q,W-1)$ 以下になる。
+\end{proof}
+$L_W\to0$ なので必要な $W$ は存在する。明示するには $t=W-1$ として $\log(1+t)\le\sqrt t$ を用い、
+\[
+                       W=1+\ceil{\left(\frac{2R}{\kappa-\theta}\right)^2}
+\]
+でよい。より小さいものを選ぶ方法は次章で見る。
+\clearpage
+\exercises
+\begin{exercise}[一回で降りる]
+$x=2^{1/3}$、$K=\Q$、$j=3$ でノルムを取れ。
+\end{exercise}
+\begin{proof}[解答]
+$X^3-2$ の根の積は二。従って次数は三から一、高さは三倍となり、積は同じである。
+\end{proof}
+\begin{exercise}[黄金比]
+$\phi$ の任意の正の冪は $\Q(\sqrt5)$ を生成することを示せ。
+\end{exercise}
+\begin{proof}[解答]
+二つの共役の絶対値は $\phi$ と $\phi^{-1}$ で異なる。商は絶対値が一ではないので一の冪根にならない。
+\end{proof}
+\begin{exercise}[過度に大きい整数]
+$k$ を固定して $T\to\infty$ とするとき、定理の第二式の下界はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+分子は $\kappa$ 以下に抑えられる一方で分母が発散し、零に収束する。大きい $T$ は常に有利とは限らない。
+\end{proof}
+\begin{exercise}[対数と平方根]
+$t\ge0$ で $\log(1+t)\le\sqrt t$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$s=\sqrt t$ として $s-\log(1+s^2)$ の導関数は $(s-1)^2/(1+s^2)\ge0$。原点で零なのでよい。
+\end{proof}
+
+\chapter{無限拡大に共通な下界}\label{c7}
+\Cl{原典 第1.5節と第7節。最小多項式の係数を取り出して有限の体に降りる。先に整数を固定しておくことが一様性の鍵になる。}
+\section{上限の近くの有限部分体}\label{field}
+代数拡大 $\FF/\Q$ に対して
+\[
+        \DF=\sup\{D_K:\Q\subseteq K\subseteq\FF,\ [K:\Q]<\infty\}
+\]
+と置く。まず $\DF<\infty$ と仮定する。$K_0\subseteq\FF$ を有限部分体で
+\[
+                       \DF-D_{K_0}<\kappa/3
+\]
+となるものに選ぶ。上限の定義そのものであり、最大値の存在は必要でない。第2章の整数をこの体で作る。
+\[
+                 N_0=q_{K_0}
+                     =\prod_{p\mid\Disc K_0}
+                       p^{\ceil{\max_{v\mid p}S_v(K_0)/\log p}} .
+\]
+$E_{K_0}(N_0)=0$ なので $K_0\subseteq K\subseteq\FF$ である全ての有限部分体に対して
+\[
+                 E_K(N_0)\le D_K-D_{K_0}
+                          \le\DF-D_{K_0}<\kappa/3 .
+\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](0,0)--(11,0)node[right]{$D$};
+\fill[tealbook!16](5.65,.06)rectangle(9.91,1.2);
+\foreach \x/\t in {1/{0},5.65/{D_{K_0}},8/{D_K},9.91/{D^*(\mathcal F)}}{
+\draw[slate](\x,-.11)--(\x,1.29);\node[below]at(\x,-.14){$\t$};}
+\draw[<->,>=Stealth,coral,thick](5.65,1.49)--(9.91,1.49)node[midway,above]{$<\kappa/3$};
+\draw[go](5.65,.64)--(8,.64);
+\node[anchor=east]at(5.4,.64){$N_0$ を選ぶ};
+\end{tikzpicture}
+\captionof{figure}{$K_0$ の段階で消した後には、色を付けた区間の幅だけしか新しい寄与は増えない。}
+\end{panel}
+有限部分体全体の上限を取ったにもかかわらず、以後使う整数は一つで足りる。$K_0$ が与えられれば定数は式で書ける。ただし任意の無限拡大の記述からこの $K_0$ を見つける有効な算法までを、上の上限の議論が与えるわけではない。
+\section{最小多項式の係数に降りる}\label{descend}
+$x\in\Qa^\times$ を無限位数とし、$r=[\FF(x):\FF]\le R$ とする。$\FF$ 上でのモニック最小多項式を
+\[
+                   g(X)=X^r+a_{r-1}X^{r-1}+\cdots+a_0
+\]
+と置き、$K=K_0(a_0,\ldots,a_{r-1})$ とする。各係数は $\Q$ 上代数的で個数は有限だから $K$ は数体である。$g$ は $K[X]$ の元で、ここでも既約である。もし $K$ 上で正の次数の二式に分解すれば、同じ分解が $\FF$ 上にも存在してしまう。従って
+\[
+                       [K(x):K]=r.
+\]
+\begin{example}[係数を無視するとどうなるか]
+$\FF=\Q(\sqrt2)$、$K_0=\Q$ としてこの操作だけを試す。$x=2^{1/4}$ は $\Q$ 上の次数が四で、$\FF$ 上では $g=X^2-\sqrt2$ により次数二である。係数を加える前に $R=2$ と置いて $\Q$ 上の評価を使うことはできない。
+\end{example}
+\section{定理Aを証明する}\label{main}
+\begin{theorem}[相対 Bogomolov 性]
+\Href{[29] 定理2.1} を仮定する。$\DF<\infty$ として $K_0,N_0$ を前記のように選ぶ。$R\ge1$ ごとに $\Wcal$ を
+\[
+                 (R-1)\frac{\log\Wcal}{\Wcal-1}\le\kappa/3
+\]
+を満たす二以上の最小の整数とする。$x\ne0$ が一の冪根でなく、$[\FF(x):\FF]\le R$ ならば
+\[
+               \boxed{ h(x)\ge c(\FF,R)=
+                           \frac{\kappa}{6R\max(N_0,\Wcal-1)} .}
+\]
+\end{theorem}
+\begin{proof}
+上で選んだ $K$ に対し第6章の系で $q=N_0$、$\theta=\kappa/3$ とする。$E_K(q)<\theta$ であり、$(\kappa-\theta)/2=\kappa/3$ なので $W=\Wcal$ が使える。分子 $\kappa-\theta=2\kappa/3$ を代入して得る。
+\end{proof}
+この証明では、$K$ は変わっても $N_0$ と $\Wcal$ は変わらない。$\FF$ はガロア拡大である必要がなく、$\FF(x)/\FF$ の分岐への追加仮定もない。
+\subsection{整数の表}
+$L(t)=\log t/(t-1)$ の単調性を使い、$R$ ごとに直前の整数も計算して確かめる。$\kappa/3=0.0719294395\ldots$ である。
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$R$&$\Wcal$&$(R-1)L(\Wcal-1)$&$(R-1)L(\Wcal)$&$c(\FF,R)$、$N_0=5$\\ \midrule
+1&2&---&0&$0.00719294$\\
+2&58&0.07219734&0.07123584&$0.00031548$\\
+3&139&0.07193071&0.07151411&$0.00008687$\\
+4&228&0.07201261&0.07175347&$0.00003961$\\
+5&323&0.07195703&0.07177208&$0.00002234$\\
+\bottomrule
+\end{tabular}
+\end{center}
+表は近似値である。$N_0=5$ は例えば $\FF=K_0=\Q(\sqrt5)$ の場合に使える。この体で $R=2$ のときには、前章で求めた次数二の下界の方が大きい。今の証明では $E_K(N_0)$ に $\kappa/3$ までを確保し、全ての層に効くようにしたためである。
+\section{体の中では一段省ける}\label{inside}
+\begin{corollary}[原典の系B]
+同じ仮定で $x\in\FF^\times$ が無限位数ならば
+\[
+                              h(x)>\frac{\kappa}{3N_0}.
+\]
+\end{corollary}
+\begin{proof}
+$K=K_0(x)$ を取ると $E_K(N_0)<\kappa/3$ である。$x$ は既に $K$ の元だから、第4章の不等式を直接用いて $2N_0h(x)>\kappa-E_K(N_0)>2\kappa/3$。
+\end{proof}
+例えば $\FF$ がある数体 $K_0$ から始まる、有限の場所で不分岐な拡大の塔の和であれば $D$ は各段で不変である。任意の有限部分体はどれかの段に入るので $\DF=D_{K_0}$。この場合には $E_K(N_0)=0$ とでき、さらに $\kappa/(2N_0)$ を狭義の下界に使える。
+\section{Ellenberg の問い}\label{tamefield}
+$S$ を素数の有限集合、$\Ns$ を $S$ の外で不分岐、$S$ では緩分岐である有理数体の最大拡大とする。$\Np=\prod_{p\in S}p$ と置く。$S$ が空なら積は一。$K\subseteq\Ns$ が有限部分体であるとき
+\[
+ \begin{cases}
+        S_v(K)=0 &(p\notin S),\\
+        S_v(K)=(1-1/e_v)\log p<\log p=\Nv(\Np)&(p\in S)
+ \end{cases}
+\]
+なので、どの段でも $E_K(\Np)=0$ である。
+\begin{corollary}[原典の系C]
+同じスペクトル高さの仮定の下で、$x\in(\Ns)^\times$ が無限位数ならば
+\[
+                  h(x)>\frac{\kappa}{2\Np}>\frac{0.107894}{\Np}.
+\]
+\end{corollary}
+実際 $K=\Q(x)$ で第4章の不等式を使えばよい。$S=\{3,5\}$ ならば $\Np=15$、従って $h(x)>0.0071929$ となる。この計算は有限部分体の次数には全く依存しない。
+\section{正規閉包での限界}\label{normal}
+一つの有限部分体 $K$ を含む有限ガロア拡大を取る操作は第3章で使った。そこでは $J(x)$ が体を替えても変わらなかった。一方、無限拡大 $\FF$ を最初から正規閉包に替え、$D$ が有界なことまで保たれると考えることはできない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=42mm](a)at(0,0){有限拡大で不変\\$J(x)$};
+\node[alt,text width=49mm](b)at(6.48,0){有限拡大で増え得る\\$D_K,\ E_K(k)$};
+\node[blk,text width=42mm](c)at(0,-2){計算のため\\ガロア拡大でよい};
+\node[alt,text width=49mm](d)at(6.48,-2){全ての有限部分体への\\共通の評価が必要};
+\draw[go](a)--(c);\draw[go](b)--(d);
+\end{tikzpicture}
+\captionof{figure}{同じ体の拡大をしても、どちらの量を見ているかで結論が違う。}
+\end{panel}
+原典の定理Eは、根判別式が有界な代数拡大で、その正規閉包に全ての $3^{1/3^j}$ が含まれる例の構成を述べている。この列の高さは $(\log3)/3^j$ であり、正規閉包は Bogomolov 性をもたない。また $3^{1/3^j}$ が生成する体の対数根判別式は、第1章と同じ計算で $(j+1-3^{-j})\log3$ となる。こちらも有界ではない。
+
+このような拡大そのものの構成は原典第10節に譲る。ここで計算したのは、記された元を含むことから二つの性質がともに失われるという部分である。
+\clearpage
+\exercises
+\begin{exercise}[一を選べる場合]
+$\DF<\kappa/3$ なら $K_0$ と $N_0$ をどう選べるか。
+\end{exercise}
+\begin{proof}[解答]
+$K_0=\Q$、$D_{K_0}=0$、空積で $N_0=1$。係数を加えた後の有限部分体でも必要な誤差を超えない。
+\end{proof}
+\begin{exercise}[厳密な最小値]
+$R=3$ の場合に $\Wcal=139$ が必要なことを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\log138/137=0.07193071\ldots>\kappa/3$、$2\log139/138=0.07151411\ldots<\kappa/3$。単調減少より前者のわずかな差も無視できない。
+\end{proof}
+\begin{exercise}[係数を含む層]
+$\FF=\bigcup_i K_i$ が昇鎖の和とする。$K_0$ と最小多項式の全係数を含む一つの段があることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$K_0$ の有限個の生成元と全係数のそれぞれについて、属する段を一つ選ぶ。その有限個の段の最大を取れば全てを含む。
+\end{proof}
+\begin{exercise}[マーラー測度]
+$S=\{5,13\}$、$x\in(\Ns)^\times$ は無限位数で $d(x)=12$ とする。系Cから $\log M(x)$ を下から評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+$12h(x)>12\kappa/130=0.01991892\ldots$。例えば原始十三乗根 $\zeta_{13}$ に対して $2\zeta_{13}$ はこの条件を満たす。実際の $\log M$ は $12\log2$ である。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{高さと分岐}
+\begin{indexsheet}
+\indexrow{weird}{absolute logarithmic Weil height}{マーラー測度の対数を次数で割る}{1 §1.1}
+\indexrow{trunc}{annihilating integers}{ディファレントの寄与を消す整数}{8 L3.7}
+\indexrow{bogo}{Bogomolov property}{正の高さが零から一様に離れる性質}{1 §1.1}
+\indexrow{field}{bounded root discriminant}{有限部分体で対数根判別式が有界}{2 §1.3}
+\indexrow{diff}{different}{トレース双対の逆イデアル}{6 §2.2}
+\indexrow{tamefield}{Ellenberg}{緩分岐する最大拡大に関する問い}{2 §1.2}
+\indexrow{field}{finite subfield}{上限の近くで選ぶ有限拡大}{3 TA}
+\indexrow{versus}{Lehmer}{対数マーラー測度の下界を問う}{1 §1.1}
+\indexrow{weights}{local degree weights}{局所次数を絶対次数で割った重み}{2 §1.3}
+\indexrow{weird}{Mahler measure}{先頭係数と共役の絶対値で作る量}{1 §1.1}
+\indexrow{normal}{normal closures}{全ての共役を含む体に広げる}{3 §1.6}
+\indexrow{tame}{ramification index}{局所の一様化元で測った素数の位数}{7 L2.3}
+\indexrow{tame}{tame}{分岐指数が剰余標数と互いに素}{7 L2.3}
+\indexrow{diff}{towers}{ディファレントの推移律を使う}{6 L2.2}
+\indexrow{globalj}{truncated different}{整数の付値で吸収できない部分}{2 §1.3}
+\end{indexsheet}
+\clearpage
+\section*{局所の微分と比較}
+\begin{indexsheet}
+\indexrow{omega}{annihilator}{微分を消す係数のイデアル}{7 §3.1}
+\indexrow{aplus}{archimedean term}{対角項と二種の二重積分}{10 §4.3}
+\indexrow{enlarged}{cells}{消滅次数が一定な三つの区間}{11 P4.5}
+\indexrow{compare}{contact correction}{素数冪で重なる区間の補正}{10 §4.3}
+\indexrow{omega}{Eisenstein polynomial}{一様化元が満たす方程式}{7 §3.1}
+\indexrow{htwo}{Euclidean}{無限の場所で使うノルム}{9 §4.1}
+\indexrow{rigorous}{Euler–Maclaurin}{調和和の近似誤差を評価する}{11 P4.5}
+\indexrow{lift}{Fontaine}{持ち上げを評価する環と写像}{9 §4.2}
+\indexrow{base}{independence of the field}{局所量の拡大に関する不変性}{7 L3.2}
+\indexrow{omega}{Kähler differentials}{一つの生成元と関係式を用いる}{7 §3.1}
+\indexrow{layers}{local pivot term}{各回の非零出力の最小付値}{10 §4.3}
+\indexrow{input}{marks}{射影直線上で指定する点}{10 §4.3}
+\indexrow{pivotj}{spectral derivative}{二つの持ち上げの一次の差}{9 §4.2}
+\indexrow{input}{stability}{各共役に半分以下の質量を与える}{10 §4.3}
+\indexrow{omega}{uniformizer}{整数値付値が一の元}{7 §3.1}
+\end{indexsheet}
+\clearpage
+\section*{行列式と相対次数}
+\begin{indexsheet}
+\indexrow{dst}{discriminant–height inequality}{生成元で相対判別式を評価する}{13 T5.3}
+\indexrow{descend}{irreducible}{最小多項式を小さい体に降ろす}{16 TA}
+\indexrow{join}{key estimate}{二つの整数を選んで下界を作る}{15 T7.1}
+\indexrow{finite}{local generator}{相対判別式の局所的な生成元}{13 T5.3}
+\indexrow{descend}{minimal polynomial}{有限個の係数を取り出す}{16 TA}
+\indexrow{descent}{norm descent}{次数を落とし高さとの積を保つ操作}{15 §6}
+\indexrow{finite}{powers}{冪の分母を局所成分ごとに除く}{13 T5.3}
+\indexrow{stable}{power-stable}{正の冪が同じ体を生成する条件}{14 §6}
+\indexrow{add}{product formula}{冪の判別式の対数を全ての場所で足す}{14 T5.3}
+\indexrow{relative}{relative degree}{基礎体上の最小多項式の次数}{3 §1.6}
+\indexrow{diff}{relative discriminant}{上段の拡大に対応する判別式}{6 L2.2}
+\indexrow{uniform}{relative height bound}{相対次数が有界な範囲の高さの下界}{16 C7.2}
+\indexrow{dst}{sharpness}{虚数単位で等号となる例}{14 R5.4}
+\indexrow{vand}{Vandermonde determinant}{指数の差に応じて因子を集める}{12 §5.1}
+\indexrow{vand}{weights}{同じ差をもつ二つの添字の割合}{12 §5.1}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Piyush Kumar Jha・R. Thangadurai, \orig{\textit{Heights in algebraic extensions of bounded root discriminant}}（arXiv 2612.33963v1）。
+
+\paragraph{下界の形を先に知る}
+原典 pp.2–3 の定理1.2、A、Dで、元に依存する量、体に依存する量、選択する整数を書き分ける。次に pp.15–16 の定理7.1から定理Aへ進む。系Bでは一般の定数を代入するよりも直接の評価がよい。
+\paragraph{定数を再現する}
+原典 pp.6–8 で、ディファレントと消滅イデアルを確認する。p.9 の補題4.2が二つの微分の対応である。\Href{[29] の第2節と定理2.1} に戻り、周波数を逆数に替え、反射の項に正の符号を取る。原典 pp.10–11 では式(4.3)を区間の端点で評価する。
+\paragraph{高さ定理から独立した議論}
+原典 pp.12–14 の証明では、同次行列式の列の数と局所の整基底の長さを区別する。p.14 の注意5.4で仮定を確かめ、pp.14–15 の補題6.1でノルムが冪乗による次数の低下をどう処理するかを見る。
+\paragraph{適用範囲を点検する}
+原典 p.3 の定理Eと第10節の構成は正規閉包で性質が失われる例を扱う。p.35 の第14.4節はスペクトル高さ定理に依存する部分と、後半で使う群論的な結果を整理している。定理Aの証明には、定理E以降で必要になる群の構造論は使わない。
+\notice{読後の問い}{有限部分体の全てで $D_K$ が有界であることは、どの一行で必要だっただろうか。初めから一つの $q$ と $\theta<\kappa$ があり、全ての有限部分体で $E_K(q)\le\theta$ と分かっているなら、同じ証明はどこから始められるだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
