@@ -1,0 +1,1448 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第29巻　算術テンソル幾何と隣り合う強力数　v01},pdfsubject={素因数の指数と約数の個数},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第29巻\quad 算術テンソル幾何と隣り合う強力数}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Href}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://arxiv.org/pdf/2612.28145v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\ta}{\tau}
+\newcommand{\vTwo}{\nu_2}
+\newcommand{\vp}{\nu_p}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Ainf}{A_{\rm inf}}
+\newcommand{\liftb}[1]{\langle #1\rangle}
+\newcommand{\impart}{\operatorname{Im}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Avg}{\av_U}
+\newcommand{\PY}{P_U}
+\newcommand{\Earch}{E_y}
+\newcommand{\RRad}{R_y}
+\newcommand{\Gv}{G_v}
+\newcommand{\Dv}{D_v}
+\newcommand{\wo}{\omega}
+\newcommand{\tord}{\operatorname{ord}}
+\newcommand{\vv}{v}
+\newcommand{\Ts}{\mathcal T}
+\newcommand{\lgl}{\log_2}
+\newcommand{\wq}{\mathfrak w}
+\newcommand{\ddt}{\partial}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,29};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第29巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){隣り合う強力数};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){素因数の指数と約数の個数};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=10mm,y=10mm]
+\draw[white,opacity=.18](-5.65,0)--(5.65,0);
+\draw[white,opacity=.18](0,-4.24)--(0,4.24);
+\draw[sea,opacity=.44,densely dashed](0,0)circle(3.18);
+\draw[sun,opacity=.43,densely dashed](0,0)circle(3.7817);
+\draw[sea,opacity=.8](45:3.18)--(135:3.18)--(225:3.18)--(315:3.18)--cycle;
+\draw[sun,opacity=.82](0:3.7817)--(90:3.7817)--(180:3.7817)--(270:3.7817)--cycle;
+\foreach \a in {0,90,180,270}{
+ \fill[sun](\a:3.7817)circle(3.5pt);
+ \fill[sea]({\a+45}:3.18)circle(3.5pt);
+ \draw[white,opacity=.82](\a:3.18)circle(2.5pt);}
+\node[sea]at(-4.68,2.66){$\displaystyle U^4=-1$};
+\node[sun]at(4.79,-2.61){$\displaystyle U^4=2$};
+\node[white,fill=ink,inner sep=6pt]at(0,0){$\displaystyle Y=-8$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle 4U^4(1-U^4)=Y,\qquad (1-2U^4)^2=1-Y$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $8$ と $9$ は、一方が立方数、もう一方が平方数である。$288$ と $289$ も、どの素因数も二回以上現れる連続二整数である。では、一方の奇素因数が全て四回以上現れるならどうだろうか。
+
+この問いと、正の約数の個数が十である整数がいくつ続けて現れるかという問いには共通点がある。一つの偶数と二つ先の偶数に注目して、そのつながりを探っていこう。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Qi-Yang Zheng, \orig{\textit{Powerful neighbours and a divisor-count obstruction for consecutive integers}}（arXiv 2612.28145v1）。定理1.2と1.4を中心に、第5節の有限探索と、第6節の初等的な別証明の一つも読む。一般の場合に使う仮定は \Href{[2] 系3.5} から取った原典の入力3.1である。
+\section*{前提と範囲}
+\bookref{14}{第14巻}の一つの区間での評価、\bookref{16}{第16巻}の強力数、\bookref{28}{第28巻}の付値と一次係数を使う。第1章までの還元と第6章の有限範囲での検査は高さ定理を用いない。すべての候補をその有限範囲に収めるために高さ定理が必要になる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{$Y=-8$ のときの八つの根を複素平面に描いた。内側の四点は一の八乗根のうち四乗が負になるもの。外側の四点の半径は $2^{1/4}$ である。白い小円は四つの目標の位置を表す。}
+\chapterfree{約数の個数から八つの点へ}\label{map}
+\noindent 先に二つの結論の間の論理をたどる。次に、高さで大きさを抑える部分と整数だけの検算を分けて読む。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　強力数と約数}\\連続する例を作り、奇素因数の指数についての条件を調べる};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　二つの偶数}\\約数の個数の合同条件を隣り合う二整数の問題に帰着する};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　一つの区間}\\局所の積分を三分し\\二つの定数を得る};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　八つの点}\\符号を選び四つの\\目標を有理点に移す};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　素数二での評価}\\偶奇と二の指数に応じ、座標の選択と一次係数を追う};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　有限範囲}\\係数の小さな差から\\四つの上界を得る};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　整数の検査}\\指数を順に選び\\二つの組を残す};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　高さを使わない族}\\素数を法とする位数から約数個数の等しい二項を排除する};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 整数論からは序章、第1章、第6章、第7章を読み、何が有限範囲の外に残るかを確認しよう。第2章から第5章の目標は、その外に解がないと示すことである。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　強力数と約数}\label{zero}
+\Cl{原典 第1節。自然数は正の整数を指す。$p^j\parallel m$ は $p^j$ が $m$ を割り $p^{j+1}$ は割らないことを表す。}
+\section{三つ続く例を作る}\label{div}
+$m=\prod_{p\mid m}p^{j_p}$ の正の約数は各 $p$ について指数を $0$ から $j_p$ まで選ぶことで得られる。従って正の約数の個数は
+\[
+                       \ta(m)=\prod_{p\mid m}(j_p+1)
+\]
+である。$\ta(1)=1$ は空積である。$\ta(m)=10$ を例にすると $10$ と $5\cdot2$ の二通りの分け方しかない。従って $m$ は素数の九乗、または異なる素数を使った $p^4q$ である。
+\subsection{四乗を先に指定する}
+後者の形で三つ続けたい。中央を $m$ とし、$m-1$ に $5^4$、$m$ に $2^4$、$m+1$ に $3^4$ を割り当てると
+\[
+      m\equiv1\pmod{625},\qquad m\equiv0\pmod{16},\qquad
+      m\equiv-1\pmod{81}.
+\]
+法は互いに素で、$649376$ は三つの式を満たす。中国剰余定理により一般解は $m=649376+810000t$。三つの商を調べると $t=9$ のとき
+\[
+ \begin{aligned}
+    7939375 &= 5^4\cdot12703,\\
+    7939376 &= 2^4\cdot496211,\\
+    7939377 &= 3^4\cdot98017 .
+ \end{aligned}
+\]
+三つの商は全て素数である。実際、それぞれ $112,704,313$ 以下の素数で試し割りすれば確認できる。ここで行ったのは一つの具体例の検算である。任意の約数個数に対して三つの商を同時に素数にできるとは言っていない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \n/\x/\v/\f in {0/0/5/12703,1/4.2/2/496211,2/8.4/3/98017}{
+ \node[blk,minimum width=32mm](a\n)at(\x,0){$\v^4\cdot\f$};
+ \node[alt,minimum width=32mm](b\n)at(\x,-1.31){$5\times2=10$};
+ \draw[go](a\n)--(b\n);}
+\draw[go](a0)--node[above]{$+1$}(a1);
+\draw[go](a1)--node[above]{$+1$}(a2);
+\end{tikzpicture}
+\captionof{figure}{左右の矢印は整数を一つ進める。下向きの矢印では、素因数の指数にそれぞれ一を足して掛ける。}
+\end{panel}
+\section{四つ続くと何が起きるか}\label{runs}
+正の約数の個数が $k$ の整数が連続する最大の長さを $M(k)$ と書く。原典の問題1.1は
+\[
+                   k>2,\quad k\equiv \pm2\pmod{12}
+                  \quad\Longrightarrow\quad M(k)=3\ \text{か}
+\]
+という問いである。今の例から $M(10)\ge3$ は分かった。四つ続かないことを示すために、連続する四つの整数のうち二つある偶数を取り出す。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.87cm]
+\foreach \i/\t in {0/{m-1},1/{m},2/{m+1},3/{m+2}}{
+\node[blk,minimum width=22mm]at(3*\i,1.72){$\t$};}
+\foreach \i in {1,3}{\node[alt,minimum width=22mm]at(3*\i,.26){偶数};}
+\draw[go](1.17,1.72)--(1.82,1.72);
+\draw[go](4.17,1.72)--(4.82,1.72);
+\draw[go](7.17,1.72)--(7.82,1.72);
+\draw[coral,thick,|<->|,>=Stealth](3.02,-.62)--(8.98,-.62)node[midway,below]{差は二};
+\end{tikzpicture}
+\captionof{figure}{$m$ が偶数の場合。奇数の二項に関する仮定を使わなくても、偶数の二項だけで矛盾を導ける。}
+\end{panel}
+\begin{theorem}[原典の定理1.2]
+第2章で述べるスペクトル高さの入力を仮定する。どの正の偶数 $N$ についても、$\ta(N)$ と $\ta(N+2)$ が両方とも法十二で $2,10$ のいずれかになることはない。
+\end{theorem}
+これは二つの個数が等しいという仮定さえ使わない。例えば一方が十で他方が十四ということも排除する。$K>1,\ \gcd(K,6)=1$ なら $2K\equiv2,10\pmod{12}$ なので $M(2K)\le3$。最初の例を使えば、同じ仮定の下で $M(10)=3$ と結論できる。
+\section{素因数が繰り返される条件}\label{powerful}
+\begin{definition}[強力数]
+全ての素因数の指数が二以上である自然数を強力数という。同様に、全ての素因数の指数が四以上である数を $4$-full と呼ぶ。どちらの条件も一については空の条件として成り立つ。
+\end{definition}
+\[
+            288=2^5\cdot3^2,\qquad289=17^2 .
+\]
+両方とも強力数である。一方の奇数部分は $3^2$、他方は $17^2$ であり、どちらの奇数部分も $4$-full ではない。$675=3^3\cdot5^2$ と $676=2^2\cdot13^2$ も同様である。二の指数を制限せず奇数部分だけに強い条件を課すと次の結果になる。
+\begin{theorem}[原典の定理1.4]
+第2章の入力を仮定する。$x>1$ は強力数、$y>0$ の奇数部分は $4$-full、$|x-y|=1$ とする。このとき順序付きの組は
+\[
+                (x,y)=(9,8),\qquad (57121,57122)
+\]
+のいずれかである。
+\end{theorem}
+実際に条件を満たすことは $9=3^2$、$8=2^3$ および
+\[
+                         239^2+1=2\cdot13^4
+\]
+から分かる。第二の組の $y$ は強力数でさえない。この点を落とすと約数個数への応用ができない。
+\section{何をどの順に使うか}\label{proofroad}
+定理1.4の帰結として、連続する二つの強力数にはどちらにも指数が二または三の素因数がある。もし一方が $4$-full ならそれを $y$ に選ぶ。もう一方は一より大きい。一を含む連続する正整数の組は $(1,2)$ だけで、二は強力数ではないからである。ところが二つの候補の $y$ はいずれも $4$-full ではない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=34mm](a)at(0,0){高さ不等式\\大きさを抑える};
+\node[blk,text width=34mm](b)at(0,-1.65){整数の検査\\範囲内を尽くす};
+\node[alt,text width=28mm](c)at(4.51,-.83){定理1.4\\隣り合う組};
+\node[blk,text width=31mm](d)at(8.91,-.83){定理1.2\\二つの偶数};
+\draw[go](a)--(c);\draw[go](b)--(c);\draw[go](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{一般の上界は二段階で示す。高さ不等式の仮定を使うのは左上である。第7章では特定の族を別に調べる。}
+\end{panel}
+\exercises
+\begin{exercise}[素数の九乗]
+$\ta(2^9)$ と $\ta(2^4\cdot3)$ を調べ、二の指数がどちらも奇数でなければならないという主張を検討せよ。
+\end{exercise}
+\begin{proof}[解答]
+どちらも十。第一の数では二の指数九が奇数、第二では三の指数一が奇数であり、奇数になる指数が二のものとは限らない。
+\end{proof}
+\begin{exercise}[十の約数で四項目]
+最初の例の直後の数は $7939378=2\cdot19\cdot208931$ である。最後の因子は素数として、約数の個数を調べよ。
+\end{exercise}
+\begin{proof}[解答]
+三つの異なる素数の積なので八個。これはこの例の直後だけを調べたもので、別の場所で四つ続く可能性を排除してはいない。
+\end{proof}
+\begin{exercise}[二の役割]
+$(x,y)=(8,9)$ と $(9,8)$ のうち定理1.4の仮定を満たすのはどちらか。
+\end{exercise}
+\begin{proof}[解答]
+後者。八の奇数部分は一だが、九の奇数部分には指数が二の三が現れる。
+\end{proof}
+
+\chapter{差が二の偶数から隣り合う組へ}\label{c1}
+\Cl{原典 第2節、式(2.1)–(2.3)。定理1.4を認めて定理1.2を導く。二つの約数個数が同じであることは、章末まで要求しない。}
+\section{奇数になる指数は一つだけ}\label{exps}
+$\ta(m)\equiv 2,10\pmod{12}$ は $\ta(m)=2K$、$\gcd(K,6)=1$ と同値である。$\ta(m)$ に含まれる二の指数はちょうど一だから、
+\[
+        \ta(m)=\prod_{p^j\parallel m}(j+1)
+\]
+において偶数の因子は一つだけである。従って奇数の指数 $j$ は一つだけあり、$j+1=2b$、$b\mid K$ となる。それ以外では $j+1\mid K$。これには次の制約がある。
+\begin{center}
+\begin{tabular}{c|l|l}
+\toprule
+指数 $j$&条件&最初の例\\ \midrule
+奇数&$j=2b-1,\ \gcd(b,6)=1$&$1,9,13,21,25$\\
+正の偶数&$j\equiv0,4\pmod6$&$4,6,10,12,16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+実際、一より大きい最小の $b$ は五である。また正の偶数 $j$ については $j+1$ が奇数で三の倍数ではないので、$j+1\equiv1,5\pmod6$ となる。重要なことは、指数二が許されないことと、奇数の指数が一つしかないことである。
+\begin{example}[同じ個数でも形が異なる]
+$\ta(2\cdot3^4)=10$ では奇数の指数は二のところ、$\ta(2^4\cdot3)=10$ では三のところにある。前者は二倍の平方数だが、後者では奇数部分が平方数ではない。
+\end{example}
+\section{二の指数が一なのはどちらか}\label{orient}
+正の偶数 $N$ と $N+2$ がともに上の約数個数の条件を満たすと仮定する。$\vTwo$ を二の指数とする。二数のうち一つは四の倍数、もう一つでは $\vTwo=1$。後者では二が唯一の奇数指数の素数なので、数の形は $2x^2$ で $x$ は奇数である。
+
+もし $\vTwo(N)=1$ なら $N=2x^2\equiv2\pmod8$、従って $N+2\equiv4\pmod8$ で $\vTwo(N+2)=2$ となる。前節からこれは不可能。従って
+\[
+                N+2=2x^2,\qquad N=2(x-1)(x+1).
+\]
+$N>0$ より $x>1$。$p\mid x$ であれば $2\vp(x)$ は $N+2$ における正の偶数指数であり、四以上である。従って $x$ は奇数の強力数である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=35mm](a)at(0,0){$N=2x^2$\\$N\equiv2\pmod8$};
+\node[alt,text width=44mm](b)at(6.65,0){$N+2\equiv4\pmod8$\\指数二で矛盾};
+\node[blk,text width=35mm](c)at(0,-1.84){$N+2=2x^2$\\$x$ は奇数};
+\node[blk,text width=44mm](d)at(6.65,-1.84){$N=2(x-1)(x+1)$\\$8\mid (x-1)(x+1)$};
+\draw[go](a)--(b);\draw[go](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{二の指数が一である方を選ぶ。下段の積では片方が四の倍数、片方は二の倍数で四の倍数ではない。}
+\end{panel}
+\section{両隣を奇数部分に分ける}\label{split}
+$e=\vTwo(N)$ とする。上の積から $e\ge4$。もし $e$ が奇数なら二以外の指数が全て偶数なので、$N=2z^2$、$z>0$ と書ける。すると
+\[
+               1=(N+2-N)/2=x^2-z^2=(x-z)(x+z)
+\]
+となり、二つの正整数の積が一なのに $x+z>1$ である。従って $e$ は偶数である。
+
+$x-1,x+1$ の最大公約数は二であり、どちらか一方の二の指数は一である。そこで $\eps\in\{1,-1\}$ を $\vTwo(x-\eps)=1$ となるように取り、
+\[
+ \begin{aligned}
+   x-\eps&=2A,& x+\eps&=2^{e-2}B,\\
+   N&=2^e AB,& 2^{e-3}B-A&=\eps
+ \end{aligned}
+\]
+と書く。$A,B$ は奇数で互いに素である。$N$ の唯一の奇数指数をもつ素数は奇素数であり、$A,B$ のちょうど一方だけを割る。従って $A,B$ のちょうど一方が平方数になる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$2A=x-\eps$};
+\node[alt](b)at(4.07,0){$x$};
+\node[blk](c)at(8.46,0){$x+\eps=2^{e-2}B$};
+\draw[go](a)--node[above]{$+\eps$}(b);
+\draw[go](b)--node[above]{$+\eps$}(c);
+\node[below,font=\small]at(0,-.5){$A$ が平方なら左を取る};
+\node[below,font=\small]at(8.46,-.5){$B$ が平方なら右を取る};
+\end{tikzpicture}
+\captionof{figure}{横に並べた順序は $\eps=1$ のとき昇順、$\eps=-1$ のとき降順になる。}
+\end{panel}
+\section{どちらを隣の数に選ぶか}\label{choose}
+$A$ が平方なら $y=2A$、$B$ が平方なら $y=2^{e-2}B$ とする。どちらの場合も
+\[
+       |x-y|=1,\qquad \vTwo(y)\in\{1,2,4,6,\ldots\}.
+\]
+選んだ平方数の素因数の指数は $N$ での正の偶数指数そのものである。これは $A,B$ が互いに素だからで、全て四以上になる。よって $y$ の奇数部分は $4$-full である。平方数が一の場合も許される。
+
+以上で原典の定理1.4の全ての仮定が整った。一方、$y=8$ の二の指数は三なので第一の候補は使えない。残る $x$ は $57121$ である。実際に両隣を計算すると
+\[
+      x-1=2^5\cdot3\cdot5\cdot7\cdot17,\qquad
+      x+1=2\cdot13^4.
+\]
+従って $e=1+5+1=7$ となり偶数性に反する。これで定理1.4から定理1.2が従う。
+\subsection{元の二項への復元}
+もう一度 $N$ と $N+2$ を計算しておく。
+\[
+ \begin{aligned}
+  6525617280&=2^7\cdot3\cdot5\cdot7\cdot13^4\cdot17,\\
+  6525617282&=2\cdot239^4 .
+ \end{aligned}
+\]
+約数の個数は上から $8\cdot2^4\cdot5=640$ と $2\cdot5=10$。前者は四で割り切れる。二番目の候補の存在そのものが、約数個数の問題の反例になるわけではない。
+\section{個数が等しいときに残る式}\label{equal}
+$K>1,\ \gcd(K,6)=1$ を固定して $\ta(N)=\ta(N+2)=2K$ と仮定する。ここでは前節で使った分類を保留し、$x,A,B,e$ の式だけを使う。$x$ は奇数、$2^e,A,B$ は対ごとに互いに素だから
+\[
+                 K=\ta(x^2),\qquad 2K=(e+1)\ta(A)\ta(B).
+\]
+$e+1$ は奇数なので $e+1\mid K$。このように $K$ の因子が $e$ を決める。第7章ではこれを手掛かりに、ある族について高さ不等式を使わずに矛盾を導く。
+\clearpage
+\exercises
+\begin{exercise}[許される指数]
+$K=35$ とする。$\ta(m)=2K$ のとき、唯一の奇数指数の候補と正の偶数指数の候補を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$35$ の約数は $1,5,7,35$。奇数指数は $1,9,13,69$。正の偶数指数は $4,6,34$。候補を同時に全て選べるわけではなく、約数の個数の積の条件が残る。
+\end{proof}
+\begin{exercise}[符号の選択]
+$x=9$ について $e,\eps,A,B$ を復元し、この段階でどこに矛盾があるかを調べよ。
+\end{exercise}
+\begin{proof}[解答]
+$N=160=2^5\cdot5$。$x+1=10$ が二で一回だけ割れるから $\eps=-1,A=5,B=1$。既に $e=5$ が奇数で、$\ta(N)=12$ は指定の剰余類にない。
+\end{proof}
+\begin{exercise}[奇数の個数]
+$\ta(m)$ が奇数になる条件を述べ、四項が同じ約数個数 $k>2$ をもつなら $3\mid k$ または $4\mid k$ と示せ。定理1.2を仮定してよい。
+\end{exercise}
+\begin{proof}[解答]
+全ての指数が偶数、すなわち平方数の場合に限る。相異なる正の平方数は隣り合わないので $k$ は偶数。三でも四でも割れない偶数は法十二で二か十であり、定理1.2で排除される。
+\end{proof}
+\begin{exercise}[二つの候補の奇数部分]
+$y=8,57122$ の奇数部分の平方根を求め、強力数か確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+一と $13^2=169$ で、ともに強力数。一の扱いを外すと探索に穴ができる。
+\end{proof}
+
+\chapter{一つの区間でのスペクトル高さ}\label{c2}
+\Cl{原典 第3節。第28巻では二つの区間を動かした。今回は一つの区間 $[1,3]$ を使い、場所ごとに近づけたい直線と重みを選ぶ。}
+\section{高さと局所座標}\label{metric}
+有限ガロア拡大 $E/\Q$、$P=[R_1:R_2]\in\PP^1(E)$ とする。有限の場所 $v\mid p$ では、本巻では $v(p)=1$ とし、$v(0)=+\infty$ とする。対数単位への換算は最後に $\log p$ を掛けて行う。$n_v=[E_v:\Qp]/[E:\Q]$ として
+\[
+    h(P)=\frac1{[E:\Q]}\sum_{\sigma:E\hookrightarrow\C}
+           \log\norm{\sigma(R)}_2
+          -\sum_{p,v\mid p}n_v\min_i v(R_i)\log p .
+\]
+これは \bookref{28}{第28巻} の $H_2$ と同じ規約である。代表をスカラー倍したときの変化は積公式で相殺する。
+
+整数二成分の行 $\alpha,\beta$ で、行列式が $\pm1$ になるものを取る。$P=[\alpha+s\beta]$ と書き、$v(s)\ge0$ とする。$\alpha$ が目標、$s$ がそこからのずれである。この基底は場所ごとに異なってもよい。$S=h([\alpha])$ を使う。
+\begin{example}[二通りの高さ]
+$[1:0]$ と $[0:1]$ の高さは $S_0=0$、$[1:1]$ と $[1:-1]$ は $S_1=(\log2)/2$。いずれも整数成分の最大公約数は一だから、有限の場所での減算は零である。
+\end{example}
+\section{一次係数の計算法}\label{local}
+$v$ に対応する埋め込みを固定する。第28巻第3章で使った $\theta:\Ainf\to\OO_{\Cp}$、$\ker\theta=(\xi)$ に対し、整な代数的数 $t$ の持ち上げを
+\[
+        \wt t=\liftb t+\xi\ddt t
+                    \quad\text{in }\Ainf[1/p]/(\xi^2)
+\]
+と表す。左辺は代数的な関係を保つ一意な持ち上げ、$\liftb t$ は両立する $p$ 冪根系から作る乗法的な代表である。
+\subsection{積と和}
+積の代表を $\liftb u\liftb t$ とすれば
+\[
+                 \ddt(ut)=u\ddt t+t\ddt u .
+\]
+従って $L(t)=\ddt t/t$ はこの選び方で積を和に移す。根系を替えたとき二つの代表の比は、評価が一である単数なので $1+\xi\Ainf$ に入る。$L(t)$ の変化は整であり、$v(\ddt t)$ に対する $v(t)$ 以下の下界は保たれる。整でない元については商により対数係数 $L$ を用いる。
+
+一方、和の代表の差は $\xi\Ainf$ に入るので、整な変数の $\Zp$ 係数多項式関係を微分すれば $\OO_{\Cp}$ を法として等式が得られる。例えば $g(t)=0$ では $g'(t)\ddt t\in\OO_{\Cp}$。導関数が非零ならば
+\[
+                    v(\ddt t)\ge-v(g'(t)).
+\]
+これを割り算の後に使うときは、整な誤差を割ることで付値が下がる分も忘れてはならない。
+\begin{lemma}[緩分岐の場合]
+$t\ne0$ が緩分岐拡大に属すれば $v(L(t))\ge-1$。特に整な $t$ では $v(\ddt t)\ge v(t)-1$。
+\end{lemma}
+\begin{proof}
+不分岐部分を拡大して、一様化元を $\pi_0=p^{1/f}$、$p\nmid f$ と取れるという緩分岐拡大の構造を使う。$fL(\pi_0)=L(p)$、$v(\ddt p)\ge0$ より $v(L(\pi_0))\ge-1$。不分岐の整数は剰余体上分離的な方程式により一次係数が整である。単数を $\pi_0$ の冪基底で展開すると、各非零項の一次係数の付値は $-1$ 以上、和を取る誤差は整なので単数の対数係数も同じ下界をもつ。最後に一様化元の冪と単数に分ければよい。
+\end{proof}
+\section{外部から使う不等式}\label{hypothesis}
+\begin{theorem}[原典の入力3.1]
+$P\notin\PP^1(\Q)$ とする。各有限の場所で実数 $c,d,w$ を
+\[
+                v(s)\ge c\ge0,\quad v(\ddt s)\ge d,\quad
+                 d\le c,\quad w\ge0
+\]
+となるように選び、有限個を除いて三つとも零に取る。局所の寄与を
+\[
+    G(c,d,w,S)=\frac34\left(
+         \int_1^3 \min\{wz,d,2c-wz\}\frac{\dd z}{z^2}-Sw
+                         \right)
+\]
+と書く。このとき \Href{[2] 系3.5} を仮定すると
+\[
+    \boxed{\sum_{p,v\mid p}n_v\Gv\log p\le h(P)+\Phi},\qquad
+    \Phi=\frac32\log3-\frac54\log2-\frac{\gamma+\log(2\pi)}2 .
+\]
+ここで $\Gv$ は各場所での $G$、$\gamma$ はオイラー定数である。
+\end{theorem}
+\subsection{係数を照合する}
+引用元の区間の右端を $T=3$、$q=1/T$、$\ell=1-q=2/3$ とする。そこでは $c,d,w$ を本巻の値の $\log p$ 倍で測る。重みに関する最大値は個々の選択の値以上である。元の積分の
+\[
+       \min\{w,d/z,2c/z-w\}\frac{\dd z}{z}
+             =\min\{wz,d,2c-wz\}\frac{\dd z}{z^2}
+\]
+を書き換え、両辺を二で割ると $1/(2\ell)=3/4$ が来る。原始整数行の $S$ は非負なので、引用元の $S\ge\max(h([\alpha]),-\log T)$ も成立する。反射項に正号を取れば全実性は不要である。
+\section{右端の定数の符号}\label{cost}
+$F(z)=z\log z$ とする。引用元の定数のうち、$-\frac12(\gamma+\log(2\pi))$ 以外は、次の三つを足し $2\ell$ で割ったものである。
+\[
+ \begin{aligned}
+  -F(q)-F(\ell)&=\log3-\tfrac23\log2,\\
+  \tfrac12(F(2)-2F(1+q)+F(2q))&=\log3-\tfrac43\log2,\\
+  2\sum_{p,j\ge1}(\log p)\pos{p^{-j}-q}&=\tfrac13\log2.
+ \end{aligned}
+\]
+三行目では三より小さい素数冪は二しかない。従って
+\[
+                     \Phi=-0.4260619\ldots<-0.426.
+\]
+例えば第28巻第4章の級数で $\log3<1.098613$、$\log2>0.693147$、$\gamma>0.577215$、$\log(2\pi)>1.837877$ を用いれば厳密な上界も確認できる。後で $\log y$ の係数の差が小さくなるので、この負の定数を残しておく。
+\section{三つの区間で積分する}\label{integrate}
+$w=0$、$d\le0$ なら最小値は常に $d$ で、$G=d/2$。今度は $c=m>0$、$d=\lambda m$、$w=m u$、$0<\lambda<1$ と置く。折れ点
+\[
+                z_1=\lambda/u,\qquad z_2=(2-\lambda)/u
+\]
+が $1<z_1<z_2<3$ を満たすとする。
+\begin{panel}
+\begin{tikzpicture}[x=4.45cm,y=3.6cm]
+\draw[ax](.89,0)--(3.21,0)node[right]{$z$};
+\draw[ax](1,0)--(1,1.25);
+\draw[slate,dashed](1,.75)node[left]{$3/4$}--(3,.75);
+\draw[rulegray](1,.559017)--(2.1,1.17394);
+\draw[rulegray](1.6,1.10557)--(3,.32295);
+\fill[tealbook!14](1,0)--(1,.559017)--(1.341641,.75)--(2.236068,.75)--(3,.322949)--(3,0)--cycle;
+\draw[tealbook,very thick](1,.559017)--(1.341641,.75)--(2.236068,.75)--(3,.322949);
+\foreach \x/\j in {1/1,1.341641/z_1,2.236068/z_2,3/3}{
+\draw[slate,dashed](\x,0)node[below]{$\j$}--(\x,{min(.559017*\x,.75,2-.559017*\x)});}
+\node at(1.166,.32){$uz$};\node at(1.78,.36){$\lambda$};
+\node at(2.64,.25){$2-uz$};
+\end{tikzpicture}
+\captionof{figure}{$\lambda=3/4,\ u=\sqrt5/4$。図は最小値の折れ線で、面積を取るときはさらに $z^{-2}$ を掛ける。}
+\end{panel}
+上の図の左から順に積分すると、$G/m$ は
+\[
+ \begin{aligned}
+  \frac34\bigg(&u\log z_1+\lambda(1/z_1-1/z_2)\\
+      &+2(1/z_2-1/3)-u\log(3/z_2)-Su\bigg)\\
+       &=\frac34\left(u\left(\log\frac{z_1z_2}3-S\right)
+                           +2u-\frac23\right).
+ \end{aligned}
+\]
+そこで $u=\sqrt{\lambda(2-\lambda)/3}\,e^{-S/2}$ を選ぶと対数の項が消える。$S$ と $\lambda$ の四通りに対して $g=G/m=\frac32(u-1/3)$ の値を並べる。
+\begin{center}
+\begin{tabular}{ccrrrr}
+\toprule
+$\lambda$&$S$&$u$&$z_1$&$z_2$&$g$\\ \midrule
+$3/4$&$S_0$&0.559017&1.34164&2.23607&0.338525\\
+$3/4$&$S_1$&0.470075&1.59549&2.65915&0.205113\\
+$4/5$&$S_0$&0.565685&1.41421&2.12132&0.348528\\
+$4/5$&$S_1$&0.475683&1.68179&2.52269&0.213524\\
+\bottomrule
+\end{tabular}
+\end{center}
+各行とも折れ点は所定の範囲にある。$S_j$ の行の値を $g_j$ と書く。同じ $\lambda$ について、八点のうち二点ずつで $g_0,g_1$ を使い残りを零とする場合の平均は
+\[
+ \frac{g_0+g_1}{4} >
+   \begin{cases}
+       \rho:=0.1359 &(\lambda=3/4),\\
+       \eta:=0.1405 &(\lambda=4/5).
+   \end{cases}
+\]
+実際、$g_j$ の定義を代入し、左辺を一つの式にまとめると
+\[
+                \frac{\sqrt{3\lambda(2-\lambda)}
+                            (1+2^{-1/4})-2}{8}
+\]
+となる。平方と四乗で $2^{-1/4}>0.84089$、$\sqrt5>2.23606$、$\sqrt{72/25}>1.69705$ と確認すれば両方の狭義不等式を得る。
+\exercises
+\begin{exercise}[付値の単位]
+$p=5$、$s=25$ で、ここでの $v(s)$ と第28巻での $\nu_v(s)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$v(s)=2$、$\nu_v(s)=2\log5$。不等式の和に $\log p$ を一度だけ入れる。
+\end{proof}
+\begin{exercise}[重み零]
+$c=1$、$d=-3/2$、$w=0$ とする。$S$ によらず $G$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+被積分関数の最小値は $-3/2$、$\int_1^3\dd z/z^2=2/3$ であるから $G=-3/4$。
+\end{proof}
+\begin{exercise}[折れ点]
+$\lambda=3/4$、$S=S_0$ のときの $z_1,z_2$ を根号で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$u=\sqrt5/4$ だから $z_1=3/\sqrt5$、$z_2=\sqrt5$。積は三となる。
+\end{proof}
+\begin{exercise}[重みの改善]
+二つの折れ点が区間内部にある範囲で、選んだ $u$ が $G$ を最大にすることを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$G/m$ の $u$ による導関数は $\frac34(\log(\lambda(2-\lambda)/(3u^2))-S)$、二階導関数は $-3/(2u)<0$。本文の値で導関数が消える。
+\end{proof}
+
+\chapter{八つの点と四つの目標}\label{c3}
+\Cl{原典 第4節、式(4.1)–(4.3)。$x>1$ が強力数、$|x-y|=1$、正整数 $y$ の奇数部分が $4$-full とする。$y<2^{40}$ は既に有限範囲なので、以下 $y\ge2^{40}$ としてよい。}
+\section{符号を選ぶ}\label{cover}
+$x=y-1$ なら $Y=y$、$x=y+1$ なら $Y=-y$ とする。従って
+\[
+              |1-Y|=x,\qquad |Y|=y,\qquad
+              H=\log y,\qquad a=\vTwo(y).
+\]
+$Y$ を固定し、次の二段階で代数的数を取る。
+\[
+      T(1-T)=Y/4,\qquad U^4=T,\qquad
+      (1-2T)^2=1-Y .
+\]
+$Y\ne0,1$ だから $T$ の二つの値は異なり、零でも一でもない。それぞれの四乗根を取って相異なる八点を得る。$p$ が $x$ を割るときには $1-2T$ の平方の式、$y$ を割るときには $T$ と $1-T$ の積の式を使えるようになった。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.81cm]
+\node[blk](a)at(0,0){$Y$};
+\foreach \y/\v/\n in {1.97/{T_1}/1,-1.97/{T_2}/2}{
+ \node[blk](b\n)at(3.06,\y){$\v$};
+ \draw[go](a)--(b\n);
+ \foreach \j/\mult in {0/{1},1/{i},2/{-1},3/{-i}}{
+ \node[alt,minimum width=22mm,inner sep=2pt](c\n\j)at(7.6,{\y+1.35-.9*\j}){$(\mult)U_\n$};
+ \draw[go](b\n)--(c\n\j);}}
+\node[ink]at(4.6,0){$U_j^4=T_j$};
+\end{tikzpicture}
+\captionof{figure}{$Y$ の上にある点の集合をファイバーという。どれか一つの根の共役だけを取ると、八点全てを通るとは限らない。}
+\end{panel}
+\begin{example}[表紙の八点]
+有限範囲の小さい例 $x=9,y=8$ で試す。このとき $Y=-8$ で $T=2,-1$。前者の四乗根は実軸と虚軸上、後者は単位円上にある。この例では二つの値の絶対値が異なるため、一つの円だけを見ていては平均の意味が変わってしまう。
+\end{example}
+\section{四つの直線を有理化する}\label{targets}
+$i^2=-1$ とし、$\PY=[1+U:i(1-U)]$ を取る。この変換は行列式 $-2i$ の一次分数変換であり、$s=i(1-U)/(1+U)$ とする。四乗が一の点での像は
+\[
+\begin{array}{c|cccc}
+   \lambda&1&-1&i&-i\\ \hline
+   P_\lambda &[1:0]&[0:1]&[1:1]&[1:-1]\\
+   \text{座標}&s&1/s&s-1&s+1\\
+   S&S_0&S_0&S_1&S_1
+\end{array}
+\]
+である。$\lambda$ の段階では $i$ が必要でも、像は全て有理点で、原始整数行が取れる。例えば第三列の基底は $\alpha=(1,1),\beta=(0,1)$ である。$[1:s]=[\alpha+(s-1)\beta]$ と表せる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate](0,0)circle(1.64);
+\draw[rulegray](-1.95,0)--(1.95,0);\draw[rulegray](0,-1.95)--(0,1.95);
+\foreach \a/\t in {0/1,90/i,180/{-1},270/{-i}}{
+\fill[tealbook](\a:1.64)circle(2.7pt);\node at(\a:2.06){$\t$};}
+\draw[go](2.55,0)--node[above]{$U\mapsto s$}(4.61,0);
+\draw[ax](5,-.03)--(9.85,-.03);
+\foreach \x/\y in {5.54/{-1},7.17/0,8.8/1}{
+\fill[coral](\x,-.03)circle(2.7pt);\node[below]at(\x,-.14){$\y$};}
+\node[alt]at(7.17,1.47){$-1\mapsto\infty$};
+\node at(7.17,-1.46){$\PP^1(\Q)$ の四点};
+\end{tikzpicture}
+\captionof{figure}{虚軸上の二点は実数の $\pm1$ に移り、$U=-1$ の像だけは逆数座標で調べる。}
+\end{panel}
+\section{無限の場所での大きさ}\label{arch}
+全ての $U$ と $i$ を含む有限ガロア拡大 $E/\Q$ を取る。任意の複素埋め込みで
+\[
+   T=\frac{1\pm\sqrt{1-Y}}2,\qquad
+  1<\frac{\sqrt{y-1}-1}2\le|T|\le
+       \frac{1+\sqrt{y+1}}2<\frac{\sqrt y}2(1+2y^{-1/2}).
+\]
+従って $|U|>1$。$i$ の像を通常の虚数単位に取ったとき
+\[
+                 \impart s=\frac{1-|U|^2}{|1+U|^2}\ne0.
+\]
+もう一方の埋め込みでは符号が逆でも零でない。よって全ての点が前章の非有理性の仮定を満たす。小さい表紙の例にまでこの評価を適用する必要はない。
+\subsection{ノルムの対数}
+二つの座標の絶対値の二乗和は $2(1+|U|^2)$ である。$|U|^2=\sqrt{|T|}$ に上の上界を入れると
+\[
+  2(1+|U|^2)\le\sqrt2\,y^{1/4}
+               \big(\sqrt{1+2y^{-1/2}}+\sqrt2\,y^{-1/4}\big).
+\]
+従って対数ノルムは $H/8+(\log2)/4+\Earch$ 以下である。ただし
+\[
+ \Earch=\tfrac12\log\big(\sqrt{1+2y^{-1/2}}+\sqrt2\,y^{-1/4}\big)
+      \le\frac{y^{-1/2}+(3/2)y^{-1/4}}2 .
+\]
+最後には $\sqrt{1+2t}\le1+t$、$\sqrt2<3/2$、$\log(1+t)\le t$ を用いた。$y\ge2^{40}$ なら $\Earch/\log2<0.0011$、$y\ge2^{70}$ なら $0.0001$ 未満である。
+\section{有限の場所に移す項}\label{average}
+$\Dv(U)=\min\{v(1+U),v(1-U)\}$ とする。$v(i)=0$ なのでこれが高さの有限部分の減算に現れる。場所を固定して $\Avg$ を八つの根での単純平均とする。前章の不等式を各点に適用して平均し、有限部分を左に移すと
+\[
+ \boxed{\sum_{p,v\mid p}n_v\Avg(\Gv(U)+\Dv(U))\log p
+              \le\frac H8+\frac{\log2}4+\Earch+\Phi .}
+\]
+埋め込みごとに対数ノルムの上界を得ているので、どの根にどの埋め込みが対応するかを数え直す必要はない。
+\section{奇素数での三つの場合}\label{odd}
+$p$ を奇素数とする。$T$ の方程式はこの場所でモニックな整係数方程式に書け、$U$ も整である。$1+U$ と $1-U$ の和は単数二なので、$\Dv=0$。各根のために必要な局所拡大は平方根を順に加えて得られ、分岐指数は二の冪である。従って第2章の緩分岐の補題を使える。
+\subsection{一つ目、$p\mid y$}
+$m=\vp(y)\ge4$ とする。$T$ の式を $p$ で還元すると根は零と一で、両方とも単根である。持ち上げた二根の一方は $v(T)=m$、他方は $v(1-T)=m$ となる。
+\begin{itemize}
+ \item 前者に属する四点では $v(U)=m/4\ge1$。従って $v(\ddt U)\ge0$。座標 $s$ の分母は単数で、$i$ も不分岐なので $v(\ddt s)\ge0$。$c=d=w=0$ とできる。
+ \item 後者の四点はそれぞれ一つの $\lambda$ に還元される。$1-U^4$ の四つの因子のうち、$U-\lambda$ 以外は単数なので $v(U-\lambda)=m$ となる。表の座標を $t$ とすれば $v(t)=m$。実際、$s(U)-s(\lambda)$ の分子は $-2i(U-\lambda)$ で分母は単数、$\lambda=-1$ なら $1/s$ で同じことが分かる。
+\end{itemize}
+最後の四点では $v(\ddt t)\ge m-1\ge3m/4$。よって平均寄与は $\rho m$ 以上である。$m\ge5$ なら $m-1\ge4m/5$ なので $\eta m$ 以上にもできる。
+\subsection{二つ目、$p\mid x$}
+$(1-2T)^2=1-Y$ より $v(1-2T)=\vp(x)/2\ge1$。強力数の仮定をここで使った。緩分岐の補題で $v(\ddt(1-2T))\ge0$。二は単数なので $v(\ddt T)\ge0$ となる。$T,U$ は単数で $4U^3$ も単数である。$U^4=T$ を微分すれば $v(\ddt U)\ge0$。整な座標を使い、重みを零にできる。
+\subsection{三つ目、$p\nmid xy$}
+二つの方程式は剰余体の代数閉包上で単根だけをもつ。不分岐拡大内で全て持ち上がるので同じく寄与を零に取る。
+\section{指数が五以上の素数}\label{bonus}
+$\RRad$ を、$y$ に五回以上現れる奇素数を重複なしに掛けた数とする。$\rho=0.1359$、$\eta=0.1405$ とすると、奇素数からの寄与の和は
+\[
+           \rho(H-a\log2)+5(\eta-\rho)\log\RRad
+              =0.1359(H-a\log2)+0.023\log\RRad
+\]
+以上である。基本の寄与 $\rho m$ に加えて、$m\ge5$ なら $(\eta-\rho)m\ge5(\eta-\rho)$ を残した。$H$ の係数は既に右辺の $1/8$ を上回った。残る課題は $a$ を含む負の項を素数二で補うことになる。
+\clearpage
+\exercises
+\begin{exercise}[二つの値]
+$Y=-8$ で $U=i2^{1/4}$ はどちらの $T$ に属するか。$P_U$ は実点か。
+\end{exercise}
+\begin{proof}[解答]
+$U^4=2$ である。$|U|>1$ だから $s$ の虚部は零でなく実点ではない。
+\end{proof}
+\begin{exercise}[逆数座標]
+奇素数で $v(U+1)=m>0$ のとき $v(1/s)=m$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$1-U=2-(1+U)$ は単数である。$1/s=(1+U)/(i(1-U))$ の分子だけが付値 $m$ をもつ。
+\end{proof}
+\begin{exercise}[四つだけが寄与する場合]
+$m=4$ のとき平均の下界を計算し、$m=5$ ならどれだけ改善するか求めよ。
+\end{exercise}
+\begin{proof}[解答]
+四なら $\rho m=0.5436$。五なら $\eta m=0.7025$ を使い、同じ五での $\rho m=0.6795$ より $0.023$ 大きい。いずれも $\log p$ を掛ける前の値である。
+\end{proof}
+\begin{exercise}[重複しない積]
+$y=2\cdot3^4\cdot5^5\cdot7^{10}$ のとき $\RRad$ を求めよ。$y$ が実際に強力数に隣り合うことは仮定しない。
+\end{exercise}
+\begin{proof}[解答]
+五と七を各一度取り $\RRad=35$。三の指数は四なので含めない。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{素数二での評価}\label{c4}
+\Cl{原典 pp.6–8。$v\mid2$ を固定し、$v(2)=1$ とする。二では変換の行列式が単数にならず、$\Dv$ も捨てられない。最後に平均するまで、どの四点を見ているかを区別しよう。}
+\section{二つの座標の選択}\label{dyadic}
+まず $i^2=-1$ を整な関係として微分すれば $2i\ddt i$ が整なので $v(\ddt i)\ge-1$ となる。有理二進数 $u\in\Z_2^\times$ なら $v(L(u))\ge0$。$L(2)$ の付値は $-1$ 以上であるから、有理二進数の非零元 $t=2^ku$ について
+\[
+             v(L(t))\ge-1,\qquad v(L(t))\ge0\quad(k\text{ が偶数})
+\]
+である。また $\Z_2[i]$ の単数は $u_0+i u_1$ と書いて一次係数を評価でき、$v(L(u_0+i u_1))\ge-1$。従って $\Q_2(i)$ の元で付値が整数なら、二の冪をくくり出して同じ下界 $-1$ を使える。
+
+$s=i(1-U)/(1+U)$ で $s,U$ がともに整なとき、関係式を微分すると
+\[
+ \begin{aligned}
+     (1+U)\ddt s&\equiv (1-U)\ddt i-(s+i)\ddt U\pmod{\OO_{\C_2}},\\
+     s+i&=\frac{2i}{1+U}.
+ \end{aligned}
+\]
+特に分母が単数なら
+\[
+                  v(\ddt s)\ge\min\{-1,1+v(\ddt U)\}.
+\]
+$v(U)<0$ なら $V=1/U$ とし、$s=-i(1-V)/(1+V)$ を使えば $V$ について同じ評価ができる。高さの補正 $\Dv$ のほうは、あくまで元の行 $(1+U,i(1-U))$ で計算する。
+\section{二の指数が零、一、二のとき}\label{small}
+\subsection{$a=0$ の場合}
+$x$ は偶数の強力数なので $b=\vTwo(x)\ge2$。$R=1-2T$ と置くと $R^2=1-Y$、$v(R)=b/2$。$1-Y$ は有理二進数であるから
+\[
+             v(L(R))\ge-2,\qquad v(\ddt R)\ge b/2-2\ge-1.
+\]
+$1-R$ は単数なのでその対数係数の付値も $-1$ 以上である。$V=1/U$ に移れば
+\[
+         V^4=2/(1-R),\qquad v(V)=1/4,\qquad v(L(V^4))\ge-1 .
+\]
+$4L(V)=L(V^4)$ から $v(\ddt V)\ge1/4-3=-11/4$、従って $v(\ddt s)\ge-7/4$。重み零で $\Gv\ge-7/8$、$\Dv=v(U)=-1/4$ を合わせると $-9/8$ 以上である。
+\subsection{$a=1$ の場合}
+$T(1-T)=Y/4$ の右辺の付値は $-1$。$v(T)<0$ となり、両因子の付値が等しいので $v(T)=-1/2$。従って $v(V)=1/8$、$\Dv=-1/8$。$c_0=4/Y$ とすれば $v(c_0)=1$、$c_0\in\Z_2$ であり
+\[
+                  V^8-c_0V^4+c_0=0 .
+\]
+導関数の二項の付値は
+\[
+            v(8V^7)=31/8,\qquad v(4c_0V^3)=27/8 .
+\]
+異なるから差の付値は $27/8$。これで $v(\ddt V)\ge-27/8$、$v(\ddt s)\ge-19/8$ となり
+\[
+                       \Gv+\Dv\ge-19/16-1/8=-21/16 .
+\]
+\subsection{$a=2$ の場合}
+$T^2-T+Y/4$ は法二で $T^2+T+1$ に還元される。従って $T$ は不分岐の単数で、剰余体で一ではない。$U$ も一に還元されず、$1+U$ は単数。$4L(U)=L(T)$ より $v(\ddt U)\ge-2$、従って $v(\ddt s)\ge-1$。$\Dv=0$ と合わせて下界は $-1/2$ である。
+\section{三以上では二根を分ける}\label{twins}
+ここから $a\ge3$ とする。$T$ の二次式は法二で零と一の二単根をもち、両方とも $\Q_2$ の中で持ち上がる。$T(1-T)=Y/4$ の付値から二つの枝は
+\[
+                     v(T)=a-2,\qquad v(1-T)=a-2
+\]
+で特徴付けられる。それぞれに四つの $U$ がある。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.95cm]
+\node[blk](a)at(0,0){$a\ge3$};
+\node[blk,text width=34mm](b)at(4,1.2){$v(T)=a-2$\\$v(U)>0$};
+\node[alt,text width=34mm](c)at(4,-1.2){$v(1-T)=a-2$\\$U$ は単数};
+\node[blk,text width=29mm](d)at(8.86,1.2){四点とも\\重み零};
+\node[alt,text width=29mm](e)at(8.86,-1.2){$a\ge6$ で\\目標を使う};
+\foreach \s/\t in {a/b,a/c,b/d,c/e}{\draw[go](\s)--(\t);}
+\end{tikzpicture}
+\captionof{figure}{二の上では二根のうち零に近い方も負の寄与をもつことがある。}
+\end{panel}
+\subsection{零に近い枝}
+$v(U)=(a-2)/4$ で分母は単数、$\Dv=0$。有理二進数 $T$ の対数係数の下界から
+\[
+               v(\ddt U)\ge\frac{a-2}{4}
+                         -\begin{cases}3&(a\text{ が奇数}),\\
+                                       2&(a\text{ が偶数}) .
+                          \end{cases}
+\]
+これを $v(\ddt s)$ の評価に入れ、重み零を使うと
+\[
+    \Gv+\Dv\ge
+       \begin{cases}
+         -7/8 & a=3,\\
+         -5/8 & a=5,\\
+         -1/2 & a=4\text{ または }a\ge6 .
+       \end{cases}
+\]
+\section{一に近い枝で指数が三から五のとき}\label{intermediate}
+$v(1-T)=a-2$ とする。$1-U^4$ の分解から
+\[
+               \sum_{\lambda^4=1} v(U-\lambda)=a-2 .
+\]
+異なる一の四乗根二つの差の付値は $1/2$ または一である。四つの値に $1/2$ 未満のものがあれば、超距離性から全てそれに等しい。一つもなければ和は二以上になる。従って $a=3,4$ のとき四つの値は全て $(a-2)/4$ となる。
+\subsection{$a=3$}
+$T$ は有理二進単数なので $v(\ddt U)\ge-2$。$v(1\pm U)=1/4$、$v(s+i)=3/4$ である。最初の合同式の右辺は各項で $1/4-1=-3/4$ と $3/4-2=-5/4$ 以上。分母の付値を引けば $v(\ddt s)\ge-3/2$ だから、$\Gv+\Dv\ge-3/4+1/4=-1/2$。
+\subsection{$a=4,5$}
+$b^2+b=(T-1)/4$ を解く。法二で微分は一、右辺はそれぞれ一、零に還元されるので、不分岐二次拡大までで根が得られる。$a=5$ では偶数の根を取り、その付値は一である。
+\[
+                T=(1+2b)^2,\qquad U^2=\pm(1+2b)
+\]
+より $U^2$ は不分岐単数、従って $v(\ddt U)\ge-1$ である。$a=4$ では $v(1-U)=v(1+U)=1/2$。$a=5$ なら $v(1-U^2)$ は二か一である。両因子の付値の一方が一未満なら両者は等しく、そうでなければ両者とも一以上である。どちらにせよ
+\[
+                  \delta=v(1-U)=v(1+U)\in\{1/2,1\}.
+\]
+$s$ は単数であり $v(s+i)=1-\delta$。従って
+\[
+         v(\ddt s)\ge\min\{\delta-1,-\delta,0\}-\delta=-2\delta .
+\]
+$\Gv\ge-\delta$ に $\Dv=\delta$ が加わるので下界は零である。
+\section{一に近い枝で指数が六以上のとき}\label{large}
+$a\ge6$ なら $T=r^4$、$r\in1+4\Z_2$、$v(r-1)=a-4$ とできる。実際、$r=1+4z$ を代入して十六で割ると
+\[
+               z+6z^2+16z^3+16z^4=(T-1)/16 .
+\]
+法二で左辺は $z$、導関数は一。持ち上げた解で左辺の付値は $v(z)$ なので $v(z)=a-6$ となる。ここでの四点は $r,-r,ir,-ir$ である。
+\subsection{実軸上の目標に対応する二点}
+$U=r$ で $s$、$U=-r$ で $1/s$ を使うと、座標は $i$ または $-i$ と有理二進数の積になる。その付値は
+\[
+                    v(1-r)-v(1+r)=a-5 .
+\]
+対数係数の下界 $-1$ から一次係数の付値は $a-6$ 以上。$\Dv=1$ である。
+\subsection{残る二点}
+$U=\pm ir$ のとき、対応する $\lambda=\pm i$ に対し $s(U)-s(\lambda)$ を取る。$v(1+U)=v(1+\lambda)=1/2$。差の公式からこの座標の付値は
+\[
+                    1+(a-4)-1/2-1/2=a-4 .
+\]
+$\Q_2(i)$ の元で整数付値だから一次係数の付値は $a-5$ 以上で、$\Dv=1/2$ である。
+\subsection{平均}
+以上の四点では一様に $c=a-6$、$d=3c/4$ とできる。$c=0$ のときは重みも零とする。四点からの利得を八で割ったものは少なくとも $\rho(a-6)$。さらに補正の和を八で割ると $(2+1)/8$、零に近い方の四点は平均に $-1/4$ 以上を寄与する。従って
+\[
+                        \boxed{\Avg(\Gv+\Dv)\ge\rho(a-6)+1/8 .}
+\]
+この一次項の傾きが奇素数の評価に現れた $-\rho a$ の係数をちょうど打ち消す。
+\exercises
+\begin{exercise}[付値と合同式]
+$b_0 X\equiv Y_0\pmod{\OO_{\C_2}}$ で $v(b_0)=1/2$、$v(Y_0)\ge1$ のとき、$v(X)$ の下界を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+誤差が整というだけなので $v(b_0X)\ge0$、よって $v(X)\ge-1/2$。正の下界にはならない。
+\end{proof}
+\begin{exercise}[平均の計算]
+$a=3,4,5$ で二つの枝の下界を平均せよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $(-7/8-1/2)/2=-11/16$、$(-1/2+0)/2=-1/4$、$(-5/8+0)/2=-5/16$。
+\end{proof}
+\begin{exercise}[四乗根の距離]
+$v(1-i)=v(1+i)=1/2$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$(1-i)^2=-2i$、$(1+i)^2=2i$ だからそれぞれ二倍した付値は一。
+\end{proof}
+\begin{exercise}[指数六]
+$a=6$ の場合、重みで正の寄与を得なくても、なぜ全体で正の下界になるか。
+\end{exercise}
+\begin{proof}[解答]
+一に近い枝で得た補正 $3/8$ が、もう一つの枝の $-1/4$ を上回る。差は $1/8$ である。
+\end{proof}
+
+\chapter{係数の差から探索範囲を決める}\label{c5}
+\Cl{原典 命題4.1の結論と命題5.2の上界。これまでの計算を一つの不等式にまとめ、二の冪を単位にしてどこまで調べれば十分かを読む。}
+\section{二の指数ごとに残る損失}\label{loss}
+$v\mid2$ における $\Avg(\Gv+\Dv)$ の下界を $B_a$ と書き、$L_a=\rho a-B_a$ と置く。第4章で各場所について同じ下界が得られたので、さらに $v$ について $n_v$ で平均しても値は保たれる。
+\begin{center}
+\begin{tabular}{c|c|r}
+\toprule
+$a=\vTwo(y)$&$B_a$&$L_a$\\ \midrule
+$0$&$-9/8$&$1.1250$\\
+$1$&$-21/16$&$1.4484$\\
+$2$&$-1/2$&$0.7718$\\
+$3$&$-11/16$&$1.0952$\\
+$4$&$-1/4$&$0.7936$\\
+$5$&$-5/16$&$0.9920$\\
+$\ge6$&$\rho(a-6)+1/8$&$0.6904$\\
+\bottomrule
+\end{tabular}
+\end{center}
+例えば $a=3$ なら $0.1359\cdot3+11/16=1.0952$。ここでの有限小数は全て有理数としての正確な値である。
+\begin{panel}
+\begin{tikzpicture}[x=1.47cm,y=2.2cm]
+\draw[ax](-.65,0)--(7.2,0)node[right]{$a$};
+\foreach \y in {.5,1,1.5}{\draw[rulegray](-.65,\y)node[left,text=ink]{$\y$}--(7,\y);}
+\foreach \i/\h in {0/1.125,1/1.4484,2/.7718,3/1.0952,4/.7936,5/.9920,6/.6904}{
+ \fill[tealbook,opacity=.72](\i-.26,0)rectangle(\i+.26,\h);
+ \node[below]at(\i,0){$\i$};}
+\draw[coral,thick,->,>=Stealth](5.75,.6904)--(7,.6904);
+\node[ink,above]at(6.2,.76){$0.6904$};
+\node[ink]at(-.21,1.76){$L_a$};
+\end{tikzpicture}
+\captionof{figure}{最も損失が大きいのは $a=1$。$a=6$ 以降は一定になる。}
+\end{panel}
+\section{二進対数で比べる}\label{constants}
+第3章の全体の上界と、奇素数、二の上で得た下界を合わせる。
+\[
+       \rho H+0.023\log\RRad-L_a\log2
+          \le H/8+(\log2)/4+\Earch+\Phi.
+\]
+$\rho-1/8=0.0109$ は正である。これが $H$ の上界が取れる理由である。$\lgl y=\log y/\log2$ と書き、$\Phi<-0.426$ を用いると
+\[
+ \boxed{\,0.0109\lgl y+0.023\lgl\RRad
+           < L_a+0.25+\frac{\Earch}{\log2}-\frac{0.426}{\log2}\, .}
+\]
+この不等式を導くまでは $y\ge2^{40}$ としてきた。この仮定の下で $\Earch/\log2<0.0011$。さらに $\log2<0.694$ なので負の項を $-0.426/0.694$ で上から抑えてよい。$\RRad\ge1$ に注意して左辺の第二項を落とせば
+\[
+                \lgl y<\frac{L_a+0.2511-0.426/0.694}{0.0109}.
+\]
+\section{四つの上界}\label{boxes}
+\begin{theorem}[原典の命題4.1]
+第2章の入力を仮定する。第3章の $x,y$ に対し、$y\ge2^{40}$ の制限を外して次の上界が成り立つ。
+\[
+ \begin{array}{c|c}
+ a&\text{必要な範囲}\\ \hline
+ 0& y<2^{70}\\
+ 1& y<2^{100}\\
+ 2,4,6,\ldots& y<2^{40}\\
+ 3,5,7,\ldots& y<2^{80}
+ \end{array}
+\]
+さらに $a=1$ なら $y\RRad^2<2^{100}$ である。
+\end{theorem}
+\begin{proof}
+$y<2^{40}$ なら第一の表は全て自動的に満たされる。残る場合、前節の右辺を上に丸めて次の値を得る。
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+\toprule
+$a$ &0&1&2&3&4&5&$\ge6$\\ \midrule
+上界&69.94&99.61&37.53&67.20&39.53&57.74&30.07\\
+\bottomrule
+\end{tabular}
+\end{center}
+例えば $a=4$ なら
+\[
+           0.7936+0.2511-0.426/0.694<40\cdot0.0109.
+\]
+正の偶数 $a$ のときは同じ比較で $y\ge2^{40}$ が否定される。奇数で $a\ge3$ のとき、原典の範囲は余裕を取って八十で切ってある。ここでは原典の有限検査と同じ範囲を残す。
+
+$a=1$ かつ $y\ge2^{40}$ のときは $0.023>2\cdot0.0109$ なので、前節の第二項を残し $\lgl(y\RRad^2)$ を同じ上界で抑えればよい。$y<2^{40}$ なら $\RRad^5\mid y$ より $y\RRad^2\le y^{7/5}<2^{56}$ である。
+\end{proof}
+\notice{最後の桁の確認}{$a=4$ の行で上に丸めた値は $39.53$ である。右辺を先に概算し、定数 $\Phi$ を零に取り替えると四十に届かなくなる。上の表の値は $0.694$ なども分数に直して確かめられる。}
+\section{有限にすることと全てを調べること}\label{strategy}
+$a=1$ の範囲でも $2^{100}$ は十進で三十一桁になる。$y$ そのものを一ずつ増やしても検査は終わらない。しかし奇数部分の各素因数は四乗以上なので、最大の奇素因数は $2^{25}$ より小さい。小さい順に素因数を付け加え、上界を超える前に止める列挙ができる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=28mm](a)at(0,0){$y=2^a m$\\$m$ は奇数};
+\node[blk,text width=30mm](b)at(4.17,0){$p^e\mid m$\\$e\ge4$};
+\node[alt,text width=32mm](c)at(8.66,0){$p<2^{25}$\\小さい順に選ぶ};
+\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{先に $y$ の疎な候補を作り、その都度二つの隣について強力数かどうかを判定する。}
+\end{panel}
+原典の補題5.1では $a=0$ の場合は七十、$a=1$ では百、$a\ge2$ では偶奇をまとめて八十までを指数の上限に使う。正の偶数の場合を広げても、余分な領域まで含めて二組しかなければ分類は完全である。これに対し、縮めた領域だけを検査するには、元の解が縮めた領域に全て入るという別の根拠が必要である。
+\section{二倍の平方が中央にある場合}\label{center}
+原典の命題5.2では、$X>1$、$y$ は $4$-full として
+\[
+                               |2X^2-y|=1
+\]
+を調べる。$X$ が偶数なら $2X^2$ は強力数、$y$ は奇数なので定理1.4の二候補には現れない。$X$ が奇数なら、$x=2X^2$ の二の指数が一なので第4章の $a=0$ で使った $b\ge2$ が成り立たない。ここだけを計算し直す。
+\subsection{変わるのは二の上の評価}
+$b=1$ のとき $v(R)=1/2$、$v(\ddt R)\ge-3/2$。$1-R$ は単数なので
+\[
+      v(L(V^4))\ge-3/2,\qquad
+      v(\ddt V)\ge1/4-2-3/2=-13/4 .
+\]
+よって $v(\ddt s)\ge-9/4$、$\Gv+\Dv\ge-9/8-1/4=-11/8$。奇素数で必要だったのは $x$ の奇数部分が強力数であることだけなので、他は変わらない。$y\ge2^{70}$ なら
+\[
+             \lgl y<\frac{11/8+0.2501-0.426/0.694}{0.0109}<93 .
+\]
+それより小さい場合も含め $y<2^{93}$ で足りる。次章で奇数の $4$-full の列挙を共用してこの範囲も調べる。
+\exercises
+\begin{exercise}[係数の余裕]
+第2章で $\rho$ を $1/8$ としかできなかった場合、何が起きるか。
+\end{exercise}
+\begin{proof}[解答]
+$H$ の係数差は零になり、$\RRad=1$ ならこの比較から $\log y$ の上界を取り出せない。
+\end{proof}
+\begin{exercise}[十進三十一桁]
+$2^{100}$ が三十一桁であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$100\log_{10}2=30.10299\ldots$ だから $10^{30}<2^{100}<10^{31}$。
+\end{proof}
+\begin{exercise}[追加の重み]
+$a=1$ で $y=2p^5q^4$、$p,q$ は異なる奇素数とする。強い方の上界はどのようになるか。
+\end{exercise}
+\begin{proof}[解答]
+$\RRad=p$ なので $2p^7q^4<2^{100}$ を得る。七乗にまで増えたのは指数が五以上の素因数だけである。
+\end{proof}
+\begin{exercise}[奇数の場合の剰余]
+$X$ が奇数のとき $2X^2$ の法十六での値を求め、$y$ の必要条件を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$X^2\equiv1\pmod8$ なので $2X^2\equiv2\pmod{16}$。従って $y$ は法十六で一か三。
+\end{proof}
+
+\chapter{有限範囲を整数だけで検査する}\label{c6}
+\Cl{原典 補題5.1、命題5.2、系5.3。ここでは指定された有限範囲そのものについての検査を説明する。無限に多くの整数をこの範囲へ帰着させる段階は前章に分かれている。}
+\section{二通りの表示}\label{forms}
+$y=2^a m$ とし、$m$ は奇数で $4$-full とする。第1章から直接必要になるのは、$a=1$ または正の偶数で、さらに $m$ が平方の場合である。まずその場合を数えよう。
+\begin{lemma}[奇数部分が平方の場合]
+$m=t^2$ とすれば $t$ は奇数の強力数で、一意に $t=h^2b^3$ と書ける。ここで $h,b$ は正の奇数、$b$ は平方因子をもたない。従って
+\[
+                               y=2^a h^4 b^6 .
+\]
+\end{lemma}
+\begin{proof}
+$t$ の素因数のうち指数が奇数のものを一度ずつ $b$ に入れる。奇数指数は少なくとも三なので $t/b^3$ は整数で、その全ての指数が偶数となる。これが $h^2$ である。どの素因数が $b$ に入るかは指数の偶奇だけで決まる。
+\end{proof}
+\begin{example}[互いに素とは限らない]
+$t=3^5\cdot5^2$ なら $b=3$、$h=3\cdot5$。$h$ と $b$ が同じ素因数をもつことを許さないと $t$ を表せない。
+\end{example}
+\begin{lemma}[一般の奇数部分]
+全ての $4$-full な正の奇数は
+\[
+                         m=h^4 b^5 c^6 d^7
+\]
+と一意に表せる。$b,c,d$ は正の奇数で平方因子がなく、対ごとに互いに素である。$h$ は任意の正の奇数でよい。
+\end{lemma}
+\begin{proof}
+各素数の指数を四で割る。余りが一、二、三のときそれぞれ五、六、七を一度だけ引く。もとの指数は四以上なので負にはならず、残りは常に四の倍数である。引いた分に対応して素数を $b,c,d$ のいずれかに入れ、残った四乗部分を $h^4$ とする。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\e/\z/\u in {0/8/0/{h^4},1/9/1/{h^4b^5},2/10/2/{h^4c^6},3/11/3/{h^4d^7}}{
+ \node[blk,minimum width=21mm](a\i)at(3.01*\i,1.62){$p^{\e}$};
+ \node[alt,minimum width=21mm](b\i)at(3.01*\i,-.23){$\u$};
+ \draw[go](a\i)--node[right,font=\small]{余り $\z$}(b\i);}
+\end{tikzpicture}
+\captionof{figure}{一つの素数についての例。左端は $h=p^2$、他は $h=p$ とし、右側に示した残りの文字にも $p$ を入れる。}
+\end{panel}
+奇数部分が平方である条件は第二の表示では $b=d=1$ である。二つの表示に共通の文字 $b$ の役割は異なる。
+\section{小さい素数からの列挙}\label{generate}
+本巻の隣の検査には、表示の一意性とは別に素数を追加していく方法を使った。上限を $2^D$ とし、$m=1$ から始める。現在の $m$ の全素因数より大きい奇素数 $p$ だけを候補にする。次の三操作を行う。
+\begin{enumerate}
+ \item 現在の $m$ を記録し、指定範囲を満たす $a$ について $y=2^a m$ を調べる。
+ \item 小さい順に $p$ を取り、$mp^4$ が奇数部分の上限以上になれば、残る大きい素数を試さずに戻る。
+ \item $e=4,5,\ldots$ について、$mp^e$ が上限未満の間だけ、この積から同じ手続きを続ける。次に使う素数は $p$ より大きくする。
+\end{enumerate}
+全ての $m$ には素因数の昇順の分解がただ一つある。途中の積は完成時の値以下なので枝を途中で不当に捨てることもない。$a=1$ では $m<2^{99}$ であり、これが今回最大の奇数部分の上限である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.83cm]
+\node[blk](a)at(0,0){$1$};
+\node[blk](b)at(3,1.9){$3^4$};
+\node[blk](c)at(3,0){$3^5$};
+\node[blk](d)at(3,-1.9){$5^4$};
+\node[alt](e)at(7.85,2.55){$3^4\cdot5^4$};
+\node[alt](f)at(7.85,1.22){$3^4\cdot5^5$};
+\node[alt](g)at(7.85,-.2){$3^5\cdot5^4$};
+\node[alt](h)at(7.85,-1.9){$5^4\cdot7^4$};
+\foreach \s/\t in {a/b,a/c,a/d,b/e,b/f,c/g,d/h}{\draw[go](\s)--(\t);}
+\end{tikzpicture}
+\captionof{figure}{列挙の一部。$5^4$ の後に $3^4$ を掛ける枝はない。一方、$3^5$ は $3^4$ と同じ親から出る。}
+\end{panel}
+\section{隣の数が強力数か}\label{test}
+$y-1,y+1$ のうち $x>1$ のものだけを調べる。二の指数が一なら失敗、二以上ならその二冪を全て除く。残りの各奇素数についても、指数が一と分かった時点で棄却する。素数をいくつまで調べればよいか。
+\begin{prop}[小さい素因数を除いた後の判定]
+$D=70,80,100$ のいずれかとする。$0<z<2^D$ である残りから $2^{D/5}$ 以下の素因数を全て取り除いたとする。その後の残り $z'$ が強力数であるのは、$z'$ が平方または立方のときに限る。一も含む。
+\end{prop}
+\begin{proof}
+残った素因数が重複込みで五個以上あれば、積は $(2^{D/5})^5$ より大きく矛盾する。従って指数が全て二以上なら、その並びは
+\[
+                      (),\ (2),\ (3),\ (4),\ (2,2)
+\]
+に限る。いずれも平方か立方。逆に平方や立方の全ての正の指数は二以上である。
+\end{proof}
+$y$ が奇数で上限直前にあるとき、隣がちょうど $2^D$ のことがある。先に二を取り除けば残りは一である。$y$ が偶数なら $y+1\le2^D-1$。整数の平方、立方は二分探索で $z'$ を挟む二つの連続した底を求め、冪が一致するか検査すればよい。浮動小数の等号には頼らない。
+\subsection{割り切れることの再確認}
+本巻で使った検査は原典 p.9 の奇素数の割り算を用いる。$M=2^{128}$ とし、奇素数 $p$ ごとに $pu\equiv1\pmod M$ を満たす $u$ をあらかじめ検算する。$0\le z<M$ について $j$ を $zu$ の法 $M$ での最小非負剰余とすると
+\[
+                 p\mid z\quad\Longleftrightarrow\quad
+                         j\le\floor{(M-1)/p}.
+\]
+右が成立すると $jp$ と $z$ はともに $[0,M)$ にあり同じ剰余なので等しい。逆に $z=pt$ なら $j=t$ である。指数一かどうかは、商をもう一度同じ素数で調べて判定できる。
+\section{六つの範囲での照合}\label{count}
+以下は本巻の再計算結果である。上の三行は $m$ が平方、かつ $a=1$ または正の偶数である場合。下の三行は上で数えたものを重複させずに加えた範囲である。$a=0$ では $m$ が平方かどうかを問わない。
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+条件&$y$ の個数&$x>1$ の検査数&通過\\ \midrule
+$a=1,\ y<2^{80}$&704489&1408977&1\\
+$a=1,\ 2^{80}\le y<2^{100}$&21913033&43826066&0\\
+$a>0$ 偶数、$y<2^{80}$&2017679&4035358&0\\ \midrule
+$a=0,\ y<2^{70}$&385641&771281&0\\
+$a=1,\ y<2^{100}$、追加&40511655&81023310&0\\
+$a\ge2,\ y<2^{80}$、追加&7757333&15514666&1\\ \midrule
+合計&73289830&146579658&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+$y=1$ のとき $x=0$、$y=2$ のとき $x=1$ を省くので、検査数は候補数の二倍から二を引いた値である。$y=1$ のもう一方の隣 $x=2$ は検査して棄却する。
+\subsection{独立に件数を数える}
+別計算では $b,c,d$ を平方因子がなく対ごとに互いに素な奇数として列挙した。$P=b^5c^6d^7$ を固定すると、$2^ah^4P<2^D$ を満たす正の奇数 $h$ の個数は
+\[
+           \floor{\frac{M_0+1}2},\qquad
+           M_0=\floor{\sqrt[4]{\floor{(2^{D-a}-1)/P}}}.
+\]
+この方法で表の六行の $y$ の個数は全て一致した。また $a=1$ で $y\RRad^2<2^{100}$ の条件も満たすものは計 $23214782$ 個で、そのうち追加の範囲は $7705078$ 個だった。この最後の数が原典 p.9 の第二の検査の欄に現れる。全候補について隣の数を検査したのは、今回の二つの計算のうち素数を順に加える方である。
+\section{何が残ったか}\label{hits}
+上段の最初の行では $y=2\cdot13^4$、$x=y-1=239^2$。最終行では $y=2^3$、$x=y+1=9$。どちらも実際に条件を満たす。これで原典の補題5.1の有限範囲の結論を得る。第5章の範囲の証明と合わせると定理1.4、さらに第1章から定理1.2が従う。
+\notice{計算の役割}{列挙の範囲、打ち切りの正当性、計算結果は別々に確認する必要がある。ここで照合した件数と通過例は原典のスペクトル高さ不等式自体を検証するものではない。}
+\section{三項の中央に対する応用}\label{extra}
+別に $y<2^{93}$ の奇数で $4$-full のものを調べると $22103897$ 個である。$X$ が奇数のとき $2X^2\equiv2\pmod4$ であるから、$y-1,y+1$ のうち二で割って奇数になる一方だけを調べればよい。その半分が一より大きい平方になったのは
+\[
+                      y=243=3^5,\qquad X=11
+\]
+だけであった。件数は前節の別計算でも一致した。$X$ が偶数の場合は前章の議論で除かれる。従って第2章の入力の下で命題5.2が従う。
+\begin{corollary}[原典の系5.3]
+同じ入力を仮定する。$K>1,\ \gcd(K,6)=1$ とし、
+\[
+                  \ta(m-1)=\ta(m)=\ta(m+1)=2K,\qquad
+                  \vTwo(m)=1
+\]
+ならば、奇数の両隣にはそれぞれ指数が一の素因数がある。
+\end{corollary}
+\begin{proof}
+第1章と同じ議論で $m=2X^2$、$X>1$ は奇数の強力数。どちらかの隣に指数一がなければ、指数の表によりその隣は $4$-full である。今の分類で $X=11$ となるが、十一は強力数ではない。
+\end{proof}
+\exercises
+\begin{exercise}[指数の分解]
+$m=3^{13}5^{10}7^7$ の一般表示で $h,b,c,d$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+十三から五、十から六、七から七を取り $b=3,c=5,d=7$。残りの四乗部分から $h=3^2\cdot5$。
+\end{proof}
+\begin{exercise}[一を含める理由]
+残りが一のときに平方・立方の検査を失敗とすると、どのような誤りが起きるか。
+\end{exercise}
+\begin{proof}[解答]
+小さい素因数だけからなる強力数を棄却してしまう。例えば九は三の二乗を取り除くと一になる。
+\end{proof}
+\begin{exercise}[範囲の端]
+$D=80$ のとき試す素数の境界を求め、残りに五因子を許すとなぜ同じ判定が使えなくなるのか述べよ。
+\end{exercise}
+\begin{proof}[解答]
+境界は $2^{16}=65536$。五因子まで許せば指数の組 $(2,3)$ が生じる。異なる二素数の二乗と三乗の積は強力数だが平方でも立方でもない。
+\end{proof}
+\begin{exercise}[中央の例との違い]
+序章の三項 $7939375,7939376,7939377$ に系5.3を直接使えるか。
+\end{exercise}
+\begin{proof}[解答]
+中央の二の指数は四なので仮定を満たさない。両隣に指数一の素因数があることは序章の分解で直接分かる。
+\end{proof}
+
+\chapter{高さを使わずに排除できる族}\label{c7}
+\Cl{原典 第6節、特に補題6.1と定理6.2。ここでは第1章の初等的な式に戻る。第2章の入力も第6章の有限探索も使わない。}
+\section{何種類の素因数が必要か}\label{countprime}
+$n$ の相異なる素因数の数を $\omega(n)$、重複を含めた数を $\Omega(n)$ とする。例えば $72=2^33^2$ なので $\omega(72)=2,\Omega(72)=5$ である。約数の個数との関係は
+\[
+           \Omega(\ta(n))=\sum_{p^j\parallel n}\Omega(j+1)
+                                 \ge\omega(n).
+\]
+第1章で $\ta(N)=\ta(N+2)=2K$ を仮定したときの記号を使い、$\gcd(K,6)=1$、$s=\Omega(K)\ge3$ とする。$f=e+1$ と書けば $f\mid K,\ f>1$ で
+\[
+ \begin{aligned}
+   \omega(x)&=\omega(x^2)\le\Omega(\ta(x^2))=s,\\
+   \omega(AB)&\le\Omega(\ta(A)\ta(B))
+                =1+s-\Omega(f)\le s .
+ \end{aligned}
+\]
+ここでは $A,B$ が互いに素であることを使った。これと逆向きに、特定の冪に一を加えたり引いたりすると、多くの異なる素因数が現れることを示す。
+\section{冪の段ごとに新しい素数を取る}\label{primitive}
+\begin{lemma}[原典の補題6.1]
+$\ell$ を奇素数、$j\ge1,\ z\ge3$ を整数とする。$z^{\ell^j}-1$ と $z^{\ell^j}+1$ はそれぞれ少なくとも $j$ 個の異なる奇素因数をもつ。$z$ が偶数なら少なくとも $j+1$ 個である。
+\end{lemma}
+\begin{proof}
+符号をどちらかに固定する。$1\le i\le j$ ごとに $V=z^{\ell^{i-1}}$ として
+\[
+                      Q_i=\frac{V^\ell\pm1}{V\pm1}
+\]
+を考える。これは奇数である。$V$ が偶数なら定数項、奇数なら項数が奇数であることから分かる。さらに $Q_i>\ell$ である。実際、小さいほうの商でも $(3^\ell+1)/4>\ell$ である。ここで $(t^\ell+1)/(t+1)$ は $t\ge3$ で増加し、$3^\ell>4\ell$ は $\ell\ge3$ で帰納的に従う。
+\subsection{$\ell$ 以外の素因数}
+もし $\ell\mid Q_i$ なら、$V^\ell\equiv V\pmod\ell$ より $\ell\mid V\pm1$。$V=\mp1+u$ と書いて展開すると
+\[
+                       Q_i\equiv\ell\pmod{\ell^2}.
+\]
+一次の項を $u$ で割れば $\ell$、中間項には $\ell u$ が含まれ、最後の $u^{\ell-1}$ も $\ell^2$ の倍数だからである。従って $\ell$ の指数はちょうど一。いずれの場合でも $Q_i>\ell$ より、奇素数 $r_i\ne\ell$ を $Q_i$ の約数として選べる。
+\subsection{位数が異なる}
+$r_i\mid V\pm1$ なら商の多項式に $V=\mp1$ を代入して $Q_i\equiv\ell\pmod{r_i}$ となり矛盾する。従って負号では
+\[
+                 z^{\ell^i}\equiv1,\quad z^{\ell^{i-1}}\not\equiv1
+                         \pmod{r_i}.
+\]
+ゆえに $z$ の位数は $\ell^i$。正号では $z^{\ell^i}\equiv-1$ なので位数は $2\ell^k$、$0\le k\le i$ の形である。$k<i$ なら $z^{\ell^{i-1}}\equiv-1$ となるので $k=i$。異なる $i$ には異なる素数が必要である。
+\subsection{最後の一個}
+$z$ が偶数なら $z\ge4$ で $z\pm1$ は一より大きい奇数である。その素因数では位数が一または二だから、これまでの $r_i$ と異なる。各商と最初の因子は全て最後の $z^{\ell^j}\pm1$ を割っている。
+\end{proof}
+\begin{example}[$z=4,\ \ell=3$ の正号]
+$4+1=5,\ 4^3+1=65,\ 4^9+1=262145$。最後は $5\cdot13\cdot37\cdot109$ である。最初の二段で五と十三が現れ、最後には新しく三十七と百九が現れる。補題は少なくとも一段に一個を保証している。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$4+1$\\$5$};
+\node[blk](b)at(4.1,0){$4^3+1$\\$5\cdot13$};
+\node[alt](c)at(8.95,0){$4^9+1$\\$5\cdot13\cdot37\cdot109$};
+\draw[go](a)--node[above]{$\times13$}(b);
+\draw[go](b)--node[above]{$\times37\cdot109$}(c);
+\node[below]at(0,-.72){位数 $2$};
+\node[below]at(4.1,-.72){位数 $6$};
+\node[below]at(8.95,-.72){位数 $18$};
+\end{tikzpicture}
+\captionof{figure}{下にはその段で新しく現れた素数についての四の位数を示した。}
+\end{panel}
+\section{約数ごとに別の合同式を使う}\label{families}
+\begin{theorem}[原典の定理6.2]
+$\gcd(K,6)=1$、$s=\Omega(K)\ge3$ とする。各 $f\mid K,\ f>1$ に対して奇素数 $\ell$ を選び、
+\[
+               \ell^s\mid f-3,\qquad
+               \ell^s\mid r-1\quad
+                  (r\text{ は } K/f\text{ の任意の素因数})
+\]
+とできるとする。このとき $\ta(N)=\ta(N+2)=2K$ を満たす正の偶数 $N$ はない。
+\end{theorem}
+\begin{proof}
+解があるとし、最初の節で作った $f=e+1$ に対応する $\ell$ を使う。$AB$ に現れる正の偶数指数 $j$ について、$j+1$ は $\ta(AB)=2K/f$ の奇数の約数、従って $K/f$ の約数である。$K/f$ の素因数は全て法 $\ell^s$ で一なので、積である $j+1$ も一となる。よって $\ell^s\mid j$。
+\subsection{$A$ が平方の場合}
+$A=1$ なら $x=2+\eps$ は一か三になり、一より大きい強力数にはなれない。従って $A=z^{\ell^s}$、$z\ge3$ と書ける。$A+\eps=2^{e-3}B$ より、補題で得る少なくとも $s$ 個の奇素因数は全て $B$ を割る。$A>1$ で $A$ と $B$ は互いに素だから、$\omega(AB)\ge s+1$ となって矛盾。
+\subsection{$B$ が平方の場合}
+$e-2=f-3$ は正の偶数で $\ell^s$ の倍数。$\ell$ が奇数だから $(e-2)/\ell^s$ は正の偶数である。従って $B=1$ を含め
+\[
+                   2^{e-2}B=z^{\ell^s},\qquad z\ge4\text{ は偶数}
+\]
+と書ける。今度は $x=z^{\ell^s}-\eps$ に補題を使い、$\omega(x)\ge s+1$ を得て矛盾。二つの場合で全てが尽くされた。
+\end{proof}
+\section{合同条件を満たす実例}\label{numeric}
+$s=3$、$\ell_1=5,\ell_2=7,\ell_3=11$ とし、次の三つの素数の積を $K$ とする。素数性は順に $73688,55151,14228$ 以下の整数による試し割りで検算できる。
+\begin{center}
+\begin{tabular}{r|rrrr}
+\toprule
+素数&法 $4$&法 $125$&法 $343$&法 $1331$\\ \midrule
+$5430003503$&3&3&1&1\\
+$3041667751$&3&1&3&1\\
+$202455751$&3&1&1&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+例えば $f$ が第一行と第三行の積なら $\ell=5$ として $f\equiv3\cdot1\equiv3\pmod{125}$、残る第二行は一である。一般の $f>1$ でも $f$ に含まれる行を一つ選び、その行だけが三となる列を取ればよい。選ぶ列は $f$ によって変わる。なお三つの素数からそれぞれ一を引いた数の最大公約数は二である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.86cm]
+\node[blk](a)at(0,1.3){$p_1\mid f$};
+\node[blk](b)at(0,-1.3){$p_3\mid f$};
+\node[alt](c)at(4.24,0){$f\equiv3\pmod{5^3}$};
+\node[blk](d)at(8.89,0){$p_2\mid K/f$\\$p_2\equiv1\pmod{5^3}$};
+\draw[go](a)--node[above]{$3$}(c);\draw[go](b)--node[below]{$1$}(c);
+\draw[slate,dashed](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{ここでは $f=p_1p_3$。法 $11^3$ の列でも同じ条件を満たす。}
+\end{panel}
+\section{無限に例を作るには}\label{infinite}
+任意の $s\ge3$ について、相異なる素数 $\ell_i\ge5$ を $s$ 個選ぶ。$p_i$ は法四で三、法 $\ell_i^s$ で三、それ以外の $\ell_j^s$ を法として一となるようにする。中国剰余定理で得られた剰余類は法と互いに素であり、Dirichlet の算術級数定理を引用すれば、各列に沿って無限に素数を選べる。異なる $p_i>5$ を使えば上と同じ証明で $K=\prod_i p_i$ が条件を満たす。
+
+この段階では $K$ の特定の族で上界を得た。第2章の入力を受け入れれば、第1章の結論はもっと広く、約数の個数が等しいという仮定まで外せる。逆向きの下界には、序章で見たような三個の連続例をそれぞれの $K$ について作る必要がある。
+\exercises
+\begin{exercise}[重複と種類]
+$n=2^4\cdot3^6$ の $\omega(n),\Omega(n),\ta(n),\Omega(\ta(n))$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $2,10,35,2$。$\omega(n)\le\Omega(\ta(n))$ は等号である。
+\end{proof}
+\begin{exercise}[負号での計算]
+$4^3-1$ と $4^9-1$ を素因数分解し、最後の段で増える素数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$4^3-1=3^2\cdot7$、$4^9-1=3^3\cdot7\cdot19\cdot73$。十九と七十三が増える。三の指数の増加は異なる素数の個数には数えない。
+\end{proof}
+\begin{exercise}[二番目と三番目]
+表の $f=p_2p_3$ に対し使用できる列を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+法 $7^3$ または法 $11^3$。いずれも $f$ は三、残る $p_1$ は一となる。
+\end{proof}
+\begin{exercise}[反復因子への注意]
+$p^2\mid K$ のとき、$f=p$ に対して合同条件を課すと何が起きるか。
+\end{exercise}
+\begin{proof}[解答]
+$p\mid K/f$ でもあるため同じ $\ell^s$ が $p-3$ と $p-1$ を割り、その差の二を割る。奇素数では不可能。原典の定理6.3で反復因子を別に扱う理由である。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{連続する整数と約数の個数}
+\begin{indexsheet}
+\indexrow{powerful}{4-full}{全ての素因数の指数が四以上}{1 C1.5}
+\indexrow{choose}{adjacent}{差が一である二整数}{1 §1}
+\indexrow{runs}{consecutive}{途中に別の整数が入らないこと}{1 C1.3}
+\indexrow{split}{coprime}{二の冪を取り去った後の両因子}{2 (2.2)}
+\indexrow{div}{divisor function}{正の約数の個数を数える関数}{1 §1}
+\indexrow{orient}{even positions}{四つの中から拾う二つの偶数}{1 §1}
+\indexrow{exps}{exponent}{素因数ごとの重複の回数}{2 §2}
+\indexrow{runs}{longest run}{同じ個数をもつ連続列の最大長}{1 §1}
+\indexrow{div}{lower bound}{三個続く例を作って示す側}{1 §1}
+\indexrow{split}{odd and coprime}{奇数部分が満たす二条件}{2 (2.2)}
+\indexrow{exps}{odd exponent}{ただ一つの奇数指数}{2 §2}
+\indexrow{powerful}{powerful}{全ての素因数の指数が二以上}{1 T1.4}
+\indexrow{orient}{square}{二を一回だけ含む偶数の奇数部分}{2 §2}
+\indexrow{runs}{triple}{約数の個数が同じ三連続項}{1 §1}
+\indexrow{runs}{upper bound}{四個の連続を排除して示す側}{1 §1}
+\end{indexsheet}
+\clearpage
+\section*{高さと付値}
+\begin{indexsheet}
+\indexrow{arch}{archimedean error}{無限の場所の上界に残る誤差}{5 (4.2)}
+\indexrow{integrate}{breakpoints}{最小を与える一次式の交点}{4 L3.2}
+\indexrow{targets}{chart}{各目標の周りで選ぶ局所座標}{6 §4}
+\indexrow{cover}{determinant}{一次分数変換で二が例外になる理由}{5 §4}
+\indexrow{cover}{eight roots}{二次式の各根から得る四乗根}{5 (4.1)}
+\indexrow{metric}{Euclidean height}{無限の場所に二乗和を使う高さ}{3 §3}
+\indexrow{average}{finite height correction}{座標の付値の小さい方}{5 (4.2)}
+\indexrow{local}{first coefficient}{二つの持ち上げの一次の差}{3 §3}
+\indexrow{integrate}{gain}{三つの一次式の最小値から作る量}{3 (3.1)}
+\indexrow{dyadic}{logarithmic coefficient}{積の評価を和に移す比}{6 §4}
+\indexrow{hypothesis}{nonrational point}{有理数体上にない点}{4 §3}
+\indexrow{odd}{odd primes}{緩分岐性を使える場所}{6 §4}
+\indexrow{targets}{rational}{目標を原始整数行で表す}{2 §1}
+\indexrow{hypothesis}{spectral input}{一つの区間に対する比較}{3 §3}
+\indexrow{local}{tame field}{対数係数の下界を得る緩分岐の体}{4 §3}
+\end{indexsheet}
+\clearpage
+\section*{有限検査と初等的な議論}
+\begin{indexsheet}
+\indexrow{test}{binary root tests}{平方と立方の整数判定}{9 §5}
+\indexrow{extra}{centre}{三項の中央が二倍の平方となる場合}{10 §5}
+\indexrow{infinite}{Dirichlet}{各剰余類に無限に素数を取る}{11 T6.2}
+\indexrow{countprime}{distinct prime factors}{重複を数えない素因数の個数}{11 §6}
+\indexrow{families}{elementary arguments}{高さの入力を使わない議論}{11 §6}
+\indexrow{boxes}{explicit ranges}{調べれば十分な整数の範囲}{8 L5.1}
+\indexrow{count}{finite classification}{候補を尽くして通過例を残す}{8 §5}
+\indexrow{generate}{increasing order}{次は前より大きい素数に限る}{9 §5}
+\indexrow{countprime}{multiplicity}{反復も含めて数える回数}{11 §6}
+\indexrow{primitive}{order}{素数ごとに新しくなる位数}{11 L6.1}
+\indexrow{primitive}{primitive divisor}{前の段で現れなかった素因数}{11 L6.1}
+\indexrow{numeric}{progressions}{複数の法による素数の指定}{11 T6.2}
+\indexrow{forms}{squarefree}{一より大きい平方数で割れない整数}{8 §5}
+\indexrow{test}{trial division}{小さい素因数の指数を確かめる}{9 §5}
+\indexrow{bonus}{weighted bound}{五回以上出る素数をさらに数える}{8 P4.1}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Qi-Yang Zheng, \orig{\textit{Powerful neighbours and a divisor-count obstruction for consecutive integers}}（arXiv 2612.28145v1）。
+
+\paragraph{二つの定理を区別する}
+原典 p.1 で問題1.1と定理1.2の向きを比べる。pp.2–3 の式(2.1)から(2.2)までは二つの個数が等しいという条件を使っていない。式(2.3)でその条件を初めて入れ、pp.11–13 の初等的な別証明へ進める。
+\paragraph{外部入力を照合する}
+\Href{原典 [2] の定理3.3と系3.5} を見て、原典 pp.3–4 の $T=3$、付値の換算、最大値に代入する重み、反射の符号を確かめる。p.2 に明記されているように、別の問題に対する形式化がこの入力そのものを保証するわけではない。
+\paragraph{八点を分けてから足す}
+原典 p.5 の式(4.1)と(4.2)を隣に置き、p.6 の奇素数で四点が寄与する理由を調べる。二の上では pp.6–7 の $1+U$ の付値に注意し、p.8 の表で $\rho a$ と平均の差を取る。ここまでで有限検査に必要な範囲が決まる。
+\paragraph{検査を再現する}
+原典 pp.8–9 の表では、平方の場合と追加部分の重複を省いている。第6章の計算では候補に加える前に上界を調べ、素因数の昇順による列挙と四乗をくくり出す別計算を照合した。p.10 の二倍の平方の問題は $y$ が奇数の部分を別の上界で数え直す。
+\notice{読後の問い}{第1章だけから来る候補を全て分類するには、検査表のどの行があれば足りるか。それだけでは定理1.4のうち何を落としてしまうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
