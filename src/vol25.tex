@@ -1,0 +1,1522 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第25巻　算術テンソル幾何と合成算術コホモロジー　v01},pdfsubject={二つの軸で読むリーマン・ロッホ公式},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第25巻\quad 算術テンソル幾何と合成算術コホモロジー}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Gref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\Href}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\artref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\ar}{\mathrm{arith}}
+\newcommand{\Gam}{\Gamma_{\ar}}
+\newcommand{\Har}{H_{\ar}}
+\newcommand{\RR}{\mathrm R\Gamma_{\ar}}
+\newcommand{\en}{\mathcal E}
+\newcommand{\HS}{\mathrm{HS}}
+
+\newcommand{\Jets}{\mathrm J}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\poles}{\mathfrak Z}
+\newcommand{\Dgr}{\Gamma_D}
+\newcommand{\Len}{\ell}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\zeroes}{\mathcal Z}
+\newcommand{\Gp}{\widehat G}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,25};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第25巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){合成算術コホモロジー};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){二つの軸で読むリーマン・ロッホ公式};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[shift={(-55,0)},x=8.6mm,y=1mm]
+\foreach \k in {0,...,2}{
+ \pgfmathsetmacro{\h}{25-25*\k}\pgfmathtruncatemacro{\n}{\k+1}
+ \draw[sea,opacity=.62](1,\h)--(11,\h);
+ \node[white]at(-.1,\h){$\n$};
+}
+\foreach \i in {0,...,8}{\draw[sun,thick]({1+1.25*\i},22.8)--({1+1.25*\i},27.2);}
+\foreach \i in {0,...,32}{\draw[sun]({1+.3125*\i},-2.2)--({1+.3125*\i},2.2);}
+\foreach \i in {0,...,128}{\draw[sea,line width=.28pt]({1+.078125*\i},-27.2)--({1+.078125*\i},-22.8);}
+\node[white]at(12.48,25){$9$};
+\node[white]at(12.48,0){$33$};
+\node[white]at(12.48,-25){$129$};
+\node[sea]at(-.1,37){$N$};
+\node[white]at(6,37){$|z|\le 12^N,\quad 3^N\mid z$};
+\node[sea]at(6,-38){$\frac{1}{N}\log(2\cdot4^N+1)\longrightarrow\log4$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \chi(D)=\big(a-P(0)\big)\big(b-P(1)\big)-\tfrac12\sum_\rho |P(\rho)|^2$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 表紙に並んだ整数の個数は九、三十三、百二十九と変わる。個数をそのまま比べる代わりに、その対数を何段目かで割ると、一つの長さが見えてくる。
+
+本巻では、いくつの切断を同時に選べるかを長さで測る。二つの変数の間に消滅条件を課すと、単にそれぞれの変数で失う幅を引いただけでは答えが出ない。補正がゼータ関数の零点における二乗和になるのが、表紙のリーマン・ロッホ公式である。
+
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace OpenAI, \orig{\textit{Synthetic arithmetic cohomology I. Construction and Riemann–Roch}}（OpenAI 2026年12月25日版）。二つの軸についての定理1.3と一般の定理2.8を中心に読む。第III部の切断の数え方から、第53節で同一の圏の中に必要な構造をそろえるまでを案内し、系13.13の零点の復元を計算する。
+
+\section*{前提と範囲}
+\bookref{4}{第4巻}と \bookref{5}{第5巻}の算術的な交点、\bookref{12}{第12巻}の零点と表現の議論につながる。長さを持つ圏の存在、局所的な評価、Artin 関数の零点の位置と正の補間は原典や関連原稿から引用する。全441ページの構成のうち、二軸の公式の意味とその証明に必要な結果の関係に焦点を置く。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{各段で同じ長さの区間に縮めて描いた。両端を含めて $2\cdot4^N+1$ 個の目盛りがある。数えたのは絶対値の上限と三での整除条件を同時に満たす整数である。}
+\chapterfree{整数の個数から零点の重複度へ}\label{map}
+\noindent 同じ「長さ」を二通りに読む。切断の個数の増え方と、零点の重複度を測る式がどこでつながるかを追う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　個数の対数を割る}\\一つの素数での整除を課し、増加率としての長さを求める};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　曲線の積と対角線}\\曲線上の古典的な公式から二変数の消滅条件を取り出す};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　切断を測る}\\係数の範囲と\\消滅次数を同時に扱う};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　二つの軸と零点}\\幅の二つの補正と\\零点上の二乗和を測る};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　オイラー標数の計算}\\切断の長さと交代和を区別し、幅が零のときの次数を決める};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　テンソルの役割}\\場所ごとの制約を\\一つの系にそろえる};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　森の行列式}\\辺の選び方を数え\\三軸と四軸で検算する};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　長さから零点を読む}\\一つの零点を調べる方法と、未知の零点を探す方法を分ける};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 表紙の式を先に読むなら序章、第1章、第3・4章へ進もう。行列の計算に慣れていれば第6章の三軸の例、フーリエ解析から入るなら第7章の平行移動が出発点になる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　個数の対数を割る}\label{zero}
+\section{整数の中の切断}\label{count}
+次の二つの条件を同時に満たす整数 $z$ を数える。
+\[
+                       |z|\le12^N,\qquad 3^N\mid z.
+\]
+$N=1$ のときは
+\[
+           -12,-9,-6,-3,0,3,6,9,12
+\]
+の九個である。$N=2$ なら $-144$ から $144$ の間にある九の倍数を数える。$z=9u$ と置くと $-16\le u\le16$ なので三十三個。一般には $z=3^Nu$ と書いて
+\[
+                C_N=\#\{u\in\Z:|u|\le4^N\}=2\cdot4^N+1 .
+\]
+通常の実絶対値を使った条件は、無限素点での大きさの制限である。一方、$|3|_3=1/3$ と正規化した三進絶対値により、第二条件は $|z|_3\le3^{-N}$ となる。他の各素数でも整数なので $|z|_p\le1$。つまり一つの整数に素点ごとの上限を課している。
+
+原典 p.3 の例1.2に従い、$C_N$ の自然対数を $N$ で割る。
+\[
+       \frac{\log C_N}N=\log4+\frac{\log(2+4^{-N})}{N}
+                       \longrightarrow\log4.
+\]
+端点を含めるか、正負の両方を数えるかで個数は変わる。しかしここでは極限の長さは変わらない。
+\begin{panel}
+\begin{tikzpicture}[x=.52cm,y=2cm]
+\draw[ax](0,0)--(19,0)node[right]{$N$};
+\draw[ax](0,0)--(0,2.51);
+\draw[tealbook,thick](0,1.386294)--(18,1.386294);
+\node[tealbook,left]at(0,1.3863){$\log4$};
+\foreach \i in {1,...,18}{
+ \pgfmathsetmacro{\yy}{1.386294+ln(2+exp(-1.386294*\i))/\i}
+ \fill[coral](\i,\yy)circle(1.95pt);
+}
+\foreach \i in {1,5,10,15}{\node[slate,below]at(\i,0){$\i$};}
+\node[coral]at(10,2.13){$\log C_N/N$};
+\end{tikzpicture}
+\captionof{figure}{一段目の $\log9$ から始まり、十段目で約 $1.456$、五十段目では約 $1.400$ となる。極限は約 $1.386$ である。}
+\end{panel}
+\section{幅が負になったら}\label{oneaxis}
+$l$ を素数とし、$A\in\R,\ s\ge0$ とする。一般の制約を
+\[
+          |z|\le e^{NA},\qquad |z|_l\le e^{-Ns},
+                       \qquad z\in\Z
+\]
+とする。$l$ の指数は整数だから必要な整除条件は $l^{r_N}\mid z$、$r_N=\ceil{Ns/\log l}$ である。
+\begin{prop}[一つの軸の長さ]
+\[
+         \lim_{N\to\infty}\frac1N\log
+         \left(1+2\floor{\frac{e^{NA}}{l^{r_N}}}\right)
+                           =\max(A-s,0).
+\]
+\end{prop}
+\begin{proof}
+$X_N=e^{NA}/l^{r_N}$ と置く。天井関数の不等式より
+\[
+              l^{-1}e^{N(A-s)}<X_N\le e^{N(A-s)}.
+\]
+$A>s$ なら $X_N\to\infty$ で、$X_N\ge1$ のとき $X_N\le1+2\floor{X_N}\le3X_N$。対数を $N$ で割って挟めば $A-s$ を得る。$A\le s$ なら個数は一以上三以下だから極限は零である。
+\end{proof}
+$A-s$ を幅という。幅が負なら零だけが条件を満たす。幅零では零以外の整数が存在しても、指数的な増加は起きない。
+\begin{example}[幅零での違い]
+$A=s=\log3,\ l=3$ なら解は $0,\pm3^N$。一方 $A=s=(\log3)/2$ なら、$N$ が奇数のとき零だけ、偶数のとき三個である。いずれも長さは零である。有限段での解の有無を全て記録する量ではない。
+\end{example}
+\section{長さと次元}\label{growth}
+$q$ 元体上の $d$ 次元空間には $q^d$ 個のベクトルがある。従って $d=(\log\#V)/\log q$。また有限群の短完全列
+\[
+                  0\longrightarrow U\longrightarrow V
+                      \longrightarrow W\longrightarrow0
+\]
+では $\#V=\#U\cdot\#W$ だから $\log\#V=\log\#U+\log\#W$。この加法性があるため、個数を増加率に替えた後も、次元に似た量を考えるのは自然である。
+
+ただし冒頭の九個の整数は加法群をなさない。例えば $12+12$ は範囲外である。第2章では、加法が外れる仕方の種類が少ないことを利用して、この問題を扱う。そこで得られる長さは整数に限らず実数値を取る。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.85cm]
+\node[blk](a)at(0,0){大きさの制限\\$|z|\le12^N$};
+\node[blk](b)at(6.1,0){整除の制限\\$3^N\mid z$};
+\node[alt](c)at(3.05,-2.22){幅 $\log12-\log3=\log4$};
+\draw[go](a)--(c);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二つの素点の制約を一つの軸に課した。二つの変数を使う意味での二軸は第1章から現れる。}
+\end{panel}
+\exercises
+\begin{exercise}[桁の数を変える]
+$|z|\le18^N,\ 6^N\mid z$ の解の個数と長さを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$z=6^Nu$ で $|u|\le3^N$。個数は $2\cdot3^N+1$、長さは $\log3$。二と三での整除条件を同時に課した例である。
+\end{proof}
+\begin{exercise}[負の幅]
+$|z|\le2^N,\ 3^N\mid z$ で許される整数は何か。幅と長さは等しいか。
+\end{exercise}
+\begin{proof}[解答]
+$N\ge1$ で零だけである。幅は $\log(2/3)<0$、長さは $\log1=0$ だから異なる。
+\end{proof}
+\begin{exercise}[一定倍の曖昧さ]
+二つの正の個数 $C_N,D_N$ に対し $C_N/N^3\le D_N\le N^3 C_N$ とする。一方の対数を $N$ で割った極限が存在すれば他方も同じか。
+\end{exercise}
+\begin{proof}[解答]
+差の絶対値は $3\log N/N$ 以下だから同じである。一定倍だけでなく、この程度の多項式倍も極限に影響しない。
+\end{proof}
+
+\chapter{曲線の積で対角線を引く}\label{c1}
+\Cl{原典 pp.1–4、9。代数曲線の例から出発する。ここでの次元は通常のベクトル空間の次元である。}
+\section{切断が消えることと極を許すこと}\label{classical}
+$C$ を体 $k$ 上の滑らかな射影幾何的連結曲線とする。$x$ を $k$ 有理点として、整数 $a\ge0$ に対し
+\[
+      H^0(C,\OO_C(a[x]))
+        =\{f\in k(C)^\times:\Div(f)+a[x]\ge0\}\cup\{0\}.
+\]
+右辺には、$x$ だけで高々 $a$ 次の極を許す有理関数が集まる。$a$ を増すと空間は大きくなる。逆に別の点 $y$ で $e$ 次以上の消滅を課すには $a[x]-e[y]$ と減らす。
+
+射影直線 $C=\PP^1$ を取り、$x=\infty$、$y=0$ とする。無限遠点以外で極がない関数は多項式である。極の上限 $a$ を課すと基底は $1,t,\ldots,t^a$。さらに零で $e$ 次の消滅を課せば $t^e,\ldots,t^a$ が残る。$e>a$ なら零空間である。
+\begin{definition}[オイラー標数]
+射影多様体 $X$ の連接層 $\mathcal F$ について、コホモロジーが有限次元で、有限個の次数を除いて零のとき
+\[
+        \chi(X,\mathcal F)=\sum_{j\ge0}(-1)^j
+                               \dim_k H^j(X,\mathcal F)
+\]
+と定める。曲線では $H^0$ の次元から $H^1$ の次元を引いた値となる。
+\end{definition}
+種数を $g$ とすると、曲線のリーマン・ロッホの定理のオイラー標数による形は
+\[
+                     \chi(C,\OO_C(D))=\deg D+1-g
+\]
+である。射影直線で $a=2,\ e=5$ とすると切断は零だがオイラー標数は $2-5+1=-2$ である。これは $H^1$ の次元が二であることを示す。
+\begin{panel}
+\begin{tikzpicture}[x=1.12cm,y=.72cm]
+\foreach \x in {0,...,6}{
+ \draw[rulegray](\x-.44,-.45)rectangle(\x+.44,.45);
+ \node[ink]at(\x,0){$t^{\x}$};
+}
+\draw[coral,thick](-.44,-.45)rectangle(1.44,.45);
+\draw[tealbook,thick](1.56,-.45)rectangle(6.44,.45);
+\node[coral]at(.5,-1.16){消す};
+\node[tealbook]at(4,-1.16){残る五つの係数};
+\end{tikzpicture}
+\captionof{figure}{$a=6,\ e=2$ のとき。定数項と一次の係数に零を課すと五次元が残る。}
+\end{panel}
+\section{一次の消滅を完全列にする}\label{diagonal}
+$S=C\times_k C$ とし、$V=\{x\}\times C,\ H=C\times\{y\}$ と置く。$\Delta$ を二つの座標が等しい対角線とする。$L=\OO_S(aV+bH)$ に対し
+\[
+           0\longrightarrow L(-\Delta)
+             \longrightarrow L
+             \longrightarrow L|_\Delta\longrightarrow0
+\]
+がある。右端は $S$ に押し出した制限層を表す。対角線上で零になるという条件は、局所方程式で割り切れるということである。最後の射は層の全射であり、大域切断の写像まで全射になるとは限らない。
+\begin{prop}[曲線の積の計算]
+$D=aV+bH-\Delta$ とすると
+\begin{equation}\label{toy}
+             \chi(S,\OO_S(D))=(a-g)(b-g)-g .
+\end{equation}
+\end{prop}
+\begin{proof}
+$L$ は二つの曲線の直線束の外積である。キュネットの公式によりオイラー標数は積となる。実際、各 $H^j$ に現れる次数 $u,v$ は $u+v=j$ で、符号は $(-1)^u(-1)^v$。従って
+\[
+                  \chi(S,L)=(a+1-g)(b+1-g).
+\]
+対角線上ではどちらの射影も $C$ への同型であり、制限の次数は $a+b$ なので $\chi(\Delta,L|_\Delta)=a+b+1-g$ である。長完全列からオイラー標数は加法的。よって
+\begin{align*}
+  \chi(S,L(-\Delta))
+    &=(a+1-g)(b+1-g)-(a+b+1-g)\\
+    &=(a-g)(b-g)-g.
+\end{align*}
+\end{proof}
+代わりに $D'=aV+bH-V-H$ とすると、これも二つの射影の繊維で一回ずつ引くが、オイラー標数は $(a-g)(b-g)$。二つの繊維で測る次数が同じでも、対角線の効果は別に残る。
+\begin{panel}
+\begin{tikzpicture}[x=.97cm,y=.77cm]
+\foreach \x in {0,6.7}{
+ \draw[slate](\x,0)rectangle(\x+3.7,3.7);
+ \draw[slate,dashed](\x+.88,0)--(\x+.88,3.7) (\x,2.74)--(\x+3.7,2.74);
+}
+\draw[tealbook,very thick](0,0)--(3.7,3.7);
+\foreach \y in {.88,2.74}{\fill[coral](\y,\y)circle(2.6pt);}
+\draw[tealbook,very thick](9,0)--(9,3.7) (6.7,1.12)--(10.4,1.12);
+\fill[coral](7.58,1.12)circle(2.6pt);\fill[coral](9,2.74)circle(2.6pt);
+\node[ink]at(1.85,-.66){$\Delta$ を引く};
+\node[ink]at(8.55,-.66){$V+H$ を引く};
+\end{tikzpicture}
+\captionof{figure}{破線は検査用の一般の繊維。どちらも各破線に一度交わるが、オイラー標数には種数だけの差が生じる。}
+\end{panel}
+\begin{example}[$g=2,\ a=4,\ b=5$]
+もとの標数は $3\cdot4=12$。対角線上では $4+5+1-2=8$、引いた後は四である。他方、二つの繊維を引くと $2\cdot3=6$ であり、差は二。個々のコホモロジーの次元を決めずに計算できた。
+\end{example}
+有限体上の曲線のゼータ関数の分子には重複度込みで $2g$ 個の逆根 $\alpha$ がある。この古典的な結果を用いれば、\eqref{toy} の最後の $g$ は $\tfrac12\sum_\alpha1$ とも書ける。算術の公式では無限個の零点を扱うため、どの零点にも一を掛けて足すわけにはいかない。第3章で試験関数から重みを作る。
+
+\section{値を指定できないことを測る}\label{evaluate}
+前節の短完全列から
+\[
+  H^0(S,L)\xrightarrow{\mathrm{ev}} H^0(\Delta,L|_\Delta)
+       \xrightarrow{\partial}H^1(S,L(-\Delta))\longrightarrow H^1(S,L)
+\]
+を取り出す。制限したい切断 $u$ が $S$ 上の切断から来るための必要十分条件は $\partial u=0$ である。従って $\op{coker}\mathrm{ev}$ は $H^1(S,L(-\Delta))$ に入る。後ろの $H^1(S,L)$ が零なら、この入り方は同型になる。
+\begin{example}[一変数で見る障害]
+次数一以下の多項式で $0,1,2$ に値を指定する。標数零とすれば
+\[
+          (a,b)\longmapsto (a,a+b,a+2b)
+\]
+の像は $y_0-2y_1+y_2=0$ を満たす平面である。例えば $(0,0,1)$ は持ち上がらない。$\PP^1$ で $L=\OO(1)$ とし、三点の和を引けば $\OO(-2)$ となる。$H^1(\OO(1))=0$ で、$H^1(\OO(-2))$ の次元は一である。失敗の量をこの一次元が測っている。
+\end{example}
+「値を一つずつ指定できる」ことと「組を同時に指定できる」ことにも差がある。上の例では各点だけの評価写像なら全射である。
+\section{二つの変数で消える次数}\label{jets}
+$k[x,y]$ の原点の極大イデアルを $\mathfrak m=(x,y)$ とする。原点で $e$ 次以上消えるという条件は $f\in\mathfrak m^e$ であり、$x^iy^j$ の係数が $i+j<e$ で全て零という意味である。$e=2$ なら定数、$x,y$ の三係数が対象で、$xy$ を消す必要はない。
+\begin{prop}[有限長方形での条件数]
+$0\le i<r,\ 0\le j<s$ に次数を限る。$\tau(u)=u_+(u_++1)/2,\ u_+=\max(u,0)$ と置くと、$e$ 次の消滅で消す係数の数は
+\[
+             \tau(e)-\tau(e-r)-\tau(e-s)+\tau(e-r-s).
+\]
+\end{prop}
+\begin{proof}
+第一象限全体で $i+j<e$ の整数点は各対角に一、二と増え、合計 $\tau(e)$ 個。$i\ge r$ の部分を $i-r$ で数えて $\tau(e-r)$、同様に $\tau(e-s)$ を引く。両方を満たす部分を二度引いたので $\tau(e-r-s)$ を戻す。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.68cm]
+\foreach \i in {0,...,5}{
+ \node[slate,below]at(\i,-.24){$\i$};
+ \foreach \j in {0,...,3}{
+  \pgfmathtruncatemacro{\t}{\i+\j}
+  \ifnum\t<4\fill[coral](\i,\j)circle(2.9pt);\else\draw[tealbook,thick](\i,\j)circle(2.9pt);\fi
+ }}
+\foreach \j in {0,...,3}{\node[slate,left]at(-.22,\j){$\j$};}
+\draw[slate,dashed](.29,3.21)--(3.72,-.22);
+\node[ink]at(5.58,-.54){$i$};\node[ink]at(-.52,3.85){$j$};
+\node[alt,align=center]at(8.67,1.55){$i+j<4$ を消す\\$1+2+3+4=10$\\残り $14$};
+\end{tikzpicture}
+\captionof{figure}{$r=6,\ s=4,\ e=4$。色の付いた丸が消える項、白い丸が残る項。長方形の幅を一律に削る条件とは形が違う。}
+\end{panel}
+対角線全体での消滅と、一点での二変数の消滅も違う。前者では局所方程式一つの冪で割り切れることが必要である。後者は二変数のすべての低い次数を検査する。原典の定義2.5では、異なる軸で測る深さの単位まで合わせながら後者の形の条件を多数課す。
+\clearpage
+\exercises
+\begin{exercise}[射影直線での確認]
+$a=3,\ b=2,\ C=\PP^1$ とする。対角線を引く前と後のオイラー標数は何か。
+\end{exercise}
+\begin{proof}[解答]
+前は $4\cdot3=12$。対角線で $3+2+1=6$ を引いて六になる。$g=0$ なので $ab$ と一致する。
+\end{proof}
+\begin{exercise}[制限の像]
+次数一以下の多項式で、$0,1,2$ に順に $3,1,-1$ を取るものはあるか。
+\end{exercise}
+\begin{proof}[解答]
+$3-2\cdot1-1=0$ を満たす。$f(t)=3-2t$ である。第三の値を零に替えるとこの条件に反する。
+\end{proof}
+\begin{exercise}[足し算と共通因子]
+$x^2+y^2$ は原点で二次以上消えるか。$x$ または $y$ で割り切れるか。
+\end{exercise}
+\begin{proof}[解答]
+両単項式の総次数が二なので消える。$x=0$ にしても $y^2$ が残り、$y=0$ にしても $x^2$ が残るため、どちらでも割り切れない。
+\end{proof}
+\begin{exercise}[長方形からはみ出す場合]
+$r=3,\ s=4,\ e=5$ で残る係数の数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+消える数は $15-3-1+0=11$。全体は十二なので一つだけ残る。実際、$i+j\ge5$ になるのは $(2,3)$ である。
+\end{proof}
+\chapter{切断の長さと局所評価}\label{c2}
+\Cl{原典 第14節、特に定理14.6と例14.8。本章では一変数の例で長さの規格化を決める。}
+\section{繰り上がりは何通りか}\label{carry}
+整数区間 $[-L,L]$ には $2L+1$ 個の整数がある。これを巡回群 $\Z/(2L+1)\Z$ の代表系に取る。代表元を選ぶ写像を $f$ とすると
+\[
+           f(x+y)-f(x)-f(y)\in\{0,\pm(2L+1)\}.
+\]
+$L=4$ で $x=y=3$ なら $f(x+y)=-3$、差は $-9$。$L$ とともに誤差の絶対値は大きくなる。しかし差が取り得る値は三通りにとどまる。
+\begin{panel}
+\begin{tikzpicture}[x=.99cm,y=1cm]
+\draw[ax](-4.6,0)--(6.7,0);
+\foreach \i in {-4,...,4}{\fill[tealbook](\i,0)circle(2pt);\node[below]at(\i,0){$\i$};}
+\fill[coral](6,0)circle(2pt)node[below]{$6$};
+\draw[go](0,.15)--(3,.15);
+\draw[go](3,.15)--(6,.15);
+\draw[coral,thick,->,>=Stealth](6,.32) .. controls (4,2.4) and (-1,2.4)..(-3,.32);
+\node[above,coral]at(1.5,1.91){$-9$};
+\end{tikzpicture}
+\captionof{figure}{$3+3$ を計算して、右端からはみ出したら九を引く。桁が多数あっても誤差の種類がどれくらい増えるかを数えられる。}
+\end{panel}
+\begin{definition}[増加率]
+$S\to\infty$ を規格化の尺度とする。空でない有限集合の列 $A$ について
+\[
+                         r(A)=\lim S^{-1}\log\# A
+\]
+を取る。原典では一つの非単項超フィルターを固定し、これに沿う極限を用いる。通常の極限が存在する本章の例ではその値でよい。増加率が零の値域、および空の値域を無視できるものとする。
+\end{definition}
+$m$ 個の座標で一つずつ上の操作をすれば、誤差の組は高々 $3^m$ 通りである。$m=o(S)$ なら $(\log3^m)/S\to0$。一方、$m$ が $S$ と同程度ならこの上界だけから零とは言えない。
+
+\subsection{数えるための圏}
+原典の定義14.2は $o(S)$ 個の有限巡回群の積で、増加率が有限のものを対象とする。各段の写像の列のうち、加法からのずれの値域が無視できるものを使い、二つの写像の差の値域が無視できれば同一視する。
+\begin{theorem}[原典の補題14.4から]
+この圏は $\Q$ 線形な分裂アーベル圏で、対象の長さ $\ell$ が増加率で与えられる。長さは短完全列で加法的で、長さ零の対象は零対象である。像の長さは写像の値域の増加率と一致する。
+\end{theorem}
+例えば恒等写像の像の長さが $r(A)$、定値写像の像の長さは零である。一般の射の核と像を作るには、代表元の取り方を変えても同じ答えになることが必要になる。この点は補題の実質の一つである。
+\section{各場所の上限を足す}\label{profile}
+$F$ を次数 $d$ の数体とする。場所 $v$ が $\Q$ の場所 $u$ の上にあれば、絶対値は $\Q$ のものを延長し、
+\[
+             \omega_v=\frac{[F_v:\Q_u]}d,\qquad
+             w(P)=\sum_v\omega_v P_v
+\]
+とする。ここで $P=(P_v)$ は有限個を除き零の実数の族である。$w(P)$ が幅である。$F=\Q$ なら全ての重みは一である。
+
+係数ベクトルの各成分 $z$ について、上限を
+\[
+                   \log|z|_v\le KP_v+o(K)
+\]
+とする。誤差は一様で、固定した有限個の場所以外で零とする。零成分は常に条件を満たす。$K$ は増加する整数、$M\ge1$ は整数で $\log M=o(K)$。係数の個数 $m=O(M)$ に対し、
+\[
+                 S=KMd,\qquad \eta=\lim m/M
+\]
+を選ぶ。実質的に一つの係数の長さを測った上で、座標の比で重み付けしている。
+\begin{example}[積公式による不変性]
+$c\in F^\times$ とする。$z$ を $c^Kz$ に置き換えれば、上限の族は $P_v+\log|c|_v$ になる。幅の変化は $\sum_v\omega_v\log|c|_v=0$ である。$c=3$ なら実の場所での $\log3$ の増加を三進の場所での $\log3$ の減少が打ち消す。序章で $3^N$ をくくり出したことがこれに当たる。
+\end{example}
+\begin{theorem}[切断と評価、原典の定理14.6の有限部分]
+この上限で定まる対象を $W_m(P)$ と書く。その長さは
+\[
+                     \ell W_m(P)=\eta\,w(P)_+,
+             \qquad x_+=\max(x,0).
+\]
+場所 $v$ で深さ $h_v\ge0$ までの値を読む局所対象の長さは $\eta\omega_v h_v$。評価の核では、上限の $v$ 成分が $P_v-h_v$ に下がる。複数の上限の交わりは成分ごとの最小で表される。
+\end{theorem}
+\section{同時に読める情報}\label{rankloc}
+有限個の異なる場所で一斉に評価し、深さの和を $D_0=\sum_v\omega_v h_v$ とする。全ての値が零というのは、全ての上限が同時に下がることなので
+\[
+ \ell\ker(\mathrm{ev})=\eta\,(w(P)-D_0)_+ .
+\]
+短完全列 $0\to\ker(\mathrm{ev})\to W_m(P)\to\op{im}(\mathrm{ev})\to0$ から、
+\[
+ \begin{aligned}
+ \ell\op{im}(\mathrm{ev})
+   &=\eta\{w(P)_+-(w(P)-D_0)_+\}\\
+   &=\eta\min\{w(P)_+,D_0\}.
+ \end{aligned}
+\]
+$w(P)>0,\ \eta>0$ とすれば、深さの和が幅に達するまでは像の長さは目標全体の長さに等しい。達した後は、もとの切断を区別する情報が尽きる。
+\begin{panel}
+\begin{tikzpicture}[x=1.8cm,y=1.2cm]
+\draw[ax](0,0)--(5.7,0)node[right]{$D_0$};
+\draw[ax](0,0)--(0,3.46)node[above]{長さ};
+\draw[dashed,slate](3,0)node[below]{$w$}--(3,3)--(0,3)node[left]{$w$};
+\draw[tealbook,very thick](0,0)--(3,3)--(5.3,3)node[above]{像};
+\draw[coral,very thick](0,3)--(3,0)--(5.3,0)node[above]{核};
+\fill[ink](1.5,1.5)circle(2pt);
+\node[slate,right]at(2.8,1.22){和は常に $w$};
+\end{tikzpicture}
+\captionof{figure}{$\eta=1,\ w=w(P)>0$ とした。赤い核が消えるちょうどそのときに、青い像の増加が止まる。}
+\end{panel}
+\begin{example}[二と三での評価]
+$F=\Q,\ m=M=1$、実の上限が $\log12$、他は零とする。三で深さ $\log3$、二で深さ $\log2$ の評価を行う。核では $3^K$ と $2^K$ による整除が必要で、合同条件は $6^K$ による整除一つにまとまる。$2\cdot2^K+1$ 個の整数が残るので核の長さは $\log2$、像の長さは $\log6$。さらに二での深さを $\log4$ に引き上げれば、核には三個しか残らずその長さは零になる。
+\end{example}
+\section{一つの多項式から始める}\label{pencil}
+$Ka$ が整数となるように $K$ を取り、$a>0$ を有理数とする。射影直線の $\cO(Ka)$ の切断を
+\[
+                       f(x)=\sum_{j=0}^{Ka}c_jx^j
+\]
+と書く。$M=Ka+1$ である。全係数に上限 $P$ を課す。原点で最初の $\floor{Ks}$ 個の係数を零にし、さらに場所ごとの上限を $tC$ だけ下げる。$C$ は成分が非負の族、$s,t\ge0$ とする。
+\begin{prop}[原典の例14.8]
+二条件の交わりの長さは
+\[
+                    (1-s/a)_+\,(w(P)-t w(C))_+
+\]
+である。
+\end{prop}
+\begin{proof}
+$m=(Ka+1-\floor{Ks})_+$ 個が自由に選べるので、$m/M\to(1-s/a)_+$。その各々に同じ制約 $P-tC$ がかかる。切断の長さの公式に代入すればよい。
+\end{proof}
+中心が $1$ ならテイラー係数は
+\[
+             [u^i]f(1+u)=\sum_{j\ge i}\binom ji c_j .
+\]
+ここでは $\binom ji$ の実絶対値が指数的に増え得る。$j=2n$ のとき最大の項は少なくとも $4^n/(2n+1)$ である。基底変換で線形独立性は変わらなくても、同じ上限の族をそのまま使ってよいという結論は出ない。
+\notice{条件を重ねる順序}{原典の命題14.9では、上限や消滅条件から出発して、途中で交わりや和に関する操作を行ったときの各段階の情報を要求する。最後に残る部分の長さだけを合わせても、途中の部分同士を比較するのに十分とは限らない。第5章でこの点に戻る。}
+\clearpage
+\exercises
+\begin{exercise}[巡回群の積]
+$S=K^2$ とする。各桁で三種の繰り上がりがあるとき、桁数が $K$ の場合と $K^2$ の場合で全ての組が出ると仮定し、値域の増加率を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+それぞれ $K\log3/K^2\to0$ と $\log3$。後者は無視できない。
+\end{proof}
+\begin{exercise}[同じ場所を二度読む]
+一つの場所で同じ上限から深さ $h$ と $h'$ を読んだ。核の幅の減少はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+二つの核の交わりでは上限の小さい方が効く。減少は $\omega_v\max(h,h')$。和の公式では異なる場所という条件が必要である。
+\end{proof}
+\begin{exercise}[交わりを計算する]
+$a=3,\ s=1,\ w(P)=5,\ w(C)=2,\ t=1$ とする。原点での条件と場所の条件をともに課すと長さはいくつか。
+\end{exercise}
+\begin{proof}[解答]
+自由な係数の割合は $2/3$、残りの幅は $3$。積は $2$ である。$t=3$ に替えると幅が負になって長さは零になる。
+\end{proof}
+\begin{exercise}[際限なく場所を増やす]
+幅一、$\eta=1$ とし、相異なる有理素数に順次 $2^{-j}$ の深さを課す。初めの $n$ 個を読んだ後に残る長さとその極限を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$D_0=1-2^{-n}$、残りは $2^{-n}$。極限は零である。有限の段階では決して零にならない。無限個の核の交わりの長さをこの極限と同定するのは、原典 pp.116–117 の議論である。
+\end{proof}
+\chapter{二つの軸と零点}\label{c3}
+\Cl{原典 定義2.1–2.7。式(2.1)の係数と符号を確認する。ここから $\Gamma_{\ar}$ は原典の算術的切断を表す。}
+\section{場所と時刻}\label{cells}
+第2章の上限を下げる操作を、二変数の対角線に沿って動かせるようにしたい。原典では有限の段階として総虚なガロア拡大 $F/\Q$ を選び、$G=\Gal(F/\Q)$ とする。一つの軸に次の二種類の区画を設ける。
+\begin{itemize}
+\item 場所の区画。$F$ の一つの場所 $v$ の上にある場所全体で、質量は $\omega_v$。
+\item 時刻の区画。区間 $[a,b)$ と一つの $g\in G$ の組で、質量は $(b-a)/|G|$。
+\end{itemize}
+両者は別々の集合に置く。区画の指示関数の有限実線形結合を $B$ とし、各係数にその区画の質量を掛けて足した積分を $w(B)$ とする。上限を減らすには、例えば $B$ を $B-s\ind_C$ に替える。幅の減少量は $s$ と $C$ の質量との積である。
+
+体を大きくしてラベルを細分するとき、$G'\onto G$ の各ファイバーは大きさが等しい。従って一つのラベルをその逆像全体に置き換えても質量は変わらない。場所でも延長の局所次数の和により同じ結果が得られる。
+\begin{example}[四つに分かれるラベル]
+$|G|=2$ の一つのラベルに $[0,3)$ を取れば質量は $3/2$。$|G'|=8$ で四つの区画に分けると各質量は $3/8$。深さ二の減少はどちらで計算しても幅を三だけ下げる。
+\end{example}
+\section{平行移動した対角線}\label{seam}
+二つの時刻とラベルに対して
+\[
+                    t=t_1-t_2,\qquad g=g_1g_2^{-1}
+\]
+を取る。相対位置 $(t,g)$ でどの程度の消滅を課すかを関数 $p(t,g)$ で指定する。原典の \textit{seam} はこのように二軸を結ぶ条件のデータである。$p$ が非負のときは有効という。
+\begin{panel}
+\begin{tikzpicture}[x=1.04cm,y=1.0cm]
+\begin{scope}
+ \fill[mist](-2.2,-1.8) rectangle (2.2,1.8);
+ \draw[ax](-2.5,0)--(2.54,0)node[right]{$t_1$};
+ \draw[ax](0,-2)--(0,2.25)node[above]{$t_2$};
+ \draw[slate,dashed](-2.2,-1.2)--(.8,1.8);
+ \draw[tealbook,thick](-1.8,-1.8)--(1.8,1.8);
+ \draw[coral,thick](-.8,-1.8)--(2.2,1.2);
+ \node[below,coral]at(-.8,-1.8){$t=1$};
+ \node[above,slate]at(.8,1.8){$-1$};
+ \node[above,tealbook]at(1.8,1.8){$0$};
+\end{scope}
+\begin{scope}[shift={(6.5,-1.32)}]
+ \draw[ax](-2.5,0)--(2.7,0)node[right]{$t$};
+ \draw[ax](-2.5,0)--(-2.5,3.6)node[above]{$p(t)$};
+ \draw[tealbook,thick,domain=-2.5:2.48,samples=90]plot(\x,{3*exp(-(\x-.5)*(\x-.5))});
+ \foreach \i in {-1,0,1}{
+  \draw[densely dashed,slate](\i,0)node[below]{$\i$}--(\i,{3*exp(-(\i-.5)*(\i-.5))});
+  \fill[coral](\i,{3*exp(-(\i-.5)*(\i-.5))})circle(2pt);
+ }
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左の各直線上では時刻の差が一定である。右は $p(t)=3e^{-(t-1/2)^2}$ の例。高さが同じ二点でも、第二軸での重みは異なる。}
+\end{panel}
+符号を許すときも $p$ は実数値で、$e^{t/2}p(t,g)$ は滑らか、全ての階数の導関数を含めて、ある $a_0>1/2$ に対し $O(e^{-a_0|t|})$ とする。$dg$ は各元に $1/|G|$ を与える。二つの質量を
+\[
+     \mu(p)=\int_{\R\times G}p(t,g)\dd t\dd g,\qquad
+     \nu(p)=\int_{\R\times G}e^t p(t,g)\dd t\dd g
+\]
+と定める。両方の積分で収束を保証するため、減衰率の下限に $1/2$ が現れる。
+
+\begin{definition}[調整後の幅]
+二軸のデータを $D=(B_1,B_2;q)$ と書く。$b_i=w(B_i)$ とすると
+\[
+             w_1=b_1+\mu(q),\qquad w_2=b_2+\nu(q).
+\]
+有効な $p$ による消滅を課すときは $q=-p$ とする。従って差し引く量は順に $\mu(p),\nu(p)$ となる。
+\end{definition}
+\section{二つの方向でどれだけ消えるか}\label{tests}
+二つの上限に対する長方形の切断対象を
+\[
+           W(B_1,B_2)=\Gam(B_1)\otimes\Gam(B_2)
+\]
+とする。第一の時刻の区画で深さ $s>0$、第二で深さ $r>0$ だけ下げる量をそれぞれ $X,Y$ とする。原典の単位では第二での $r$ は第一では $e^{-t}r$ に相当する。従って検査に使えるのは、両区画の積全体で一様な正の余裕をもって
+\[
+                         s+e^{-t}r<p(t,g)
+\]
+が成り立つ場合である。
+\begin{panel}
+\begin{tikzpicture}[x=1.6cm,y=.93cm]
+\fill[mist](0,0)--(2,0)--(0,4)--cycle;
+\draw[ax](0,0)--(3.42,0)node[right]{$s$};
+\draw[ax](0,0)--(0,4.4)node[above]{$r$};
+\draw[dashed,tealbook,thick](0,4)node[left]{$4$}--(2,0)node[below]{$2$};
+\draw[dashed,slate](0,2)node[left]{$2$}--(2,0);
+\fill[tealbook](1,1)circle(2pt)node[right]{$(1,1)$};
+\fill[coral](1,2)circle(2pt)node[right]{$(1,2)$};
+\node[blk]at(4.62,3.31){$t=\log2$\\$s+r/2<2$};
+\node[alt]at(4.62,1.52){$t=0$\\$s+r<2$};
+\end{tikzpicture}
+\captionof{figure}{一点で $p=2$ としたときの許容範囲。境界を含めない。区画に広げる際は中央での検査だけでは足りない。}
+\end{panel}
+このとき切断を次の和に属するよう制約する。
+\[
+                  W(B_1-X,B_2)+W(B_1,B_2-Y).
+\]
+$U_i$ をもとの対象、$U'_i$ を下げた後の対象とする。ベクトル空間で考えると、この和は
+\[
+                  U_1\otimes U_2\longrightarrow
+                   (U_1/U'_1)\otimes(U_2/U'_2)
+\]
+の核に等しい。実際、基底をそれぞれの部分空間から延ばすと、両方とも補空間の基底から選んだ組だけが商に残る。第1章の $x^2+y^2$ の二項は別々の側で消えてよい。全ての検査と共通の細分についてこの核の交わりを取り、$Z(p)$ とする。
+\notice{切断の同定}{コンパクトな台を持つ有効な $p$ に対して $\Har^0(B_1,B_2;-p)=Z(p)$ となるのが原典の定理2.8の一部である。符号を許す一般の $q$ に対する複体は、この検査だけで定義し尽くされるものではない。}
+\section{零点上の二乗和}\label{spectral}
+$\Gp$ を $G$ の既約ユニタリ表現の同値類の集合とする。$\pi\in\Gp$ に対応する完備 Artin 関数の零点を $1/2+i\gamma$ と書き、重複度込みの $\gamma$ の集まりを $\zeroes_\pi$ とする。
+\notice{どこで零点の位置を仮定したか}{この表示と非自明な既約表現での整関数性は、原典が引用する \artref{別稿 [Ar] 定理1.1} による。自明表現では零と一にある極を取り除いて考える。以下で二乗和が非負になることを使って、この入力を逆に証明することはできない。}
+\begin{definition}[スペクトルのエネルギー]
+\[
+ \begin{aligned}
+ T_\pi(q;\gamma)
+      &=\int_{\R\times G}e^{(1/2+i\gamma)t}
+                           q(t,g)\pi(g)^{-1}\dd t\dd g,\\
+ \en(q)&=\tfrac12\sum_{\pi\in\Gp}\sum_{\gamma\in\zeroes_\pi}
+                          \norm{T_\pi(q;\gamma)}_{\HS}^2 .
+ \end{aligned}
+\]
+$\norm A_{\HS}^2=\tr(AA^*)$ は全成分の絶対値の二乗和である。$\en(q)=0$ のとき原典は条件 $q$ を \textit{null} と呼ぶ。
+\end{definition}
+$A^*$ は共役転置である。$\pi$ をユニタリ同値なものに替えても、トレースの巡回性から値は同じ。符号を替えても $\en(-q)=\en(q)$ だが、質量は二つとも符号が替わる。
+
+$g$ に依存しない $p$ なら $\int_G\pi(g)^{-1}\dd g$ は不変部分への射影で、自明表現以外では零になる。そこで
+\[
+ P(z)=\int_{\R}p(t)e^{zt}\dd t
+\]
+と書くと
+\[
+        \mu(p)=P(0),\quad \nu(p)=P(1),\quad
+        \en(p)=\tfrac12\sum_{\rho}|P(\rho)|^2 .
+\]
+$\rho$ はリーマンゼータ関数の非自明零点を重複度込みで走る。原典の式(2.1)には表現の次元を掛ける追加の係数がないことにも注意したい。
+\begin{example}[ガウス関数での比較]
+$p(t)=e^{-t^2}/\sqrt{\pi}$ なら平方完成と解析接続により $P(z)=e^{z^2/4}$。よって
+\[
+        \mu=1,\quad \nu=e^{1/4},\quad
+        |P(1/2+i\gamma)|^2=e^{1/8-\gamma^2/2}.
+\]
+これは指数減衰を満たす符号付きデータのクラスの例である。台は無限に広がるので、直前の $Z(p)$ との同定の仮定とは区別する。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}[質量の収束]
+$t\to+\infty$ での $e^t p(t,g)$、$t\to-\infty$ での $p(t,g)$ の減衰を評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+いずれも絶対値は $O(e^{-(a_0-1/2)|t|})$。反対側ではさらに速い。$G$ は有限なので積分できる。
+\end{proof}
+\begin{exercise}[境界の検査]
+図の $s=r=1$ について、$p=2$ が一定であれば $t$ のどの範囲で検査に使えるか。
+\end{exercise}
+\begin{proof}[解答]
+一点なら $1+e^{-t}<2$、すなわち $t>0$。区画全体では $\inf t>0$ が必要である。$t$ が正のまま零に近づく場合には一様な余裕がない。
+\end{proof}
+\begin{exercise}[重み付き平行移動]
+$p_u(t)=e^{-u/2}p(t-u)$ とする。質量とエネルギーはどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+$P_u(z)=e^{(z-1/2)u}P(z)$ である。二つの質量は $e^{-u/2},e^{u/2}$ 倍されるが、臨界線上の因子は絶対値一なのでエネルギーは不変である。
+\end{proof}
+\begin{exercise}[二元群]
+$G=\{1,\sigma\}$ で $p(t,1)=b(t)+c(t),\ p(t,\sigma)=b(t)-c(t)$ とした。二つの表現が読む関数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+自明表現では平均を取るので $b$、符号表現では差の半分を取るので $c$ が残る。質量は $b$ から決まり、$c$ の変更は符号表現に対応する零点上の項に現れ得る。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{オイラー標数を計算する}\label{c4}
+\Cl{原典 定理2.8、補題12.12、定理13.1と系13.2。二軸に限る。まず一般の公式を読み、その後、補正項を決める証明の後半を再構成する。}
+\section{次数と長さ}\label{complex}
+有限複体 $C^\bullet$ で隣り合う写像の合成が零とする。微分を $d^i$、その核を $Z^i$、前の微分の像を $B^i$ と書く。$H^i=Z^i/B^i$ である。二つの短完全列から
+\[
+                     \ell C^i=\ell B^i+\ell H^i+\ell B^{i+1}.
+\]
+$(-1)^i$ を掛けて足せば、像の長さは二回ずつ符号を変えて現れ、相殺する。これが
+\[
+                 \sum_i(-1)^i\ell C^i=\sum_i(-1)^i\ell H^i
+\]
+の理由である。左辺は複体から計算しやすく、右辺からはどの次数に何が残ったかを問うことができる。
+\begin{example}[交わりを示す複体]
+二つの部分対象 $U,V\subset X$ の間に
+\[
+             U\oplus V\xrightarrow{\ (u,v)\mapsto u-v\ } X
+\]
+を置き、左を次数零とする。核は $U\cap V$、余核は $X/(U+V)$。従って
+\[
+           \ell U+\ell V-\ell X=\ell(U\cap V)-\ell(X/(U+V)).
+\]
+右端の余核が消えると分かるまでは、左辺を交わりの長さと決められない。
+\end{example}
+\subsection{原典での複体}
+有効な補助条件を足して、エネルギーが零になる二通りの拡大を取る。別稿 \artref{[Ar] 系6.5} の正の補間は、指定した零点上の変換を打ち消す非負関数を与える。離れたところに補助条件を選べば、両方の拡大に属する切断は共通のもとの制約を受ける。原典の補題12.12は十分な幅の下でこの交わりを核として実現する。一般の幅にも、別に上限を変える操作を使って進む。ここで例の二項複体だけから全ての高次の群が得られると仮定してはならない。
+\section{二軸の公式}\label{rr}
+\begin{theorem}[原典の定理2.8の二軸の場合]
+原典が構成する系では $D=(B_1,B_2;q)$ に対し複体 $\RR(D)$ があり、そのコホモロジー $\Har^j(D)$ は $0\le j\le2$ の範囲にあり有限の長さを持つ。$h_j=\ell\Har^j(D)$ と書くと
+\[
+       \boxed{\quad\chi(D)=h_0-h_1+h_2=w_1w_2-\en(q).\quad}
+\]
+$w_1,w_2$ は第3章で定めた調整後の幅である。特に一方を零にすれば $h_0=h_2=0$、$h_1=\en(q)$ となる。
+\end{theorem}
+この主張の有限性には、有限個のデータと増加の写像を同時に有限複体で表せるという結論が含まれる。抽象的に長さを取り替える余地を残した定理13.1では、全幅が $b>0$ の長方形 $B$ に対して
+\[
+                  \lambda=\frac{\ell\Gam(B)}{b^2}
+\]
+を右辺に掛ける。本巻では一軸で長さが幅の正の部分、積で長さが掛け算になる系を使っているので $\lambda=1$ である。
+
+$B_1=a[\infty],\ B_2=b[\infty],\ q=-p$ とし、$p\ge0$ が群のラベルに依存せず滑らかでコンパクトな台を持つとする。第3章の式を代入すれば
+\[
+                  \chi(D)=(a-P(0))(b-P(1))
+                              -\tfrac12\sum_\rho |P(\rho)|^2 .
+\]
+これが表紙の式であり原典の定理1.3である。第1章で残った $-g$ に対応するのが最後の項である。
+\section{どの次数が残るのか}\label{signs}
+$q$ を固定する。原典の定義11.2に従って選んだ幅の十分条件を $(a_1,a_2)$ と書く。系13.2は次の表を与える。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+幅の領域 & 残り得る次数 & その長さ\\
+\midrule
+$w_1\ge a_1,\ w_2\ge a_2$ & $0$ & $w_1w_2-\en(q)$\\
+$w_1w_2\le0$ & $1$ & $\en(q)-w_1w_2$\\
+$w_1\le-a_1,\ w_2\le-a_2$ & $2$ & $w_1w_2-\en(q)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1.26cm,y=.98cm]
+\fill[mist](-4,0)rectangle(0,3);
+\fill[mist](0,0)rectangle(4,-3);
+\fill[sand](1.5,1)rectangle(4,3);
+\fill[sand](-1.5,-1)rectangle(-4,-3);
+\draw[coral,dashed](1.5,3)--(1.5,1)--(4,1);
+\draw[coral,dashed](-1.5,-3)--(-1.5,-1)--(-4,-1);
+\draw[ax](-4.3,0)--(4.45,0)node[right]{$w_1$};
+\draw[ax](0,-3.22)--(0,3.36)node[above]{$w_2$};
+\node[below]at(1.5,0){$a_1$};
+\node[left]at(0,1){$a_2$};
+\node[above]at(-1.5,0){$-a_1$};
+\node[right]at(0,-1){$-a_2$};
+\node[coral]at(2.75,2){$H^0$};
+\node[coral]at(-2.75,-2){$H^2$};
+\node[tealbook]at(-2.4,1.75){$H^1$};
+\node[tealbook]at(2.4,-1.75){$H^1$};
+\end{tikzpicture}
+\captionof{figure}{色の付いた範囲で、表示した次数以外が消える。座標軸は青い側に含む。白い部分ではこの表から一つの次数に決められない。}
+\end{panel}
+表の中央の行を説明しよう。原典の次数の評価では、一つでも非正の幅があれば次数零が消え、一つでも非負の幅があれば次数二が消える。積が非正ならこれらの条件が両方成立する。片方が零なら同じ軸が両方の理由になる。残りの次数が一つなので、その長さは交代和の符号を替えて求まる。
+
+逆に、両方が正なら必ず次数零に集中するという推論はできない。実際に $\en(q)>0$ として $0<w_1w_2<\en(q)$ とできる。このとき
+\[
+                   h_1=h_0+h_2+\en(q)-w_1w_2>0 .
+\]
+\begin{example}[幅の一つだけを変える]
+$b_1=\mu(p)+u,\ b_2=\nu(p)-3,\ q=-p$ と置く。$u\ge0$ なら $h_1=\en(p)+3u$。$u=0$ では第二の幅をいくら動かしても $h_1$ は一定である。$u<0$ の側まで同じ一次式を延長しても、それが表すのは $-\chi$ である。
+\end{example}
+\section{補正の値はどこで決まるか}\label{discrepancy}
+零点の二乗和はどの段階で強制されるのだろう。原典の命題13.6は幅を変える操作から、二軸で
+\[
+                        \chi=w_1w_2-c(q),\qquad c(q)\ge0
+\]
+までを導く。ここでの $c(q)$ はまだ未知である。ずれを $\Psi(q)=c(q)-\en(q)$ とする。$F$ を関数の関数として $\Delta_r F(q)=F(q+r)-F(q)$ と書く。
+
+\subsection{第一段階　混合差分の符号}
+時刻の台が正の距離だけ離れた有効な滑らかなコンパクト台の増分 $r,s$ を取る。$\mu\nu$ は質量の積を表す。二次式の展開により
+\[
+ \begin{aligned}
+ \Delta_r\Delta_s(\mu\nu-\en)(q)
+   &=\mu(r)\nu(s)+\mu(s)\nu(r)\\
+   &\quad-\en(r+s)+\en(r)+\en(s).
+ \end{aligned}
+\]
+$q$ は消えている。補題13.7はこの値を各場所からの非負核の積分和に書き直す。さらに局所条件を一方の軸から他方へ移す費用の上界を使うと、補題13.8は
+\[
+ \Delta_r\Delta_s(\mu\nu-c)(q)\le\Delta_r\Delta_s(\mu\nu-\en)(q)
+\]
+を与える。移項すると $\Delta_r\Delta_s\Psi(q)\ge0$。この向きが重要である。
+\subsection{第二段階　外側の四隅}
+混合差分を小長方形の四隅の値の交代和と見る。横を三つ、縦を二つに区切った大長方形で足し合わせると、内側の辺にある値は消える。
+\begin{panel}
+\begin{tikzpicture}[x=2.37cm,y=1.28cm]
+\fill[mist](1,0)rectangle(2,1);
+\draw[slate](0,0)grid[xstep=2.37cm,ystep=1.28cm](3,2);
+\foreach \i/\v in {.5/$U_L$,1.5/$r$,2.5/$V_L$}{\node[above]at(\i,2){\v};}
+\node[left]at(0,.5){$s$};
+\node[left]at(0,1.5){$W_L$};
+\foreach \i in {.5,1.5,2.5}{\node at(\i,1.5){$\ge0$};}
+\foreach \i in {.5,2.5}{\node at(\i,.5){$\ge0$};}
+\node[tealbook]at(1.5,.5){$\Delta_r\Delta_s\Psi$};
+\foreach \x/\y/\z in {0/0/+,0/2/-,3/0/-,3/2/+}{\fill[coral](\x,\y)circle(2pt);\node[coral]at({\x+(\x-1.5)*.13},{\y+(\y-1)*.28}){$\z$};}
+\node[below]at(1,0){$q$};
+\end{tikzpicture}
+\captionof{figure}{原典 p.103 の証明を差分の記号で表した。小長方形はどれも非負で、青い部分は大長方形の四隅から得る値以下になる。}
+\end{panel}
+原典は正の補間によって $U,V,W$ を取り、その台を切って $U_L,V_L,W_L$ とする。大長方形の四隅では零点上で指定した変換のデータが、切り捨てた裾からの寄与を除き相殺する。補題13.9の評価により四隅の $\Psi$ は $L\to\infty$ で零に近づく。青い項は $L$ と無関係だから零になる。ここで必要なのは裾で表したデータから $\Psi$ を抑える評価であり、$c$ が連続だと仮定する必要はない。
+\subsection{第三段階　一次と二次の差}
+混合差分が消えても一次のずれが残る可能性がある。原典 p.103 では $q$ の変換データを $m$ 等分し、互いに離れた台にそれぞれのデータを実現する。切ったものを $U_{i,L}$ として
+\[
+        Y_L=q+\sum_{i=1}^m U_{i,L}
+\]
+と置く。各 $U_{i,L}$ は $q$ のデータの $-1/m$ を近似する。混合差分の消滅から一つずつ増分を引く効果は他の増分に依存しない。従って
+\[
+      \Psi(q)=\sum_{i=1}^m\Psi(Y_L-U_{i,L})-(m-1)\Psi(Y_L).
+\]
+$m$ を固定して $L$ を無限にすると、最後の項は零に近づく。他の各項に対し、補題13.9の二次評価から絶対値の上極限が $C_q/m^2$ 以下となる。ゆえに
+\[
+                        |\Psi(q)|\le m\, C_q/m^2 .
+\]
+$m$ を無限にすれば $c(q)=\en(q)$ が従う。二次の評価を初めから $m$ 倍するので、評価の定数が $m$ に依存しないことが欠かせない。
+\exercises
+\begin{exercise}[長さが零の交代和]
+$U=V$ で $\ell U=2,\ \ell X=4$ のとき、章頭の二項複体でコホモロジーの長さと交代和を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+核は $U$、余核は $X/U$ でともに長さ二。交代和は零でも両者は消えない。
+\end{proof}
+\begin{exercise}[片方が負の計算]
+$q=-p$、$b_1=a,\ b_2=0$、$p$ は有効、$a>\mu(p)$ とする。$h_1$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+幅は $a-\mu(p)$ と $-\nu(p)$。積が非正なので $h_1=(a-\mu(p))\nu(p)+\en(p)$。
+\end{proof}
+\begin{exercise}[混合差分の相殺]
+$\Delta_{r_1+r_2}\Delta_s F(q)$ を二つの小さい長方形に分けよ。
+\end{exercise}
+\begin{proof}[解答]
+$\Delta_{r_1}\Delta_s F(q)+\Delta_{r_2}\Delta_s F(q+r_1)$。右の小長方形の始点が移動することによって、内部の二頂点が相殺する。
+\end{proof}
+\begin{exercise}[二乗でなくてもよいか]
+最後の各項の上界が $C_q/m^\alpha$ のとき、同じ議論で零を結論できる $\alpha$ の範囲は何か。
+\end{exercise}
+\begin{proof}[解答]
+和は $C_q m^{1-\alpha}$ 以下だから $\alpha>1$ で十分である。$\alpha=1$ なら定数しか得られず、一次のずれを排除できない。
+\end{proof}
+\chapter{テンソルの役割}\label{c5}
+\Cl{原典 第14、34、35、48、51、53節。第4章は既に切断の系があるとして公式を読んだ。今度はその系に同時に求められる性質を調べる。}
+\section{長さが一致しても足りない}\label{common}
+同じ二次元空間 $V$ の中で二本の一次元部分空間 $U,W$ を選ぶ。重なっていれば $\dim(U\cap W)=1$、異なれば零である。それぞれが一次元の空間であることを別々に確かめても、交わりは決まらない。
+
+さらに三次元空間で三本の相異なる直線を考える。どの二本を選んでも交わりは零だが、三本の和は、同一平面にあれば二次元、基底を張れば三次元である。$\dim((U+W)\cap T)$ が違うからである。第2章で途中の式にまで長さを要求した理由がここにある。
+\begin{panel}
+\begin{tikzpicture}[x=.89cm,y=.9cm]
+\begin{scope}
+ \fill[mist](-2.4,-1.1)--(.7,-1.1)--(2.4,1.1)--(-.7,1.1)--cycle;
+ \draw[go](0,0)--(2.6,0)node[right]{$U$};
+ \draw[go](0,0)--(1,1.32)node[above]{$W$};
+ \draw[coral,thick,->](0,0)--(-.65,.9)node[left]{$T$};
+ \node[slate]at(0,-1.7){$T\subset U+W$};
+\end{scope}
+\begin{scope}[shift={(7.4,0)}]
+ \fill[mist](-2.4,-1.1)--(.7,-1.1)--(2.4,1.1)--(-.7,1.1)--cycle;
+ \draw[go](0,0)--(2.6,0)node[right]{$U$};
+ \draw[go](0,0)--(1,1.32)node[above]{$W$};
+ \draw[coral,thick,->](0,0)--(0,2.3)node[above]{$T$};
+ \node[slate]at(0,-1.7){$T\cap(U+W)=0$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{同じ三本の直線の次元と各二本の交わりの次元から、三本の和の次元は決まらない。}
+\end{panel}
+原典の定理2.9では、上限 $B,B'$ に応じた対象を一つの大きな上限の下で比べて
+\[
+                   \Gam(B)\cap\Gam(B')=\Gam(B\wedge B')
+\]
+を要求する。さらに各軸で異なる上限とジェットの条件を扱い、軸を増やしたときにも同じ一軸の条件を読み出せるようにする。
+\section{軸ごとの制約を外積にする}\label{tensorprod}
+上限を下げる前を $V_1,V_2$、下げた後を $U_1,U_2$ とする。テンソル積が各変数で完全なら
+\[
+ (U_1\otimes V_2)\cap(V_1\otimes U_2)=U_1\otimes U_2.
+\]
+実際、$U_1\otimes V_2$ から $V_1\otimes(V_2/U_2)$ への写像を考える。これは $U_1\otimes(V_2/U_2)$ を経由し、後の写像は単射である。従って制限の核は $U_1\otimes U_2$ である。
+
+長さが積になるなら、比も積である。$\ell V_i>0$ として $u_i=\ell U_i/\ell V_i$ とすれば、両方に入る割合は $u_1u_2$、一方で消えればよいときの和の割合は $u_1+u_2-u_1u_2$ となる。
+\begin{example}[二つの検査]
+$V_1,V_2$ がそれぞれ長さ六、四で、$U_1,U_2$ が二、三とする。両方の交わりは六、和の長さは $2\cdot4+6\cdot3-6=20$。全体から引くと四で、二つの商の長さの積 $(6-2)(4-3)$ に一致する。
+\end{example}
+これは軸を分離できる場合の計算である。一方、第3章の $Z(p)$ には、この和の形をした条件を多数交わらせる操作がある。個々の和の割合をさらに掛けてよいという規則はない。
+\section{算術テンソル幾何から使う議論}\label{homogeneity}
+第III部冒頭で原典は \Gref{算術テンソル幾何 [47]} と \Href{絶対スペクトル高さ [44] 第4–5節} を算術側の入力として挙げている。通常の切断の制約を、複数の場所や翻訳にわたって同じ計量と束の中で近似するためである。さらに p.367 には [47] 付録B.1を用いた斉次化が明記されている。後者の計算を独立に確かめよう。
+\begin{lemma}[割線の傾き]
+配置 $x$ によって値が変わる量 $F$ を考え、$f(s)=F(sx)$ は $s\ge0$ で凸、$f(0)=0$、$|f(s)|\le C_xs$ とする。すると
+\[
+ F_-(x)=\lim_{s\downarrow0}\frac{F(sx)}s,\qquad
+ F_+(x)=\lim_{s\to\infty}\frac{F(sx)}s
+\]
+は有限で $F_-(x)\le F(x)\le F_+(x)$。両端の関数は正の倍率に関して一次斉次である。
+\end{lemma}
+\begin{proof}
+$0<s<t$ なら $sx=(s/t)tx+(1-s/t)0$。凸性から $f(s)\le(s/t)f(t)$ なので $f(s)/s$ は単調非減少である。有界性から二つの極限が存在し、$s=1$ の値を挟む。$a>0$ に対して $F(sax)/s=aF((sa)x)/(sa)$ であるから、どちらの極限を取っても $a$ が外に出る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1.2cm,y=.99cm]
+\draw[ax](0,0)--(4.45,0)node[right]{$s$};
+\draw[ax](0,0)--(0,3.9)node[above]{$f(s)$};
+\draw[slate,dashed](0,0)--(3.85,3.85);
+\draw[tealbook,very thick,domain=0:4.15,samples=60]plot(\x,{\x*\x/(1+\x)});
+\draw[coral](0,0)--(4,2);
+\fill[coral](1,.5)circle(2pt)node[above left]{$(1,\tfrac12)$};
+
+\node[blk]at(7.36,2.58){$f(s)=s^2/(1+s)$\\$f(s)/s=s/(1+s)$};
+\node[alt]at(7.36,.86){$0\le f(1)\le 1$};
+\end{tikzpicture}
+\captionof{figure}{凸性だけから上下の斉次関数の一致は出ない。この例では割線の傾きの両端は零と一である。}
+\end{panel}
+原典では有理数上のスカラー配列の各添字の位置を拡大する。輸送の評価が有界性を与え、直和の規則に現れるガウス幅も同じ倍率で変わる。両端の斉次な量に基底公式を別々に適用し、そこで同じ値が計算されることを用いる。この最後の一致は上の補題の外にある。
+\subsection{テンソル冪で補間の費用を割る}
+原典の同じ頁には [47] の式(A.3)に関連する複製の評価と、次の補間が登場する。$T(z)=\sum_{j=0}^D T_jz^j$ をテンソル値の多項式とする。$k$ 乗 $T(z)^{\otimes k}$ の次数は高々 $kD$ である。相異なる非零の有理数 $z_0,\ldots,z_{kD}$ を用いれば
+\[
+          T(0)^{\otimes k}=\sum_{i=0}^{kD}
+                \left(\prod_{j\ne i}\frac{-z_j}{z_i-z_j}\right)
+                          T(z_i)^{\otimes k}.
+\]
+各座標へのラグランジュ補間である。必要な評価の個数は一次的にしか増えないから $\log(kD+1)/k\to0$。これは個数だけによる費用を消す計算である。係数の算術的高さまで無条件で無視できるという意味ではない。
+\section{情報の出し方に対する不等式}\label{entropy}
+切断対象の中の条件を $L_i$ として
+\[
+              p(A)=\ell\left(\bigcap_{i\in A}L_i\right)
+\]
+と置く。空のときは上の対象全体の長さを取る。独立な有限値の入力 $X_j$ と、これらから順に公開される値 $Y_b$ を考える。参加者 $i$ は $i\in A_j$ となる入力を知り、$i\in B_b$ なら公開済みの値と自分の入力から $Y_b$ を予測できるとする。出力全体から全入力を復元できることも要求する。
+
+原典の定理51.2の系では、指定できる部分対象について
+\[
+ \sum_j p(A_j)\op{Ent}(X_j)
+   \le\sum_b p(B_b)\op{Ent}(Y_b\mid Y_1,\ldots,Y_{b-1})
+\]
+が成り立つ。ここでエントロピーの単位はビットである。
+\begin{example}[二人分の入力を二回に分けて見せる]
+独立な公平な二ビット $X_1,X_2$ に対して、まず排他的論理和 $Y_1=X_1+X_2\bmod2$、次に $Y_2=X_1$ を見せる。一回目は両方知る人なら予測できる。二回目は一方を知れば最初の出力から予測できる。二つの出力で元の二ビットは決まる。各回の条件付きエントロピーは一なので
+\[
+                p(A_1)+p(A_2)\le p(A_1\cap A_2)+p(A_1\cup A_2).
+\]
+\end{example}
+この場合は $U_j=\bigcap_{i\in A_j} L_i$ として、$U_1+U_2$ が $A_1\cap A_2$ の条件を全て満たすことと長さの加法性からも分かる。原典は非線形な予測を含む一般の場合を扱う。
+\section{一つの系に条件をそろえる}\label{route}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=48mm](a)at(0,0){定理34.1\\場所とジェットの同定};
+\node[blk,text width=47mm](b)at(6.45,0){系35.5\\最初の系での公式};
+\node[alt,text width=48mm](c)at(0,-1.88){定理51.2\\積の構造と情報の不等式};
+\node[blk,text width=47mm](d)at(6.45,-1.88){補題53.3\\他の軸で制限しても比を保つ};
+\node[blk,text width=48mm](e)at(0,-3.9){定理53.1、定理2.9\\全ての条件を同時に実現};
+\node[alt,text width=47mm](f)at(6.45,-3.9){系35.5を再適用\\定理2.8の公式};
+\draw[go](a)--(b);\draw[go](a)--(c);\draw[go](c)--(d);
+\draw[go](c)--(e);\draw[go](d.south)--++(0,-.3)-|(e.north east);
+\draw[go](e)--(f);
+\end{tikzpicture}
+\captionof{figure}{原典 pp.413、418–419 を読む順序。最初の系から始めて、後で得た系に原典の系35.5を適用し直す。}
+\end{panel}
+最初の系でも森の公式は得られる。さらに他の軸で条件を加えたり商を取ったりした後に、一つのジェット条件が占める割合を保つ必要がある。ここを補題53.3が扱う。原典の定理53.1は定理51.2の不等式、普通の切断についての条件、二軸での制限の規則を同時に実現する。これにより、積の上での不等式に登場したのと同じ切断を用いて第4章の公式を読める。
+\clearpage
+\exercises
+\begin{exercise}[三直線]
+$\Q^3$ で第1、第2座標軸と、第三の直線を取る。第三の方向が $(1,1,0)$ と $(1,1,1)$ の場合で三本の和の次元を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+前者は二、後者は三。第三座標への射影の像が零か一次元かの違いである。
+\end{proof}
+\begin{exercise}[凸関数の例]
+$f(s)=s^2/(1+s)$ の凸性と、斉次化の二極限を微分で確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$f(s)=s-1+1/(1+s)$ より $f''(s)=2/(1+s)^3>0$。$f(s)/s=s/(1+s)$ の極限は零と一である。
+\end{proof}
+\begin{exercise}[補間係数]
+$D=1,\ k=2$、評価点を $1,2,3$ とする。零での値を表す係数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$3,-3,1$。定数に掛けると一、一次と二次の項には $3-6+3=0$、$3-12+9=0$ となる。
+\end{proof}
+\begin{exercise}[一回目の公開だけなら]
+排他的論理和だけを公開する場合、二ビットの例のどの要件が壊れるか。
+\end{exercise}
+\begin{proof}[解答]
+$(0,0)$ と $(1,1)$ はどちらも零を与えるため、全ての入力を復元できない。二回目の公開がこの区別を担う。
+\end{proof}
+\chapter{森の行列式}\label{c6}
+\Cl{原典 定理2.8、定義13.16、定理13.17、系35.7。独立に計算できる行列式の展開と、複体について原典から必要になる事実を分ける。}
+\section{辺に与える重み}\label{graph}
+軸を $1,\ldots,n$ とする。$i<j$ に対し、二軸を結ぶ符号付きのデータを $q_{ij}$ と書く。調整後の幅は
+\[
+              w_i=w(B_i)+\sum_{j>i}\mu(q_{ij})
+                                  +\sum_{j<i}\nu(q_{ji}).
+\]
+$E_{ij}=\en(q_{ij})$ とし、$E_{ij}>0$ のときだけ頂点 $i,j$ の間に辺を引く。こうしてできるグラフを $\Dgr$ とする。辺がない場合にも $q_{ij}$ 自身が零とは限らない。その質量が幅に残ることがある。
+\begin{definition}[幅とエネルギーの行列]
+実対称行列 $M_D$ を次で定める。
+\[
+                     (M_D)_{ii}=w_i,\qquad
+            (M_D)_{ij}=(M_D)_{ji}=\sqrt{E_{ij}}\quad(i<j).
+\]
+頂点を二度使わないように選んだ辺の集合をマッチングと呼ぶ。空集合も含める。マッチング $J$ が使う頂点を $V(J)$ として
+\[
+              m(\Dgr)=\sum_J\prod_{ij\in J}(-E_{ij})
+                                  \prod_{k\notin V(J)}w_k
+\]
+を考える。空積は一とする。
+\end{definition}
+\begin{theorem}[原典の森の公式、単位規格化]
+有限な軸の集合に対し、原典の系では複体があり、コホモロジーの次数は $0$ から $n$ までである。さらに $\Dgr$ が森、すなわち閉路を持たないならば
+\[
+                 \sum_{j=0}^n(-1)^j\ell\Har^j(D)
+                          =m(\Dgr)=\det M_D .
+\]
+\end{theorem}
+\section{置換の分解から見る}\label{matching}
+\begin{prop}[森での第二の等号]
+$\Dgr$ が森ならば $\det M_D=m(\Dgr)$。
+\end{prop}
+\begin{proof}
+行列式の項を置換 $\sigma$ ごとに
+\[
+               \sg(\sigma)\prod_{i=1}^n (M_D)_{i,\sigma(i)}
+\]
+と書く。零でない項で、長さ三以上の巡回置換が現れれば、それに沿って正の非対角成分をたどれる。これはグラフに閉路を与え矛盾する。従って残るのは固定点と互いに交わらない互換だけである。固定点 $k$ は $w_k$ を、互換 $(ij)$ は符号を含め
+\[
+                       -\sqrt{E_{ij}}\sqrt{E_{ij}}=-E_{ij}
+\]
+を与える。これらはちょうどマッチングの項である。対角成分が零で失われる項も両辺で一致する。
+\end{proof}
+\begin{example}[三軸]
+辺が $12,23$ の二本なら
+\[
+   \det\vct{w_1&\sqrt{A}&0\\\sqrt{A}&w_2&\sqrt{B}\\0&\sqrt{B}&w_3}
+                =w_1w_2w_3-Aw_3-Bw_1 .
+\]
+二本が頂点 $2$ で出会うため $AB$ の項はない。$(w_1,w_2,w_3)=(5,4,3),\ (A,B)=(1,4)$ なら $60-3-20=37$。本章の数値は行列式の検算用に与えた値で、特定の Artin 関数の零点から得た測定値ではない。
+\end{example}
+\section{葉から切り離す}\label{leaf}
+葉 $i$ とそれに隣接する唯一の頂点 $j$ を選ぶ。葉を使わなければ $w_i$ が残り、使えば辺 $ij$ を取るしかない。従って
+\[
+           m(\Gamma)=w_i\,m(\Gamma-i)
+                            -E_{ij}\,m(\Gamma-i-j).
+\]
+孤立点では第一項しかない。この再帰式は、行列を作らず森を順に小さくして計算する方法を与える。
+\begin{panel}
+\begin{tikzpicture}[x=1.29cm,y=.98cm]
+\foreach \i in {0,1,2,3}{
+ \draw[rulegray,thick](0,{-1.3*\i})--(3,{-1.3*\i});
+}
+\draw[rulegray,thick](0,-5.2)--(3,-5.2);
+\draw[coral,line width=2.3pt](0,-1.3)--(1,-1.3);
+\draw[coral,line width=2.3pt](1,-2.6)--(2,-2.6);
+\draw[coral,line width=2.3pt](2,-3.9)--(3,-3.9);
+\draw[coral,line width=2.3pt](0,-5.2)--(1,-5.2)(2,-5.2)--(3,-5.2);
+\foreach \i in {0,...,3}{\pgfmathtruncatemacro{\j}{\i+1}
+ \foreach \k in {0,...,4}{\node[circle,draw=tealbook,fill=mist,inner sep=2pt]at(\i,{-1.3*\k}){\small$\j$};}}
+\foreach \i/\a in {.5/A,1.5/B,2.5/C}{\node[above]at(\i,.18){$\a$};}
+\foreach \i/\a in {0/w_1w_2w_3w_4,1/-Aw_3w_4,2/-Bw_1w_4,3/-Cw_1w_2,4/+AC}{\node[right]at(4,{-1.3*\i}){$\a$};}
+\node[blk]at(7.79,-2.6){全ての頂点を\\使うのは\\最下段だけ};
+\end{tikzpicture}
+\captionof{figure}{四つの軸が並んだときの五通り。選んだ辺を赤くした。一番下では二つの負号を掛けるため符号は正になる。}
+\end{panel}
+\notice{削除後の規則}{小さいグラフに移っても残りの頂点には、もとの $D$ から求めた調整後の幅を使う。削除した頂点につながっていたデータの質量まで差し引けば、もとの行列の小行列を計算したことにならない。}
+
+第一の等号 $\chi=m$ は、行列式の展開からは証明できない。原典 pp.108–112 では、葉の幅の変化をその軸での制限から測る操作と、幅零で隣の頂点まで固定する操作を使い分ける。後の操作でコホモロジーの次数が一つずれるため、交代和に負号が生じる。固定された軸と残る軸の間の質量を残したまま、星形の場合の定理13.1で規格化を決める。これによって複体の側に上と同じ再帰式を実現するのが定理13.17の内容である。
+\section{幅を全て零にする}\label{perfect}
+四軸の図で $w=(4,5,6,7)$、$A=4,\ B=9,\ C=16$ とすると、五つの項を順に足して
+\[
+                 840-168-252-320+64=164 .
+\]
+全幅を零にすると、使わなかった頂点のある項は消えるので $AC=64$ だけが残る。この例の真ん中の辺はマッチングには使えるが、全頂点を使う完全マッチングには入らない。
+\begin{prop}[森には高々一つの完全マッチングしかない]
+完全マッチングが二つあれば、一致する辺を除いた対称差を取る。残った頂点にはそれぞれのマッチングから一本ずつ辺が出ており、次数は二である。空でなければ有限性により閉路がある。森ではあり得ない。
+\end{prop}
+従って全幅が零のとき、完全マッチング $J$ があれば $n=2k$ として
+\[
+                     \chi=(-1)^k\prod_{ij\in J}E_{ij}
+\]
+となる。なければ $\chi=0$ である。
+\subsection{交代和より強いこと}
+森は二色に塗れる。偶数個 $2k$ の頂点なら少なくとも一方の色に $k$ 個以上の頂点がある。そこから $k$ 個取れば、互いに隣接しない幅零の頂点の集合となる。原典の系35.7の仮定が成立し、残り得るのは次数 $k$ だけである。完全マッチングがなければ全てが消え、あればその各辺に対応する二軸の $H^1$ のテンソル積になる。四軸の例では
+\[
+             \Har^2(D)\simeq\Har^1(D_{12})\otimes\Har^1(D_{34})
+\]
+である。二軸のデータでは両端の調整後の幅をもとの零に合わせる。こうした同型の情報は $64$ という数だけからは出ない。
+\section{三角形で検査する}\label{cycles}
+三軸の例で $13$ にもエネルギー一の辺を加え、調整後の幅を同じに保つ。マッチングからの和は
+\[
+                         60-3-20-4=33.
+\]
+しかし行列式は
+\[
+                      \det\vct{5&1&1\\1&4&2\\1&2&3}
+                        =33+2\cdot1\cdot2\cdot1=37 .
+\]
+二つの向きで三つの頂点を一周する項が出るからである。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\z in {0/1,6/-1}{
+ \begin{scope}[shift={(\x,0)}]
+ \node[circle,draw=tealbook,fill=mist](a)at(0,2.3){$1$};
+ \node[circle,draw=tealbook,fill=mist](b)at(-1.7,0){$2$};
+ \node[circle,draw=tealbook,fill=mist](c)at(1.7,0){$3$};
+ \ifnum\z=1
+ \draw[go](a)--(b);\draw[go](b)--(c);\draw[go](c)--(a);
+ \node at(0,-.7){$(1\,2\,3)$};
+ \else
+ \draw[go](a)--(c);\draw[go](c)--(b);\draw[go](b)--(a);
+ \node at(0,-.7){$(1\,3\,2)$};
+ \fi
+ \node[coral]at(0,.8){$+2$};
+ \end{scope}}
+\end{tikzpicture}
+\captionof{figure}{どちらも偶置換である。行列式の側では、三角形から二項が加わる。}
+\end{panel}
+原典 p.10 は単純閉路の場合、条件を固定すれば $\chi$ とマッチングの和との差が各軸の上限の選び方に依存しないと述べる。その値は三角形でも確定していない。従ってこの計算から言えるのは、二つの候補を区別する必要があるということまでである。
+\exercises
+\begin{exercise}[星形]
+中心一つ、葉が三つのグラフで、全ての幅が二、各辺のエネルギーが一とする。$\chi$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+空の選択は $16$。一本だけ選ぶ三通りが各 $-4$。二本以上は選べないので $16-12=4$。
+\end{proof}
+\begin{exercise}[四軸の再帰]
+葉 $1$ からの再帰を用いて図の五項を導け。
+\end{exercise}
+\begin{proof}[解答]
+$w_1(w_2w_3w_4-Bw_4-Cw_2)-A(w_3w_4-C)$ を展開すればよい。
+\end{proof}
+\begin{exercise}[幅零と孤立点]
+森の中に孤立点が一つあり、その幅が零ならなぜ行列式は零か。
+\end{exercise}
+\begin{proof}[解答]
+該当する行は全成分が零である。マッチングによってもその頂点を使う方法がなく、必ず幅零が掛かる。
+\end{proof}
+\begin{exercise}[実根性]
+正の対角行列 $H$ に対し $\det(M_D+tH)$ の零点が実数であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$\det(H)\det(H^{-1/2}M_DH^{-1/2}+tI)$ と書く。後の行列の定数項は実対称なので零点はその実固有値の符号を替えたものである。森であれば幅を同時に増やしたときのオイラー標数の多項式にも使える。
+\end{proof}
+\chapter{長さから零点を読む}\label{c7}
+\Cl{原典 系13.11、例13.12、系13.13。以下は $\lambda=1$ とする。一つの零点を指定して作る条件と、零点を知らずに選ぶ一列の条件を区別する。}
+\section{指定した一つの零点}\label{isolated}
+$\pi$ に対応する完備関数 $\Lambda_\pi$ の $1/2+iv$ での零点の重複度を $m$ とする。その点と複素共役の組だけで変換が非零となる $p$ を選べたとしよう。実数値関数を使うので、共役の側は $(\ol\pi,-v)$ である。
+\begin{prop}[エネルギーの規格化]
+二つの組が異なるときは各行列のヒルベルト・シュミットノルムの二乗を一とする。一致するときは一つの行列のノルムの二乗を二とする。どちらでも $\en(p)=m$ である。
+\end{prop}
+\begin{proof}
+前者では重複度が両方とも $m$ なので $(m+m)/2=m$。後者では $2m/2=m$。変換に課す規格化に $m$ の値を用いていない。
+\end{proof}
+実際にそのような滑らかな有効な $p$ が存在し、指定した半直線上に台を取れることが原典の系13.11である。相異なる零点の虚部の集合から一つの虚部を残す解析関数を作り、指標で表現を取り分け、正の補間で同じ零点上のデータを持つ関数に移す。ここでは指数的な減衰を許している。第一軸の上限の幅を $\mu(p)$ に直して $q=-p$ とすれば
+\[
+                 \ell\Har^1(D)=\en(p)=\ord_{s=1/2+iv}\Lambda_\pi(s).
+\]
+どの点を残すかをあらかじめ決めた方法である。
+\section{平行移動による振動}\label{oscillate}
+自明表現に対して $v>0$ を選んだ場合、$p$ とその重み付き平行移動の和
+\[
+                   p(t,g)+e^{-a/2}p(t-a,g)
+\]
+を使う。二つの零点の変換にそれぞれ $1+e^{iav}$ と $1+e^{-iav}$ が掛かる。
+\[
+              |1+e^{iav}|^2=2+2\cos(av)=4\cos^2(av/2)
+\]
+なので、上限を毎回調整して第一の幅を零にすると、長さは
+\[
+                            4m\cos^2(av/2)
+\]
+となる。
+\begin{panel}
+\begin{tikzpicture}[x=1.65cm,y=.83cm]
+\draw[ax](-.18,0)--(6.84,0)node[right]{$av$};
+\draw[ax](0,-.12)--(0,4.83);
+\draw[slate,dashed](0,2)node[left]{$2m$}--(6.284,2);
+\draw[tealbook,very thick,domain=0:6.2832,samples=90]plot(\x,{2+2*cos(deg(\x))});
+\foreach \x/\v/\a in {0/0/4,1.5708/{\pi/2}/2,3.14159/{\pi}/0,4.7124/{3\pi/2}/2,6.2832/{2\pi}/4}{
+ \node[below]at(\x,0){$\v$};\fill[coral](\x,\a)circle(2pt);}
+\node[left]at(0,4){$4m$};
+\end{tikzpicture}
+\captionof{figure}{$a=0$ では振幅が二倍になり二乗和が四倍になる。$av=\pi$ では二つが打ち消し合う。ここでは一組だけに絞っている。}
+\end{panel}
+\section{全ての周波数を残す}\label{kernel}
+今度は一つを選ぶ操作をやめ、どの実周波数でも零にならない変換を作る。零の近くに小さなコンパクトな台を持つ非負の滑らかな関数 $b\not\equiv0$ を選ぶ。$1\le s\le2$ に対して $b_s(t)=b(t/s)/s$、$b_s^*(t)=b_s(-t)$ と置き、
+\[
+                  k(t)=\int_1^2(b_s*b_s^*)(t)\dd s
+\]
+と定める。ここで $(f*g)(t)=\int f(x)g(t-x)\dd x$。$k$ も滑らかで非負、偶関数である。
+\begin{lemma}[原典 p.106 の核]
+$\theta(u)=\int e^{iut}k(t)\dd t$ は全ての実数 $u$ で正である。
+\end{lemma}
+\begin{proof}
+畳み込みを積に移し、$t=sx$ と置くと
+\[
+      \theta(u)=\int_1^2\left|\int_{\R} e^{isux}b(x)\dd x\right|^2\dd s .
+\]
+$u=0$ なら $(\int b)^2>0$。$u\ne0$ で零になれば、被積分関数の連続性と非負性から任意の $1\le s\le2$ で内側が零になる。しかし $B(z)=\int e^{izx}b(x)\dd x$ はコンパクトな台により整関数である。長さ正の区間で消えると恒等的に零となり、$B(0)>0$ に反する。
+\end{proof}
+一つの $s$ に固定すれば、その変換がたまたま零になる可能性がある。拡大率を連続的に動かして二乗の平均を取るのが証明の要点である。
+\section{ラベルを動かして表現を分ける}\label{characters}
+$h\in G$ と $a\in\R$ に対し
+\[
+       p_{a,h}(t,g)=|G| e^{-t/2} k(t-a)\ind_{\{g=h\}},
+                      \qquad p=p_{0,1}
+\]
+とする。これは $e^{-a/2}p(t-a,h^{-1}g)$ に等しい。群での平均で $|G|$ が消えるので、$\rho$ の周波数 $u$ での変換は
+\[
+                    T_\rho(p_{a,h};u)=e^{iua}\theta(u)\rho(h)^{-1}.
+\]
+$p+p_{a,h}$ を差し引き一方の幅を零にして得た $H^1$ の長さを $L(a,h)$ とする。$d=\dim\rho$、$\chi_\rho$ を指標とすれば
+\[
+ \begin{aligned}
+ \tfrac12\norm{I_d+e^{iua}\rho(h)^{-1}}_{\HS}^2
+       &=d+\Re\big(e^{iua}\ol{\chi_\rho(h)}\big).
+ \end{aligned}
+\]
+積を展開して、二つの対角項のトレースがともに $d$、残りが互いに共役となることを使った。$m_\rho(u)$ を重複度とし、今度は異なる組を一度ずつ足す。共役の組が両方現れるので実部は総和の後で外せる。従って原典の式(13.8)は
+\[
+ \boxed{\displaystyle
+   L(a,h)=2\en(p)+
+    \sum_{\rho,u}m_\rho(u)\theta(u)^2 e^{iua}\ol{\chi_\rho(h)} .}
+\]
+滑らかな核の変換の急減少と原典補題5.1の単位区間の零点数の評価から、級数は絶対かつ一様に収束する。この事実を次の平均との交換に使う。
+\section{一定間隔の落とし穴}\label{sampling}
+$a_n=n\Delta$、$\Delta>0$ だけを使うと、$u$ と $u+2\pi/\Delta$ で全ての $e^{iua_n}$ が一致する。そこで
+\[
+              a_n=2\pi(n+\sqrt2\,n^2)
+\]
+とし、$h_n$ は $G$ の元を決めた順に一回ずつ周期的に巡らせる。
+\begin{lemma}[どのラベルに固定しても異なる周波数を消せる]
+$w\ne0$ とする。任意の等差数列 $n=dj+r$、$d\ge1$ に沿う $e^{iwa_n}$ の平均は零に収束する。
+\end{lemma}
+\begin{proof}
+指数を $2\pi i$ で割った多項式は
+\[
+       \sqrt2\,wd^2 j^2+(wd+2\sqrt2\,wdr)j+w(r+\sqrt2\,r^2).
+\]
+$\sqrt2\,w$ が無理数なら二次係数が無理数。有理数なら零ではないので $w$ は無理数で、一次係数は無理数の $wd$ と有理数の和になる。いずれも Weyl の多項式の一様分布定理を適用できる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,6}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[slate] (0,0)circle(1.55);
+ \draw[thin,rulegray](-1.85,0)--(1.85,0)(0,-1.85)--(0,1.85);
+ \ifnum\x=0
+ \fill[coral](1.55,0)circle(3pt);\node[below]at(0,-1.82){$a_n=2\pi n$};
+ \else
+ \foreach \k in {1,...,32}{\pgfmathsetmacro{\uu}{360*mod(1.414214*\k*\k,1)}
+ \fill[tealbook](\uu:1.55)circle(1.42pt);}
+ \node[below]at(0,-1.82){$a_n=2\pi(n+\sqrt2\,n^2)$};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\captionof{figure}{$w=1$ で最初の三十二項を描いた。左は全て同じ位置に重なる。右の有限個の点は説明用であり、極限の証明は補題による。}
+\end{panel}
+\section{復元式の証明}\label{recover}
+$L_n=L(a_n,h_n)$ とする。まず単純な平均を取る。$u\ne0$ の項は各ラベルごとに消える。$u=0$ では非自明指標の平均が零であり、自明表現の完備関数には中央の零点がない。後者は例えば $0<s<1$ で交代級数 $\sum_{n\ge1}(-1)^{n-1}n^{-s}$ が正で、$(1-2^{1-s})\zeta(s)$ に等しいことからも分かる。ゆえに
+\[
+                   \ol L=\lim_{N\to\infty}\frac1N\sum_{n=1}^NL_n
+                         =2\en(p).
+\]
+\begin{theorem}[原典の系13.13の復元公式]
+任意の既約表現 $\pi$、任意の $v\in\R$ について
+\[
+ m_\pi(v)=\frac{1}{\theta(v)^2}
+    \lim_{N\to\infty}\frac1N\sum_{n=1}^N
+                 (L_n-\ol L)e^{-iva_n}\chi_\pi(h_n).
+\]
+\end{theorem}
+\begin{proof}
+式(13.8)を右辺に代入する。$u\ne v$ なら補題に $w=u-v$ を用いて零。$u=v$ では指数因子が一になり、平均には
+\[
+             \frac1{|G|}\sum_{h\in G}\ol{\chi_\rho(h)}\chi_\pi(h)
+                     =\begin{cases}1&\rho\simeq\pi,\\0&\text{その他}\end{cases}
+\]
+が残る。従って極限は $m_\pi(v)\theta(v)^2$ である。分母が必ず正となるように核を用意したから、これで終わる。
+\end{proof}
+\notice{復元の意味}{一列の正確な長さが全て与えられれば、どの表現のどの点の重複度も一意に決まる。有限個の測定から零点を精度保証付きで列挙する算法や、複体を構成せず数値を得る方法まではこの式から出ない。}
+\exercises
+\begin{exercise}[打ち消し合う時刻]
+一組の例で $v=3,\ m=2$ とする。最初の非負の最大点と最小点、その値は何か。
+\end{exercise}
+\begin{proof}[解答]
+$a=0$ で八、$a=\pi/3$ で零。周期は $2\pi/3$ である。
+\end{proof}
+\begin{exercise}[核の台]
+$\suppp b\subset[-\delta,\delta]$ なら $\suppp k$ の範囲を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$b_s$ と $b_s^*$ は $[-2\delta,2\delta]$ に台を持つ。畳み込みは $[-4\delta,4\delta]$ に台を持ち、積分してもこの外では零である。
+\end{proof}
+\begin{exercise}[二次の項だけでよいか]
+$a_n=2\pi\sqrt2 n^2$ で消えない非零周波数を一つ挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$w=1/\sqrt2$ なら $e^{iwa_n}=e^{2\pi i n^2}=1$。一次の項を戻せば $e^{2\pi i n/\sqrt2}$ となり、等比数列の部分和が有界で平均は零となる。
+\end{proof}
+\begin{exercise}[同じ虚部を持つ二つの表現]
+二元群で一つの周波数の係数が、単位元で $A+B$、もう一つの元で $A-B$ だった。二つの寄与を取り分けよ。
+\end{exercise}
+\begin{proof}[解答]
+和の半分が自明表現の $A$、差の半分が符号表現の $B$ である。周波数を区別できなくてもラベルの違いから寄与を分けられる。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{切断と算術的な長さ}
+\begin{indexsheet}
+\indexrow{carry}{additive defect}{加法からのずれの値域}{113 D14.2}
+\indexrow{profile}{arithmetic profile}{各場所で係数に課す上限}{115 D14.5}
+\indexrow{carry}{counting category}{有限集合の増加率を長さにする}{113 D14.2}
+\indexrow{diagonal}{diagonal}{曲線の積の対角線}{4 §1.3}
+\indexrow{cells}{drop}{一つの区画で上限を下げる量}{8 D2.2}
+\indexrow{pencil}{jet filtration}{初めのテイラー係数を消す}{118 D14.7}
+\indexrow{tests}{joint kernel}{全ての検査に共通する核}{9 D2.5}
+\indexrow{growth}{length category}{長さを持つアーベル圏}{8 D2.1}
+\indexrow{rankloc}{local evaluation}{各場所で深さを指定して読む}{115 T14.6}
+\indexrow{carry}{negligible range}{増加率が零の値域など}{113 D14.1}
+\indexrow{pencil}{pencil}{射影直線への有限写像}{117 §14.3}
+\indexrow{cells}{place cell}{場所の区画と局所次数の重み}{8 D2.2}
+\indexrow{count}{rate}{個数の対数を規格化した極限}{113 D14.1}
+\indexrow{pencil}{reference laws}{通常の切断での長さの規則}{118 P14.9}
+\indexrow{cells}{time cell}{区間とガロア群の一つの元}{8 D2.2}
+\end{indexsheet}
+\clearpage
+\section*{二軸の計算とテンソル積}
+\begin{indexsheet}
+\indexrow{seam}{adjusted widths}{質量を含めた二つの幅}{9 D2.4}
+\indexrow{signs}{allowance}{一つの次数に集める十分条件}{96 C13.2}
+\indexrow{common}{arithmetic realization}{場所とジェットの条件をそろえる}{260 T34.1}
+\indexrow{discrepancy}{double slot}{二条件の交わりを測る複体}{103 C13.10}
+\indexrow{entropy}{entropy inequality}{交わりの長さで重みを付ける}{391 T51.2}
+\indexrow{rr}{Euler characteristic}{各次数の長さの交代和}{96 §13.1}
+\indexrow{homogeneity}{homogeneous bounds}{斉次な二つの評価で挟む}{367 §48}
+\indexrow{discrepancy}{mixed difference}{二方向の差分を続けて取る}{102 §13.5}
+\indexrow{discrepancy}{polarized explicit formula}{零点の和と場所の和を結ぶ}{100 L13.7}
+\indexrow{entropy}{protocol}{入力と公開する値の取り決め}{391 D51.1}
+\indexrow{seam}{seam}{相対位置による二軸の条件}{8 D2.3}
+\indexrow{homogeneity}{secant slope}{配置を拡大して得る割線の傾き}{367 §48}
+\indexrow{route}{simultaneous arithmetic sections}{全ての上限に対する共通の系}{12 T2.9}
+\indexrow{spectral}{spectral energy}{零点上の二乗和の半分}{9 D2.6}
+\indexrow{tensorprod}{tensor products}{長さが掛け算になる積}{12 T2.9}
+\end{indexsheet}
+\clearpage
+\section*{森と零点の復元}
+\begin{indexsheet}
+\indexrow{recover}{character orthogonality}{指標の平均で表現を取り分ける}{106 (13.8)}
+\indexrow{cycles}{cycle}{長さ三以上の巡回置換と閉路}{108 T13.17}
+\indexrow{matching}{determinant}{森の行列式の置換展開}{108 T13.17}
+\indexrow{graph}{forest}{閉路のないグラフ}{108 T13.17}
+\indexrow{kernel}{Fourier transform}{全実周波数で正の変換}{106 C13.13}
+\indexrow{leaf}{leaf}{一本だけ辺が出ている頂点}{108 §13.9}
+\indexrow{graph}{matching polynomial}{辺の選び方に重みを付ける}{108 D13.16}
+\indexrow{perfect}{middle cohomology}{偶数軸の中央の次数}{268 §35.6}
+\indexrow{isolated}{multiplicity}{指定した零点の重複度}{104 C13.11}
+\indexrow{oscillate}{null seam}{エネルギーが消える条件}{105 E13.12}
+\indexrow{perfect}{perfect matching}{全頂点を一度ずつ使う}{268 C35.7}
+\indexrow{sampling}{sequence of lengths}{未知の零点を読む長さの列}{105 §13.8}
+\indexrow{leaf}{star}{全ての辺が一つの頂点を通る}{108 §13.9}
+\indexrow{oscillate}{translating a profile}{条件を重み付きで平行移動}{105 E13.12}
+\indexrow{sampling}{Weyl}{多項式の一様分布を使う}{106 C13.13}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace OpenAI, \orig{\textit{Synthetic arithmetic cohomology I. Construction and Riemann–Roch}}（OpenAI 2026年12月25日版）。
+
+\paragraph{二つの正規化}
+原典 pp.4–5 で曲線の積と式(1.1)を比較し、p.9 の式(2.1)へ進む。群での積分は平均である。p.95 の式(13.1)では一般の長さに対応する $\lambda$ が付く。p.419 で各軸の幅を一に取ると $\lambda=1$ になることを確かめる。
+\paragraph{二つの主定理}
+pp.10–12 の定理2.8と2.9を並べる。片方はコホモロジー、もう一方は同じ系で動く切断とその比較に関する定理である。p.413 の図と pp.418–419 で、系35.5を適用する対象を確認する。
+\paragraph{テンソルとの接点}
+p.113 の第III部冒頭から定理14.6、命題14.9へ進み、\Gref{[47] 付録B.1} と \Href{[44] 第3.4節} の参照が並ぶ p.367 を読む。pp.391–392 で通常の次元公式だけでも追える二ビットの例を先に計算すると、情報の不等式の両辺を見分けやすい。
+\paragraph{零点の使い方}
+\artref{[Ar] 定理1.1と系6.5} はそれぞれ零点の位置と正の補間に関する入力である。原典 pp.102–103 では補正を決定し、pp.104–106 では逆に長さから零点を読む。最後の指標平均が成立する理由を、二元群から確かめるとよい。
+\notice{読後の問い}{三角形の行列式に二つの巡回項が加わることと、三軸のオイラー標数の値を求めることの間に何が残っているか。四軸の道で、真ん中の条件を動かしても幅零を保つには何を調整する必要があるか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
