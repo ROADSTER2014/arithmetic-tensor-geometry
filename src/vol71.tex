@@ -1,0 +1,1059 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第71巻　算術テンソル幾何と三階テンソルの漸近制限　v01},pdfsubject={二種類の誤差を取り除ける場合},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第71巻\quad 算術テンソル幾何と三階テンソルの漸近制限}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.06053v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\mrel}{\preceq_{\mathrm M}}
+\newcommand{\asrel}{\lesssim}
+\newcommand{\diagten}[1]{\mathsf D_{#1}}
+\newcommand{\Db}{\mathsf D}
+\newcommand{\Wb}{\mathsf W}
+\newcommand{\tb}[1]{^{\otimes #1}}
+\newcommand{\powr}[2]{#1^{\otimes #2}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sL}{\mathcal L}
+\newcommand{\type}[1]{[#1]}
+\newcommand{\coord}[1]{e_{#1}}
+\newcommand{\fl}[2]{\operatorname{Flat}_{#1}(#2)}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\suppT}{\mathcal S}
+\newcommand{\cbar}{\overline{\Q}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\ot}{\otimes}
+\newcommand{\sig}{\sigma}
+\newcommand{\maxt}[1]{\left\|#1\right\|_\infty}
+\newcommand{\nul}{\operatorname{ker}}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\room}{\mathrm{Room}}
+\newcommand{\Prb}{\mathbf P}
+\newcommand{\rvec}{\mathbf r}
+\newcommand{\vbl}{\mathbf1}
+\newcommand{\itkref}[1]{\href{https://arxiv.org/pdf/2612.39031v1\#page=25}{#1}}
+\newcommand{\itkold}[1]{\href{https://hexagonmath.org/pdf/2612.04265v2\#page=18}{#1}}
+\newcommand{\metaref}[1]{\href{https://hexagonmath.org/abs/2612.06053v1}{#1}}
+\newcommand{\cgzref}[1]{\href{https://arxiv.org/pdf/2212.01668v2\#page=6}{#1}}
+\newcommand{\cvzref}[1]{\href{https://arxiv.org/pdf/1709.07851v3\#page=31}{#1}}
+\newcommand{\sourceref}[1]{\href{https://github.com/skippyssk/ResearchPapers/blob/c5e988f66ff0f00b9b792a4b7267361ff5711580/restrictions/II/Rank-tests-Lean.zip}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,71};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第71巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){三階テンソルの漸近制限};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){二種類の誤差を取り除ける場合};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \y in {-36,0,36}{\draw[white,opacity=.4](-56,\y)--(56,\y);}
+\foreach \a/\b/\c in {-45/0/45,-45/45/0,0/-45/45,0/45/-45,45/-45/0,45/0/-45}{
+\draw[white,opacity=.16,line width=.95pt] (\a,-36)--(\b,0)--(\c,36);}
+\draw[sea,line width=2pt](-45,-36)--(0,0)--(45,36);
+\draw[sun,line width=2pt](0,-36)--(45,0)--(-45,36);
+\foreach \x/\y/\col in {-45/-36/sea,0/0/sea,45/36/sea,0/-36/sun,45/0/sun,-45/36/sun,45/-36/white,-45/0/white,0/36/white}{
+\fill[ink](\x,\y)circle(4.1mm);
+\draw[\col,line width=1.2pt](\x,\y)circle(3.2mm);
+\fill[\col](\x,\y)circle(1.25mm);}
+\foreach \x/\u in {-45/100,0/010,45/001}{\node[white]at(\x,-45){$\u$};}
+\foreach \y/\v in {-36/1,0/2,36/3}{\node[white]at(-64,\y){$\v$};}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \diagten m\mrel Y\quad\Longrightarrow\quad\diagten m\lesssim Y\qquad(\text{tight support})$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 長さ六の二進の語に一が三つあれば、並べ替えは二十通りある。三つの語で合計六つの一を分け合うとき、どの語にも二十通りの並べ替えを残せるだろうか。
+
+三階テンソルの台にある一つの成分を選ぶと、三つの添字は一度に決まる。一つの脚だけで得られる最大値を三つ並べても、同じ成分で実現できるとは限らない。
+
+本巻では、二種類の誤差を許した変換から、誤差をまったく含まない変換を作れる場合を調べる。対角テンソルを作るとき、この同時性が決め手になる。もう一つは、三つの行列化の階数が小さい場合である。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace David Gehring, \orig{\textit{Two cases of Eto's Question 4.7 — Modular comparison and exact asymptotic restriction of rational three-tensors}}（Hexagon 2612.06053v1）。p.1 の定理1・2を中心に、pp.3–6 の補題3–5と二つの証明を読む。\metaref{公開時の申告} によると原典は主に AI が生成し、人が確認したのは一部である。p.7 には執筆分担と形式化についての記述がある。
+\section*{前提と範囲}
+\bookref{1}{第1巻}・\bookref{2}{第2巻} の局所写像と \bookref{70}{第70巻} の二誤差の比較を使う。必要な定義は第1章で置き直す。後半では合同式、初等確率と行列の固有値を使う。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{各段の点は一の位置だけが異なる三つの語。色の付いた二つの折れ線が選んだ三つ組である。第7章で実際に選び出す。}
+\chapterfree{二つの定理を結ぶ対角テンソル}\label{map}
+\noindent 第2章の数え上げを二度使う。第3章から第6章へ直接進めば、対角テンソルについての証明を先に読める。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　三つの語}\\各脚での最大と、三つの脚で同時に実現できる大きさを比べる};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　比較の定義}\\コピー数と高さを定め、近似を二段重ねる};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　符号付きの行}\\行列化の階数を\\誤差から守る};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　型の同時性}\\小さな型の列を消し\\対角成分を残す};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　二つの標準形}\\補間と数体からの降下を使い、二次の行列式を調べる};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　小さい階数}\\供給側に大きな\\次元がある場合も含む};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　台から辺を選ぶ}\\三項等差数列を避け\\余分な辺を消す};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　具体例と射程}\\有限の選択を全数調査し、第二の定理で初めて扱える例へ進む};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第4章で二つの標準形を見比べ、階数が同じでも片方向しか変換できない理由を第3章に戻って確かめよう。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　三つの語で一を分ける}\label{zero}
+\Cl{原典 p.3 の補題3の直後と p.4 の補題4。長さ六の例で、同じ三つ組を使うという条件の強さを確かめる。}
+\section{文字の個数と並べ替え}\label{word}
+$u=100100$ を並べ替えると何通りの語になるか。一を置く二か所を決めればよいから $\binom62=15$ 通りである。文字ごとに個数を数えたものを語の型と呼び、同じ型の語の集合を $\type u$ と書く。一般に、長さ $n$ の語で文字 $a$ が $n_a$ 回現れれば
+\[\abs{\type u}=\frac{n!}{\prod_a n_a!}.\]
+同じ文字を入れ替えるだけの順列を分母で除いた。これからは、一つの列に三つの文字を縦に置く。許す列は $100,010,001$ の三種類、つまり一がちょうど一つの列である。
+\begin{panel}
+\begin{tikzpicture}[x=.92cm,y=.76cm,font=\small]
+\foreach \i/\k in {1/1,2/2,3/3,4/1,5/2,6/3}{
+\foreach \j in {1,2,3}{
+\draw[slate!40](\i-.45,-\j-.45)rectangle(\i+.45,-\j+.45);
+\ifnum\j=\k
+\fill[tealbook!20](\i-.44,-\j-.44)rectangle(\i+.44,-\j+.44);
+\node[tealbook]at(\i,-\j){$1$};
+\else\node[slate]at(\i,-\j){$0$};\fi}}
+\foreach \j in {1,2,3}{
+\node at(-.35,-\j){$u_{\j}$};
+\node at(8.8,-\j){$\binom62=15$};}
+\node at(3.5,0){各列に一が一つ};
+\node at(8.8,0){並べ替え};
+\end{tikzpicture}
+\captionof{figure}{三つの語を横に読む。三行とも一が二つで、同じ大きさの型を持っている。}
+\end{panel}
+\section{最小の型をできるだけ大きくする}\label{joint}
+一行だけなら一を三つ置き、並べ替えを二十通りにできる。他の二行でもそれぞれ同じ最大値を取れる。しかし三行同時に行うと一が九つ必要になる。実際、一の個数を $k_1,k_2,k_3$ とすると
+\[k_1+k_2+k_3=6,\qquad\min_i k_i\le2.\]
+したがって少なくとも一行の並べ替えは十五通り以下である。図で三行とも十五通りにできたので、最小値の最大は十五である。
+\begin{panel}
+\begin{tikzpicture}[x=1.48cm,y=.11cm,font=\small]
+\draw[ax](-.7,0)--(6.7,0)node[right]{$k$};
+\foreach \x/\a in {0/1,1/6,2/15,3/20,4/15,5/6,6/1}{
+\ifnum\x<3\def\col{tealbook}\else\def\col{slate!62}\fi
+\fill[\col]({\x-.2},0)rectangle({\x+.2},\a);
+\node[above]at(\x,\a){$\a$};
+\node[below]at(\x,0){$\x$};}
+\draw[dashed,coral](-.4,15)--(6.45,15);
+\end{tikzpicture}
+\captionof{figure}{一が $k$ 個の語の並べ替え数。一つの行は必ず左の三本のどれかに入る。}
+\end{panel}
+\section{台を使った読み替え}\label{support}
+三階テンソルとは三つの添字を与えると数が決まる配列である。値が零でない添字の組全体を台と呼ぶ。添字が $0,1$ のとき、位置 $(i,j,k)$ にだけ一があるテンソルを $e_{ijk}$ と書く。上で許した三つの列は
+\[\Wb=e_{100}+e_{010}+e_{001}\]
+の台である。長さ六なら六個の成分の積が零でないという条件を調べたことになる。原典は、対角テンソルを近似できるなら、台の中で三行の型が同時に十分大きい三つ組を見つけられると主張する。
+\exercises
+\begin{exercise}
+$k_1=3,\ k_2=2,\ k_3=1$ のとき、三つの型の大きさの最小値はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$20,15,6$ の最小は六である。
+\end{proof}
+\begin{exercise}
+図の三行を同時に並べ替えて異なる三つ組は何通りできるか。
+\end{exercise}
+\begin{proof}[解答]
+列の各種類が二回ずつなので $6!/(2!)^3=90$ 通り。行ごとの並べ替えを独立に選んだ $15^3$ 通りの一部である。
+\end{proof}
+\begin{exercise}
+長さ七では並べ替え数の最小値を最大にするといくつか。
+\end{exercise}
+\begin{proof}[解答]
+少なくとも一行で一は二個以下なので高々 $\binom72=21$。個数を $3,2,2$ として実現できる。
+\end{proof}
+\chapter{二つの比較と二つの定理}\label{c1}
+\Cl{原典 pp.1–2 の定理1・2と式(1)・(2)。目標を $X$、供給を $Y$ として、右から左へ写像を施す。}
+\section{語に作用する局所行列}\label{product}
+脚 $i=1,2,3$ に有限非空集合 $I_i,J_i$ を用意する。$X$ は $I_1\times I_2\times I_3$ 上、$Y$ は $J_1\times J_2\times J_3$ 上の有理数値関数とする。$X^n$ は $X\tb n$ の略記で、添字が長さ $n$ の語になる。
+\[X^n(u_1,u_2,u_3)=\prod_{a=1}^n X(u_{1a},u_{2a},u_{3a}).\]
+各脚の行列 $A_i$ は行を $I_i^n$、列を $J_i^n$ で番号付けする。行列の組 $A$ による像は
+\[(AY^n)(u_1,u_2,u_3)=\sum_{v_1,v_2,v_3}Y^n(v_1,v_2,v_3)\prod_{i=1}^3 A_i(u_i,v_i)\]
+である。$A_i$ は自分の脚にある語全体を読める。文字ごとに独立に作用する必要はない。一つの像を作るときには、各脚で違う行列を使える。
+\begin{example}[長さ二の一行]
+$J_i=\{0,1\}$、列順を $00,01,10,11$ とする。行 $(1,0,0,1)$ は二つの文字が等しい語だけを選ぶ。これを二つの行ベクトルのテンソル積に書くことはできない。二行二列に戻すと階数二だからである。
+\end{example}
+\section{等号と近似の量化}\label{exact}
+\begin{definition}[厳密な漸近制限]
+任意の $\eps>0$ と十分大きなすべての $n$ に対して、有理行列の組 $A^{(j)}$ があり
+\[X^n=\sum_{j=1}^k A^{(j)}Y^n,\qquad 0\le k\le\ee^{\eps n}\]
+なら $X\asrel Y$ と書く。成分の大きさに上限は置かない。$n=1,\ k=1$ で実現できることを一コピーの制限と呼び、$X\le Y$ と書く。
+\end{definition}
+\begin{definition}[二誤差の比較]
+任意の $\eps>0$ と正整数 $c$ に対し、正整数 $H,N$ を選び、すべての $n\ge N$ で
+\[X^n=\sum_{j=1}^k A^{(j)}Y^n+2^{cn}Z+L,\quad k\le2^{\eps n},\quad\maxt L\le2^{-cn}\]
+となる表示があれば $X\mrel Y$ と書く。$Z$ は整数テンソル、$\maxt L$ は全成分の絶対値の最大である。各行列成分は $2^{-Hn}\Z$ に属し、絶対値が $2^{Hn}$ 以下とする。
+\end{definition}
+\begin{center}\small\begin{tabular}{lcc}\toprule &厳密な漸近制限&二誤差の比較\\\midrule 局所行列&有理数&二進有理数、高さ $Hn$ 以下\\項数&$\ee^{\eps n}$ 以下&$2^{\eps n}$ 以下\\残差&零&$2^{cn}Z+L$\\開始点&$\eps$ に依存可&$\eps,c$ に依存可\\\bottomrule\end{tabular}\end{center}
+両方とも項数を任意の正の指数率で抑えるので、項数の上限の底は取り直せる。$c$ を増やすと $H$ や $N$ が増えてよい。$n$ を固定して $c$ を無限大に送ることはできない。また $Z$ の大きさを直接抑える仮定はない。
+\paragraph{既知の向き}
+$X\asrel Y$ なら $X\mrel Y$ である。一つの長さで厳密な式を固定し、任意の長さをその繰り返しと余りに分ければ、行列成分の大きさを指数関数で抑えられる。二進で丸めた差を実誤差に入れる。\bookref{70}{第70巻} 第1章の証明を参照されたい。
+\section{二段の変換を合成する}\label{compose}
+$X\mrel U,\ U\mrel Y$ から $X\mrel Y$ を導く。供給からの変換を内側、目標への変換を外側と呼ぶ。行列を選ぶ順序は変換の順序と逆になる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.9cm,font=\small]
+\node[blk](a)at(0,0){$Y^n$};
+\node[alt](b)at(5,0){$U^n$};
+\node[blk](c)at(10,0){$X^n$};
+\draw[go](a)--node[above]{内側　精度 $c'$}(b);
+\draw[go](b)--node[above]{外側　精度 $c+1$}(c);
+\draw[go,coral](8,-.73)to[bend left=18]node[below]{$H,F$ を見て $c'$ を決める}(2,-.73);
+\end{tikzpicture}
+\captionof{figure}{両側の項数にはそれぞれ $\eps/2$ を使う。入れ子の和を展開すると二つの項数が掛かる。}
+\end{panel}
+\begin{proof}[推移性の証明]
+外側を先に精度 $c+1$ で取る。行列の高さを $Hn$ とする。中間の一文字の三脚の組の総数を $D$ とすれば、外側の線形作用の各行の絶対値和は
+\[2^{\eps n/2}D^n 2^{3Hn}\le 2^{Fn}\]
+となる固定の $F$ を選べる。内側には $c'>c+1+F+3H$ の整数精度を使う。内側の整除誤差に外側の三成分を掛けても $2^{(c'-3H)n}$ で割り切れる。内側の実誤差は外側の作用後に最大 $2^{(F-c')n}$ となり、外側の実誤差を加えても $2^{-cn}$ 以下である。
+
+脚ごとの行列を合成すると、分母の指数は高々両者の和、成分の絶対値にはさらに中間の語数を掛ければよい。従って高さは依然として $O(n)$ になる。
+\end{proof}
+厳密な漸近制限の推移性は、項数に $\eps/2$ ずつ使って行列を合成すれば従う。以後、これらを混ぜた連鎖では厳密な比較から二誤差の比較への向きを使う。
+\section{どんな組なら誤差を外せるか}\label{cases}
+一つの脚 $i$ を行に、残る二脚の組を列にして作る行列を $\fl iX$、その階数を $r_i(X)$ とする。$\diagten m=\sum_{a=1}^m e_a\ot e_a\ot e_a$ は大きさ $m$ の対角テンソルである。$m=2$ では添字を $0,1$ に替え $\Db$ と略す。
+\begin{theorem}[小さい行列化、原典の定理1]
+$\max_i r_i(X)\le2$ または $\max_i r_i(Y)\le2$ なら、$X\mrel Y\iff X\asrel Y$。
+\end{theorem}
+\begin{theorem}[対角の目標、原典の定理2]
+各 $J_i$ に整数値の単射 $a_i$ があり、$Y$ の台の上で $a_1(x)+a_2(y)+a_3(z)$ が一定とする。このとき、任意の正整数 $m$ について $\diagten m\mrel Y\iff\diagten m\asrel Y$。
+\end{theorem}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){片側の行列化階数\\全脚で二以下};
+\node[alt,text width=31mm](b)at(4.6,0){二つの比較が\\同じ答えを与える};
+\node[blk,text width=31mm](c)at(9.2,0){対角の目標と\\整数のラベル};
+\draw[go](a)--(b);\draw[go](c)--(b);
+\end{tikzpicture}
+\captionof{figure}{二つの定理はそれぞれ別の十分条件を与える。右ではラベルが各脚で単射であることが要る。}
+\end{panel}
+第一の定理では片側の三つの階数を確かめればよい。第二の定理では台の形を使い、非零の成分の値には制約がない。第7章で、両側の階数がすべて三以上の例を扱う。
+\clearpage
+\exercises
+\begin{exercise}
+$\Db^n$ が $\diagten{2^n}$ と同じであることを添字で説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+三つの二進の語が各位置で等しい場合だけ積が一になる。共通の語は $2^n$ 通りである。
+\end{proof}
+\begin{exercise}
+中間の行列の分母がそれぞれ $2^{Hn},2^{Kn}$ を割るとき、積の成分の分母は何を割るか。
+\end{exercise}
+\begin{proof}[解答]
+$2^{(H+K)n}$ を割る。行列積の和の各項に同じ分母が使える。
+\end{proof}
+\begin{exercise}
+三つの階数が目標で $(2,3,2)$、供給で $(3,2,2)$ なら定理1の仮定を満たすか。
+\end{exercise}
+\begin{proof}[解答]
+満たさない。脚ごとにどちらかが二以下であることでは足りない。実は第2章の単調性でこの向きの比較は成立しない。
+\end{proof}
+\begin{exercise}
+$\Wb$ の台で定理2のラベルを与えよ。
+\end{exercise}
+\begin{proof}[解答]
+各脚で $a_i(0)=0,\ a_i(1)=1$ とする。和は常に一である。
+\end{proof}
+\chapter{符号付きの行で近似項を消す}\label{c2}
+\Cl{原典 p.3 の立方体の数え上げと p.5 の補題5。列の本数が少ないとき、成分の小さな行ベクトルで列をまとめて消せる。}
+\section{核に非零の行があるだけでは足りない}\label{cube}
+$d$ 行 $l$ 列の整数行列 $C$ で $l<d$ なら、$b\trp C=0$ を満たす零でない有理ベクトルがある。分母を払えば整数ベクトルになる。しかし成分が巨大なら、小さい実誤差も巨大に拡大しかねない。そこで最初から各成分を $0,\pm1$ に限って探す。
+\begin{example}[同じ値を持つ二点]
+$C$ が一列 $(1,2,3,4)\trp$ なら、$b=(1,0,0,1)\trp,\ b'=(0,1,1,0)\trp$ はどちらも内積が五である。差を取ると $(1,-1,-1,1)$ が $C$ を消す。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.81cm,font=\small]
+\node[blk](a)at(0,1){$1001$};
+\node[blk](b)at(0,-1){$0110$};
+\node[alt](c)at(4.4,0){$5$};
+\node[blk](d)at(9.2,0){$(1,-1,-1,1)C=0$};
+\draw[go](a)--node[above,sloped]{$1+4$}(c);
+\draw[go](b)--node[below,sloped]{$2+3$}(c);
+\draw[go](c)--node[above]{差を取る}(d);
+\end{tikzpicture}
+\captionof{figure}{立方体の頂点を行列で移し、像が等しくなる二点を探す。右の行は絶対値一以下の整数からなる。}
+\end{panel}
+\section{同じ値を取る頂点が張る空間}\label{fiber}
+\begin{lemma}[有限の数え上げ]
+$\maxt C\le M$ とする。$\{0,1\}^d$ の中で $b\trp C$ が一定になる集合 $F$ を
+\[\abs F\ge\frac{2^d}{(2dM+1)^l}\]
+となるように取れる。$b_0\in F$ を固定し、$b-b_0$ 全体が張る有理ベクトル空間を $U$ とすると
+\[U\subseteq\ker C\trp,\qquad \codim U\le l\log_2(2dM+1).\]
+\end{lemma}
+\begin{proof}
+像の各成分は $-dM$ 以上 $dM$ 以下の整数だから、像の総数で割れば第一の不等式を得る。差はすべて $C$ の左核に入る。$U$ の次元が $a$ なら、その基底を列に並べ、非零の $a$ 次小行列式を与える $a$ 行を選ぶ。この座標への射影は $U$ で単射であり、平行移動した $b_0+U$ でも単射である。$F$ の各点は選んだ座標に零か一しか持たないので $\abs F\le2^a$ となる。
+\end{proof}
+\paragraph{どの程度の列を消せるか}
+$d=d_n$ が指数関数以下で、$M=M_n$ も指数関数以下とする。このとき $\log_2(2dM+1)=O(n)$ だから、$nl=o(d)$ なら $\codim U=o(d)$。ここで $a_n=o(d_n)$ は $a_n/d_n\to0$ の意味である。行の符号を保つには、空間全体を使わず、最後に差の集合まで戻る必要がある。
+\begin{example}[六次元の実験]
+$C$ を六成分がすべて一の列とする。像が三の集合には $\binom63=20$ 個の頂点がある。$b_0=000111$ として差を二十本作ると階数五である。一と零を一組交換した差を取れば、異なる座標の標準基底の差が張る和零の超平面を得る。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.073cm,font=\small]
+\draw[ax](-.6,0)--(9.9,0)node[right]{和};
+\foreach \k/\num in {0/1,1/6,2/15,3/20,4/15,5/6,6/1}{
+\pgfmathsetmacro{\x}{\k*1.45}
+\ifnum\k=3\def\col{coral}\else\def\col{tealbook}\fi
+\foreach \j in {1,...,\num}{\fill[\col]({\x-.24},{1.45*\j})rectangle({\x+.24},{1.45*\j+1.1});}
+\node[below]at(\x,0){$\k$};\node[above]at(\x,{1.45*\num+1.1}){$\num$};}
+\end{tikzpicture}
+\captionof{figure}{64個の頂点を七つの値に分けた。中央に集まる二十点が、次章の三重積の例にも現れる。}
+\end{panel}
+\end{example}
+\section{行列化の階数は増えない}\label{flatten}
+\begin{prop}[原典の補題5]
+$X\mrel Y$ なら各脚で $r_i(X)\le r_i(Y)$ が成り立つ。
+\end{prop}
+\begin{proof}
+脚を一つ決め $r=r_i(X)>s=r_i(Y)$ と仮定する。$X$ の行列化から正則な $r$ 次小行列 $P$ を選ぶ。$n$ 乗した行列化の対応する小行列は、行と列を並べ直せば $P\tb n$ で、次数は $d=r^n$ である。
+
+近似式の和の対応部分を $A$ とする。各項では行列化した $Y^n$ に左と右から行列を掛けるだけなので、その階数は高々 $s^n$。従って
+\[\rank A\le2^{\eps n}s^n.\]
+$2^\eps s<r$ となる $\eps$ を先に選ぶ。$X$ の分母を払う正整数を $a$ とし、$2^c>2r\max(1,a,\maxt{aX})$ で比較を使う。$H$ はここで決まる。
+
+$Y$ の分母を払う正整数を $b$ とすると、$A$ の分母は $2^{3Hn}b^n$ で払える。最大絶対値は、コピー数に $\big(\prod_i\abs{J_i}\big)^n2^{3Hn}\maxt Y^n$ を掛ければ抑えられる。従って分母を払った行列の成分も指数関数以下である。列空間の基底をその列から選んで $C$ とする。列数 $l$ は $nl=o(d)$ を満たす。前節より、十分大きな $n$ で $A$ を消す非零の符号付き行 $w\trp$ がある。$s=0$ なら $A$ が零なので任意の標準基底を使えばよい。
+\paragraph{正則な小行列で矛盾を得る}
+行 $w\trp(aP)\tb n$ は非零の整数行で、各成分の絶対値は高々 $d\maxt{aX}^n<2^{cn}$ となる。ところが二誤差の表示から、この行は各成分で $2^{cn}$ の整数倍に
+\[da^n2^{-cn}=(ra/2^c)^n<1\]
+の距離まで近い。整数と整数の距離が一未満なら等しい。これでは行が零になってしまい、正則性に矛盾する。
+\end{proof}
+\notice{高さを使った箇所}{大きな整除誤差の値は一度も評価していない。高さの条件は、近似項の列から小さな符号付き行を見つけるために使った。単に階数が小さいだけではこの選び方を保証できない。}
+\exercises
+\begin{exercise}
+平面 $x_1+x_2+x_3=1$ は三次元立方体の頂点をいくつ含むか。上の次元の上限と比べよ。
+\end{exercise}
+\begin{proof}[解答]
+座標の一つだけが一なので三個。平面は二次元なので一般の上限は四個である。
+\end{proof}
+\begin{exercise}
+$d=100,\ M=1,\ l=2$ なら、補題が保証する $U$ の次元はいくつ以上か。
+\end{exercise}
+\begin{proof}[解答]
+$100-2\log_2 201$ は84より大きく85より小さい。整数なので少なくとも85である。
+\end{proof}
+\begin{exercise}
+$r=3,s=2$ で使える $\eps$ を一つ挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$\eps=1/2$ でよい。$2\sqrt2<3$ だからである。
+\end{proof}
+\begin{exercise}
+分母を払う倍率 $a^n$ を掛けたあとも整除誤差を扱える理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$a$ と $w$ の成分は整数である。$2^{cn}$ の倍数を整数倍して足しても同じ法で零である。
+\end{proof}
+\chapter{三つの型の大きさを同時に保証する}\label{c3}
+\Cl{原典 p.3 の補題3と式(3)。ここでは供給 $Y$ の台に関する仮定を一切置かない。}
+\section{どの三つ組が残らなければならないか}\label{simultaneous}
+\begin{definition}[同じ三つ組での条件]
+正整数 $m$ と供給 $Y$ について、次の条件を $\room(m,Y)$ と略す。任意の $\delta>0$ と十分大きなすべての $n$ に対して
+\[Y^n(u_1,u_2,u_3)\ne0,\qquad \abs{\type{u_i}}\ge m^n\ee^{-\delta n}\quad(i=1,2,3)\]
+を同時に満たす三つ組が存在する。
+\end{definition}
+ここで「十分大きい」は $\delta$ ごとに決める。例えば型の大きさが $m^n/n^{10}$ 以上あれば、固定した $\delta>0$ に対し、やがて要求を満たす。逆に $\lambda<m$ に対して常にどれかが $\lambda^n$ 以下なら、$\delta<\log(m/\lambda)$ として条件が破れる。
+\begin{theorem}[型の同時性、原典の補題3]
+$\diagten m\mrel Y$ なら $\room(m,Y)$ が成り立つ。
+\end{theorem}
+\paragraph{証明の方針}
+$d=m^n$ と置く。目標 $\diagten d$ には成分が一の対角位置が $d$ か所ある。各脚の行列から、小さな型に対応する列をすべて消す。対角の値まで消えたら何の情報も得られない。そこで三脚で一組の符号付き行を選び、対角の値を非零にすることが核心となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.83cm,font=\small]
+\foreach \i in {0,1,2}{
+\pgfmathsetmacro{\x}{4.3*\i}
+\foreach \j in {0,...,5}{
+\pgfmathtruncatemacro{\k}{mod(\j+\i,3)}
+\ifnum\k=0\def\col{coral}\else\def\col{tealbook!30}\fi
+\filldraw[fill=\col,draw=white]({\x+.45*\j},0)rectangle({\x+.45*\j+.45},1.92);}
+\node at({\x+1.35},2.42){$A_{\the\numexpr\i+1\relax}^{(j)}$};
+\node at({\x+1.35},-.52){$w_{\the\numexpr\i+1\relax}\trp$};}
+\end{tikzpicture}
+\captionof{figure}{橙の列が小さな型に対応する。脚ごとに一つの行を選び、全コピーで同じ行を使う。}
+\end{panel}
+\section{小さい型が占める列数}\label{smalltype}
+$\eps\log 2<\delta/2,\ 2^c>2m^3$ として二誤差の比較で $H,N$ を取る。脚 $i$ で型の大きさが $d\ee^{-\delta n}$ 未満の語を除外対象とし、全体を $\bad_i$ と書く。各文字の個数は零から $n$ なので、型の個数は $(n+1)^{\abs{J_i}}$ 以下であり、
+\[\abs{\bad_i}\le(n+1)^{\abs{J_i}}d\ee^{-\delta n}.\]
+同じ型は丸ごと除外される。$k$ 組の行列 $A_i^{(j)}$ から除外対象の列をすべて取り出し、横に並べる。この $d$ 行の行列に $2^{Hn}$ を掛けて整数行列 $C_i$ を得る。列数 $l_i$ と最大成分には
+\[l_i\le(n+1)^{\abs{J_i}}d\ee^{-\delta n/2},\qquad\maxt{C_i}\le2^{2Hn}\]
+が成り立つ。従って $nl_i=o(d)$ である。前章の補題により、$C_i$ を消す符号付き行の集合を取り、それらの張る空間 $U_i\subseteq\Q^d$ が $\codim U_i=o(d)$ を満たすようにできる。
+\section{三つの部分空間で対角を消せない理由}\label{diagonal}
+\begin{lemma}[対角の三重線形形式]
+$U_1,U_2,U_3\subseteq\Q^d$ の余次元の和が $d$ より小さいなら、
+\[\Phi(w_1,w_2,w_3)=\sum_{a=1}^d w_1(a)w_2(a)w_3(a)\]
+はその直積の上で恒等的に零にはならない。
+\end{lemma}
+\begin{proof}
+$r=\dim U_1$ とし、$U_1$ で $r$ 個の座標への射影が同型になるように選ぶ。そのすべてが一となる $v\in U_1$ がある。$\Phi(v,\cdot,\cdot)$ を表す対角行列は階数 $r$ 以上である。第二の変数を $U_2$ に限るときに失う階数は高々 $\codim U_2$。第三の変数についても同様である。これは各部分空間の基底を全体の基底に延ばし、行や列を余次元の本数だけ除くと分かる。残る階数は
+\[r-\codim U_2-\codim U_3=d-\sum_i\codim U_i>0\]
+以上である。従って値が非零になる三つ組が存在する。
+\end{proof}
+証明中の $v$ には大きい座標があるかもしれない。それでも、もとの符号付き行の組すべてで値が零ならば、三重線形性でその張る空間全体で零になる。対偶から、値が非零になる三本をもとの集合から選べる。
+\begin{example}[前章の二十点を使う]
+三脚ともに $000111$ からの差を使う。例えば $w_1=e_1-e_4,\ w_2=e_1-e_5,\ w_3=e_1-e_6$ を取れば、第一座標だけで三つの成分がすべて非零になり、$\Phi=1$ である。零ベクトルも含め、各脚で二十通りの差を動かすと次の分布になる。
+\begin{center}\small\begin{tabular}{crrrrr}\toprule $\Phi$&$-2$&$-1$&$0$&$1$&$2$\\\midrule 三つ組の個数&18&1368&5228&1368&18\\\bottomrule\end{tabular}\end{center}
+合計は $20^3$。非零の個数が多いことまでは補題に必要ない。
+\end{example}
+\section{一つでも小さい語があれば積は消える}\label{kill}
+\begin{proof}[証明の結び]
+条件を満たす組がないとする。 $Y^n(v_1,v_2,v_3)\ne0$ のたびに、どれか一つの $v_i$ は $\bad_i$ に入る。上で選んだ三本の行で近似の等式を縮約する。各 $j$ での近似項は
+\[\sum_{v_1,v_2,v_3}Y^n(v_1,v_2,v_3)\prod_i (w_i\trp A_i^{(j)})(v_i)=0.\]
+どの因子が零になるかは、三つ組によって違ってよい。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){目標は整数\\$1\le\abs\Phi\le d$};\node[alt,text width=31mm](b)at(4.6,0){近似項は零\\整除は維持};\node[blk,text width=31mm](c)at(9.2,0){実誤差の総和\\$d^3 2^{-cn}<1$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{三本の行で縮約したあと、一つの整数が二つの相いれない条件を受ける。}
+\end{panel}
+目標は非零整数 $\Phi$ になり、絶対値は高々 $d$。整除誤差は $2^{cn}$ の整数倍になる。実誤差は高々 $d^3$ 個の成分を符号付きで加えたものだから、絶対値が $d^3 2^{-cn}<1$。よって $\Phi$ は $2^{cn}$ で割り切れる。$d<2^{cn}$ に反する。
+\end{proof}
+\exercises
+\begin{exercise}
+型の数の評価 $(n+1)^{\abs{J_i}}$ が一般に大き過ぎる理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+文字の個数の和は $n$。最後の文字の個数は他から決まるので、指数を一減らせる。
+\end{proof}
+\begin{exercise}
+$d=5$ で三つの余次元が $(2,1,1)$ なら、補題の対角行列の制限の階数は少なくともいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$5-(2+1+1)=1$ である。
+\end{proof}
+\begin{exercise}
+余次元の和が $d$ ちょうどで結論が破れる例を作れ。
+\end{exercise}
+\begin{proof}[解答]
+$d=3$ とし $U_i$ を第 $i$ 座標が零の平面とする。どの座標でも一因子が零になる。
+\end{proof}
+\begin{exercise}
+誤差を縮約したとき $d$ 倍で済むとは限らないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+対角以外の $L$ にも成分がある。全三つ組を通じて $d^3$ 成分が寄与し得る。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{行列式が見分ける二つの形}\label{c4}
+\Cl{原典 p.4 の補題4、係数体に関する議論と例、p.5 の分類。二次の行列式の二根を用いた分類の計算を補う。}
+\section{階数が同じでも制限の向きは違う}\label{pencil}
+$\Db=e_{000}+e_{111}$ と $\Wb=e_{100}+e_{010}+e_{001}$ を比較する。どちらも第一脚を固定して得る二枚の切片行列が独立であり、脚の入れ替えに関して対称だから、三つの行列化の階数はすべて二である。しかし二枚の一次結合とその行列式は次のようになる。
+\[\Db:\ \vct{x&0\\0&y},\quad xy\qquad\qquad\Wb:\ \vct{y&x\\x&0},\quad -x^2.\]
+二枚が張る空間を行列束として見る。$\Db$ では階数一の方向が二本ある。$\Wb$ では一本しかない。一コピーで $\Db$ を $\Wb$ に移す三枚の行列があれば、出力の各行列化が階数二なので三枚とも正則である。すると階数一の方向の本数を保つので、これは起こらない。
+\begin{panel}
+\begin{tikzpicture}[x=.88cm,y=.67cm,font=\small]
+\foreach \x/\m in {0/xy,7/{-x^2}}{
+\draw[ax]({\x-2.05},0)--({\x+2.18},0)node[below]{$x$};
+\draw[ax](\x,-1.48)--(\x,1.72)node[right]{$y$};
+\node at(\x,-2.04){$\m$};}
+\draw[line width=2pt,tealbook](-1.87,0)--(1.87,0)(0,-1.3)--(0,1.42);
+\draw[line width=3.7pt,coral](7,-1.33)--(7,1.44);
+\foreach \x in {0,7}{\fill[white](\x,0)circle(1.9pt);\draw[slate](\x,0)circle(1.9pt);}
+\end{tikzpicture}
+\captionof{figure}{行列式が零になる方向。原点は零行列なので除く。右の縦の直線は重複度二である。}
+\end{panel}
+\section{多項式から一つの係数を抜く}\label{interpolation}
+\begin{lemma}[原典の補題4]
+$\Wb\asrel\Db$ だが $\Db\mrel\Wb$ は成立しない。
+\end{lemma}
+\begin{proof}
+$P(z)=(e_0+ze_1)\tb3-e_0\tb3$ とする。各有理数 $z$ について第一の脚の二列を $e_0+ze_1,-e_0$、残る二脚では $e_0+ze_1,e_0$ とすれば $P(z)$ は $\Db$ の像である。$P$ の定数項は零、一次の係数は $\Wb$ であるから
+\[[z^n]P(z)\tb n=\Wb^n.\]
+次数は高々 $3n$。$3n+1$ 個の異なる有理点での値の線形結合としてこの係数を表し、各係数は一脚の行列に掛ける。$3n+1\le\ee^{\eps n}$ がやがて成り立つ。
+
+逆向きを仮定する。$\Wb^n$ の台では三つの語に一が合計 $n$ 個だから、ある語に含まれる一は $k\le n/3$ 個。二項定理から
+\[\binom nk2^{-k}\le(1+1/2)^n,\qquad \binom nk\le(3/2^{2/3})^n.\]
+$3/2^{2/3}<2$ なので、第3章の必要条件に反する。
+\end{proof}
+\paragraph{補間係数の手計算}
+$n=1$ で評価点を $0,1,2,3$ とすると、定数項を許す一般の三次以下の多項式について
+\[[z]P(z)=-\frac{11}6P(0)+3P(1)-\frac32P(2)+\frac13P(3).\]
+$1,z,z^2,z^3$ に適用すれば得られる値は順に $0,1,0,0$ である。本巻では $1\le n\le12$ に対し、点 $0,\ldots,3n$ でのラグランジュ補間の基底
+\[\ell_j(z)=\prod_{0\le k\le 3n,\ k\ne j}\frac{z-k}{j-k}\]
+を有理数で展開した。$0\le a\le3n$ について $\sum_j([z^n]\ell_j)j^a$ が $\delta_{a,n}$ となることを計246通りで確認した。
+\section{係数を戻すのは冪を取ったあと}\label{descent}
+\begin{prop}[原典の第4節]
+有理テンソル $S,T$ に対し、代数的数を成分とする一組の行列で $S=AT$ が成り立つなら、有理数上で $S\asrel T$ である。
+\end{prop}
+\begin{proof}
+行列成分は有限個なので一つの有限次拡大 $K/\Q$ に入る。次数を $s$、基底を $b_1,\ldots,b_s$ とし、$\pi(1)=1$ を満たす有理線形写像 $\pi:K\to\Q$ を取る。語全体に作用する行列を $A_i\tb n=\sum_{j=1}^s b_jB_{ij}$ と有理行列に展開する。等式を冪にしてから成分ごとに $\pi$ を施すと
+\[S^n=\sum_{j,k,l=1}^s\pi(b_jb_kb_l)(B_{1j}\ot B_{2k}\ot B_{3l})T^n.\]
+両端のテンソルは有理なので動かない。必要な項は $s^3$ 以下で、$n$ によらない。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){数体上の一組\\$A_1,A_2,A_3$};\node[alt,text width=31mm](b)at(4.6,0){語全体の行列\\$A_i\tb n$};\node[blk,text width=31mm](c)at(9.2,0){有理数上で\\高々 $s^3$ 項};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{初めに各文字の変換を展開してから掛けると、単純な数え上げでは $s^{3n}$ 項になる。}
+\end{panel}
+\begin{example}[有理数上で根が見えない場合]
+切片が $I_2$ と $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ なら $\det(xI_2+yJ)=x^2+y^2$。有理数上では非零の階数一行列を含まない。$\Q(\ii)$、$\ii^2=-1$ では $I_2\pm\ii J$ が階数一で、和が正則な $2I_2$ だから左右の因子はそれぞれ独立である。従ってこの体では $\Db$ と一コピーで相互に変換できる。降下すると各方向に高々八コピーで十分である。
+\end{example}
+\section{二行二列の束を分類する}\label{binary}
+三つの行列化階数が二の $2\times2\times2$ テンソルを考える。切片 $A,B$ は独立である。$f(x,y)=\det(xA+yB)$ が恒等的に零なら、二つの階数一行列は左か右の因子を共有する。両方が独立ならその和は階数二だからである。共有すればほかの脚の階数が一以下となり矛盾する。
+
+従って正則な切片が選べる。基底を替えてその切片を $I_2$ にし、他方を $J$ とする。$J$ はスカラー行列ではない。代数閉包上で二つの固有値が異なれば、対角化すると二枚は対角行列全体を張り $\Db$ 形である。重根なら固有値倍の $I_2$ を引き、ジョルダン形にして
+\[I_2,\quad\begin{pmatrix}0&1\\0&0\end{pmatrix}\]
+を得る。列を入れ替えると $\Wb$ の切片になる。どちらの変換も一コピーで可逆なので、前節を使えば有理数上の漸近制限として往復できる。
+\paragraph{有限個の配列を分類する}
+八成分を $-1,0,1$ から選んだ $3^8=6561$ 個を調べた。$f=ax^2+bxy+cy^2$ の判別式 $\Delta=b^2-4ac$ を使った。全階数が二の各配列で、三方向の切片から求めた $\Delta$ が一致した。
+\begin{center}\small\begin{tabular}{lr}\toprule 判定&個数\\\midrule 零&1\\非零、全階数一&128\\階数一と二の脚がある&576\\全階数二、$\Delta=0$&960\\全階数二、$\Delta$ は正の平方数&3840\\全階数二、$\Delta>0$ で非平方&512\\全階数二、$\Delta<0$&544\\\bottomrule\end{tabular}\end{center}
+最後の三行はすべて代数閉包上の $\Db$ 形に入る。有理数上で二本の階数一の方向が見えるのは、このうち正の平方数の場合だけである。
+\exercises
+\begin{exercise}
+$\Wb$ のテンソル階数が三であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+三項の表示がある。二項なら二つの単純テンソルの和として $\Db$ の一コピーの像になり、切片の計算に反する。
+\end{proof}
+\begin{exercise}
+$\Wb^n$ の三つの型の最小の大きさは、どのように一を配分すれば最大になるか。
+\end{exercise}
+\begin{proof}[解答]
+三つの個数の差が一以下になるように配分する。最小の個数は高々 $\floor{n/3}$ で、配分を均等にすると $\binom n{\floor{n/3}}$ が最小の型の大きさになる。$n=1$ も直接成り立つ。
+\end{proof}
+\begin{exercise}
+$P(0)=0$ を使うと、$n=1$ の補間式には何項必要か。
+\end{exercise}
+\begin{proof}[解答]
+示した式から第一項を除けるので三項で足りる。$\Wb$ の階数も三である。
+\end{proof}
+\begin{exercise}
+$f=x^2-2y^2$ の場合、二つの根を得るための拡大と降下の項数を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+$\Q(\sqrt2)$ で二本の方向が得られ、次数二なので各冪に高々八項で足りる。
+\end{proof}
+\chapter{片側の行列化階数が小さい場合}\label{c5}
+\Cl{原典 p.5 の定理1の証明。分類は \cgzref{Christandl・Gesmundo・Zuiddam} 第2版 p.6 の定理1.10による。後半では供給側の階数が大きい場合の構成も補う。}
+\section{目標の形を小さくする}\label{reduce}
+$X\mrel Y$ を仮定する。$r_i(Y)\le2$ が全脚で成立する場合にも、第2章によって $r_i(X)\le2$ が全脚で成立する。従って目標側を調べればよい。$X=0$ は空和で実現できるので、以下 $X\ne0$ とする。
+\paragraph{添字の個数と階数}
+$X$ の第 $i$ 行列化の列空間を $U_i$ とする。$P_i$ を $U_i$ の基底を列に並べた行列、$Q_i$ を $Q_iP_i=I$ を満たす左逆行列とする。第 $i$ 脚に $P_iQ_i$ を作用させても、列空間で恒等なので $X$ は変わらない。異なる脚での作用は可換だから、
+\[X'=(Q_1\ot Q_2\ot Q_3)X,\qquad X=(P_1\ot P_2\ot P_3)X'.\]
+よって $X$ を各脚の次元が $r_i(X)$ の配列に置き換えられる。添字の数そのものに仮定を付ける必要はない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){元の配列 $X$\\$I_1,I_2,I_3$};\node[alt,text width=31mm](b)at(4.6,0){基底に移す\\次元 $r_1,r_2,r_3$};\node[blk,text width=31mm](c)at(9.2,0){埋め込み直す\\再び $X$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一脚ずつ基底を選ぶ。往復して元に戻るのは、実際に使われている列空間の上である。}
+\end{panel}
+\section{一つの脚で階数一の場合}\label{rankone}
+脚を入れ替え $r_1(X)=1$ とする。あるベクトル $v\ne0$ と行列 $B$ を使って $X=v\ot B$ と書ける。$r_2(X)=r_3(X)=\rank B=r$ は一か二である。$Y$ の第一脚に行を掛けて得る行列を縮約行列と呼ぶ。それらは切片行列の線形結合全体をなす。
+\begin{lemma}[階数一の行列だけからなる空間]
+零でない行列空間のすべての元が階数一以下なら、すべての非零行列に共通する左因子の直線または右因子の直線がある。
+\end{lemma}
+\begin{proof}
+二つの行列 $ab\trp,cd\trp$ で $a,c$ と $b,d$ がどちらも独立なら、和は階数二になる。従って、全左因子が同一直線上でなければ、独立な左因子を持つ二つの行列を取り、その右因子を共通の $b$ にできる。ほかの非零行列 $uw\trp$ の左因子 $u$ はこの二つの左因子の少なくとも一方と独立なので、$w$ も $b$ の直線に属す。
+\end{proof}
+$r=1$ なら $Y\ne0$ より非零の縮約がある。$r=2$ で階数二以上の縮約がなければ、補題により第二脚か第三脚の階数が一以下になり、第2章に反する。従って階数 $r$ 以上の縮約 $C$ がある。行列の標準形により $B=PCQ\trp$ と書ける。第一脚では縮約した値に $v$ を掛け、第二・第三脚では $P,Q$ を使う。これで $X\le Y$ である。
+\section{全脚で階数二の場合}\label{four}
+以下 $r_i(X)=2$ であり、$r_i(Y)\ge2$ である。原典が代数閉包上で用いる分類を、ここで使う形に限って述べる。
+\begin{theorem}[三階テンソルの分類から]
+三つの行列化階数がすべて二以上なら、代数閉包上で、一コピーの制限に関して $\Wb$ と相互に変換できるか、または一コピーから $\Db$ を作れる。
+\end{theorem}
+目標については $2\times2\times2$ に縮めたあとで、$\Db$ を作れる場合の三枚の行列はすべて正則になる。従って目標は $\Db$ か $\Wb$ と相互に変換できる。第4章の計算でも確認した。供給はもっと大きくてよく、$\Db$ を作れる場合に逆まで言う必要はない。第4章で有理数上の漸近制限へ戻す。
+\begin{center}\small\begin{tabular}{lcc}\toprule 目標の形&供給から $\Db$ を作れる&供給が $\Wb$ と同値\\\midrule $\Db$&そのまま合成&仮定に反する\\$\Wb$&補間して合成&同値を合成\\\bottomrule\end{tabular}\end{center}
+右上の欄を詳しく見る。$\Db\asrel X,\ Y\asrel\Wb$ なので、もし $X\mrel Y$ なら第1章の包含と推移性で $\Db\mrel\Wb$ となり、第4章の補題に反する。残る三つの場合はすべて $X\asrel Y$ を得る。これで定理1の証明が完了した。
+\section{大きな供給から対角を直接取り出す}\label{corner}
+ここからは補足である。原典 p.7 が案内する \sourceref{付属資料} の SmallHigh に現れる三つの独立な値からの構成を、線形代数で説明する。三脚の階数がすべて二以上で、第三脚の階数が三以上とする。第一・第二脚をそれぞれ行 $x,y$ で縮約した第三脚のベクトルを $C(x,y)$ と書く。
+\begin{lemma}[隣り合う三つの値]
+有理数上で $x,x',y,y'$ を選び、次の左上・右上・左下を一次独立にできる。
+\[\begin{pmatrix}C(x,y)&C(x,y')\\ C(x',y)&C(x',y')\end{pmatrix}=\begin{pmatrix}A&B\\ C_0&D\end{pmatrix}.\]
+\end{lemma}
+\begin{proof}
+前節の階数一の補題により、ある $x$ で $\dim C(x,-)\ge2$、ある $y$ で $\dim C(-,y)\ge2$ となる。ここで次元は像の次元である。第一の条件を満たす $x$ を固定する。第二の条件を満たし、かつ $C(x,y)\ne0$ となる $y$ は、零でない二次小行列式と零でない一座標の積が消えない範囲だけ取っても、全空間を張る。実際、ある非零線形形式がその範囲で消えるなら、積にさらにその形式を掛けた非零多項式が有理点すべてで消えてしまう。
+
+そのような $y$ で、二つの像を合わせた空間の次元が三以上ならよい。共通の直線 $\Q C(x,y)$ で割ると両方の像が非零で、合わせて二次元以上だから、一方から一本ずつ独立に取れる。逆にどの $y$ でも三未満なら、両方とも同じ二次元空間 $C(x,-)$ になる。$y$ の集合は全空間を張るので、全縮約がこの固定した二次元空間に入る。第三脚の階数に矛盾する。
+\end{proof}
+$A,B,C_0$ の双対座標から、$B$ だけを一にする $g$ と $C_0$ だけを一にする $f$ を取り、全空間に延長する。$r=g(D),\ s=f(D)$ とする。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.8cm,font=\small]
+\node[blk](a)at(0,0){$\begin{pmatrix}(0,0)&(1,0)\\(0,1)&(r,s)\end{pmatrix}$};
+\node[alt](b)at(7.6,0){$\begin{pmatrix}(1,0)&(0,0)\\(0,0)&(0,1)\end{pmatrix}$};
+\draw[go](a)--node[above]{行と列の操作}(b);
+\end{tikzpicture}
+\captionof{figure}{各ベクトルに $(g,f)$ を施した二成分。右下に残った値を消し、列を入れ替える。}
+\end{panel}
+第一脚の二行を $x,x'-rx$、第二脚の二行を $y'-sy,y$ とすると、消すべき成分は
+\[D-rB-sC_0+rsA\]
+であり、$g,f$ のどちらもこれを零にする。残りを確かめると図の右側になる。これは $\Db$ である。代数閉包に移る必要さえない。
+\begin{example}[具体的な四つの値]
+$A=e_1,\ B=e_2,\ C_0=e_3,\ D=e_1+2e_2-3e_3$ では、第二・第三座標への射影を $g,f$ として $r=2,\ s=-3$。消したい値は $-5e_1$ になり、二つの射影で消える。
+
+また、$2\times2\times3$ 配列の全成分を零か一として $4096$ 個を調べた。第三脚の階数が三のものは $2580$ 個あり、全例で独立な三つの値を選んで図の対角を得た。この大きさでは四つの値から独立な三つを選び、残りの一つを右下に移せばよい。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}
+$v\ne0$ のとき $v\ot B$ の第二脚の行列化の階数が $\rank B$ であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+列は $B$ の各列を $v$ の成分倍したもの。$v$ の非零成分を一つ取れば列空間は $B$ のものと一致する。
+\end{proof}
+\begin{exercise}
+行列束が $e_1e_1\trp$ と $e_1e_2\trp$ で張られるとき、共通因子はどちらにあるか。
+\end{exercise}
+\begin{proof}[解答]
+左である。全行列の列空間が $\Q e_1$ に入る。
+\end{proof}
+\begin{exercise}
+$\Db\asrel X\mrel Y\asrel\Wb$ と仮定したとき、どの矢印をどちら向きに読み替えるか。
+\end{exercise}
+\begin{proof}[解答]
+両端の漸近制限からそれぞれ同じ向きの二誤差の比較を得る。推移性によって $\Db\mrel\Wb$ となり矛盾する。
+\end{proof}
+\begin{exercise}
+図の行と列の操作で、新しい左上と右下の値を $(g,f)$ を施す前に求めよ。
+\end{exercise}
+\begin{proof}[解答]
+左上は $B-sA$、右下は $C_0-rA$。$(g,f)$ の値はそれぞれ $(1,0)$、$(0,1)$ となる。
+\end{proof}
+\chapter{三つ組の中から対角を取り出す}\label{c6}
+\Cl{原典 p.6 の定理2の証明。台に関する手法の背景は \cvzref{Christandl・Vrana・Zuiddam} 第3版 pp.31–32 の定義4.1と定理4.4。ここでは一つの長さでの選び方を追う。}
+\section{ラベルの和が一定になる台}\label{tight}
+各脚に単射 $a_i:J_i\to\Z$ を置き、$Y(x,y,z)\ne0$ のたびに
+\[a_1(x)+a_2(y)+a_3(z)=b\]
+とできる台を tight な台と呼ぶ。例えば $\Wb$ の台は該当する。二つの添字を与えると、第三のラベルが決まり、単射性で第三の添字も高々一つに決まる。語に対しては各位置でこれを使う。
+\begin{definition}[誘導マッチング]
+三つの頂点集合から一点ずつ取った三つ組を辺と呼ぶ。辺の族が互いに頂点を共有しないときマッチングという。さらに、選んだ頂点だけで作れる辺がその族のほかに一つもないとき、誘導マッチングという。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.8cm,font=\small]
+\foreach \x/\cap in {0/{余分な辺あり},7/{誘導マッチング}}{
+\foreach \i/\c in {0/tealbook,3/coral}{
+\draw[\c,line width=1.4pt]({\x+\i},2)--({\x+\i},-1);
+\foreach \j in {2,.5,-1}{\fill[\c]({\x+\i},\j)circle(2.7pt);}}
+\node at({\x+1.5},-1.86){\cap};}
+\draw[dashed,slate,thick](0,2)--(3,.5)--(0,-1);
+\end{tikzpicture}
+\captionof{figure}{二本の辺はどちらでも互いに素である。左の破線が台にあれば、射影したときに非対角成分が残る。}
+\end{panel}
+大きさ $T$ の誘導マッチングを取れれば、選んだ頂点以外を零に送って、各辺に同じ番号を三脚で付け直す。辺の係数は零でない有理数なので、一脚でその逆数を掛ける。これで一コピーから $\diagten T$ を厳密に作れる。
+\section{次数と衝突を数える}\label{collisions}
+$\room(m,Y)$ を仮定する。$\eps>0$ に対して $\eta=\eps/6$ を取る。$\delta=\eta$ で選んだ三つの語の型の集合を三つの頂点集合とする。その大きさは $V_i\ge m^n\ee^{-\eta n}$ を満たす。三集合の直積の中にある $Y^n$ の台の点をすべて辺として、その個数を $E$ とする。出発点が一つあるので $E\ge1$ である。
+
+三つの語に同じ位置の置換を施すと辺は辺に移る。脚 $i$ の任意の二頂点はある置換で移り合うので、ここでの次数はすべて $E/V_i$ になる。従って
+\[V=\min_iV_i,\qquad \Delta=E/V\]
+とすれば $\Delta$ は正整数で最大次数である。各辺と頂点を共有する別の辺は高々 $3\Delta$ 本である。二頂点が同じなら第三も同じであり、別の辺とは一頂点しか共有し得ない。
+\paragraph{全部の辺を取る理由}
+出発点を同時置換してできた辺だけを残すと、その軌道の外にある台の点が漏れる。最後の射影は頂点に作用するので、漏れた点を別に消す手段はない。初めから全辺を対象にする。
+\section{三項等差数列を含まない集合}\label{progression}
+ラベルの絶対値を非負整数 $B$ で抑え、$C=4B+6$ とする。ベルトランの定理によって
+\[C\Delta<p<2C\Delta\]
+となる素数 $p$ を選べる。$p>2B$ なので異なるラベルは法 $p$ でも異なる。次の集合を用意する。
+\begin{lemma}[Behrend の評価を使う箇所]
+大きい $n$ で、$S\subseteq\F_p$ を $2p/\abs S\le\ee^{\eta n}$ かつ
+\[u,v,w\in S,\quad u+v=2w\quad\Longrightarrow\quad u=v=w\]
+となるように選べる。
+\end{lemma}
+\begin{proof}[桁と球面を使った構成]
+$M=\floor{p/2}$ とし、まず $0,\ldots,M-1$ の範囲で考える。$M$ が十分大きいとき $r=\ceil{\sqrt{\log M}}$ として $a=\floor{M^{1/r}/2}$ を取る。各桁が $0,\ldots,a-1$ の長さ $r$ のベクトルを、基数 $2a$ の整数に写す。最大値は $(2a)^r$ 未満であり、二つを足しても繰り上がりが起こらない。
+
+ベクトルの長さの二乗は $0$ から $r(a-1)^2$ までの整数なので、同じ長さのものを少なくとも $a^r/(1+r(a-1)^2)$ 個選べる。同じ球面上の異なる二点の中点は球の内部に入る。従ってこれらを整数に戻した集合には非自明な三項等差数列がない。和も二倍も $p$ 未満なので、法 $p$ でも同じである。
+
+$M^{1/r}/4\le a\le M^{1/r}$ より $M/a^r\le4^r$、かつ $\log(1+ra^2)=O(\sqrt{\log M})$。従って $p/\abs S\le\exp(O(\sqrt{\log p}))$ である。小さい $M$ には一点集合を使って定数を広げる。$E\le(\abs{J_1}\abs{J_2}\abs{J_3})^n$ だから $\log p=O(n)$ であり、結論が従う。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.91cm,y=.8cm,font=\small]
+\draw[slate!75,thick](0,0)circle(1.6);
+\draw[thick,tealbook](-1.28,.96)--(1.28,.96);
+\foreach \x in {-1.28,1.28}{\fill[tealbook](\x,.96)circle(2.7pt);}
+\fill[coral](0,.96)circle(2.7pt);
+\draw[go,coral](2.9,.12)node[right]{中点は内側}--(.13,.9);
+\node[blk,align=center]at(8.45,0){桁の和に\\繰り上がりなし};
+\end{tikzpicture}
+\captionof{figure}{同じ球面上に三点が等間隔で並ぶことはない。桁に分けたときにも同じ等式を読めることを利用する。}
+\end{panel}
+\section{三つのラベルを一致させる}\label{residue}
+語の各文字をそれぞれの整数ラベルに替えたベクトルを $a_i(u)$ と書く。$h\in\F_p^n,\ \alpha,\beta\in\F_p$ を独立一様に選ぶ。各頂点に次の値を付ける。
+\begin{align*}
+ h_1(x)&=\alpha+h\cdot a_1(x),\\
+ h_2(y)&=\beta+h\cdot a_2(y),\\
+ h_3(z)&=\big(\alpha+\beta+h\cdot (b\vbl-a_3(z))\big)/2.
+\end{align*}
+$\vbl$ は全成分一のベクトル。$p$ は奇素数なので二で割れる。辺では $h_1+h_2=2h_3$ になる。値が $S$ に属す頂点だけを残すと、残る辺では三つの値が等しい。
+\paragraph{一本の辺が残る確率}
+$h$ を固定しても、$h_1,h_2$ は独立一様である。$p^2$ 通りのうち、両者が $S$ 内の同じ値を取る $\abs S$ 通りだけで辺が残る。従って確率は $\abs S/p^2$ であり、どの $h$ に対しても同じである。辺が残るという条件を付けたあとも $h$ は一様である。
+\paragraph{その辺を孤立させる確率}
+残った辺と頂点を共有する別の辺を一つ固定する。その辺も残るなら、共通の頂点を介して共通の値まで一致する。変更された脚の一つに注目すると、例えば第一脚なら
+\[h\cdot(a_1(x)-a_1(x'))=0.\]
+差のベクトルは法 $p$ でも非零。第三脚なら二倍して同じ形になる。この必要条件を満たす確率は $1/p$ である。隣り合う辺が一つでも残る条件付き確率は和の上界から高々 $3\Delta/p<1/2$ となる。隣同士の独立性は使わない。
+\section{孤立した辺をまとめて目標に戻す}\label{batches}
+孤立辺数の期待値は少なくとも $E\abs S/(2p^2)$ なので、それ以上の $T$ 本が孤立する選び方がある。もし選んだ端点の間にほかの辺があれば、それも残っていて孤立に反する。従ってこれが誘導マッチングである。
+\[\frac VT\le\frac{2p^2}{\Delta\abs S}<2C\frac{2p}{\abs S}\le 2C\ee^{\eta n}.\]
+$V\ge m^n\ee^{-\eta n}$ より $m^n/T\le 2C\ee^{2\eta n}$ となる。目標 $\diagten{m^n}$ の対角位置を $T$ 個以内の組に分け、各組を一コピーから得た $\diagten T$ の射影で作る。項数は
+\[\ceil{m^n/T}\le 2C\ee^{2\eta n}+1\le\ee^{\eps n}\]
+と大きな $n$ で抑えられる。これで $\room(m,Y)$ から $\diagten m\asrel Y$ を得た。第3章と第1章を合わせると、tight な台のもとで三条件が同値になる。これが定理2である。
+\exercises
+\begin{exercise}
+二つの語を固定しても第三の語が二通りある台は tight になれるか。
+\end{exercise}
+\begin{proof}[解答]
+なれない。二つの語が異なる位置で、第三脚の二文字が同じ整数ラベルを持つことになる。
+\end{proof}
+\begin{exercise}
+$p=23$ とし $0,1,3,4$ に非自明な三項等差数列がないことを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+異なる二点の和は $1,3,4,5,7$ のいずれかで、元の二倍 $0,2,6,8$ と重ならない。
+\end{proof}
+\begin{exercise}
+$h\in\F_p^n$ が一様、$v\ne0$ のとき $h\cdot v=0$ となる確率を直接数えよ。
+\end{exercise}
+\begin{proof}[解答]
+$v$ が非零の座標を一つ選ぶ。残り $n-1$ 個の値を決めると最後の座標が一意に決まるので $p^{n-1}/p^n=1/p$。
+\end{proof}
+\begin{exercise}
+$\diagten 7$ の各コピーから $\diagten{20}$ を作るには何コピーあればよいか。
+\end{exercise}
+\begin{proof}[解答]
+対角を $7+7+6$ に分ければ三コピーでよい。行列化階数から二コピーでは足りない。
+\end{proof}
+\chapter{六本の辺で試す、二つの定理を使う}\label{c7}
+\Cl{原典 pp.6–7 の定理2の結びと適用範囲。ここからの有限計算と $\Wb^2$ への応用は本巻で補った例である。}
+\section{一の位置に番号を付ける}\label{six}
+$\Wb^3$ の台で、どの脚も一がちょうど一つの型を取る。$100,010,001$ をそれぞれ $1,2,3$ と呼ぶ。台の上では各位置に一がちょうど一つ必要なので、三脚の番号はすべて異なる。従って
+\[(1,2,3),\ (1,3,2),\ (2,1,3),\ (2,3,1),\ (3,1,2),\ (3,2,1)\]
+が全辺であり、$E=6,\ V_i=3,\ \Delta=2$ である。各文字のラベルはそのまま零と一なので $b=B=1$、$C=10$ になる。$20<p<40$ より $p=23$ を選ぶ。
+\paragraph{法二十三での選択}
+$S=\{0,1,3,4,9,10\}$ とする。三進で各桁が零か一の数から選んだ。和を取っても繰り上がりがなく、端の二点の和の全桁が偶数なら二点は一致する。和も二倍も二十三未満なので、法二十三で三項等差数列を避けられる。
+\[h=(0,1,2),\qquad\alpha=0,\qquad\beta=-1\]
+なら第三脚の値は $(2-h_j)/2$ になる。$2^{-1}=12$ を使って全頂点を調べる。
+\begin{center}\small\begin{tabular}{ccccl}\toprule 脚&番号1&番号2&番号3&残す番号\\\midrule 第一&0&1&2&$1,2$\\第二&22&0&1&$2,3$\\第三&1&12&0&$1,3$\\\bottomrule\end{tabular}\end{center}
+残る辺は $(1,2,3)$ と $(2,3,1)$ である。例えば第一の番号を一とすれば第三は三しかなく、第二は二に決まる。
+\begin{panel}
+\begin{tikzpicture}[x=1.05cm,y=.92cm,font=\small]
+\foreach \x/\a in {0/100,3/010,6/001}{\node at(\x,3.75){$\a$};}
+\draw[line width=1.6pt,tealbook](0,3)--(3,1.5)--(6,0);
+\draw[line width=1.6pt,coral](3,3)--(6,1.5)--(0,0);
+\foreach \x/\y/\c/\t in {0/3/tealbook/0,3/3/coral/1,6/3/slate/2,0/1.5/slate/22,3/1.5/tealbook/0,6/1.5/coral/1,0/0/coral/1,3/0/slate/12,6/0/tealbook/0}{
+\node[draw=\c,fill=white,circle,text=\c,minimum size=6mm,inner sep=1pt]at(\x,\y){$\t$};}
+\foreach \y/\t in {3/1,1.5/2,0/3}{\node at(-1,\y){$h_{\t}$};}
+\node[blk]at(8.3,2.6){$e_{000}$};
+\node[alt]at(8.3,.4){$e_{111}$};
+\end{tikzpicture}
+\captionof{figure}{同じ値を持つ三頂点を各脚で同じ番号に付け替える。線の交点には頂点がない。灰色の点を除くと、表紙で選んだ二本の辺が残る。}
+\end{panel}
+三脚でそれぞれ値が零の語を $e_0$、一の語を $e_1$ に送り、ほかの語を零に送る。元の非零成分はすべて一なので、係数の調整は要らない。こうして $\Db\le\Wb^3$ を得る。$\Db\not\mrel\Wb$ とは両立する。こちらでは一つの対角を作るのに三個の $\Wb$ を使った。
+\section{すべての選び方を数える}\label{enumerate}
+五つの変数 $h_1^{\rm coord},h_2^{\rm coord},h_3^{\rm coord},\alpha,\beta$ を動かす。ここで最初の三つはベクトル $h$ の座標である。$h$ の全座標から同じ $c$ を引き、$\alpha,\beta$ にそれぞれ $c$ を足しても、各語の重みが一なのでラベルは変わらない。第三脚の内積に現れる補集合の重みは二であり、そこでの変化も打ち消される。従って第一座標を零に固定した $23^4$ 通りで分布を調べられる。
+\begin{center}\small\begin{tabular}{crrr}\toprule 孤立辺の本数&0&1&2\\\midrule 選び方&263389&16272&180\\\bottomrule\end{tabular}\end{center}
+平均は $(16272+2\cdot180)/279841=16632/279841$。第6章の下限は $6\cdot6/(2\cdot23^2)=18/529$ であり、実測の平均が上回る。各選び方で残った辺のすべての端点を比較し、孤立した辺の端点だけに制限すると余分な辺がないことも確かめた。
+\paragraph{条件付き確率をもう一度}
+辺 $(1,2,3)$ が残るのは3174通り、そのうち頂点を共有する $(1,3,2)$ も残るのは138通り。比は $138/3174=1/23$ である。一様な $h$ に対して非零の一次方程式を一つ課すことに対応する。
+\section{三脚とも大きな場合の対角}\label{double}
+定理1だけでは扱えない組を作ろう。目標を $\diagten3$、供給を $Y=\Wb^2$ とする。両者の行列化階数はそれぞれ $(3,3,3)$ と $(4,4,4)$。$Y$ の各脚の文字は二ビット $uv$ であり、$a_i(uv)=2u+v$ と置くと、台の上で三つのラベルの和は三になる。従って定理2が使える。
+\paragraph{三行の型を構成する}
+$Y$ の台は、最初のビットに一を置く脚 $i$ と、次のビットに一を置く脚 $j$ の選び方九通りである。それぞれ一度ずつ横に並べると、各脚で $00,01,10,11$ の個数は $4,2,2,1$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.72cm,font=\small]
+\foreach \i in {1,2,3}{
+\foreach \j in {1,2,3}{
+\pgfmathtruncatemacro{\posi}{3*(\i-1)+\j}
+\node[slate]at(\posi,0){$\i\j$};
+\foreach \v in {1,2,3}{
+\pgfmathtruncatemacro{\a}{\i==\v}
+\pgfmathtruncatemacro{\b}{\j==\v}
+\ifnum\a=1\def\col{coral!22}\else\ifnum\b=1\def\col{tealbook!25}\else\def\col{mist}\fi\fi
+\fill[\col]({\posi-.46},{-\v-.45})rectangle({\posi+.46},{-\v+.45});
+\node at(\posi,-\v){$\a\b$};}}}
+\node at(-.2,0){$ij$};\foreach \v in {1,2,3}{\node at(-.2,-\v){脚$\v$};}
+\end{tikzpicture}
+\captionof{figure}{列の上は二つの一を置く脚の番号。内部の数字はその脚で読む二ビットの文字である。}
+\end{panel}
+九列の組を $r$ 回繰り返すと各脚の型の大きさは同じ
+\[B_r=\frac{(9r)!}{(4r)!(2r)!^2r!}\]
+となる。連結するだけで十分な長さを探すため、目標の大きさ $3^{9r}$ と比べる。
+\begin{center}\small\begin{tabular}{rrr}\toprule $r$&$B_r$&$3^{9r}$\\\midrule 1&3780&19683\\2&137837700&387420489\\3&7308522421200&7625597484987\\4&455683461599866500&150094635296999121\\\bottomrule\end{tabular}\end{center}
+$r=4$ で $B_4>3^{36}$。ここからすべての大きな $n$ に移る。$n=36a+b,\ 0\le b<36$ とし、長さ36の組を $a$ 回つなぎ、最後に任意の台の列を $b$ 個付ける。各脚の型の集合は、各36文字の区間内だけで並べ替えた語をすべて含むから
+\[\abs{\type{u_i}}\ge B_4^a\ge 3^{36a}\ge 3^n/3^{35}.\]
+これは任意の $\delta>0$ で十分大きな $n$ に対し $3^n\ee^{-\delta n}$ 以上となる。型の大きさを数えるとき、各脚の独立な並べ替えが台の中に残ることまでは求めていない。第6章の証明で実際の辺を選ぶ。以上から $\diagten3\asrel\Wb^2$ が得られた。
+\section{四つ目が作れない理由と定理の射程}\label{scope}
+$\diagten4\mrel\Wb^2$ と仮定する。台の語を二ビットずつ開いて長さ $2n$ にすると、三行に一が総計 $2n$ 個ある。ある行の一は高々 $2n/3$ 個。二ビット単位の並べ替えは一ビット単位の並べ替えの一部だから、その型の大きさは
+\[\left(3/2^{2/3}\right)^{2n}=\left(9/2^{4/3}\right)^n\]
+以下である。$9/2^{4/3}<4$ により第3章の条件に反する。従って、この供給に対し整数 $m$ で $\diagten m\mrel\Wb^2$ が成り立つ最大値は三である。四つ以上なら射影で四つに減らせることを用いた。
+\paragraph{どこまで一般化できるか}
+型の必要条件に tight という仮定はなかった。十分性で、二つの語から残りの語を決めること、法 $p$ の三つのラベルに等差の関係を持たせることに使った。一般の目標では、対角だけを孤立させても指定された非対角成分の関係を復元できない。\itkold{Eto 旧版} p.18 の問4.7と \itkref{改訂稿} p.25 の問4.13の一般形は、原典の二つの定理からは結論できない。
+\exercises
+\begin{exercise}
+第三脚のラベルが番号二で十二になる計算を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$(2-1)/2=1/2$ で、$2\cdot12=24\equiv1\pmod{23}$ となる。
+\end{proof}
+\begin{exercise}
+平均の計算で $23^5$ を分母にしても同じ値を得る理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+第一座標を零にした各選択に対し、逆の平行移動が二十三通りあり、ラベルが変わらない。分子と分母がともに二十三倍になる。
+\end{proof}
+\begin{exercise}
+$B_4^a$ が型の大きさの下限である根拠を、並べ替えの重複に注意して述べよ。
+\end{exercise}
+\begin{proof}[解答]
+各区間で異なる語を一つずつ選び連結する。区切りを固定しているので、異なる選択は少なくとも一区間の文字列が異なり、全体でも異なる。
+\end{proof}
+\begin{exercise}
+$\diagten4$ と $\Wb^2$ の行列化階数だけで不成立を判定できるか。
+\end{exercise}
+\begin{proof}[解答]
+ともに全階数が四で、階数の単調性では判定できない。三行に含まれる一の合計が型の大きさを制限する。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{語、行列、近似の等式}
+\begin{indexsheet}
+\indexrow{word}{type class}{同じ型の語の集合}{3 §3}
+\indexrow{joint}{reorderings}{並べ替え}{3 §3}
+\indexrow{support}{supported triple}{台にある三つ組}{3 L3}
+\indexrow{product}{target}{目標}{1 §1}
+\indexrow{product}{supply}{供給}{1 §1}
+\indexrow{product}{product image}{局所写像の積による像}{2 §2}
+\indexrow{product}{entire word}{語の全体}{2 §2}
+\indexrow{exact}{direct-sum copies}{直和で用意したコピー}{2 §2}
+\indexrow{exact}{exact asymptotic restriction}{厳密な漸近制限}{2 (1)}
+\indexrow{exact}{modular comparison}{二誤差の比較}{2 (2)}
+\indexrow{exact}{dyadic}{二進有理数}{2 (2)}
+\indexrow{exact}{height rate}{高さの係数}{2 (2)}
+\indexrow{exact}{term budgets}{項数の上限}{2 (2)}
+\indexrow{compose}{transitive}{推移的}{2 §2}
+\indexrow{compose}{inner comparison}{内側の比較}{2 §2}
+\indexrow{cases}{small flattenings}{小さい行列化}{1 T1}
+\end{indexsheet}
+\clearpage
+\section*{同時性、係数体、分類}
+\begin{indexsheet}
+\indexrow{cube}{cube vertices}{立方体の頂点}{3 L3}
+\indexrow{fiber}{fiber}{同じ値を取る集合}{3 L3}
+\indexrow{fiber}{affine space}{アフィン空間}{3 L3}
+\indexrow{flatten}{nonsingular}{正則な}{5 L5}
+\indexrow{flatten}{column basis}{列空間の基底}{5 L5}
+\indexrow{simultaneous}{simultaneous types}{型の同時性}{3 L3}
+\indexrow{smalltype}{count vectors}{文字ごとの個数}{3 L3}
+\indexrow{smalltype}{bad words}{除外対象の語}{3 L3}
+\indexrow{diagonal}{pivot coordinates}{独立に選んだ座標}{3 L3}
+\indexrow{kill}{signed differences}{符号付きの差}{3 L3}
+\indexrow{pencil}{pencil determinant}{行列束の行列式}{4 §4}
+\indexrow{interpolation}{interpolation}{補間}{4 L4}
+\indexrow{descent}{number field}{数体}{4 §4}
+\indexrow{reduce}{column spaces}{列空間}{5 T1}
+\indexrow{rankone}{contraction}{縮約}{5 T1}
+\indexrow{four}{invertible}{可逆な}{5 T1}
+\end{indexsheet}
+\clearpage
+\section*{台と誘導マッチング}
+\begin{indexsheet}
+\indexrow{tight}{tight support}{和が一定になる台}{1 T2}
+\indexrow{tight}{injective integer labels}{単射の整数ラベル}{1 T2}
+\indexrow{tight}{induced matching}{誘導マッチング}{6 §6}
+\indexrow{collisions}{vertex sets}{頂点集合}{6 §6}
+\indexrow{collisions}{degree}{次数}{6 §6}
+\indexrow{collisions}{collisions}{辺の衝突}{6 §6}
+\indexrow{collisions}{simultaneous permutations}{同じ位置の置換}{6 §6}
+\indexrow{progression}{three-term progressions}{三項等差数列}{6 §6}
+\indexrow{progression}{wrap-around}{法を越えて戻ること}{6 §6}
+\indexrow{residue}{common residue}{共通の剰余}{6 §6}
+\indexrow{residue}{independent uniform}{独立一様}{6 §6}
+\indexrow{enumerate}{conditional on survival}{辺が残るという条件で}{6 §6}
+\indexrow{batches}{union bound}{和による確率の上界}{6 §6}
+\indexrow{six}{isolated edges}{孤立した辺}{6 §6}
+\indexrow{double}{diagonal positions}{対角の位置}{6 §6}
+\indexrow{scope}{general target}{一般の目標}{7 §7}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace David Gehring, \orig{\textit{Two cases of Eto's Question 4.7 — Modular comparison and exact asymptotic restriction of rational three-tensors}}（Hexagon 2612.06053v1）。
+
+\paragraph{問いの番号を合わせる}
+\orig{原典} p.1 は \itkold{Eto 旧版} p.18 の問4.7を指す。\itkref{改訂稿} p.25 では問4.13である。厳密な漸近制限から二誤差の比較への向きは、それぞれ命題4.6と命題4.12を参照する。
+\paragraph{短い証明を二度読む}
+原典 p.3 の補題3で $s_i$ が列の本数であることに注意する。次に p.5 の補題5を読み、何に対して同じ立方体の数え上げをしたかを比べる。p.4 の補題4と p.5 の表を往復して、唯一排除した場合で使った比較の向きを確かめる。
+\paragraph{すべての辺を残してから選ぶ}
+p.6 では三つの型の集合の中で台の辺をすべて使う。その後、残るという条件付きで $h$ が依然一様な点をたどる。本巻の $p=23$ の例では、一本の辺が残る選択数と二本がともに残る選択数からこの計算を追える。
+\paragraph{形式化と本文を照合する}
+p.7 の \sourceref{配布資料}（改訂 c5e988f）のうち、Coordinates と PairExact で目標と供給の順を確かめる。次の七つの定理の記述と、配布の照合表455項目を確認した。
+\begin{center}\small\begin{tabular}{ll}\toprule ファイル&定理名\\\midrule SmallMain&\texttt{small\_demand}, \texttt{small\_supply}\\SmallDescent&\texttt{algebraic\_descend}\\TightMain&\texttt{necessary}, \texttt{sufficient}\\TightMain&\texttt{diagonal\_iff}, \texttt{type\_iff}\\\bottomrule\end{tabular}\end{center}
+形式化は一部で本文と証明経路が異なる。後続論文の監査記録やファイルの一致は、本巻の独立した証明検証を意味しない。
+\notice{読後の問い}{定理2で $Y$ の各非零成分に別々の非零有理数を掛けても結論が保たれるのはなぜか。型の条件と、最後に対角成分を一に戻す操作を分けて考えよう。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
