@@ -1,0 +1,1169 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第59巻　算術テンソル幾何と有理数上のHilbert第10問題　v01},pdfsubject={十七変数への帰着を読む},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第59巻\quad 算術テンソル幾何と有理数上のHilbert第10問題}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Vref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.05565v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\HT}{\op{HTP}}
+\newcommand{\nat}{\Z_{\ge0}}
+\newcommand{\srcp}{P_0}
+\newcommand{\un}{\mathbf u}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\vn}{\mathbf v}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\fu}{\Q(\sqrt2)}
+\newcommand{\isq}{\Q^{\times 2}}
+\newcommand{\vp}{v_p}
+\newcommand{\vl}{v_{\frp}}
+\newcommand{\jw}{\mathcal J}
+\newcommand{\ms}{\mathcal B_0}
+\newcommand{\lsel}{\mathcal P}
+\newcommand{\sel}{\mathcal D}
+\newcommand{\wtp}{\operatorname{wt}}
+\newcommand{\lc}{\operatorname{lcm}}
+\newcommand{\Ht}{H_*}
+\newcommand{\Hh}{H'}
+\newcommand{\bpr}{B_*}
+\newcommand{\lsig}{\Lambda}
+\newcommand{\frm}{\mathfrak m}
+\newcommand{\invv}{\sigma}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\pim}{\pi}
+\newcommand{\mr}{m_0}
+\newcommand{\VV}{V_0'}
+\newcommand{\bbz}{\mathbb F_2}
+\newcommand{\ordp}{\operatorname{ord}}
+\newcommand{\reald}{\mathbf1}
+\newcommand{\mkA}{\mathcal T}
+\newcommand{\suppx}{\operatorname{Supp}}
+\newcommand{\symb}[2]{\left[\frac{#1}{#2}\right]}
+\newcommand{\sxref}[1]{\href{https://hexagonmath.org/pdf/2612.00568v1}{#1}}
+\newcommand{\awref}[1]{\href{https://arxiv.org/abs/2611.16062v1}{#1}}
+\newcommand{\bbref}[1]{\href{https://arxiv.org/abs/2611.16130v2}{#1}}
+\newcommand{\qsrc}[1]{\href{https://hexagonmath.org/src/2612.05565v1}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,59};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第59巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){有理数上のHilbert第10問題};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){十七変数への帰着を読む};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \i in {0,...,5}{
+\pgfmathtruncatemacro{\j}{30*\i}
+\foreach \k in {-1,1}{
+\pgfmathsetmacro{\anglei}{90-30*\i+90*(1-\k)}
+\coordinate (a)at(\anglei:20mm);
+\coordinate (b)at(\anglei:33mm);
+\coordinate (c)at(\anglei:41.5mm);
+\draw[white,opacity=.6](a)--(b);
+\fill[sea](a)circle(1.54mm);
+\draw[sun,line width=.65pt](b)circle(1.88mm);
+\ifnum\k=1\node[text=white]at(c){$2^{\j}$};\else\node[text=white]at(c){$-2^{\j}$};\fi
+}}
+\node[white,font=\large] at(0,0){$u(a)-n(a)$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle 5\cdot2+3+1+2+1=17$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 判定の対象を「整数係数の多項式が有理数解を持つか」とする。方程式の次数はいくら大きくてもよい。ただし変数は十七個に制限する。このとき、入力の全てに必ず答えを返す手続きを作れるだろうか。
+
+変数を数える前に、整数と有理数の違いをどう検出するかを考えたい。有理数の候補と、楕円曲線の点に付けた整数の番号を、十二か所で比べる。違いがあれば、その分子を割る素数が多くなり過ぎるというのが発想である。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Zhi-Wei Sun, \orig{\textit{17 unknowns for Hilbert's tenth problem over $\mathbb Q$}}（Hexagon 2612.05565v1）。定理1.1の論証を、引用している結果を明示しながら読む。原典はプレプリントであり、以下の判定不能性は同稿の主張を指す。定理は十七という数の最小性を扱っていない。
+\section*{前提と範囲}
+まず計算可能性の基本と有理数の分母を用いる。中盤では楕円曲線の群法則、数体の付値、\bookref{8}{第8巻} の高さ不等式を使う。付録Aの解析的評価と付録Bの正階数判定は、用いる形と依存関係を示し、有限の計算を補う。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{十二個の標点 $a$ を等角度に並べた。内外の印は二つの有理数 $t_0,t_1$ での接触を表す。半径は値の大きさを表していない。}
+\chapterfree{十七変数の式が判定するもの}\label{map}
+\noindent 第4章の結論は、元の整数解が存在しないときに使う。第5・6章は、整数解が存在するときに有理数の解を作るための準備である。第7章で二つの方向を合わせる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　停止する判定}\\解を一つ見つける手順と、解がないと判断する手順の違いを知る};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　四つの整数}\\最後の根を従属させる変数変換と、非負性を検出する式を用意する};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　点に付いた番号}\\巡回群を取り出し\\番号を高さで測る};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　十二の標点}\\一度だけ触れる素数の\\対数和を下から抑える};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　有理数の候補を絞る}\\二つの比と平方条件を使い、候補と番号の相違を排除する};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　一つの比較点}\\素数の選択条件と\\合同式の両立を調べる};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　二つの平方条件}\\二つの曲線で必要な\\平方類を同時に作る};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　最後の一変数}\\複数の根を有理数一個で指定し、二通りの停止条件を合わせる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第1章の変数変換と第7章の根の表現を先に組み合わせると、十八個目が要らない理由が分かる。第3・4章で高さの不等式が必要になる理由を確かめよう。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　止まる手続きを考える}\label{zero}
+\Cl{原典 pp.1–2、定理1.1と pp.12–13 の証明。$\N$ は本巻では $0$ を含む。$\Z,\Q$ 上の解はそれぞれ全ての座標が整数、有理数であることを指す。}
+\section{変数の数を固定しても残る問い}\label{problem}
+\begin{definition}[判定問題]
+$\HT_n(\Q)$ の入力は $\Z[X_1,\ldots,X_n]$ の多項式 $P$ である。全ての入力で有限時間内に停止して、$P=0$ が $\Q^n$ に解を持つかを正しく答えるアルゴリズムがあれば判定可能という。
+\end{definition}
+係数の桁数、次数、項の個数には共通の上限を設けない。多項式は係数と各変数の指数の有限リストで書ける。例えば $X_1^2-2$ は残り十六個の変数を使わずに十七変数の入力となり、整数の偶奇を調べれば有理根がないと分かる。
+\begin{theorem}[原典の定理1.1]
+Sun が主張するのは $\HT_{17}(\Q)$ の判定不能性である。従って、それを含む任意の固定した $n\ge17$ の問題も判定不能となる。
+\end{theorem}
+全てに答える手続きがないことと、ある具体的な入力を解くのが難しいことには隔たりがある。例えば有理数を分子と正の分母の絶対値の上限を増やしながら列挙すれば、解がある場合には必ず発見できる。解がない場合にどこで探索を打ち切るかが残る。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){入力 $P$\\候補を列挙};\node[alt,text width=31mm](b)at(4.6,0){ある候補で\\$P=0$};\node[blk,text width=31mm](c)at(9.2,0){「解あり」\\ここで停止};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一つの候補が不合格でも、まだ無限に多くの候補が残る。}
+\end{panel}
+\section{出発点は整数三個と非負整数一個}\label{mixed}
+\href{https://hexagonmath.org/pdf/2612.00568v1\#page=2}{Sun–Xie の定理1.1、式(1.1)} は、任意の再帰的可算集合 $A\subset\N$ に対し、整数係数の多項式 $P_A$ があり
+\[a\in A\quad\Longleftrightarrow\quad\exists (x_1,x_2,x_3,t)\in\Z^3\times\N:\ P_A(a,x_1,x_2,x_3,t)=0\]
+とできると述べる。同稿 p.1 の規約で指定のない変数は整数を走る。$a$ はすでに与えられた入力である。
+\paragraph{帰着の出発点}
+列挙できるが判定できない集合を $A$ に選ぶ。もし $\Z^3\times\N$ 上で四変数多項式の解の有無を判定できるなら、$a$ を代入した多項式にそれを適用して $A$ を判定できてしまう。原典ではこの混合条件の判定不能性を入力とする。
+\section{一個の入力から一連の問いへ}\label{branches}
+入力多項式を $\srcp$ とし、混合条件を満たす零点を以下「元の解」と呼ぶ。正整数 $T$ ごとに有理数上の問い $Q_T$ を作り、次を示すのが目標である。
+\begin{center}\small\begin{tabular}{ll}\toprule 元の解&原典の目標\\\midrule ある&全ての $T$ で $Q_T$ は可解\\ない&十分大きい全ての $T$ で $Q_T$ は不可解\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x in {1,...,6}{\node at({1.38*\x},2.25){$Q_{\x}$};
+\fill[tealbook]({1.38*\x},1.36)circle(2.6pt);}
+\node[left]at(.75,1.36){元の解あり};
+\node[left]at(.75,.54){元の解なし};
+\foreach \x in {1,2,3}\node at({1.38*\x},.54){$?$};
+\foreach \x in {4,5,6}{\draw[coral,thick]({1.38*\x-.09},.45)--({1.38*\x+.09},.63) ({1.38*\x-.09},.63)--({1.38*\x+.09},.45);}
+\node at(9.46,1.36){$\cdots$};\node at(9.46,.54){$\cdots$};
+\end{tikzpicture}
+\captionof{figure}{塗った点は可解、交差印は不可解である。下の列の境目は説明用で、事前に知る必要はない。}
+\end{panel}
+そこで仮に十七変数の判定器があれば、元の解を探しながら $Q_T$ に順に答えさせる。一度でも不可解なら元の解はない。可解と答えた一回だけでは元の解があると断定できない。第7章でこれを停止する手順に仕上げる。
+\exercises
+\begin{exercise}
+$\HT_1(\Q)$ を判定する方法を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+零多項式と定数、定数項が零の場合を先に処理する。残りでは有理根の定理により既約な分子は定数項を、分母は最高次係数を割るので、有限個の候補を調べればよい。
+\end{proof}
+\begin{exercise}
+$\HT_{18}(\Q)$ の判定器があれば十七変数をどう扱うか。
+\end{exercise}
+\begin{proof}[解答]
+第十八変数を含まない多項式として渡す。新しい座標には $0$ を使えるため元の可解性と同値である。
+\end{proof}
+\begin{exercise}
+元の解がなければ不可解な $Q_T$ が少なくとも一つあるという弱い形で、停止の議論には足りるか。
+\end{exercise}
+\begin{proof}[解答]
+足りる。$T=1,2,\ldots$ を順に調べればその一つに到達する。各 $Q_T$ に対する仮の判定器は有限時間で止まる。
+\end{proof}
+\chapter{三個の整数と従属する根}\label{c1}
+\Cl{原典 p.2、式(1.1)–(1.3) と p.8 の式(4.7)。多項式の全次数を $d$ とする。後の章では分数の分母に同じ字を使う。}
+\section{ずらして最高次係数を固定する}\label{shear}
+入力が定数なら零かどうかで終わる。以下 $d>0$ とし、$\srcp(\xx,t)$ の次数 $d$ の斉次部分を $P_d$ と書く。後で $t$ に相当する量を、ほかの三つを固定したときの一変数多項式の根として扱いたい。しかし例えば $x_1t-x_2$ のままでは、$x_1=0$ で $t$ の係数が消える。
+\begin{lemma}[一つの整数方向]
+$s_0\in\{0,1,\ldots,d\}$ と $\vn\in\Z^3$ を
+\[c=P_d(\vn,-s_0v_1)\ne0\]
+となるように選べる。
+\end{lemma}
+\begin{proof}
+もし全ての $s$ で $P_d(\xx,-sx_1)$ が零多項式なら、$P_d$ は $d+1$ 個の互いに同伴でない一次式 $t+sx_1$ で割り切れる。積の次数が $d+1$ なので矛盾。非零の多項式は整数格子全体で消えず、整数の組を列挙してもよい。
+\end{proof}
+ここで $B>1+\log_2\abs c$ を満たす整数を取る。$\abs c<2^{B-1}$ を整数比較すればよい。原典では
+\[\xx=\un+\vn w^B,\qquad \tau=w-s_0x_1,\qquad q(\un,w)=\srcp(\xx,\tau)\]
+と変数を変える。$\tau$ は式の名前であり独立変数には数えない。変換は整数格子上の全単射で、逆向きは $w=t+s_0x_1,\ \un=\xx-\vn w^B$ である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$(\xx,t)$\\$t\ge0$};
+\node[alt](b)at(4.36,0){$(\xx,w)$\\$w=t+s_0x_1$};
+\node[blk](c)at(9.1,0){$(\un,w)$\\$\un=\xx-\vn w^B$};
+\draw[go]($(a.east)+(0,.13)$)--($(b.west)+(0,.13)$);
+\draw[go]($(b.west)-(0,.13)$)--($(a.east)-(0,.13)$);
+\draw[go]($(b.east)+(0,.13)$)--($(c.west)+(0,.13)$);
+\draw[go]($(c.west)-(0,.13)$)--($(b.east)-(0,.13)$);
+\end{tikzpicture}
+\captionof{figure}{右端で検査する非負条件は $\tau\ge0$ である。途中の $w$ については負でもよい。}
+\end{panel}
+\section{根の分母を排除する}\label{integral}
+\begin{prop}[整数性の移動]
+$q$ の $w$ に関する最高次項は $cw^{Bd}$ である。他の項は次数 $Bd-B+1$ 以下であり、$\un\in\Z^3$ なら $q(\un,w)=0$ を満たす有理数 $w$ は整数である。
+\end{prop}
+\begin{proof}
+元の $x_i$ には次数 $B$ の部分 $v_iw^B$、元の $t$ には $-s_0v_1w^B$ が入る。それ以外の部分は次数一以下である。次数 $d$ の項から全ての因子で次数 $B$ の部分を取ると、合わせて係数 $c$ を得る。一度でも他の部分を選ぶと次数は $B-1$ 以上下がる。元の次数が $d$ 未満なら、初めから $B(d-1)$ 以下である。
+
+$\un$ が整数なら係数は整数。$\vp(w)=-a<0$ と仮定すれば、最高次項の付値は
+\[\vp(c)-aBd < a(B-1)-aBd=-a(Bd-B+1).\]
+実際 $\vp(c)\le\log_2\abs c<B-1$ で $a\ge1$。他の全ての項の付値は右端以上だから、最小付値の項は一つしかない。和が零になることはなく、全ての素数で $w$ は整である。
+\end{proof}
+\begin{example}[最高次部分に最後の変数が入る例]
+$\srcp=x_1t-x_2$ では $s_0=0$ を使えない。$s_0=1,\vn=(1,0,0),B=2$ とすれば $c=-1$ で
+\[q=(u_1+w^2)(w-u_1-w^2)-u_2.\]
+もとの $(x_1,x_2,x_3,t)=(1,1,0,1)$ は $(u_1,u_2,u_3,w)=(-3,1,0,2)$ に移る。確かに $x_1=-3+4=1,\tau=2-1=1$。この $q$ は $u_1=0$ でも四次のままである。
+\end{example}
+\begin{example}[最高次係数が単元でない例]
+$\srcp=2x_1^2+t-3$、$s_0=0,\vn=(1,0,0),B=3$ なら
+\[q=2w^6+4u_1w^3+w+2u_1^2-3.\]
+$\vp(w)=-1$ となる $p=2$ では先頭の付値は $-5$、他の項はいずれも $-1$ 以上。係数の $2$ は分母を許す理由にならない。
+\end{example}
+\section{非負性を符号に移す}\label{sign}
+原典は次の固定整数と有理式を使う。
+\[M=8\prod_{\substack{3\le p\le1000\\p\ \text{素数}}}p,\qquad U_0=1+M\tau,\qquad \VV=4U_0-1,\]
+\[\Lambda=U_0\eta^2+\VV=U_0(\eta^2+4)-1,\qquad R=\frac{\Lambda}{1+\Lambda^2}.\]
+$\eta$ は後で選ぶ有理数である。$\tau$ が整数で $\tau\ge0$ なら $U_0\ge1$ なので $\Lambda\ge3$。$\tau\le-1$ なら $U_0<0$ で $\Lambda<0$。よって
+\[\tau\in\Z\quad\Longrightarrow\quad\bigl(\Lambda>0\ \Longleftrightarrow\ \tau\ge0\bigr).\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.76cm,font=\small]
+\draw[ax](-4.3,0)--(5.4,0)node[right]{$\tau$};
+\foreach \i in {-2,-1,0,1,2}{\node[below]at({2*\i},-.1){$\i$};}
+\foreach \i in {-2,-1}\fill[coral]({2*\i},0)circle(2.5pt);
+\foreach \i in {0,1,2}\fill[tealbook]({2*\i},0)circle(2.5pt);
+\node[alt]at(-3,1.25){$\Lambda<0$};
+\node[blk]at(2,1.25){$\Lambda>0$};
+\draw[densely dashed](-.57,-.41)--(-.57,1.96);
+\end{tikzpicture}
+\captionof{figure}{整数の上での符号分け。破線は $-1$ と $0$ の間にあることだけを表す。有理数全体でこの二分法を使うと誤る。}
+\end{panel}
+$\Lambda>0$ は $0<R\le1/2$ も与える。これは $1+\Lambda^2\ge2\Lambda$ から分かる。$\tau\ge0$ では $U_0,\VV$ は互いに素な正の奇数であり、$2,7,11$ での合同条件にも $M$ が役立つ。
+\section{傾きに設ける下限}\label{cutoff}
+既約な $x=a/b,\ b>0$ に対し $h(x)=\log\max(\abs a,b)$ とする。正整数 $T$ ごとに
+\[j\eta\ne i\qquad(\abs i\le T,\ 1\le j\le T,\ i,j\in\Z)\]
+という有限個の条件を追加する。これは $h(\eta)>\log T$ と同値である。$i,j$ は係数に書き込む整数であり、変数は増えない。$Q_T$ のほかの条件は第4章でそろう。
+\notice{使う順序}{まず $h(\eta)$ を大きくすることを要求する。これを用いて三つの $u_i$ が整数だと示し、次に $w$ の整数性を得て、最後に符号から非負性を回収する。}
+\clearpage
+\exercises
+\begin{exercise}
+$\srcp=t^2-x_1$、$\vn=(1,0,0)$ で $s_0$ と $B$ の例を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$s_0=1$ なら $c=(-1)^2=1$、$B=2$ でよい。$q=(w-u_1-w^2)^2-u_1-w^2$ は最高次係数一である。
+\end{proof}
+\begin{exercise}
+$c=8$ のとき指定を満たす最小の整数 $B$ と、$\vp(w)=-2,\ p=2$ における付値の差の下限を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$B>4$ なので $B=5$。他の項と先頭項の付値の差は少なくとも $2(B-1)-3=5$。
+\end{proof}
+\begin{exercise}
+$\tau<0$ が有理数のとき $\Lambda>0$ となる例を作れ。
+\end{exercise}
+\begin{proof}[解答]
+$\tau=-1/(2M)$、$\eta=0$ とすれば $U_0=1/2$、$\Lambda=1$。これは符号の式だけの例であり、傾きへの追加条件は課していない。
+\end{proof}
+\begin{exercise}
+$\eta=-7/5$ が切断条件を満たす最大の正整数 $T$ は幾つか。
+\end{exercise}
+\begin{proof}[解答]
+高さは $\log7$。従って $T=6$ までで、$T=7$ なら $i=-7,j=5$ が禁止する。
+\end{proof}
+\chapter{楕円曲線の点に付いた番号}\label{c2}
+\Cl{原典 pp.2–4、補題2.1・2.2。$F=\fu$ の $\sqrt2$ を正とする埋め込みを第一とし、非自明な共役を $\sigma$ と書く。原点を $O$ と書く。}
+\section{巡回群を用意する}\label{rankone}
+整数をそのまま有理数の変数に入れると、分母が一という条件が必要になる。そこで群の元を取り、その群が無限巡回群であることから、ある整数の番号が付くようにする。後に有理数の候補とこの番号の一致を検査する。
+\[d_0=75-53\sqrt2,\qquad E:\ y^2=x^3-d_0^2x,\qquad Z=-x/y,\quad \rho=1/x.\]
+$75^2-2\cdot53^2=7$ だから $d_0$ は二つの埋め込みで共に正、ノルム七である。
+\begin{lemma}[原典の補題2.1]
+正の偶数 $m$ と無限位数の $P\in E(F)$ を固定して
+\[[m]E(F)=\Z P,\qquad \vl(Z(P))>1\quad(\frp\mid 2,7,11)\]
+とできる。ここで $\frp\mid p$ に対し $\vl(p)=1$ とする。
+\end{lemma}
+\paragraph{二つの曲線での降下}
+原典は $E$ と $E':y^2=x^3+4d_0^2x$ の二同種写像による降下を使う。非零の $x$ 座標の平方類を調べ、$O$ には $1$、$(0,0)$ にはそれぞれ $-d_0^2,4d_0^2$ の類を対応させる。二つの像の位数の積が $4\cdot2^{\rk E(F)}$ となる公式を使う。
+
+$\OO_F=\Z[\sqrt2]$ はミンコフスキーの上界 $\sqrt8/2<2$ よりイデアル類数一。単数の平方類は四個あり、$-1$ と $1+\sqrt2$ の符号で四通りを尽くす。特に総正な単数は平方である。
+\paragraph{第一の像}
+$(d_0)$ の外で $x\ne0$ の素イデアル位数が零でないとき、$x^3$ と $-d_0^2x$ の位数は異なる。小さい方が $y^2$ の位数なので偶数であり、従って $x$ の位数も偶数。候補は単数と $d_0$ で生成される八類に限られる。二捩れと $O$ で $1,-1,d_0,-d_0$ は実現する。
+\[v=-5+4\sqrt2,\qquad v^3-v=-8d_0,\qquad Q=(-d_0v,\,2\sqrt2\,d_0^2).\]
+実際に代入すると $x^3-d_0^2x=-d_0^3(v^3-v)=8d_0^4=y^2$。$Q$ の横座標は二つの実埋め込みで符号が逆になるため、上の四類の外にある。像は部分群なので八類を尽くす。
+\paragraph{第二の像}
+$E'$ の非零横座標は総正である。素イデアルでの整数値の位数を $b$ とすると、$b$ が奇数なら二項の位数が等しくなければならず
+\[3b=b+\ord_{\frp}(4d_0^2).\]
+$(\sqrt2)$ では $b=2$ となって奇数に反する。$(d_0)$ では $b=1$ の場合に $(x/d_0)^2+4\equiv0\bmod(d_0)$ が必要になる。実際 $x(x^2+4d_0^2)$ の位数が三のままでは平方にならない。$\F_7$ の平方は $0,1,2,4$ であり、$-4$ は含まれない。
+
+従って全ての位数は偶数で、イデアルが単項なので $x$ は平方と総正な単数の積、すなわち平方。第二の像は自明である。$8\cdot1=4\cdot2^{\rk E(F)}$ から階数一を得る。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$E(F)$\\階数一、捩れあり};\node[alt,text width=31mm](b)at(4.6,0){偶数 $m$ で倍化\\捩れを消す};\node[blk,text width=31mm](c)at(9.2,0){$\Z P$\\番号 $n$ は一意};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{さらに $2,7,11$ 上の局所群で原点の十分小さい開部分群に入るよう、$m$ をその有限指数の倍数に取る。}
+\end{panel}
+\section{点の座標と整数の区別}\label{parameter}
+モーデル・ヴェイユの定理により上の群は有限生成で、捩れを消した像は無限巡回群になる。局所群はコンパクトなので原点の開部分群の指数は有限。この二つが補題の最後の操作を許す。生成元 $P$ は、降下で使った具体的な $Q$ そのものと仮定しない。
+
+$O$ で $Z(O)=\rho(O)=0$ と定める。$Z$ は原点の局所パラメータで
+\[Z^2=\frac{x^2}{x^3-d_0^2x}=\frac{\rho}{1-d_0^2\rho^2},\qquad \rho=Z^2+\cdots .\]
+非零の二捩れ点は無限巡回群に入らないので、他の点で分母は消えない。良い還元の場所では、この群の点が還元で $O$ へ行く条件は $\rho$ の付値が正であることと同値になる。
+\paragraph{五点を先に名付ける}
+\[N_i=[n_i]P\ (1\le i\le3),\qquad H=[h]P,\qquad U=[z]P.\]
+これらが変数により指定される点であり、$n_i,h,z$ は点から存在が従う整数である。式の中で番号の値を求める操作は行わない。$H$ に対する整数 $h$ と、高さを表す関数 $h(\cdot)$ を区別する。
+\section{番号の大きさを測る}\label{canonical}
+$\rho(N_i)=r_{2i-1}+r_{2i}\sqrt2$ として六つの有理数を得る。これに $(r_7,r_8,r_9,r_{10})=(u_1,u_2,u_3,\tau)$ を続け、$\Ht=\max_{j\le10}h(r_j)$ と置く。
+\begin{prop}[原典の補題2.2の後半]
+標準高さを $h(x(Q))=2\wh h(Q)+O(1)$ で正規化する。そのとき
+\[\Ht\ge \wh h(P)\norm{\nn}_\infty^2-O(1),\qquad \wh h(P)>0.\]
+\end{prop}
+\begin{proof}
+高さの和と積の評価から $h(\rho(N_i))\le h(r_{2i-1})+h(r_{2i})+O(1)\le2\Ht+O(1)$。非零点では逆数を取っても高さは変わらず、標準高さは倍写像で $n_i^2$ 倍になる。$n_i=0$ では上の規約でよい。最大を取れば結論を得る。
+\end{proof}
+とくに $\log(1+\norm{\nn}_\infty)=O(\log(2+\Ht))$。後で使うのはこの緩い上界である。
+\section{十個の高さを一つにまとめる}\label{amplify}
+二つの有理数を足すと分母が相殺されることがある。原典は十二乗和でまとめ、\Vref{切断版高さ不等式の定理A} を射影直線の三点で使って、相殺の後にも高さが残ることを示す。
+\begin{lemma}[十二乗和]
+有理数 $x,y$ に対し $h(x^{12}+y^{12})\ge\max(h(x),h(y))-O(1)$。
+\end{lemma}
+\begin{proof}
+$x=u/s,y=v/s,\ \gcd(u,v,s)=1,\ s>0$ とし、$x^{12}+y^{12}=a'/b'$ を既約表示する。零の場合は直接分かるから $uv\ne0$ として
+\[b'u^{12}+b'v^{12}=a's^{12},\qquad L=\max(\abs u,\abs v,s).\]
+三項の最大公約数は $\abs{a'b'}$ を割る。$p$ が $u,v$ を共に割れば $p\nmid s$ なので第三項で評価し、そうでなければ最初の二項のどちらかで評価する。共通因子を除いた三項の根基は高々 $\abs{a'b'}L^3$、最大項は少なくとも $L^{12}/\abs{a'b'}$ である。
+
+ここで有理数の $abc$ 型評価を指数二で用いる。射影直線上で $D=0+1+\infty$、誤差の係数 $1/2$ とすれば対数高さの半分が切断値と定数で抑えられ、有限個の例外も定数に含められる。ゆえに
+\[L^{12}\ll\abs{a'b'}^3 L^6,\qquad L^6\ll\max(\abs{a'},b')^6.\]
+$\log L$ は $h(x),h(y)$ の両方以上なので結論を得る。
+\end{proof}
+\[T_1=r_1,\quad T_j=T_{j-1}^{12}+r_j^{12}\ (2\le j\le10),\qquad K=\frac{10+164T_{10}^{1024}}{1+T_{10}^{1024}}.\]
+補題を九回使って $h(T_{10})\ge\Ht-O(1)$。$K$ を定める有理写像の分子分母には共通根がなく、次数が $1024$ なので $h(K)=1024h(T_{10})+O(1)$。最後に非負整数 $i_0$ を固定した有限範囲で選び
+\[A=K^{48+24i_0}=e/d\quad(\gcd(e,d)=1,\ e,d>0).\]
+原典の比較に必要な $h(A)\ge96\Ht-O(1)$ は余裕をもって得られる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$r_1,\ldots,r_6$\\三点の座標};
+\node[alt](b)at(0,-1.42){$r_7,\ldots,r_{10}$\\候補と $\tau$};
+\node[blk](c)at(4.1,-.71){十二乗和を九回\\$T_{10}$};
+\node[blk](d)at(7.35,-.71){次数 $1024$\\$K$};
+\node[alt](e)at(10.13,-.71){冪を取る\\$A$};
+\draw[go](a.east)--(c.west);\draw[go](b.east)--(c.west);\draw[go](c)--(d);\draw[go](d)--(e);
+\end{tikzpicture}
+\captionof{figure}{$T_j,K,A$ は全て既存の座標の式として計算する。十個の $r_j$ を新たに自由変数として加える必要はない。}
+\end{panel}
+\paragraph{分母に現れる素数}
+$10\le K<164$、従って $A\ge10^{48}>2^{150}$。$K=10+154T_{10}^{1024}/(1+T_{10}^{1024})$ の既約分母に奇素数 $p$ が残れば $T_{10}$ は $p$ で単元で $T_{10}^{1024}\equiv-1$。その位数は $2048$ なので $p\equiv1\bmod2048$。$2$ で単元なら $1+T_{10}^{1024}$ の付値は一で $154$ が消し、単元でない場合も分母に $2$ は残らない。よって $e,d$ はともに平方で、$K\equiv10$ が $7,11$ で成り立つ。指数が $24$ の倍数だから $A\equiv1$ が両方で成り立つ。$11$ では $10\equiv-1$ を使った。
+\exercises
+\begin{exercise}
+$v=-5+4\sqrt2$ の二つの符号と $-d_0v$ の符号を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$32>25$ より第一で $v>0$、第二で $v<0$。$d_0$ は総正だから横座標は順に負、正となる。
+\end{proof}
+\begin{exercise}
+$O$ を $[m]$ で表す際、アフィンな原像を一つ挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$m$ は偶数なので $[m](0,0)=O$。原点自身を座標の無限遠として扱う分岐を、原像を選ぶ段階で追加せずに済む。
+\end{proof}
+\begin{exercise}
+$p$ が奇素数で $x^{1024}=-1$ が $\F_p$ で成り立つとき、位数がちょうど $2048$ なのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+$2048$ 乗は一だが $1024$ 乗は一でない。$2048$ の全ての真の約数は $1024$ を割る。
+\end{proof}
+\begin{exercise}
+$d\equiv1\bmod56$ を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$K$ の既約分母は $2,7$ と互いに素で、その $48+24i_0$ 乗が $d$。奇数の平方は法八で一、七の単元の六乗は一だから両方で一になる。
+\end{proof}
+\chapter{十二の標点と単純な接触}\label{c3}
+\Cl{原典 pp.4–5、式(2.1) と補題2.3。$h$ は対数高さ、$A$ は第2章の有理数、$\eta$ は第1章の傾きである。}
+\section{二次式が一致できる回数}\label{marks}
+三つの候補を $\un=(u_1,u_2,u_3)$、三点に付く整数を $\nn=(n_1,n_2,n_3)$ とした。次の二式を作る。
+\[u(X)=u_1+u_2X+u_3X^2,\qquad n(X)=n_1+n_2X+n_3X^2.\]
+もし $\un\ne\nn$ なら、差が零となる有理数は高々二個。そこで
+\[\ms=\{2^{30i}:0\le i\le5\},\qquad \jw=\{\pm m:m\in\ms\}\]
+の十二の標点を選ぶ。$u(a)-n(a)\ne0$ である十個以上の場所で、その分子を割る素数がどれくらいあるかを調べたい。例えば $u(X)-n(X)=X^2-1$ なら、$a=1,-1$ の二つはこの用途には使えない。
+\begin{panel}
+\begin{tikzpicture}[x=.88cm,y=.68cm,font=\small]
+\foreach \i in {0,...,5}{
+\pgfmathtruncatemacro{\e}{30*\i}
+\node at({2.2*\i},2.13){$2^{\e}$};
+\foreach \j in {0,1}{
+\ifnum\i=0\draw[coral,thick]({2.2*\i},\j)circle(3pt);\else\fill[tealbook]({2.2*\i},\j)circle(2.6pt);\fi}}
+\node[left]at(-.52,1){$+$};\node[left]at(-.52,0){$-$};
+\end{tikzpicture}
+\captionof{figure}{差が $X^2-1$ のとき。白抜きの二か所を捨てても、残り十か所にどれほどの重みが残るかはまだ分からない。}
+\end{panel}
+\section{二つの傾きを同時に調べる}\label{simple}
+\[t_0=\eta,\quad t_1=\eta/A,\quad f(X)=\prod_{m\in\ms}(X^2-m^2),\qquad J=\prod_{\nu=0}^1\frac{f(t_\nu)}{t_\nu^{14}}.\]
+$t_0t_1J\ne0$ を課す。各 $t_\nu=A_\nu/B_\nu$ は既約表示で $B_\nu>0$ とする。$\Hh=h(t_0)+h(t_1)$ と置く。有限集合 $\Sigma$ に $2,7,11$ と全標点および異なる標点の差の素因数を入れる。これは後に固定した有限個だけ拡大してよい。
+\begin{definition}[単純な接触]
+有限素数 $p$ について
+\[m_p=\sum_{\nu=0}^1\left(\vp(A_\nu)+\vp(B_\nu)+\sum_{a\in\jw}\vp(A_\nu-aB_\nu)\right).\]
+$p\notin\Sigma$ で $m_p=1$ となり、ある $\nu$ で $\vp(A_\nu-aB_\nu)=1$ なら $p\in\lsel_a$ とする。
+\end{definition}
+和は非負整数の和である。従って $p\in\lsel_a$ のとき他の項は全て零であり、$t_0,t_1$ は両方とも単元、$\vp(J)=1$ となる。標点が違えば $\lsel_a$ は互いに交わらない。$m_p=1$ だけでは零や無限遠への接触も入るので、最後の条件が要る。
+\begin{example}[法二十三で見る二つの状況]
+$A=10^{48}$ とし、$\Sigma$ を今の最小限の集合とする。法 $23$ の正標点は指数の順に $1,3,9,4,12,13$。これらと負標点は全て異なり、いずれも零ではない。$A\equiv18\bmod23$、$A\equiv225\bmod529$ を使うと次のようになる。
+\begin{center}\small\begin{tabular}{cccc}\toprule $\eta$&$(t_0,t_1)\bmod23$&$(t_0,t_1)\bmod529$&$m_{23}$\\\midrule $18$&$(18,1)$&$(18,254)$&$1$\\$24$&$(1,9)$&$(24,515)$&$2$\\\bottomrule\end{tabular}\end{center}
+上の行では $18$ は標点でなく、$254-1=11\cdot23$ だから $23\in\lsel_1$。下の行では $24-1=23$ に加え、$2^{60}\equiv101\bmod529$ なので $515-101=18\cdot23$。二つの接触が重なり、どの $\lsel_a$ にも入らない。この例は接触の定義だけを調べている。
+\end{example}
+\section{積の上での切断}\label{truncated}
+\begin{lemma}[原典の補題2.3]
+ある固定した非零多項式 $G\in\Z[X,Y]$ があり、$G(t_0,t_1)\ne0$ なら
+\[\sum_{a\in\jw}\sum_{p\in\lsel_a}\log p\ge7\Hh-O(1),\qquad \sum_{p\in\lsel_a}\log p\le\Hh+O(1)\quad(a\in\jw).\]
+\end{lemma}
+\begin{proof}
+$\PP^1\times\PP^1$ の縦と横に、十二の標点と零、無限遠に対応するファイバーを取る。各向きに十四本で、全体が被約単純正規交差因子 $D$ となる。標準束は $\OO(-2,-2)$ なので対数標準束は $\OO(12,12)$ である。
+\begin{panel}
+\begin{tikzpicture}[x=.93cm,y=.68cm,font=\small]
+\foreach \x in {0,1.2,2.4,3.6,4.8}{\draw[tealbook](\x,0)--(\x,4.3);}
+\foreach \y in {.4,1.6,2.8,4}{\draw[slate](-.27,\y)--(5.2,\y);}
+\fill[coral](1.2,2.8)circle(3pt);\fill[coral](3.6,2.22)circle(3pt);
+\node[alt](a)at(9.1,3.2){交点　$m_p\ge2$\\切断値 $\log p$};
+\node[blk](b)at(9.1,.95){一本の上　$m_p\ge1$\\切断値 $\log p$};
+\draw[go](a.west)--(1.46,2.83);\draw[go](b.west)--(3.85,2.17);
+\end{tikzpicture}
+\captionof{figure}{一部のファイバーだけを描いた。交点で二本に触れても、切断版ではその素数の重みは一度である。}
+\end{panel}
+\Vref{Vojta予想の原稿} の定理Aを、次数一、巨大直線束 $\OO(1,1)$、許容係数 $1/2$ で用いる。アフィン部分の例外集合上で消える非零多項式を一つ選び、係数の分母を払って $G$ とする。$p\notin\Sigma$ での切断値は $m_p>0$ のときだけ $\log p$。従って
+\[\sum_{\substack{p\notin\Sigma\\m_p>0}}\log p\ge(12-1/2)\Hh-O(1).\]
+他方、整数 $A_\nu,B_\nu,A_\nu-aB_\nu$ の絶対値の対数はそれぞれ $h(t_\nu)+O(1)$ 以下であるから、重複度を込めた総量は
+\[\sum_p m_p\log p\le14\Hh+O(1).\]
+整数 $m\ge0$ について $\ind_{m=1}\ge2\ind_{m>0}-m$。従って $m_p=1$ の素数は少なくとも $(23-14)\Hh-O(1)=9\Hh-O(1)$ の重みを持つ。零と無限遠に対応する $A_\nu,B_\nu$ の分を高々 $2\Hh$ 引けば、第一の式となる。
+
+最後に固定した $a$ への接触だけなら、二つの整数 $A_\nu-aB_\nu$ の積の絶対値の対数を超えない。これで第二の式も得られる。
+\end{proof}
+\section{例外集合に入る直線を外す}\label{exception}
+傾き $\eta$ をいくら変えても $(t_0,t_1)$ は $Y=X/A$ という一直線上にある。もしこれが $G=0$ に含まれたら、例外を避けられない。そこで第2章の指数の選択肢を
+\[0\le i_0\le\deg G\]
+とする。$K\ge10$ なので全ての $A$ は異なる。$G(X,X/A)$ が恒等的に零なら $AY-X$ が因子であり、異なる一次因子は高々 $\deg G$ 個。よって少なくとも一つは使える。その直線上で除くべき根は有限個である。有限個の選択は多項式を掛けて表せるので一変数も増やさない。
+\paragraph{算術テンソル幾何との関係}
+原典は前章の射影直線と本章の直積という二か所で、定理Aの次数一の場合を引用する。定理Aに至る算術テンソル幾何による比較は \bookref{8}{第8巻第4章} を参照されたい。本章では特に、素数が重なったときに一度だけ数えることが第二の評価との引き算を可能にする。\bookref{58}{第58巻} で同じ切断が上界を作るのに対し、ここでは単純な接触の下界に読み替えた。
+\clearpage
+\exercises
+\begin{exercise}
+$u(X)-n(X)=X^2-2^{30}X$ のとき、使えない標点を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+根の一つは零で標点に含まれない。残る $2^{30}$ のみが使えない。
+\end{proof}
+\begin{exercise}
+$m=0,1,2,3$ で $2\ind_{m>0}-m$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $0,1,0,-1$。三以上で負の寄与を許すため、重複が何回かを個別に求めずに下界が出る。
+\end{proof}
+\begin{exercise}
+標点を $s$ 個にし、同じ二方向と許容係数を使うと、単純な接触の重みの下界の係数はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+対数標準束は $\OO(s,s)$、重複を含む総量は係数 $s+2$。零と無限遠を除くと $2(s-1/2)-(s+2)-2=s-5$ となる。
+\end{proof}
+\begin{exercise}
+$G(X,Y)=(X-3Y)(X-5Y)$ のとき $G(X,X/A)$ が恒等的に消える $A$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$X^2(1-3/A)(1-5/A)$ なので $3,5$。三つ異なる非零の $A$ を用意すれば少なくとも一つの直線が残る。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{有理数の候補が整数に一致するまで}\label{c4}
+\Cl{原典 pp.8–9、命題4.1の必要条件、補題4.2、命題4.3。ここで全ての $Q_T$ を定義する。$C$ は第5章に現れる固定した正整数である。}
+\section{二つの平方条件が強制すること}\label{squares}
+有理数 $b,\Lambda\ne0$ に対して、四つの有理数 $s,t,z_*,z_0$ に
+\[\begin{aligned}z_*^2&=(1-b)(s^4-b^2)(t^4-b^2),\\\Lambda z_0^2&=(s^2+b)(t^2+b),\qquad z_*z_0\ne0\end{aligned}\]
+を課す。ここで $t$ は新しい平方条件の変数で、元の最終座標はすでに $\tau$ に移してある。
+\begin{lemma}[必要条件]
+上の二式が可解なら、$\Lambda>0$ であり、$b$ の全ての極で付値は偶数である。
+\end{lemma}
+\begin{proof}
+まず $\vp(b)$ が負の奇数なら $\vp(1-b)=\vp(b)$。ところが $4\vp(s)$ と $2\vp(b)$ は異なり、$s^4-b^2$ の付値はその小さい方で偶数。$t$ にも同じ議論が通る。最初の右辺は奇数付値になり、非零平方に反する。
+
+$b>0$ なら第二式の右辺は正。$b<0$ なら最初の式を正の数 $(1-b)(s^2-b)(t^2-b)$ で割れば $(s^2+b)(t^2+b)>0$ となる。$z_0\ne0$ だから $\Lambda>0$ が従う。
+\end{proof}
+この条件を検査したい $b$ を、後で十二の標点の情報から作る。「極の付値が偶数」という条件が、ある場所で比が合わないことを排除する。
+\section{五点から一個の有理数を作る}\label{query}
+第2章の五点から
+\[V=H-[C]P,\quad N(a)=N_1+[a]N_2+[a^2]N_3,\quad V_a=U-[C]N(a)\]
+を作る。$H,V\ne O$ を要求する。$N(a)=[n(a)]P$ なので、式の右辺は未知の整数を変数にしなくても計算できる。
+\paragraph{場所ごとの六つの量}
+各標点 $a$ に対して次の六つを一つのリストにする。
+\[\sel_a=\left(\rho(H),\rho(U),\rho(V^\sigma),\rho(V_a^\sigma),\ \frac{Z(U)}{Z(H)}-u(a),\ \frac{Z(V_a^\sigma)}{Z(V^\sigma)}-u(a)\right).\]
+共役点には共役曲線で同じ座標式を使う。最初の四つは原点への近さを、最後の二つは候補とパラメータの比との近さを検査する。
+\paragraph{有理式の組合せ}
+\[g_a=(t_0-a)(t_1-a),\qquad G_a=\frac{11J}{11J+g_a^2},\qquad B(\xi)=\frac{154J}{154J+\xi^4},\]
+\[\Psi=\prod_{a\in\jw}\left(1-G_a+G_a\prod_{\xi\in\sel_a}B(\xi)\right),\qquad \Theta=\Tr_{F/\Q}\Psi,\]
+\[\bpr=\Theta^2+\frac{11RJ}{1+J^2},\qquad b=\frac{112JR^4}{\bpr^2}.\]
+同じ値がリストに複数回出ればその回数だけ掛ける。$\Psi$ は $F$ に値を持つが、トレースで $\Theta$ は有理数となる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){二つの比と四点\\$\sel_a$};\node[alt,text width=31mm](b)at(4.6,0){十二の標点で積\\$\Psi\in F$};\node[blk,text width=31mm](c)at(9.2,0){トレースを取る\\$\Theta\in\Q$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$G$ は例外集合を除く二変数多項式、$G_a$ は標点 $a$ を選ぶための有理式である。}
+\end{panel}
+\begin{definition}[切断 $T$ での問い]
+五つの点は $[m]E(F)$ から選ぶ。$\un,w,\eta$ と平方条件の変数は有理数とし、有限個の $i_0$ のどれかで
+\[q(\un,w)=0,\quad G(t_0,t_1)\ne0,\quad t_0t_1J\Lambda\ne0,\quad H,V\ne O\]
+を課し、全ての計算に使う分母を非零とする。さらに上で得た $b,\Lambda$ の二つの平方条件と、第1章の $h(\eta)>\log T$ の有限条件を課す。この連立条件の可解性を $Q_T$ とする。
+\end{definition}
+この時点で $u_i,w$ の整数性は仮定しない。$\Sigma$ には $C$ の素因数と悪い還元の素数も加えておく。有限個の切断値が失われるだけなので前章の評価は有界な差で保たれる。
+\section{六つ全てが小さくなる場所}\label{choose}
+\begin{lemma}[場所の存在]
+$Q_T$ の解を取り $p\in\lsel_a,\ \vp(\Lambda)=0$ とする。ある $\frp\mid p$ で $\sel_a$ の全ての成分の付値が正になる。
+\end{lemma}
+\begin{proof}
+$\vp(g_a)=\vp(J)=1$ なので $G_a$ は法 $p$ で一である。別の $a'$ では $g_{a'}$ は単元だから $G_{a'}$ は零に還元される。$p$ は非分岐、$p\nmid154$ なので、各 $\frp\mid p$ で $\vl(154J)=1$、$4\vl(\xi)$ は四の倍数か無限大である。分母の最小付値は一意となり
+\[B(\xi)\equiv\begin{cases}1&\vl(\xi)>0,\\0&\vl(\xi)\le0\end{cases}\pmod{\frp}.\]
+従って $\Psi$ はその場所で六つ全ての付値が正のときだけ一に還元される。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.62cm,font=\small]
+\foreach \i in {1,...,6}{
+\node at({1.15*\i},3.1){$\xi_{\i}$};
+\ifnum\i=4\draw[coral](4.6,1.95)circle(2.6pt);\else\fill[tealbook]({1.15*\i},1.95)circle(2.6pt);\fi
+\ifnum\i=2\draw[coral](2.3,.8)circle(2.6pt);\else\fill[tealbook]({1.15*\i},.8)circle(2.6pt);\fi}
+\node[left]at(.6,1.95){$\frp_1$};\node[left]at(.6,.8){$\frp_2$};
+\foreach \j in {.8,1.95}{\draw[go](7.35,\j)--(8.45,\j);\node[right] at(8.46,\j){$\Psi\equiv0$};}
+\end{tikzpicture}
+\captionof{figure}{分裂した場合の反証の仮定。各量ごとには付値が正の場所があっても、一行に全ての塗った点がそろわなければ両方の積が消える。}
+\end{panel}
+もし求める場所がなければ全ての場所で $\Psi$ は零に還元されるから、$\vp(\Theta)\ge1$。一方 $\lambda_0=\vp(R)=-\vp(1+\Lambda^2)\le0$。$\bpr$ の第一項は付値二以上、第二項は $1+\lambda_0$ なので
+\[\vp(\bpr)=1+\lambda_0,\qquad \vp(b)=1+4\lambda_0-2(1+\lambda_0)=-1+2\lambda_0.\]
+これは負の奇数で、二つの平方条件の必要性に反する。
+\end{proof}
+\section{二つの比を引き算する}\label{compare}
+求めた $\frp$ において $H,U,V^\sigma,V_a^\sigma$ は形式群に入る。$L=Z(U)/Z(H)$ と $L'=Z(V_a^\sigma)/Z(V^\sigma)$ はどちらも $u(a)$ との差が極大イデアル $\frm_\frp$ に入る。比自体が整であることはまだ分からない。
+\paragraph{分母を払った関係}
+五点の定義から
+\[[h]U=[z]H,\qquad [h-C]V_a^\sigma=[z-Cn(a)]V^\sigma.\]
+形式群の整係数の乗法級数は、形式群の点 $W$ について $Z([l]W)=Z(W)(l+\epsilon)$、$\epsilon\in\frm_\frp$ と書ける。これは $W=O$ でもよい。二式に使い、$Z(H)$ と $Z(V^\sigma)$ でそれぞれ割れば
+\[(h+\epsilon_1)L=z+\epsilon_2,\qquad (h-C+\epsilon_3)L'=z-Cn(a)+\epsilon_4.\]
+左の比をそれぞれ $u(a)$ へ置き換える誤差は、係数が整なので極大イデアルに入る。二つの等式を引くと
+\[(C+\epsilon_5)u(a)=Cn(a)+\epsilon_6.\]
+$p\nmid C$ なので係数は単元である。右辺が整だからここで初めて $u(a)$ も整と分かり、還元すれば $u(a)\equiv n(a)\bmod p$。両方が有理数であるため、$\frp$ での情報は有理素数 $p$ での合同になる。
+\notice{順序の注意}{最初の式からいきなり $hu(a)\equiv z$ と書くと $\epsilon_1u(a)$ の付値が不明である。誤差を係数に含めたまま、先に単元を作るのが補題4.2の要点である。}
+\section{高さで相違を排除する}\label{budget}
+\begin{prop}[原典の命題4.3]
+元の入力を固定する。十分大きな $T$ では $Q_T$ の全ての解について $\un=\nn$ である。
+\end{prop}
+\begin{proof}
+$\un\ne\nn$ と仮定する。第3章で得た重み $7\Hh-O(1)$ から、差が零となる高々二つの標点を捨てる。各標点は高々 $\Hh+O(1)$ なので $5\Hh-O(1)$ が残る。
+
+さらに $\vp(\Lambda)\ne0$ の素数を捨てる。既約な分子と分母の積の対数は高々 $2h(\Lambda)$ であり、$\Lambda=(1+M\tau)(\eta^2+4)-1$ から
+\[2h(\Lambda)\le4h(\eta)+2h(\tau)+O(1)\le4\Hh+2\Ht+O(1).\]
+残る各素数は、前節により対応する非零の $u(a)-n(a)$ の既約分子を割る。重複がないので
+\[\Hh-2\Ht-O(1)\le\sum_{u(a)\ne n(a)} h(u(a)-n(a)).\]
+固定された $a$ について $h(u(a))\le3\Ht+O(1)$。$n(a)$ は整数で、第2章より $h(n(a))=O(\log(2+\Ht))$。十二個を足すと右辺は $36\Ht+O(\log(2+\Ht))$ 以下である。一方 $A=t_0/t_1$ だから $\Hh\ge h(A)\ge96\Ht-O(1)$。従って
+\[(96-2-36)\Ht=58\Ht\le O(\log(2+\Ht)).\]
+これで $\Ht$ は有界になり、直前の総和の評価から $\Hh$ も有界。ところが $\log T<h(\eta)\le\Hh$ なので、固定した入力で $T$ を大きくすると不可能である。
+\end{proof}
+こうして $\un=\nn$ なら三つの候補は整数。$q=0$ と第1章から $w$ が整数、従って $\tau$ も整数になる。平方条件が与える $\Lambda>0$ を使うと $\tau\ge0$。元の解がない場合、十分大きい $T$ では $Q_T$ は不可解でなければならない。
+\clearpage
+\exercises
+\begin{exercise}
+$\vp(b)=-3$ で $\vp(s)=-2$ とする。$\vp(s^4-b^2)$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$-8$ と $-6$ の小さい方で $-8$。平方条件の最初の右辺には $1-b$ の奇数付値が残る。
+\end{proof}
+\begin{exercise}
+$\vp(\Lambda)=0$ かつ $\vp(1+\Lambda^2)=2$ のとき、全ての場所で検査が失敗すれば $\vp(b)$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$\lambda_0=-2$ なので $-1+2\lambda_0=-5$。$\Lambda$ が単元でも $R$ が単元とは限らない。
+\end{proof}
+\begin{exercise}
+$p\mid h$ なら $L$ の式だけで $u(a)$ を決めにくい理由を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+$h+\epsilon_1$ が単元でなく、割ると付値を失う。二式の差の係数 $C+\epsilon_5$ にはその問題がない。
+\end{proof}
+\begin{exercise}
+$h(A)\ge96\Ht-O(1)$ の $96$ を定数 $c$ に変えると、この段階で十分な条件は何か。
+\end{exercise}
+\begin{proof}[解答]
+同じ引き算で $(c-38)\Ht$ が残る。従って $c>38$ なら対数の項と比較して有界性を得る。
+\end{proof}
+\chapter{多くの素数で一つの比較点を使う}\label{c5}
+\Cl{原典 pp.5–8、命題3.1、補題3.2・3.3、pp.10–11 の補題5.1と命題5.2、付録A。ここから元の解を一つ固定し、$\un=\nn$ とする。}
+\section{二つの還元の位数}\label{orders}
+第4章は必要条件から出発した。今度はどの $T$ に対しても $Q_T$ の解を作りたい。$G(X,X/A)$ が非零になる $i_0$ を固定しておく。比較点 $U$ は一個だけだが、各標点で別々の整数 $n(a)$ に対応させる。そのための合同式の法に楕円曲線の還元の位数が現れる。
+
+$p\equiv1\bmod8,\ p\equiv3\bmod7$ の素数を $p=a_p^2+b_p^2$、$a_p$ 奇数、$b_p$ 偶数と書く。原典で使う二つの位数は
+\[d^\pm(p)=(a_p\pm1)^2+b_p^2=p+1\pm2a_p.\]
+実際、$2$ は平方剰余なので $p$ は $F$ で分裂する。$7$ は平方非剰余であり、二つの $d_0$ の還元の積は $7$ だから、二つの曲線は $y^2=x^3-x$ の互いに異なる平方類による二次捩りである。
+
+原典は $\sqrt{-1}$ による自己同型とフロベニウスの可換性から、後者がノルム $p$ のガウス整数に対応することを使う。トレースの候補は $\pm2a_p,\pm2b_p$。有理二捩れのため位数は四の倍数であり、$p+1\equiv2\bmod4$ なので $\pm2a_p$ の方が残る。捩りで符号が入れ替わる。
+\begin{example}[小さい素数での照合]
+$\sqrt2$ の二つの値をそれぞれ代入して、$x$ を全て走らせ、右辺が零なら一点、非零平方なら二点、最後に $O$ を一点加えた。各組は表の左からの対応順である。
+\begin{center}\small\begin{tabular}{ccccc}\toprule $p$&$(a_p,b_p)$&$\sqrt2\bmod p$&$d_0\bmod p$&実際の位数\\\midrule $17$&$(1,4)$&$6,11$&$12,2$&$20,16$\\$73$&$(3,8)$&$32,41$&$58,19$&$68,80$\\$241$&$(15,4)$&$22,219$&$114,36$&$212,272$\\$353$&$(17,8)$&$167,186$&$49,101$&$320,388$\\\bottomrule\end{tabular}\end{center}
+例えば $17$ と $73$ を無造作に選ぶと $17\mid68$ となる。素数と他の位数が互いに素という条件は自動ではない。
+\end{example}
+\section{二十四本の一次式と一つの二次式}\label{primeinput}
+$U_0,\VV$ を第一章の値とし、ここでは $U_c=U_0,V_c=\VV$ と略す。$e/d=A$ は既約である。$r=U_c a^2+V_c b_0^2$ となる補助素数を用いて
+\[X=ax-V_c b_0y,\qquad Y=b_0x+U_cay,\qquad \eta=X/Y\]
+と取る。展開すれば交差項が消えて
+\[U_cX^2+V_cY^2=r(x^2+U_c V_cy^2),\qquad \Lambda=\frac{r(x^2+U_c V_cy^2)}{Y^2}.\]
+そこで $q_*=x^2+U_c V_cy^2$ と、$m\in\ms$ についての
+\[X\pm mY,\qquad dX\pm emY\]
+を同時に素数にしたい。六個の $m$ に各四本で二十四本になる。$X/Y$ が十分大きい正の値を取る領域で全て正である。直接代入すると
+\[J=\frac{e^2Y^4}{d^{14}X^{28}}\prod_{m\in\ms}(X^2-m^2Y^2)(d^2X^2-e^2m^2Y^2).\]
+前の分数は有理数の平方。二十四個の素数を $p_i$ と書けば $J$ の平方類は $\prod_i p_i$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){整数対\\$(x,y)$};
+\node[alt](b)at(3.58,.85){二次式\\$x^2+U_cV_cy^2$};
+\node[blk](c)at(3.58,-.85){一次変換\\$(X,Y)$};
+\node[alt](d)at(8.63,.85){素数 $q_*$\\$\Lambda\in rq_*\isq$};
+\node[blk](e)at(8.63,-.85){二十四個の素数 $p_i$\\$J\in(\prod_i p_i)\isq$};
+\draw[go](a.east)--(b.west);\draw[go](a.east)--(c.west);\draw[go](b)--(d);\draw[go](c)--(e);
+\end{tikzpicture}
+\captionof{figure}{$\isq$ は零でない有理数の平方の集合。$q_*$ と $p_i$ は同じ整数対から作り、別々に選ばない。}
+\end{panel}
+\paragraph{原典が要求する同時性}
+ここで使う補題3.3は、次の性質を持つ傾きが無限にあるという主張である。$p_i,r,q_*$ は任意の固定した範囲の外に取れる。
+\begin{center}\small\begin{tabular}{cl}\toprule 場所&指定する性質\\\midrule $p_i$&各傾きと各標点に一個の単純な接触、$R$ は単元\\$r,q_*$&互いに異なり法八で一、$\vp(\Lambda)=\vp(R)=1$\\同上&$J$ と $1+J^2$ は単元\\$2,7,11$&$2,7$ で $\eta$ の極を深く、$\eta\equiv3\bmod11$\\実数&$t_0,t_1>100\max\ms$\\\bottomrule\end{tabular}\end{center}
+さらに $j=7\prod p_i$ と $rq_*$ は互いの素因数を法として非零平方となる。位数に関する追加条件は次節で述べる。無限個の候補があれば、非零多項式 $G(X,X/A)$ の根と第1章の有限個の禁止値を避けられる。
+\paragraph{補助素数と合同条件}
+原典の補題3.2では互いに素な正の奇数 $U_c,V_c$ に対し、値が法と互いに素になるような指定合同類で $U_ca^2+V_cb_0^2$ が任意に大きい素数になることを射類の素イデアル定理から導く。ここでは
+\[D_m^0=U_cm^2+V_c,\qquad E_m^0=U_ce^2m^2+V_cd^2\]
+の奇素因数のところで $r$ を平方、かつ $r\equiv1\bmod56$ に取る。変換の行列式は $r$ で、法 $r$ で像になる直線は上の二次式 $U_cX^2+V_cY^2=0$ に入り、標点のどの直線とも異なる。
+
+例として、$p_i$ が最初の傾きと $\pm m$ の接触なら $\Lambda\equiv D_m^0$、第二の傾きとの接触なら $\Lambda\equiv E_m^0/d^2$。これらの値は先に決まる。原典 pp.6–7 は $D_m^0E_m^0$ の奇素因数で各一次式が平方になるように合同類を設け、平方剰余の相互法則から $rq_*$ の平方条件を得る。逆向きには $\eta^2\equiv-V_c/U_c$ を $J$ に代入した平方類を使う。両方向が第6章で必要になる。
+\section{共通因子を固定整数で抑える入力}\label{sieve}
+各 $p_i$ は $1\bmod8,3\bmod7$ で、$D_i=\lc(d^+(p_i),d^-(p_i))$ と置く。原典の命題3.1が加える中心条件は、奇座標 $a_{p_i}$ の符号を独立にどのように選んでも
+\[\gcd\left(\lc_i d^+(p_i),\lc_i d^-(p_i)\right)\mid C_0\]
+となることである。$C_0$ は $14$ の倍数で、入力や一次式に依存しない。従って $i\ne j$ なら $\gcd(D_i,D_j)\mid C_0$。素数ごとに $i$ での最大付値を正符号側、$j$ の最大を負符号側に向ければよい。$C=154C_0$ と固定する。
+\paragraph{付録Aが解決しようとする点}
+命題3.1は、原点を含まない固定長方形 $\mc B$、正定値二次式 $x^2+\alpha y^2$、箱上正で対ごとに独立な原始一次式二十四本、指定合同類についての主張である。法は $56$、千以下の各素数、$\alpha$、一次式二本の係数行列式の素因数の倍数。法を割る各素数で全ての値が単元となり、一次式には上の二つの剰余を指定する。さらに千より大きい法の素因数では一次式が $-1$ に合同にならないようにする。
+
+箱を $N$ 倍し、その中で二十五個の素数値を与える組を数える。付録Aの式(A.1)では位数条件の前の個数が
+\[(1/2+o(1))B_N,\qquad B_N=\frac{\op{area}(\mc B)\,\mf S N^2}{(\log N)^{25}}\]
+となる。$\mf S$ は指定合同類を含む局所密度を $(1-1/\ell)^{25}$ で割った因子の積。二次式は大きさ $N^2$ 程度で、対数の係数が二になる。\awref{Achenjang–Woo} の方法を固定した箱に移す部分は原典 pp.13–19 で別途論証される。円板全体での個数だけでは箱の面積に比例する漸近式にはならず、角度を付けた和も必要になる。
+\paragraph{位数の二つの符号}
+二つの一次式の値をそれぞれ平方和に持ち上げる。法 $\ell$ でノルム $t$ を固定したとき、$\ell\mid t+1\pm2a$ なら奇素数では一方の座標が決まり、もう一方は高々二通り。二組なら大きな $\ell$ で条件付きの割合は $O(\ell^{-2})$。同じ組で両符号に現れる場合も $a\equiv0,\ t\equiv-1$ が必要である。小素数では $\ell^h$ まで割れる割合を $O(\ell^{-h/2})$ で抑える。
+
+原典の式(A.3)は、局所の割合 $\theta$ を全体の個数の上界 $C_1\theta B_N+O_{\rm data}(N^{1.6})$ に渡す。$C_1$ は絶対定数である。これと大素数の直接計数を使い、先に十分大きい絶対定数 $Y_0$ を取り、その後で小素数の指数 $h_0$ を決め、$C_0=\prod_{\ell\le Y_0}\ell^{h_0}$ とする。ここでは付録Aの解析的評価を入力として用いる。
+
+さらに箱をあらかじめ縮め、異なる一次式の比が正の整数から離れるようにしておく。$d^\pm(p_j)=p_j+O(\sqrt{p_j})$ より、大きな $N$ で $p_i\nmid D_j$ が異なる添字で従う。同じ添字では位数が四の倍数で $2p_i$ 未満だから、やはり割れない。
+\section{二回の中国剰余定理}\label{crt}
+\begin{lemma}[原典の補題5.1]
+以上の素数に対し $h>C$ と $z$ を選び、各 $p_i$ の上のある場所で $\sel_{a_i}$ の全ての成分を正の付値にできる。$a_i$ は対応する標点である。
+\end{lemma}
+\begin{proof}
+まず全ての $i$ について
+\[h\equiv0\bmod d^+(p_i),\qquad h\equiv C\bmod d^-(p_i)\]
+とする。二つの最小公倍数の最大公約数は $C$ を割るので両立する。$E$ の位数が $d^+(p_i)$ となる場所を選べば、そこで $H$ と $V^\sigma$ はどちらも形式群に入る。
+
+$c_i=n(a_i)$ と置く。$Z(H)$ と $Z(V^\sigma)$ の付値より大きい正整数 $B_i$ を選び、二回目に
+\[z\equiv hc_i\bmod D_ip_i^{B_i}\]
+を全ての $i$ で要求する。異なる二つの法の最大公約数は $C_0$ を割る。しかも $\gcd(D_i,C)\mid h$。実際各素数で $D_i$ の最大付値を与える側の合同から、$h$ はその冪を法として零か $C$ である。従って二つの法の最大公約数は $h(c_i-c_j)$ も割る。これで同時に $z$ を選べる。
+
+$[D_i]P$ と $[D_i]P^\sigma$ は共に選んだ場所の形式群に入り、そこで $p_i$ 倍はパラメータの付値を少なくとも一増やす。従って
+\[U-[c_i]H=[z-hc_i]P,\qquad V_{a_i}^\sigma-[c_i]V^\sigma=[z-hc_i]P^\sigma\]
+は深さ $B_i+1$ 以上に入る。形式加法が整なので、二つの比の分子を対応する $c_i$ 倍点のパラメータに置き換える誤差は分母の付値より深い。各比は $c_i=u(a_i)$ に還元され、四点の $\rho$ の付値も正である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,.85){$d_i^+\mid h$};
+\node[blk](b)at(0,-.85){$d_i^-\mid h-C$};
+\node[alt](c)at(4.45,0){$H,V^\sigma$ が原点へ\\分母の付値を測る};
+\node[blk](d)at(9.1,0){全ての $i$ に共通な $z$\\$D_ip_i^{B_i}\mid z-hc_i$};
+\draw[go](a.east)--(c.west);\draw[go](b.east)--(c.west);\draw[go](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{$B_i$ は $h$ を選んでから決める。先に $z$ まで選んでしまうと、必要な近似の精度が分からない。}
+\end{panel}
+\begin{example}[合同の両立だけを取り出す]
+表の $17,353$ を使うと $D_1=80,D_2=31040$。この二つだけの計算用に $C_0=560,\ C=86240$ として $h=108640$ を選べる。実際 $20,388$ は $h$ を割り、$16,320$ は $h-C=22400$ を割る。仮に $B_i=1,\ (c_1,c_2)=(2,5)$ とした合同なら
+\[z=99157280,\quad z-2h=72750\cdot1360,\qquad z-5h=9\cdot10957120\]
+が使える。二つの法の最大公約数は $80$ である。実際の深さの条件や二十四本の素数条件を満たすという例ではない。
+\end{example}
+\exercises
+\begin{exercise}
+$p=73$ の $a_p=3,b_p=8$ から二つの位数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(3+1)^2+64=80$、$(3-1)^2+64=68$。$a_p$ の符号を変えれば入れ替わる。
+\end{proof}
+\begin{exercise}
+$X,Y$ の変換行列の行列式を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$a\cdot U_ca-(-V_cb_0)b_0=U_ca^2+V_cb_0^2=r$。従って $r$ 以外の素数では可逆である。
+\end{proof}
+\begin{exercise}
+$p_i\mid D_j$ を許すと、二回目の合同で何が起こり得るか。
+\end{exercise}
+\begin{proof}[解答]
+二つの法の最大公約数に $p_i$ が新たに入る。$\gcd(D_i,D_j)\mid C_0$ の条件だけからはその因子を処理できない。
+\end{proof}
+\begin{exercise}
+$c_i=0$ なら分子の点が原点になる可能性を排除すべきか。
+\end{exercise}
+\begin{proof}[解答]
+排除しない。$Z(O)=\rho(O)=0$ であり分子が零でも比は定義できる。必要な非零条件は分母側の $H,V^\sigma$ である。
+\end{proof}
+\chapter{二つの平方条件を同時に満たす}\label{c6}
+\Cl{原典 p.8 の命題4.1、pp.10–11 の命題5.2、pp.21–25 の付録B。$x\in\Q^\times$ の平方類は $x$ に有理数の非零平方を掛けたもの全体である。}
+\section{十分条件の照合}\label{suff}
+第5章までに五点と傾きを作った。これだけでは二つの平方根を同時に持たせたことにはならない。原典は \bbref{Bhargava–Burungale の原稿} による判定を強め、以下の形を使う。
+\begin{prop}[原典の命題4.1の十分条件]
+$0<b<1,\ v_2(b)\ge3$、$b$ の極の付値が全て偶数とする。$b,1-b$ の平方類の正の平方自由代表を $j,k$ とする。さらに次を仮定する。
+\begin{enumerate}
+\item $j$ の素因数は一つが $7\bmod8$ で、残りは全て $1\bmod8$。$k>1$ である。
+\item $\Lambda\in rq_*\isq$ で、$r,q_*$ は相異なる $1\bmod8$ の素数。
+\item $j,k,rq_*$ は対ごとに互いに素である。$j,rq_*$ は互いの各素因数を法として平方、$k$ は $r,q_*$ を法として平方である。
+\end{enumerate}
+このとき第4章の二つの平方条件を同時に満たす有理数が存在する。
+\end{prop}
+まず前章で作った値がこれらを満たすことを確認する。
+\paragraph{接触素数}
+選んだ場所で六つの条件がそろうので $\Psi$ の還元は一である。他の場所では零か一。従ってトレース $\Theta$ は $p_i$ で一か二に還元される。$R$ は単元、$J$ は付値一なので $\bpr$ は単元であり $\vp(b)=1$ となる。
+\paragraph{二と七}
+$\nu_i=-\vp(t_i)$ を十分大きく取る。標点は整数だから $f(t_i)$ の十二の因子はそれぞれ付値 $-\nu_i$。$U_0$ は単元であり
+\[\vp(J)=2(\nu_0+\nu_1),\quad \vp(R)=2\nu_0,\quad \vp(G_a)=4(\nu_0+\nu_1).\]
+両方の素数で $\vl(154J)$ は奇整数、$4\vl(\xi)$ は偶整数か無限大である。分岐指数が高々二なので四乗で十分となる。分母に相殺が起こらず全ての $B(\xi)$ は整で、$\Psi\equiv1$ が付値四以上の精度で成り立つ。従って $\Theta\equiv2\bmod p^4$、第二項の付値を十分大きくすれば $v_2(\bpr)=2,v_7(\bpr)=0$。$112=16\cdot7$ より $v_2(b)\ge3,\ v_7(b)>0$ を得る。
+\paragraph{十一と残る二素数}
+法 $11$ で正標点は全て一、二つの傾きは三。$g_a$ は単元、$G_a\equiv0$ で、同じ偶奇の論法から $B(\xi)$ は整である。計算すると
+\[\Lambda\equiv1,\quad R\equiv1/2,\quad J\equiv8^{12}/3^{28}\equiv4,\quad \Theta\equiv2,\quad \bpr\equiv4,\quad b\equiv10.\]
+特に $1-b\equiv2$ は平方非剰余であり $k>1$。また $r,q_*$ では $\bpr$ の第二項が付値一で、第一項の付値は偶数か無限大である。従って $\vp(\bpr)\le1$、$\vp(b)\ge2$ で $1-b$ は平方単元になる。
+\paragraph{実埋め込み}
+$t_0,t_1>100\max\ms$ より $0<J<10^{-4}$、$g_a^2>1$。従って $0<G_a\le11J$、どちらの実埋め込みでも $0<B(\xi)\le1$ となる。分母も消えない。ゆえに
+\[\Theta\ge2(1-11J)^{12}>1,\qquad \bpr>1,\qquad 0<b\le112J/16<1.\]
+$b=112JR^4/\bpr^2$ から $j=7\prod_i p_i$ と分かる。これらの素数で全て正の付値を確認したので、負の奇数付値は他にもあり得ず $\gcd(j,k)=1$。$r,q_*$ の条件と前章の平方条件も合わせれば仮定はそろう。
+\section{二曲線上で指定する平方類}\label{pair}
+ここからは、なぜ上の十分条件が二つの平方根につながるかを追う。付録Bでは奇数の平方自由整数 $n$ を作り、$D=n,nk$ に対応する二曲線
+\[E_D:\quad y^2=x^3-D^2x\]
+の上で $x>D$ の有理点を求める。第2章の $E/F$ とは別の、$\Q$ 上の曲線である。必要な指定は
+\[x\in j\isq,\qquad x-D\in B_D\isq,\qquad B_nB_{nk}\in rq_*\isq.\]
+これができたとして結論を先に計算する。$x=bu^2$ と書いて $s_D=y/(u(x-D))$ とすれば
+\[s_D^2=b\frac{x+D}{x-D},\quad s_D^4-b^2=\frac{4b^2xD}{(x-D)^2}\in bD\isq,\quad s_D^2+b=\frac{2bx}{x-D}\in2B_D\isq.\]
+ゆえに $s=s_n,t=s_{nk}$ と取ると、第一の右辺の類は $k(bn)(bnk)$ で平方。第二の右辺の類は $(2B_n)(2B_{nk})$ で $\Lambda$ と同じ。いずれも非零で、欲しい二つの平方根が得られる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,minimum width=28mm](a)at(0,0){曲線 $E_n$\\$(j,B_n)$};
+\node[alt,minimum width=34mm](b)at(4.58,0){二点の式を掛ける\\$B_nB_{nk}$};
+\node[blk,minimum width=28mm](c)at(9.16,0){曲線 $E_{nk}$\\$(j,B_{nk})$};
+\draw[go](a)--(b);\draw[go](c)--(b);
+\end{tikzpicture}
+\captionof{figure}{両方で第一の類を $j$ に固定し、第二の類の積を $rq_*$ にする。}
+\end{panel}
+\section{二元体上の二つの行列}\label{twofield}
+付録Bの式(B.1)は二降下で得られる制約である。異なる奇素数について、$[q/p]$ を $q$ が法 $p$ で平方なら零、非平方なら一とする。非対角にこの値を入れ、行和が零になるよう対角を定めた行列を $A$ とする。この節の $A$ は第2章の有理数とは別である。$[-1/p]$ と $[2/p]$ を対角に置いた行列を $Y,Z$ と書く。演算は全て $\bbz$ 上で行う。
+\[Aa=Yb',\qquad Ab'=Yb'+Za.\]
+$D\equiv5\bmod8$ の場合、原典は $E_D(\Q)/(2E_D(\Q)+E_D[2])$ からこの解空間への単射を用いる。$a,b'$ は、二捩れの平行移動で正規化した $x,x-D$ の平方類の各素数の指数を法二で表す。
+\paragraph{六つの集合に縮める}
+$\epsilon=0,1$ に対し $D=nk^\epsilon$ とする。$J_0,K_0$ を $j,k$ の素因数集合、$K^{(0)}=\varnothing,K^{(1)}=K_0$ とする。新しい四素数 $P_0,P_3,P_4,P_5$ を使う。この節の $P_0$ は入力多項式とは別の記号である。
+\begin{center}\small\begin{tabular}{ccccccc}\toprule 添字&$0$&$1$&$2$&$3$&$4$&$5$\\\midrule 集合&$J_0$&$\{P_0\}\cup K^{(\epsilon)}$&$\{r,q_*\}$&$\{P_3\}$&$\{P_4\}$&$\{P_5\}$\\積の法八&$7$&$3$&$1$&$7$&$5$&$3$\\\bottomrule\end{tabular}\end{center}
+最初の三集合に中心 $p_*,P_0,q_*$ を一つずつ置く。ここで $p_*$ は $7\bmod8$ の因子。ほかの各頂点 $p$ には $1\bmod8$ の補助素数 $\ell_p$ を一つ用意し、その頂点と中心に対してだけ記号を一にする。$\epsilon=0$ で $K_0$ が抜けても対応する補助素数は残す。$n$ は $\epsilon=0$ の六集合と全補助素数の積である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.89cm,font=\small]
+\node[blk](a)at(0,1){中心 $c_i$};\node[alt](b)at(3.4,1){$\ell_p$};\node[blk](c)at(6.5,1){頂点 $p$};
+\draw[tealbook,thick](a)--(b)node[above,midway]{$1$};\draw[tealbook,thick](b)--(c)node[above,midway]{$1$};
+\node[right]at(7.68,1){$a_{c_i}=a_p$};
+\node[blk](d)at(0,-.42){中心 $c_i$};\node[alt](e)at(3.4,-.42){$\ell_p$};
+\draw[tealbook,thick](d)--(e)node[above,midway]{$1$};
+\node[right]at(5.47,-.42){$p$ が不在なら $a_{\ell_p}=a_{c_i}$};
+\end{tikzpicture}
+\captionof{figure}{補助頂点での式。$b'$ の方も同じ等式が出る。上段では両端の和が零、下段では一つだけ残った辺から等号が従う。}
+\end{panel}
+付録Bは、ほかの記号を中国剰余定理と算術級数に関するディリクレの定理で指定する。補助頂点の式で各集合の元の頂点の値が一定となり、中心以外の行で補助頂点の値が決まる。各集合で元の行を足すと補助頂点の項が消える。p.23 に現れる縮約後の二つの行列を、一行を六桁の列として書こう。
+\begin{center}\small\begin{tabular}{ccc}\toprule 行&$A_0$&$A_1$\\\midrule $0$&$110000$&$110000$\\$1$&$000110$&$000000$\\$2$&$000110$&$000110$\\$3$&$101101$&$111001$\\$4$&$011000$&$001010$\\$5$&$110000$&$110000$\\\bottomrule\end{tabular}\end{center}
+$\ol Y,\ol Z$ の対角は順に $(1,1,0,1,0,1),(0,1,0,0,1,1)$。このとき
+\[\mkA_\epsilon=\begin{pmatrix}A_\epsilon&\ol Y\\\ol Z&A_\epsilon+\ol Y\end{pmatrix},\qquad v_\epsilon=(1,0,0,0,0,0,\ 1,0,\epsilon,1,1,1)^{\rm t}.\]
+積を取ると $\mkA_\epsilon v_\epsilon=0$。上から二行目と左端の列を削った小行列はどちらも階数十一となることを、各列の一を選んで他の行に足す消去で確かめた。従って核は一次元である。原典 p.24 はこのベクトルを元へ戻すと補助頂点は全て零で
+\[d(a)=j,\qquad B_D=d(b')=jP_3P_4P_5(rq_*)^\epsilon\]
+となることを確認する。ここで $d(a)$ は一が立つ素数を掛けた数である。
+\section{核の次元と有理点の存在}\label{positive}
+ここまででは単射の行き先が一次元と分かっただけである。実際に非零類があるかを別に示す必要がある。原典は Tian–Yuan–Zhang の種点による判定を引用する。$D$ を、法八で七となる一因子、三となる一因子、残りは一となる順不同の因子に分ける。全て一より大きいものとする。各因子 $d$ に対して $\Q(\sqrt{-d})$ のイデアル類群の平方部分群の位数の偶奇を $\gamma(d)$ とする。各分解で $\gamma$ を掛けたものの和が奇数なら正の階数を与える、という判定である。
+\paragraph{六元集合での再計算}
+原典 pp.24–25 では補助素数を両端の間で移す対合により、異なる因子に両端が分かれる場合が対消滅する。残った項を六集合の分割で数える。ここから先の有限計算を本巻でも行った。各非空部分集合 $S$ に $A_\epsilon$ を制限し、行和が再び零になるよう対角を付け直す。
+\begin{center}\small\begin{tabular}{cl}\toprule 積の法八&用いる行列式\\\midrule $3,7$&最小添字の行と同じ列を除く\\$1$&最小添字の列を除き、$\ol Z$ の対角の制限を列に追加\\$5$&この因子を使わない\\\bottomrule\end{tabular}\end{center}
+空行列の行列式は一とする。六十三個の部分集合のうち、行列式が一となる個数は次の通りである。
+\begin{center}\small\begin{tabular}{crrr}\toprule &法八で七&法八で三&法八で一\\\midrule $\epsilon=0$&$8$&$6$&$5$\\$\epsilon=1$&$3$&$3$&$3$\\\bottomrule\end{tabular}\end{center}
+さらに六元集合の全二百三分割を列挙すると、両方で残るのは、順に七、三、一の因子を並べて
+\[(0,5,1234),\qquad (0,234,15),\qquad (0,1,2345)\]
+の三つだけである。例えば $234$ は添字 $2,3,4$ の集合である。寄与が奇数なので両曲線で正の階数が出て、先の単射の像が非零となる。従って求めた平方類が実現する。
+\notice{元の解からの方向}{第5章の傾きと点が十分条件を満たし、本章の二曲線から平方根を得る。これで全ての $T$ で $Q_T$ が可解になるという、原典の命題5.2に戻る。}
+\exercises
+\begin{exercise}
+$\Lambda\equiv1,\ J\equiv4,\ \bpr\equiv4\bmod11$ なら $b$ の剰余を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$R\equiv1/2$ だから $b\equiv112\cdot4/(2^4\cdot4^2)\equiv10$。$1-b\equiv2$ は法十一で平方にならない。
+\end{proof}
+\begin{exercise}
+$s_D^4-b^2$ の平方類から $x$ が消える理由を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$x=bu^2$ を代入すれば $4b^2xD/(x-D)^2=bD(2bu/(x-D))^2$ となる。
+\end{proof}
+\begin{exercise}
+$S=\{0,1\}$ に対して縮めた $A_0$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+非対角は上が一、下が零。対角を付け直すと上の行が $(1,1)$、下の行が $(0,0)$。積は $7\cdot3\equiv5\bmod8$ なので因子の候補からは外れる。
+\end{proof}
+\begin{exercise}
+一次元の解空間への単射だけから原典が欲しい点は得られるか。
+\end{exercise}
+\begin{proof}[解答]
+零空間からでも単射はある。曲線に正の階数があることを別に示し、二倍点と二捩れを法とした非零類が存在して初めて、核の唯一の非零ベクトルを使える。
+\end{proof}
+\chapter{一個の根で十七変数に収める}\label{c7}
+\Cl{原典 pp.11–13、補題6.1と定理1.1の証明。未知数は有理数を一個指定するごとに一つと数える。有限個の計算に名前を付けることは未知数の追加を意味しない。}
+\section{五点の横座標で十個}\label{abscissa}
+$[m]E(F)$ の点を取るには、$E(F)$ 上のアフィンな点を取り、その $m$ 倍を計算すればよい。$O$ の場合も第2章で見たとおりである。原像の横座標を $x=u_0+v_0\sqrt2$ と書くと、有理数の自由変数は二個。五点分で十個である。では縦座標 $y$ の分をどう数えるか。
+\paragraph{高々四次の根として取る}
+$x^3-d_0^2x=G_0+G_1\sqrt2$ と分ける。$y=r+s\sqrt2$ と書けば
+\[r^2+2s^2=G_0,\qquad 2rs=G_1.\]
+$G_1\ne0$ なら $r\ne0$ であり、代入して
+\[r^4-G_0r^2+G_1^2/2=0,\qquad y=r+\frac{G_1}{\sqrt2\,r}\]
+を得る。逆に有理根 $r$ があればこの $y$ が使える。$G_1=0$ のときは $y=r,\ r^2=G_0$ または $y=r\sqrt2,\ r^2=G_0/2$ の二分岐で十分。$G_0$ も零なら $y=0$ である。
+\begin{example}[縦座標の式だけを試す]
+$G_0=3,G_1=2$ なら $r^4-3r^2+2=(r^2-1)(r^2-2)$。有理根 $\pm1$ から $\pm(1+\sqrt2)$ が得られる。四次式に代数的な根があっても、有理根だけを選ぶ必要がある。
+\end{example}
+\paragraph{点の演算}
+$x_1\ne x_2$ なら傾き $(y_2-y_1)/(x_2-x_1)$ を、二倍点なら $y_1\ne0$ の下で $(3x_1^2-d_0^2)/(2y_1)$ を使う。傾きを $\lambda$ とすると
+\[x_3=\lambda^2-x_1-x_2,\qquad y_3=\lambda(x_1-x_3)-y_1.\]
+原点、互いに逆、二倍点が原点になる場合を別に扱う。$F$ の逆数は共役をノルムで割って表し、その分母の非零も課す。したがって固定倍や全ての検査には有限個の場合分けと有理式で足りる。
+\section{根を順に選ぶ操作}\label{algebra}
+\begin{lemma}[原典の補題6.1の使い方]
+自由な有理数の座標を固定する。その上で、有限回にわたって次数の上限が決まったモニック多項式の有理根を順次選び、等式と非零条件を調べるとする。係数と検査式が有限個の場合分けで有理式として書けるなら、こうした根の存在を、もとの自由座標ともう一つの有理数 $Y$ の整数係数多項式一つの零点条件にできる。
+\end{lemma}
+\paragraph{順次作る有限代数}
+一つの根を選ぶには $\Q[X]/(P)$ を作る。重根は導関数との最大公約数で割って除く。標数零なので、得られる代数は有限個の数体の直積である。次のモニック多項式はその上で扱い、同じ操作を順に繰り返す。最終的な代数から $\Q$ への単位を保つ $\Q$ 代数準同型が、有理根の組の選択に対応する。
+
+検査式の値が $a$ なら $a$ 倍の線形写像を考える。直積の各体で $a$ は零か可逆。従って核の側は $a=0$ の因子、像の側は $a\ne0$ の因子となる。分母は非零の側だけで逆にする。残る因子がなければその分岐を捨てる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){有理根を順に追加\\重根は取り除く};\node[alt,text width=31mm](b)at(4.6,0){各検査の積行列\\核と像に分ける};\node[blk,text width=31mm](c)at(9.2,0){残った有限代数\\有理点を選ぶ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{「積行列」はその元を掛ける線形写像の行列である。各体への因数分解そのものを先に求める必要はない。}
+\end{panel}
+\paragraph{自由座標を変えても同じ手続きにする}
+最大公約数を計算する各段で先頭係数が零になる場合も扱う。行列の階数と非零小行列を指定して分岐すれば、基底、積、逆元の計算は線形方程式で行える。座標を特殊化したときの零と非零を分けることで、全ての入力で有限個の分岐を得る。
+
+この適用では、第1章の $q/c$ の根 $w$、高々四次の根五つ、最後の二つの平方根を追加する。次数の積による代数の次元の上界は
+\[(\deg_w q)\,4^5\cdot2^2.\]
+係数が前の根に依存することは許される。縦座標の二つの有理成分は区別して保持し、共役は形式的な $\sqrt2$ の符号だけを変える。ノルムの非零条件で余分な幾何学的成分を落とす場合も、有理数に特殊化した正しい組は失われない。
+\section{幾何学的な点を分離する}\label{primitive}
+残った被約代数の正の次元を $d'$ とし、基底を $e_1,\ldots,e_{d'}$ とする。代数閉包への準同型、すなわち幾何学的点は $d'$ 個ある。全ての点で値が異なる元を一つ作る。候補は
+\[\xi_b=\sum_{j=1}^{d'} b^{j-1}e_j,\qquad 1\le b\le1+(d'-1)\binom{d'}2.\]
+二点が異なればどこかの基底成分で異なり、二つの値の差は $b$ の非零多項式だから、高々 $d'-1$ 個の整数を除けばよい。全ての組に対する除外数の上限に一を足したのが候補数である。
+
+$\xi_b$ 倍の特性多項式の判別式が非零という条件で、分離に成功した分岐だけを残す。今、その特性多項式が有理根をもつとする。その値に対応する幾何学的点は唯一つで、ガロア作用はその値を変えないから、点自身を固定する。従って選んだ根の成分が全て有理数になる。逆は明らかである。
+\begin{example}[分離しないと誤った有理根が出る]
+$r^2=s^2=2$ には有理数の組はない。しかし四つの幾何学的点で $r+s$ の値は $2\sqrt2,0,0,-2\sqrt2$ であり、有理数の零が現れる。$r+2s$ なら値は $\pm\sqrt2,\pm3\sqrt2$ で全て異なり、特性多項式 $(X^2-2)(X^2-18)$ には有理根がない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.58cm,font=\small]
+\foreach \y/\a/\b/\c in {4/{(+,+)}/2/3,3/{(-,+)}/0/1,2/{(+,-)}/0/-1,1/{(-,-)}/-2/-3}{
+\node at(5,\y){$\a$};
+\draw[tealbook] (4.28,\y)--(1,{2.5+.75*\b});
+\draw[tealbook] (5.72,\y)--(9,{2.5+.5*\c});
+\fill[coral](1,{2.5+.75*\b})circle(2pt);\fill[tealbook](9,{2.5+.5*\c})circle(2pt);
+\node[right]at(9.14,{2.5+.5*\c}){$\c$};}
+\foreach \b in {-2,0,2}{\node[left]at(.85,{2.5+.75*\b}){$\b$};}
+\node at(1,5.28){$(r+s)/\sqrt2$};\node at(9,5.28){$(r+2s)/\sqrt2$};
+\end{tikzpicture}
+\captionof{figure}{四つの点を $r,s$ の符号で書いた。左では中央の二点が同じ有理値零を与える。右ではその重なりが解ける。}
+\end{panel}
+\section{零でないという条件を一式に含める}\label{guards}
+分離元そのものと、それに一を足した元の二分岐を使う。有理値が一つあれば、どちらかでは非零の有理値がある。特性多項式を
+\[P(X)=X^{d'}+\sum_{j=1}^{d'}(N_j/B)X^{d'-j}\]
+と書く。ここで $B$ は係数の共通分母で第1章の整数とは別である。分岐の条件の分母を払い、必要な非零多項式を係数分母も含めて全て掛けたものを $H_0$ とする。
+\[\Phi(Y)=1+\sum_{j=1}^{d'}N_jB^{2j-1}H_0^jY^j.\]
+$BH_0Y=0$ なら右辺は一。これが非零条件に反する値を自動的に排除する。$BH_0Y\ne0$ なら
+\[\Phi(Y)=(B^2H_0Y)^{d'}P\bigl(1/(B^2H_0Y)\bigr).\]
+従って有効な分岐で $P$ に非零有理根があることと、$\Phi$ に有理根があることが同値になる。
+\begin{example}[一変数で根と非零を検査する]
+$P(X)=X^2-a,\ B=1,\ H_0=b$ として $\Phi(Y)=1-ab^2Y^2$。$a=4,b=3$ なら $Y=\pm1/6$ が使え、$b=0$ なら一しか得られない。$a=0$ で元の零根も拾うために使うのが、一を足す分岐である。
+\end{example}
+各分岐について $\Phi^2$ と等式条件の左辺の平方を全て足す。有理数上この和が零なら各々が零。次に分岐ごとの和を全て掛ける。どれか一つが零ならよく、同じ $Y$ を全分岐で使える。最後に整数係数となるよう数値の分母を払う。残る分岐がなければ定数一にする。
+\section{十七を数えて手続きを閉じる}\label{total}
+\begin{center}\small\begin{tabular}{lrr}\toprule 有理数の座標&$w$ を自由にする&$w$ も根として選ぶ\\\midrule 三点 $N_i$ の原像の横座標&$6$&$6$\\二点 $H,U$ の原像の横座標&$4$&$4$\\$u_1,u_2,u_3$&$3$&$3$\\$w$&$1$&$0$\\傾き $\eta$&$1$&$1$\\平方条件の $s,t$&$2$&$2$\\共通の根の変数 $Y$&$1$&$1$\\合計&$18$&$17$\\\bottomrule\end{tabular}\end{center}
+十七個のうち十六個は自由な座標であり、最後の一個が複数の根の選択を表す。$i_0$ の有限個の候補、$j\eta\ne i$ の有限個の係数、点に付く整数の番号は表の変数には現れない。
+\paragraph{背理法の最後}
+仮に $\HT_{17}(\Q)$ の判定器があるとする。入力 $\srcp$ について、定数なら直接処理し、それ以外では次の二つの計算を交互に少しずつ進める。
+\begin{enumerate}
+\item $\Z^3\times\N$ の元を列挙し、$\srcp$ の零点が見つかれば「あり」と答える。
+\item $T=1,2,\ldots$ に対して $Q_T$ を十七変数の多項式に変え、判定器に渡す。不可解という答えが出れば「なし」と答える。
+\end{enumerate}
+元の解があるときは第5・6章により全ての $Q_T$ が可解なので誤って「なし」と答えず、第一の計算がいつか止まる。ないときは第4章から十分大きな $T$ で第二の計算が止まる。この二つで混合条件を判定できて、序章の出発点に反する。
+
+固定された $m,P,C,G$ は有限なデータとして一台の機械に組み込める。ここではそのような機械の存在が矛盾になる。未知の入力ごとに「十分に大きい」の閾値を算出する手続きは使っていない。
+\exercises
+\begin{exercise}
+$G_1=0,G_0=2$ で有理成分を持つ縦座標を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$y=r$ の分岐には有理根がない。$y=r\sqrt2$ なら $r^2=1$ で $y=\pm\sqrt2$。
+\end{proof}
+\begin{exercise}
+$d'=4$ なら原典の分離元の候補数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$1+3\binom42=19$。各二点の組に対する三個までの悪い値を全て異なるとしても一つ残る。
+\end{proof}
+\begin{exercise}
+$P(X)=X-2/3$、$H_0=3$ に対し $B=3$ として $\Phi$ とその根を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$N_1=-2$ なので $\Phi(Y)=1-18Y$。$Y=1/18$ から $1/(B^2H_0Y)=2/3$ に戻る。
+\end{proof}
+\begin{exercise}
+この帰着が十六変数での判定可能性を示すか。
+\end{exercise}
+\begin{proof}[解答]
+示さない。ここで示されるのは十七変数の判定器から矛盾を導く手順である。十六変数の判定器の有無を決めるには別の議論が要る。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{判定問題と高さ}
+\begin{indexsheet}
+\indexrow{problem}{decision problem}{判定問題}{1 §1}
+\indexrow{problem}{integer coefficients}{整数係数}{1 §1}
+\indexrow{mixed}{undecidability}{判定不能性}{2 §1}
+\indexrow{branches}{cutoff queries}{切断ごとの問い}{12 T1.1}
+\indexrow{shear}{highest homogeneous part}{最高次斉次部分}{2 §1}
+\indexrow{integral}{leading term}{最高次項}{2 (1.1)}
+\indexrow{sign}{rational slope}{有理数の傾き}{2 (1.3)}
+\indexrow{rankone}{infinite order}{無限位数}{3 L2.1}
+\indexrow{rankone}{descent images}{降下の像}{3 L2.1}
+\indexrow{parameter}{local parameter}{局所パラメータ}{3 §2.1}
+\indexrow{parameter}{cyclic group}{巡回群}{2 §2.1}
+\indexrow{canonical}{canonical height}{標準高さ}{4 L2.2}
+\indexrow{amplify}{rational function}{有理関数}{4 L2.2}
+\indexrow{simple}{simple contacts}{単純な接触}{4 (2.1)}
+\indexrow{truncated}{marked fibers}{標点のファイバー}{4 L2.3}
+\indexrow{exception}{exceptional locus}{例外集合}{4 L2.3}
+\end{indexsheet}
+\clearpage
+\section*{二つの比と合同条件}
+\begin{indexsheet}
+\indexrow{squares}{nonzero rational squares}{零でない有理平方}{8 §4.1}
+\indexrow{squares}{poles}{極}{8 P4.1}
+\indexrow{query}{comparison point}{比較点}{8 §4.2}
+\indexrow{choose}{unramified}{非分岐}{9 L4.2}
+\indexrow{compare}{multiplication series}{整数倍の級数}{9 L4.2}
+\indexrow{budget}{zero marks}{差が消える標点}{9 P4.3}
+\indexrow{orders}{quadratic twists}{二次捩り}{5 §3}
+\indexrow{orders}{Frobenius endomorphism}{フロベニウス自己準同型}{5 §3}
+\indexrow{primeinput}{primitive}{原始的}{7 L3.3}
+\indexrow{primeinput}{ray class}{射類}{6 L3.2}
+\indexrow{sieve}{fixed box}{固定した箱}{13 §A}
+\indexrow{sieve}{local measure}{局所測度}{19 (A.2)}
+\indexrow{sieve}{absolute constant}{絶対定数}{20 (A.3)}
+\indexrow{crt}{compatibility}{合同条件の両立}{10 L5.1}
+\indexrow{crt}{formal groups}{形式群}{10 L5.1}
+\end{indexsheet}
+\clearpage
+\section*{平方類と根の選択}
+\begin{indexsheet}
+\indexrow{suff}{squarefree representatives}{平方自由代表}{8 P4.1}
+\indexrow{suff}{quadratic nonresidue}{平方非剰余}{11 P5.2}
+\indexrow{pair}{Kummer pairs}{二つのクンマー類}{21 §B}
+\indexrow{twofield}{additive Legendre symbol}{加法的ルジャンドル記号}{21 (B.1)}
+\indexrow{twofield}{auxiliary prime}{補助素数}{22 §B}
+\indexrow{twofield}{reduced system}{縮約後の方程式}{23 §B}
+\indexrow{positive}{positive rank}{正の階数}{24 §B}
+\indexrow{positive}{contributing partitions}{寄与する分割}{25 §B}
+\indexrow{abscissa}{affine preimage}{アフィンな原像}{11 §6}
+\indexrow{abscissa}{ordinate}{縦座標}{11 §6}
+\indexrow{algebra}{monic polynomials}{モニック多項式}{11 L6.1}
+\indexrow{algebra}{repeated roots}{重根}{11 L6.1}
+\indexrow{primitive}{geometric points}{幾何学的点}{12 L6.1}
+\indexrow{guards}{nonzero guards}{非零条件}{12 L6.1}
+\indexrow{total}{common root}{共通の根}{12 T1.1}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Zhi-Wei Sun, \orig{\textit{17 unknowns for Hilbert's tenth problem over $\mathbb Q$}}（Hexagon 2612.05565v1）。
+
+\paragraph{出発点を確認する}
+\sxref{Sun–Xie、Hexagon 2612.00568v1} の p.1 の量化規約と p.2 の式(1.1)を合わせて読む。原典 p.2 の変数変換では、最初の三つの整数性を回収した後に $w$ の分母を排除する。pp.11–12 の補題6.1で最初に加える根はこの $w$ である。
+\paragraph{算術テンソル幾何からの入力}
+p.4 の二つの補題に \Vref{Vojta予想の原稿の定理A} が現れる。射影直線での三点と、射影直線の積での二十八本のファイバーを区別する。p.9 の式(4.8)では、切断で得た下界と十二乗和で得た下界の両方を使う。
+\paragraph{素数の選択と平方類}
+pp.5–8 の条件を pp.10–11 の点の構成に一つずつ対応させる。付録Aの式(A.1)の固定した箱への移行、式(A.3)の絶対定数、付録Bの種点の判定にはそれぞれ別の入力がある。本巻ではこれらの解析的・幾何学的結果を用い、全証明の再検証は行っていない。
+\paragraph{本巻での有限計算}
+第3章の法 $23,529$、第5章の四素数での点数と合同式、第6章の法十一での値を計算した。付録Bは p.23 の二行列を起点に、核と指定小行列、二組の各六十三部分集合と各二百三分割を再計算し、p.25 の表と照合した。記号の指定から縮約する過程は pp.22–24 と \qsrc{配布原稿} を参照されたい。
+\notice{読後の問い}{仮に有限個の $T$ のうち一つで可解なら元の解があると判定してよいとすると、どの含意を余計に仮定することになるだろう。元の解の列挙を並行する理由に戻って考えたい。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
