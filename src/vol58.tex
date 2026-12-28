@@ -1,0 +1,1100 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第58巻　算術テンソル幾何とエジプト分数の表示数　v01},pdfsubject={分母を固定して分子を動かす},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第58巻\quad 算術テンソル幾何とエジプト分数の表示数}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Vref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.02171v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\sol}{\mathcal R}
+\newcommand{\rows}{\mathcal A}
+\newcommand{\uh}{U_k}
+\newcommand{\wtp}{\operatorname{wt}}
+\newcommand{\vp}{v_p}
+\newcommand{\bz}{B_0}
+\newcommand{\wo}{W^\circ}
+\newcommand{\smd}{\Delta^\circ}
+\newcommand{\marked}{b_H}
+\newcommand{\ha}{\rows_H}
+\newcommand{\tc}{T_{\marked}}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\ccs}{C_H}
+\newcommand{\dsh}{S_H}
+\newcommand{\Diff}{D_{\mathrm{diff}}}
+\newcommand{\pe}{\mathrm{pe}}
+\newcommand{\ltp}{N^{(1)}}
+\newcommand{\fsol}[1]{f_{#1}(1,1)}
+\newcommand{\frqpow}{\mathrm{Fr}_Q}
+\newcommand{\geom}{\overline{\Q}}
+\newcommand{\ea}{\eta}
+\newcommand{\alf}{\alpha}
+\newcommand{\mm}{M_{k,s}}
+\newcommand{\xa}{\mathbf a}
+\newcommand{\pool}[1]{\href{https://hexagonmath.org/src/2612.02171v1}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,58};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第58巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){エジプト分数の表示数};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){分母を固定して分子を動かす};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \m in {1,...,12}{
+\coordinate (d\m)at({9*(\m-6.5)},-25);
+\node[text=white,font=\large]at({9*(\m-6.5)},-33){$\m$};
+}
+\foreach \j/\x/\a/\b/\list in {1/-47/7/42/{1,7},2/-23.5/8/24/{1,2,4,8},3/0/9/18/{1,3,9},4/23.5/10/15/{1,5},5/47/12/12/{1,2,3,4,6,12}}{
+\coordinate (s)at(\x,23);
+\node[text=white,font=\large] at(\x,32){$(\a,\b)$};
+\ifodd\j\def\clink{sea}\else\def\clink{sun}\fi
+\foreach \m in \list{
+\draw[\clink,opacity=.78,line width=.7pt] (s) ..controls +(0,-20) and +(0,20)..(d\m);
+\fill[white](d\m)circle(1.16mm);
+}
+\fill[\clink](s)circle(1.6mm);
+}
+\foreach \j in {10,11}\draw[white](d\j)circle(1.2mm);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \sum_{m=1}^{kN}f_k(m,N)=\sum_{\xa\in\sol_k(N)}\tau\bigl(\gcd(a_1,\ldots,a_k)\bigr)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 六分の一を二つの単位分数に分ける。七分の一と四十二分の一でも、十二分の一を二つでもよい。では、六分の七はどうか。前の組の分母を両方とも七で割ると、一と六が残る。これで $1+1/6$ という表示が得られた。
+
+分子を動かすとき、一つの組から幾つの表示が生まれるか。まずこの問いを約数の言葉で解く。次に、数多くの表示があると仮定すると、ある素数でそれらが近づき過ぎることを示す原典の議論を読む。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Xiyu Hu, \orig{\textit{Counting Egyptian fractions over all numerators via a truncated Vojta inequality}}（Hexagon 2612.02171v1）。固定した項数での定理1.1、一般の有理点を扱う定理2.2、項数を増やす系1.2を扱う。原典 p.4 には、著者自身も証明全体を独立には検証していない旨が明記されている。以下では同稿が提示する論証として読む。
+\section*{前提と範囲}
+第1章は整数の約数、第2章は有理数の高さから始める。第3章以降は射影多様体、因子、曲線上のリーマン・ロッホ、ブローアップを用いる。\bookref{8}{第8巻} と同じ切断版高さ不等式の有理点の場合を外部入力とする。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{上に $1/6$ の五つの表示を分母の組で書いた。下の $m$ へ線が延びる条件は、組の両方を $m$ で割れることである。白抜きの二点に届く線はない。}
+\chapterfree{分子の数と素数での近さ}\label{map}
+\noindent 序章から第2章までは、数える対象を段階的に広げる。第3・4章は高さを比較するための別々の準備である。第7章では再び正の単位分数だけを扱う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　十二の分子}\\一つの分子に複数の表示があり、表示を持たない分子もある};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　約数で束ねる}\\一つの分子に戻してから、分母の大きさを順に抑える};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　有理数の行}\\分母に出る素数と\\その重みを決める};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　極を指定する}\\曲線上の有限性を\\因子の正値性へ移す};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　解を目印にする}\\例外集合への集中を、二つの次元を小さくする議論で防ぐ};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　相対小対角}\\同じ基点で行を重ね\\高さの上界を作る};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　一つの合同類}\\良い素数を選び\\高さの下界を作る};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　一の分け方}\\項数の多い表示の末尾を一定の長さで切り、極限の順を決める};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第1章の二項表示の公式で $1/20$ を調べると、第6章で使う四つの表示が見つかる。法 $3$ で見ると別々の表示が一つに重なる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　十二の分子と十七の表示}\label{zero}
+\Cl{原典 pp.1–3、式(1.1)–(1.3)。整数 $k,N,m$ は全て正とする。$1/1$ も単位分数に含める。}
+\section{表示の数え方}\label{count}
+\begin{definition}[長さを指定した表示]
+次の二つを満たす整数の組の個数を $f_k(m,N)$ と書く。
+\[1\le x_1\le\cdots\le x_k,\qquad \frac1{x_1}+\cdots+\frac1{x_k}=\frac mN.\]
+$N$ を固定し、全ての分子について足した数を $F_k(N)$ とする。一項は高々 $1$ なので $m\le kN$ でよい。
+\end{definition}
+$1/3+1/3=2/3$ は一つの表示である。$1/2+1/6$ も一つの表示で、逆順は数えない。また右辺を $4/6$ と書いても同じ二つが使える。ここでは $m$ と $N$ の最大公約数に制約を設けない。
+
+$k=2,N=6$ としよう。和の大きい順に、$12/6$ は $(1,1)$、$11/6$ は最初の分母を $1$ にしても残りが $5/6$ なので表示できない。最初の分母が $2$ 以上なら和は高々 $1$ である。$10/6$ も同じ理由で無理だが、$9/6$ は $(1,2)$、$8/6$ は $(1,3)$ が使える。
+\begin{panel}
+\begin{tikzpicture}[x=.93cm,y=.44cm,font=\small]
+\draw[ax](.25,0)--(12.82,0)node[right]{$m$};
+\foreach \m/\a in {1/5,2/2,3/2,4/2,5/1,6/1,7/1,8/1,9/1,10/0,11/0,12/1}{
+\node[below]at(\m,0){$\m$};
+\ifnum\a>0\foreach \j in {1,...,\a}{\fill[tealbook](\m,\j)circle(2.5pt);}\else\draw[coral](\m,1)circle(2.5pt);\fi}
+\node[anchor=west]at(3.55,4.2){$5+3\cdot 2+6\cdot1=17$};
+\end{tikzpicture}
+\captionof{figure}{各列の塗りつぶした点はその分子の表示を表す。白抜きは表示のない列である。第1章で表紙の図から各列を復元する。}
+\end{panel}
+\section{どんな上界を求めるか}\label{growth}
+\begin{theorem}[原典の定理1.1]
+各 $k\ge1$ と各 $\eps>0$ に対して定数 $C_{k,\eps}$ があり、全ての整数 $N\ge1$ について
+\[F_k(N)=\sum_{m=1}^{kN} f_k(m,N)\le C_{k,\eps} N^\eps\]
+が成り立つ、というのが原典の主張である。
+\end{theorem}
+例えば $\eps=1/10$ を選んでから $N$ を増やすことができる。定数をそのままにして $\eps$ を零へ送る操作はできない。実際 $k=1$ の時点で $F_1(N)$ は無限に大きくなる。
+
+表示のある分子の個数を $R$ と書こう。各分子の寄与は一以上なので $R\le F_k(N)$。従って $kN$ 個の候補のうち表示できる割合は $\eps=1/2$ とすれば $O_k(N^{-1/2})$ になる。この上界から、特定の分子が表示を持つかどうかは判定できない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一つの分子\\$f_k(m,N)$};\node[alt,text width=31mm](b)at(4.6,0){全体での表示\\$F_k(N)$};\node[blk,text width=31mm](c)at(9.2,0){表示できる分子\\$R\le F_k(N)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{固定した $m$ についての評価を全ての $m$ に足すと、仮に定数が共通でも $kN$ が掛かる。第1章はこの損失を避ける。}
+\end{panel}
+\paragraph{二つの向き}
+第6章までは $k$ を固定する。第7章では $m=N=1$ として $k$ を増やす。同じ定理に $N=1$ を代入するだけでは、定数が $k$ にどう依存するか分からない。そこで表示を一か所で切る。
+\exercises
+\begin{exercise}
+$N=6$ で $m=4$ の二つの表示を書け。
+\end{exercise}
+\begin{proof}[解答]
+$4/6=2/3$ だから $(2,6)$ と $(3,3)$。最初の分母は $3/2$ より大きく $3$ 以下なので、これで尽くす。
+\end{proof}
+\begin{exercise}
+分母の順を自由にした表示数は、常に今の個数の $k!$ 倍か。
+\end{exercise}
+\begin{proof}[解答]
+相異なればそうなる。同じ分母が $n_1,\ldots,n_j$ 回ずつなら、その表示が生む順序付きの組は $k!/\prod_i n_i!$ 通りである。
+\end{proof}
+\begin{exercise}
+$f_3(4,N)$ の上界で、エルデシュ–シュトラウス予想を証明できるか。
+\end{exercise}
+\begin{proof}[解答]
+予想が求めるのは $N\ge2$ に対する少なくとも一つの表示である。上界だけなら零も許されるから、存在のための議論が別に要る。
+\end{proof}
+\chapter{分子を一にそろえる}\label{c1}
+\Cl{原典 p.2 の式(1.3)、p.6 の定理1.1の導出。$\tau(g)$ は正の約数の個数、$\sol_k(N)$ は $f_k(1,N)$ が数える組の集合とする。}
+\section{最大公約数に含まれる分子}\label{weight}
+分子を $m$ とした表示の両辺を $m$ で割ってみる。単位分数の分母に $m$ が掛かるだけで、項の順は変わらない。
+\[(m;x_1,\ldots,x_k)\longmapsto \xa=(mx_1,\ldots,mx_k)\in\sol_k(N).\]
+\begin{prop}[各組の逆像]
+$\xa$ の逆像に現れる $m$ は $g=\gcd(a_1,\ldots,a_k)$ の正の約数をちょうど一度ずつ走る。
+\end{prop}
+\begin{proof}
+必要性は全ての $a_i=mx_i$ から従う。逆に $m\mid g$ なら $a_i/m$ を並べて和を取ると
+\[\sum_{i=1}^k\frac1{a_i/m}=m\sum_{i=1}^k\frac1{a_i}=\frac mN.\]
+また $1/N\le k/a_1$ より $m\le g\le a_1\le kN$。したがって和の範囲の外に出ない。$m$ を固定すると分母の組も決まっている。
+\end{proof}
+特に次の二式は同時に成り立つ。
+\[f_k(m,N)=\#\{\xa\in\sol_k(N):m\mid g(\xa)\},\qquad F_k(N)=\sum_{\xa\in\sol_k(N)}\tau(g(\xa)).\]
+ここで $g(\xa)$ は上の最大公約数を表す。$m$ が $N$ を割る必要はない。表紙左端の $7$ がその例である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[alt] (a)at(0,1.18){$1/8+1/24=1/6$};
+\foreach \m/\x/\y in {1/8/24,2/4/12,4/2/6,8/1/3}{
+\node[blk,minimum width=23mm](b\m) at({-4.5+1.5*ln(\m)/ln(2)*2},-.83){$m=\m$\\$(\x,\y)$};
+\draw[go](a.south)--(b\m.north);}
+\end{tikzpicture}
+\captionof{figure}{$g=8$ の四つの約数を使った逆像。右下の $(1,3)$ の和は $8/6$ である。}
+\end{panel}
+\section{二項表示を尽くす}\label{two}
+$k=1$ では $a_1=N$ の一通りで、従って $F_1(N)=\tau(N)$。$N=2^h$ とすれば $h+1$ だから一様な定数では抑えられない。$k=2$ では各 $a_i$ が $N$ より大きい。分母を払い、$N^2$ を足すと
+\[a_1a_2=N(a_1+a_2)\quad\Longleftrightarrow\quad(a_1-N)(a_2-N)=N^2.\]
+最初の因子 $d$ は $N^2$ の正の約数で $d\le N$。逆にこのような $d$ から $(N+d,N+N^2/d)$ を作れる。$d$ を $N^2/d$ に移す対合の不動点は一つなので
+\[f_2(1,N)=\frac{\tau(N^2)+1}{2}.\]
+\begin{example}[表紙の計算]
+$N=6$ のときは次の五組になる。各行の右端を見て $4$ を含む行を集めれば $f_2(4,6)=2$ と分かる。
+\begin{center}\small\begin{tabular}{cccc}\toprule $d$&$(a_1,a_2)$&$g$&使える $m$\\\midrule $1$&$(7,42)$&$7$&$1,7$\\$2$&$(8,24)$&$8$&$1,2,4,8$\\$3$&$(9,18)$&$9$&$1,3,9$\\$4$&$(10,15)$&$5$&$1,5$\\$6$&$(12,12)$&$12$&$1,2,3,4,6,12$\\\bottomrule\end{tabular}\end{center}
+\end{example}
+\section{約数の分の増加}\label{divisor}
+任意の $\delta>0$ に対して $\tau(g)\ll_\delta g^\delta$ を確かめよう。$p\ge 2^{1/\delta}$ なら $v\ge0$ に対し $v+1\le 2^v\le p^{\delta v}$。残る有限個の $p$ では $(v+1)p^{-\delta v}$ は $v\to\infty$ で零へ行くから上限が有限である。素数ごとの式を掛けてよい。
+\[f_k(1,N)\le F_k(N)\le f_k(1,N)\max_{g\le kN}\tau(g)\ll_{\delta,k} f_k(1,N)N^\delta.\]
+$f_k(1,N)$ を任意の正の冪で抑えられたら、そちらに $\eps/2$、右端の $\delta$ にも $\eps/2$ を取れば目標になる。二項までの証明はこれで終わった。
+
+三項では最初の $a_1$ を選ぶと、残りは $(a_1-N)/(Na_1)$ である。$a_1-N$ の素因数が新たに現れ、$a_1$ を選ぶ段階でも最大 $2N$ 通りがあり得る。次節では、この手順を個数の上界に使うのをやめ、各分母の大きさだけを見積もる。
+\section{正の残りから高さへ}\label{bound}
+\begin{lemma}[分母の上界]
+$\xa\in\sol_k(N)$ に対して $N\le a_i\le(kN)^{2^{k-1}}$。
+\end{lemma}
+\begin{proof}
+各項は $1/N$ 以下である。一方、$L_j=N\prod_{i=1}^j a_i$ と置けば $0\le j<k$ に対し
+\[\frac1{L_j}\le \frac1N-\sum_{i\le j}\frac1{a_i}=\sum_{i>j}\frac1{a_i}\le\frac{k-j}{a_{j+1}}.\]
+左端は正の有理数の分母が $L_j$ を割るためであり、右端に分母の順を用いた。従って $a_{j+1}\le kL_j$ であり、$kL_{j+1}\le(kL_j)^2$。初項 $kL_0=kN$ から $a_k\le kL_{k-1}\le(kN)^{2^{k-1}}$ となる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$L_0=2$\\残り $1/2$};\node[alt,text width=31mm](b)at(4.6,0){$L_1=6$\\残り $1/6$};\node[blk,text width=31mm](c)at(9.2,0){$L_2=42$\\残り $1/42$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$(3,7,42)$ の例では各段で下端に達する。$(3,8,24)$ なら最後は $L_2=48$ で、残りは $2/48$ になる。}
+\end{panel}
+\paragraph{小さい範囲での照合}
+正の残りが $m/n$、未定の項数が $j\ge2$ のとき、次の分母 $x$ は直前の分母以上で
+\[\floor{n/m}+1\le x\le\floor{jn/m}.\]
+残りを $(mx-n)/(nx)$ に更新する。最後の一項では $n/m$ が条件を満たす整数かを調べる。この手順で $m$ を一つずつ走らせた値と、$\sol_k(N)$ の各組の約数を集計した値を、分子ごとに照合した。下表はその抜粋である。
+\begin{center}\small\begin{tabular}{crrrr}\toprule $k$&$N$&$f_k(1,N)$&$F_k(N)$&表示のある分子数\\\midrule $2$&$6$&$5$&$17$&$10$\\$2$&$20$&$8$&$42$&$21$\\$3$&$2$&$10$&$19$&$6$\\$3$&$60$&$1290$&$3633$&$109$\\$4$&$12$&$9052$&$13147$&$41$\\$5$&$3$&$17253$&$20263$&$14$\\\bottomrule\end{tabular}\end{center}
+同じ $k$ でも $N$ が大きいほど必ず個数が増えるわけではない。例えば $f_3(1,100)=1106$ は $f_3(1,60)$ より小さい。冪の上界はこのようなばらつきと両立する。
+\clearpage
+\exercises
+\begin{exercise}
+$\sol_2(4)$ と $F_2(4)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$d=1,2,4$ を使い $(5,20),(6,12),(8,8)$。最大公約数は $5,6,8$ なので $2+4+4=10$。
+\end{proof}
+\begin{exercise}
+$m\mid m'$ のとき $f_k(m',N)\le f_k(m,N)$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$m'$ が $g$ を割れば $m$ も割る。分子を一にそろえた後の集合の包含を使えばよい。
+\end{proof}
+\begin{exercise}
+$\sol_3(2)$ で最初の分母が $3$ の組は幾つか。
+\end{exercise}
+\begin{proof}[解答]
+残りは $1/6$。表の五組は全て最初の分母が $3$ 以上なので、前に $3$ を加えた五組がちょうど全てである。
+\end{proof}
+\begin{exercise}
+最初の二項が $1/4,1/5$ で和が $1/2$ となる三項表示について $L_2$ と最後の分母を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$L_2=2\cdot4\cdot5=40$、残りは $2/40$ だから最後は $20$。積の上界に分母の約分は織り込んでいない。
+\end{proof}
+\chapter{分母にだけ条件のある有理点}\label{c2}
+\Cl{原典 pp.5–7、定理2.1・2.2。高さは対数で測り、付値は $\vp(p)=1$ で正規化する。以下でいう一行は長さ $k$ の座標の組である。}
+\section{逆数の和が一となる場所}\label{open}
+$\xa\in\sol_k(N)$ に対して $t_i=a_i/N$ と置けば $\sum_i1/t_i=1$。正の項の和なので、幾つかの項だけを足しても零にはならない。符号の条件を外すと何を残すべきか。
+\begin{definition}[非退化な行]
+乗法群の積 $\bG_m^k$ の中で
+\[\uh=\left\{t:\sum_{i=1}^k\frac1{t_i}=1,\quad\sum_{i\in I}\frac1{t_i}\ne1\quad(I\subsetneq\{1,\ldots,k\})\right\}\]
+とする。補集合を取ると、第二条件は空でない部分和が零にならないことと同値である。
+\end{definition}
+$y_i=1/t_i$ に変えれば、超平面 $\sum y_i=1$ から、ある $y_i$ が零になる場所と部分和が零になる場所を除いている。従って $\uh$ は次元 $k-1$ の滑らかな幾何学的整多様体である。$k=2$ では $u=t_1$ を使って
+\[t_2=\frac{u}{u-1},\qquad u\ne0,1\]
+と書ける。例えば $u=1/2$ なら $t_2=-1$ で、確かに $2-1=1$。
+\begin{panel}
+\begin{tikzpicture}[x=1.45cm,y=.58cm,font=\small]
+\draw[ax](-1.3,0)--(4.1,0)node[right]{$u$};
+\draw[ax](0,-3.1)--(0,5.45)node[above]{$t_2$};
+\draw[densely dashed,slate](-1.1,1)--(4,1) (1,-3.2)--(1,5.25);
+\draw[tealbook,thick,domain=-1:.75,samples=70]plot(\x,{\x/(\x-1)});
+\draw[tealbook,thick,domain=1.25:4,samples=70]plot(\x,{\x/(\x-1)});
+\draw[tealbook,fill=white](0,0)circle(2.3pt);
+\fill[coral](.5,-1)circle(2pt)node[below left,xshift=-8mm]{$(1/2,-1)$};
+\fill[coral](2,2)circle(2pt)node[above right]{$(2,2)$};
+\node[below right]at(1,0){$1$};
+\node[alt,align=center]at(6.25,1.2){正の二項表示\\$1<u\le2$\\かつ $Nu,Nt_2$ が整数};
+\end{tikzpicture}
+\captionof{figure}{双曲線上の点のうち、$t_1\le t_2$ を満たす正の点で、$N$ を掛けて整数になるものだけが元の表示に対応する。}
+\end{panel}
+\section{共通の素数集合}\label{uniform}
+既約表示 $x=a/b$、$b>0$ に対して $h(x)=\log\max(\abs a,b)$ とする。有限な素数集合 $S$ の重みを $\wtp(S)=\sum_{p\in S}\log p$ と書く。
+\begin{theorem}[原典の定理2.2]
+$k\ge1$ と実数 $A,B>0$ を固定する。$H\ge2$、$\wtp(S)\le B\log H$ に対し
+\[\rows(H,S)=\{t\in\uh(\Q):h(t_i)\le A\log H,\quad \vp(t_i)\ge0\ (p\notin S),\ 1\le i\le k\}\]
+と置く。各 $\eps>0$ について $\#\rows(H,S)\ll_{k,A,B,\eps} H^\eps$。定数は $S$ によらない。
+\end{theorem}
+条件は $S$ の外で整というだけである。$S$ の外の素数で割り切れることは許す。例えば $(7/5,7/2)$ では $S=\{2,5\}$ を取れ、両方の分子の $7$ を含める必要はない。反対に非退化条件を外すと $(1,z,-z)$ が、$S=\varnothing,A=1$ でも $1\le z\le H$ の整数だけで $\floor H$ 行を与える。
+\begin{prop}[表示数への帰結]
+定理2.2を仮定すると原典の定理1.1が従う。
+\end{prop}
+\begin{proof}
+$H=2N,S=\{p:p\mid N\},B=1$ とする。$\wtp(S)=\log\rad(N)\le\log N$。$p\nmid N$ なら $\vp(a_i/N)\ge0$。前章の上界と $a_i\ge N$ により
+\[h(a_i/N)\le\log a_i\le 2^{k-1}\log(kN)\le 2^{k-1}(1+\log k/\log 2)\log(2N).\]
+従って右端の係数を $A$ にすればよい。$N$ を固定したので $\xa$ から $t$ への写像は単射であり、定理2.2を指数 $\eps/2$ で使えば第1章の約数評価と合わせて結論を得る。
+\end{proof}
+\section{切断の効果}\label{height}
+ここから先、より多くの点を許した定理2.2を考える。$p$ での分母を検出するには、各座標を $\PP^1$ の点と見て $\infty$ に触れるかを調べればよい。例えば $a/b$ を $[a:b]$ と書くと、$p\mid b$ のとき、またそのときだけ還元が $[1:0]$ となる。
+\begin{theorem}[原典の外部入力、定理2.1]
+$X/\Q$ を滑らかな射影的幾何学的整多様体、$D$ を被約な単純正規交差因子、 $L$ を巨大（big）な直線束とする。任意の有理数 $\alf>0$ に対し、$\supp D$ を含む真閉集合 $Z$ を $\Q$ 上に取れて、$P\in X(\Q)\setminus Z$ なら
+\[h_{K_X+D}(P)\le \ltp(D,P)+\alf h_L(P)+O(1).\]
+ここで $K_X$ は標準因子である。
+\end{theorem}
+$\Z[1/M_0]$ 上の固有モデルを固定し、$p\nmid M_0$ で $P$ の還元が $D$ の閉包に入れば $\log p$ を一度加える。この総和が $\ltp$ である。一つの素数で二成分に同時に触れても、同じ成分に高い位数で触れても一度だけとする。
+\begin{panel}
+\begin{tikzpicture}[x=1.24cm,y=.65cm,font=\small]
+\foreach \x/\p in {1/2,2/3,3/5,4/7}{\node at(\x,3){$p=\p$};}
+\node[left] at(.48,2){$7/5$};\node[left]at(.48,1){$7/2$};
+\node[left] at(.48,0){$1/20$};
+\foreach \x/\y in {3/2,1/1,1/0,3/0}{\fill[tealbook](\x,\y)circle(3pt);}
+\foreach \y in {1,2}\draw[coral,thick](4,\y)circle(3pt);
+\draw[go](4.8,1)--(5.65,1);
+\node[alt]at(7.24,1){極の支持\\$\{2,5\}$\\$\log2+\log5$};
+\end{tikzpicture}
+\captionof{figure}{三つの有理数で極だけを拾う例。塗った点は負の付値、白抜きは正の付値である。$1/20$ での $2$ の指数は二だが、総和に $2\log2$ は入らない。}
+\end{panel}
+\section{算術テンソル幾何を使う段階}\label{transfer}
+上の不等式は \Vref{Vojta予想の原稿} の定理Aで基礎体を $\Q$、点の次数の上限を一とした形である。判別式の項は $\log1=0$、固定した除外場所は無限素点と $M_0$ を割る素数とする。$H$ とともに変わる $S$ をそこへ加えると例外集合や定数も動いてしまう。
+
+同じ原稿のアデール比較では、補助平面の点にテンソルの添字を割り当て、素数ごとに異なる線形結合を、同じ点に置いた添字の局所操作として扱う。これを幾何的テンソル汎関数で比較する手順は \bookref{8}{第8巻第4章} に譲る。Hu の議論がこの結果を引用するのは上の高さ不等式を通じてであり、$k$ 個の単位分数を直接テンソルにする操作は要らない。
+\notice{次の問題}{一行だけなら $\wtp(S)$ は $\log H$ と同じ大きさであり得る。複数の行で境界を共通にし、それらが一致する場所から生じる高さだけを増幅できるだろうか。}
+\clearpage
+\exercises
+\begin{exercise}
+$t=(1/2,1,-1/2)$ は $\uh$ に入るか。
+\end{exercise}
+\begin{proof}[解答]
+逆数の和は $2+1-2=1$。しかし中央の一項だけで一になるから入らない。
+\end{proof}
+\begin{exercise}
+$N=72$ で $S$ の重みを求め、$t_i=90/72$ の分母で実際に使う素数を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$\wtp(S)=\log6$。$90/72=5/4$ なのでこの座標の極は $2$ のみである。
+\end{proof}
+\begin{exercise}
+$(7/5,7/2)$ と $(5/4,5)$ の極を切断して同時に数えよ。
+\end{exercise}
+\begin{proof}[解答]
+第一行から $5,2$、第二行から $2$ が出る。二行の和集合で数えると $\log10$。各行の値を別々に足すと $\log20$ になり過大である。
+\end{proof}
+\begin{exercise}
+$h(t_i)\le A\log H$ のみで有理点が有限個と分かる理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+既約な分子と分母の絶対値が共に $H^A$ 以下だからである。一行の粗い評価は $O_k(H^{2Ak})$ で、任意の小さい冪には遠い。
+\end{proof}
+\chapter{極を指定した曲線上の剛性}\label{c3}
+\Cl{原典 pp.7–10、補題3.1、命題3.2。前半の $F$ は任意標数の代数閉体とする。後半では複素数体の問題を有限体へ移す。}
+\section{一点での値を指定する}\label{fixed}
+有理数の分母を制限するという条件は、曲線上では有理関数の極を制限するという条件に似ている。まず、極の上界を指定した有理関数がどれだけ自由に動けるかを調べる。
+\begin{lemma}[原典の補題3.1]
+$C/F$ は滑らかな射影整曲線、$P_i$ は有効因子、$z$ は全ての $P_i$ の台を避ける点とする。$c=(c_i)\in\uh(F)$ を固定したとき
+\[f_i\in V_i:=H^0(C,\OO_C(P_i)),\qquad f_i(z)=c_i,\qquad \sum_i1/f_i=1\quad\text{in }F(C)\]
+を満たす組は有限個である。
+\end{lemma}
+$V_i$ は極因子が $P_i$ 以下の有理関数の有限次元空間である。一点で値を指定しても普通は自由度が残る。実際 $C=\PP^1$、$P_i=2[\infty]$、$z=0$ なら $c_i+aT+bT^2$ の二係数は自由である。逆数の和が決まることが効いてくる。
+\begin{proof}
+各 $V_i$ を $\PP(V_i\oplus F)$ に $f_i\mapsto[f_i:1]$ で埋め込む。積の中で
+\[F_i(z)=s_ic_i,\qquad \sum_i s_i\prod_{j\ne i}F_j=\prod_j F_j\]
+を満たす点 $([F_i:s_i])_i$ の閉部分スキーム $Y$ を取る。後の等式は $H^0(C,\OO_C(\sum P_i))$ の基底で各係数を比較した有限個の多重斉次式である。
+
+$F_i$ が零関数なら $s_i=0$ にもなって射影座標として許されない。従って体 $F(C)$ の中で積を割ることができる。$I=\{i:s_i\ne0\}$ と書けば
+\[1=\sum_{i\in I}s_i/F_i.\]
+右辺に残った全ての項は $z$ で正則である。従って $1=\sum_{i\in I}1/c_i$。$c$ が非退化なので $I$ は全体である。つまり $Y$ の全ての閉点は全 $s_i\ne0$ のアフィン開集合に入る。
+
+もし補集合に点があれば代数閉体上有限型なので閉点がある。従って $Y$ 自身がこの開集合に含まれ、その中で閉じている。射影的かつアフィンである有限型スキームは基礎体上有限である。もとの組はこの閉点の一部だから結論を得る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk] (a) at(0,0){積を払った式\\$s_i=0$ の候補あり};
+\node[alt] (b) at(5,.72){先に $z$ で評価\\$0=0$};
+\node[blk] (c) at(5,-.72){先に関数体で割る\\$\sum_{i\in I}s_i/F_i=1$};
+\node[blk] (d) at(9.33,-.72){$z$ で評価\\$I$ は全体};
+\draw[go](a.east)--(b.west);\draw[go](a.east)--(c.west);\draw[go](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{$s_i=0$ なら $F_i(z)=0$ である。零関数と一点で零になる関数を区別すると、割り算の前後で得られる情報の差が分かる。}
+\end{panel}
+\section{零点を境界に加えない}\label{poles}
+\begin{example}[二座標で起こること]
+$u$ を $\PP^1$ 上の変数とする。$u$ と $u/(u-1)$ の極は $\infty,1$。原点では両方とも零なので、ここを境界に入れると、分子に現れる素数まで数えることになる。極だけで $D=[1]+[\infty]$ と取ると $\deg(K_{\PP^1}+D)=-2+2=0$ となる。次数が正になるところまでは期待できない。
+\end{example}
+高次元では次数を擬有効性で置き換える。因子の数値類が、有効因子で生成される錐の閉包に入るとき、擬有効という。
+\begin{prop}[原典の命題3.2]
+$W/\C$ は滑らかな射影整多様体とし、$\Phi:W\to(\PP^1)^{kq}$ は像へ双有理な射で、一般点で各行が $\uh$ に属するとする。座標写像を $\Phi_i$ とし
+\[D=\left(\bigcup_i \supp\Phi_i^*(\infty)\right)_{\rm red}\]
+が単純正規交差因子なら $K_W+D$ は擬有効である。
+\end{prop}
+\paragraph{曲線に帰着する}
+$W$ の稠密開集合 $W_0$ を、$\Phi$ が $\uh^q$ の局所閉部分多様体への同型になるように選ぶ。原典の引用する BDPP の双対性では、強可動な曲線類との交点数が全て非負なら十分である。これらは滑らかな射影的変更の上の一般の完全交叉曲線の押し出しで調べられ、その曲線は $W_0$ の逆像と交わるよう選べる。そこで
+\[f:C\to W,\qquad f(z)\in W_0\qquad\Longrightarrow\qquad \deg f^*(K_W+D)\ge0\]
+を示す。$C$ は滑らかな射影整曲線とする。
+\clearpage
+\section{次数が負なら写像を動かせる}\label{frob}
+逆に $\deg f^*(K_W+D)<0$ と仮定する。$w=\dim W$、$g$ を曲線の種数とする。$w=0$ は直ちに除ける。各極因子の重複度は有限なので、全ての $i$ に共通な整数 $M$ で $\Phi_i^*(\infty)\le MD$ とできる。
+\paragraph{有限体で保つデータ}
+曲線と点、射、$W_0$ 上の逆写像、行の条件、因子および差 $MD-\Phi_i^*(\infty)$ を有限生成 $\Z$ 代数上に広げる。基底の開集合に制限して滑らかさ、幾何学的整性、射影性、有効カルティエ因子と上の差の有効性、$f(z)\in W_0$ を保つ。曲線上の直線束の次数は平坦な射影族で局所一定なので、負号も保てる。
+
+閉点の剰余体 $\F_Q$ に特殊化し、代数閉包上で考える。$\F_Q$ 上で定義した $Q$ 乗フロベニウスの $a$ 回反復を基底変換した射を使って $f_a=f\circ\frqpow^a$ と置く。$\F_Q$ 有理点 $z$ は動かず、次数は $Q^a$ 倍になる。
+\paragraph{変形の次元}
+$z$ の像を固定した写像の空間で、$f_a$ における接空間と障害空間には $f_a^*T_W(-z)$ の $H^0$ と $H^1$ を使う。写像の変形理論による局所次元の下界はその次元差である。リーマン・ロッホから
+\[\chi(C,f_a^*T_W(-z))=-Q^a\deg f^*K_W-w+w(1-g)=-Q^a\deg f^*K_W-gw.\]
+$-z$ によって階数 $w$ の分を引いた。フロベニウスの非分離性があっても使える次元評価である。
+\section{極の引き戻しを固定する費用}\label{cost}
+$J=f_a^*D$ と置く。$z$ はその台の外であり、長さは $Q^a\deg f^*D$ である。今得た次元以上の既約成分で $f_a$ の連結な有限型開近傍を取り、動かした写像 $f'$ に $(f')^*D=J$ を課したい。
+
+$D$ の定義切断を普遍評価写像で引き戻し、$J$ と近傍の積に制限する。近傍への射影は有限平坦で次数 $\deg J$ なので、この直線束を押し出せば階数 $\deg J$ のベクトル束となる。切断の消滅は局所的に高々 $\deg J$ 本の式で指定できる。これは $J\subset (f')^*D$ を意味し、両者の長さが同じなので等号になる。$J$ が空なら条件は要らない。
+\begin{panel}
+\begin{tikzpicture}[x=.84cm,y=.64cm,font=\small]
+\fill[mist] (0,.5)rectangle(12,1.6);
+\fill[sand](0,.5)rectangle(6,1.6);
+\draw[slate](0,.5)rectangle(12,1.6) (6,.5)--(6,1.6);
+\node at(3,1.05){$Q^a\deg f^*D$};
+\node at(9,1.05){$-Q^a\deg f^*(K_W+D)-gw$};
+\draw[<->,tealbook](0,2.05)--(12,2.05)node[above,midway]{$-Q^a\deg f^*K_W-gw$};
+\node[below]at(3,.42){固定に要る式の上限};
+\node[below]at(9,.42){残る次元の下限};
+\end{tikzpicture}
+\captionof{figure}{$Q^a$ の係数が正なら、$a$ を固定した十分大きい一つの値ですでに正次元になる。}
+\end{panel}
+従って定義式を課した後の $f_a$ における局所次元は
+\[-Q^a\deg f^*(K_W+D)-gw\]
+以上である。負次数の仮定から $a$ を大きく取ると正となり、無限個の写像 $f'$ が得られる。
+
+しかし各 $\Phi_i\circ f'$ の極因子は $MJ$ 以下である。$z$ での値は固定され、$z$ の近傍で行の関係を満たすから関数体でも満たす。補題を各行に使うと組は有限個しかない。さらに二つの組が一致すれば $z$ の近傍で逆写像を用いて $f'$ 自身が一致し、分離性から曲線全体で一致する。これが矛盾である。
+\exercises
+\begin{exercise}
+$P_i=0$ が全ての $i$ について成り立つとき、補題の解は幾つか。
+\end{exercise}
+\begin{proof}[解答]
+滑らかな射影整曲線の大域正則関数は定数なので $f_i=c_i$ の一組である。
+\end{proof}
+\begin{exercise}
+非退化性を落とすと補題が壊れる例を $\PP^1$ 上で作れ。
+\end{exercise}
+\begin{proof}[解答]
+$z=0$、$P_i=[\infty]$ として $(1,1+aT,-1-aT)$ を取る。値は $(1,1,-1)$ に固定され、逆数の和は一であるが $a$ は任意である。
+\end{proof}
+\begin{exercise}
+$\deg f^*K_W=-5,\ \deg f^*D=4,\ g=2,\ w=3,\ Q=2$ として次元の下界が正になる最小の正整数 $a$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2^a-6>0$ なので $a=3$。固定したこの $a$ について有限性と衝突する。
+\end{proof}
+\begin{exercise}
+$D$ の各成分を重複度一で取るのに、極の上限として $MJ$ を使えるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+写像の変形で固定したのは $(f')^*D=J$ である。各 $\Phi_i^*(\infty)$ の重複度は $M$ で一斉に抑えられるので、その引き戻しは $MJ$ 以下になる。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{解を目印にして例外集合を避ける}\label{c4}
+\Cl{原典 pp.10–12、式(4.1)–(4.3)、補題4.1。構成可能集合とは有限個の局所閉集合の和である。次元は幾何学的な次元を取る。}
+\section{動く直線を固定した族で表す}\label{moving}
+これから定理2.2に反する場合を仮定する。ある固定した $k,A,B$ と $\eta_0>0$ について、無限に続く尺度で
+\[H\to\infty,\qquad \ha=\rows(H,\dsh),\qquad \#\ha\ge H^{\eta_0},\qquad \wtp(\dsh)\le B\log H\]
+とできる。高さの有界な行は有限個だから、反例列の $H$ を無限大へ送れる。$k=1$ は一行しかないので除いてよい。
+
+ここで $\ha$ から好きなだけ行を取り、直積上の一つの真閉集合を避けられるだろうか。平面で類似の状況を考え、各尺度で全ての点がある一本の直線上にあるとする。直線自体は変わっても、三点の座標にはいつも
+\[\det\begin{pmatrix}1&x_1&y_1\\1&x_2&y_2\\1&x_3&y_3\end{pmatrix}=0\]
+が成り立つ。これが例外集合なら、どの尺度でも三点の組を全く使えない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.8cm,font=\small]
+\foreach \j/\m/\b in {0/.42/.15,1/-.48/2.09}{
+\begin{scope}[shift={({6.45*\j},0)}]
+\draw[ax](0,0)--(5.3,0);\draw[ax](0,0)--(0,2.9);
+\draw[tealbook,thick](.15,{\b+.15*\m})--(4.24,{\b+4.24*\m});
+\foreach \x in {.7,1.4,2.1,2.8,3.5,4.2}{\fill[tealbook](\x,{\b+\x*\m})circle(2pt);}
+\foreach \x/\lab in {1.4/1,3.5/2}{\draw[coral,line width=.85pt](\x,{\b+\x*\m})circle(4pt)node[above=3pt]{$b_\lab$};}
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{直線ごとに二つの実際の点を目印にする。三つ目の点が動く空間を、常にその二点を通る直線に取り直す。}
+\end{panel}
+直線の傾きと切片を計算すると、傾きの分母には二つの $x$ 座標の差の素因数が入る。もとの行をそのままパラメータに使えば、分母の制約は保存される。ここが実際の解で印を付ける理由である。
+\clearpage
+\section{二つの次元を小さくする}\label{minimal}
+\begin{definition}[許される族]
+整数 $\ell\ge0$ と $\Q$ 上固定した構成可能集合
+\[\bz\subset\uh^\ell,\qquad T\subset\bz\times\uh,\qquad T_b=\{t:(b,t)\in T\}\]
+を考える。ある部分列と固定した $\eta>0$ について $\marked\in\bz(\Q)\cap\ha^\ell$ を取れて
+\[\#(\ha\cap\tc)\ge H^\eta\]
+ならこの族を許す。$\ell=0$ のときは基底を一点としてよい。
+\end{definition}
+初めは $T=\uh$ がある。全ての許される族から
+\[d=\max_{b\in\bz(\geom)}\dim T_b,\qquad e=\dim\bz\]
+の組 $(d,e)$ が辞書式で最小のものを選ぶ。まず $d$、同じ $d$ の間で $e$ を小さくする。$\ell$ は増えてもよい。この自由は長い組の最初の何行かを新しい目印にするときに使う。
+\begin{lemma}[ファイバーの次元]
+最小の族では $d\ge1$ である。
+\end{lemma}
+\begin{proof}
+$d=0$ とする。有限個の局所閉な部分に分け、各部分を $f_1=\cdots=f_s=0,\ h\ne0$ で書く。特殊化後に $h\ne0$ にある孤立点は、等式だけで定めた閉集合でも孤立点である。ベズーの次数評価により、その個数は $\prod_i\max(1,\deg f_i)$ 以下である。ある式が一成分で恒等的に消えるときはその成分をそのまま残して次の式へ進む。有限個の上界を足せば $b$ と無関係な上界となり、$H^\eta$ に達しない。
+\end{proof}
+\section{一つの滑らかな部分を残す}\label{smooth}
+標数零での一般滑らか性とネーター帰納法で、基底と全空間を有限個の局所閉集合に分ける。各部分で像の閉包を基底に取り直し、基底を滑らかにし、全空間がその上で一定相対次元の滑らかな射となる稠密開部分を取る。残りはより小さい次元で同じ処理をする。
+
+さらに各部分をアフィン閉包の基本開集合に分ける。分母を払っておけば、基底の条件は $g(b)\ne0$、全空間の条件は閉包内で
+\[G(b,t)=g(b)h(b,t)\ne0,\qquad G\in\Z[b,t]\]
+と書ける。これには $\uh$ の開条件も含める。後に法 $p$ で同じ開集合に残るために、この一式を使う。
+
+部分の総数を $J$ とすると、一つは少なくとも $H^\eta/J$ 行を持つ。同じ部分が無限回選ばれる部分列を取り、必要なら指数を少し下げる。こうしても許されるため最小性から $(d,e)$ は変わらない。以後この部分と取り直した指数を同じ記号で書く。基底は有理点をもつ滑らかな既約成分に取れる。
+\section{小さい集合に入る割合}\label{escape}
+\begin{lemma}[原典の補題4.1]
+$j\ge0$ を固定し、$R\subset\uh^{\ell+j}$ は $\Q$ 上固定した構成可能集合で $\dim R<e+jd$ を満たすとする。任意の $\gamma>0$ と $\ccs\subset\ha$、$\#\ccs\ge H^\gamma$ に対し
+\[\frac{\#\{(t_1,\ldots,t_j)\in\ccs^j:(\marked,t_1,\ldots,t_j)\in R\}}{(\#\ccs)^j}\ \lra\ 0.\]
+ここで $t_i$ は一行全体を表す。
+\end{lemma}
+\begin{proof}
+$j=0$ では、無限回 $\marked\in R$ なら基底を $\bz\cap R$ に縮められる。$d$ は増えず $e$ が下がるので不可能。従ってやがて分子は零になる。
+
+$j\ge1$ では最後の一行を除いた組を $u$ とし、$R_u=\{t:(u,t)\in R\}$、$P=\{u:\dim R_u\ge d\}$ と置く。ファイバー次元の構成可能性と次元定理から
+\[\dim P\le\dim R-d<e+(j-1)d.\]
+従って $P$ に入る最初の部分の割合は帰納法で零に収束し、最後の一行に何を許してもこの上界は変わらない。
+
+残る $u\in\ha^{\ell+j-1}\setminus P$ では一様に
+\[\#(\ha\cap R_u)\le H^{o(1)}.\]
+実際、ある固定した $\beta>0$ に対して無限回 $H^\beta$ 以上の行を持つ $u_H$ があれば、これを新しい目印にすればよい。基底を $\uh^{\ell+j-1}\setminus P$ とし、$R$ をその上に制限した族は許されるが、最大ファイバー次元は $d-1$ 以下となる。これも最小性に反する。
+
+従って後者の寄与は高々 $(\#\ccs)^{j-1}H^{o(1)}/(\#\ccs)^j\le H^{o(1)-\gamma}$。二つを合わせれば結論を得る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){最初の部分 $u$};
+\node[alt](b)at(4,.82){$\dim R_u\ge d$};
+\node[blk](c)at(4,-.82){$\dim R_u<d$};
+\node[alt](d)at(8.82,.82){該当する $u$ が少ない\\$j-1$ への帰納法};
+\node[blk](e)at(8.82,-.82){最後に選べる行が少ない\\$d$ の最小性};
+\draw[go](a.east)--(b.west);\draw[go](a.east)--(c.west);\draw[go](b)--(d);\draw[go](c)--(e);
+\end{tikzpicture}
+\captionof{figure}{前者と後者では少ないものが違う。後者では目印にする行を増やせることが決め手である。}
+\end{panel}
+\notice{選ぶ順番}{$R$ を固定した後に、$H$ ごとに異なる $\ccs$ を選べる。第5章で $R$ を決め、第6章で一つの合同類に属する行を集める。}
+\exercises
+\begin{exercise}
+目印が二点でも直線が決まらないのはどんなときか。これを構成可能集合の条件で除け。
+\end{exercise}
+\begin{proof}[解答]
+二点が同じときである。二つの座標差が同時に零となる閉集合の補集合を基底に取る。
+\end{proof}
+\begin{exercise}
+$H^\eta/J\ge H^{\eta/2}$ が成り立つ $H$ の条件を書け。
+\end{exercise}
+\begin{proof}[解答]
+$H\ge J^{2/\eta}$ で十分。$J$ が固定なら大きい $H$ で必ず成り立つ。
+\end{proof}
+\begin{exercise}
+$e=2,d=3,j=4$ とし $\dim R=13$ とする。大きいファイバーを持つ部分の次元を評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+$\dim P\le13-3=10$。帰納法に必要な $2+3\cdot3=11$ より真に小さい。
+\end{proof}
+\begin{exercise}
+$d$ より先に $e$ を最小化した場合、証明のどこで困るか。
+\end{exercise}
+\begin{proof}[解答]
+$u_H$ 全体を新しい目印にすると基底の次元は増え得る。ファイバー次元が下がったことだけで矛盾を出すには $d$ を優先する必要がある。
+\end{proof}
+\chapter{相対小対角から高さを取り出す}\label{c5}
+\Cl{原典 pp.12–15、式(5.1)–(5.4)。$d,e,\ell,\eta$ と $T\to\bz$ は前章で固定したものを使う。極の因子とブローアップの例外因子を区別する。}
+\section{同じ基点の上で行を重ねる}\label{small}
+一つの $b$ の上に $r$ 行を取り、その全てが等しい部分を考える。
+\[\wo=T\times_{\bz}\cdots\times_{\bz}T,\quad \smd=\{(b,t_1,\ldots,t_r)\in\wo:t_1=\cdots=t_r\}.\]
+$\wo$ は滑らかで次元 $e+rd$、相対小対角 $\smd$ は $T$ と同型で次元 $e+d$。分離性から閉じている。従って余次元は $c=(r-1)d$ となる。$b$ の行は一度だけ置き、等しくするのは追加の $r$ 行である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.78cm,font=\small]
+\draw[ax](.1,.05)--(11.8,.05)node[right]{$\bz$};
+\foreach \x/\y/\u in {1/1.9/3.3,2.4/2.3/1.3,3.8/1.4/2.6,5.2/2.3/3.1,6.6/1.13/2.35,8/2.6/1.8,9.4/2.4/2.4,10.8/1.5/2.4}{
+\draw[slate!70](\x,.05)--(\x,3.8);
+\fill[tealbook](\x,\y)circle(2.4pt);
+\draw[coral,thick](\x,\u)circle(3.6pt);}
+\node[above]at(2.4,3.8){$T_b$};\node[above]at(9.4,3.8){$t_1=t_2$};
+\node[below]at(2.4,.02){$b$};
+\end{tikzpicture}
+\captionof{figure}{$r=2$ のイメージ。縦に同じファイバーの二点を取り、二点が重なると小対角の点になる。各縦線はファイバーの一部を模式的に描いた。}
+\end{panel}
+ここで
+\[\theta=\frac{\eta}{2k},\qquad (c-1)\theta>B+2\]
+となるように $r$ を十分大きく固定する。$d\ge1$ なので可能である。右辺は行数に無関係であり、左辺の $c$ は行数とともに増やせる。この選択から $c\ge2$ でもある。
+\section{適用する成分と二つの因子}\label{resolve}
+$\wo$ の $\Q$ 上の既約成分は滑らかさから互いに素で、各々が開かつ閉である。有理点を含み、かつ小対角と交わるものを $V$ とする。有理点を含む幾何学的成分は唯一つでガロア不変だから、成分へのガロア作用の推移性から $V$ は幾何学的にも整である。全ての該当する $V$ に同じ準備をする。
+\paragraph{極を記録する空間}
+$\ell+r$ 行の全座標を $\PP^1$ に入れ、$V$ の閉包を取り、標数零の特異点解消を使う。$V$ の上を変えずに滑らかな射影モデル $W$ を選び、座標のいずれかが $\infty$ となる場所の被約逆像 $D$ を単純正規交差にする。$V$ 上に極はない。一般点で目印の行も含め全行が $\uh$ に属するので、第3章より $K_W+D$ は複素数体上擬有効である。
+\paragraph{近さを記録する空間}
+$V\cap\smd$ の $W$ での閉包に被約構造を入れてブローアップし、必要なら $V$ の外でさらに解消して $\pi:W'\to W$ を得る。$W'$ は滑らかな射影モデル、$D'=(\pi^*D)_{\rm red}$ は単純正規交差とする。$V$ の上は滑らかな中心の通常のブローアップである。その例外因子の $W'$ での被約閉包を $E$ とする。
+
+$E$ の各成分は $V$ の上に稠密な部分をもち、$D'$ の成分ではない。閉包同士が境界で交わる可能性まで排除する必要はない。
+\begin{center}\small\begin{tabular}{ccc}\toprule 場所&検出する事柄&使う量\\\midrule $D'$&座標の極&$\ltp(D',P')$\\$E$&行どうしの一致への近さ&$h_E(P')$\\\bottomrule\end{tabular}\end{center}
+\section{余次元から一を引く理由}\label{discrepancy}
+\begin{prop}[原典の式(5.2)]
+標準因子を同じ有理最高次微分形式から取ると、有効因子の差として
+\[K_{W'}+D'\ \ge\ \pi^*(K_W+D)+(c-1)E\]
+が成り立つ。
+\end{prop}
+\begin{proof}
+中心の近傍で中心を切る正則パラメータを $x_1,\ldots,x_c$ とする。チャート $x_i=x_1y_i$（$2\le i\le c$）では
+\[\dd x_1\wedge\cdots\wedge\dd x_c=x_1^{c-1}\dd x_1\wedge\dd y_2\wedge\cdots\wedge\dd y_c.\]
+$\dd x_1$ を二度含む項は零なので、各 $\dd x_i$ から $x_1\dd y_i$ だけが残る。ここでは境界がなく、まさに $c-1$ が得られる。
+
+$W$ の素因子の狭義変換では差は零である。他の例外素因子 $F$ を考える。像の近くで $D$ を $u_1\cdots u_m=0$ とし、対数最高次形式の生成元を $\dd u_i/u_i$ と残りの正則微分の外積で書く。$F$ の一般点での一様化元を $v$ として $\pi^*u_i=v^{a_i}w_i$、$w_i$ は単元と置けば
+\[\pi^*(\dd u_i/u_i)=a_i\,\dd v/v+\dd w_i/w_i.\]
+やはり $\dd v/v$ を二度含む項は消え、極は高々一位である。極があればある $a_i>0$ で $F$ は $D'$ に含まれる。従って $D'$ の係数で補え、差はどこでも非負となる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ax](0,0)--(4.3,0)node[right]{$x_1$};
+\draw[ax](0,0)--(0,2.55)node[above]{$x_2$};
+\foreach \s in {.2,.5,.8}{\draw[tealbook,thick](0,0)--(3,{3*\s});}
+\fill[coral](0,0)circle(3pt);
+\draw[ax](7,0)--(11.3,0)node[right]{$x_1$};
+\draw[ax](7,0)--(7,2.55)node[above]{$y_2=x_2/x_1$};
+\draw[coral,very thick](7,0)--(7,2.44);
+\foreach \s in {.2,.5,.8}{\draw[tealbook,thick](7,{3*\s})--(10,{3*\s});\fill[coral](7,{3*\s})circle(2pt);}
+\node[left]at(7,1.5){$E$};
+\draw[go](6.15,1.16)--(4.08,1.16)node[midway,above]{$\pi$};
+\end{tikzpicture}
+\captionof{figure}{$c=2$ のチャート。原点に集まっていた方向が、右の例外因子上では異なる点に分かれる。右は縦軸一単位を横軸三単位の長さで描いた。}
+\end{panel}
+\section{高さの上下を引き算する}\label{upper}
+$P\in V(\Q)\setminus\smd$ の全行を $\ha$ に属するものとし、唯一の持ち上げを $P'$ とする。座標の極の和集合と $D'$ の台との等式は、有限個の素数を除けば整モデル上でも成り立つ。有限個のアフィン開集合で根基イデアルの包含を両向きに書き、係数の分母をまとめて払えばよい。このため
+\[\ltp(D',P')\le\wtp(\dsh)+O(1)\le B\log H+O(1).\]
+$E$ は数え上げの境界に加えていない。新しく選ぶ素数で $E$ に触れることに、ここでの負担はない。
+
+$L$ を全座標の $\OO(1,\ldots,1)$ の $W$ への引き戻しとする。像へ双有理なので $L$ と $\pi^*L$ は巨大である。また
+\[h_L(P)=\sum_{i=1}^{k(\ell+r)}h(\Phi_i(P))+O(1)\le Ak(\ell+r)\log H+O(1).\]
+有理数 $\alpha>0$ を $2\alpha Ak(\ell+r)<1$ と取る。$K_W+D$ は擬有効なので $K_W+D+\alpha L$ は巨大となる。十分割り切れる正の倍数には非零切断があり、体の拡大と大域切断の両立性により $\Q$ 上に取れる。その零因子の台の外で有効因子の高さは下に有界だから
+\[h_{K_W+D}(P)\ge-\alpha h_L(P)-O(1).\]
+一方、第2章の外部入力を $(W',D',\pi^*L,\alpha)$ に適用する。前節の不等式で差の有効因子の台も除き、高さの加法性と関手性から
+\[\begin{aligned}(c-1)h_E(P')&\le h_{K_{W'}+D'}(P')-h_{K_W+D}(P)+O(1)\\&\le\ltp(D',P')+2\alpha h_L(P)+O(1)\\&\le(B+1)\log H+O(1).\end{aligned}\]
+\paragraph{除外した場所を一つにする}
+外部入力の例外集合、非零切断の零点の逆像、差の有効因子の台、中心の逆像を合わせて $W'$ の真閉集合とする。固有な双有理射で送ると $W$ の真閉集合となる。これと $V$ の交わりを、準備した全ての成分で取り、さらに $\smd$ 全体を足して $Z$ とする。各成分は開かつ閉であり、
+\[\dim Z<e+rd.\]
+$Z$ は $\uh^{\ell+r}$ 内では構成可能である。ここまでの $r,\alpha$、モデルと $Z$ はどれも尺度ごとには動かない。
+\exercises
+\begin{exercise}
+$d=2,e=5,r=4$ で $\dim\wo,\dim\smd,c$ と $E$ の係数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $13,7,6,5$。$e$ は余次元の差を取ると消える。
+\end{proof}
+\begin{exercise}
+$d=1,r=2$ がこの議論に向かない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$c=1$ なので係数 $c-1$ は零である。滑らかな余次元一の中心はカルティエ因子で、そのブローアップは同型である。
+\end{proof}
+\begin{exercise}
+$\pi^*u_1=v^2w_1,\ \pi^*u_2=v^3w_2$ のとき、二つの対数微分の外積に二位の極はあるか。
+\end{exercise}
+\begin{proof}[解答]
+二位になり得る項は $6(\dd v/v)\wedge(\dd v/v)=0$。残りは正則な項か一位以下の極の項である。
+\end{proof}
+\begin{exercise}
+最終評価で $2\alpha$ となる二項の由来を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+上の空間での高さ不等式から $\alpha h_{\pi^*L}$、下の空間での切断による下界を引いて $\alpha h_L$ が出る。前者も有界差で $\alpha h_L$ に等しい。
+\end{proof}
+\chapter{一つの合同類から得る下界}\label{c6}
+\Cl{原典 pp.16–17、式(6.1)。原典の図2は $N=10$ の三行を扱う。本章では $N=20$ の全八行を使って開条件と例外因子を調べる。}
+\section{八つの表示の還元}\label{twenty}
+$k=2$ とし、第1章で求めた $d\mid N^2,\ d\le N$ の表示を使う。ここだけ $d$ は約数である。$N=20$ とおき、行の二座標を $u,v$ と呼ぶ。
+\begin{center}\small\begin{tabular}{ccccr}\toprule $d$&$(a_1,a_2)$&$u=a_1/20$&$v=a_2/20$&法 $3$ での組\\\midrule $1$&$(21,420)$&$21/20$&$21$&$(0,0)$\\$2$&$(22,220)$&$11/10$&$11$&$(2,2)$\\$4$&$(24,120)$&$6/5$&$6$&$(0,0)$\\$5$&$(25,100)$&$5/4$&$5$&$(2,2)$\\$8$&$(28,70)$&$7/5$&$7/2$&$(2,2)$\\$10$&$(30,60)$&$3/2$&$3$&$(0,0)$\\$16$&$(36,45)$&$9/5$&$9/4$&$(0,0)$\\$20$&$(40,40)$&$2$&$2$&$(2,2)$\\\bottomrule\end{tabular}\end{center}
+$3\nmid20$ だから全行が $3$ で整である。しかし $(0,0)$ は分母を払った式 $uv=u+v$ には乗っても $\uh$ には入らない。ここでは $G=uv$ が単元になる行だけを残せばよい。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.76cm,font=\small]
+\foreach \d/\x/\j in {1/0/0,2/1.55/1,4/3.1/0,5/4.65/1,8/6.2/1,10/7.75/0,16/9.3/0,20/10.85/1}{
+\node (q\d) at(\x,2.92){$\d$};
+\ifnum\j=0\draw[slate!60](q\d.south)--(2.1,.48);\else\draw[tealbook](q\d.south)--(8.7,.48);\fi}
+\node[alt]at(2.1,0){$(0,0)$　開集合の外};
+\node[blk]at(8.7,0){$(2,2)$　開集合の中};
+\end{tikzpicture}
+\captionof{figure}{上段は約数 $d$。分母に現れない素数でも、還元が開集合から外れることがある。}
+\end{panel}
+残った四行について $u$ は局所座標になり、$v=u/(u-1)$ で戻る。四行が等しい場所の法線方向を $X_i=u_i-u_1$（$i=2,3,4$）で測ると
+\[(X_2,X_3,X_4)=\left(\frac3{20},\frac3{10},\frac9{10}\right)=\frac3{20}(1,2,6).\]
+従って $X_2$ を選んだブローアップのチャートで、比は $2,6$。例外因子上の方向は法 $3$ で $[1:2:0]$、その因子の局所方程式 $X_2$ の付値は一である。点は $\Q$ 上で小対角の外にあり、還元は小対角上にある。これが $\log3$ を下界に使える理由である。
+
+この例は一つの場所での計算である。四行が前章の不等式の例外集合まで避けるかは調べていない。一般の場合は、合同類を十分に大きくして第4章を使う。
+\section{多くの行に共通する一つの素数}\label{primes}
+以後 $d$ は再びファイバー次元とする。今ある固定データを共通の $\Z[1/M_0]$ 上に広げる。必要なら $M_0$ を大きくし、$G\ne0$ という開条件、滑らかさ、成分の開かつ閉な分解、$V$ 上でのブローアップと例外因子の記述を保つ。データを先に固定したので $M_0$ は $H$ に依存しない。
+\paragraph{一行が失う素数の個数}
+$t\in\ha\cap\tc$ で $G(\marked,t)\ne0$。固定した整係数多項式に高さが $A\log H$ 以下の数を代入するので
+\[h(G(\marked,t))\le C_1\log H.\]
+例えば変数ごとの次数を $D_i$ として各分母の $D_i$ 乗を掛ければ、分母は $H^{A\sum D_i}$ 以下、分子はこれに係数の絶対値和を掛けたもの以下となる。$\log H\ge\log2$ を使い定数に吸収できる。
+
+従って $H^\theta$ 以上の素数で分子か分母を割るものは高々 $N_1=\floor{2C_1/\theta}$ 個である。異なる素数の積が分子と分母の積の絶対値を割ることを使った。また $\dsh$ に入る同じ範囲の素数は高々 $N_2=\floor{B/\theta}$ 個。
+\paragraph{一つずつ選んで平均する}
+$M=2N_1+N_2+1$ と取る。十分に大きい $H$ では $H^\theta>M_0$ であり、ベルトランの仮説により
+\[(2^j H^\theta,2^{j+1}H^\theta]\qquad(0\le j<M)\]
+の各区間から一つずつ素数を取れる。$\dsh$ の分を除いても $2N_1+1$ 個以上残る。どの行でも、そのうち半分より多くで $G$ が単元となる。行と素数の良い組を、今度は素数ごとに数えると、少なくとも半数の行で良い素数 $p$ が一つある。
+\begin{panel}
+\begin{tikzpicture}[x=.63cm,y=.5cm,font=\small]
+\foreach \j in {1,...,5}{\node[above]at(\j,5.5){$p_{\j}$};}
+\foreach \i/\a/\b in {1/1/3,2/2/5,3/3/4,4/1/4,5/1/5}{
+\node[left]at(.6,\i){$t_{\i}$};
+\foreach \j in {1,...,5}{
+\ifnum\j=\a\draw[coral](\j,\i)circle(2pt);\else\ifnum\j=\b\draw[coral](\j,\i)circle(2pt);\else\fill[tealbook](\j,\i)circle(2.4pt);\fi\fi}}
+\draw[go](6,3)--(9,3);
+\node[blk]at(14,3){各行で少なくとも三つ\\良い組は計十五以上\\ある列で三行以上が残る};
+\end{tikzpicture}
+\captionof{figure}{$N_1=2$ で候補が五つの場合を示す模式例。全行に良い列があるとは限らない。塗った点だけを数える。}
+\end{panel}
+\section{鳩の巣原理と例外集合}\label{cluster}
+得た $p$ は $H^\theta<p\le2^M H^\theta$ で $p\notin\dsh$。目印も全て $p$ で整であり、$G(\marked,t)$ が単元なので良い行はモデルの開部分に残る。還元は高々 $p^k$ 種類だから、一つの合同類に属する良い行の集合 $\ccs$ を選んで
+\[\#\ccs\ \ge\ \frac{H^\eta}{2p^k}\ \ge\ 2^{-Mk-1}H^{\eta-k\theta}=2^{-Mk-1}H^{\eta/2}\ \ge\ H^{\eta/3}\]
+とできる。最後の不等式は $H$ が十分大きいときである。$M$ は巨大でも固定されている。
+
+第4章の補題を $j=r,\gamma=\eta/3,R=Z$ として使う。こうして
+\[P=(\marked,t_1,\ldots,t_r)\notin Z,\qquad t_i\in\ccs\]
+を取る。$P_\Delta=(\marked,t_1,\ldots,t_1)$ を作ると $P\ne P_\Delta$ だが法 $p$ で同じ点に還元される。
+\paragraph{同じ成分を使えるか}
+$P$ と $P_\Delta$ は両方ともモデルの $\Zp$ 点である。$\Spec\Zp$ は連結で、各成分は開かつ閉な部分として保たれるから、特殊点が同じなら二つの一般点も同じ成分にある。従って $P$ の属する $V$ は有理点 $P_\Delta$ で小対角と交わる。前章で準備した成分である。各ファイバーが幾何学的に既約かを仮定する必要はなかった。
+\section{一致を高さの下界にする}\label{collision}
+$P$ は $\Q$ 上では小対角の外にあり $P'$ に一意に持ち上がる。固有性によって $\Zp$ 点としても延長される。還元はブローアップの中心の上なので $\overline{P'}_p\in E$。局所方程式の付値が少なくとも一であり、ここから少なくとも $\log p$ が出る。
+
+有効因子 $E$ の他の良い有限場所でのモデル高さは非負で、悪い有限個の場所と無限素点ではコンパクト性から下に有界である。従って
+\[\theta\log H-O(1)\le h_E(P')\le\frac{(B+1)\log H+O(1)}{c-1}.\]
+ところが $(c-1)\theta>B+2$ としていた。両辺を $\log H$ で割って極限を取れば矛盾する。以上が原典による定理2.2の論証であり、第2章の帰着を通して定理1.1に戻る。
+\notice{なぜ二方向に数えられたか}{分母が極になる素数は何行を重ねても一度だけ負担する。選んだ一つの $p$ では、行の一致への近さに掛かる係数が $(r-1)d-1$ まで増える。}
+\clearpage
+\exercises
+\begin{exercise}
+八行の表で $d=8$ の二座標を法 $3$ で計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$7/5\equiv1/2\equiv2$、$7/2\equiv1/2\equiv2$。$uv$ は単元である。
+\end{proof}
+\begin{exercise}
+四行の例で $X_4$ の付値が二なのに、なぜ例外因子の付値は一か。
+\end{exercise}
+\begin{proof}[解答]
+中心のイデアルは三つの差で生成され、その引き戻しは最小付値で測る。$X_2$ の付値が一で、他の二つを $X_2$ で割っても整である。
+\end{proof}
+\begin{exercise}
+$k=3,\eta=1/2,d=1,B=1$ で式(5.1)を満たす最小の $r$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\theta=1/12$、$c=r-1$ より $(r-2)/12>3$。従って $r=39$。等号になる $38$ は原典の指定から外れる。
+\end{proof}
+\begin{exercise}
+$G$ の非消滅を有理数上で確かめてあれば法 $p$ でも十分か。
+\end{exercise}
+\begin{proof}[解答]
+分子を割る素数で零になり得る。各行でそのような大きい素数の個数を抑え、平均して同じ一つの素数で多くの行を残す手順が必要である。
+\end{proof}
+\chapter{一を多くの項に分ける}\label{c7}
+\Cl{原典 p.3 の系1.2 および pp.18–20、補題7.1 とその応用。ここでは和を一に固定し、$k$ を無限大にする。}
+\section{二種類の表示数}\label{unity}
+三項なら
+\[1=\frac12+\frac13+\frac16=\frac12+\frac14+\frac14=\frac13+\frac13+\frac13.\]
+分母を全て異ならせると最初だけが残る。$\fsol k$ と、そのうち狭義増加な組の数 $D_k$ の最初の値を第1章の方法で調べると次のようになる。
+\begin{center}\small\begin{tabular}{crrrrrr}\toprule $k$&$1$&$2$&$3$&$4$&$5$&$6$\\\midrule $\fsol k$&$1$&$1$&$3$&$14$&$147$&$3462$\\$D_k$&$1$&$0$&$1$&$6$&$72$&$2320$\\\bottomrule\end{tabular}\end{center}
+\begin{corollary}[原典の系1.2]
+原典の定理1.1から $k\to\infty$ で
+\[\log\fsol k=o(2^k),\qquad \log D_k=o(2^k)\]
+が従う。後者は $k\ge3$ で考える。
+\end{corollary}
+まず一を少しずつ切り分ける。$u_0=1,\ u_{j+1}=u_j(u_j+1)$ とすると
+\[\frac1{u_j}=\frac1{u_j+1}+\frac1{u_{j+1}}.\]
+正の残りを確保するには $1/u_j$ より真に小さい単位分数を取る。その最大が $1/(u_j+1)$ である。この選択を続ければ、$2,3,7,43,1807,\ldots$ という分母列になる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\j/\m/\b in {0/0/1/2,3/1/2/3,6/2/6/7,9/3/42/43}{
+\node[blk](a\j)at(\x,0){残り\\$1/\m$};
+\node[alt](b\j)at(\x,-1.45){取る項 $1/\b$};
+\draw[go](a\j)--(b\j);}
+\foreach \x/\y in {0/1,1/2,2/3}\draw[go](a\x)--(a\y);
+\node[right]at(10,0){$\cdots$};
+\end{tikzpicture}
+\captionof{figure}{各段で消費する項と次の残り。局所的に最大の項を選ぶ手続きが、数段後にも最小の残りを作ることを次に証明する。}
+\end{panel}
+\section{貪欲に取った後の残りが最小}\label{greedy}
+\begin{lemma}[原典の補題7.1]
+$1\le x_1\le\cdots\le x_k$ で $\sum_i1/x_i=1$ なら、全ての $0\le j<k$ に対して
+\[1-\sum_{i=1}^j\frac1{x_i}\ \ge\ \frac1{u_j},\qquad x_{j+1}\le(k-j)u_j.\]
+\end{lemma}
+\begin{proof}
+最初の不等式が破れる最小の $j$ があると仮定し、$a_i=1/x_i,\ b_i=1/(u_{i-1}+1)$ と置く。$j<k$ だから正の残りを $\prod_{i=1}^j x_i$ 倍すれば正の整数となる。従って
+\[\sum_{i=1}^j a_i+\prod_{i=1}^j a_i\le1.\]
+他方 $b_i=1/u_{i-1}-1/u_i=u_{i-1}/u_i$ なので
+\[\sum_{i=1}^j b_i=1-\frac1{u_j},\qquad \prod_{i=1}^j b_i=\frac1{u_j}.\]
+仮定は $\sum a_i>\sum b_i$ だから $\prod a_i<\prod b_i$ が従う。ここから逆向きの積の不等式を作る。
+
+$j$ が最小なので、$s<j$ なら最初の $s$ 項の和は $a$ の方が小さいか等しい。全体の和からこれを引くと
+\[\sum_{s<i\le j}a_i>\sum_{s<i\le j}b_i\qquad(0\le s<j).\]
+$s=j$ ではどちらも零。非増加列 $a_i$ を高さ $v>0$ で切ると
+\[\sum_{i=1}^j\min(a_i,v)=\min_{0\le s\le j}\left(sv+\sum_{s<i\le j}a_i\right)\ge\sum_{i=1}^j\min(b_i,v).\]
+等式は $a_i>v$ の項の個数を $s$ としたとき右の候補が最小となるためである。最後は $b$ にも同じ等式を使った。
+
+$x\ge y>0$ のとき、差を取った次の積分を $y,x$ で分ける。
+\[\begin{aligned}\int_0^\infty\frac{\min(x,v)-\min(y,v)}{v^2}\dd v&=\int_y^x\left(\frac1v-\frac y{v^2}\right)\dd v+\int_x^\infty\frac{x-y}{v^2}\dd v\\&=\log(x/y)+y/x-1+(x-y)/x\\&=\log(x/y).\end{aligned}\]
+$x<y$ は交換して符号を変えればよい。先の切断和の差を $v^2$ で割り積分すると、$\sum\log(a_i/b_i)\ge0$。従って $\prod a_i\ge\prod b_i$ で矛盾する。
+
+後半の主張は、残りの $k-j$ 項を全て $1/x_{j+1}$ で上から抑えて従う。
+\end{proof}
+\paragraph{二つの切断}
+ここでの積分の切断は、大小順に並んだ正数の和を積の比較へ変える。第2章の素数ごとの切断とは役割が異なる。差を取る前の $\min(x,v)/v^2$ は零の近くで $1/v$ となり、単独の積分は収束しないことにも注意したい。
+\section{末尾の長さを先に固定する}\label{tail}
+正整数 $s$ を一つ選び $k>s$ とする。表示を最初の $k-s$ 項と最後の $s$ 項に分ける。最初の部分に対して
+\[\mm=\prod_{i=1}^{k-s}(k-i+1)u_{i-1}\]
+を考える。各 $x_i$ の上限を掛けたので最初の部分の個数は $\mm$ 以下。さらに、そこまでを一から引いた残りの既約分母 $N$ は $\prod_{i=1}^{k-s}x_i$ を割るから、こちらも $\mm$ 以下である。
+\begin{panel}
+\begin{tikzpicture}[x=.87cm,y=.84cm,font=\small]
+\foreach \i/\x in {1/2,2/3,3/7,4/43,5/1807,6/3263442}{
+\ifnum\i<5\node[blk,minimum width=14mm] at({2*\i},1){$\x$};
+\else\node[alt,minimum width=14mm] at({2*\i+.21},1){$\x$};\fi}
+\draw[densely dashed,coral](9.04,.25)--(9.04,1.75);
+\node at(5,-.05){最初の四項};
+\node at(11.25,-.05){和 $1/1806$};
+\end{tikzpicture}
+\captionof{figure}{$k=6,s=2$ の切り方の一例。最後の二項の分母が最初の四つのどれよりも大きいという条件を外して、上から数える。}
+\end{panel}
+先頭が固定されれば残りの和 $m/N$ も決まる。切れ目をまたぐ順序条件だけを外し、原典の定理1.1を長さ $s$、指数 $1$ で使うと、補い方は
+\[f_s(m,N)\le F_s(N)\le C_s N\le C_s\mm\]
+通り以下となる。この $C_s$ は全ての先頭部分に共通である。よって $\fsol k\le C_s\mm^2$。
+\paragraph{増大の速さを比べる}
+$u_{j+1}\le2u_j^2$ から $u_j\le2^{2^j-1}$。ゆえに
+\[\log\mm\le k\log k+\sum_{i=0}^{k-s-1}(2^i-1)\log2\le k\log k+2^{k-s}\log2.\]
+$s$ を動かさずに先に $k\to\infty$ として
+\[\limsup_{k\to\infty}2^{-k}\log\fsol k\le 2^{1-s}\log2.\]
+左辺は $s$ に依存しない。右辺だけで $s$ を大きくすれば上限は零になる。$\fsol k\ge1$ は $x_i=k$ から明らかであり、$k\ge3$ なら
+\[(u_0+1,u_1+1,\ldots,u_{k-2}+1,u_{k-1})\]
+が狭義増加な一の表示になる。従って $1\le D_k\le\fsol k$ から両方の結論を得る。
+\section{二つの定量的な限界}\label{limits}
+固定 $k$ の側で $\exp(O_k(\log N/\log\log N))$ を目指すとき、約数で束ねる操作には既にこの精度がある。十分大きい $x$ と $g\le x$ に対し、素数を $\sqrt{\log x}$ で分ける。小さい素数の $\log\tau(g)$ への寄与は高々
+\[\sqrt{\log x}\,\log(1+\log x/\log2).\]
+大きい素数では指数の総和が $2\log x/\log\log x$ 以下なので $v+1\le2^v$ で足りる。従って必要なのは $f_k(1,N)$ 側の改善である。
+
+第5章で反例の指数 $\eta$ を $1/\log\log H$ の程度まで小さく動かすと、$\theta$ が下がるので $r$ は増える。すると空間も例外集合も動く。固定された構成可能集合を扱う第4章と固定モデルでの高さ評価を、そのまま使い続けることはできない。
+
+一方、$k$ を増やす側で $O((2-\delta)^k)$ という対数の上界を目指し、$s$ を $k$ に比例させるなら、今度は $\log C_s$ の制御が必要になる。二つの極限の順序は証明を成立させる条件である。
+\exercises
+\begin{exercise}
+$k=5$ の貪欲な表示の最後の二つの分母を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+最初の三項の後の残りが $1/42$。$42+1=43$ と $42\cdot43=1806$ で分ける。
+\end{proof}
+\begin{exercise}
+$(a_1,a_2,a_3)=(1/2,1/4,1/4)$、$v=1/3$ で切断和を計算し、最小を与える $s$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1/3+1/4+1/4=5/6$。$s=0,1,2,3$ の候補は順に $1,5/6,11/12,1$ なので $s=1$。
+\end{proof}
+\begin{exercise}
+$k=6,s=2$ のとき $\mm$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$6\cdot(5\cdot2)\cdot(4\cdot6)\cdot(3\cdot42)=181440$。図の実際の残りの分母 $1806$ よりかなり大きい。
+\end{proof}
+\begin{exercise}
+$s=4$ までしか固定長の定理を使えない場合、同じ議論で得る右辺はどこまで下がるか。
+\end{exercise}
+\begin{proof}[解答]
+指数を一として示した評価なら $2^{1-4}\log2=(\log2)/8$。零へ近づけるには任意の固定長での結果が効いている。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{表示数と有理点}
+\begin{indexsheet}
+\indexrow{count}{Egyptian fraction}{エジプト分数}{1 (1.1)}
+\indexrow{count}{equal denominators}{分母の重複}{1 §1}
+\indexrow{growth}{distinct numerators}{異なる分子}{2 T1.1}
+\indexrow{weight}{positive divisors}{正の約数}{2 (1.3)}
+\indexrow{weight}{preimages}{逆像}{2 (1.3)}
+\indexrow{divisor}{subpower bounds}{任意の正の冪での上界}{2 §1}
+\indexrow{bound}{remaining sum}{残りの和}{6 §2}
+\indexrow{open}{vanishing subsums}{零となる部分和}{6 §2}
+\indexrow{open}{hyperplane}{超平面}{5 (2.1)}
+\indexrow{uniform}{logarithmic weight}{素数集合の対数重み}{5 §2}
+\indexrow{uniform}{logarithmic Weil height}{対数高さ}{5 §2}
+\indexrow{height}{big line bundle}{巨大直線束}{5 T2.1}
+\indexrow{height}{proper closed subset}{真閉集合}{5 T2.1}
+\indexrow{height}{contact term}{接触の項}{3 §1}
+\indexrow{transfer}{degree-one case}{次数一の場合}{5 T2.1}
+\end{indexsheet}
+\clearpage
+\section*{極と例外集合}
+\begin{indexsheet}
+\indexrow{fixed}{prescribed poles}{指定した極}{7 §3}
+\indexrow{fixed}{evaluation}{一点での値}{7 L3.1}
+\indexrow{fixed}{function field}{関数体}{7 (3.1)}
+\indexrow{poles}{pseudo-effective}{擬有効}{8 P3.2}
+\indexrow{poles}{strongly movable}{強可動}{8 §3}
+\indexrow{frob}{Frobenius morphism}{フロベニウス射}{9 §3}
+\indexrow{frob}{obstruction space}{障害空間}{9 §3}
+\indexrow{cost}{effective Cartier divisor}{有効カルティエ因子}{9 §3}
+\indexrow{cost}{universal evaluation}{普遍評価写像}{9 §3}
+\indexrow{moving}{marked rows}{目印にする行}{10 §4}
+\indexrow{minimal}{admissible}{許される族}{10 (4.1)}
+\indexrow{minimal}{geometric fibres}{幾何学的ファイバー}{10 §4}
+\indexrow{smooth}{generic smoothness}{一般滑らか性}{11 §4}
+\indexrow{smooth}{principal open subsets}{基本開集合}{11 §4}
+\indexrow{escape}{constructibility}{構成可能性}{12 (4.2)}
+\end{indexsheet}
+\clearpage
+\section*{対角と末尾の切断}
+\begin{indexsheet}
+\indexrow{small}{relative small diagonal}{相対小対角}{12 §5}
+\indexrow{resolve}{geometrically integral}{幾何学的に整}{13 §5}
+\indexrow{resolve}{exceptional divisor}{例外因子}{14 §5}
+\indexrow{discrepancy}{discrepancy}{標準因子の差の係数}{14 (5.2)}
+\indexrow{discrepancy}{regular parameters}{正則パラメータ}{14 (5.2)}
+\indexrow{upper}{flat base change}{平坦基底変換}{15 §5}
+\indexrow{twenty}{local parameter}{局所座標}{16 図2}
+\indexrow{primes}{dyadic interval}{端点の比が二の区間}{16 §6}
+\indexrow{cluster}{residue class}{剰余類}{17 (6.1)}
+\indexrow{collision}{model Weil height}{モデルに伴う高さ}{17 §6}
+\indexrow{unity}{strictly increasing}{狭義増加}{3 C1.2}
+\indexrow{greedy}{greedy remainder}{貪欲に取った残り}{18 L7.1}
+\indexrow{greedy}{nonincreasing}{非増加}{18 §7}
+\indexrow{tail}{number of valid prefixes}{許される先頭部分の数}{19 §7}
+\indexrow{limits}{quantitative control}{定量的な制御}{20 §7}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Xiyu Hu, \orig{\textit{Counting Egyptian fractions over all numerators via a truncated Vojta inequality}}（Hexagon 2612.02171v1）。
+
+\paragraph{原典が外部から使うもの}
+p.4 には依存する結果と著者の説明がある。p.5 の定理2.1を \Vref{引用文献 OAI26} の定理Aと比較するときは、基礎体、次数の上限、固定する場所を先に書く。Hu の議論で変わるのは素数集合 $S_H$ である。切断の意味は \bookref{8}{第8巻} でも確かめられる。
+\paragraph{二つの準備}
+pp.7–10 の式(3.1)から命題3.2へ進む際は、極を制限する因子と、変形で固定する因子を区別する。pp.10–12 の式(4.2)では $R$ は固定されるが $\ccs$ は動ける。式(4.3)の反証で新しい基底の次元に上限を求めない点が重要である。
+\paragraph{接触を数える方向}
+p.14 の式(5.2)で $E$ の係数を計算してから、式(5.3)に $E$ が入っていないことを確認する。p.16 の図2と本巻第6章を合わせて、三行から四行に変えると法線方向の座標が一つ増えることを確かめたい。p.17 の式(6.1)の後で初めて例外集合の外の組を選ぶ。
+\paragraph{数え上げの確認範囲}
+本巻では $k=1,2,3,4,5$ に対し順に 上限を $300,200,150,20,3$ とし、$N=1$ から各上限までの範囲で、全分子を直接走らせる計算と式(1.3)の各約数を数える計算を照合した。また一の表示を六項まで列挙し、各段で p.18 の式(7.1)を確認した。一般の項数については pp.19–20 の極限の順序を追う。\pool{原稿の配布版} の末尾には外部入力の参照先も記されている。
+\notice{読後の問い}{第6章の四行から第二行を取り除くと、原典図2の三行に戻る。例外因子上の方向とその係数はどのように変わり、境界で数える素数はどうなるだろう。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
