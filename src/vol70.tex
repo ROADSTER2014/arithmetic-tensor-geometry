@@ -1,0 +1,1148 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第70巻　算術テンソル幾何と比較の基数独立性　v01},pdfsubject={二進の比較から任意の基数へ},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第70巻\quad 算術テンソル幾何と比較の基数独立性}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Gref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.08643v1}{#1}}
+\newcommand{\gehringref}[1]{\href{https://hexagonmath.org/pdf/2612.06053v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\OKb}{\mathcal O_{K'}}
+\newcommand{\XX}{\mathbf X}
+\newcommand{\YY}{\mathbf Y}
+\newcommand{\mrel}[1]{\preceq_{\mathrm M}^{(#1)}}
+\newcommand{\arel}[1]{\preceq_{\mathrm A}^{(#1)}}
+\newcommand{\krel}[1]{\preceq_{\mathrm{RHE},K}^{(#1)}}
+\newcommand{\brel}[1]{\preceq_{\mathrm B,K}^{(#1)}}
+\newcommand{\akrel}[1]{\preceq_{\mathrm A,K}^{(#1)}}
+\newcommand{\ten}[1]{^{\otimes #1}}
+\newcommand{\diagten}[1]{\langle #1\rangle}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\GP}{\Gamma}
+\newcommand{\sh}[1]{\left\|#1\right\|_{\mathrm{emb}}}
+\newcommand{\catg}{\mathcal C}
+\newcommand{\Metaref}[1]{\href{https://hexagonmath.org/abs/2612.08643v1}{#1}}
+\newcommand{\Rloc}{\Z[1/p]}
+\newcommand{\vzero}{v_0}
+\newcommand{\IK}{\mathfrak p}
+\newcommand{\dg}{\delta}
+\newcommand{\setof}[1]{\left\{#1\right\}}
+\newcommand{\vek}[1]{\mathbf e_{#1}}
+\newcommand{\brk}{\mathcal P}
+\newcommand{\rr}{\varrho}
+\newcommand{\itkref}[1]{\href{https://arxiv.org/pdf/2612.39031v1\#page=25}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,70};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第70巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){比較の基数独立性};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){二進の比較から任意の基数へ};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \y/\w/\col/\t in {-23/12/sea/2,23/27/sun/3}{
+\draw[white,opacity=.5](-61,\y)--(61,\y);
+\foreach \i in {-5,...,5}{
+\pgfmathsetmacro{\a}{\i*\w}
+\pgfmathtruncatemacro{\flag}{abs(\a)<61}
+\ifnum\flag=1
+\fill[\col,opacity=.16]({\a-1.4},{\y-9})rectangle({\a+1.4},{\y+9});
+\draw[\col,thick](\a,{\y-7})--(\a,{\y+7});
+\fill[\col](\a,\y)circle(1.25mm);
+\fi}
+\node[white]at(-68,\y){$\t$};}
+\foreach \a in {-60,-57,...,60}{\fill[white,opacity=.68](\a,0)circle(.43mm);}
+\draw[white,opacity=.6,dashed](0,-35)--(0,35);
+\draw[sea,thin](36,-22)--(36,-2) (24,-22)--(24,-2);
+\draw[sun,thin](27,22)--(27,2) (54,22)--(54,2);
+\node[white]at(0,-40){$4\Z$};
+\node[white]at(0,40){$9\Z$};
+\node[white]at(-68,0){$\Z$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle S\mrel p T\quad\Longleftrightarrow\quad S\mrel q T\qquad(p,q\ge2)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 有限桁の二進小数だけを使って三分の一を正確に書くことはできない。三進小数なら一桁である。では、テンソルどうしの比較を二進で定義したときと、三進で定義したときで、比較できる組は変わるだろうか。
+
+本巻の主題は、この二つが一致するという定理である。小数を丸めると実数としての近さは保てても、整数で割り切れるという条件が失われる。どこで整数の格子を固定できるかを、一つの成分の計算から追っていく。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Tokuhiro Eto, \orig{\textit{Radix independence of arithmetic tensor preorders}}\\（Hexagon 2612.08643v1）。定理A（p.3、定理3.6）を中心に、数体版の定理Bとブロックを使う定理Cも扱う。原典は p.29 で AI の使用と形式化の範囲を説明している。\Metaref{公開時の記載} では人が確認したのは一部とされている。
+\section*{前提と範囲}
+\bookref{1}{第1巻}・\bookref{2}{第2巻} のテンソルの比較に戻る。第4章までは有理数と行列の計算が中心である。第5章以降で数体の整数環と全埋め込みを使い、第7章で射影加群による降下を説明する。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{上下に $4\Z$ と $9\Z$、間に $\Z$ を同じ目盛で描いた。中央に移ってから係数を書き直す。帯の幅は誤差の大きさを表していない。}
+\chapterfree{格子を固定してから桁を替える}\label{map}
+\noindent 第4章の有理数の場合までで一つの証明が完結する。後半では埋め込みを一つずつ選ばず、すべてに通用する式を作る。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　二つの誤差}\\一つの成分で、大きな残差が許される仕組みを見る};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　冪ごとの比較}\\脚ごとの写像、コピー数、精度と高さの量化の順を定める};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　高さと桁}\\合成数の基数で\\分母を一度に払う};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　中間の関係}\\実数倍を整数格子の\\近くで試す条件に移る};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　基数を替える}\\係数だけを展開して、分母を払う前の有理数の比較に戻す};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　数体の全埋め込み}\\整数基底に分けて\\同じ評価を移す};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　ブロック化}\\誤差の位置によって\\順序付きの積を分ける};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　係数体を戻す}\\整除性を保つ射影を選び、基数独立性で分かる範囲を確かめる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第4章の二進から三進への計算では整数部分がどこに動くかを先に見るとよい。そのあと第3章の二方向の証明に戻ると、整数性が必要な箇所が分かる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　二つの誤差を一つの数直線で見る}\label{zero}
+\Cl{原典 pp.7–10 の定義2.3、図2、例2.5・2.6。$p$ は二以上の整数で、素数には限らない。最初は一つの数の近似だけを考える。}
+\section{残差が小さくなくてもよい}\label{residual}
+得たい数を $s$、写像を施して得た数を $P$ とする。残差を $R=s-P$ と書く。基数 $p$、精度指数 $k$ に対し、二つの誤差を許すとは
+\[s=P+G+L,\qquad G\in p^k\Z,\qquad\abs L\le p^{-k}\]
+となることである。$G$ を整除誤差、$L$ を実誤差と呼ぶ。前者の絶対値にこの式から上限は付かない。消去すると
+\[\dist(R,p^k\Z)\le p^{-k}\quad\Longleftrightarrow\quad\dist(p^{-k}R,\Z)\le p^{-2k}.\]
+ここで $\dist(x,D)=\inf_{d\in D}\abs{x-d}$ である。二つ目の右辺の指数が二倍になることに注意しよう。
+\begin{example}[二進の端点]
+一を目標に、三に $7/4$ を掛ける。$P=21/4$ で $R=-17/4$ である。$p=2,\ k=2$ なら
+\[1=\frac{21}4-4-\frac14.\]
+$R$ は四の倍数でも、絶対値が $1/4$ 以下でもない。$-4$ からの距離が $1/4$ なので二つを同時に許す条件を満たす。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=.97cm,y=.77cm,font=\small]
+\draw[ax](-.6,0)--(10.5,0)node[right]{$R$};
+\foreach \x/\a in {0/{-8},4/{-4},8/0}{
+\draw[tealbook,line width=3.6pt]({\x-.25},0)--({\x+.25},0);
+\draw[slate](\x,-.16)--(\x,.16);\node[below]at(\x,-.23){$\a$};}
+\fill[coral](3.75,0)circle(2.35pt);
+\draw[go,coral](2.83,1.19)node[above]{$-17/4$}--(3.75,.17);
+\draw[go](6.25,1.19)node[above]{$-4+1/4$}--(4.25,.17);
+\end{tikzpicture}
+\captionof{figure}{基数二で精度指数二。許される各区間の長さは $1/2$、区間の中心の間隔は四である。}
+\end{panel}
+\section{同じ一成分に三通りの近似}\label{edge}
+$S=I_2,\ T=\diag(1,3)$ を二つの行列とする。$P=\diag(1,d)T$ とすれば、第一対角成分はすでに正しく、第二対角成分だけを調べればよい。
+\begin{center}\small\begin{tabular}{crrrr}\toprule $d$&$P_{22}$&$G_{22}$&$L_{22}$&$P_{22}+G_{22}+L_{22}$\\\midrule $-1$&$-3$&$4$&$0$&$1$\\$1/4$&$3/4$&$0$&$1/4$&$1$\\$7/4$&$21/4$&$-4$&$-1/4$&$1$\\\bottomrule\end{tabular}\end{center}
+一行目は整除誤差だけ、二行目は実誤差だけ、三行目は両方を使う。三進なら $d=1/3$ と置くだけで両方の誤差を零にできる。
+\section{格子を取り替えると何が変わるか}\label{lattice}
+$k=2$ を固定すると、$R=4$ は二進の条件だけを満たし、$R=9$ は三進の条件だけを満たす。どちらの許容集合も他方を含まない。
+\begin{panel}
+\begin{tikzpicture}[x=.55cm,y=.74cm,font=\small]
+\foreach \a/\b/\y/\c in {4/.25/2.2/tealbook,9/.111111/0/coral}{
+\draw[ax](-1,\y)--(20,\y);
+\foreach \i in {0,...,4}{
+\pgfmathtruncatemacro{\pnt}{\i*\a}
+\ifnum\pnt<20
+\draw[\c,line width=4pt]({\pnt-\b},\y)--({\pnt+\b},\y);
+\node[below]at(\pnt,{\y-.15}){$\pnt$};
+\fi}
+\node[left]at(-1.28,\y){$\a\Z$};}
+\draw[slate,dashed](4,1.28)--(4,0)(9,.26)--(9,2.2);
+\end{tikzpicture}
+\captionof{figure}{上は二進、下は三進の残差の許容範囲の一部。零を含む区間では重なっている。}
+\end{panel}
+\paragraph{問いを変える}
+作った近似を固定すると基数は重大である。これから定義する関係では、どんな精度を指定されても、十分大きなテンソル冪で近似を新しく選んでよい。まったく同じ写像が使えるかという問いと、新しく作れるかという問いを区別する。
+\exercises
+\begin{exercise}
+$p=3,\ k=2$ で $R=-82/9$ は許されるか。
+\end{exercise}
+\begin{proof}[解答]
+$-82/9=-9-1/9$ だから許される。規格化した距離は $1/81$ である。
+\end{proof}
+\begin{exercise}
+$p=2,\ k=3$ で三に $45/8$ を掛けたとき、一との差を分けよ。
+\end{exercise}
+\begin{proof}[解答]
+$1-135/8=-16+1/8$。$-16$ は八の倍数である。
+\end{proof}
+\begin{exercise}
+$k\ge1$ とする。一つの許される残差に対する $G$ の取り方は一意か。
+\end{exercise}
+\begin{proof}[解答]
+一意である。二つあればその差は絶対値が高々 $2p^{-k}$ の $p^k$ の倍数である。$2p^{-k}<p^k$ なので差は零となる。
+\end{proof}
+\chapter{冪ごとに比較する}\label{c1}
+\Cl{原典 pp.7–11 の定義2.1・2.3、命題2.7。脚の数は固定し、各脚の添字だけを長い語に変えていく。}
+\section{右辺の供給から左辺の目標を作る}\label{supply}
+空でない有限集合 $V$ の元を脚と呼び、個数を $s$ とする。各脚に有限非空集合 $X_v,Y_v$ を置く。$X=\prod_vX_v,\ Y=\prod_vY_v$ とまとめよう。目標 $S:X\to\Q$、供給 $T:Y\to\Q$ を比較する。有理行列 $A_v$ を脚ごとに選ぶと
+\[A[T](x)=\sum_{y\in Y}T(y)\prod_{v\in V}A_v(x_v,y_v)\]
+が得られる。一つの行列が見られるのは自分の脚の添字だけである。二脚では $A_1TA_2^{\mathsf T}$ になる。$S=A[T]$ が可能なとき $S$ は $T$ の制限であるといい、$S\le T$ と書く。
+\paragraph{同じ番号を読む}
+$\diagten m=\sum_{i=1}^m\bigotimes_v\vek i$ を対角テンソルとする。$\diagten m\otimes T$ は全脚のコピー番号が等しいところにだけ $T$ を持つ。したがって
+\[M[\diagten m\otimes T]=\sum_{i=1}^m A_i[T],\qquad M_v(x_v,(i,y_v))=A_{i,v}(x_v,y_v).\]
+空和は零とする。一つの項を $a$ 倍するには、固定した脚 $\vzero$ だけでその項の行列に $a$ を掛ける。全脚に掛けると $a^s$ 倍になる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.75cm,font=\small]
+\foreach \i in {1,2,3}{
+\pgfmathsetmacro{\xx}{3.8*(\i-1)}
+\node[alt](u\i)at(\xx,0){$T$};
+\foreach \v in {1,2,3}{
+\node[blk,inner sep=3pt](r\i\v)at({\xx+(\v-2)*1.12},1.82){$A_{\i,\v}$};
+\draw[go](u\i)--(r\i\v);}
+\node[below]at(\xx,-.52){$i=\i$};}
+\foreach \a in {1.9,5.7}{\node at(\a,.2){$+$};}
+\end{tikzpicture}
+\captionof{figure}{三脚、三コピーの局所写像。異なるコピー番号を混ぜた積は現れない。}
+\end{panel}
+\section{冪と三つの関係}\label{power}
+$T\ten n$ の成分は $n$ 個の $T(y^{(i)})$ の積である。脚 $v$ の添字は $Y_v^n$ の元になる。$\norm T_1=\sum_y\abs{T(y)}$、$\norm T_\infty=\max_y\abs{T(y)}$ とすれば、いずれのノルムもテンソル冪を取ると $n$ 乗になる。
+\begin{definition}[退化と漸近制限]
+パラメータ $z$ に関する多項式行列で $A(z)[T]=z^e S+O(z^{e+1})$ と書けるとき、$S$ は $T$ の退化であるという。ここで $e\ge0$ とし、低次の係数は零とする。また、全正整数 $n$ にわたり
+\[S\ten n\le \diagten{r_n}\otimes T\ten n,\qquad r_n\ge1,\quad\lim_{n\to\infty}\frac{\log_2 r_n}{n}=0\]
+が成り立つとき、漸近制限 $S\lesssim T$ と書く。
+\end{definition}
+退化から漸近制限を得るには、左の多項式テンソルの次数を $D$ としてその $n$ 乗の $z^{en}$ の係数を抜く。係数は $S\ten n$ に等しい。相異なる $Dn+1$ 個の有理点での値の線形結合でよい。各値は一コピー、係数は一脚に吸収できる。
+\section{比較を証明するデータ}\label{modular}
+$u\in\Rloc$ に対して $\hh_p(u)\le h$ とは、$\abs u$ と既約分母がいずれも $p^h$ 以下という意味にする。零の分母は一である。行列では成分ごとに課す。
+\begin{definition}[二誤差の比較]
+$S\mrel p T$ とは、任意の $\eps>0$ と正整数 $c$ に対し、正整数 $H,N$ があり、すべての $n\ge N$ で次の表示が存在することをいう。
+\[S\ten n=P_n+G_n+L_n,\qquad P_n=\sum_{i=1}^m M_i[T\ten n].\]
+ここで $0\le m\le2^{\eps n}$、各 $M_{i,v}$ は $\Rloc$ 上の $X_v^n\times Y_v^n$ 行列で $\hh_p(M_{i,v})\le Hn$ とする。$G_n$ の各成分は $p^{cn}\Z$ に属し、$\norm{L_n}_\infty\le p^{-cn}$ とする。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\eps,c$ を指定\\コピー数と精度};\node[alt,text width=31mm](b)at(4.6,0){$H,N$ を選ぶ\\高さと開始点};\node[blk,text width=31mm](c)at(9.2,0){全 $n\ge N$ で\\行列と誤差を選ぶ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{精度を上げるときは高さの係数も選び直せる。右から左への依存は許されない。}
+\end{panel}
+$2^{\eps n}$ を $\ee^{\eps n}$ に替えても、$\eps$ を取り直せばよい。しかし $\Z[1/2]$ を $\Z[1/3]$ に替える操作は、このような変数変換では済まない。
+\section{一度固定してから丸める}\label{round}
+\begin{prop}[原典の命題2.7]
+有理テンソルで $S\lesssim T$ なら $S\mrel 2 T$ である。ここでは $G_n$ を零に取れる。
+\end{prop}
+\begin{proof}
+$T=0$ なら $S=0$ なので空和でよい。以下 $T(y_0)\ne0$ を一つ固定する。$n$ ごとの有理行列をそのまま丸めようとしても、定義は成分がどれほど大きいかを教えない。そこで $\eps,c$ が与えられたら、まず $r_j\le 2^{\eps j/3}$ となる一つの長さ $j$ と厳密な制限を固定する。
+
+$n=jt+\rho,\ 0\le\rho<j$ と割る。余り $\rho$ では、入力の語 $y_0^\rho$ 一つを出力の語 $x$ に移す行列の組 $E_x$ を用いる。各脚に一つだけ一を立てる。このとき
+\[S\ten\rho=\sum_{x\in X^\rho}\frac{S\ten\rho(x)}{T(y_0)^\rho}E_x[T\ten\rho].\]
+$\rho=0$ は一と読む。積を取るとコピー数は $m=r_j^t\abs X^\rho\le2^{\eps n/3}\abs X^j$ であり、十分大きな $n$ で足りる。行列の成分は有限個の固定した数を高々 $t+1$ 個掛けたものだから、ある $\kappa\ge1$ で $\kappa^{n+1}$ 以下に絶対値を抑えられる。
+
+各成分を $2^{-Dn}\Z$ に誤差 $2^{-Dn}$ 以下で丸める。積の因子を一つずつ替えて差を足す。$s$ 脚の積の誤差は $s(\kappa+1)^{s(n+1)}2^{-Dn}$ 以下である。コピーと入力を足したあとも
+\[\norm{L_n}_\infty\le 2^{\eps n}\max(1,\norm T_1)^n s(\kappa+1)^{s(n+1)}2^{-Dn}.\]
+$D>c+\eps+\log_2\max(1,\norm T_1)+2s\log_2(\kappa+1)$ を満たす整数なら、十分大きい $n$ で所要の精度になる。高さには $H=D+2\ceil{\log_2(\kappa+1)}$ が使える。
+\end{proof}
+\exercises
+\begin{exercise}
+$T$ が二脚の行列なら、右から掛ける行列が転置になる理由を添字で示せ。
+\end{exercise}
+\begin{proof}[解答]
+出力 $(u,v)$ に対し $\sum_{i,j}A_1(u,i)T(i,j)A_2(v,j)$ となる。右因子の $(j,v)$ 成分が $A_2(v,j)$ である。
+\end{proof}
+\begin{exercise}
+$j=5,\ r_j=2,\ \abs X=3,\ n=23$ の上の構成でコピー数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$23=5\cdot4+3$ だから $2^4 3^3=432$ コピー。余りに使う数は $n$ とともには増えない。
+\end{proof}
+\begin{exercise}
+$ab-a'b'$ を一因子の差だけが現れる二項に分けよ。
+\end{exercise}
+\begin{proof}[解答]
+$(a-a')b+a'(b-b')$。各因子の絶対値が $K$ 以下、差が $\delta$ 以下なら $2K\delta$ 以下である。
+\end{proof}
+\begin{exercise}
+$S\mrel p 0$ なら $S=0$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+非零の値 $a$ があれば $p^{-c}<\abs a<p^c$ を満たす $c$ を選ぶ。大きな $n$ で $\abs a^n<p^{cn}/2$ なので最近の格子点は零だが、$\abs a^n>p^{-cn}$ となる。
+\end{proof}
+\chapter{高さを桁数に翻訳する}\label{c2}
+\Cl{原典 pp.9–10 の例2.5・2.6、p.13 の補題3.1。整数 $p$ を固定し、高さの係数にどの程度の余裕が必要かを調べる。}
+\section{三を一に変える二つの方法}\label{scalar}
+各脚の添字が一つだけのとき、$S=1,\ T=3$ を取る。二進の局所写像の和を一つの数 $w$ にまとめると
+\[1=w\,3^n+G_n+L_n,\qquad w=\sum_{i=1}^m\prod_{v=1}^s M_{i,v}\in\Z[1/2].\]
+どの $n\ge1$ でも $w3^n=1$ は起こらないが、次の二通りの一コピーの近似がある。
+\paragraph{分母を使う}
+$3^{-n}$ を $2^{-(c+2)n}$ の整数倍に切り下げる。掛け戻したときの誤差は $3^n2^{-(c+2)n}\le2^{-cn}$ である。$G_n=0$ にできる。
+\paragraph{分子を使う}
+$3^n$ と $2^{cn}$ は互いに素なので、$3^n$ の逆元を法 $2^{cn}$ で取り、絶対値が $2^{cn-1}$ 以下の整数を選ぶ。これなら $L_n=0$ にできる。
+\begin{example}[対角行列の冪]
+序章の $T=\diag(1,3)$ の $n$ 乗では、語の中で第二の文字を $k$ 回使うと対角成分は $3^k$ になる。各語ごとにその逆元を同じ法で選び、対角に並べた一枚の行列を左から掛ける。非対角成分はもともと零で、行列の大きさが増えてもコピー数は一である。
+\end{example}
+\section{精度の係数を選んだあとで高さを選ぶ理由}\label{lower}
+\begin{prop}[例2.5の下界]
+上のスカラーの二進近似には、二つの誤差を同時に使っても
+\[sH\ge c-\log_2 3-\eps-\frac1n\]
+が必要である。
+\end{prop}
+\begin{proof}
+$w$ の既約分母を $2^h$ とする。一つの積の分母は $2^{sHn}$ を割り、和もそうである。$h\ge cn$ なら $sH\ge c$ である。$h<cn$ のときは
+\[2^h(1-G_n)-(2^hw)3^n=2^hL_n.\]
+左は整数で右の絶対値は一未満なので、両辺とも零となる。もし $h>0$ なら左の第一項は偶数、第二項は奇数になってしまう。ゆえに $h=0$ で、$w$ は整数である。$G_n\ne0$ だから
+\[2^{cn-1}\le2^{cn}-1\le\abs w3^n\le 2^{\eps n}2^{sHn}3^n.\]
+二を底とした対数を取り、$n$ で割ればよい。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.86cm,font=\small]
+\draw[ax](-.5,0)--(11.4,0)node[right]{$h$};
+\fill[mist](6,.07)rectangle(10.5,.58);
+\draw[coral,line width=2pt](.3,.3)--(5.8,.3);
+\fill[tealbook](0,0)circle(2pt);
+\foreach \a/\b in {0/0,6/{cn},10.5/{sHn}}{\draw[slate](\a,-.1)--(\a,.12);\node[below]at(\a,-.12){$\b$};}
+\node at(3,1){既約分母として不可};
+\node at(8.2,1){分母を使える範囲};
+\draw[go](-.4,1.4)node[above]{$L_n=0$}--(0,.12);
+\end{tikzpicture}
+\captionof{figure}{分母の指数に生じる空白。$sH\ge c$ のときを示した。右の帯のすべての指数で近似があるとは主張していない。}
+\end{panel}
+三進なら一脚に $3^{-n}$ を置き、残りを一にする。すべての $c$ に高さの係数一で足りる。したがって基数独立性が述べるのは比較の真偽である。最小の高さは基数を覚えている。
+\section{分母の上限と割り切れること}\label{denominator}
+基数六で $1/4$ は高さ一以下だが、六倍しても整数にならない。基数十二で既約分母が $27$ なら $27\le12^2$ だが、$27\nmid12^2$ である。以下では全成分に同じ分母を使うため、高さを定数倍だけ広げる。
+\begin{lemma}[共通の桁範囲]
+$a\in\Rloc,\ \hh_p(a)\le h$、$h$ は非負整数とする。$h'=\ceil{h\log_2p}$ と置けば
+\[ap^{h'}\in\Z,\qquad a=\sum_{t=-h'}^h p^t d_t,\qquad d_t\in\{-(p-1),\ldots,p-1\}.\]
+\end{lemma}
+\begin{proof}
+既約分母 $d$ の各素因数 $r$ は $p$ を割り、$2^{\ord_r d}\le r^{\ord_r d}\le d\le p^h$ である。したがって $\ord_r d\le h'$ で $d\mid p^{h'}$。非負整数 $\abs a p^{h'}\le p^{h+h'}$ を $p$ 進の位取りで書き、符号を戻す。
+\end{proof}
+ここでの位取りは有限小数である。$p$ 進体での収束は使わない。$p$ が素数の冪なら既約分母はその素数の冪で、最初から $d\mid p^h$ なので $h'=h$ で足りる。
+\paragraph{小さい範囲の確認}
+$2\le p\le12,\ 1\le h\le4$ で $1\le d\le p^h$ のうち $\Rloc$ で使える分母を数えた。$d$ を $\gcd(d,p)$ で繰り返し割り、一になるものを残すと $(p,h,d)$ は493組ある。そのうち139組では $d\nmid p^h$ だが、上の $h'$ で全組が割り切れる。
+\section{行列一枚を符号行列に分ける}\label{digits}
+各成分が $0,\pm1$ の行列を符号行列と呼ぶ。各桁の行列 $D_t$ で、成分 $d$ を $\sum_{a=1}^{p-1}\op{sgn}(d)\ind_{\abs d\ge a}$ と書く。これで $D_t$ 全体を高々 $p-1$ 枚に分解できる。成分数を掛ける必要がない点が重要である。
+\begin{example}[六進の二桁]
+次の行列では分母がすでに $36$ にそろっている。
+\[\frac1{36}\vct{9&-19\\-4&2}=\frac16\vct{1&-3\\0&0}+\frac1{36}\vct{3&-1\\-4&2}.\]
+一桁目には三枚、二桁目には四枚あればよい。二桁目の四枚を、下に閾値を変えて並べた。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.84cm,font=\small]
+\foreach \a/\b/\c/\d/\e in {1/1/-1/-1/1,2/1/0/-1/1,3/1/0/-1/0,4/0/0/-1/0}{
+\pgfmathsetmacro{\u}{3.1*\a}
+\node[blk]at(\u,0){$\vct{\b&\c\\\d&\e}$};
+\node at(\u,1.02){$a=\a$};}
+\foreach \i in {1,2,3}{\node at({3.1*\i+1.55},0){$+$};}
+\end{tikzpicture}
+\captionof{figure}{同じ桁を絶対値の閾値で分解する。例えば左下は四枚全部で $-1$ になる。}
+\end{panel}
+高さ $Hn$ の各行列に必要な項は $(p-1)(Hn+\ceil{Hn\log_2p}+1)$ 以下。一コピーで $s$ 枚の脚ごとの行列を展開しても $O(n^s)$ 項に収まる。$s$ を固定した理由がここにある。
+\exercises
+\begin{exercise}
+$n=2,\ c=2$ で $3^n$ の二進の合同逆元を絶対値が最小になるように選べ。
+\end{exercise}
+\begin{proof}[解答]
+$9(-7)=-63\equiv1\pmod {16}$。$G_n=64$ である。
+\end{proof}
+\begin{exercise}
+$p=12,\ d=27$ で $d\mid p^j$ となる最小の $j$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$\ord_3(12)=1$ だから三である。補題の $h=2$ での上界八には余裕がある。
+\end{proof}
+\begin{exercise}
+$p=6,\ h=1$ のもとで $1/4$ を六進で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$1/4=6^{-1}+3\cdot6^{-2}$。小数第二位までで足りる。
+\end{proof}
+\begin{exercise}
+線形個の項に分けることを、局所写像の成分ごとに別々に行ってはなぜ困るか。
+\end{exercise}
+\begin{proof}[解答]
+出力と入力の語の対は $(\abs{X_v}\abs{Y_v})^n$ 個あり得る。位置ごとに別の項を作ると固定の指数増加が残る。桁と閾値は全位置で共有できる。
+\end{proof}
+\chapter{格子を整数全体に固定する}\label{c3}
+\Cl{原典 pp.14–15 の定義3.2、定理3.3。Alpöge の比較に移り、必要な精度を実数倍の側で指定する。}
+\section{一つの実数倍に対する試験}\label{sign}
+写像 $B_j$ の各脚が符号行列のとき $U_j=B_j[T\ten n]$ と置く。任意の成分で、積を作る符号の絶対値が一以下だから
+\[\norm{U_j}_\infty\le \sum_{y\in Y^n}\abs{T\ten n(y)}=\norm T_1^n.\]
+この評価は入力に整数性を要求しない。
+\begin{definition}[中間の比較]
+任意の実数 $\eta>0,\ C\ge1$ に対して $N$ があり、すべての $n\ge N$ とすべての実数 $\theta$ で
+\[\theta S\ten n=\sum_{j=1}^J p^{-h_j}U_j+Z+E,\qquad \norm E_\infty\le\ee^{-Cn}\]
+と書けるとき $S\arel p T$ と書く。$J\le\ee^{\eta n}$、$h_j$ は非負整数、$Z$ は整数テンソルである。$U_j$ は上記の符号行列による像とする。
+\end{definition}
+$n$ の開始点を決めたあとに $\theta$ を指定される。行列も $Z$ も指定に応じて選べるが、項数の上限は変えられない。原典は $N$ の $C$ に対する増え方を制限する定義も置く。本巻ではこの増え方を制限しない。
+
+目標が整数テンソルなら、整数 $\theta$ に限った試験は $J=0$ ですべて通る。$\theta$ を零に近づけることで、元の整除条件が復元される。
+\section{小さな実数倍から整除条件を取り出す}\label{back}
+\begin{prop}[有理テンソルで成り立つ向き]
+$S\arel p T$ なら $S\mrel p T$ である。
+\end{prop}
+\begin{proof}
+$\eps,c$ を固定し、$\eta=\eps\log 2,\ C=(2c+1)\log p$ とする。以後、底を書かない対数は自然対数である。$\theta=p^{-cn}$ で試験して $p^{cn}$ 倍すると
+\[S\ten n=\sum_{j=1}^J p^{cn-h_j}U_j+p^{cn}Z+p^{cn}E.\]
+後二項はそれぞれ整除条件と $\norm{p^{cn}E}_\infty\le p^{-(c+1)n}$ を満たす。残る問題は $h_j$ がどこまでも大きくなり得ることである。
+
+$\beta=\log_p\max(1,\norm T_1)$、$b=c+1+\eps+\beta$ とする。$h_j>(c+b)n$ のすべての項を捨てたときの誤差は
+\[Jp^{-bn}\norm T_1^n\le p^{(\eps-b+\beta)n}=p^{-(c+1)n}.\]
+すでにある誤差と合わせても $2p^{-(c+1)n}\le p^{-cn}$。残った項では $-bn\le cn-h_j\le cn$ なので、一脚に各係数を掛けて $H=\ceil{c+b}$ とすればよい。コピー数は $J\le2^{\eps n}$ のままである。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.94cm,y=.88cm,font=\small]
+\draw[ax](-.4,0)--(12.25,0)node[right]{$h_j$};
+\fill[tealbook!12](0,.1)rectangle(3,1.3);
+\fill[tealbook!24](3,.1)rectangle(8,1.3);
+\fill[sand](8,.1)rectangle(11.8,1.3);
+\foreach \x/\v in {0/0,3/{cn},8/{(c+b)n}}{\draw[slate](\x,-.14)--(\x,1.45);\node[below]at(\x,-.14){$\v$};}
+\node at(1.5,.7){整数倍};
+\node at(5.5,.7){分母を許す};
+\node at(9.9,.7){実誤差へ};
+\end{tikzpicture}
+\captionof{figure}{$p^{cn}$ を掛けたあとの係数。右の帯では、項を全部足してから誤差を抑える。}
+\end{panel}
+\section{任意の実数倍に応じる}\label{forth}
+\begin{theorem}[整数テンソルでの同値]
+$S,T$ がともに整数テンソルなら $S\mrel p T$ と $S\arel p T$ は同値である。
+\end{theorem}
+\begin{proof}
+残る向きを示す。$\eta,C$ に対し $M=\max(1,\norm S_\infty)$ とし、
+\[\eps=\frac{\eta}{2\log2},\qquad c=1+\ceil{\log_p M+\frac{C}{\log p}}\]
+で比較を使い $H,N$ を取る。$\theta=\floor\theta+\theta_0$ と分け、$0\le\theta_0<1$ に対し
+\[r=\floor{p^{cn}\theta_0},\qquad\theta_1=rp^{-cn}\]
+とする。負の数を扱うときも床関数を使う。近似の式に代入すると
+\begin{align*}
+\theta S\ten n&=\floor\theta S\ten n+\theta_1G_n+\theta_1P_n+E,\\
+E&=(\theta_0-\theta_1)S\ten n+\theta_1L_n.
+\end{align*}
+第一項は $S$ の整数性、第二項は $G_n$ の整除性で整数テンソルである。$\norm E_\infty\le2(Mp^{-c})^n\le\ee^{-Cn}$ も成り立つ。
+
+$\theta_1$ は高々 $cn(p-1)$ 個の負の冪の和である。行列を前章の桁に分け、$h'=\ceil{Hn\log_2p}$ と置く。$\theta_1P_n$ を展開した項数は高々
+\[\ee^{\eta n/2}\cdot cn(p-1)\big((Hn+h'+1)(p-1)\big)^s.\]
+右の多項式部分は十分大きい $n$ で $\ee^{\eta n/2}$ 以下になる。ここまでの上限は $\theta$ に依存しない。各項は $p^eU_j$ の形で、$T$ が整数テンソルなので $e\ge0$ の項はまとめて $Z$ に加えられる。$e<0$ の項が求める和となる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\floor\theta S\ten n$\\目標が整数};\node[alt,text width=31mm](b)at(4.6,0){$\theta_1G_n$\\分母が消える};\node[blk,text width=31mm](c)at(9.2,0){$p^eU_j,\ e\ge0$\\供給が整数};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左から順に、整数テンソル $Z$ に加える三種類の項。それぞれ整数になる根拠が違う。}
+\end{panel}
+\section{どちらの整数性が必要か}\label{nonintegral}
+$S$ の成分が $\Rloc$ に属すれば、ある整数 $a\ge0$ で $p^a S$ が整数テンソルになる。精度 $c+a$ の近似に $p^{an}$ を掛けて $p^a S\mrel p T$ を得る。整数の $T$ なら上の定理が使え、$p^aS$ に対して $p^{-an}\theta$ で試せばよい。
+
+ところが、供給の分母に対しては同じ論法が使えない。二脚で各添字が一つのとき、$S=1,\ T=p^{-1}$ とする。$p^n$ を一脚に置けば $S\mrel p T$ は誤差零で成立する。一方、$\eta=1/10,\ C=1$ で符号行列の和の絶対値は高々
+\[\ee^{n/10}p^{-n}\longrightarrow0.\]
+$\theta=1/2$ はどの整数からも $1/2$ 以上離れている。十分大きな $n$ でこの和と誤差を合わせても届かない。従って $S\arel p T$ は成立しない。
+\notice{第4章への準備}{有理数の組は、中間の比較へ移る前に整数化する必要がある。任意の有理数倍に対して二誤差の比較が不変なことを、別に示してから使う。}
+\clearpage
+\exercises
+\begin{exercise}
+$p=2,\ cn=3,\ \theta=-1/3$ で $\theta_0,\theta_1$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\floor\theta=-1$、$\theta_0=2/3$、$\theta_1=5/8$。両者の差は $1/24$ である。
+\end{proof}
+\begin{exercise}
+$\theta_1=5/8,\ G_n=24$ なら $Z$ にいくつ加わるか。
+\end{exercise}
+\begin{proof}[解答]
+$15$ が加わる。$24$ が $8$ の倍数であることを使う。
+\end{proof}
+\begin{exercise}
+ある固定した $k$ と $D>0$ に対し $Dn^k\le\ee^{\eta n/2}$ がやがて成り立つことを示せ。
+\end{exercise}
+\begin{proof}[解答]
+対数を $n$ で割ると左は $(\log D+k\log n)/n\to0$、右は $\eta/2>0$。
+\end{proof}
+\begin{exercise}
+整数テンソルの組で、すべての実数倍を $p^{-kn}$ 倍（$k$ はすべての正整数）だけに狭めてもよいか。
+\end{exercise}
+\begin{proof}[解答]
+よい。狭めた試験から二誤差の比較を得る証明では $k=c$ の場合しか使わない。同値定理で全実数倍に戻る。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{基数を替える五つの段階}\label{c4}
+\Cl{原典 pp.15–16 の命題3.4、補題3.5、定理3.6、系3.7・3.8。中間の比較では整数の格子が変わらない。替えるのは係数の桁である。}
+\section{指数を読まずに小数を切る}\label{coefficient}
+\begin{prop}[係数の変換]
+有理テンソルに対し $S\arel p T$ と $S\arel q T$ は同値である。
+\end{prop}
+\begin{proof}
+$\eta,C$ を指定されて、元の試験を $\eta/2,\ C+1$ で使う。$\Gamma=\max(1,\norm T_1)$ とし、
+\[L=\ceil{\frac{n(C+1+\eta+\log\Gamma)}{\log q}},\qquad a_j=\floor{q^L p^{-h_j}}\]
+と置く。$0\le a_j\le q^L$ なので、$a_j/q^L$ は一の位から小数第 $L$ 位までで書ける。各桁の値だけ同じ符号行列を繰り返す。項数は大きな $n$ で
+\[\ee^{\eta n/2}(L+1)(q-1)\le\ee^{\eta n}.\]
+誤差の増分は $\ee^{\eta n/2}q^{-L}\Gamma^n\le\ee^{-(C+1)n}$ 以下。もとの誤差を足しても $\ee^{-Cn}$ 以下である。$Z$ はそのままにする。最後に $p,q$ を交換する。
+\end{proof}
+$h_j$ の上限は使わなかった。どの値でも $0<p^{-h_j}\le1$ だからである。$h_j=0$ のとき一の位を含めた意味も分かる。
+\section{二進から三進への一成分の計算}\label{conversion}
+証明の操作を追うための本巻の例である。$S=1,\ T=3,\ n=1$ とする。三進で一を作るだけなら $1/3$ を使えばよい。ここでは故意に大きな整除誤差を持つ二進の式から始める。
+\[1=3d-1024+\frac1{512},\qquad d=\frac{174933}{512}.\]
+精度指数九の式である。三進で指数二を目指して $\theta=1/9$ を試す。$\theta_1=56/512$ で、$\theta_1G=-112$ となる。$d$ と $\theta_1$ の二進展開を掛け、繰り上げをせず、指数が非負の部分と負の部分に分ける。
+\[d\theta_1=\frac{1224531}{32768}=36+\sum_{h=1}^{15}m_h 2^{-h},\qquad \sum_hm_h2^{-h}=\frac{44883}{32768}.\]
+例えば $\theta_1=2^{-4}+2^{-5}+2^{-6}$ なので、$d$ の一の立つ桁をそれぞれ四、五、六だけ右にずらして数えればよい。
+\begin{panel}
+\begin{tikzpicture}[x=.72cm,y=.68cm,font=\small]
+\draw[ax](0,0)--(16.4,0)node[right]{$h$};
+\draw[ax](0,0)--(0,2.8)node[above]{$m_h$};
+\foreach \i/\j in {1/1,2/2,3/1,4/2,5/2,6/2,7/2,8/1,9/2,10/1,11/2,12/1,13/2,14/1,15/1}{
+\fill[tealbook!76]({\i-.31},.01)rectangle({\i+.31},\j);
+\node[below]at(\i,0){$\i$};}
+\foreach \a in {1,2}{\node[left]at(0,\a){$\a$};\draw[dotted,slate](0,\a)--(15.7,\a);}
+\end{tikzpicture}
+\captionof{figure}{残った23項の重複度。負の冪の和が一を超えるのは、別々の項のまま保っているからである。}
+\end{panel}
+非負の冪の部分を移すと $Z=-112+3\cdot36=-4$。この段階での等式は
+\[\frac19=3\sum_hm_h2^{-h}-4+\frac{575}{294912}.\]
+三進で小数第 $L$ 位まで残し $A_L=\sum_hm_h\floor{3^L/2^h}$ とする。九倍して戻すと
+\[1=3\left(9\frac{A_L}{3^L}\right)-36+L',\qquad L'=37-\frac{27A_L}{3^L}.\]
+\begin{center}\small\begin{tabular}{rrrrc}\toprule 桁数 $L$&$A_L$&展開後の項数&実誤差 $L'$&$\abs{L'}\le1/9$\\\midrule 6&989&51&$10/27$&不可\\8&8978&86&$13/243$&可\\10&80870&124&$49/2187$&可\\12&727912&176&$359/19683$&可\\\bottomrule\end{tabular}\end{center}
+項数は各 $h$ の商の三進の各桁を足し、重複度を掛けて合計した。スカラーなので一つの係数にまとめてもよい。$L=8$ の実誤差は条件を満たすが、一律の上界 $9(575/294912+3\cdot23/3^8)$ は約 $0.1122$ でわずかに足りない。$L=10$ では上界だけでも十分である。有限の例で調べたのは、一回の変換での誤差と項数である。
+\section{分母を払っても比較が変わらない理由}\label{scaling}
+\begin{lemma}[目標と供給の別々の定数倍]
+$a,b\in\Q^\times$ なら $S\mrel p T\iff aS\mrel p bT$ である。
+\end{lemma}
+\begin{proof}
+目標だけを $a$ 倍する。$\eps,c$ が与えられたら
+\[D=c+1+\ceil{\log_p\max(1,\norm S_\infty)},\qquad p^k\ge2(1+\abs a)\]
+となる正整数 $D,k$ を取る。精度 $c+D+k$ で元の比較を使う。$a^n$ に距離 $p^{-Dn}$ 以内の $d_n\in p^{-Dn}\Z$ を取って近似式全体に掛けると、$d_nG_n$ は $p^{(c+k)n}$ で割り切れる。実誤差は
+\[d_nL_n+(a^n-d_n)S\ten n.\]
+$\abs{d_n}\le(1+\abs a)^n\le p^{kn}$ より第一項の大きさは $p^{-(c+D)n}$ 以下、第二項は $p^{-(c+1)n}$ 以下。$d_n$ を一脚に入れても高さの増加は $O(n)$ である。
+
+次に供給だけを $b$ 倍する。精度 $c+1$ の近似を取り、同じ行列を $(bT)\ten n$ に施した和を $R_n$ と書く。$P_n=b^{-n}R_n$ であり、
+\[\norm{R_n}_\infty\le 2^{\eps n}p^{sHn}\norm{bT}_1^n\le p^{Fn}\]
+となる正整数 $F$ が取れる。今度は $H$ を見てから $F$ を決める。$b^{-n}$ を刻み $p^{-(F+c+1)n}$ で丸め、$r_n$ とする。$r_nR_n$ に替えた差は $p^{-(c+1)n}$ 以下で、実誤差に加えられる。整除誤差には触らない。$r_n$ の高さも $O(n)$ である。
+
+二つの操作を続けて一方向を得る。逆向きには $a^{-1},b^{-1}$ を使う。
+\end{proof}
+目標側で丸めるときには整除誤差も掛け算を受ける。そのため分母の桁数 $Dn$ は $H$ を見る前に選んだ。供給側で丸めるときは近似項だけを変える。この順序の違いで、必要な精度が高さに依存し、その高さがまた精度に依存する循環を避けられる。
+\section{基数独立性}\label{radix}
+\begin{theorem}[原典の定理A]
+空でない有限個の脚を持つ有理テンソルと任意の整数 $p,q\ge2$ に対し、$S\mrel p T$ と $S\mrel q T$ は同値である。
+\end{theorem}
+\begin{proof}
+$\alpha S,\beta T$ がともに整数テンソルになる正整数 $\alpha,\beta$ を取る。以下の図で、外側は定数倍の補題、上下は第3章の同値、中央は係数の変換である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.9cm]
+\node[blk](a)at(0,2){$S\mrel p T$};
+\node[alt](b)at(0,0){$\alpha S\mrel p\beta T$};
+\node[blk](c)at(0,-2){$\alpha S\arel p\beta T$};
+\node[blk](f)at(7.1,2){$S\mrel q T$};
+\node[alt](e)at(7.1,0){$\alpha S\mrel q\beta T$};
+\node[blk](d)at(7.1,-2){$\alpha S\arel q\beta T$};
+\draw[go](a)--node[right,font=\small]{1　整数化}(b);
+\draw[go](b)--node[right,font=\small]{2　格子を固定}(c);
+\draw[go](c)--node[above,font=\small]{3　桁を替える}(d);
+\draw[go](d)--node[right,font=\small]{4　整除へ}(e);
+\draw[go](e)--node[right,font=\small]{5　復元}(f);
+\end{tikzpicture}
+\captionof{figure}{基数を替えるのは下段だけ。逆向きにも同じ順序で進める。}
+\end{panel}
+\end{proof}
+\Gref{算術テンソル幾何の原稿} の補題5.4で扱う偶数基数から二進への含意が両方向に広がる。どれか一つの基数で比較に関して単調な関数は全基数で単調である。素数ごとに別々の近似を要求しても比較は強くならない。互いに素な $p,q$ なら
+\[p^{cn}\Z\cap q^{cn}\Z=(pq)^{cn}\Z.\]
+写像を $\Z[1/(pq)]$ 上で取り、実誤差を $(pq)^{-cn}$ 以下とし、一つの表示に二つの整除条件を課す場合も、基数 $pq$ の場合に帰着する。
+\exercises
+\begin{exercise}
+二進の $1/4$ を三進で小数第三位まで切り下げよ。
+\end{exercise}
+\begin{proof}[解答]
+$\floor{27/4}=6$ なので $6/27=2/9$。差は $1/36<3^{-3}$。
+\end{proof}
+\begin{exercise}
+本章の例で $L=6$ のとき、実誤差の符号と値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$37-989/27=(999-989)/27=10/27$。すべて下に丸めたので、ここでは誤差が正に増える。
+\end{proof}
+\begin{exercise}
+$p=4,q=6$ のとき $4^k\Z\cap6^k\Z$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+最小公倍数を取って $12^k\Z$ である。$24^k\Z$ とは $k\ge1$ で異なる。
+\end{proof}
+\begin{exercise}
+供給を替えるときに $F$ を大きくしても、先に指定した精度で足りるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+$F$ は近似項の係数を丸める桁数にだけ入る。整除誤差を割らず、実誤差の増分は $p^{-(c+1)n}$ で一定にできる。
+\end{proof}
+\chapter{数体の全埋め込みを同時に扱う}\label{c5}
+\Cl{原典 pp.16–21 の定義4.1・4.4、補題4.3・4.5–4.8、定理4.9。以後、脚数 $s$ は二以上とする。$K$ は数体、$d=[K:\Q]$、$\OK$ は整数環である。}
+\section{一つの埋め込みだけでは見えない大きさ}\label{embeddings}
+$K$ の複素埋め込みすべてについて
+\[\sh x=\max_{\sigma:K\hookrightarrow\C}\abs{\sigma(x)}\]
+と置き、行列やテンソルではさらに成分について最大を取る。数について三角不等式と $\sh{xy}\le\sh x\sh y$ が成り立つ。$x$ が零でない代数的整数なら各共役の積は零でない有理整数だから $\sh x\ge1$ となる。
+\begin{example}[二次体の単数]
+$K=\Q(\sqrt2)$ で $\xi=\sqrt2-1$ を取る。$\xi(\sqrt2+1)=1$ であり、正の平方根を選んだ埋め込みで $\xi^n$ は零に近づく。一方、もう一方の埋め込みでの絶対値は $(\sqrt2+1)^n$ に増大する。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=.79cm,y=.72cm,font=\small]
+\begin{scope}
+\clip(-3.45,-3.45)rectangle(3.45,3.45);
+\foreach \i in {-4,...,4}{
+\draw[slate!35]({\i-6},{\i+6})--({\i+6},{\i-6});}
+\foreach \j in {-2,...,2}{
+\draw[slate!35]({sqrt(2)*\j-6},{-sqrt(2)*\j-6})--({sqrt(2)*\j+6},{-sqrt(2)*\j+6});}
+\fill[tealbook,opacity=.16](0,0)--(1,1)--(2.414,-.414)--(1.414,-1.414)--cycle;
+\draw[ax](-3.25,0)--(3.32,0);\draw[ax](0,-3.25)--(0,3.32);
+\foreach \i in {-4,...,4}{\foreach \j in {-2,...,2}{
+\fill[tealbook]({\i+sqrt(2)*\j},{\i-sqrt(2)*\j})circle(1.8pt);}}
+\fill[coral](.414,-2.414)circle(3pt);
+\end{scope}
+\node[anchor=west]at(3.6,0){$\sigma_1$};
+\node at(0,3.85){$\sigma_2$};
+\node[blk]at(7.15,2){$1\mapsto(1,1)$};
+\node[blk]at(7.15,.65){$\sqrt2\mapsto(\sqrt2,-\sqrt2)$};
+\node[alt](z)at(7.15,-2.41){$\xi\mapsto(\sqrt2-1,-\sqrt2-1)$};
+\draw[go,coral](z)--(.64,-2.41);
+\end{tikzpicture}
+\captionof{figure}{二つの実埋め込みで描いた $\Z[\sqrt2]$。色を付けた平行四辺形は基本領域の一つである。}
+\end{panel}
+\section{格子の中で丸める}\label{latticeK}
+$K_{\R}=K\otimes_\Q\R$ へ埋め込みを実線形に延ばす。実数 $\theta$ で掛けるとすべての座標が同じ $\theta$ 倍になる。$\OK$ の整数基底は $K_{\R}$ の実基底でもある。各係数を最近整数に丸めれば、ある $\rho_K\ge1$ に対して
+\[\forall x\in K_{\R}\quad\exists z\in\OK,\qquad\sh{x-z}\le\rho_K\]
+となる。上の例では $\rho_K=(1+\sqrt2)/2$ で足りる。基数の冪を掛けて丸め、割り戻せば $p^{-j}\OK$ へ誤差 $\rho_Kp^{-j}$ 以内で移れる。
+\begin{definition}[整数環上の二誤差の比較]
+$t,u$ は $\OK$ 上のテンソルとする。$t\krel p u$ とは、任意の $\eps,c>0$ に対し $H,N$ を選んで全 $n\ge N$ で
+\[t\ten n=\sum_{i=1}^{m}M_i[u\ten n]+G_n+L_n,\qquad m\le2^{\eps n}\]
+と書け、次を満たすことをいう。
+\begin{align*}
+&M_{i,v}\text{ は }\OK[1/p]\text{ 上},\quad p^{Hn}M_{i,v}\text{ は }\OK\text{ 上},\quad\sh{M_{i,v}}\le p^{Hn},\\
+&G_n(x)\in p^{\ceil{cn}}\OK,\qquad\sh{L_n}\le p^{-cn}.
+\end{align*}
+行列と誤差はすべての埋め込みで共有する。
+\end{definition}
+$c$ を正整数に限ってよい。与えられた実数 $c$ に対し $\ceil c$ の条件はより強い。$K=\Q$ では分母を一斉に払う規約の違いを第2章の補題で吸収できる。
+\paragraph{定数倍}
+$at,bu$ も整数環上で $a,b\in K^\times$ なら比較は不変である。第4章の目標側で $p^D\ge\rho_K\max(1,\sh t)p^{c+1}$、$p^k\ge2\rho_K(1+\sh a)$ を先に選ぶ。$a^n$ の丸めの誤差は $\rho_Kp^{-Dn}$ 以下で、目標に掛けても $p^{-(c+1)n}$ 以下である。供給側は $R_n$ の上界 $p^{Fn}$ を見てから $b^{-n}$ を $p^{-(F+c+2+\ceil{\log_p\rho_K})n}\OK$ に丸める。これで被覆半径の分も吸収できる。
+\section{整数基底の座標を桁にする}\label{basis}
+整数基底 $e_1,\ldots,e_d$ と跡に関する双対基底 $e_1^*,\ldots,e_d^*$ を取る。$\Tr_{K/\Q}(e_i e_j^*)=\delta_{ij}$ を使うと、$\alpha\in\OK$ の整数座標 $b_j$ は
+\[b_j=\Tr_{K/\Q}(\alpha e_j^*),\qquad \abs{b_j}\le C_K\sh\alpha,\qquad C_K=\max\left(1,\max_j\sum_\sigma\abs{\sigma(e_j^*)}\right).\]
+双対基底自身が代数的整数である必要はない。
+\begin{lemma}[原典の補題4.5の桁の評価]
+$p^{h_0}M$ が整数環上で $\sh M\le p^h$ のとき、$\kappa=\floor{h_0+h+\log_p C_K}+1$ とする。$M$ は高々 $d(p-1)\kappa$ 個の $p^{k-h_0}e_j B$ の和である。$B$ は符号行列、$0\le k<\kappa$ とする。
+\end{lemma}
+\begin{proof}
+$p^{h_0}M$ の各成分を基底ごとに分ける。各座標の絶対値は $C_Kp^{h_0+h}<p^\kappa$。第2章の桁と閾値による分解を座標に用いればよい。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$p^{h_0} M$\\整数環の行列};\node[alt,text width=31mm](b)at(4.6,0){$b_1,\ldots,b_d$\\整数の行列};\node[blk,text width=31mm](c)at(9.2,0){$p^{k-h_0}e_jB$\\一つの桁};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{行列の大きさに応じて基底を増やす必要はない。次数 $d$ と基底は最初に固定する。}
+\end{panel}
+\section{整数環上での同値}\label{fieldradix}
+$F_K=\{0,\pm e_1,\ldots,\pm e_d\}$ に成分を持つ行列の組を $K$ 上の符号写像と呼ぶ。$\Gamma_e=\max(1,\max_i\sh{e_i})$、$\Gamma_u=\max(1,\sum_y\sh{u(y)})$、$\Gamma_t=\max(1,\sh t)$ と書く。符号写像 $B$ なら
+\[\sh{B[u\ten n]}\le\Gamma_e^s\Gamma_u^n\]
+である。$s$ 個の行列成分の積を抑え、入力の語について和を取った。
+\paragraph{実数倍の試験}
+$t\akrel p u$ の定義は第3章と同じ量化で、写像を $K$ 上の符号写像に、$Z$ を $\OK$ 上のテンソルに替える。差を $K_\R$ の中で取り、その全埋め込みでの最大値を $\ee^{-Cn}$ 以下にする。
+\begin{theorem}[原典の定理B]
+整数環上の $t,u$ に対し、$t\krel p u$、$t\akrel p u$、$t\akrel q u$、$t\krel q u$ は同値である。
+\end{theorem}
+\begin{proof}
+最初の比較から、$\eps=\eta/(2\log 2)$ と $c=1+\ceil{\log_p\Gamma_t+C/\log p}$ で表示を取る。$\theta$ の小数部分を第3章と同じく切れば誤差は $2(p^{-c}\Gamma_t)^n$ 以下。$h_0=h=Hn$ で上の補題を使うと項数は高々
+\[\ee^{\eta n/2}cn(p-1)\big(d(p-1)(\floor{2Hn+\log_p C_K}+1)\big)^s.\]
+多項式分を吸収できる。非負の冪の項は $\OK$ 上なので $Z$ に加える。
+
+次に係数を $q$ 進で切る。桁数は第4章で $\Gamma$ を $\Gamma_e^s\Gamma_u$ に替えればよい。$\Gamma_e^s\le(\Gamma_e^s)^n$ を使った。
+
+最後に $\theta=q^{-cn}$ とし、$\eta=\eps\log2,\ C=(2c+1)\log q$ で試す。$b=c+1+\eps+\log_q\Gamma_u+s\log_q\Gamma_e$ とすると、$q^{cn}$ 倍後の $h_j>(c+b)n$ の尾は $q^{-(c+1)n}$ 以下である。残りは $H=c+\ceil b+1$ とすれば分母が払え、大きな $n$ で $\Gamma_e\le q^n$ により大きさも足りる。逆順は二つの基数を交換すれば得られる。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}
+$K=\Q(\sqrt2)$ で $\xi^2$ を計算し、二つの埋め込みでの値の積を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$3-2\sqrt2$ と $3+2\sqrt2$ の積は $9-8=1$ である。
+\end{proof}
+\begin{exercise}
+基底 $1,\sqrt2$ の跡双対基底を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+跡の行列は $\diag(2,4)$ なので $1/2,\sqrt2/4$。このとき $C_K=1$ になる。
+\end{proof}
+\begin{exercise}
+$(5-3\sqrt2)/4$ を基数二で基底と符号の項に分けよ。
+\end{exercise}
+\begin{proof}[解答]
+$1+2^{-2}-2^{-1}\sqrt2-2^{-2}\sqrt2$ である。
+\end{proof}
+\begin{exercise}
+$\Gamma_e^s$ が $\Gamma_e^{sn}$ でなくてよい理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+語を入力する行列から、一つの脚につき成分を一つだけ取る。$n$ 回の積を取るのは供給の成分である。
+\end{proof}
+\chapter{有限個の行列でブロックを扱う}\label{c6}
+\Cl{原典 pp.21–26 の定義5.1、命題5.2、定理5.3。主眼は、誤差を含む和を冪にしたあとで、巨大になり得る項をどうまとめるかにある。}
+\section{最初の分割を壊さない}\label{seeds}
+$n$ 個の位置を、大きさ $b$ 以下の集合に分けたものを初期分割と呼ぶ。その一つひとつを種と呼ぼう。いくつかの種を丸ごと集めて一つのブロックを作る。位置は連続している必要がない。
+\begin{definition}[ブロックを用いる比較]
+$t\brel p u$ では、$\eps,c>0$ と正整数 $b$ ごとに、開始点、高さの係数 $H_B$、ブロックの大きさの上限、$\OK$ 上の行列の有限集合 $\catg$ を選ぶ。十分大きなすべての $n$ と任意の初期分割に対し、第5章と同じ項数・誤差の条件で表示を求める。各項で一つの粗い分割を選び、各脚ではブロックごとの $\catg$ の行列のテンソル積を使う。固定した一脚だけ、さらに
+\[\lambda_i=k_i/p^{d_i},\quad k_i\in\OK,\quad 0\le d_i\le H_Bn,\quad\sh{\lambda_i}\le p^{H_Bn}\]
+を一度掛けてよい。$\catg$ も各上限も、初期分割を知る前に選ぶ。
+\end{definition}
+\begin{theorem}[原典の定理C]
+$t\krel p u$ と $t\brel p u$ は同値である。後者ではすべての項で共通の分割を使え、長さ $\ell$ のブロックのほかには、長さ $b\ell$ 未満の余りを高々一つ取ればよい。
+\end{theorem}
+ブロックを外す方向は $b=1$ でよい。$\catg$ の成分の大きさを $\kappa\ge1$ で抑えると、その積は $\kappa^n$ 以下で、分母は $\lambda_i$ からしか来ない。$H=H_B+\ceil{\log_p\kappa}$ と取れる。以下では逆向きを六つの操作に分けて示す。
+\section{先に二種類の精度を選ぶ}\label{cut}
+$t=0$ は空和でよい。$t\ne0$ なら $u\ne0$ である。実際 $u=0$ なら $t(x)^n-G_n(x^n)$ は大きさ一未満の代数的整数なので零。$t(x)\ne0$ に対しノルムを取ると、任意の正整数 $c$ で $\abs{\Nm_{K/\Q}t(x)}\ge p^{cd}$ となり矛盾する。
+\paragraph{第一段階}
+$D=\abs X$、$c'=c+1$ とする。$c$ は正整数に取る。まず正の $\gamma,\eta,\delta$ を $0<\delta<1$ かつ
+\[\eta+2\delta\log_2D<\gamma<\eps/2\]
+となるように選ぶ。次に正整数 $A,J,B,C$ を順に選ぶ。
+\begin{align*}
+ A\delta&>c'+1+\log_p(\Gamma_t+1),& J&> A+1+\eta+\log_p\Gamma_u,\\
+ B\delta&>J+c',& C&\ge\max(A+1,B).
+\end{align*}
+$A$ は大きさ、$J$ は許す分母、$B$ は整除性のための定数である。例えば $p=D=2,\ \Gamma_t=\Gamma_u=1,\ c=\eps=1$ なら、$\gamma=1/3,\ \eta=\delta=1/16$ として $A=65,\ J=67,\ B=C=1105$ でよい。最小値を求める必要はない。
+
+ここで初めて、精度 $C$ とコピー数の係数 $\eta/2$ で $t\krel p u$ を使って $H$ と開始点を得る。開始点以上の $\ell$ を $1,\ldots,b$ の公倍数で十分大きく取る。$H'=2H+\ceil{\log_p C_K}+1$、$\tau=J-A-1-\eta-\log_p\Gamma_u>0$ とし、
+\begin{align*}
+2^{\eta\ell/2}\big(d(p-1)H'\ell\big)^s&\le2^{\eta\ell},\\
+\log_2 3+\eta\ell+2\delta\ell\log_2D&\le\gamma\ell,\qquad s\log_p\Gamma_e\le\tau\ell
+\end{align*}
+を同時に満たす。$H'$ が固定されたので第一の条件も実現できる。
+\paragraph{第二段階}
+長さ $\ell$ の行列を第5章の補題で展開する。各項は $p^j$ と $e_i$ 倍した符号行列による像の積になり、全部で高々 $2^{\eta\ell}$ 項である。$j<-J\ell$ の項を実誤差に移すと、その増分は
+\[2^{\eta\ell}p^{-J\ell}\Gamma_e^s\Gamma_u^\ell\le p^{-(A+1)\ell}.\]
+もとの誤差を加え、残った項を $P_i$ と書けば
+\[t_\ell:=t\ten\ell=\sum_iP_i+G_0+L_0,\quad G_0\in p^{B\ell}\OK,\quad\sh{L_0}\le p^{-A\ell}.\]
+テンソルの理想への所属は成分ごとに読む。$P_i$ は $p^{-J\ell}\OK$ に入る。ここで $L_0$ の中身を一項ずつ見ると、それより深い分母がある。ところが
+\[L_0=t_\ell-\sum_i P_i-G_0\in p^{-J\ell}\OK.\]
+この引き算で、次に使う分母の上限が精度を選んだ時点の $J$ に戻る。
+\section{語を位置の集合でまとめ直す}\label{ordered}
+\paragraph{第三段階}
+$t_\ell$ を $N$ 個掛け、$P_i,G_0,L_0$ を文字とした長さ $N$ の語の和にする。テンソル積なので位置の順はそのまま残す。$L_0,G_0$ の個数をそれぞれ $l,g$ とする。
+\begin{panel}
+\begin{tikzpicture}[x=.93cm,y=.82cm,font=\small]
+\node[blk](a)at(0,1.2){$l>\delta N$};
+\node[alt](b)at(4.15,1.2){$g>\delta N$};
+\node[blk](c)at(8.6,1.2){両方少ない};
+\node[blk](d)at(0,-1.05){位置を固定して和};
+\node[alt](e)at(4.15,-1.05){整除誤差へ};
+\node[blk](f)at(8.6,-1.05){座標に分解};
+\draw[go](a)--node[above]{否}(b);
+\draw[go](b)--node[above]{否}(c);
+\draw[go](a)--node[left]{是}(d);
+\draw[go](b)--node[left]{是}(e);
+\draw[go](c)--(f);
+\end{tikzpicture}
+\captionof{figure}{三つの互いに交わらない場合。両方多ければ左で処理する。}
+\end{panel}
+\paragraph{実誤差が多い語}
+$l>\delta N$ のとき、$L_0$ の現れる位置の集合 $\Sigma$ を正確に固定する。例えば $N=3,\ \Sigma=\{2\}$ の語をすべて足すと
+\[(t_\ell-L_0)\otimes L_0\otimes(t_\ell-L_0)\]
+になる。残りの位置にはどの $P_i$ も $G_0$ も許すからである。$\Sigma$ の選び方を $2^N$ 以下と見積もると、全体の和 $L_3$ は
+\[\sh{L_3}\le2^Np^{-A\ell\delta N}(\Gamma_t+1)^{\ell N}\le p^{-c'\ell N}.\]
+$P_i$ や $G_0$ を別々に評価した場合には $H$ が入る。先に足すことでその依存を消した。
+\paragraph{整除誤差が多い語}
+$l\le\delta N<g$ なら、各語は成分ごとに $p^e\OK$ に属し、
+\[e=B\ell g-J\ell(N-g)>\ell(B\delta-J)N>c'\ell N.\]
+$G_0$ 以外のすべての文字について、直前に得た共通分母を使った。足しても $p^{c'\ell N}\OK$ に属すので、この和を $G_3$ とする。$p$ が合成数でも分数イデアルの積と包含で足りる。
+\paragraph{両方が少ない語}
+$l,g\le\delta N$ なら $L_0,G_0$ だけを座標に展開する。位置の種類、近似項の番号、誤差の座標を順に選ぶ。項数は
+\[3^N\cdot2^{\eta\ell N}\cdot D^{2\delta\ell N}\le2^{\gamma\ell N}\]
+である。この群の項は小さい必要も割り切れる必要もない。
+\section{任意の初期分割に合わせる}\label{coarsen}
+\paragraph{第四段階}
+大きさ $j$ の種が $a_j$ 個あれば、$\ell/j$ 個ずつまとめる。残りの位置の総数は
+\[r=\sum_{j=1}^b j\big(a_j\bmod(\ell/j)\big)\le\sum_{j=1}^b(\ell-j)<b\ell.\]
+この余りを一つにまとめる。長さ $\ell$ のブロック数を $N$ とすれば $n=\ell N+r$。初期分割に関係なく $r$ に上限があることが肝心である。
+\begin{panel}
+\begin{tikzpicture}[x=.42cm,y=.76cm,font=\small]
+\foreach \start/\size/\col in {0/3/tealbook,3/3/tealbook,6/2/tealbook,8/2/tealbook,10/2/tealbook,12/1/tealbook,13/1/tealbook,14/1/tealbook,15/1/tealbook,16/1/tealbook,17/1/tealbook,18/3/coral,21/2/coral,23/1/coral,24/1/coral}{
+\filldraw[fill=\col!16,draw=\col]({\start+.06},0)rectangle({\start+\size-.06},.85);
+\node at({\start+\size/2},.42){$\size$};}
+\foreach \x/\u/\i in {0/6/6,6/12/6,12/18/6,18/25/7}{
+\draw[slate]({\x+.15},-.18)--({\x+.15},-.49)--({\u-.15},-.49)--({\u-.15},-.18);
+\node[below]at({(\x+\u)/2},-.49){$\i$};}
+\node at(9,1.42){同じ大きさの種を集める};
+\node at(21.5,1.42){余り};
+\end{tikzpicture}
+\captionof{figure}{$b=3,\ \ell=6,\ n=25$ でのまとめ方。余りは七であり $\ell$ を超えてもよい。数は各種・各ブロックの大きさである。}
+\end{panel}
+本巻では $1\le b\le5$、$\ell$ を最小公倍数、各 $a_j$ を零から十まで動かし、全177155通りでブロック数から出した $n-\ell N$ と右辺の剰余の和を照合した。ここで小さな $\ell$ を使うのは分割の規則を試すためである。
+\section{係数をまとめて一度だけ丸める}\label{once}
+\paragraph{第五段階}
+$u(y_0)\ne0$ を固定する。長さ $\nu$ の座標テンソル $\vek x$ は、第1章と同じ写像で
+\[\vek x=u(y_0)^{-\nu}E_x[u\ten\nu]\]
+と表せる。長さ $\ell$ の誤差の座標にも、長さ $r$ の余りの $t\ten r$ の座標にも使う。$\catg$ に入れるのは、桁の行列、長さが $b\ell$ 以下の座標行列、ブロック内の順をそろえる置換を施したそれらの行列でよい。有限集合である。
+
+係数を積の外に出し、通常の項を $\mu_iZ_i$ と書く。$Z_i$ は $\catg$ の行列だけを使った像である。$u(y_0)^{-1}$ がある埋め込みで大きくても、各ブロックで現れる係数は固定された有限集合から来る。各積は高々 $n$ 個の非空ブロックからなるので、初期分割によらない整数 $h$ を選んで
+\[m,\quad \sh{\mu_i},\quad \sh{Z_i}\ \le p^{hn}\]
+とできる。ここで項数には余りからの因子 $D^{b\ell}$ も含めた。
+
+$a=c+2h+2+\ceil{\log_p\rho_K}$ として $\mu_i$ 全体を一度だけ $p^{-an}\OK$ の $\lambda_i$ に丸める。変化は
+\[\sh{\sum_i(\lambda_i-\mu_i)Z_i}\le m\rho_Kp^{-an}\max_i\sh{Z_i}\le p^{-(c+2)n}.\]
+これは実誤差に加えられる。$H_B=\max(a,h+1)$ が使える。
+\paragraph{第六段階}
+$r<b\ell$ より十分大きい $n$ では $c'\ell N=(c+1)(n-r)\ge cn+1+r\log_p\Gamma_t$ となる。$G_3$ と $L_3$ に $t\ten r$ を掛けて戻す。前者は整数環上の因子が増えるだけで、後者の大きさは高々 $\Gamma_t^r p^{-c'\ell N}$。丸めの誤差を足しても $p^{-cn}$ 以下である。項数は $D^{b\ell}2^{\gamma\ell N}\le2^{\eps n}$ となる。これでブロック比較の全条件がそろった。
+\exercises
+\begin{exercise}
+$b=3,\ell=6,\ (a_1,a_2,a_3)=(5,2,1)$ の余りを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+どの大きさも単独の組が作れず $r=5+4+3=12$。上限 $18$ より小さい。
+\end{proof}
+\begin{exercise}
+位置を忘れて $L_0$ の個数だけでまとめると何に注意が要るか。
+\end{exercise}
+\begin{proof}[解答]
+$A\otimes L_0$ と $L_0\otimes A$ は一般に同じ成分を持たない。位置を保って各積を作ってから足す必要がある。
+\end{proof}
+\begin{exercise}
+$L_0$ の大きさが小さいことだけで、その分母を抑えられるか。
+\end{exercise}
+\begin{proof}[解答]
+抑えられない。$p^{-k}$ は小さくなるほど分母が増す。ここでは等式のほかの項から分母を求めた。
+\end{proof}
+\begin{exercise}
+逆元 $u(y_0)^{-1}$ の大きさにはどんな上界があるか。
+\end{exercise}
+\begin{proof}[解答]
+一つの共役の逆数の絶対値は、残りの共役の積の絶対値をノルムの絶対値で割ったもの。従って $\sh{u(y_0)}^{d-1}$ 以下である。
+\end{proof}
+\chapter{係数体を戻し、残る問いを読む}\label{c7}
+\Cl{原典 pp.26–29 の命題6.1・6.2、系6.3、命題6.5と、pp.11–12 の例2.8・命題2.9。係数を戻す射影は積を保存しない。そこで積の形を再構成する。}
+\section{整数を保つ射影はどこから来るか}\label{projection}
+数体の有限拡大 $K\subseteq K'$ を取り、$t,u$ は $\OK$ 上とする。$K$ で得た近似は $K'$ でも使える。各埋め込みを制限すればよい。逆に $K'$ から $K$ へ戻るには、$K$ 線形写像 $\pi:K'\to K$ で
+\[\pi(1)=1,\qquad\pi(\OKb)\subseteq\OK\]
+を満たすものが欲しい。跡を拡大次数で割れば最初の条件は満たす。しかし $K'=\Q(\sqrt5),\ K=\Q$ では代数的整数 $(1+\sqrt5)/2$ の規格化した跡が $1/2$ になる。
+\begin{lemma}[整数環上の分裂]
+このような $\pi$ が存在する。さらに $f_1,\ldots,f_\nu\in\OKb$ と $\OK$ 線形写像 $s_j:\OKb\to\OK$ を取って $x=\sum_j s_j(x)f_j$ と書ける。
+\end{lemma}
+\begin{proof}
+$\OKb/\OK$ はねじれを持たない。実際、$x\in\OKb,\ 0\ne a\in\OK,\ ax\in\OK$ なら $x\in K\cap\OKb=\OK$。デデキント環上で有限生成ねじれなし加群は射影的であるという定理を使う。従って
+\[0\longrightarrow\OK\longrightarrow\OKb\longrightarrow\OKb/\OK\longrightarrow0\]
+は分裂し、射影を $K$ 線形に延長すればよい。$\OKb$ 自身も有限生成射影加群だから、有限自由加群からの全射に切断がある。標準基底の像を $f_j$、切断の各座標を $s_j$ とする。
+\end{proof}
+$s_j$ も $K$ 線形に延長する。これらの写像 $\psi$ は跡の非退化性により $\Tr_{K'/K}(\alpha_\psi x)$ の形に書ける。各埋め込みについてその上にある埋め込みを足すと、$\sh{\psi(x)}\le C_0\sh x$ となる共通定数 $C_0\ge1$ が取れる。
+\clearpage
+\section{積を保たずに脚を分ける}\label{products}
+各脚で選んだ行列の成分を $m_v$ と書く。$u$ の成分はもとの体にあるので、射影の内側で処理するのは次の積だけである。
+\[\pi\left(\prod_vm_v\right)=\sum_{g:V\to\{1,\ldots,\nu\}}\pi\left(\prod_v f_{g(v)}\right)\prod_v s_{g(v)}(m_v).\]
+最初の因子は $\OK$ に属し、一脚に吸収できる。残りの積の各因子は対応する一脚の成分だけを見る。項数の増加は $\nu^s$ 倍にとどまる。
+\begin{example}[二次体の三脚]
+$r=\sqrt2$ とし、$\pi(a+br)=a$ とする。三つを別々に射影してから掛けると $ace$ しか残らない。積を作ってから射影すると
+\[\pi\big((a+br)(c+dr)(e+fr)\big)=ace+2(adf+bcf+bde).\]
+$r$ を二つ取った三項が必要である。六つの整数をそれぞれ $-3$ から $3$ まで動かし、$7^6=117649$ 通りで二次式の積を順に簡約した結果と照合した。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.84cm,font=\small]
+\foreach \x/\k/\z in {0/000/ace,3/011/{2adf},6/101/{2bcf},9/110/{2bde}}{
+\node[blk]at(\x,1.5){$\k$};
+\node[alt]at(\x,0){$\z$};
+\draw[go](\x,1.05)--(\x,.45);}
+\end{tikzpicture}
+\captionof{figure}{上段の一は $\sqrt2$ を選ぶ脚を表す。奇数個の脚で選ぶ四項は射影で消える。}
+\end{panel}
+\begin{prop}[係数体の独立性]
+$t,u$ が $\OK$ 上なら、$K'$ を使って二誤差の比較が成り立つことと、$K$ で成り立つことは同値である。
+\end{prop}
+\begin{proof}
+$K'$ 側で $\eps/2$ と $c+a$ を使う。ここで $p^a\ge C_0$ となる整数 $a\ge0$ を選ぶ。上の展開で $\nu^s2^{\eps n/2}\le2^{\eps n}$ が大きい $n$ で成立する。分母は増えず、成分の大きさは固定定数倍なので $H$ を一増やせばやがて足りる。$\pi$ は目標を固定し、整除誤差は $\pi(p^{(c+a)n}\OKb)\subseteq p^{cn}\OK$ を満たす。実誤差は高々 $C_0p^{-(c+a)n}$ となる。第6章によりブロック比較も同じ結論を持つ。
+\end{proof}
+\section{代数的数の組への拡張}\label{algebraic}
+$\Qa$ 上のテンソル $x,y$ に対し、全成分を含む数体を選ぶ。非零のスカラー $a,b$ で $ax,by$ を整数環上に移し、$ax\krel p by$ を試す。二つの選択を比較するときは、両方の体の合成体へ移す。前節と第5章により体も定数倍も基数も選択によらない。
+
+原典の命題6.2では、二進での反射性・推移性、厳密な制限の包含、直和・テンソル積との両立を Kwok の補題17.9などから引用する。本巻もこの部分を引用する。基数に関する結論は第5章で従う。有限個のテンソルなら同じ $a$ で分母を払える。直和に対しては $a$、積に対しては $a^2$ を使えば、これらの性質を $\Qa$ 上に移せる。
+\paragraph{一つの場所だけを見ると}
+$K=\Q(\sqrt2)$ で $\xi=\sqrt2-1$ が小さく見える実埋め込みだけに実誤差の条件を課すと、どんな目標も空和で近似できる。実際、各成分 $z$ に対して大きな $k$ を選び
+\[G=p^{cn}\xi^k\floor{\frac{z}{p^{cn}\xi^k}},\qquad L=z-G\]
+とする。この埋め込みで $0\le L<p^{cn}\xi^k$ なので任意の精度に届く。ほかの埋め込みでの大きさは制御されていない。
+\paragraph{素イデアルを一つ選ぶと}
+$2\OK=\IK^e$ なら、$\IK$ の冪を使う整除条件は精度を取り直せば二進の条件と同じである。複数の素イデアルに分かれると、一つだけに条件を課す比較へ同じ証明は使えない。整数の基数を替える定理の範囲を超えている。
+\section{漸近制限との間に残る問い}\label{open}
+有理テンソルで二脚以上とする。漸近制限も係数の有限拡大で変わらない。厳密な表示の射影には整数性が不要で、基底の展開で増える項数は固定定数倍である。これまでを整理しよう。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){漸近制限\\$S\lesssim T$};\node[alt,text width=31mm](b)at(4.6,0){二誤差の比較\\$S\mrel 2 T$};\node[blk,text width=31mm](c)at(9.2,0){全基数での比較\\$S\mrel p T$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左から右へは第1章と第4章による。右の二つは同値である。問題は中央から左への向きである。}
+\end{panel}
+\itkref{Eto の先行稿}（arXiv:2612.39031v1）p.25 の問4.13は、三脚以上でも中央から左へ戻れるかを問う。以前の版では問4.7と呼ばれた。スペクトル点とは、制限に関して単調で、直和を和、テンソル積を積、$\diagten r$ を $r$ に送る非負実数値関数である。Strassen の双対性（原典の定理2.2）を使うと、漸近制限は全スペクトル点での不等式と同値になる。従って逆向きがすべての組で成立する条件は、全スペクトル点が二誤差の比較について単調なことである。基数によらないと分かったのは、単調になる点の集合である。
+\section{三脚の小さな対で方向を確かめる}\label{W}
+$W=e_{100}+e_{010}+e_{001}$ とする。$\diagten2=e_{000}+e_{111}$ と同じく、どの脚で行列化しても階数二である。ところが $W$ の第一脚を固定した二枚の行列の一次結合は
+\[\vct{t&s\\s&0},\qquad\det=-s^2.\]
+階数一の行列は一つの直線しか作らない。$W$ が二つの単純テンソルの和なら、二次元の行列空間が二つの階数一行列で張られるはずなので矛盾する。
+
+一方、$(e_0+ze_1)\ten3-e_0\ten3$ は二項の和で一次の係数が $W$ である。第1章の補間により $W\lesssim\diagten2$。逆に $\diagten2\mrel 2 W$ は成り立たない。\gehringref{Gehring の原稿} の補題3・4では、台の三つの語が同時に大きな型の集合を持つ必要があることを使う。$W\ten n$ では一の総数が $n$ だから、ある脚の一は $k\le n/3$ 個である。その型の語数は
+\[\binom nk\le 2^k(1+1/2)^n\le (3/2^{2/3})^n<2^n.\]
+小さな指数損失を許した $2^n$ にも届かない。次巻では、この同時性の証明から逆向きが成立する二つの場合へ進む。
+\exercises
+\begin{exercise}
+$\pi(\sqrt2)=0$ となる定数項への射影で、積が保たれない例を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$\pi(\sqrt2\sqrt2)=2$ だが $\pi(\sqrt2)^2=0$。
+\end{proof}
+\begin{exercise}
+$\nu=3,\ s=4,\ \eps=1/2$ で $3^4\le2^{\eps n/2}$ が成立する最初の正整数 $n$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$n\ge4\log_2 81$。右辺は約 $25.36$ なので $26$ である。
+\end{proof}
+\begin{exercise}
+$W\ten n$ の補間に $3n+1$ 個の点があればよい理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+三次の多項式テンソルを $n$ 個掛けて次数は高々 $3n$。最低次 $z^n$ の係数を抜けばよい。
+\end{proof}
+\begin{exercise}
+型の上界 $(3/2^{2/3})^n$ が $2^n\ee^{-\delta n}$ より小さくなる $\delta>0$ の範囲を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$0<\delta<\log(2^{5/3}/3)$ である。$32>27$ だから右端は正。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{比較と二つの誤差}
+\begin{indexsheet}
+\indexrow{supply}{target}{目標}{7 §2}
+\indexrow{supply}{supply}{供給}{7 §2}
+\indexrow{supply}{legs}{脚}{7 §2.1}
+\indexrow{supply}{local maps}{局所写像}{7 §2.1}
+\indexrow{power}{Kronecker product}{クロネッカー積}{7 §2.1}
+\indexrow{power}{degeneration}{退化}{7 D2.1}
+\indexrow{power}{asymptotic restriction}{漸近制限}{7 D2.1}
+\indexrow{modular}{reduced denominator}{既約分母}{7 D2.3}
+\indexrow{modular}{number of copies}{コピー数}{8 D2.3}
+\indexrow{residual}{residual}{残差}{8 §2.2}
+\indexrow{lattice}{admissible values}{許容される値}{9 図2}
+\indexrow{edge}{diagonal entry}{対角成分}{9 図2}
+\indexrow{scalar}{dyadic scalar}{二進有理数}{9 例2.5}
+\indexrow{lower}{height rate}{高さの係数}{9 例2.5}
+\indexrow{round}{block power}{固定する冪}{11 P2.7}
+\indexrow{round}{rounding}{丸め}{11 P2.7}
+\end{indexsheet}
+\clearpage
+\section*{桁の変換と整数環}
+\begin{indexsheet}
+\indexrow{denominator}{composite base}{合成数の基数}{13 L3.1}
+\indexrow{digits}{sign matrices}{符号行列}{13 L3.1}
+\indexrow{sign}{growth class}{増加度のクラス}{14 D3.2}
+\indexrow{sign}{real multiple}{実数倍}{14 §3.1}
+\indexrow{back}{precision}{精度}{14 D3.2}
+\indexrow{forth}{integer tensor}{整数テンソル}{13 §3}
+\indexrow{nonintegral}{integrality}{整数性}{14 T3.3}
+\indexrow{coefficient}{coefficient base}{係数の基数}{15 P3.4}
+\indexrow{conversion}{truncate}{桁を切る}{15 P3.4}
+\indexrow{scaling}{target side}{目標の側}{15 L3.5}
+\indexrow{scaling}{supply side}{供給の側}{15 L3.5}
+\indexrow{radix}{radix independence}{基数独立性}{16 T3.6}
+\indexrow{embeddings}{house}{全共役の絶対値の最大}{16 §4}
+\indexrow{latticeK}{covering radius}{被覆半径}{17 §4}
+\indexrow{basis}{integral basis}{整数基底}{17 §4}
+\indexrow{fieldradix}{sign map}{符号写像}{18 D4.4}
+\end{indexsheet}
+\clearpage
+\section*{ブロック、降下、漸近制限}
+\begin{indexsheet}
+\indexrow{seeds}{finite catalogue}{行列の有限集合}{21 D5.1}
+\indexrow{seeds}{seed partition}{初期分割}{21 D5.1}
+\indexrow{cut}{height rate}{高さの係数}{23 段階1}
+\indexrow{ordered}{ordered powers}{順序を保った冪}{24 段階3}
+\indexrow{ordered}{regrouping}{和のまとめ直し}{24 段階3}
+\indexrow{coarsen}{remainder block}{余りのブロック}{25 段階4}
+\indexrow{once}{one rounding}{一度の丸め}{25 段階5}
+\indexrow{projection}{normalized trace}{規格化した跡}{26 P6.1}
+\indexrow{projection}{retraction}{引き戻す射影}{26 P6.1}
+\indexrow{products}{dual basis lemma}{双対基底補題}{27 P6.1}
+\indexrow{algebraic}{transitive}{推移的}{27 P6.2}
+\indexrow{algebraic}{single places}{個別の場所}{28 注6.4}
+\indexrow{open}{spectral point}{スペクトル点}{7 T2.2}
+\indexrow{W}{flattening ranks}{行列化の階数}{11 例2.8}
+\indexrow{W}{slices}{切片行列}{11 例2.8}
+\indexrow{W}{type classes}{同じ型の語の集合}{12 例2.8}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Tokuhiro Eto, \orig{\textit{Radix independence of arithmetic tensor preorders}}\\（Hexagon 2612.08643v1）。
+
+\paragraph{有理数から読む}
+\orig{対象版} p.7 の定義2.3で、$\eps,c,H,n$ の順を追う。pp.9–10 の例2.5に戻ってから、p.13 の補題3.1と p.14 の定理3.3を読む。p.15 で命題3.4が係数を、補題3.5が目標と供給を動かす。p.16 の定理3.6では両者の順に注意する。
+\paragraph{数体に移る}
+p.17 の定義4.1で分母が何で払えるかを確認する。pp.18–19 の補題4.5で $C_K$ と $\Gamma_e$ の由来を分ける。p.21 の定理4.9まで、埋め込みごとに別の整数を選んでいないことが重要である。
+\paragraph{冪の展開に戻る}
+p.22 の定理5.3では、段階2の等式から得た実誤差の分母が段階3の整除性を支える。段階4の余りが有界なので段階6で精度を回収できる。pp.26–28 の命題6.1から6.5へ進んだら、p.5 の先行稿への問いへ戻る。
+\paragraph{確認できる範囲}
+原典 p.29 は定理2.2と命題2.9を除く定理類を Lean で確認したと述べ、系3.7では単調な関数の族として扱ったと記す。形式化のファイルは著者に請求できるとの記載である。本巻の検算は具体的な数と有限個の組を対象とした。
+\notice{読後の問い}{第4章の操作を、$2\OK$ の代わりに分解した素イデアル一つだけを使う場合に試すと、$\theta_1 G$ を整数環に入れる段階で何が不足するだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
