@@ -1,0 +1,1211 @@
+% !TeX program = xelatex
+% 2026-12-29 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第72巻　算術テンソル幾何と単位行列の階数と近似誤差　v01},pdfsubject={一つ、二つと階数を下げる代価},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第72巻\quad 算術テンソル幾何と単位行列の階数と近似誤差}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Gref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.05691v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\nF}[1]{\norm{#1}_{\mathrm F}}
+\newcommand{\sqF}[1]{\norm{#1}_{\mathrm F}^2}
+\newcommand{\nuu}{\nu_2}
+\newcommand{\Utwo}{\Z/2\Z}
+\newcommand{\modN}{\Z/N\Z}
+\newcommand{\metaref}[1]{\href{https://hexagonmath.org/abs/2612.05691v1}{#1}}
+\newcommand{\pullref}[1]{\href{https://doi.org/10.5281/zenodo.25135691}{#1}}
+\newcommand{\pullbref}[1]{\href{https://doi.org/10.5281/zenodo.25181257}{#1}}
+\newcommand{\zenref}[1]{\href{https://doi.org/10.5281/zenodo.25507291}{#1}}
+\newcommand{\portref}[1]{\href{https://github.com/junhoyeo/first-two-rank-drops/tree/236de69e65c5d3855453ab49e69620f34d72ef52}{#1}}
+\newcommand{\ccref}[1]{\href{https://creativecommons.org/licenses/by/4.0/}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,72};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第72巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){単位行列の階数と近似誤差};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){一つ、二つと階数を下げる代価};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \x in {-36,-24,-12,0,12,24,36}{
+\draw[white,opacity=.25](-36,\x)--(36,\x);
+\draw[white,opacity=.25](\x,-36)--(\x,36);}
+\foreach \x in {-30,-18,-6,6,18,30}{\fill[white,opacity=.23] (\x,-\x)circle(2.1mm);}
+\foreach \x/\y/\cc in {-30/18/sea,-18/6/sea,6/-18/sun,18/-30/sun}{
+\draw[-{Stealth[length=2.2mm]},\cc,line width=.9pt](\x+3,-\x)--(\x+12,-\x)--(\x+12,\y+3.7);
+\fill[\cc](\x+12,-\x)circle(2.6mm);}
+\foreach \x/\y/\cc in {-30/6/sea,6/-30/sun}{
+\draw[\cc,thick,dashed](\x,\y)circle(3mm);
+\draw[\cc,dashed] (\x+3,\y)--(\x+21,\y);}
+\node[sea]at(-52,6){$-16$};
+\node[sun]at(52,-30){$-16$};
+\draw[sea,dotted](-45,6)--(-34,6);
+\draw[sun,dotted](36,-30)--(45,-30);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle d^2E_k^2\ \ge\ k\min\bigl\{\lceil q/b\rceil,d^2\bigr\}\qquad(k=1,2)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 単位行列の対角成分を一つ消すと、階数が一つ下がる。すべての成分を少しずつ変えたら、もっと小さな変化で同じことができるだろうか。
+
+距離をフロベニウスノルムで測る限り、どのように変化を分散しても一以上の距離が要る。ところが、階数を調べ終わった後で、各成分から十六の倍数を差し引いて距離を測ってよいとする。四分の一刻みの三次行列なら、四分の一のずれを二か所に残すだけで済む。
+
+この二か所で本当に最小なのか。階数を二つ下げるには、その二倍の数が必要か。行列の非零成分を矢印で結ぶと、最も効率よく階数を下げる配置が見えてくる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Junho Yeo, \orig{\textit{The First Two Rank Drops under a Norm Error and a Divisible Error}}（Hexagon 2612.05691v1）。pp.1–2 の定理A・B・Cと p.10 の定理10を軸に読む。原典は2026年12月22日付のプレプリント v1.1（\ccref{CC BY 4.0}）。\metaref{公開時の申告} では、本文は主に AI による生成で、人が確認して理解した数学的内容はないとされる。巻末で付属資料と照合する。
+\section*{前提と範囲}
+\bookref{1}{第1巻}・\bookref{2}{第2巻} で出会う二種類の誤差を、単位行列に固定して調べる。行列式と合同式から始める。第2章以降はスミス標準形、第5、6章では特異値と対称行列の固有値も使う。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{各対角点から一列進み、一行下がる。色の付いた四つの成分に $-1/4$ を置き、破線の円に入れた $-16$ を距離の計算から取り除く。}
+\chapterfree{二種類の誤差から二本の道へ}\label{map}
+\noindent 第1章だけで最初の問いに答えられる。次に第2、3章で等号が起こる配置を調べ、座標数が足りない場合と、補正後の行列が特異になる場合を分けて考える。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　三次行列}\\補正の前後で階数が変わる例を計算し、測る誤差の単位を決める};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　行ごとの行列式}\\変化しない行の分母を外し、階数が一つ下がる最初の値を決める};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　二段の核}\\法二の独立性から\\行の個数を数える};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　矢印の成分}\\等号のときに\\道だけが残る理由を知る};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　座標が足りないとき}\\二平方和の判定と、格子を細かくした極限を求める};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　特異な補正行列}\\核を一つ取り除き\\像の格子を調べる};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　残りの誤差}\\整数多項式と特異値から\\二つ目の下界を示す};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　有限の漸化式}\\小さい例で最小値を実現する行列を復元し、判定の限界を確かめる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第2章の六次行列で二本の道を作り、第7章の三次行列と比べよう。二本を置く余地が足りないとき、使う成分の大きさまで変わる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　十六を引く前と後}\label{zero}
+\Cl{原典 p.1 の冒頭例と式 (1)、pp.2–3 の式 (2) と先行結果の比較。添字は一から始める。}
+\section{単位行列からの距離}\label{distance}
+実 $n$ 次正方行列 $U$ のフロベニウスノルムを $\sqF U=\sum_{i,j}U_{ij}^2$ で定める。正規直交基底 $u_1,\ldots,u_n$ に対し
+\[\sqF U=\tr(U\trp U)=\sum_{i=1}^n\norm{Uu_i}_2^2\]
+である。$Z$ の核の次元が $k$ 以上なら、その中から最初の $k$ 本を選べる。$(Z-I)u_i=-u_i$ だから $\sqF{Z-I}\ge k$。対角の一を $k$ 個消せば等号である。
+\begin{example}[三本の行に同時に直交するベクトル]
+次の二つの行列の左下を見比べる。
+\[Z=\vct{1&-1/4&0\\0&1&-1/4\\-16&0&1},\qquad B=\vct{1&-1/4&0\\0&1&-1/4\\0&0&1}.\]
+列ベクトル $v=(1,4,16)\trp$ について、上から $1-4/4=0$、$4-16/4=0$、$-16+16=0$ で $Zv=0$。左上の二次小行列式は一だから $\rk Z=2$ である。$B$ では最後の値だけが $16$ になる。$\det B=1$、$\nF{B-I}=\sqrt2/4$ である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\a/\b in {0/1/1,4/2/4,8/3/16}{
+\node[blk,minimum width=20mm](n\a)at(\x,0){$v_{\a}=\b$};}
+\draw[go](n1)--node[above]{$\times4$}(n2);
+\draw[go](n2)--node[above]{$\times4$}(n3);
+\draw[->,>=Stealth,dashed,coral,thick](n3.south) to[out=-110,in=-70] node[below]{$v_3-16v_1=0$}(n1.south);
+\end{tikzpicture}
+\captionof{figure}{上の二式が成分の比を決める。三式目の $-16$ を取り除くと核が消える。}
+\end{panel}
+この配置は \pullbref{Pullagurla の定理4b}（pp.8–9、証明 p.21）で用いるブロックを転置したもの。階数、ノルム、各成分での整除性は転置で変わらない。
+\section{三種類の整数行列}\label{model}
+正整数 $b,q$ を決め、$d=2^b$、$M=2^q$、$N=dM$ と置く。$d^{-1}\Z$ に成分を持つ $Z$ と整数行列 $K$ を動かす。階数は実数体上で測る。$B=Z-MK$ を補正後の行列と呼ぶ。
+\begin{definition}[下げたい階数を先に指定する]
+$1\le k\le n$ として、絶対誤差の最小値とその二乗を格子単位で測った値を
+\[E_k(n;b,q)=\min_{\rk Z\le n-k}\nF{B-I_n},\qquad F_k=d^2E_k(n;b,q)^2\]
+と定める。最小化は上の条件を満たす組 $(Z,K)$ の全体で行う。
+\end{definition}
+次の表を第7章まで使う。$K$ はいくら大きくてもよい。
+\begin{center}\small\begin{tabular}{lll}\toprule 整数行列&役割&冒頭例での特徴\\\midrule $A=d(B-I_n)$&残ったずれ&二か所が $-1$\\$C=dI_n+A$&補正後を整数化&対角が $4$、上三角\\$dZ=C+NK$&階数を測る対象&左下が $-64$\\\bottomrule\end{tabular}\end{center}
+$m=\sqF A$ を費用と呼ぶ。$F_k$ は実現可能な $m$ の最小値である。零行列を選べば候補があるし、費用は非負整数なので最小値は必ず実現する。対角を $k$ 個消すと $F_k\le kd^2$ も分かる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$Z$\\階数を測る};\node[alt,text width=31mm](b)at(4.6,0){$B=Z-MK$\\倍数を差し引く};\node[blk,text width=31mm](c)at(9.2,0){$A=d(B-I)$\\二乗和を取る};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$K$ による補正を戻すと、整数行列 $C$ に $N$ の倍数を足すことになる。}
+\end{panel}
+\section{固定した一つの行列化}\label{relative}
+共有する添字が両側で等しいときだけ一となる二階テンソルは、行列では単位行列である。例えば二つの共有添字 $i,j$ をまとめれば、成分 $\ind_{i=i'}\ind_{j=j'}$ は行 $(i,j)$ と列 $(i',j')$ の一致を表す。これが算術テンソル幾何の二誤差モデルをここで扱う理由である。
+
+$\nF{I_n}=\sqrt n$ なので、相対誤差を $\eps$ まで許した最小の補正前階数を $R(\eps)$ とすれば、
+\[R(\eps)\le n-k\quad\Longleftrightarrow\quad E_k\le\sqrt n\,\eps.\]
+一般の共有添字の積から一つの切断を固定する帰着は \pullref{Pullagurla の系3}（p.2）を参照。異なる切断で同時に最小値を実現できるかどうかは、この帰着の外にある。
+\paragraph{行列全体を一度に評価すると}
+$\eps<1/\sqrt n$ なら $B$ は正則である。\Gref{算術テンソル幾何の定理2.1}（p.6）の証明に現れる行列式の評価をこの場合に書くと、$R=R(\eps)$ を実現する組に対し
+\[2^{q(n-R)-bR}\le\abs{\det B}\le(1+\eps)^n.\]
+左は第1章の補題を $dB$ と法 $N$ に適用して $d^n$ で割る。右は特異値の相乗平均を二乗平均で押さえ、$\nF B\le\sqrt n(1+\eps)$ とすればよい。従って
+\[R\ge\frac{n(q-\log_2(1+\eps))}{b+q}.\]
+冒頭例で $m=1$ だけ許すと $\eps=1/\sqrt{48}$。この式で得られる整数の下界は二である。$m=2$ の例を知っていても、$m=1$ で既に階数二になる可能性はまだ残る。次章では、どの行をどれだけ動かしたかを使ってそれを排除する。
+\exercises
+\begin{exercise}
+冒頭例の $K$ と $Bv$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$MK=Z-B$ の左下だけが $-16$ なので $K=-e_3e_1\trp$。$Bv=(0,0,16)\trp$ である。ここで $e_i$ は第 $i$ 座標ベクトル。
+\end{proof}
+\begin{exercise}
+費用零なら、どの $K$ でも $Z$ は正則であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$B=I$ なので $Z=I+MK$ は整数行列。$M$ は偶数だから $\det Z\equiv1\pmod2$ である。
+\end{proof}
+\begin{exercise}
+$k=n$ のとき $E_n$ を決めよ。
+\end{exercise}
+\begin{proof}[解答]
+$Z=0$ が強制される。対角では $-MK_{ii}$ と一の距離は一以上、非対角では零を選べる。$K=0$ が最小を与え、$E_n=\sqrt n$。
+\end{proof}
+\chapter{変えなかった行の分母を外す}\label{c1}
+\Cl{原典 pp.3–4 の補題1・2、式 (3)–(5)、定理B・Aの証明。原典 §2 だけで使う行ごとに割った行列を、本巻では $D$ と書く。}
+\section{行を何本取り替えるか}\label{divide}
+\begin{lemma}[行列式の整除性]
+整数正方行列 $D,L$ の大きさが $n$、正整数 $P$ について $\rk(D+PL)\le n-k$ とする。このとき $P^k\mid\det D$ である。
+\end{lemma}
+\begin{proof}
+$D=(D+PL)-PL$ と書き、行ごとに一方の行を選んで行列式を展開する。$-PL$ から選んだ行が $s$ 本なら、その項の行空間の次元は高々 $(n-k)+s$。$s<k$ なら項は零であり、$s\ge k$ なら選んだ行から $P$ が少なくとも $k$ 個出る。
+\end{proof}
+$m_i=\sum_j A_{ij}^2$ と置く。ここから $m=\sum_i m_i<d^2$ を仮定する。$C=dI+A$ は正則である。実際、単位ベクトル $u$ に対し $Cu=0$ なら $d^2=\norm{Au}_2^2\le m$ となる。
+
+$m_i=0$ の行では $C_i=de_i\trp$ である。$C$ と $dZ=C+NK$ のこの行をともに $d$ で割る。得られた二行列は $D$ と $D+ML$ の形であり、$L_i$ は割った行で $K_i$、そのほかの行で $dK_i$ である。前者は正則、後者の階数は $\rk Z$ のままだから
+\[0\ne\det D,\qquad 2^{qk}\mid\det D .\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$dI+A$\\法 $dM$};\node[alt,text width=31mm](b)at(4.6,0){費用零の行だけ\\$d$ で割る};\node[blk,text width=31mm](c)at(9.2,0){$D$\\法 $M$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{法を一段下げると、誤差を使わなかった行を長さ一にできる。}
+\end{panel}
+\section{一だけ増えた対角成分}\label{rowbound}
+行列式を上から評価するために $D$ の各行の長さを見る。$m_i>0$ なら
+\[\norm{D_i}_2^2=d^2+2dA_{ii}+m_i.\]
+費用が一で、対角が $d+1$ になった行だけ扱いにくい。このときほかの成分はすべて零である。そこでその行を $d+1$ で割り、ほかの行はそのままにした行列を $X$ とする。$d+1$ は奇数だから、非零な行列式が $2^{qk}$ で割れるという性質は保たれる。ここではもう $Z$ との合同を保つ必要はない。
+\begin{center}\small\begin{tabular}{cll}\toprule $m_i$&$X_i$ の代表例&$\norm{X_i}_2^2$\\\midrule $0$&$e_i\trp$&$1$\\$1$&$de_i\trp\pm e_j\trp\ (j\ne i)$&$d^2+1$\\$1$&$(d-1)e_i\trp$ または $e_i\trp$&$(d-1)^2$ または $1$\\\bottomrule\end{tabular}\end{center}
+\begin{lemma}[各行の長さ]
+すべての $i$ で $\norm{X_i}_2^2\le d^{2m_i}+m_i$。
+\end{lemma}
+\begin{proof}
+表で残った $s=m_i\ge2$ の場合は $A_{ii}\le A_{ii}^2\le s$ を使う。$d^2+2ds\le d^{2s}$ は、$s=2$ で $d^2+4d\le4d^2\le d^4$。$s$ を一増すと左辺は $2d$ 増え、右辺の増加分はそれ以上である。
+\end{proof}
+\section{個数に依存しない上界}\label{total}
+\begin{theorem}[原典の定理B]
+$t=\ceil{q/b}$ と置く。すべての $k$ について
+\[F_k\ \ge\ \min\bigl\{d^2,\ceil{kq/b}\bigr\}.\]
+特に $F_1\ge\min\{d^2,t\}$ である。
+\end{theorem}
+\begin{proof}
+$m<d^2$ の場合を示せばよい。$s=0$ も含めて $d^{2s}+s\le d^{2s}\exp(s/d^2)$ だから、行列式の絶対値は行の長さの積以下というアダマールの不等式により
+\[2^{qk}\le\abs{\det X}\le\prod_i\norm{X_i}_2\le d^m\exp\!\left(\frac m{2d^2}\right)<2^{bm+1}.\]
+最後に $\sqrt{\mathrm e}<2$ を用いた。二つの整数 $qk,bm$ の間には $qk<bm+1$ という関係がある。よって $qk\le bm$ である。
+\end{proof}
+\begin{example}[序章の一段手前]
+$d=4$、$M=16$ で一か所だけ動かすと、割った後の行の長さは高々 $\sqrt{17}$、ほかはすべて一である。非零の行列式が十六の倍数になる余地はない。二か所動かした序章の例では $D$ の対角は $4,4,1$ となり、行列式はちょうど十六である。
+\end{example}
+\section{閉じる矢印だけを消す}\label{path}
+\begin{theorem}[原典の定理A]
+$n\ge t+1$ なら $E_1=\min\{1,\sqrt t/d\}$ である。$t\ge d^2$ のときはどの次元でも $E_1=1$ である。
+\end{theorem}
+\begin{proof}
+下界は既に示した。対角を一つ消せば費用 $d^2$ が得られる。次に $t+1$ 個の座標がある場合、
+\[Z=I_n-\frac1d\sum_{i=1}^t e_i e_{i+1}\trp-d^t e_{t+1}e_1\trp\]
+とする。最初の $t$ 行は $v_{i+1}=dv_i$ を、次の行は $v_{t+1}=d^t v_1$ を課す。残りは零座標を課すだけだから核は一次元である。$bt\ge q$ より $M\mid d^t$ であり、最後の項を消す補正が許される。$A$ には $-1$ が $t$ 個残る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \j/\w in {0/1,1/d,2/d^2,3/d^3}{
+\node[circle,draw=tealbook,fill=mist,minimum size=10mm](v\j)at(3.1*\j,0){$\w$};}
+\foreach \i/\j in {0/1,1/2,2/3}{\draw[go](v\i)--node[above]{$-1/d$}(v\j);}
+\draw[->,>=Stealth,thick,coral,dashed](v3.south)to[out=-100,in=-80]node[below]{$-d^3$}(v0.south);
+\end{tikzpicture}
+\captionof{figure}{$t=3$ の場合。円内は核ベクトルの成分、矢印の上は $Z$ の成分である。}
+\end{panel}
+\paragraph{途中の符号を変える}
+$A_{i,i+1}=\sigma_i\in\{1,-1\}$ としても $v_1=1$、$v_{i+1}=-d\sigma_i v_i$ と決めればよい。最後の成分は $\pm d^t$。$K_{t+1,1}=-v_{t+1}/M$ は整数となる。$1\le b\le4$、$1\le q\le7b$ の全符号列を調べると計 $2{,}540$ 例あり、いずれもこの補正で核がちょうど一次元になった。
+\exercises
+\begin{exercise}
+$m_i=1$ で $D_{ii}=d-1$ の行も割ってよいか。
+\end{exercise}
+\begin{proof}[解答]
+よい。$d-1$ は奇数で、ほかの成分は零である。既に長さの上界を満たすので割らずに済ませた。
+\end{proof}
+\begin{exercise}
+$b=3,q=7$ で最初の道が必要とする座標数、閉じる成分、消すための $K$ の成分を求めよ。道の成分は負とする。
+\end{exercise}
+\begin{proof}[解答]
+$d=8,t=3$ で四座標。閉じる成分は $-512$、$M=128$ なので $K_{4,1}=-4$ とする。費用は三である。
+\end{proof}
+\begin{exercise}
+$n\ge t+1$ なら $nq/(b+q)\le n-1$ を示し、序章の評価と比べよ。
+\end{exercise}
+\begin{proof}[解答]
+$q\le bt\le b(n-1)$ を移項する。序章の下界の右辺は $\eps\ge0$ でこの値以下であり、$R=n$ を結論できない。
+\end{proof}
+\begin{exercise}
+$b=2$ で $E_1=1$ がすべての次元で成立する最小の $q$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$\ceil{q/2}\ge16$ の最小値は $q=31$。それより小さい $q$ では $n=t+1$ にすれば費用 $t<16$ を実現する。
+\end{proof}
+\chapter{核を二段に分けて数える}\label{c2}
+\Cl{原典 pp.4–5 の命題3と補題4。補題4を先に読み、法 $N$ の解を法二まで戻して見る。}
+\section{三か所か四か所か}\label{gap}
+$n=6,b=2,q=3,k=2$ としよう。$d=4,M=8,N=32$ である。第1章の下界は $\ceil{2\cdot3/2}=3$。一方、一つずつ下げる長さ二の道を二本置けば費用は $2\ceil{3/2}=4$。切り上げの順序が差を生む。
+
+三か所で済むとすれば、二本の核ベクトルが同じ行の誤差を利用することになる。どこまで共用できるかを調べるため、許された補正で最大いくつ階数を落とせるかを $C$ だけから読んでみよう。
+\section{整数で行と列を取り替える}\label{smith}
+整数行列のスミス標準形を
+\[UCV=\diag(s_1,\ldots,s_n),\qquad s_i\ge0,\quad s_i\mid s_{i+1}\]
+とする。零は末尾に置く。$U,V$ は行列式が $\pm1$ の整数行列であり、逆も整数行列である。このような行列を単模行列という。対角の数をスミス因子と呼ぶ。ユークリッドの互除法で行と列を基本変形して得られる。
+\paragraph{使う性質}
+各次数 $j$ の小行列式の最大公約数は $s_1\cdots s_j$ に等しい。行・列変換後の小行列式が元のものの整数一次結合で書け、逆変換でも同じなので、最大公約数は不変である。対角形では先頭の積がすべての候補を割り、かつその積自身が現れる。
+\begin{definition}[持ち上げられる核の方向]
+$h(C)=\#\{i:N\mid s_i\}$ と置く。零因子も数える。また
+\[V(C)=\{x\bmod2:x\in\Z^n,\ Cx\equiv0\pmod N\}\subset\F_2^n\]
+と置く。法二の核のうち、法 $N$ の解まで持ち上がる方向だけが残る。
+\end{definition}
+\begin{lemma}[補正で落とせる階数]
+$\dim_{\F_2}V(C)=h(C)$、$\min_K\rk(C+NK)=n-h(C)$。さらに $h(C_1\oplus C_2)=h(C_1)+h(C_2)$。
+\end{lemma}
+\begin{proof}
+単模変換は両方の法で可逆なので、対角形を見ればよい。$N=2^{b+q}$ が $s_i$ を割らないとき、$s_ix_i\equiv0\pmod N$ を満たす $x_i$ は偶数である。割るときは自由である。従って次元は $h(C)$。直和の場合、合同式が二組に分かれるので加法性も出る。
+
+$C+NK$ の核の次元が $a$ なら、そのスミス標準形を与える右変換の末尾 $a$ 列を取る。法二で独立であり、$V(C)$ に入るので $a\le h(C)$。逆に $C$ の対角形で $N$ が割る因子をすべて零にする。この変更は $NK'$ の加算であり、変換を戻せば $K=U^{-1}K'V^{-1}$ が整数なので実現できる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \y/\s/\a/\b/\cc in {1.6/1/32/0/slate,.8/4/8/0/slate,0/64/1/1/tealbook}{
+\node[\cc] at(0,\y){$\s$};
+\draw[go](1,\y)--(2.4,\y);
+\node[\cc]at(4,\y){$\a\Z$};
+\draw[go](5.5,\y)--(7,\y);
+\ifnum\b=1 \node[tealbook]at(8.3,\y){$\F_2$};\else\node[slate]at(8.3,\y){$\{0\}$};\fi}
+\node at(0,2.5){因子};
+\node at(4,2.5){法 $32$ の解の代表全体};
+\node at(8.3,2.5){法二の像};
+\end{tikzpicture}
+\captionof{figure}{因子 $4$ は偶数だが、$4x\equiv0\pmod{32}$ を満たす奇数はない。}
+\end{panel}
+\begin{example}[一つの道]
+$C_0=\vct{4&-1&0\\0&4&-1\\0&0&4}$ の一次と二次の小行列式には絶対値一があり、全体の行列式は $64$。因子は $1,1,64$ である。$h(C_0)=1$、$h(C_0\oplus C_0)=2$ となる。別のブロックまで混ぜる補正を許しても、この上限は動かない。
+\end{example}
+\section{一行一個のときに次の行を見る}\label{levels}
+\begin{prop}[原典の命題3]
+常に $F_k\ge k$。$q>b$ なら $F_k\ge2k$。従って $t\le2$ かつ $n\ge k(t+1)$ なら $F_k=kt$ である。
+\end{prop}
+\begin{proof}
+実現可能な $C$ で $V(C)$ から独立な $k$ 本を選び、法 $N$ の解に持ち上げ、列に並べたものを $X$ とする。行を $x_i$ とし、法二で独立な $k$ 行を選ぶ。各行に
+\[\sum_j A_{ij}x_j\equiv-dx_i\pmod N\]
+が成り立つ。$m_i=0$ なら $M\mid x_i$ が各成分で成立する。選ばれた行には奇数成分があるから、いずれも費用一以上である。
+
+$q>b$ とする。選んだ行 $i$ が費用一なら、ある $j$ について $x_j\equiv\pm d x_i\pmod N$。$x_j$ は偶数成分だけを持ち、選んだ行の外にある。一方、奇数成分を $d$ 倍した数は $M$ の倍数にならないから $m_j\ge1$ である。二つの行が同じ $j$ を使うと、$d$ を消して法 $M$ で符号を除き一致する。法二で独立なことに反する。
+
+よって、選んだ各行は単独で費用二以上を使うか、費用一とその行専用の追加行で費用二以上を使う。上界には第1章の道を $k$ 本置けばよい。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \y/\a/\b/\c in {0/{(1,0)}/{(4,0)}/{(16,0)},-1.15/{(0,1)}/{(0,4)}/{(0,16)}}{
+\node[blk](a)at(0,\y){$\a$};
+\node[alt](b)at(4.1,\y){$\b$};
+\node[blk](c)at(8.2,\y){$\c$};
+\draw[go](a)--node[above]{$\times4$}(b);
+\draw[go](b)--node[above]{$\times4$}(c);}
+\node at(0,.98){法二で独立};\node at(4.1,.98){八で割れない};\node at(8.2,.98){八で割れる};
+\end{tikzpicture}
+\captionof{figure}{二列を持つ $X$ の六行。最後の二行に対応する $A$ の行だけが費用零で済む。}
+\end{panel}
+\section{六次の例を全部数える}\label{six}
+冒頭の設定で $F_2=4$、$E_2=1/2$ が決まった。別に、$m=3$ の場合は $36$ か所から三つを選び符号を付ける。$2^3\binom{36}3=57{,}120$ 通りである。本巻で各 $4I_6+A$ を直接スミス標準形にすると次のようになった。
+\begin{center}\small\begin{tabular}{crrr}\toprule $m$&$h=0$&$h=1$&$h\ge2$\\\midrule $3$&$36{,}000$&$21{,}120$&$0$\\\bottomrule\end{tabular}\end{center}
+費用四なら $\pm2$ が一つの場合もある。総数は $72+16\binom{36}4=942{,}552$。このうち $h\ge2$ となったのは $5{,}760$ 通りだけであった。次章ではこの個数を配置から導く。
+\clearpage
+\exercises
+\begin{exercise}
+$N=32$、因子 $2,16,0$ の行列では、法二の核の次元と $h$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+三因子とも偶数なので法二の核は三次元。しかし $32$ の倍数は零だけだから $h=1$。
+\end{proof}
+\begin{exercise}
+$N=32$、$\det C=32$ なら常に $h(C)=1$ か。
+\end{exercise}
+\begin{proof}[解答]
+$\diag(4,8)$ は行列式が $32$ で $h=0$。行列式の整除性が複数の因子に分散することがある。
+\end{proof}
+\begin{exercise}
+$q=b$ で二段目を数えられない理由を、$x_i=(1)$ で説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+$x_j=(d)$ は $M=d$ で割れる。$dx_j=d^2=N$ なので $m_j=0$ でも合同式が成立する。
+\end{proof}
+\begin{exercise}
+$k=3,b=1,q=2,n=9$ の費用を決めよ。
+\end{exercise}
+\begin{proof}[解答]
+$t=2$ かつ $n=3(t+1)$ なので $F_3=6$。$d^2=4$ を超えても本章の評価が使える。
+\end{proof}
+\chapter{等号を与える矢印の配置}\label{c3}
+\Cl{原典 pp.5–7 の補題5、定理Cの証明と系6。正則性を仮定する場所と、費用が $d^2$ になる端点に注意する。}
+\section{費用を成分に分ける}\label{graph}
+$A_{ij}\ne0$ ごとに $i$ から $j$ へ $\abs{A_{ij}}$ 本の矢印を引き、各矢印にその成分の符号を付ける。同じ両端を持つ矢印を区別し、自己ループも残す。向きを忘れて連結成分に分け、行と列に同じ置換を施すと $A$ も $C$ もブロック対角になる。
+
+一つの成分に対応するブロックを $A',C'$ とし、頂点数 $v$、矢印数 $e$、費用 $m'=\sqF{A'}$、$h=h(C')$ と略記する。孤立点の $C'$ は $(d)$ なので $h=0$。一本以上の矢印があれば
+\[v-1\le e=\sum_{i,j}\abs{A'_{ij}}\le m'.\]
+左は全域木に必要な辺数、右は整数の絶対値がその二乗以下であることによる。以下、$C'$ は正則とする。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \u/\name in {0/道,4/向きが合わない木,8/閉路}{
+\foreach \x/\y/\j in {-1/0/1,0/1/2,1/0/3}{\node[circle,draw=tealbook,fill=mist,minimum size=6mm](n\u\j)at(\u+\x,\y){$\j$};}
+\node at(\u,-.84){\name};\draw[go](n\u1)--(n\u2);}
+\draw[go](n02)--(n03);
+\draw[go](n43)--(n42);
+\draw[go](n82)--(n83);
+\draw[->,>=Stealth,coral,thick](n83)--(n81);
+\end{tikzpicture}
+\captionof{figure}{中央では二本が同じ列を使うので、二次小行列式の一項で同時には選べない。}
+\end{panel}
+\section{閉路があれば真に高くつく}\label{cycle}
+$e\ge v$ のとき $\det C'$ の展開を考える。対角では $d$ とループを分け、同じ成分の矢印も一本ずつに分ける。各項で選んだ矢印は、頂点を共有しない有向閉路の集まりになる。残りの頂点は $d$ を一つずつ出す。
+\paragraph{項数をどう抑えるか}
+選んだ辺の集合は向きを忘れると各頂点で偶数次数になる。全域木を一つ固定する。その外にある $e-v+1$ 本の選び方だけで、この偶数次数の集合は一意に決まる。同じ外側の選び方を持つ二集合の対称差が空でなければ、木の中に辺のある森が残り、葉で次数が一になるからである。ループは次数二と数え、全域木の外にある。
+
+従って項数は高々 $2^{e-v+1}$。空集合の項は $d^v$、ほかは少なくとも一つ $d$ を使わないので、$s=e-v\ge0$ とすると
+\[0<\abs{\det C'}\le d^v+(2^{s+1}-1)d^{v-1}<2d^e .\]
+実際、$d^v$ で割ると右から二番目は $1+(2^{s+1}-1)/d\le2^s+1/2<2d^s$。$N^h\mid\det C'$ であるから、再び指数が整数であることから $(b+q)h\le be$。$q>b(t-1)$ なので $h>0$ なら $e>th$。$h=0$ でも $m'>0$、従って常に $m'>th$ である。
+\section{木を二部グラフに開く}\label{tree}
+$e=v-1$ のとき、向きを忘れれば木である。すべての非零成分は $\pm1$、$m'=v-1$。$C'$ の行と列を別々の頂点にし、非零成分の位置だけを辺で結ぶ。対角の $v$ 辺を縮めると元の木になり、二部グラフ自身も連結で $2v$ 頂点、$2v-1$ 辺の木である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \j in {1,2,3,4}{
+\node[blk](r\j)at(2.6*\j,1.8){行 $\j$};\node[blk](s\j)at(2.6*\j,0){列 $\j$};
+\draw[slate,dashed](r\j)--node[right]{$d$}(s\j);}
+\foreach \i/\j in {1/2,2/3,3/4}{\draw[tealbook,very thick](r\i)--node[above,sloped]{$\pm1$}(s\j);}
+\end{tikzpicture}
+\captionof{figure}{第四行と第一列を外すと、三本の実線だけで残る頂点をすべて組にできる。}
+\end{panel}
+\paragraph{小行列式に残る一項}
+正方部分行列の行列式の非零項は、その行と列を過不足なく結ぶ完全マッチングである。二つあれば、違う辺を交互にたどって閉路ができる。従って非零項は高々一つ。非零小行列式は $\pm d^j$ の形になり、全体では対角だけが残り $\det C'=d^v$ である。
+
+各次数での小行列式の最大公約数も $d$ のべきである。その隣接する二つの比を取れば、各スミス因子も $d$ のべきになる。$N$ で割れる最小の $d$ のべきは $d^{t+1}$。よって $h\ge1$ のとき
+\[v\ge h(t+1),\qquad m'=v-1\ge ht+h-1.\]
+\paragraph{等号なら何が残るか}
+$m'=ht$ には $h=1,v=t+1$ が必要である。最大因子だけで行列式を使い切るので $v-1$ 次の小行列式の最大公約数は一。それぞれの絶対値が零か $d$ のべきであったことから、絶対値一のものが存在する。
+
+そのマッチングでは対角辺は使えない。従って $v-1$ 本の矢印を全部選び、始点に重複がなく終点にも重複がない。各頂点の入次数と出次数がともに一以下の、連結で閉路のない木である。端から順にただ一本の有向の道が続く。
+\clearpage
+\section{正則な場合の等号と端点}\label{rigid}
+\begin{theorem}[原典の定理Cの正則な場合]
+$\rk Z\le n-k$、$B$ 正則なら $m\ge kt$。この条件で費用 $kt$ を実現できる $A$ は、それぞれ長さ $t$ の、頂点を共有しない $k$ 本の符号付き有向道だけを持つ行列に限り、どの符号も実現できる。
+\end{theorem}
+\begin{proof}
+$C=dB$ も正則だから、成分ごとに得た下界を足して $m\ge t h(C)\ge kt$。等号なら矢印を持つ各成分が $h=1$ の道であり、道はちょうど $k$ 本となる。逆に第1章の符号付きの構成を各道に置き、孤立点に対応する $Z$ のブロックを単位行列で補う。
+\end{proof}
+\begin{example}[二本の道を数える]
+六頂点を一列に並べ、先頭三つと後半三つをそれぞれ順に結ぶ。二本の交換だけが重複し、四本の矢印の符号を選べる。従って $6!\cdot 2^4/2!=5{,}760$。ここでは $m=4<16$ なので正則性は自動的に成り立つ。
+\end{example}
+\paragraph{特異な場合に絶対誤差がちょうど一なら}
+$C$ が特異なら $m\ge d^2$。等号なら $Cu=0$ となる単位ベクトル $u$ について $\norm{Au}_2^2=d^2$ だけで二乗和を使い切り、$A$ は $u^\perp$ で零である。従って
+\[A=-duu\trp,\qquad C^2=dC,\qquad \rk C=n-1.\]
+$C$ の実像に属する整数ベクトル $y$ は $dy=Cy\in C\Z^n$ を満たす。スミス標準形の座標では実像内の整数点は最初の $n-1$ 座標全体だから、各非零因子は $d$ を割る。$N>d$ より $h(C)=1$。この端点では二つ以上下げられない。
+\section{等号条件を比較する}\label{profile}
+以上で $F_k\ge\min\{d^2,kt\}$ を得た。次の表で「等号」は左欄の下界に対して言う。
+\begin{center}\small\begin{tabular}{ll}\toprule 下界&等号の必要十分条件\\\midrule $k=1$、$\min\{d^2,t\}$&$t\ge d^2$ または $n\ge t+1$\\$k\ge2$、$\min\{d^2,kt\}$&$kt\le d^2$ かつ $n\ge k(t+1)$\\$k\ge2$、第1章の下界&上の二条件に加えて $\ceil{kq/b}=kt$\\\bottomrule\end{tabular}\end{center}
+最後の行は $\ceil{kq/b}\le kt$ による。$k=2$ では第5、6章でもっと強い下界を示す。
+\begin{corollary}[原典の系6]
+$0\le\eps<1/\sqrt n$ とし $j=\floor{d^2 n\eps^2/t}$ と置く。$j(t+1)\le n$ なら $R(\eps)=n-j$。
+\end{corollary}
+\begin{proof}
+費用は $d^2n\eps^2<d^2$ 以下だから $C$ は正則である。階数を一つ落とすごとに少なくとも費用 $t$ が必要で、合計では $j$ 個まで。仮定によりちょうど $j$ 本の道が入る。$j=0$ では $Z=I$ を使う。
+\end{proof}
+\exercises
+\begin{exercise}
+自己ループ一つを持つ一頂点成分で、閉路の場合の項数を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$v=e=1$ なので高々二項。行列式は $d+1$ または $d-1$ で、$d$ とループからの項がある。
+\end{proof}
+\begin{exercise}
+三頂点で $A_{12}=A_{32}=1$ のみが非零なら、$C$ の因子を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+一次の最大公約数は一。二次の項は少なくとも一つ対角を使い、絶対値 $d$ の小行列式もある。行列式は $d^3$ で、因子は $1,d,d^2$。
+\end{proof}
+\begin{exercise}
+$n=10,b=2,q=3$、$\eps=1/\sqrt{40}$ で $R$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+費用の上限は $16\cdot10/40=4$。$t=2$ なので $j=2$。六座標があれば足り、$R=8$。
+\end{proof}
+\begin{exercise}
+$b=1,q=3$ で、階数を二つ落とすとき第3章の下界が厳密な不等号になることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$d^2=4$、$2t=6$。等号の必要条件 $2t\le d^2$ を満たさないため $F_2>4$。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{道を置く場所が足りないとき}\label{c4}
+\Cl{原典 pp.7–10 の命題7、式 (6)–(11)、定理8・9。本章は $k=1$ とし、前章の等号条件から外れる小さい次元を調べる。}
+\section{連結なブロックだけを調べる}\label{finite}
+$b=2$ を固定し、$C=4I_n+A$ に対して $h(C)\ge1$ となる最小の二乗和を調べた。表の個数は最小値を与える整数行列 $A$ の個数であり、補正の数は数えない。
+\begin{center}\small\begin{tabular}{rrrrrr}\toprule $q$&$t$&$n$&$F_1$&最小の配置数&調べた配置数\\\midrule $3$&$2$&$2$&$10$&$8$&$569$\\$3$&$2$&$3$&$2$&$24$&$163$\\$4$&$2$&$2$&$16$&$4$&$1{,}281$\\$4$&$2$&$3$&$2$&$24$&$163$\\$5$&$3$&$3$&$10$&$96$&$129{,}303$\\\bottomrule\end{tabular}\end{center}
+表は二乗和の小さい順に、最初に候補が見つかった値までの全行列をスミス標準形で判定したもの。以下では探索の範囲をどう小さくできるかを考える。
+\paragraph{倍数の間隔}
+$n\le t$ を仮定する。すると
+\[r=q-b(n-1)\ge1,\qquad N=2^r d^n.\]
+$m<d^2$ では $dI+xA$ は $0\le x\le1$ を通じて正則である。従って $\det C>0$ であり、各主ブロックでも同じである。$h(C)\ge1$ なら少なくとも一つの連結成分で $h\ge1$。そのブロックだけ使い、残りを $dI$ に取り替えてもよい。一次の成分では $0<C_{ii}<2d\le N$ のため足りない。
+\begin{prop}[原典の命題7]
+$2\le s\le n$、$r_s=q-b(s-1)$ とする。連結な $s$ 次整数行列 $X$ で $m_X=\sqF{X-dI_s}<d^2$ を満たすもののうち
+\[\det X=jN,\quad j\in\Z_{>0},\quad\text{少なくとも一つの余因子が }2^{1+\nuu(j)}\text{ で割れない}\]
+を満たすものを取る。ここで $\nuu$ は二の指数である。$F_1$ はこれらの $m_X$ と $d^2$ の最小値である。
+\end{prop}
+\begin{proof}
+$X$ の最大スミス因子は $\det X$ を余因子の最大公約数で割ったもの。この商が $N$ の倍数である条件が上の余因子条件である。逆にそのような $X$ は第2章の補正を使い、残る座標を $dI$ で補えばよい。費用 $d^2$ は対角一個の削除で実現する。
+\end{proof}
+\section{行列式で中心を動かす}\label{strip}
+$\beta=(j2^{r_s})^{1/s}$ とすれば $\det X=(\beta d)^s$ なので、特異値の二乗の相加相乗平均から $\sqF X\ge s\beta^2d^2$。二つの距離を展開して跡の項を消すと
+\begin{align*}
+ \beta m_X-\sqF{X-\beta d I_s}
+ &=(\beta-1)(\sqF X-s\beta d^2)\\
+ &\ge \beta s d^2(\beta-1)^2 .
+\end{align*}
+よって $j2^{r_s}<(1+1/\sqrt s)^s$ が必要であり、探索は中心 $\beta dI_s$、半径の二乗 $\beta d^2(1-s(\beta-1)^2)$ の開球と元の球との共通部分に限れる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[mist](0,0)circle(1.95);
+\begin{scope}\clip(0,0)circle(1.95);\fill[coral!32](1.43,0)circle(1.48);\end{scope}
+\draw[tealbook,thick](0,0)circle(1.95);
+\draw[coral,thick](1.43,0)circle(1.48);
+\draw[ax](-2.6,0)--(3.8,0);
+\fill[tealbook](0,0)circle(1.6pt);\fill[coral](1.43,0)circle(1.6pt);
+\node[below left]at(0,0){$dI_s$};\node[below]at(1.43,0){$\beta dI_s$};
+\node[align=left]at(6.35,.52){外側の条件\\$\nF{X-dI_s}<d$};
+\node[coral,align=left]at(6.35,-.84){行列式の条件で\\中心を右へ移す};
+\end{tikzpicture}
+\captionof{figure}{二つの開球の断面の模式図。重なった部分の整数点にも余因子条件が要る。}
+\end{panel}
+\paragraph{全体に適用する}
+$\alpha=2^{r/n}$ と置く。全行列 $C$ で同様に行えば
+\[\begin{cases}E_1=1&\sqrt n(\alpha-1)\ge1,\\ E_1>\sqrt n(\alpha-1)&\sqrt n(\alpha-1)<1.\end{cases}\]
+後者の等号には $j=1$、$C=\alpha dI$ が必要。しかし $1<\alpha<2$ はモニック整数多項式 $x^n-2^r$ の根であり、有理数なら整数でなければならない。
+\paragraph{整数性をもう一度使う}
+連結なら非対角に費用 $s-1$ 以上を使う。整数の値は二乗以下だから $\tr(X-dI_s)\le m_X-s+1$。$\sqF X$ を展開すると
+\[(2d+1)m_X\ge 2d(s-1)+sd^2(2^{2r_s/s}-1).\]
+右辺は実数 $1\le s\le n$ 上で減少する。実際 $u=(q+b)/s>b\ge1$ と置くと導関数は $2d+d^2\{2^{2(u-b)}(1-2u\log2)-1\}<0$。従って $s=n$ を代入し $2d+1$ で割って切り上げ、$d^2$ と小さい方を取れば別の下界になる。
+\section{二次の場合を二平方和へ移す}\label{squares}
+$n=2$ なら $q\ge b+2$ で $E_1=1$。残るのは $q=b+1$ であり、$j=1$ しか許されない。$m<d^2$ で調べる条件は $\det C=2d^2$ と少なくとも一つの成分が奇数であること。そこで
+\[C=\frac12\vct{T+x&y+h\\y-h&T-x}\]
+と書く。$T$ は跡、$h$ は右上と左下の差で、転置により $h\ge0$ にしてよい。この節の $h$ は第2章の個数と区別する。行列式から $x^2+y^2$ を求めて費用に代入すると
+\[x^2+y^2=T^2+h^2-8d^2,\qquad m=(T-d)^2+h^2-3d^2 .\]
+\paragraph{奇数成分を残す条件}
+平方数は法四で零か一だから、二平方和表示の順を選べば $x\equiv T,y\equiv h\pmod2$ となり、$C$ は整数行列になる。$T,h$ のどちらかが奇数なら、対応する二成分の和または差が奇数である。両方偶数なら $x,y$ も偶数である。
+\begin{center}\small\begin{tabular}{ll}\toprule $T^2+h^2\bmod8$&両方偶数のときの判定\\\midrule $4$&各対は法四で零と二。$x$ と $T$ を異なる剰余に選べる\\$0$&両方零か両方二。法十六で比較すれば二対の型は同じ\\\bottomrule\end{tabular}\end{center}
+後者で型が一致するのは $8d^2$ が十六の倍数だからである。このとき全成分が偶数となる。結局、二平方和が存在する下で、必要十分な条件は $8\nmid T^2+h^2$ である。
+\begin{example}[最初の二次行列]
+$d=4$ で $C=\vct{5&1\\-2&6}$ とすれば、$T=11,h=3,x=y=-1$。$130-128=2$ で上の条件を満たし、費用は $49+9-48=10$ である。$d=8$ なら $C=\vct{11&2\\2&12}$ が費用 $33$ を与える。
+\end{example}
+\section{跡の候補を定数個にする}\label{window}
+\begin{theorem}[原典の定理8]
+$n=2,q=b+1$ のとき $E_1<1$ は $b\ge2$ と同値である。$F_1$ は $d^2$ と、前節の二平方和条件・奇数条件を通る次の範囲での $(T-d)^2+h^2-3d^2$ の最小値である。
+\[\abs{T-2\sqrt2\,d}<4,\qquad 0\le h<\sqrt{20d}.\]
+\end{theorem}
+\begin{proof}
+$\gamma=2(\sqrt2-1)^2$ と置く。最初に $F_1<\gamma d^2+7d$ を示す。$d=2$ なら削除で足りる。このとき $m<4$ で $\det C=8$ とすれば、$16\le\sqF C=8+4\tr A+m$ より対角の増分がともに一。非対角に高々一か所しか使えず $\det C=9$ となるから、削除が最適である。$d=4,8$ では前節の例を使う。
+
+$d\ge16$ とし、$T=\ceil{2\sqrt2\,d}$、$e=T\bmod2$、$\Delta=\floor{T^2/4}-2d^2$ と置く。$z=\Delta-u(u+e)$ の絶対値を最小にする非負整数 $u$ を取り、
+\[C=\vct{\floor{T/2}-u&1\\z&\ceil{T/2}+u}\]
+とすれば行列式は $2d^2$ である。$a(a+e)\le\Delta$ を満たす最大の整数 $a\ge0$ の次までの差は $2a+1+e$。近い方を選ぶので
+\[\abs z\le a+(1+e)/2\le\sqrt{\Delta+e^2/4}+1/2 .\]
+$\Delta+e^2/4=T^2/4-2d^2<\sqrt2\,d+1/4$ より $\abs h\le1+\abs z<3/2+\sqrt{\sqrt2\,d+1/4}$。$\sqrt d$ で割ると右辺の比は $d=16$ から減少し、$h^2<3d$。よって費用は
+\[\gamma d^2+2(2\sqrt2-1)d+1+3d\]
+未満である。$d\ge16$ ではこの上界も $\gamma d^2+7d$ より小さく、さらに $\gamma d^2+7d<d^2$ となる。
+
+最後に費用 $d^2$ 未満の最小解で $\Delta_T=T-2\sqrt2\,d$ と置く。$T^2+h^2\ge8d^2$ から $F_1\ge\gamma d^2-2d\Delta_T$、従って $\Delta_T>-7/2$。他方、費用の式を展開すると
+\[2(2\sqrt2-1)d\Delta_T+\Delta_T^2+h^2<7d.\]
+よって $\Delta_T<7/(2(2\sqrt2-1))$、$h^2<14\sqrt2\,d<20d$。これで範囲が決まった。
+\end{proof}
+\paragraph{判定の回数}
+$T$ は高々八通り、従って二平方和の判定は $O(\sqrt d)$ 回で済む。各回にどれだけ時間がかかるかは別に数える。$d=4$ では費用十以下かつ $T^2+h^2-128\ge0$ で奇数条件を通るのは $(11,3)$ だけで、前節の例が最適と分かる。第7章の最後の演習の方法でも、次の八例で同じ最小値を得た。
+\begin{center}\small\begin{tabular}{crrrrrrrr}\toprule $b$&1&2&3&4&5&6&7&8\\\midrule $F_1(2;b,b+1)$&4&10&33&98&409&1410&5668&22537\\\bottomrule\end{tabular}\end{center}
+\section{格子を細かくする極限}\label{limit}
+\begin{theorem}[原典の定理9]
+$n,r$ を正整数に固定し $q=b(n-1)+r$ とする。$\alpha=2^{r/n}$ について
+\[\lim_{b\to\infty}E_1=\min\{1,\sqrt n(\alpha-1)\}.\]
+$\sqrt n(\alpha-1)<1$ なら、$E_1^2$ と $n(\alpha-1)^2$ の差は $O_{n,r}(d^{-1/2})$、二次のときには $O(d^{-1})$ である。
+\end{theorem}
+極限の右辺が一の場合は既に決まった。二次の場合は $\gamma d^2+7d$ の上界と前の狭義下界から従う。以下では $\sqrt n(\alpha-1)<1$ とし、整数行列 $C$ で
+\[\det C=N,\quad\rk_{\F_2}(C\bmod2)=n-1,\quad C/d=\alpha I_n+O_{n,r}(d^{-1/4})\]
+を同時に実現する。二番目は奇数の余因子を保証する。$Y=C/d-\alpha I$ とすると、行列式の展開の一次項は $\alpha^{n-1}\tr Y$。定数項 $\alpha^n$ が既に正しいため、$\tr Y=O_{n,r}(\sqF Y)$。従って
+\[\sqF{C/d-I}=n(\alpha-1)^2+2(\alpha-1)\tr Y+\sqF Y\]
+の誤差は $O_{n,r}(d^{-1/2})$ となる。残りは三条件の構成である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){三角行列を\\丸める};\node[alt,text width=31mm](b)at(4.6,0){行列式を保ち\\整数化する};\node[blk,text width=31mm](c)at(9.2,0){直下に一を置き\\余因子を奇数に};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{大きさの近似、行列式、法二の階数を順にそろえる。}
+\end{panel}
+\paragraph{三つの行列に分ける}
+$a_1=\cdots=a_{n-1}=\alpha$、$a_n=\alpha^{1-n}$ とし、$\ell_i=a_{i+1}$ と置く。$L$ は対角に一、直下に $\ell_i$ を持ち、ほかは零。上三角行列 $V$ の行を下から $v_n=e_n\trp$、$v_i=e_i\trp-v_{i+1}/\ell_i$ と作る。$LV$ の第 $i+1$ 行は $\ell_i e_i\trp$ となるので、第一行 $v_1$ の初めの $n-1$ 成分をそれで消せる。この行操作を表す上三角行列を $U$ とする。対角はすべて一である。
+\[ULV=\diag(a_1,\ldots,a_n)P,\qquad (v_1)_n=\frac{(-1)^{n-1}}{\ell_1\cdots\ell_{n-1}}=(-1)^{n-1}a_1.\]
+ここで $P$ は第一行が $(-1)^{n-1}e_n\trp$、残りが $e_1\trp,\ldots,e_{n-1}\trp$ の符号付き置換行列で、行列式は一である。
+\paragraph{丸めても行列式は変わらない}
+$\lambda=2^{\floor{(b-1)/4}}$、$H=\lambda^3$ とする。$U,L,V$ の対角以外を最寄りの $1/\lambda$ の倍数に丸めた行列を $U',L',V'$ として
+\[D=U'L'V'P^{-1}\diag(1,\ldots,1,2^r)\]
+と置く。$\det D=2^r$、$HD$ は整数行列である。丸める前は $a_n2^r=\alpha$ より $\alpha I$。固定した三因子の各成分の誤差が $O(1/\lambda)$ なので $D=\alpha I+O_{n,r}(1/\lambda)$。
+\paragraph{法二の階数を調整する}
+右端の列から順に行のエルミート標準形を取る。単模行列 $W$ により $R=W(HD)$ が下三角、対角が正で $i>j$ に対し $0\le R_{ij}<R_{jj}$ となる。$R=L_0\diag(R_{11},\ldots,R_{nn})$ の $L_0$ は対角一で成分の絶対値が一以下。$L_0-I$ は $n$ 乗が零なので有限の等比和で逆行列を表せる。従って $\nF{R^{-1}}=O_n(1)$、$\nF{W^{-1}}=\nF{HD R^{-1}}=O_{n,r}(H)$。
+
+直下だけに一が並ぶ行列を $J$ とし、$C=dD+W^{-1}J$ とする。$WC=(d/H)R+J$ は下三角の対角を変えておらず、$\det C=\det(dD)=N$。$d/H$ は偶整数なので $C$ は整数行列で、$WC\bmod2=J\bmod2$ の階数は $n-1$。最後に $1/\lambda+H/d=O(d^{-1/4})$ が所要の近似を保証する。
+\begin{example}[三次の丸めを実行する]
+$n=3,r=1,b=13$ とした本巻の計算では $\lambda=8,H=512,d=8192$ で、
+\[HD=\vct{654&32&-16\\-32&640&64\\-8&0&640},\qquad W=\vct{100&-5&3\\68&-3&2\\67&-3&2}.\]
+\[C=\vct{10465&511&-256\\-513&10244&1024\\-163&40&10240}.\]
+行列式は $2^{40}$、左上の二次小行列式は奇数である。誤差の二乗は $15{,}238{,}108/8192^2$、極限値 $3(\sqrt[3]2-1)^2$ を約 $0.02439$ 上回る。これは構成の費用で、各段階で最小と主張するものではない。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}
+表の $n=3,q=5$ で $A=\vct{1&1&1\\-1&1&0\\0&2&1}$ が可能なことを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$C=4I+A$ は行列式 $125+5-2=128=N$ で、第一、二行と第一、三列の小行列式は一。費用は $3+2+5=10$。
+\end{proof}
+\begin{exercise}
+$d=4$ の費用十の二次行列が八個あることを、二平方和から数えよ。
+\end{exercise}
+\begin{proof}[解答]
+$T=11$ で転置も含めると $h=\pm3$。$x^2+y^2=2$ の符号選択は四つあり、積で八個となる。
+\end{proof}
+\begin{exercise}
+$d=2$ のとき $n=2,r=1$ で下界 $\sqrt2(\sqrt2-1)$ は一未満である。$E_1<1$ と言えるか。
+\end{exercise}
+\begin{proof}[解答]
+言えない。定理8の証明により $F_1=4$ である。十分大きな $b$ に対する極限の議論とは異なる。
+\end{proof}
+\begin{exercise}
+$n=3,r=1$ で $P$ と $J$ を書き、$(d/H)R$ に $J$ を加える操作の意味を説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+$P=\vct{0&0&1\\1&0&0\\0&1&0}$。右上を消すと $J$。$(d/H)R$ に $J$ を加えて $WC$ を作ると対角が変わらず、法二では二つの独立な列が残る。
+\end{proof}
+\chapter{核が既に一つある場合}\label{c5}
+\Cl{原典 pp.10–12 の定理10、式 (12)–(16)、補題11・12。第6章まで $\log$ は自然対数、$\nu$ は非零整数の二の指数を表す。}
+\section{二つ目の下界に足りない部分}\label{second}
+\begin{theorem}[原典の定理10]
+$n\ge2$ とする。次の下界と等号条件が成り立つ。
+\[F_2\ge2\min\{t,d^2\},\qquad \text{等号}\ \Longleftrightarrow\ n\ge2(t+1)\ \text{または}\ t\ge d^2 .\]
+$t<d^2$ なら等号を与える $A$ は長さ $t$ の互いに交わらない符号付きの道二本と、残りの孤立点からなる。
+\end{theorem}
+第3章で $C$ が正則なら済んでいる。$m\ge2d^2$ でも主張する下界に達している。従って調べるべき条件は次の三つである。
+\[C=dI+A\text{ が特異},\qquad h(C)\ge2,\qquad m<2d^2. \tag{$\ast$}\]
+\paragraph{一つ目の費用を除く}
+複素数体上で $A$ をユニタリ行列で上三角化すれば、固有値の絶対値の二乗和は重複度を込めて $m$ 以下である。固有値 $-d$ が二度現れると予算を超える。従って零は $C$ の単純固有値で、$\ker C$ と $W=\im C$ は直和をなす。
+
+最大公約数が一の整数列ベクトル $u,v$ で $Cu=0,v\trp C=0$ を満たすものを取る。$v\trp u$ が零なら $u\in W$ となるから、符号を選び $c=v\trp u>0$ にできる。$P=uv\trp/c$ は $W$ に沿う核への射影である。$e=u/\norm u_2$ を先頭とする正規直交座標では
+\[A=\vct{-d&w\\0&R},\qquad S=m-d^2=\norm w_2^2+\sqF R<d^2.\]
+$R$ は核を割った商空間の写像を表すので $A|_W$ と相似である。$W$ と $e^\perp$ が同じとは限らず、$w$ の費用を残す必要がある。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ax](-.2,0)--(6.1,0)node[right]{$e^\perp$};
+\draw[ax](0,-.35)--(0,2.65)node[above]{$\ker C$};
+\draw[tealbook,thick](-.6,-.24)--(5.65,2.26)node[right]{$W$};
+\draw[->,>=Stealth,coral,thick](0,0)--(3.4,2.45)node[right]{$x$};
+\draw[slate,dashed](3.4,2.45)--(3.4,0);
+\draw[coral,dashed](3.4,2.45)--(0,1.09)node[left]{$Px$};
+\fill[coral](0,1.09)circle(1.7pt);
+\node[blk,align=left]at(9.5,1.2){$P$ は $W$ に沿う\\$ee\trp$ は直交射影};
+\end{tikzpicture}
+\captionof{figure}{二種類の射影。$P$ は整数性の議論に、$ee\trp$ は二乗和の分解に使う。}
+\end{panel}
+\section{像の格子と巡回群}\label{lattice}
+$L=W\cap\Z^n$ は $A,C$ の作用で保たれる階数 $n-1$ の格子である。$C|_W$ は可逆だから $G=L/CL$ は有限である。包含 $CL\subset C\Z^n\subset L$ から
+\[0\lra C\Z^n/CL\lra G\lra L/C\Z^n\lra0 .\]
+右の群の因子は $C$ の非零スミス因子である。左の群は
+\[C\Z^n/CL\simeq \Z^n/(L+\Z u)\simeq\Z/c\Z.\]
+最初の同型には $\ker C\cap\Z^n=\Z u$ を、次には $v\trp:\Z^n\onto\Z$ が全射で核が $L$ であることを使った。
+
+非零スミス因子に現れる二の指数の最大を $a$ とする。零因子は一つしかないのに $h(C)\ge2$ なので
+\[a\ge b+q>bt.\]
+右の群の位数 $2^a$ の元を $G$ に持ち上げる。その生成する部分群の位数は $2^a$ の倍数であり、左の群の生成元を加えると位数がちょうど $2^ac$ になる。
+\section{最大の二つの不変因子}\label{invariant}
+$A|_W$ を $L$ の整数基底で表した行列を $A_0$ とする。$\Q[x]$ 上で $xI-A_0$ のスミス標準形のモニックな因子を大きい順に $g_1,g_2,\ldots$ とし、足りなければ一で補う。ここで $g_2\mid g_1$ である。特性多項式がモニック整数係数なのでガウスの補題から各因子も整数係数。最大因子は $R$ の最小多項式である。$-d$ の固有空間は先に除いたため $g_1(-d)\ne0$。
+\begin{lemma}[原典の補題11]
+\[a\le\nu(g_1(-d)),\qquad a+\nu(c)\le\nu(g_1(-d)g_2(-d)).\]
+\end{lemma}
+\begin{proof}
+$G$ の中の $j$ 元生成部分群の位数の二の指数は、$G$ の大きい方から $j$ 個の因子に付く二の指数の和以下である。実際、$2$-成分、すなわち位数が二のべきとなる元全体を $G_2$ とする。$2^{i-1}G_2$ で二倍が零になる部分の $\F_2$ 次元は、位数 $2^i$ 以上の巡回直和因子の本数である。部分群ではこの本数は全体の本数と $j$ のいずれも超えない。$i\ge1$ で足せば主張を得る。
+
+次に $s=\dim W$ とする。$xI-A_0$ の $s-j$ 次の小行列式はすべて、小さい側の $s-j$ 個の多項式因子の積で割れる。$\Q[x]$ での整除がモニック性から $\Z[x]$ でも成り立つので、$x=-d$ を代入できる。左の行列は $-C|_L$ になる。全行列式を小行列式の最大公約数で割ると、上位 $j$ 個の整数因子の積が $\abs{\prod_{i=1}^j g_i(-d)}$ を割る。$j\ge s$ は行列式そのものを使う。
+
+前節で作った一元生成、二元生成の部分群に順に適用すればよい。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.56cm,font=\small]
+\foreach \j/\a in {0/5,1/3,2/2,3/1}{
+\foreach \v in {1,...,\a}{
+\ifnum\j<2 \filldraw[fill=mist,draw=tealbook](1.12*\j,\v)rectangle(1.12*\j+.99,\v+.84);
+\else\filldraw[fill=sand,draw=coral](1.12*\j,\v)rectangle(1.12*\j+.99,\v+.84);\fi}
+\node at(1.12*\j+.5,.35){$2^{\a}$};}
+\node[align=left]at(8.1,3.25){各段で高々二個を取る\\$2+2+2+1+1=8$\\位数は高々 $2^8$};
+\end{tikzpicture}
+\captionof{figure}{指数が $5,3,2,1$ の群で、二元生成部分群の$2$-成分を数える。}
+\end{panel}
+\section{整数行列を一つ取り出す}\label{maincase}
+$g_1=x^\ell f_0$、$f_0(0)\ne0$ と書く。以下の条件を主の場合と呼ぶ。
+\[\ell=0\quad\text{または}\quad \ell\ge1\ \text{かつ}\ \nu(c)\le\nu((g_1/x)(-d)).\tag{M}\]
+$\ell\ge1$ なら $p=g_1/x$ と書く。$A$ は核上で $-d$、像上で $g_1$ に消されるから $g_1(A)=g_1(-d)P$。左辺は整数行列で $u,v$ はそれぞれ原始的なので、$c\mid d p(-d)$ となる。$d$ は二のべきだから、条件 (M) があれば $c\mid p(-d)$ まで言える。従って
+\[Q=p(A)-p(-d)P\]
+は元の座標で整数行列である。$Qu=0$、$AQ=0$ であり、$p(R)\ne0$ は最小多項式の定義から従う。先の直交座標で $Q$ の右上ブロックを $B_0$ とすれば $-dB_0+wp(R)=0$ なので
+\[Q=\vct{0&wp(R)/d\\0&p(R)},\qquad 1\le\norm Q_{\op{op}}\le\sqrt{1+\norm w_2^2/d^2}\,\norm{p(R)}_{\op{op}}.\]
+左端は非零整数成分を一つ取ればよく、作用素ノルムは正規直交変換で変わらない。
+\begin{example}[条件 (M) が外れる五次の例]
+本巻で $q=b$ として次の $A$ を考える。
+\[A=\vct{-d&1&0\\0&0&1\\0&0&0}\oplus\vct{0&1\\0&0}.\]
+$C$ の因子は $1,1,1,d^2,0$。最初のブロックに絶対値一の二次小行列式があることに注意する。$N=d^2$ で $h(C)=2$、$m=d^2+3<2d^2$ である。$u=e_1$、$v=(d^2,-d,1,0,0)\trp$ と取れるので $c=d^2$。核で割ると長さ二の冪零ジョルダンブロックが二つあり $g_1=g_2=x^2$。従って $\nu(c)=2b>b=\nu(p(-d))$。第6章でこの場合には $g_2$ を使う。
+\end{example}
+\section{最大の巡回部分空間の外側}\label{cyclic}
+ここから条件 (M) を仮定する。$h=\deg g_1-1$ と置く。この $h$ は $h(C)$ とは異なる。さらに
+\[\delta=S-h,\qquad Y=A+dee\trp=\vct{0&w\\0&R},\qquad \sqF Y=S\]
+とする。$Y$ の特異値の二乗を大きい順に $\beta_i$ とする。$\mc D$ は $\det(xI-R)/g_1(x)$ の根を重複度込みで並べたものとする。
+\begin{lemma}[原典の補題12]
+$z\ge0$ に対して、$\psi(z)$ は $z\le1$ なら $z$、$z>1$ なら $1+\log z$ とし、$\phi(z)=z-\psi(z)$ とする。このとき
+\[\sum_i\phi(\beta_i)\le\delta,\qquad\sum_{\lambda\in\mc D}\abs{\lambda}^2\le\delta .\]
+特に $\delta$ は非負整数で、$\delta=0$ なら $\abs{f_0(0)}=1$。
+\end{lemma}
+\begin{proof}
+$y,Ry,\ldots,R^h y$ が独立となる単位ベクトル $y$ を取る。有理標準形の最大ブロックから一例が得られ、対応する小行列式が零でない斉次多項式なので、この条件を満たす $y$ は単位球面で稠密である。これらの張る空間は $g_1(R)=0$ により不変。この空間から始める正規直交基底を取って
+\[R=\vct{T&*\\0&T'}\]
+と書く。$T$ は一つのベクトルで生成され、最小多項式も特性多項式も $g_1$。$T'$ の固有値が $\mc D$ である。$T$ の特異値の二乗を降順に $\tau_i$ とする。
+\paragraph{積から和への移行}
+$z>0$ で $\psi(z)\ge1+\log z$。$\ell=0$ なら $\abs{\det T}=\abs{g_1(0)}\ge1$ なので全 $h+1$ 項を足して $\sum_i\psi(\tau_i)\ge h+1$ である。
+
+$\ell\ge1$ なら、$\norm{p(R)}_{\op{op}}$ を達成する単位ベクトルに近づくよう上の $y$ を取る。特性多項式が $xp$ なので、余因子行列の転置を $\op{adj}$ と書くと $p(T)=(-1)^h\op{adj}(T)$。これは $(xI-T)\op{adj}(xI-T)=\det(xI-T)I$ の係数を高次から比較すれば出る。特異値分解により
+\[\norm{p(R)y}_2^2\le\norm{p(T)}_{\op{op}}^2=\prod_{i=1}^h\tau_i .\]
+巡回性から零固有値の幾何重複度は一なので右辺は正である。$h=0$ では空積とする。上位 $h$ 項を足し、前節の $Q$ の評価を使えば、どちらの場合も
+\[\liminf\sum_i\psi(\tau_i)\ge h-\log(1+\eta),\qquad\eta=\norm w_2^2/d^2 .\]
+\paragraph{残りの固有値と特異値}
+$\sqF T\ge\sum_i\psi(\tau_i)$ である。$T'$ のシュール三角化から
+\[\sum_{\lambda\in\mc D}\abs\lambda^2\le S-\norm w_2^2-\liminf\sqF T\le S-h,\]
+ここで $\log(1+\eta)\le\eta\le\norm w_2^2$ を使った。
+
+$R\trp R$ の固有値を降順に $\rho_i$ とする。特異値の最小最大原理から制限で大きくなることはなく、$\rho_i\ge\tau_i$。また $Y\trp Y$ は零と $R\trp R+w\trp w$ の直和である。末尾に零を補うと $\beta_i\ge\rho_i$、$\sum_i(\beta_i-\rho_i)=\norm w_2^2$。区間 $[0,S]$ では $\psi'\ge1/d^2$ だから
+\[\sum_i\psi(\beta_i)\ge\sum_i\psi(\rho_i)+\eta\ge h-\log(1+\eta)+\eta\ge h .\]
+$\sum_i\beta_i=S$ から引いて第一の不等式を得る。$\delta=0$ なら $\phi(\beta_i)=0$ より $\beta_i\le1$。$R$ の作用素ノルムも一以下で、$f_0$ の根の絶対値はすべて一以下。その積の絶対値が非零整数なので一である。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}
+$W$ と $\ker C$ の交わりに非零の $u=Cx$ があるとき、零が単純固有値にならない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$Cx=u,Cu=0$ より $x,u$ は独立で、張る不変部分空間上の特性多項式が $X^2$。零の代数的重複度は二以上となる。
+\end{proof}
+\begin{exercise}
+$C=(0)\oplus C_0$、$C_0$ が長さ $t$ の道のブロックで $t<d^2$ のとき、$S,g_1,\delta$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$m=d^2+t$ で $S=t$。商空間では長さ $t+1$ の冪零ブロックだから $g_1=x^{t+1}$、$\delta=0$。$c=1$ で条件 (M) を満たす。
+\end{proof}
+\begin{exercise}
+五次の例で $\nu(g_1(-d))$ と $a+\nu(c)$ を比較せよ。
+\end{exercise}
+\begin{proof}[解答]
+$a=2b$、$\nu(g_1(-d))=2b$ だが $a+\nu(c)=4b$。$g_2$ も使えば二番目の整除性が等号になる。
+\end{proof}
+\begin{exercise}
+$\psi(z)\ge1+\log z$ と $\phi(z)\ge0$ を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$z>0$ では $\log z\le z-1$。一以下では $\psi=z$、一以上では $\psi=1+\log z$ なので両方従う。$z=0$ は $\phi(0)=0$ のみを使う。
+\end{proof}
+\chapter{二つ目の費用を下から押さえる}\label{c6}
+\Cl{原典 pp.13–15 の補題13–15と定理10の証明。第5章の条件 $(\ast)$ を仮定し、$S=m-d^2$ を追う。条件 (M) の下では $S\ge t$、それ以外では $m>2t$ を目指す。}
+\section{跡のうち正になる成分}\label{trace}
+$g_1=x^\ell(x-1)^z f$ とし $f(0)f(1)\ne0$、$j=\deg f$ と置く。$T_f$ は $f$ の全根の重複度込みの和である。$-d-1$ は奇数なので、$x-1$ の因子を外しても二の指数には影響しない。
+\begin{lemma}[原典の補題13]
+条件 (M) の下で $d\ge4$、$\delta\ge1$ なら
+\[T_f\le d+\delta+\frac43(4\delta+\log d)+\frac13 .\]
+\end{lemma}
+\begin{proof}
+$z>0$ なら $\chi=1$、それ以外なら $\chi=0$ とする。前章の $\mc D$ の非零の根は、零根をすべて除いたモニック整数係数多項式の根なので、積の絶対値は一以上。従って相加相乗平均よりその個数は絶対値の二乗和以下であり、前章から $\delta$ 以下。その和の絶対値もコーシー・シュワルツで $\delta$ 以下である。
+
+巡回ブロック $T$ で一の固有空間は、重複度 $z$ にかかわらず次元 $\chi$ である。残りのブロックの寄与を足し、$\tr A=-d+z+T_f+\sum_{\lambda\in\mc D}\lambda$ を使えば
+\[\dim\ker(A-I)\le\chi+\delta,\qquad T_f\le d+\tr A+\delta-\chi .\]
+\paragraph{行を制限して正の対角だけを拾う}
+$J=\{i:A_{ii}\ge1\}$、$k'=\#J$、$s=\sum_{i\in J}A_{ii}$ と置く。添字 $J$ を行の制限として
+\[E=(A-I)_J,\qquad x_0=\norm{e_J}_2^2,\qquad y_0=\sqF{Y_J}-k'.\]
+$n-k'$ 行を外したので $\rk E\ge k'-\chi-\delta$。$Ae=-de$、$Ye=0$ から
+\[\norm{Ee}_2^2=(d+1)^2x_0,\qquad\sqF E=y_0+d^2 x_0-2(s-k').\]
+二式目は $A_J=Y_J-de_J e\trp$ の二項が直交し、そこから $I_J$ を引くと二乗和が $k'-2s$ 増えることによる。
+\paragraph{整数行列に戻す理由}
+$E$ の正の特異値の二乗を $u_i$ とすれば、積は階数に等しい次数の小行列式の二乗和である。これはコーシー・ビネの公式から出る。整数行列なので積は一以上。従って $\sum\log u_i\ge0$ で、$u_i-1-\log u_i$ は各項が非負である。$\norm{Ee}_2^2>1$ なら最大の $u_i$ の項を残すと
+\[\sqF E\ge\rk E+\phi(\norm{Ee}_2^2).\]
+一以下なら追加項は零で、$E=0$ でも成立する。$a_0=d^2/(d+1)^2$ と置く。$u\ge0$ 上で $a_0u-\phi(u)$ は $u=(1-a_0)^{-1}$ で最大値 $\log((d+1)^2/(2d+1))\le\log d$ を取る。$u=(d+1)^2 x_0$ として先の式に戻すと
+\[k'-\chi-\delta\le y_0-2(s-k')+\log d.\]
+\begin{panel}
+\begin{tikzpicture}[x=1.12cm,y=1.32cm,font=\small]
+\draw[ax](-.3,0)--(5.2,0)node[right]{$u$};
+\draw[ax](0,-.55)--(0,2.55);
+\draw[tealbook,very thick](0,0)--(1,0);
+\draw[tealbook,very thick,domain=1:4.8,samples=48]plot(\x,{\x-1-ln(\x)});
+\draw[coral,domain=.15:4.8,thick]plot(\x,{\x/3-ln(1.5)});
+\fill[coral](1.5,{.5-ln(1.5)})circle(1.8pt);
+\node[below]at(1.5,-.08){$3/2$};
+\node[tealbook]at(3.54,2.02){$\phi(u)$};
+\node[coral]at(3.9,.37){接線};
+\node[align=left]at(8.35,1.25){$Y_J$ の特異値に\\接線の下界を使い\\$y_0$ を上から抑える};
+\end{tikzpicture}
+\captionof{figure}{$\phi$ は一以下で零である。接点 $3/2$ での傾きは $1/3$。}
+\end{panel}
+\paragraph{上と下をつなぐ}
+凸関数 $\phi$ の接線から $u-1\le3\phi(u)+3\log(3/2)-1$。$Y_J$ の特異値は $Y$ の対応する特異値以下だから、零を補って $k'$ 項を足せば
+\[y_0\le3\delta+\bigl(3\log(3/2)-1\bigr)k'.\]
+二つの式から $2s\le4\delta+\chi+\log d+3\log(3/2)k'$ である。$k'\le s$、$2-3\log(3/2)>3/4$ より $s\le\frac43(4\delta+\chi+\log d)$。$\tr A\le s$ を $T_f$ の式に入れると $\chi$ の係数は $1/3$ となり、結論を得る。
+\end{proof}
+\section{整数一段分を残した評価}\label{logbound}
+\begin{lemma}[原典の補題14]
+条件 (M) の下で $S\ge t$。
+\end{lemma}
+\begin{proof}
+目標を $\nu(g_1(-d))\le b(S+1)$ とする。$\delta=0$ なら前章より $\abs{f_0(0)}=1$ なので $f_0(-d)$ は奇数であり、$\nu(g_1(-d))=b\ell\le b(S+1)$。
+
+$d=2$ では $S\le3$。$g_1$ の非零の根の絶対値の二乗和は $\sqF R\le3$ であり、その個数 $i$ は積の整数性と相加相乗平均により三以下。$i>0$ なら積の絶対値は $(3/i)^{i/2}<2$ だから一である。$i=0$ でも空積は一。従ってこの場合も $f_0(-d)$ は奇数である。この定数項の議論だけなら条件 (M) はいらない。
+
+$d\ge4$、$\delta\ge1$ では次を示す。
+\[\log\frac{\abs{f(-d)}}{d^j}<\delta\log d+\log2 .\tag{L}\]
+$f$ の根について $\sum\abs\lambda^2\le S$ であり、$\abs{f(0)}\ge1$ から $j\le S$。
+\paragraph{四のとき}
+$\abs{f(1)}\ge1$ によって $\sum\abs{1-\lambda}^2\ge j$。従って $2T_f\le\sum\abs\lambda^2\le S$ となる。$j$ 個の $\abs{1+\lambda/d}^2$ に $S-j$ 個の一を足して平均を取ると、高々 $1+1/d+1/d^2$。積は変わらないので
+\[\abs{f(-d)}^2/d^{2j}\le(21/16)^{15}<64=(2d)^2 .\]
+これは (L) を与える。
+\paragraph{八以上のとき}
+$\abs{1+\lambda/d}^2$ に $\log u\le u-1$ を適用して足し、二で割る。前節から
+\[\log\frac{\abs{f(-d)}}{d^j}\le\frac{T_f}d+\frac{S}{2d^2}<\frac32+\frac{19\delta+4\log d+1}{3d}.\]
+右端は $d$ について減少し、$\delta$ の係数は $19/(3d)<\log d$。$d=8,\delta=1$ で右端は $2.7$ 未満、$\log16>2.7$ なので (L) が従う。
+
+(L) を指数に戻すと $\abs{f(-d)}<2d^{j+\delta}$。従って二の指数は高々 $b(j+\delta)$。$x^\ell$ の分を戻し、$x-1$ は寄与しないことから、すべての場合に
+\[bt<a\le\nu(g_1(-d))\le b(\deg g_1+\delta)=b(S+1).\]
+$S,t$ が整数なので $S\ge t$ を得る。
+\end{proof}
+\section{二番目の因子が必要なとき}\label{secondfactor}
+条件 (M) を外れると $\ell\ge1$ かつ $\nu(c)>\nu(g_1(-d))-b$。第5章の二番目の整除性に入れると、$g_1$ の項を両側から消して
+\[bt<a<b+\nu(g_2(-d)) .\]
+ここで $g_2$ が定数ならすぐに矛盾する。一般には次の評価を準備する。
+\begin{lemma}[原典の補題15から]
+$r=\rk R$ と置くとき
+\[r\le S+2\log d,\quad\deg g_2\le1+r/2,\quad\log\abs{g_i(-d)}\le(\deg g_i)\log d+S/d\quad(i=1,2).\]
+\end{lemma}
+\begin{proof}
+$\rk A=r+1$ なので、正の特異値を $\sigma_0\ge\cdots\ge\sigma_r>0$ と書く。積は前と同じ小行列式の議論で一以上。$\sigma_0\ge d$ なので、最初の項だけ $d^2$ を基準に対数を評価すると
+\begin{align*}
+0\le\sum_{i=0}^r\log\sigma_i^2
+ &\le 2\log d+(\sigma_0^2-d^2)+\sum_{i=1}^r(\sigma_i^2-1)\\
+ &=2\log d+S-r .
+\end{align*}
+有理標準形では次数 $j$ の巡回ブロックは少なくとも $j-1$ の階数を持つ。$g_2\mid g_1$ だから $r\ge2(\deg g_2-1)$ である。
+
+各 $g_i$ の非零の根について、個数も絶対値の二乗和も $S$ 以下である。前節同様に積の整数性とシュール三角化から従う。従って $\sum\abs\lambda\le S$。すべての根に $\abs{d+\lambda}\le d\exp(\abs\lambda/d)$ を適用すると最後の式が出る。
+\end{proof}
+\paragraph{$d\ge4$ の場合}
+$\nu(g_2(-d))\log2\le\log\abs{g_2(-d)}$ を使い $\log d=b\log2$ で割ると
+\[t<1+\deg g_2+\frac S{d\log d}\le2+\frac S2+\log d+\frac S{d\log d}.\]
+$S<d^2$ より
+\[2t<S+4+2\log d+\frac{2d}{\log d}<S+d^2=m .\]
+最後の不等式は $d=4$ で $4+2\log4+8/\log4<13<16$。$d^2$ で割って比べると各項 $4/d^2,2\log d/d^2,2/(d\log d)$ は減少する。
+\paragraph{$d=2$ の場合}
+前節で示した $\abs{f_0(0)}=1$ と $g_2\mid g_1$ により、$g_2=x^{\ell_2}f_2$、$f_2(0)\ne0$ とすれば $\abs{f_2(0)}=1$ である。従って $bt<a\le b\ell$ かつ $a<b(1+\ell_2)$ より $\ell\ge t+1,\ell_2\ge t$。二つの巡回ブロックから $r\ge\ell+\ell_2-2\ge2t-1$ が出る。ゆえに
+\[m=d^2+S\ge d^2+2t-1-2\log d>2t .\]
+\section{全場合を合わせる}\label{finishsecond}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[blk,text width=42mm](a)at(0,0){$h(C)\ge2$};
+\node[alt,text width=30mm](b)at(-3.9,-1.55){正則\\$m\ge2t$};
+\node[blk,text width=33mm](c)at(0,-1.55){特異\\$m<2d^2$};
+\node[alt,text width=30mm](d)at(3.9,-1.55){特異\\$m\ge2d^2$};
+\node[blk,text width=35mm](f)at(-2.25,-3.35){条件 (M)\\$m\ge d^2+t$};
+\node[blk,text width=35mm](g)at(2.25,-3.35){条件 (M) の外\\$m>2t$};
+\foreach \x in {b,c,d}{\draw[go](a)--(\x);}
+\foreach \x in {f,g}{\draw[go](c)--(\x);}
+\end{tikzpicture}
+\captionof{figure}{最下段で $t<d^2$ なら両方とも $m>2t$。$t\ge d^2$ なら中央の条件と矛盾する。}
+\end{panel}
+\begin{proof}[定理10の証明の結び]
+$t<d^2$ とする。図のうち $C$ が特異な場合はすべて $m>2t$。従って費用 $2t$ を実現するには正則であることが必要で、第3章により道が二本入ることと同値である。$t\ge d^2$ ならいずれの場合も $m\ge2d^2$ であり、対角二個の削除で達成する。
+\end{proof}
+\begin{example}[二本の道が入らないとき]
+$n=3,b=1$ とする。$q=3$ では $t=3<4$ であり、定理10から $F_2>6$。$q=4$ では $F_2=8$。実際に三次整数行列 $A$ を費用八まで $49{,}861$ 通り調べると、$q=3,4,7$ の各場合に最小費用は八、実現する $A$ は九個だった。その一例は
+\[A=\vct{-1&1&0\\1&-1&0\\0&0&-2}.\]
+$C$ の最初の二行は一致し、最後の行は零である。削除とは異なる配置も最小になる。
+\paragraph{七を排除する短い計算}
+$q=3$ で費用七以下と仮定する。$C$ が正則なら、$N=16$ より $256\mid\det C$ だが、$\nF C\le2\sqrt3+\sqrt7$ なので $\abs{\det C}\le(2+\sqrt{7/3})^3<64$ である。特異なら $S\le3$。本章の $d=2$ の議論より $a\le\nu(g_1(-2))=\ell$。一方 $a\ge b+q=4$ なのに、$g_1$ は二次元の写像の最小多項式なので $\ell\le2$。どちらも矛盾し、全数調査なしでも八と決まる。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}
+$d=4$ のとき (L) の証明で使った $S\le15$ はどこから出るか。
+\end{exercise}
+\begin{proof}[解答]
+条件 $(\ast)$ より $S=m-d^2<d^2=16$。$m$ は整数なので $S\le15$。
+\end{proof}
+\begin{exercise}
+$\phi$ の $3/2$ での接線を書き、跡の評価で使った不等式を導け。
+\end{exercise}
+\begin{proof}[解答]
+傾き $1-2/3=1/3$、値 $1/2-\log(3/2)$ なので $\phi(u)\ge u/3-\log(3/2)$。三倍して移項すればよい。
+\end{proof}
+\begin{exercise}
+$b=1,q=3,n=8$ のとき、定理Cと定理10の違いを述べよ。
+\end{exercise}
+\begin{proof}[解答]
+定理Cから $F_2\ge4$ で等号は起こらない。定理10では $t=3$ の道二本を置けるので $F_2=6$、絶対誤差は $\sqrt6/2$ となる。
+\end{proof}
+\begin{exercise}
+三次の例の費用八の行列を、座標の移動と符号で九個作れ。
+\end{exercise}
+\begin{proof}[解答]
+二個を削除する対角行列が三個。表示例では孤立した第三座標の選び方が三通り、対称な二つの非対角成分を同時に $\pm1$ にできて六個。いずれも $\rk C=1$ である。
+\end{proof}
+\chapter{すべての次元で最小値を求める}\label{c7}
+\Cl{原典 pp.15–17 の式 (18)、命題16と三次の計算例。第2章の行ベクトルを先に固定し、各行に必要な費用を別々に決める。}
+\section{核の候補を有限個にする}\label{frame}
+$G=(\modN)^k$ と置く。$n$ 個の行 $x_i\in G$ を持つ行列 $X$ を考える。最初の $k$ 行が $I_k$ であるものを標準化した枠と呼ぶ。これは核の方向を $k$ 本同時に指定するための行列である。
+\paragraph{どの解も標準化できる}
+第2章のように $CX\equiv0\pmod N$ で、法二で列が独立な $X$ から始める。ある $k$ 行が作る行列の行列式は奇数なので、法 $N$ で逆行列を持つ。$C$ の行と列を同時に、$X$ の行も同じように並べ替え、選んだ $k$ 行を先頭に置く。その部分の逆行列を $X$ に右から掛ければ、積が零という条件は保たれる。
+
+残る $n-k$ 行は同様に並べ替えられる。重複を許す順序なしの選択で十分であり、候補の数は
+\[\binom{N^k+n-k-1}{n-k}.\]
+これは対称性を使った後の列挙数である。異なる枠から同じ費用や同じ行列が得られることはある。
+\section{到達する剰余ごとに最小値を持つ}\label{recurrence}
+$X$ を一つ固定する。$A$ の第 $i$ 行を $a_1,\ldots,a_n$ とすると、必要な条件は $\sum_j a_j x_j=-d x_i$ が $G$ で成り立つこと。$a_i=-d$、ほかをすべて零とすれば必ず費用 $d^2$ で到達する。従って各 $a_j$ は $-d$ から $d$ までを考えれば足りる。
+\begin{prop}[原典の命題16]
+$D_0(0)=0$、$y\ne0$ なら $D_0(y)=+\infty$ として
+\[D_j(y)=\min_{\substack{a\in\Z\\\abs a\le d}}\{D_{j-1}(y-ax_j)+a^2\}\quad(1\le j\le n)\]
+と置く。このとき $F_k=\min_X\sum_{i=1}^n D_n(-dx_i)$ である。
+\end{prop}
+\begin{proof}
+$D_j(y)$ は最初の $j$ 個の係数で和 $y$ を作る最小の二乗和である。最後の係数 $a$ を決めれば残りの目標は $y-ax_j$ となるから、帰納的に式が従う。$X$ を固定した後では各行の選択は独立なので、最小値を足せばよい。
+
+逆に最小の行を集めて $A$ を作り、$C=dI+A$ とする。$X$ の先頭 $k$ 行は整数の $I_k$ のまま、ほかの行も整数代表で取る。$J=(I_k\ \ 0)$ なら $JX=I_k$。そこで
+\[dZ=C-(CX)J,\qquad K=-\frac{CX}N J\]
+と置く。合同条件から $K$ は整数で、$(dZ)X=CX-CX=0$ が整数の等式として成立する。$X$ は実数体上でも階数 $k$ なので、求める $Z$ が得られた。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){剰余 $y-ax_j$\\費用 $D_{j-1}$};\node[alt,text width=31mm](b)at(4.6,0){$a x_j$ を加える\\費用 $a^2$};\node[blk,text width=31mm](c)at(9.2,0){剰余 $y$\\最小だけを残す};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最小を与える係数を記録しておくと、最後の状態から $A$ の各行を逆順に作れる。}
+\end{panel}
+\section{三次で階数を一まで下げる}\label{witness}
+$n=3,b=2,q=1,k=2$ のとき $d=4,N=8$。二行を標準化した後、第三行 $(x,y)$ は $8^2=64$ 通りである。本巻では各 $(x,y)$ に対し係数三個を直接 $-4$ から $4$ まで動かし、各剰余に達する最小費用を求めた。
+\begin{center}\small\begin{tabular}{crrrrrrrrr}\toprule 合計費用&$9$&$17$&$18$&$20$&$25$&$26$&$32$&$33$&$34$\\\midrule 枠の数&$4$&$2$&$8$&$16$&$12$&$4$&$6$&$4$&$8$\\\bottomrule\end{tabular}\end{center}
+最小を与える第三行は $(2,4),(6,4),(4,2),(4,6)$ である。先頭の一つを取ると
+\[X=\vct{1&0\\0&1\\2&4},\qquad A=\vct{0&0&-2\\-2&0&1\\0&0&0}.\]
+第一行では $-2(2,4)=(-4,-8)\equiv(4,0)$、第二行では $-2(1,0)+(2,4)=(0,4)$ となる。第三行の目標は零である。
+\begin{panel}
+\begin{tikzpicture}[x=.63cm,y=.57cm,font=\small]
+\foreach \j in {0,1,...,7}{
+\node[slate]at(\j,-.78){$\j$};\node[slate]at(-.78,\j){$\j$};
+\foreach \i in {0,1,...,7}{\fill[rulegray](\j,\i)circle(1.5pt);}}
+\foreach \x/\y in {2/4,4/2,6/4,4/6}{\fill[tealbook](\x,\y)circle(3.4pt);}
+\draw[coral,thick](2,4)circle(5pt);
+\node at(8,-.78){$x$};\node at(-.78,8){$y$};
+\node[alt,text width=44mm]at(13.9,5.35){$(2,4)$ での行別費用\\$4+5+0=9$};
+\node[blk,text width=44mm]at(13.9,2){符号と座標の交換で\\ほかの三点へ移る};
+\end{tikzpicture}
+\captionof{figure}{法八の第三行を動かす。四つの最適な枠と、最適な誤差行列の個数は一致するとは限らない。}
+\end{panel}
+$CX$ の三行は $(0,-8),(0,8),(8,16)$ である。前節に従って先頭二列からこの値を引くと
+\[dZ=\vct{4&8&-2\\-2&-4&1\\-8&-16&4}.\]
+第二行の $-2$ 倍が第一行、四倍が第三行である。$\rk Z=1$、費用九なので $E_2=3/4$ が実現する。別に $\sqF A\le9$ の $84{,}663$ 個をスミス標準形で判定したところ、条件を満たす $A$ は費用九の $48$ 個だけだった。
+\section{八以下を手で排除する}\label{exclude}
+計算機に頼らず最小性を確かめる。$X$ の第三行を $(x,y)$ に戻し、$A$ の第一、二行を $(u,v,a),(w,z,c)$ とする。必要な合同式は
+\[u+ax\equiv z+cy\equiv4,\qquad v+ay\equiv w+cx\equiv0\pmod8.\]
+$c$ が奇数なら $cu-aw\equiv4$、$a$ が奇数なら $az-cv\equiv4$。いずれも絶対値が四以上となるのでコーシー・シュワルツより
+\[16\le(a^2+c^2)(u^2+v^2+w^2+z^2).\]
+費用八以下なら二因子の和が八以下だから、ともに四でなければならない。しかし四を二平方の和に書くと両方とも偶数である。
+
+そこで $a,c$ をともに偶数とする。どちらかが零なら対応する対角成分が法八で四となり、それだけで費用十六を使う。どちらも非零なら $a,c=\pm2$ で残りの成分はすべて零。ところが $ax\equiv4,cx\equiv0$ は両立しない。これで $F_2=9$ が証明された。
+\section{一座標増やした場合との違い}\label{scope}
+同じ $b=2,q=1$ のまま $n=4$ にすると、長さ一の道が二本入る。従って $F_2=2$。三次では一つの第三行で二つの方向への合同式を満たす必要があった。四次では追加の行を分けられる。
+\begin{center}\small\begin{tabular}{cll}\toprule 下げる数&分かる下界&等号を達成する状況\\\midrule $1$&$\min\{t,d^2\}$&道一本の余地、または $t\ge d^2$\\$2$&$2\min\{t,d^2\}$&道二本の余地、または $t\ge d^2$\\任意、$C$ 正則&$kt$&交わらない道 $k$ 本\\\bottomrule\end{tabular}\end{center}
+三つ以上について、$C$ が特異で絶対誤差一以上の領域でも、道 $k$ 本と対角 $k$ 個の削除の両方より低い費用を排除できるかは、原典 p.17 に残された問いである。有限の漸化式はパラメータを固定した計算を可能にする。全パラメータを一度に扱う下界の証明は別に必要になる。
+\exercises
+\begin{exercise}
+上の三次の例で $K$ を求め、$dZ=C+8K$ を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$K=-(CX)J/8=\vct{0&1&0\\0&-1&0\\-1&-2&0}$。$4I+A$ に $8K$ を加えると表示した $dZ$ となる。
+\end{proof}
+\begin{exercise}
+$n=4,k=2,N=8$ の枠の列挙数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+末尾の二行を $64$ 通りから重複を許して選ぶ。$\binom{65}2=2{,}080$ 通り。
+\end{proof}
+\begin{exercise}
+$n=k$ の場合を漸化式で解け。
+\end{exercise}
+\begin{proof}[解答]
+$X=I_n$ のみ。$-dx_i$ の第 $i$ 成分を作る最小絶対値は $d$ である。$N=dM\ge2d$ に注意する。従って $F_n=nd^2$。
+\end{proof}
+\begin{exercise}
+$n=2,k=1,q=b+1$ で枠を $(1,w)\trp$ としたとき、一行の探索を一変数に減らせ。
+\end{exercise}
+\begin{proof}[解答]
+目標を $s$ として $a+cw\equiv s\pmod N$。$-d\le c\le d$ ごとに $a$ を $s-cw$ の最小絶対値代表に取る。$a^2+c^2>d^2$ のものは最小にならない。目標は $-d$ と $-dw$ である。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{行列の誤差と核}
+\begin{indexsheet}
+\indexrow{distance}{Frobenius distance}{フロベニウス距離}{1 §1}
+\indexrow{model}{absolute error}{絶対誤差}{1 (1)}
+\indexrow{model}{dyadic matrices}{二進有理数の行列}{1 §1}
+\indexrow{model}{grid units}{格子単位}{2 §1}
+\indexrow{relative}{raw rank}{補正前の階数}{2 (2)}
+\indexrow{relative}{relative error}{相対誤差}{2 (2)}
+\indexrow{relative}{one fixed flattening}{固定した一つの行列化}{3 §1}
+\indexrow{divide}{multilinearity}{多重線形性}{3 L1}
+\indexrow{divide}{unchanged rows}{変えなかった行}{3 (3)}
+\indexrow{rowbound}{odd integers}{奇数}{4 L2}
+\indexrow{total}{determinant inequality}{行列式の不等式}{4 (5)}
+\indexrow{path}{first threshold}{最初のしきい値}{4 §3}
+\indexrow{gap}{total cost}{合計費用}{2 §1}
+\indexrow{smith}{Smith factors}{スミス因子}{5 L4}
+\indexrow{levels}{independent modulo two}{法二で独立}{4 P3}
+\indexrow{six}{enumeration}{全数調査}{5 §4}
+\end{indexsheet}
+\clearpage
+\section*{連結成分と小さい次元}
+\begin{indexsheet}
+\indexrow{graph}{parallel arcs}{平行な矢印}{5 §5}
+\indexrow{graph}{orientations}{辺の向き}{5 §5}
+\indexrow{cycle}{spanning tree}{全域木}{6 L5}
+\indexrow{cycle}{symmetric difference}{対称差}{6 L5}
+\indexrow{tree}{bipartite graph}{二部グラフ}{6 L5}
+\indexrow{tree}{perfect matchings}{完全マッチング}{6 L5}
+\indexrow{rigid}{signed path}{符号付きの道}{2 TC}
+\indexrow{rigid}{orthonormal basis}{正規直交基底}{7 TC}
+\indexrow{profile}{disjoint paths}{互いに交わらない道}{7 C6}
+\indexrow{finite}{connected blocks}{連結ブロック}{7 P7}
+\indexrow{finite}{cofactor}{余因子}{7 (6)}
+\indexrow{strip}{singular values}{特異値}{8 P7}
+\indexrow{squares}{two integer squares}{二つの整数の平方}{8 T8}
+\indexrow{window}{search bounds}{探索範囲の上界}{9 T8}
+\indexrow{limit}{upper triangular}{上三角}{10 T9}
+\indexrow{limit}{Hermite reduction}{エルミート簡約}{10 T9}
+\end{indexsheet}
+\clearpage
+\section*{二つ目の階数低下と有限計算}
+\begin{indexsheet}
+\indexrow{second}{simple eigenvalue}{単純固有値}{11 §7}
+\indexrow{second}{projection}{射影}{11 (13)}
+\indexrow{lattice}{cyclic subgroup}{巡回部分群}{11 L11}
+\indexrow{invariant}{invariant factors}{不変因子}{11 L11}
+\indexrow{maincase}{minimal polynomial}{最小多項式}{11 (14)}
+\indexrow{maincase}{operator norm}{作用素ノルム}{12 L12}
+\indexrow{cyclic}{cyclic space}{巡回部分空間}{12 L12}
+\indexrow{cyclic}{adjugate}{余因子行列の転置}{12 L12}
+\indexrow{trace}{tangent inequality}{接線による不等式}{13 L13}
+\indexrow{logbound}{nonzero roots}{零でない根}{14 L14}
+\indexrow{secondfactor}{rational canonical form}{有理標準形}{14 L15}
+\indexrow{frame}{kernel frame}{核を指定する枠}{15 P16}
+\indexrow{recurrence}{partial sum}{部分和}{15 (18)}
+\indexrow{witness}{integral representatives}{整数代表}{15 P16}
+\indexrow{exclude}{outer products}{列と行の積}{16 §8}
+\indexrow{scope}{optimal paths}{最適な道}{17 §9}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Junho Yeo, \orig{\textit{The First Two Rank Drops under a Norm Error and a Divisible Error}}（Hexagon 2612.05691v1）。
+
+\paragraph{最小性と例の役割}
+\orig{原典} の冒頭と pp.2–3 の比較を往復する。\pullbref{Pullagurla の定理4b} の行列を作る方向と、動かした行を数えてこれより小さい費用を排除する方向は異なる。p.4 の式 (5) の末尾の $+1$ が切り上げにどう効いたかを確認する。
+\paragraph{二つの整除性を使い分ける}
+pp.5–6 の補題4・5は法 $N$ の解の数え方と連結成分の形を結ぶ。特異な成分ではこの証明を続けられない。p.11 の補題11に戻り、$a$ だけを使うときと、$a+\nu(c)$ まで使うときとで、p.15 の証明がどう分かれるかを見る。
+\paragraph{本文と形式化の違い}
+\zenref{著者配布の v1.1} は Lean 4.34.1 を指定している。p.16 の対応表を、配布資料の \texttt{PROOFS.md} と \texttt{checks/axioms.txt} で照合する。例えば次の名前はいずれも \texttt{ATG} の下にある。
+\begin{center}\small\begin{tabular}{ll}\toprule 原典&宣言名\\\midrule 定理A・B&\texttt{first\_rank\_drop}, \texttt{rank\_loss\_bound}\\定理C&\texttt{path\_rigidity\_real}, \texttt{path\_equality\_iff}\\定理8・9&\texttt{small\_two\_exact}, \texttt{small\_rate\_capped}\\定理10&\texttt{second\_rank\_drop}, \texttt{second\_rank\_paths\_iff}\\命題16&\texttt{frame\_minimum}, \texttt{frame\_example}\\\bottomrule\end{tabular}\end{center}
+\texttt{IsLeast} は下界と達成の両方を含む。原典によると定理9の形式化では行のエルミート簡約とは別の列操作を使う。\portref{GitHub の移植版} は Lean 4.35.0 であり、比較用の問題文と証明を別に置く。元の監査記録はその移植版にそのまま適用できない。
+\paragraph{本巻で確かめた範囲}
+配布資料の照合表154件を確認し、付属の三つの計算を実行して出力の一致を確かめた。本巻では別に、整数行列の全数調査、符号を変えた道の構成、三角行列の丸め、最終章の枠ごとの計算を行った。配布された形式証明の再実行はしていない。p.17 の著者の記述と \metaref{公開時の申告} も参照されたい。
+\notice{読後の問い}{最後に三次の例を四次へ移すと費用が九から二に下がった。四つ目の座標が使えるようになると、どの合同式を別々の行に任せられるか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月29日　v01}\par
+
+\end{document}
