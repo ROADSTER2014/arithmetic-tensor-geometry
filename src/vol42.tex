@@ -1,0 +1,1167 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第42巻　算術テンソル幾何とグラフテンソルの二つの分割　v01},pdfsubject={行列化の階数と相関の限界},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第42巻\quad 算術テンソル幾何とグラフテンソルの二つの分割}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Gref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://arxiv.org/pdf/2612.31998v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\TG}{T_G}
+\newcommand{\RJ}{R_J}
+\newcommand{\RK}{R_K}
+\newcommand{\fw}{f_w}
+\newcommand{\fh}{f_{\wh w}}
+\newcommand{\whW}{\wh W}
+\newcommand{\ga}{\gamma}
+\newcommand{\fro}[1]{\norm{#1}_{\mathrm F}}
+\newcommand{\bi}[1]{\boldsymbol{#1}}
+\newcommand{\sumv}{\mathcal S}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\Jf}{\mathcal J}
+\newcommand{\oplusg}{\boxtimes}
+\newcommand{\cn}{c_*}
+\newcommand{\Ls}{L_*}
+\newcommand{\hp}{h_p}
+\newcommand{\hq}{h_q}
+\newcommand{\cA}{\mathsf A}
+\newcommand{\cB}{\mathsf B}
+\newcommand{\cD}{\mathsf D}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\idn}{\mathbf 1}
+\newcommand{\ddir}{\delta}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,42};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第42巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){グラフテンソルの二つの分割};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){行列化の階数と相関の限界};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=10mm,y=10mm]
+\foreach \i in {-1,1}{
+\draw[sea!60!ink,line width=.45pt,rounded corners=7pt](-5,\i*3.3)rectangle(5,\i*.41);
+\draw[sun!70!ink,line width=.48pt,rounded corners=7pt](\i*4.69,-3.7)rectangle(\i*.43,3.7);}
+\foreach \j in {-5,-4,...,5}{
+\pgfmathsetmacro{\q}{.13*\j}
+\draw[sea!85!white,line width=.54pt](-3.6,2.38) .. controls (-2.8+\q,.41+\q) and (2.8+\q,-.41+\q) .. (3.6,-2.38);
+}
+\foreach \j in {-2,-1,...,2}{
+\pgfmathsetmacro{\q}{.13*\j}
+\draw[ink,line width=4pt](-3.6,-2.38) .. controls (-2.8+\q,-.41-\q) and (2.8+\q,.41-\q) .. (3.6,2.38);
+}
+\foreach \j in {-2,-1,...,2}{
+\pgfmathsetmacro{\q}{.13*\j}
+\draw[sun,line width=.78pt](-3.6,-2.38) .. controls (-2.8+\q,-.41-\q) and (2.8+\q,.41-\q) .. (3.6,2.38);
+}
+\foreach \i/\j/\l in {-1/1/00,1/1/01,-1/-1/10,1/-1/11}{
+\filldraw[draw=white,fill=ink,line width=.7pt](3.6*\i,2.38*\j)circle(.38)node[white]{$\l$};}
+\draw[white,opacity=.62,densely dashed](-5.43,0)--(5.43,0);
+\draw[white,opacity=.62,densely dashed](0,-4.02)--(0,4.02);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \norm{U+V}^{2}+\norm{U-V}^{2}=2(t^{2}+z^{2})$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 四つの添字を持つ一つの表を、行と列の決め方が違う二枚の表の和で表したい。どちらか一方に頼ると、とても多くの積が要る。二枚に仕事を分ければ、それぞれ何項ずつで足りるだろう。さらに、表の値に少しの誤差を認めると、必要な項数の増え方は変わるだろうか。
+
+本巻の中心には一つの円弧がある。二つのベクトルを足した長さと引いた長さは、平行四辺形の法則によって一緒には小さくできない。これが分解の限界を与える。反対向きには、一つの多項式の前半と後半を別の表に渡すと、同じ円弧に到達する。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Zetong Zhu・Jiankang Ren・Qianli Liu, \orig{\textit{Sharp Two-Cut Trade-offs and Three-Cut Separations for Restricted Partition Rank}}（arXiv 2612.31998v1）。二分割に対する定理2.2と定理7.3の第1項を扱い、三分割を許す場合の定理3.3を比較する。厳密な分解の費用はユークリッド空間のテンソル幾何で測る。固定誤差に移る際に \Gref{算術テンソル幾何の共有添字の相関定理} を使う。
+\section*{前提と範囲}
+行列の階数、内積、対数を用いる。第4章では外積代数の演算を補足し、原典付録Aの多項式の構成を読む。スペクトル点の存在と相関定理は引用する。平面上の費用の使い方を \bookref{41}{第41巻} と比較できる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{点の第一ビットを上下、第二ビットを左右で読んでほしい。二つの対角線はどちらの分割も横切るが、片方は二つの分割で同じ向き、もう一方は逆向きに数えられる。線の本数の違いで二組の重さの違いを表した。}
+\chapterfree{円弧が現れる二つの理由}\label{map}
+\noindent 分解に必要な条件を図形から求め、それを達成する構成を多項式から取り出す。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　行と列の選び方}\\同じ配列でも、添字の組み方で階数が変わる};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　二色の分割}\\辺を四種類に分け、達成できる指数の組を記す};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　端点を置く}\\補助点を動かして\\費用の差を測る};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　円弧の内側}\\二つの分割を同時に\\排除する向きを選ぶ};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　整数係数の構成}\\同じ係数を異なる二方向から評価する仕組みを調べる};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　円弧の達成}\\次数を境に分けて\\二項の和を作る};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　近似の限界}\\費用の差を相関の\\減衰に変える};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　第三の分割}\\四角形の例で、分割を一つ増やす効果を比べる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad まず序章と第1章で四つの数を求める。次に第3章と第5章で同じ具体例を比べよう。算術テンソル幾何を使う場所を先に見るなら、第2章の補題から第6章へ進める。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　同じ四つの添字から三つの行列を作る}\label{zero}
+\Cl{原典 pp.1、4、第1節の式(1.1)、第2.1節。全ての対数は、底を指定しない限り自然対数とする。}
+\section{四つの位置に番号を書き込む}\label{flat}
+体 $\F$ 上の四次元配列 $Y=(Y_{ijkl})$ を考える。ここで四次元とは添字の個数を指し、それぞれが動く範囲は別に指定する。まず各添字が $1,2$ を動くとし、
+\[Y_{ijkl}=\delta_{il}\delta_{jk}\]
+とする。$\delta_{ab}$ は $a=b$ なら一、異なれば零。最初と最後の数字、中央の二つの数字がそれぞれ一致するときだけ一が入る。十六成分のうち非零は四個である。
+\paragraph{付け替え}
+行の添字を $(i,j)$、列の添字を $(k,l)$ とすれば、行 $(i,j)$ の一は列 $(j,i)$ だけにある。行を $(i,l)$、列を $(j,k)$ とすれば、行で二値が一致し、列で二値が一致する四つの交点に一がある。添字の順序を $11,12,21,22$ として比べよう。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\name in {0/{ij\mid kl},5.95/{il\mid jk}}{
+\begin{scope}[shift={(\dx,0)}]
+\foreach \i/\nm in {0/11,1/12,2/21,3/22}{
+\node at(.72*\i,.78){\scriptsize $\nm$};
+\node at(-.85,-.72*\i){\scriptsize $\nm$};
+\foreach \j in {0,1,2,3}{\draw[rulegray](.72*\i-.34,-.72*\j-.34)rectangle(.72*\i+.34,-.72*\j+.34);}}
+\node at(1.08,-3.06){$\name$};
+\end{scope}}
+\foreach \i/\j in {0/0,1/2,2/1,3/3}{\fill[tealbook](.72*\i,-.72*\j)circle(.135);}
+\foreach \i in {0,3}{\foreach \j in {0,3}{\fill[coral](5.95+.72*\i,-.72*\j)circle(.135);}}
+\end{tikzpicture}
+\captionof{figure}{丸は係数一、空欄は零。左は置換行列なので階数四。右は二つの非零行が同じで階数一。行の番号と列の番号の意味が異なる。}
+\end{panel}
+このように、添字を二組に分けて一方を行、他方を列として読む操作を行列化という。第三の組み方 $(i,k)$ と $(j,l)$ でも、自分で非零位置を確かめてほしい。
+\section{一つの分割で使う積の個数}\label{split}
+添字位置の集合の空でない真部分集合 $J$ を取り、$J\mid J^c$ という二分割を作る。以下では一つの二分割を単に分割と呼ぶ。向きを逆にしても行列が転置されるだけで階数は同じである。
+\begin{definition}[分割ごとの階数]
+$J$ による行列化の階数を $R_J(Y)$ と書く。これは
+\[Y_{i_J,i_{J^c}}=\sum_{h=1}^r u_h(i_J)v_h(i_{J^c})\]
+に必要な積の最小個数 $r$ に等しい。ここで $i_J$ は $J$ に属する添字を全てまとめた記号である。
+\end{definition}
+実際、$r$ 項で書ければ各列は $r$ 本の $u_h$ の張る空間に入る。逆に列空間の基底を $u_h$ とし、各列の座標を並べれば $v_h$ が求まる。
+\paragraph{足す前に分ける}
+本巻では二つの分割 $J,K$ を指定し、
+\[X=X_J+X_K,\qquad R_J(X_J)\le r_J,\quad R_K(X_K)\le r_K\]
+とする。$X_J$ の $K$ に関する階数は制限しない。従って $R_J(X)$ が大きくても、大半を $X_K$ が引き受けているかもしれない。二つの配列で大きな成分を互いに打ち消すことも自由である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=30mm](a)at(0,0){$J$ の行列として\\積を $r_J$ 個まで};
+\node[alt,text width=31mm](b)at(4.6,0){添字の順を戻し\\配列を足す};
+\node[blk,text width=30mm](c)at(9.2,0){$K$ の行列として\\積を $r_K$ 個まで};
+\draw[go](a)--(b);\draw[go](c)--(b);
+\end{tikzpicture}
+\captionof{figure}{二つの行列化を同じ配列の添字で読み直す。中央は和を取る場所を表す。階数を比べるのはそれぞれの行列である。}
+\end{panel}
+\section{大きくする量を決める}\label{expo}
+例えば四つの添字の範囲を $1,\ldots,d$ に広げると、先の二つの階数は $d^2$ と一になる。一般に $d$ を大きな整数とし、項数に
+\[r_J\le d^{a+o(1)},\qquad r_K\le d^{b+o(1)}\]
+という制約を課す。$a,b$ をそれぞれの予算と呼ぶ。例えば $7d^a(\log d)^4$ も指数 $a$ の範囲に入る。余分な因子の対数を $\log d$ で割ると零に近付くからである。
+\begin{definition}[達成可能性]
+十分大きい全ての $d$ で指定された目標に対して制約を満たす分解が存在するとき、$(a,b)$ は達成可能という。厳密な場合には $X=Y$、近似の場合には $\F=\R,\C$ で $\fro{Y-X}\le\eps\fro Y$ を要求する。$\eps$ は $d$ によらず $0<\eps<1$ とする。
+\end{definition}
+フロベニウスノルムは全成分の絶対値の二乗を足したものの平方根である。行列化を変えても同じ値になる。原典では成分を零に指定して分割を閉じる場合もある。予算が零でも $d^{o(1)}$ 項を許すので、閉じることとは区別する。
+\exercises
+\begin{exercise}
+序章の $Y$ を $ik\mid jl$ で行列化したときの階数は何か。
+\end{exercise}
+\begin{proof}[解答]
+行 $(i,k)$ が決まると $j=k,l=i$ だから列 $(k,i)$ だけが一。全ての行で異なる列になるので $d$ 通りずつなら階数 $d^2$ である。
+\end{proof}
+\begin{exercise}
+$r=\ceil{\exp(\sqrt{\log d})}$ は予算零で使えるか。
+\end{exercise}
+\begin{proof}[解答]
+使える。$\log r/\log d\to0$ である。実際の項数は無限に増えてもよい。
+\end{proof}
+\begin{exercise}
+ある非零の $Y$ に対し $X=0$ が許される最小相対誤差を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\fro{Y-0}/\fro Y=1$。誤差を一未満に限ることで全ての成分を零にするだけの近似が除かれる。
+\end{proof}
+\chapter{分割を横切る辺を数える}\label{c1}
+\Cl{原典 pp.1、4、6–7、第2.1、2.4節、式(1.2)。辺の両端に同じ番号を置き、頂点ごとに手元の番号を束ねる。}
+\section{辺一つが作る等式}\label{graph}
+自己ループを持たない固定した有限多重グラフ $G=(V,E)$ を用いる。平行な辺は区別する。辺 $e=ij$ に正整数 $n_e$ を付け、端点ごとに $\F^{n_e}$ を置く。標準基底を $e_s$ と書くと、同じ添字を二点で共有するテンソルは
+\[E_{ij}(n_e)=\sum_{s=1}^{n_e}e_s\otimes e_s .\]
+二点を行と列とすれば $n_e$ 次単位行列である。
+\begin{definition}[グラフテンソル]
+全ての辺に独立な番号を付ける。各辺の $E_{ij}(n_e)$ のテンソル積を取り、同じ頂点の因子をまとめたテンソルを
+\[\TG(\mathbf n)=\bigotimes_{e=ij\in E} E_{ij}(n_e)\]
+と書く。成分は全ての辺で番号が一致すれば一、どこかで違えば零である。
+\end{definition}
+\begin{example}[三頂点の道]
+二つの辺の大きさを $m,n$ とする。中央の空間は $\F^m\otimes\F^n$ なので
+\[\TG=\sum_{s=1}^m\sum_{t=1}^n e_s\otimes(e_s\otimes e_t)\otimes e_t .\]
+中央と両端に分ければ階数は $mn$。左端だけを切り離せば、$t$ の和はもう一方に閉じるため階数は $m$ になる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y in {0,2}{
+\draw[tealbook,very thick](0,\y)--node[above,pos=.3]{$s$}(4,\y)--node[above,pos=.66]{$t$}(8,\y);
+\foreach \i/\x in {1/0,2/4,3/8}{\node[blk,minimum size=8mm]at(\x,\y){$\i$};}}
+\draw[coral,thick,rounded corners](2.05,1.18)rectangle(5.95,2.82);
+\draw[coral,thick,rounded corners](-.94,-.79)rectangle(1.9,.79);
+\node[right]at(8.9,2){$mn$};\node[right]at(8.9,0){$m$};
+\end{tikzpicture}
+\captionof{figure}{枠の境界を通る辺の大きさを掛ける。下の図では右の辺が長くても、その番号は枠の外だけで和を取れる。}
+\end{panel}
+\section{一つの分割での厳密な階数}\label{direct}
+分割 $J\mid J^c$ の一方から他方に渡る辺の集合を $\partial J$ と書く。端点が同じ側にある辺は内部辺という。
+\begin{prop}[原典第2.1節]
+\[R_J(\TG)=N_J:=\prod_{e\in\partial J}n_e .\]
+実数体・複素数体では零でない特異値は全て等しく、その二乗は内部辺にわたる $n_e$ の積に等しい。
+\end{prop}
+\begin{proof}
+横切る各辺に一つずつ値を与えたものを $\alpha$ とする。$J$ 側の端点を $\alpha$ で固定し、内部辺は全ての値を足し合わせたベクトルを $u_\alpha$ とする。反対側にも $v_\alpha$ を作れば
+\[\TG=\sum_{\alpha}u_\alpha\otimes v_\alpha .\]
+異なる $\alpha$ は両側で異なる添字の組を指定する。従って両側とも台が互いに素な非零ベクトルの族で、任意の体で各族は一次独立。よって項数がそのまま階数になる。実数体・複素数体なら両族は直交し、各ノルムの二乗はその側の内部辺の大きさの積で一定。両側を規格化すれば特異値分解が得られる。
+\end{proof}
+$n_e=d^{w_e+o(1)}$、$w_e\ge0$ とする。グラフは固定しているから $N_J$ の指数は $w(J)=\sum_{e\in\partial J}w_e$。この分割だけで分解するときの指数を直接指数と呼ぶ。
+\section{四つの区画}\label{four}
+頂点 $i$ に二ビットの番号を付ける。第一ビットは $i\in J$ なら零、そうでなければ一。第二は $K$ に対して同じ約束にする。各辺を両端の番号で分類する。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[tealbook!7,rounded corners](-.85,.48)rectangle(7.05,2.23);
+\fill[coral!12,rounded corners](-.67,-2.08)rectangle(1.08,2.14);
+\draw[tealbook,line width=1.4pt](0,1.35)--node[left]{$u$}(0,-1.35);
+\draw[coral,line width=1.4pt](0,1.35)--node[above]{$v$}(6.2,1.35);
+\draw[ink,thick](0,1.35)--node[above,pos=.29]{$t$}(6.2,-1.35);
+\draw[slate,thick,dashed](0,-1.35)--node[above,pos=.73]{$z$}(6.2,1.35);
+\foreach \i/\j/\nm in {0/1.35/00,6.2/1.35/01,0/-1.35/10,6.2/-1.35/11}{
+\node[draw=ink,fill=white,circle,inner sep=4pt]at(\i,\j){$\nm$};}
+\node[tealbook,right]at(7.36,1.35){上段 $J$};
+\node[coral,below]at(.22,-2.12){左列 $K$};
+\end{tikzpicture}
+\captionof{figure}{同じ種類の辺は合計の重さで考える。縦の辺は $J$ だけを、横の辺は $K$ だけを横切る。斜めの交点はグラフの頂点ではない。}
+\end{panel}
+\begin{center}\small\begin{tabular}{cll}\toprule 合計&横切る分割&区画の組\\\midrule $u$&$J$ だけ&$00$ と $10$、または $01$ と $11$\\$v$&$K$ だけ&$00$ と $01$、または $10$ と $11$\\$t$&両方&$00$ と $11$\\$z$&両方&$01$ と $10$\\\bottomrule\end{tabular}\end{center}
+同一区画内の辺はどちらの階数にも寄与しない。$P=t+z$、$P_0=\abs{t-z}$ と置く。直接指数は順に $u+P,v+P$ である。
+\section{どちらの予算も直接指数を下回るとき}\label{region}
+\begin{theorem}[二分割の領域、原典定理2.2、7.3]
+両分割を使用可能とする。厳密な場合は任意の体で、固定誤差の場合は実数体・複素数体で、$(a,b)$ が達成可能となる必要十分条件は次のいずれかが成り立つことである。
+\[
+\begin{array}{ll}
+\text{第一}&a\ge u+P,\\
+\text{第二}&b\ge v+P,\\
+\text{第三}&tz>0,\qquad\pos{a-u}^2+\pos{b-v}^2\ge 2(t^2+z^2).
+\end{array}
+\]
+ここで $s_+=\max(0,s)$ とする。厳密な分解は整数ベクトルの外積の和として構成できる。領域外では、許された和と目標との相関の二乗が $d$ のある負の冪以下に落ちる。
+\end{theorem}
+最初の二つは一方だけで作る条件である。以下では比較のため
+\[u=1,\qquad v=\tfrac12,\qquad t=2,\qquad z=1\]
+を繰り返し使う。直接指数は $4,7/2$。$a=3$ とすれば、第三の式で $b\ge1/2+\sqrt6$ が現れる。どちらの直接指数にも達していない点が可能になるのである。
+\exercises
+\begin{exercise}
+二重辺の大きさが $m,n$ のとき、同じ両端を結ぶ一辺にまとめると大きさはいくらか。
+\end{exercise}
+\begin{proof}[解答]
+番号の対を一つの番号にする全単射があるので $mn$。重さの記法では加算になる。
+\end{proof}
+\begin{exercise}
+三頂点の道で左端を切り離す行列化の非零特異値とその本数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+右辺が内部なので各特異値は $\sqrt n$。左の辺を通る $m$ 通りに対応して $m$ 本ある。二乗和は $mn$ で全非零成分の個数に等しい。
+\end{proof}
+\begin{exercise}
+区画 $11$ が空のとき、第三の条件だけで達成可能になる点はあるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。$00$ と $11$ を結ぶ辺は存在せず $t=0$ で、第三の条件は使えない。
+\end{proof}
+\begin{exercise}
+章末の具体例で $a=3,b=5/2$ の場合を判定せよ。
+\end{exercise}
+\begin{proof}[解答]
+どちらも直接指数未満。第三の式の左辺は $2^2+2^2=8$、右辺は $10$ なので領域外となる。第6章では相関の上界を数で出す。
+\end{proof}
+\chapter{一つの配置で二つの費用を測る}\label{c2}
+\Cl{原典 pp.4–5、第2.2、2.3節、式(2.1)–(2.4)。最初は厳密な分解だけを考える。この章の上界は第6章でそのまま近似にも使う。}
+\section{距離に比例する費用}\label{prices}
+辺の端点を平面上に置く。同じ頂点に属する別の辺の端点を、別々の場所に置いてよい。この自由が重要である。元の頂点で一つのベクトルにまとめていた空間は、添字の組から元の因子を読み出して区別する。
+\paragraph{幾何学的な規格化}
+$\R^k$ の有限集合 $S$ に対し、各成分が独立な標準正規変数である $g$ を使い
+\[\Delta(S)=\sqrt{2\pi}\,\E\max_{x\in S}\pair{g}{x}\]
+と置く。ここで $\pair{g}{x}$ は通常の実内積。全点を同じだけ動かすと増分は平均零だから平行移動不変である。二点なら一方を原点に移して
+\[\Delta(\{0,x\})=\sqrt{2\pi}\norm x\,\E\max(0,g_1)=\norm x.\]
+平面の単位円板内に点が収まれば $\Delta(S)\le\sqrt{2\pi}\E\norm g=\pi$。極座標で $\E\norm g=\int_0^\infty r^2 e^{-r^2/2}\dd r=\sqrt{\pi/2}$ と計算した。
+\begin{definition}[スペクトル点から来る費用]
+直径が正の各 $S$ で、零に零、単位に一を与え、局所線形写像で増えず、直和に関して加法的、対応する因子をまとめるテンソル積に関して乗法的な非負関数 $F_S$ を使う。費用は
+\[H(X)=\Delta(S)\log F_S(X),\qquad H(0)=-\infty\]
+とする。使わない点の追加で費用が変わらず、$P\subset S$ の全点が同じ $n$ 通りの添字を使うときの費用が $\Delta(P)\log n$ となる系を用いる。
+\end{definition}
+このような系の存在は原典第2.2節が文献8から引用している。二点の共有なら「距離 $\times\log n$」である。テンソル積の費用は和で、和の費用については同じ出力点集合にそろえてから
+\[
+\begin{aligned}
+ H\left(\sum_{i=1}^m X_i\right)
+ &\le\Delta(S)\log\left(\sum_{i=1}^m\exp\frac{H(X_i)}{\Delta(S)}\right)\\
+ &\le\max_i H(X_i)+\Delta(S)\log m .
+\end{aligned}
+\]
+第一行は別々の直和ブロックを各点で重ねる局所写像による。第二行では最大の項を $m$ 回足して上から抑えた。
+\section{グラフで向きを選ぶ}\label{endpoint}
+各辺 $e=ij$ の端点を単位ベクトル $u_{ie}$ と $u_{je}=-u_{ie}$ の位置に置く。出力点の集合を $S$ とする。各辺の長さは二であり、向きをどう選んでも目標の費用は変わらない。
+\[\wh w_e=\frac{\log n_e}{\log d},\quad \whW=\sum_e\wh w_e,\qquad H(\TG)=2\whW\log d.\]
+ここでは極限の重さ $w_e$ でなく、その大きさ $d$ で実際に使った重さ $\wh w_e$ で測る。少なくとも一つの $n_e>1$ を仮定する。全て一なら目標は単純テンソルである。
+\paragraph{片側に残るベクトル}
+重さの列 $v$ に対し
+\[f_v(J)=\sum_{i\in J}\sum_{e\ni i}v_e u_{ie}.\]
+内部辺では両端の寄与が相殺される。反対側に替えると $f_v(J^c)=-f_v(J)$ だからノルムは変わらない。横切る辺だけが同じ方向を向けば最大値 $\sum_{e\in\partial J}v_e$ を取る。ただし $J$ で最大にする選択が $K$ でも最大を与えるとは限らない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate!55](0,0)circle(1.83);
+\foreach \ang in {23,112,-37}{
+\draw[slate,densely dotted](\ang:1.83)--(\ang:-1.83);
+\draw[go](0,0)--(\ang:1.83);
+\fill[coral](\ang:-1.83)circle(.055);}
+\node[below]at(0,-1.96){辺ごとの両端};
+\begin{scope}[shift={(5.4,-.93)}]
+\draw[go](0,0)--(1.7,.72);
+\draw[go](1.7,.72)--(1.02,2.42);
+\draw[go](1.02,2.42)--(2.47,1.31);
+\draw[->,>=Stealth,coral,line width=1.1pt](0,0)--node[below right]{$f_v(J)$}(2.47,1.31);
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{同じ重さの三辺が $J$ を横切る例。左で $J$ に属する端を矢印で表し、右でその三本を足した。内部辺は両端を足すと零になる。}
+\end{panel}
+\section{二つの補助点を少し離す}\label{aux}
+$J$ で階数 $r_J\ge1$ の項 $X_J$ を作る。補助点 $p,q$ の間に大きさ $r_J$ の共有添字を渡し、それぞれで階数分解の左右のベクトルを出力する。各出力を所定の位置に移すには、同じ次元の共有添字を張り、出発点にある元の添字と等しい成分を縮約すればよい。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate,dashed](0,0)circle(2.14);
+\foreach \ang in {142,203,76}{
+\coordinate(p\ang)at(\ang:2.14);
+\coordinate(q\ang)at(\ang:-2.14);
+\fill[tealbook](p\ang)circle(.07);\fill[coral](q\ang)circle(.07);
+\draw[go](-.64,.21)--(p\ang);\draw[go,coral](.64,-.21)--(q\ang);}
+\draw[ink,very thick](-.64,.21)--(.64,-.21);
+\fill[ink](-.64,.21)circle(.06)node[below]{$p$};
+\fill[ink](.64,-.21)circle(.06)node[above]{$q$};
+\node[blk,anchor=west,text width=48mm]at(3.12,.78){中央の線の費用\\$\norm{p-q}\log r_J$};
+\node[alt,anchor=west,text width=48mm]at(3.12,-.81){端へ向かう線の費用\\$\norm{p-u_{ie}}\log n_e$ など};
+\end{tikzpicture}
+\captionof{figure}{二点で階数分解を作り、出力を運ぶ。補助点の位置は分割ごとに選べる。色を付けた端点の位置は目標と全ての項で共通にする。}
+\end{panel}
+\begin{lemma}[費用の差、原典補題2.1]
+$\wh a_J=\log_d r_J$ とし、$\delta_J=\norm{\fh(J)}-\wh a_J>0$ とする。どの系に対しても
+\[H(X_J)\le H(\TG)-\frac{\delta_J^2}{\whW}\log d.\]
+\end{lemma}
+\begin{proof}
+$z=\fh(J)/\norm{\fh(J)}$、$p=sz,\ q=-sz$ とする。単位ベクトル $u$ について
+\[\norm{u-sz}=\sqrt{1-2s\pair uz+s^2}\le1-s\pair uz+s^2/2 .\]
+この式に端点の重さを掛けて足す。$J$ の側は一次の項が $-s\pair{\fh(J)}z$、反対側も二つの負号が打ち消し合うので同じ値になる。二次の項は全ての辺の両端分で $\whW s^2$。中央の線の費用を加えると
+\[
+\begin{aligned}
+ H(X_J)/\log d
+ &\le 2\whW-2s\norm{\fh(J)}+\whW s^2+2s\wh a_J\\
+ &=2\whW-\delta_J^2/\whW+\whW(s-\delta_J/\whW)^2 .
+\end{aligned}
+\]
+$s=\delta_J/\whW$ と取ればよい。この値は一以下である。
+\end{proof}
+\section{順番を違えない}\label{quantifier}
+$\TG$ が $m$ 個の非零成分の厳密な和であり、その全てで $\delta_J\ge\delta>0$ なら、同じ出力で和の上界を使って
+\[\frac{\delta^2}{\whW}\log d\le\Delta(S)\log m .\]
+従って $m$ が固定で $\whW$ が有界なら正の差を保ったまま $d$ を大きくすることはできない。極限での必要条件は次のようになる。
+\notice{原典の式(2.4)}{端点のどの置き方に対しても、使える分割の少なくとも一つで $a_J\ge\norm{\fw(J)}$ が成り立つ。}
+実際、ある一つの配置で全分割に対して逆の厳密な不等式があれば、分割が有限個なので最小の差も正。$\wh w_e\to w_e$ と $\wh a_J\le a_J+o(1)$ により大きな $d$ で差の半分は残る。零の成分は除けばよい。
+\exercises
+\begin{exercise}
+$\Delta(S)$ が点を増やしても小さくならないことを示せ。
+\end{exercise}
+\begin{proof}[解答]
+各 $g$ を固定したとき、最大値を取る範囲が大きくなっている。期待値を取っても不等号は同じである。
+\end{proof}
+\begin{exercise}
+$J$ 内部にある辺が $\fh(J)$ には現れないのに $\whW$ に現れる理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+一次の項は反対向きの内積を足すので相殺する。一方、移動距離の二次の上界では両端の重さを同じ符号で足す。
+\end{proof}
+\begin{exercise}
+$\whW=5,\ \norm{\fh(J)}=3,\ \wh a_J=2$ なら最適化した $s$ と保証される差はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$s=1/5$、差は少なくとも $(\log d)/5$。$s=0$ の場合は両補助点が原点なのでこの差は得られない。
+\end{proof}
+\begin{exercise}
+$J$ を排除する配置と $K$ を排除する別の配置を見つければ十分か。
+\end{exercise}
+\begin{proof}[解答]
+十分ではない。一方の配置で使った費用の上界を、別の出力配置での和に代入できないためである。補助点だけは項ごとに変えられる。
+\end{proof}
+\chapter{円弧より下では何が起こるか}\label{c3}
+\Cl{原典 pp.6–7、第2.4節、定理2.2の必要性。第1章の $u,v,t,z$ はいずれも非負である。$\pos{s}$ は $s$ の正の部分とする。}
+\section{同じ向きと逆向き}\label{two}
+両方を横切る辺のうち $00$ と $11$ を結ぶものは、$00$ 側の向きを全てそろえる。$01$ と $10$ を結ぶものは $01$ 側の向きを全てそろえる。重さを掛けて足した結果をそれぞれ $U,V$ と書けば
+\[\norm U=t,\qquad \norm V=z .\]
+$J$ 側にあるのは $00$ と $01$ だから、寄与は $U+V$。$K$ 側にあるのは $00$ と $10$ なので、寄与は $U-V$ である。
+\begin{center}\small\begin{tabular}{ccc}\toprule 種類&$J$ の寄与&$K$ の寄与\\\midrule $00$ と $11$&$U$&$U$\\$01$ と $10$&$V$&$-V$\\$J$ だけを横切る&合計の長さを $u$ にできる&零\\$K$ だけを横切る&零&合計の長さを $v$ にできる\\\bottomrule\end{tabular}\end{center}
+ここで片方だけを横切る辺は、もう一方に対して内部辺である。従って $J$ だけを横切る辺は $U+V$ と、$K$ だけなら $U-V$ と同じ方向にそろえられる。合成ベクトルが零なら任意の共通方向を選ぶ。二つの選択は干渉しない。
+\[\norm{\fw(J)}=u+x,\quad\norm{\fw(K)}=v+y,\qquad x=\norm{U+V},\quad y=\norm{U-V}.\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate,dashed](0,0)--(3.85,0)--(5.33,2.16)--(1.48,2.16)--cycle;
+\draw[go](0,0)--node[below]{$U$}(3.85,0);
+\draw[go](0,0)--node[above left,pos=.34]{$V$}(1.48,2.16);
+\draw[->,coral,very thick](0,0)--(5.33,2.16);
+\draw[->,ink,very thick](1.48,2.16)--(3.85,0);
+\node[ink]at(-1.48,1.49){$U-V$};
+\draw[ink,thin](-.84,1.49)--(2.215,1.49);
+\node[coral]at(6.52,1.43){$U+V$};
+\draw[coral,thin](5.86,1.43)--(3.53,1.43);
+\draw[tealbook,thick](5.33,2.16)--(6.82,2.76)node[right]{$u$};
+\draw[tealbook,thick](3.85,0)--(4.55,-.64)node[right]{$v$};
+\end{tikzpicture}
+\captionof{figure}{二本の対角線を、それぞれ単独で横切る辺の寄与だけ伸ばす。二本を別々の平行四辺形から取ることはできない。}
+\end{panel}
+\section{回転で描く境界}\label{arc}
+$tz>0$ とし、角度を $\theta\in[0,\pi]$ とする。内積による展開で
+\[
+\begin{aligned}
+ x^2&=t^2+z^2+2tz\cos\theta,\\
+ y^2&=t^2+z^2-2tz\cos\theta,\\
+ x^2+y^2&=2(t^2+z^2)=P^2+P_0^2.
+\end{aligned}
+\]
+$x$ は $P_0$ から $P$ までの全ての値を取れる。そのとき $y=h(x)=\sqrt{P^2+P_0^2-x^2}$。従って $(x,y)$ は第一象限の円のうち、$(P_0,P)$ と $(P,P_0)$ の間を動く。平面で十分な理由は、二本の方向のなす角が全て実現できるからである。
+\begin{panel}
+\begin{tikzpicture}[x=1.48cm,y=1.48cm]
+\draw[ax](-.24,0)--(4.2,0)node[right]{$x$};
+\draw[ax](0,-.24)--(0,3.8)node[above]{$y$};
+\draw[slate,dashed](1,0)--(1,3)--(0,3);
+\draw[slate,dashed](3,0)--(3,1)--(0,1);
+\draw[very thick,tealbook,domain=1:3,samples=81]plot(\x,{sqrt(10-\x*\x)});
+\foreach \i in {1,2,3}{\node[below]at(\i,0){$\i$};\node[left]at(0,\i){$\i$};}
+\draw[coral,dashed](0,2)--(2,2)--(2,0);
+\fill[coral](2,2)circle(.04)node[below left]{$(2,2)$};
+\draw[go,coral](2,2)--(2.236,2.236);
+\fill[tealbook](2.236,2.236)circle(.04)node[right]{$(\sqrt5,\sqrt5)$};
+\fill[ink](1,3)circle(.035)node[above]{$(1,3)$};
+\fill[ink](3,1)circle(.035)node[right]{$(3,1)$};
+\end{tikzpicture}
+\captionof{figure}{$t=2,\ z=1$ で単独の重さを引いた座標。$(2,2)$ の右上に円弧上の点がある。双方の予算を同じ配置で厳密に超えることができる。}
+\end{panel}
+\begin{example}[第1章の不可能な組]
+$(a,b)=(3,5/2)$ から $(u,v)=(1,1/2)$ を引くと $(2,2)$。$U,V$ を直交させれば $x=y=\sqrt5$ であり、両方で $\sqrt5-2>0$ の差がある。第2章の必要条件に反する。この余裕の大きさを覚えておこう。
+\end{example}
+\section{等号を含める側}\label{strict}
+両方の直接指数を下回るとし、$A=a-u,\ B=b-v$ と書く。第2章の必要条件が言うのは
+\[\text{全ての }x\in[P_0,P]\text{ について }\quad A\ge x\quad\text{または}\quad B\ge h(x)\]
+である。ここで $A<P$。$x>A$ を満たすたびに、第二の不等式が必要になる。
+\begin{prop}[直接指数の下での必要条件]
+$tz>0$ のとき、両方を下回りながら達成可能なら
+\[P_0<A<P,\qquad B\ge h(A).\]
+\end{prop}
+\begin{proof}
+もし $A\le P_0$ なら $x>P_0$ を $P_0$ に限りなく近付ければ $B\ge h(P_0)=P$。これは $b<v+P$ に反する。よって $A>P_0$。今度は $x>A$ を $A$ に近付ければ $B\ge h(A)$ が従う。
+\end{proof}
+$B> P_0$ も従う。従って両方とも正で、必要条件は $\pos A^2+\pos B^2\ge P^2+P_0^2$ と書ける。逆にこの式と $A,B<P$ を仮定すれば、例えば $A\le P_0$ では左辺が右辺未満になってしまう。よって二つの書き方は同値である。
+\paragraph{境界を取り違えないために}
+$B=h(A)$ のとき、$x>A$ を選ぶと必ず $h(x)<B$。二成分を同時には排除できない。これは達成できるという証明ではない。境界を含めた十分性は、第4章の多項式と第5章の切り分けで初めて分かる。
+\section{どちらかの対角線がないとき}\label{degenerate}
+$t=0$ または $z=0$ なら $P_0=P$。一方のベクトルが零なので $x=y=P$ となる。一方だけを横切る辺をそれぞれの向きにそろえれば、$u+P,v+P$ を同時に実現できる。$P=0$ なら各分割の専用の辺だけでよい。結局どちらか一つの直接指数に達することが必要である。
+\begin{example}[対称な場合との違い]
+$u=v=0$ とする。$(t,z)=(1,1)$ なら $P=2,P_0=0$ で、共通予算 $a=b$ の最小候補は $\sqrt2$。一方 $(t,z)=(2,0)$ では $P=2$ は同じだが、二を下回る共通予算は不可能である。直接指数の和だけからは差が分からない。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}
+$t=3,z=2$ で $x=4$ となるとき $y$ と $\cos\theta$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$x^2+y^2=26$ なので $y=\sqrt{10}$。$16=13+12\cos\theta$ より $\cos\theta=1/4$。
+\end{proof}
+\begin{exercise}
+$t=z>0$、$u=v=0$ のとき、円弧と直線 $a=b$ の交点を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2a^2=4t^2$ から $a=b=\sqrt2\,t$。これは直接指数 $2t$ より小さい。
+\end{proof}
+\begin{exercise}
+$P_0=1,P=3,A=1$ で $B=2.999$ とする。なぜ $x=1$ だけを調べたのでは足りないか。
+\end{exercise}
+\begin{proof}[解答]
+$A=x$ で第一条件が成立してしまう。$x$ を一よりわずかに大きくしても $h(x)$ はまだ $2.999$ より大きい。そこで初めて両方の厳密な違反となる。
+\end{proof}
+\begin{exercise}
+$a<u$ となる点が全領域から排除されるとは限らない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$b\ge v+P$ なら $K$ だけで全体を作れる。その場合には $J$ の予算を使わない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{三方向から読める整数係数多項式}\label{c4}
+\Cl{原典 p.6、補題2.3、式(2.5)、(2.6)、pp.34–36、付録A。第5章には最初の節の補題だけで進める。後半は構成が整数係数で働く仕組みを見たい読者のために置いた。}
+\section{一つの多項式に何を要求するか}\label{crossing}
+$I,J$ を同じ $d^{t+o(1)}$ 通りの集合から、$\alpha,\beta$ を同じ $d^{z+o(1)}$ 通りの集合から取る。$t,z>0$ とする。この章の $J$ は添字の名である。四添字の分割に次の名前を付ける。
+\begin{center}\small\begin{tabular}{ccl}\toprule 名前&行と列&等式 $\delta_{IJ}\delta_{\alpha\beta}$ の階数\\\midrule $0$&$I\alpha\mid J\beta$&二つの大きさの積\\$1$&$IJ\mid\alpha\beta$&一\\$\infty$&$I\beta\mid J\alpha$&二つの大きさの積\\\bottomrule\end{tabular}\end{center}
+$\cn=2\left(\int_0^\infty\log(1+e^{-s})\dd s\right)^{1/2}$、$M=(\log d/\cn)^2$ とする。$M$ は $d$ の冪に比べてゆっくり増える。
+\begin{lemma}[交差を表す多項式、原典補題2.3]
+各成分が整数係数の多項式となる四階テンソル
+\[F(X)=\sum_{i=0}^{\Ls} F_i X^i=\sum_{i=0}^{\Ls} G_i(X-1)^i\]
+で、$F(1)_{IJ\alpha\beta}=\delta_{IJ}\delta_{\alpha\beta}$ かつ $\Ls=(2t^2+2z^2+o(1))M$ を満たすものがある。その係数の階数は一様に
+\[
+\begin{aligned}
+ R_0(F_i),\ R_1(G_i)&\le d^{\sqrt{i/M}+o(1)},\\
+ R_\infty(F_i),\ R_\infty(G_i)&\le d^{\sqrt{(\Ls-i)/M}+o(1)}.
+\end{aligned}
+\]
+いずれの上界にも整数ベクトルの外積による分解がある。
+\end{lemma}
+\paragraph{何が便利なのか}
+$F(1)=\sum_iF_i$ であり、次数の低い部分は $0$ の分割で、次数の高い部分は $\infty$ の分割で安くなる。さらに $X=1$ の近くに展開し直すと、今度はもう一つの分割での階数も分かる。二つの分割を使う段階で $G_i$ は不要だが、第7章で三つ目を使うときに効く。
+\begin{panel}
+\begin{tikzpicture}[x=.85cm,y=.76cm]
+\draw[ax](-.15,0)--(10.92,0)node[right]{$i/M$};
+\draw[ax](0,0)--(0,3.91)node[above]{指数};
+\draw[tealbook,very thick,domain=0:10,samples=121]plot(\x,{sqrt(\x)});
+\draw[coral,very thick,domain=0:10,samples=121]plot(\x,{sqrt(10-\x)});
+\node[tealbook]at(8.65,3.54){$R_0(F_i)$};
+\node[coral]at(1.42,3.52){$R_\infty(F_i)$};
+\draw[slate,dashed](4,0)--(4,3.02);
+\node[below]at(4,0){$4$};\node[below]at(10,0){$10$};
+\fill[tealbook](4,2)circle(.055);
+\fill[coral](4,2.449)circle(.055);
+\end{tikzpicture}
+\captionof{figure}{$t=2,z=1$ として、指数の主項を描いた。縦線で切ると、左側では増加する曲線が二以下、右側では減少する曲線が $\sqrt6$ 以下になる。}
+\end{panel}
+\section{有限集合をエネルギーで数える}\label{energy}
+非負整数の有限部分集合 $I$ を一つの状態と呼び、
+\[h(I)=\sum_{j\in I}(j+1/2),\qquad D(B)=\#\{I:h(I)\le B\}\]
+と置く。例えば $B=2$ で許されるのは $\varnothing,\{0\},\{1\},\{0,1\}$ の四つ。添字の個数をこのような状態数で用意する。
+\begin{prop}[原典の式(A.1)]
+\[\log D(B)=\cn\sqrt B+O(1+B^{1/4}).\]
+\end{prop}
+\begin{proof}
+$A=\cn^2/4$ とする。$s>0$ に対し
+\[Z(s)=\sum_I e^{-s h(I)}=\prod_{j\ge0}(1+e^{-s(j+1/2)})\]
+とおく。各集合に確率 $e^{-s h(I)}/Z(s)$ を与えると、$j$ が入るかどうかは独立で、入る確率は $(1+e^{s(j+1/2)})^{-1}$。従って $s\downarrow0$ のとき
+\[\log Z(s)=A/s+O(1),\quad \E h=A/s^2+O(1/s),\quad\op{Var} h=O(s^{-3}).\]
+第一式では $\log(1+e^{-x})$、第二式では $x/(1+e^x)$、第三式では $x^2e^x/(1+e^x)^2$ の刻み $s$ の中点和を使った。導関数の絶対値が可積分なので、刻みを掛けた和と積分との差は $O(s)$。最初の二つの積分が等しいことは部分積分による。
+上界は $D(B)\le e^{sB}Z(s)$ に $s=\sqrt{A/B}$ を代入する。下界は十分大きい定数 $K$ を取り、$s=\sqrt{A/(B-KB^{3/4})}$ とする。平均は $B-KB^{3/4}+O(\sqrt B)$、標準偏差は $O(B^{3/4})$。チェビシェフの不等式により $B-2KB^{3/4}\le h\le B$ の確率は十分大きい $B$ で $1/2$ 以上になる。この範囲の一状態の確率は高々 $e^{-s(B-2KB^{3/4})}/Z(s)$ だから
+\[\log D(B)\ge s(B-2KB^{3/4})+\log Z(s)-\log 2=2\sqrt{AB}+O(B^{1/4}).\]
+これで主項が一致する。
+\end{proof}
+従って必要な状態を初めて含む半整数の上限を二組でそれぞれ $H,E$ とすれば、$H/M\to t^2,\ E/M\to z^2$。$N_0=\ceil{H+E}$ と置くと $2N_0/M\to2(t^2+z^2)$ となる。この $2N_0$ が多項式の次数の上限になる。
+\section{中間に入れる状態を制限する}\label{exterior}
+\paragraph{外積と削除}
+整数上の外積代数で、状態を小さい順に並べた基底ベクトルと同一視する。$c_j$ は左から $j$ を外積する操作、$a_j$ は $j$ を取り除き、それより小さい元の個数に応じて符号を付ける操作である。既にある元の追加や、ない元の削除では零になる。例えば
+\[c_2\{0\}=-\{0,2\},\qquad a_2\{0,2\}=-\{0\},\qquad a_ic_j+c_ja_i=\delta_{ij}\id .\]
+原典付録Aの形式的な級数を、変数を大文字にして書く。
+\[\psi(X)=\sum_{j\ge0}(c_jX^j+a_jX^{-j-1}),\qquad \del^{(i)}X^b=\binom bi X^{b-i}.\]
+負の整数 $b$ でも二項係数は整数である。$Y_I(X)$ は $i\in I$ の昇順に $\del^{(i)}\psi(X)$ を掛け、各項で追加を左、削除を右に置換の符号だけを付けて並べたもの。空積は恒等作用素とする。この並べ替えを正規順序という。
+\paragraph{一つの冪の効果}
+追加の項は冪が $b=j-i$、エネルギー変化は $j+1/2=b+i+1/2$。削除なら $b=-j-1-i$ で変化は $-j-1/2=b+i+1/2$。従って $[X^b]Y_I(X)$ はエネルギーを $h(I)+b$ だけ変える。
+\paragraph{行列成分を作る}
+$\abs I=\abs J=m$ のときに限って、$h=h(I),h'=h(J),e=h(\alpha),e'=h(\beta)$ とし
+\[\wt F(X)_{IJ\alpha\beta}=X^{N_0}(1-X)^{h+h'}\pair{\alpha}{Y_I(1)Y_J(X)\beta}\]
+を使う。個数が違う成分は零である。$h+h'$ は整数。二つの正規順序の間で削除と追加を交換すると、前の交換関係によって二つの演算が一対ずつ消える項が生じる。微分前の対応する和は $\sum_{r\ge0}Y^{-r-1}X^r=(Y-X)^{-1}$。両方の分割微分を掛け $Y=1$ とした一対の因子は
+\[(-1)^i\binom{i+j}i(1-X)^{-i-j-1}.\]
+消えた一対のエネルギーの合計が極の位数に等しい。残った正規順序の積の成分は、入力から削除し出力へ追加できるものに限られるので有限のローラン多項式である。このため $X=1$ の極は打ち消される。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1){$\beta$};
+\node[alt,text width=30mm](b)at(4.28,1){中間状態 $s$\\$h(s)\le i$};
+\node[blk](c)at(8.6,1){$\alpha$};
+\node[blk](d)at(0,-1){$\beta$};
+\node[alt,text width=30mm](e)at(4.28,-1){中間状態 $s$\\$h(s)\le 2N_0-i$};
+\node[blk](f)at(8.6,-1){$\alpha$};
+\draw[go](a)--node[above]{$Y_J(X)$}(b);\draw[go](b)--node[above]{$Y_I(1)$}(c);
+\draw[go](d)--node[above]{$Y_I(1)$}(e);\draw[go](e)--node[above]{$Y_J(X)$}(f);
+\end{tikzpicture}
+\captionof{figure}{上は零の周りの展開、下は作用順を逆にして無限遠で読む展開。二通りの中間状態の数が、同じ係数に対する別々の階数上界を与える。}
+\end{panel}
+\paragraph{両端での次数}
+$(1-X)^{h+h'}$ から次数 $l$ を取る。$X^i$ に寄与する中間状態のエネルギーは
+\[e'+h'+i-N_0-l\le i .\]
+一方、二つのブロックを逆にすると、全体符号 $(-1)^{m^2}$ を除いて同じ有理関数の無限遠での展開になる。一対を逆にする際の核の符号と並べ替えの符号が相殺することによる。このとき中間エネルギーは出力側から数えて
+\[e-h'-i+N_0+l\le 2N_0-i.\]
+両者とも非負なので負の冪も $2N_0$ を超える冪も現れない。原典 p.35 はまず演算に現れる番号を有限に切り、各次数で中間エネルギーが固定されることから切断を外している。
+$m,h,h',e,e',l$ を固定すれば、中間状態ごとに左右の行列成分の積となる。上は $I,\alpha$ と $J,\beta$ を分け、下は $I,\beta$ と $J,\alpha$ を分ける。固定した値の組は $1+H+E$ の多項式個なので、階数の上界はそれぞれ $D(i)$、$D(2N_0-i)$ に多項式因子を掛けたもの。先の数え上げにより、その対数を $\log d$ で割ると補題の二つの平方根が得られる。
+\section{一での展開と整数上の逆行列}\label{inverse}
+$X=1$ の周りでは、対にして消さなかった部分のエネルギーが $1-X$ の残りの次数となる。さらに $l$ 次のテイラー項を取ると添字 $j$ が $j+l$ へ移り、係数は $\binom{j+l}j$ となる。重複する添字は交替性で消えるため、残りの添字集合を $K$ として、次数 $i$ の成分は
+\[\sum_{h(K)\le i} b_{IJ,K}\pair{\alpha}{Y_K(1)\beta},\qquad b_{IJ,K}\in\Z\]
+とまとめられる。これで分割 $1$ の上界が出る。分割 $\infty$ は $G_i=\sum_{j\ge i}\binom ji F_j$ を用いれば、$j$ が増すほど上界が小さくなるので保たれる。
+\paragraph{定数項を直す}
+一で残るのは全部の演算が対になる場合だけなので、$\wt F(1)_{IJ\alpha\beta}=C_{IJ}\delta_{\alpha\beta}$。原典付録A.3によると同じ $m$ のブロックで
+\[C_{IJ}=(-1)^{\binom m2+\sum_{i\in I}i}\det\left[\binom{i+j}i\right]_{i\in I,j\in J}.\]
+$P_{ij}=\binom ij$ とすれば、ヴァンデルモンドの恒等式で括弧の核は $PP^{\mathsf T}$。コーシー・ビネの公式で小行列式を展開すると、$\det P_{I,K}\ne0$ には、昇順にした各 $K$ の元が対応する $I$ の元以下であることが必要である。従って $h(K)\le h(I)$。許された状態だけに制限しても、これらの小行列式の行列は辞書式順序で対角成分一の下三角行列になる。その行列と転置の積に行ごとの符号を掛けた $C$ は行列式が $\pm1$ である。
+\begin{example}[一要素の状態二つ]
+$H=3/2,m=1$ のブロックは $\{0\},\{1\}$ から成る。
+\[C=\vct{1&1\\-1&-2},\qquad C^{-1}=\vct{2&1\\-1&-1}.\]
+エネルギーの違う二行を同じブロックで扱う。第二行第二列の $-2$ だけを独立に逆転する操作では整数から出てしまう。
+\end{example}
+最後に $I$ の添字だけに $C^{-1}$ を作用させ、必要な個数まで同じ集合を両端で残す。全ての分割で片側だけの線形操作なので階数を増やさず、整数係数の分解も残る。これが補題2.3の構成である。
+\exercises
+\begin{exercise}
+$D(3)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+空集合、一元集合 $\{0\},\{1\},\{2\}$ と二元集合 $\{0,1\},\{0,2\}$ の計六個。それ以上の大きさの集合はない。
+\end{proof}
+\begin{exercise}
+$i=1,j=2$ の一対が作る核を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(-1)^1\binom31(1-X)^{-4}=-3(1-X)^{-4}$。消える二つのエネルギーの和は $3/2+5/2=4$。
+\end{proof}
+\begin{exercise}
+$G_i=\sum_{j\ge i}\binom ji F_j$ を直接導け。
+\end{exercise}
+\begin{proof}[解答]
+$X^j=(1+(X-1))^j$ で $X-1$ の $i$ 次係数を取る。$j<i$ からは寄与しない。
+\end{proof}
+\begin{exercise}
+行列 $C$ の行列式が $\pm1$ であることは、標数二で何を保証するか。
+\end{exercise}
+\begin{proof}[解答]
+整数上で逆行列が得られ、係数を二で還元した後も積は単位行列のままである。途中で二で割る必要はない。
+\end{proof}
+\chapter{多項式を二つに切って境界を達成する}\label{c5}
+\Cl{原典 pp.6–7、第2.4節、定理2.2の十分性。一般のグラフに戻して、どの辺に第4章の補題を適用すればよいかを調べる。}
+\section{四本の添字を取り出す}\label{merge}
+$J,K$ を再び分割の記号とする。$00$ と $11$ を結ぶ全ての辺について番号の組を一つの番号にまとめる。その値の総数は
+\[n_t=\prod_{e:\,00\leftrightarrow11}n_e=d^{t+o(1)}.\]
+両端で同じ番号の付け替えをすると、辺の積が一つの等式になる。同じことを $01$ と $10$ の間で行い、$n_z=d^{z+o(1)}$ とする。
+\begin{center}\small\begin{tabular}{cccc}\toprule 区画&本章の番号&第4章の番号&値の個数\\\midrule $00$&$i$&$I$&$n_t$\\$11$&$j$&$J$&$n_t$\\$01$&$\alpha$&$\alpha$&$n_z$\\$10$&$\beta$&$\beta$&$n_z$\\\bottomrule\end{tabular}\end{center}
+両対角線だけを集めた目標は $Y_{ij\alpha\beta}=\delta_{ij}\delta_{\alpha\beta}$。$J$ は $i\alpha\mid j\beta$、$K$ は $i\beta\mid j\alpha$ なので第4章の $0,\infty$ と一致する。番号を付け替える全単射は各区画内の操作であり、二つの分割のどちらでも行や列の並べ替えだけで済む。
+\paragraph{頂点をまとめたことの意味}
+一つの区画に異なる頂点が入る場合、区画全体で作ったベクトルを各頂点での積に分け直す必要はない。求めるのは各分割の片側全体でのベクトルだからである。全頂点で単純テンソルの和を求める問題に、この議論をそのまま使うことはできない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y in {-.35,0,.35}{\draw[tealbook,thick](-.37,1.36+\y)--(2.2,-1.36+\y);}
+\draw[coral,thick,dashed](-.37,-1.36)--(2.2,1.36);
+\foreach \x/\y/\n in {-.37/1.36/00,-.37/-1.36/10,2.2/1.36/01,2.2/-1.36/11}{
+\node[blk,minimum height=11mm]at(\x,\y){$\n$};}
+\draw[go](3.06,0)--node[above]{番号の組}(5.31,0);
+\draw[tealbook,very thick](6.29,1.36)--(9.1,-1.36);
+\draw[coral,thick,dashed](6.29,-1.36)--(9.1,1.36);
+\foreach \x/\y/\n in {6.29/1.36/i,6.29/-1.36/\beta,9.1/1.36/\alpha,9.1/-1.36/j}{
+\node[alt,minimum size=8mm]at(\x,\y){$\n$};}
+\end{tikzpicture}
+\captionof{figure}{例えば三辺の大きさが $2,3,5$ なら、まとめた $i,j$ は三十通り。頂点数や辺数にかかわらず多項式に渡すのはこの四つの添字である。}
+\end{panel}
+\section{係数の途中に線を引く}\label{splitdegree}
+$a<u+P,b<v+P$ で第三の条件が成り立つとする。前章の $F$ を使い
+\[x=a-u,\quad y=\sqrt{2(t^2+z^2)-x^2},\quad m=\floor{x^2 M}\]
+とする。このとき $P_0<x<P$、$y\le b-v$。$y>0$ だから十分大きい $d$ で $m<\Ls$。そこで
+\[Y=F(1)=Y_0+Y_\infty,\qquad Y_0=\sum_{i\le m}F_i,\quad Y_\infty=\sum_{i>m}F_i.\]
+\begin{prop}[それぞれの指数]
+$R_J(Y_0)\le d^{x+o(1)}$、$R_K(Y_\infty)\le d^{y+o(1)}$。いずれも整数係数の分解を持つ。
+\end{prop}
+\begin{proof}
+$i\le m$ なら $\sqrt{i/M}\le x$。補題2.3の第一の上界が使える。一方 $i>m$ なら $i/M>x^2$ なので
+\[\sqrt{(\Ls-i)/M}\le\sqrt{2t^2+2z^2-x^2+o(1)}=y+o(1).\]
+これには第二の上界が使える。各 $o(1)$ は次数について一様である。各和は高々 $\Ls+1=O((\log d)^2)$ 個の項から成り、
+\[\frac{\log(\Ls+1)}{\log d}\longrightarrow0.\]
+従って階数分解を並べるだけで主張した指数が得られる。各係数の整数ベクトルをそのまま使っている。
+\end{proof}
+\paragraph{実際の数を入れる}
+第1章の $t=2,z=1$、$a=3$ の例では $x=2$。$\Ls/M\to10$ で、切るのは $4M$ の整数部分。左の係数には指数二、右の係数には $\sqrt6$ を使えばよい。線を次数の中央 $5M$ に引けば左側の指数は $\sqrt5$ まで増え、$J$ の予算では足りなくなる。
+\section{残した辺を掛け直す}\label{restore}
+両方を横切る辺以外の積を $Z$ とする。頂点ごとに因子をまとめる積を $\boxtimes$ と書く。すると
+\[\TG=Y_0\boxtimes Z+Y_\infty\boxtimes Z.\]
+同じ分割について二つの外積の和を掛ければ、階数上界は積となる。$J$ を横切る残りの重さは $u$、$K$ を横切る残りは $v$ だから
+\[
+\begin{aligned}
+ R_J(Y_0\boxtimes Z)&\le d^{x+u+o(1)}=d^{a+o(1)},\\
+ R_K(Y_\infty\boxtimes Z)&\le d^{y+v+o(1)}\le d^{b+o(1)}.
+\end{aligned}
+\]
+第一か第二の条件を満たすときは、第1章の直接分解を使えばよい。これで任意の体に対する定理2.2の両方向がそろった。構成に現れる等式は整数係数で、任意の標数への写像で保たれる。
+\paragraph{直線が円弧とつながらない場合}
+次の図で、座標は単独の重さを加えた実際の予算である。上または右に移れば、それまで使っていた分解がそのまま使える。どちらの予算も減らせないという意味を明確にするため、他の達成可能な点が両座標で自分以下になることがない点を極小点と呼ぶ。
+\begin{panel}
+\begin{tikzpicture}[x=1.79cm,y=1.56cm]
+\fill[mist](0,3.5)rectangle(5.09,4.21);
+\fill[mist](4,0)rectangle(5.09,3.5);
+\fill[mist](2,3.5)--plot[domain=2:4,samples=81](\x,{.5+sqrt(10-(\x-1)*(\x-1))})--(4,3.5)--cycle;
+\draw[ax](-.15,0)--(5.37,0)node[right]{$a$};\draw[ax](0,-.12)--(0,4.5)node[above]{$b$};
+\draw[tealbook,thick](0,3.5)--(2,3.5);\draw[tealbook,thick](4,0)--(4,1.5);
+\draw[tealbook,very thick,domain=2:4,samples=81]plot(\x,{.5+sqrt(10-(\x-1)*(\x-1))});
+\foreach \x/\y in {2/3.5,4/1.5}{\draw[tealbook,fill=white](\x,\y)circle(.052);}
+\foreach \x/\y in {0/3.5,4/0}{\fill[ink](\x,\y)circle(.05);}
+\draw[slate,dotted](3,0)--(3,2.94949)--(0,2.94949);
+\fill[tealbook](3,2.94949)circle(.046);
+\fill[coral](3,2.5)circle(.04)node[below left]{$(3,5/2)$};
+\node at(3.9,3.79){達成可能};
+\node[left]at(0,3.5){$7/2$};\node[left]at(0,2.94949){$\frac12+\sqrt6$};
+\node[below]at(3,0){$3$};\node[below]at(4,0){$4$};
+\end{tikzpicture}
+\captionof{figure}{例の領域を薄く塗った。黒丸と太い円弧の内部が極小点である。白丸も達成可能だが、黒丸のどちらかで一方の予算をさらに減らせる。}
+\end{panel}
+\begin{corollary}[二つの直接分解と円弧]
+$tz>0$ なら両端の直接分解 $(u+P,0),(0,v+P)$ と
+\[(u+x,v+h(x)),\qquad P_0<x<P\]
+が極小点を尽くす。円弧の端を含めて書くと、直接分解に支配される場合がある。
+\end{corollary}
+\begin{proof}
+直接指数に届かない部分では $h$ が厳密に減少し、片側を下げればもう片側を上げる必要がある。$x=P_0$ で $h=P$、$x=P$ で $h=P_0$ なので、そこでは直接分解の一方で十分である。
+\end{proof}
+\exercises
+\begin{exercise}
+$t=3,z=2$ で $i\le\floor{16M}$ とそれより上に分ける。二つの指数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$x=4$、$y=\sqrt{26-16}=\sqrt{10}$。いずれも二対の合計五より小さい。
+\end{proof}
+\begin{exercise}
+$\Ls+1$ 個の係数に一様な $o(1)$ を要求する意味を説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+分割点付近の次数は $d$ とともに大きくなる。固定した次数だけでの収束では、最大の誤差が零へ行くことを保証できない。
+\end{proof}
+\begin{exercise}
+同じ区画内の辺の大きさを $d^5$ 倍したら、二つの予算に何が起こるか。
+\end{exercise}
+\begin{proof}[解答]
+どちらから見ても内部辺である。そのテンソルは各分割で階数一なので必要な指数は変わらない。ただし全体のノルムや第2章の $\whW$ は変わる。
+\end{proof}
+\begin{exercise}
+例の $(a,b)=(2,7/2)$ が極小点でないことを、構成を使って示せ。
+\end{exercise}
+\begin{proof}[解答]
+$K$ の直接分解だけで $(0,7/2)$ を達成できる。$J$ 用に残した予算二は使わずに済む。
+\end{proof}
+\chapter{誤差を許したときに残る境界}\label{c6}
+\Cl{原典 p.23、第6節冒頭、pp.28–30、第7.1、7.2節、補題7.1、系7.2、定理7.3。体を実数体または複素数体に限る。}
+\section{相対誤差を角度に変える}\label{correlation}
+目標 $Y\ne0$ に対し、同じ型のテンソル $X$ の相関を
+\[\ga(X,Y)=\frac{\abs{\pair X Y}}{\fro X\fro Y}\quad(X\ne0),\qquad\ga(0,Y)=0\]
+と定める。内積は各成分での積の和で、複素数では第一変数に共役を付ける。コーシー・シュワルツの不等式より $0\le\ga\le1$。$X$ の方向への直交射影を取れば
+\[\inf_{\lambda\in\F}\fro{Y-\lambda X}^2=(1-\ga^2)\fro Y^2.\]
+特に $\fro{Y-X}\le\eps\fro Y$ なら $\ga^2\ge1-\eps^2$。許した誤差が一未満で固定なら、右辺は $d$ によらない正定数である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.15,0)--(8.55,0)node[right]{$\F X$};
+\draw[go](0,0)--(5.6,2.9)node[above]{$Y/\fro Y$};
+\draw[coral,thick](0,0)--node[below]{$\gamma$}(5.6,0);
+\draw[dashed,slate](5.6,2.9)--node[left,pos=.62]{$\sqrt{1-\gamma^2}$}(5.6,0);
+\draw[slate](5.6,.33)--(5.27,.33)--(5.27,0);
+\fill[ink](7.75,0)circle(.055)node[below]{$X/\fro Y$};
+\draw[ink,thin](7.75,0)--(5.6,2.9);
+\end{tikzpicture}
+\captionof{figure}{長さを目標のノルムで割った図。任意の係数を選んだ残差は垂線の長さ以上になる。相関が小さければどんな定数倍でも近付けない。}
+\end{panel}
+\paragraph{和を直接評価したい理由}
+各 $X_i$ が目標とほぼ直交していても、和がそうなるとは限らない。例えば直交する単位ベクトル $e,f$ で $X_1=Lf+e,\ X_2=-Lf$ とすると、$L$ が大きいとき各相関は小さいが $X_1+X_2=e$。また、費用は非零定数倍で変わらないため、小さな残差に一律に小さい費用を付けることもできない。
+\clearpage
+\section{共有添字の相関定理}\label{shared}
+有限個の集合 $P_\nu$ を平面または $\R^k$ に取り、それぞれ少なくとも二つの異なる点を含むとする。同じ集合が複数回現れてもよい。$P_\nu$ ごとに独立な $q_\nu\ge2$ 通りの番号を全点で共有する。$S=\bigcup_\nu P_\nu$ とすると
+\[Y=\bigotimes_\nu\left(\sum_{a=1}^{q_\nu}\bigotimes_{s\in P_\nu} e^{(\nu,s)}_a\right),\qquad H_0(Y)=\sum_\nu\Delta(P_\nu)\log q_\nu .\]
+同じ点の添字をまとめる。グラフテンソルは $P_\nu$ が全て二点の場合で、別の辺に同じ二点を用いたとしても番号は別々に足す。
+\begin{theorem}[原典の式(7.2)]
+$\ga(X,Y)>0$ のとき、第2章の性質を持つ空間全体の通常のスペクトル系の上限を使って
+\[H_0(Y)\le\sup_H H(X)+\Delta(S)\log\ga(X,Y)^{-2}.\]
+\end{theorem}
+原典 p.28 が文献10の定理8.3と定理5.8を用いる箇所である。後者で近似を扱うための幾何学的な系の存在を確保し、前者から通常の系の上限を含む比較を得る。底二の価格と対数項の両方に $\log 2$ を掛け、原典第2節の自然対数に合わせている。系に依存しないのは目標 $Y$ の費用である。
+\paragraph{上限の扱い}
+一つの分解 $X=\sum_{i=1}^m X_i$ を固定する。全ての系に対して同じ実数 $G_i$ で
+\[H(X_i)\le H_0(Y)-G_i\]
+を示せたとする。第2章の和の上界で $\Delta=\Delta(S)$ と略せば
+\[H(X)\le H_0(Y)+\Delta\log\left(\sum_{i=1}^m e^{-G_i/\Delta}\right).\]
+右辺には $H$ がない。ここで上限を取って相関定理に代入すると $H_0(Y)$ が消える。
+\begin{lemma}[原典補題7.1]
+\[\ga(X,Y)^2\le\sum_{i=1}^m e^{-G_i/\Delta}\le m e^{-\min_i G_i/\Delta}.\]
+\end{lemma}
+実際、代入後の右辺の二つの対数の和は非負である。指数を取って $\ga^2$ を掛ければよい。相関が零の場合も結論は自明。$X_i$ に大きな係数を掛けて互いに大部分を消す場合でも、和に対して同じ不等式が有効である。
+\section{単位行列で係数を点検する}\label{normalize}
+両端の距離が $L$ の二点で $Y=I_n$ とする。互いに重ならない座標集合への対角射影 $X_i$ を取り、階数を $r_i>0$ とする。二点のスペクトル値は行列の階数なので $G_i=L\log(n/r_i)$。このとき
+\[\sum_i e^{-G_i/L}=\frac{\sum_i r_i}{n}.\]
+他方、$X=\sum_i X_i$ について $\pair X Y=\sum_i r_i$、$\fro X^2=\sum_i r_i$、$\fro Y^2=n$ だから確かに $\ga^2=\sum_i r_i/n$ である。相関を二乗することと、係数に $L$ が入ることの両方を点検できる。
+\begin{panel}
+\begin{tikzpicture}[x=.61cm,y=.61cm]
+\foreach \dx in {0,11}{
+\begin{scope}[shift={(\dx,0)}]
+\draw[step=1,rulegray,very thin](0,0)grid(7,7);
+\end{scope}}
+\foreach \i in {0,...,6}{\fill[ink](\i+.11,6.11-\i)rectangle(\i+.89,6.89-\i);}
+\foreach \i in {0,...,2}{\fill[tealbook](11.11+\i,6.11-\i)rectangle(11.89+\i,6.89-\i);}
+\foreach \i in {4,5}{\fill[coral](11.11+\i,6.11-\i)rectangle(11.89+\i,6.89-\i);}
+\node at(3.5,-.88){$Y=I_7$};
+\node at(14.5,-.88){$X=X_1+X_2$};
+\node at(9,3.5){$\gamma^2=\frac57$};
+\end{tikzpicture}
+\captionof{figure}{二つの射影で七個の対角成分のうち五個を残した。相関の二乗は、残した成分の割合と同じ $5/7$ となる。}
+\end{panel}
+\section{指数の不足を相関の減衰に換算する}\label{necessary}
+$Y=\TG$ とし、各辺で相対する単位ベクトルを取る。大きさ一の添字は取り除く。残る目標は相関定理の仮定を満たす。第2章の差が各非零成分で少なくとも $\delta>0$ を用いて書けるなら、$G_i=\delta^2\log d/\whW$ とできる。直ちに原典の系7.2を得る。
+\[\ga(X,\TG)^2\le m\,d^{-\delta^2/(\whW\Delta(S))}.\]
+第3章で領域外の各点について双方の分割を厳密に排除する一つの平面配置を得た。極限での最小の差を $\delta_0$ とすると十分大きい $d$ で $\delta=\delta_0/2$ が使える。$m\le2$、$\Delta(S)\le\pi$、$\whW$ は有界なので、上の右辺は $d$ の負の冪で零へ行く。これは固定した $\eps<1$ で必要な $\ga^2\ge1-\eps^2$ に反する。
+\begin{example}[同じ例で減衰の速さを見る]
+第3章の $(a,b)=(3,5/2)$ で内部辺を置かず、$d$ を平方数、$n_e=d^{w_e}$ とし、予算にも余分な項を許さない場合を考える。$\whW=9/2$、$\delta=\sqrt5-2$ が使えるので
+\[\ga^2\le 2d^{-2(\sqrt5-2)^2/(9\pi)}.\]
+指数の絶対値は約 $0.00394$。小さな次元で右辺が一を超えていても、十分大きい $d$ では任意の固定された正の水準を下回る。$o(1)$ の余裕を許す一般形では差を半分にして使えばよい。
+\end{example}
+領域内では第5章の厳密な分解が相対誤差零を与える。これで固定誤差での必要十分条件が証明された。分割を一つだけに限るときは、非零特異値の等しさから $r\ge(1-\eps^2)N_J$ が必要であり、直接指数が残る。
+\exercises
+\begin{exercise}
+$\eps=3/5$ のとき必要な相関の大きさを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\gamma^2\ge1-9/25=16/25$ だから $\gamma\ge4/5$。相関の二乗と相関そのものを区別する。
+\end{proof}
+\begin{exercise}
+二つの費用の差が $\Delta\log 4,\Delta\log 8$ のとき、補題7.1の最初の上界と二つ目の上界を比較せよ。
+\end{exercise}
+\begin{proof}[解答]
+個別に足せば $1/4+1/8=3/8$。最小の差だけで見れば $2/4=1/2$ である。
+\end{proof}
+\begin{exercise}
+単位行列の例で、二つの射影の台が重なると必ず最初の上界の等号になるか。
+\end{exercise}
+\begin{proof}[解答]
+ならない。両方を同じ階数一の射影とすると、和は一つの射影の二倍で $\gamma^2=1/n$、上界は $2/n$。
+\end{proof}
+\begin{exercise}
+一分割の場合の $r\ge(1-\eps^2)N_J$ を直交射影で証明せよ。
+\end{exercise}
+\begin{proof}[解答]
+近似の列空間への射影を $Q$ とする。目標の非零特異値は全て $\fro Y/\sqrt{N_J}$ なので $\fro{QY}^2\le r\fro Y^2/N_J$。捨てた成分は誤差以下だから $1-r/N_J\le\eps^2$ が必要となる。
+\end{proof}
+\chapter{第三の分割を許すと何が変わるか}\label{c7}
+\Cl{原典 pp.7–9、第3.1、3.2節、命題3.1と定理3.3、pp.29–30、定理7.3の第2、3項。特定の四角形で、二分割の定理の届く範囲を確かめる。}
+\section{四角形の辺と三つの分割}\label{cycle}
+頂点を順に $1,2,3,4$ とする。原典の約束では、辺 $i$ は $i-1$ から $i$ を結ぶ。特に辺一は $4$ と $1$ の間である。重さを順に $(1,2,1,2)$ とし、
+\[\cA=12\mid34,\qquad \cB=14\mid23,\qquad \cD=13\mid24\]
+と置く。予算はそれぞれ $a=1,b=3/2,c$ とし、$c$ をどこまで小さくできるかを調べる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\nm in {0/A,4.15/B,8.3/D}{
+\begin{scope}[shift={(\dx,0)}]
+\draw[tealbook,very thick](0,0)--node[left,pos=.29]{$1$}(0,2.35);
+\draw[tealbook,very thick](2.35,0)--node[right,pos=.65]{$1$}(2.35,2.35);
+\draw[coral,line width=2.3pt](0,2.35)--node[above,pos=.67]{$2$}(2.35,2.35);
+\draw[coral,line width=2.3pt](0,0)--node[below,pos=.34]{$2$}(2.35,0);
+\foreach \i/\x/\y in {1/0/2.35,2/2.35/2.35,3/2.35/0,4/0/0}{
+\node[draw=ink,circle,fill=white,inner sep=3pt](\nm\i)at(\x,\y){$\i$};}
+\node at(1.175,-1.15){$\mathsf{\nm}$};
+\end{scope}}
+\draw[slate,dashed,very thick](-.54,1.175)--(2.89,1.175);
+\draw[slate,dashed,very thick](5.325,-.52)--(5.325,2.87);
+\draw[slate,dashed,very thick,rounded corners](7.78,1.84)rectangle(8.82,2.86);
+\draw[slate,dashed,very thick,rounded corners](10.13,-.51)rectangle(11.17,.51);
+\end{tikzpicture}
+\captionof{figure}{辺の横の数字は重さ、丸の中は頂点番号。$\cA$ は縦の二辺、$\cB$ は横の二辺、$\cD$ は全ての辺を横切る。右図で囲った二頂点を同じ側に取る。}
+\end{panel}
+各直接指数は $2,4,6$。どれだけ分割を許すかによって、$\cD$ に必要な最小指数を $C_2$ または $C_3$ と書く。添字の二は三つから高々二つを選べることを意味する。$a,b$ は固定されている。
+\section{どの一つを閉じても越えられない値}\label{bestpair}
+$\cD$ を閉じると、$\cA,\cB$ の両方を横切る辺はない。第3章の退化した場合に当たり、どちらも直接指数に届かないので不可能である。
+\paragraph{二通りを別に計算する}
+$\cB$ を閉じると $\cA,\cD$ の共通の辺は重さ一の二本。$\cD$ だけを横切る辺の合計は四である。従って $c\ge4+\sqrt{4-1^2}=4+\sqrt3$。$\cA$ を閉じると共通の辺は重さ二が二本、$\cD$ の専用分は二なので
+\[c\ge2+\sqrt{16-(3/2)^2}=2+\sqrt{55}/2 .\]
+いずれも第5章の構成で達成できる。第6章によれば固定誤差でこのいずれかを厳密に下回ると、対応する和の相関は零に近付く。従って
+\[C_2=\min\{4+\sqrt3,\ 2+\sqrt{55}/2\}=2+\sqrt{55}/2.\]
+$d$ に応じて使用する二つを変更してもこの下界を避けられない。有限個しか選択肢がないため、各選択で得た正の減衰指数の最小値が使える。
+\section{低い次数を渡した後で展開し直す}\label{twice}
+縦の二辺をまとめて第4章の多項式にする。$0,1,\infty$ の分割に $\cA,\cB,\cD$ が対応する。実際 $\cB$ だけが縦の両辺を内部に保つ。$t=z=1$ なので $\Ls/M\to4$。
+\paragraph{第一の分割の分を取る}
+$i\le\floor M$ の $F_i$ に横二辺を全て掛けて $\cA$ に渡す。横二辺は $\cA$ で内部だから階数を増やさず、予算一に収まる。残った $i>\floor M$ の係数を
+\[F_i=\sum_{j\ge i}(-1)^{j-i}\binom ji G_j\]
+と書き直す。$G_j$ は $X=1$ の周りの展開係数である。$j\ge i$ が重要で、$x=\sqrt{j/M}$ を取ると $1<x\le2+o(1)$。
+\paragraph{二つの上界を同時に持つ}
+各 $G_j$ の $\cB$ 階数の指数は $x$ 以下、$\cD$ の指数は $\sqrt{4-x^2}$ 以下である。ここでは端点の $o(1)$ を省いて主項を記した。正確には $x$ を二で切り、$\Ls/M=4+o(1)$ と平方根の連続性を使えば一様な $o(1)$ で吸収できる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=25mm](a)at(0,0){縦二辺の\\多項式};
+\node[alt,text width=31mm](b)at(4.12,1.26){低い $F_i$\\横二辺はそのまま};
+\node[blk,text width=31mm](c)at(4.12,-1.26){高い $F_i$\\$G_j$ に展開};
+\node[blk,text width=26mm](f)at(8.73,1.26){$\cA$ に渡す\\指数一};
+\node[alt,text width=32mm](d)at(8.73,-1.26){横二辺を\\$\cB,\cD$ に分ける};
+\draw[go](a.east)--(b.west);\draw[go](a.east)--(c.west);
+\draw[go](b)--(f);\draw[go](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{高い次数の部分を一括して $\cD$ に渡すと、二つの分割の構成に戻る。一の周りの係数に直すと、残った予算を各 $j$ に応じて配分できる。}
+\end{panel}
+残りの横二辺を $\cB,\cD$ に分けよう。$1\le x<3/2$ なら $\cB$ の残りは $3/2-x$。第5章の二分割の構成で $\cD$ に渡す横二辺の指数は $\sqrt{16-(3/2-x)^2}$ で済む。$x\ge3/2$ なら $\cB$ に何も渡さず、横二辺は全て $\cD$ で展開する。
+同じ分割での積では階数上界が掛かるので、必要な $\cD$ の指数は高々
+\[\max_{1\le x\le2} g(x),\qquad g(x)=\sqrt{4-x^2}+\sqrt{16-\pos{3/2-x}^2}.\]
+展開し直しても係数の組は $O((\log d)^4)$ 個で、整数倍を足す費用は指数に残らない。
+\section{三つの分割が必要になる例}\label{compare}
+$1\le x<3/2$ で $y=3/2-x$ とすれば
+\[g'(x)=-\frac{x}{\sqrt{4-x^2}}+\frac{y}{\sqrt{16-y^2}}<0.\]
+実際、$x/2>y/4$ で、$s/\sqrt{1-s^2}$ は $[0,1)$ で増加する。$x\ge3/2$ では第二項が四に固定され、第一項が減る。最大値は端 $x=1$ での値となる。
+\begin{theorem}[原典定理3.3と定理7.3]
+この四角形では、厳密な場合も固定相対誤差の場合も
+\[C_3\le\sqrt3+\frac{\sqrt{63}}2<2+\frac{\sqrt{55}}2=C_2.\]
+\end{theorem}
+\begin{proof}
+構成による上界は $g(1)$ である。厳密な比較には次の有理数の上下界を使える。いずれも両端を二乗すれば確かめられる。
+\begin{center}\small\begin{tabular}{crr}\toprule $s$&$10^6\sqrt s$ の下界&$10^6\sqrt s$ の上界\\\midrule $3$&1732050&1732051\\$55$&7416198&7416199\\$63$&7937253&7937254\\\bottomrule\end{tabular}\end{center}
+従って構成値は $5.700678$ 以下、二分割の最良値は $5.708099$ 以上である。構成は誤差零で使え、二分割の限界は近似しても変わらない。
+\end{proof}
+\paragraph{どこまで決まったか}
+三つを全て用いると、どの二つを選んだ場合よりも小さい予算で足りる。一方、上の式の左端は不等号のままである。この構成値が三分割での最小値だとは、ここまでの議論からは言えない。二分割について必要十分条件が分かったことと、第三の分割の効果を示したことを分けて覚えておこう。
+\clearpage
+\exercises
+\begin{exercise}
+$\cA$ と $\cD$ の二つを使うとき、第1章の $u,v,t,z$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $0,4,1,1$。$\cA$ を横切る辺はどちらも $\cD$ を横切り、もう二本は $\cD$ だけを横切る。
+\end{proof}
+\begin{exercise}
+$x=5/4$ のとき横二辺に使える $\cB$ の指数と $\cD$ の合計指数の上界を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+残りは $1/4$。合計は $\sqrt{4-25/16}+\sqrt{16-1/16}=(\sqrt{39}+\sqrt{255})/4$ 以下である。
+\end{proof}
+\begin{exercise}
+$x=3/2$ ちょうどのとき $\cB$ を使わずに済む理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+この $G_j$ を含む項は全て $\cD$ へ送り、横二辺に対して指数四を使える。$\cB$ の予算を使い切る必要はない。
+\end{proof}
+\begin{exercise}
+$c=5.705$ で分解が可能か。使用する分割の個数も答えよ。
+\end{exercise}
+\begin{proof}[解答]
+構成値より大きく二分割の下限より小さい。三つを全て使えば達成でき、どれかを閉じれば固定誤差でも不可能である。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{行列化と指数の領域}
+\begin{indexsheet}
+\indexrow{flat}{flattening}{添字を行と列に分ける操作}{1 概要}
+\indexrow{split}{matrix rank}{外積の最小個数}{1 式(1.1)前}
+\indexrow{split}{bipartitions}{使用を許す分割}{1 §1}
+\indexrow{split}{cancellation}{異なる成分の打ち消し}{1 式(1.1)後}
+\indexrow{expo}{budgets}{各分割に許す指数}{4 §2.1}
+\indexrow{expo}{closed}{使えない分割}{4 §2.1}
+\indexrow{graph}{loopless multigraph}{自己ループのない多重グラフ}{4 §2.1}
+\indexrow{graph}{graph tensor}{番号の一致を並べた配列}{1 概要}
+\indexrow{direct}{crossing edges}{分割を横切る辺}{4 §2.1}
+\indexrow{direct}{internal edges}{同じ側に収まる辺}{4 §2.1}
+\indexrow{direct}{singular values}{行列化で等しくなる値}{4 §2.1}
+\indexrow{four}{opposite cells}{両方のビットが異なる区画}{6 §2.4}
+\indexrow{region}{direct exponent}{一分割だけでの指数}{4 §2.1}
+\indexrow{region}{feasibility}{二つの予算を同時に満たすこと}{4 §2.1}
+\end{indexsheet}
+\clearpage
+\section*{配置による必要条件と整数係数の構成}
+\begin{indexsheet}
+\indexrow{prices}{spectral point}{費用を与える関数}{4 §2.2}
+\indexrow{prices}{standard Gaussian}{幅を測るための分布}{4 §2.2}
+\indexrow{endpoint}{unit direction}{辺ごとに選ぶ向き}{5 §2.3}
+\indexrow{aux}{auxiliary points}{階数分解を置く二点}{5 §2.2}
+\indexrow{aux}{price gap}{目標からの費用の差}{5 L2.1}
+\indexrow{quantifier}{quantifier order}{全分割に共通の配置}{5 式(2.4)後}
+\indexrow{two}{resultant}{共通の辺の向きの和}{7 T2.2証明}
+\indexrow{arc}{parallelogram identity}{二本の対角線の二乗和}{2 §1.1}
+\indexrow{strict}{positive margin}{極限で残る厳密な差}{6 T2.2}
+\indexrow{crossing}{crossing polynomial}{三つの分割を持つ多項式}{6 L2.3}
+\indexrow{energy}{energy cutoffs}{添字数を確保する閾値}{34 A.1}
+\indexrow{exterior}{exterior algebra}{集合の追加と削除}{34 A.2}
+\indexrow{exterior}{intermediate energy}{次数で抑える中間状態}{35 A.2}
+\indexrow{inverse}{unimodular}{整数係数の逆行列の存在}{36 A.3}
+\end{indexsheet}
+\clearpage
+\section*{達成、誤差と第三の分割}
+\begin{indexsheet}
+\indexrow{merge}{alphabet}{まとめた番号の範囲}{7 T2.2証明}
+\indexrow{splitdegree}{coefficients}{分割に振り分ける係数}{7 T2.2前}
+\indexrow{restore}{open arc}{端を除いた円弧}{7 T2.2証明}
+\indexrow{restore}{integral factorizations}{整数ベクトルによる分解}{6 T2.2}
+\indexrow{correlation}{relative error}{目標の長さで割った誤差}{23 §6}
+\indexrow{correlation}{Frobenius}{配列のノルム}{23 §6}
+\indexrow{shared}{shared-label correlation}{共有添字の相関定理}{28 §7.1}
+\indexrow{shared}{output placement}{和で共通にする配置}{29 L7.1後}
+\indexrow{normalize}{diagonal projections}{単位行列での等号の例}{29 L7.1後}
+\indexrow{necessary}{directional correlation bound}{方向の選択から来る減衰}{29 C7.2}
+\indexrow{cycle}{four-cycle}{四つの頂点を一周する辺}{7 §3}
+\indexrow{bestpair}{best pair}{二分割まででの最良値}{8 §3.1}
+\indexrow{twice}{successive crossings}{二組を順に分解する操作}{8 T3.2}
+\indexrow{compare}{three cuts}{全てを使う利点}{9 T3.3}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Zetong Zhu・Jiankang Ren・Qianli Liu, \orig{\textit{Sharp Two-Cut Trade-offs and Three-Cut Separations for Restricted Partition Rank}}（arXiv 2612.31998v1）。
+
+\paragraph{二つの分割の判定に絞る}
+原典 p.1 の式(1.2)で四種類の辺を塗り分け、p.4 の直接指数を求める。次に p.6 の定理2.2の形へ書き換える。両方を横切る辺が一種類しかないときと、両方ともあるときとで、円弧の有無を確かめよう。
+\paragraph{費用の差と相関のつながり}
+p.5 の式(2.2)の右端で $\delta_J$ を二乗する過程を追う。次に p.28 の式(7.2)、p.29 の補題7.1に進み、最初の差が相関の上界の指数になるところを計算する。系の上限を取る時点を、原典 p.29 の証明直後の注意と照らしてほしい。
+\paragraph{上界の構成を読む}
+p.6 の式(2.5)、(2.6)と p.7 の最初の切り分けから始める。付録Aでは p.34 の式(A.1)から次数が対数の二乗になる理由を確認し、p.35 の二つの中間エネルギーを比較する。p.36 の逆行列がただ一つの添字に掛かることが、どの階数上界も保つ理由である。
+\paragraph{三つを使う効果を確かめる}
+p.8 の式(3.1)で二分割の最良値を計算し、p.9 の式(3.5)に定理3.3の四辺の重さを代入する。固定誤差でも同じ差が残る理由は p.30 の定理7.3の証明にある。一般の重さでの最適化、分岐プログラムへの応用、原典後半の緩和問題はこの巻の範囲外である。
+\notice{読後の問い}{二分割の領域の円弧が同じでも、内部辺を追加すると第6章で得た相関の減衰指数は変化し得る。追加前の評価を再び使うには、どんな射影を最初に施せばよいだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
