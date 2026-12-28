@@ -1,0 +1,1209 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第40巻　算術テンソル幾何とクラスター単項式の識別　v01},pdfsubject={四点のモーメントが誤差に耐える理由},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第40巻\quad 算術テンソル幾何とクラスター単項式の識別}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Gref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.03326v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Bk}{b_k}
+\newcommand{\YY}{Y_m}
+\newcommand{\PPs}{\mathcal P}
+\newcommand{\CL}{\mathcal C}
+\newcommand{\Fq}{\F_Q}
+\newcommand{\kb}{k^\times}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\FS}{\mathbf F}
+\newcommand{\rankt}{\operatorname{R}}
+\newcommand{\st}{\mathcal S}
+\newcommand{\leg}{\mathcal I}
+\newcommand{\Flift}{\mathcal F}
+\newcommand{\cart}{C_Q}
+\newcommand{\Yt}{Y_{m^t}}
+\newcommand{\gapd}{\rho-\kappa}
+\newcommand{\sh}{\mathcal H}
+\newcommand{\bid}{b_{\mathrm{id}}}
+\newcommand{\eb}{\mathbf e}
+\newcommand{\xt}{x'}
+\newcommand{\xn}{x''}
+\newcommand{\wtg}{G}
+\newcommand{\om}{\Omega}
+\newcommand{\ze}{\mathbf 0}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,40};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第40巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){クラスター単項式の識別};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){四点のモーメントが誤差に耐える理由};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=10mm,y=10mm]
+\coordinate(A)at(-3.12,3.12);\coordinate(B)at(3.12,3.12);
+\coordinate(C)at(3.12,-3.12);\coordinate(D)at(-3.12,-3.12);
+\draw[sea,opacity=.78,line width=.7pt](A)--(B)--(C)--(D)--cycle;
+\foreach \i in {1,...,8}{
+  \draw[sea!50!ink,opacity=.48](-3.12+6.24*\i/9,3.12)--++(0,-6.24);
+  \draw[sea!50!ink,opacity=.48](-3.12,-3.12+6.24*\i/9)--++(6.24,0);}
+\foreach \u in {-.19,0,.19}{
+\draw[sun,line width=1pt](-3.12+\u,3.12+\u)--(3.12+\u,-3.12+\u);
+\draw[white,opacity=.68,line width=1pt](-3.12+\u,-3.12-\u)--(3.12+\u,3.12-\u);}
+\foreach \p/\a/\b/\c/\i in {A/-4.05/3.15/sun/1,B/4.05/3.15/white/2,C/4.05/-3.15/sun/3,D/-4.05/-3.15/white/4}{
+\fill[ink](\p)circle(.51);
+\draw[\c,thick](\p)circle(.49);
+\node[\c]at(\p){$\i$};}
+\node[sun]at(-4.78,1.26){$i$};\node[white]at(4.78,1.26){$j$};
+\node[white]at(-4.78,-1.26){$j$};\node[sun]at(4.78,-1.26){$i$};
+\draw[sun,thin](-4.55,1.4)--(-3.52,2.74);
+\draw[sun,thin](4.55,-1.4)--(3.52,-2.74);
+\draw[white,thin](4.55,1.4)--(3.52,2.74);
+\draw[white,thin](-4.55,-1.4)--(-3.52,-2.74);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle b_k\!\left(\sum_{i,j}e_i\otimes e_j\otimes e_i\otimes e_j\right)=m^{\sqrt2}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $x$ を $x'=(1+y)/x$ に取り替える。$x'$ は新しい座標では一つの文字だが、元の座標では $x^{-1}+x^{-1}y$ という二項の和である。これだけ表示が変わっても、ある単項式をほかの単項式の和から見分けるにはどうすればよいだろう。
+
+式が手元にある場合は一つの係数を取り出す。値しか観測できず、しかも一部を失った場合は、四つのベクトルを掛けてその和を見る。後者に正方形の二本の対角線が現れる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Qiyue Tang, \orig{\textit{Arithmetic Tensor Geometry and Cluster Algebras (II): Another Proof of the Conjecture on Linear Independence of Cluster Monomials}}（Hexagon 2612.03326v1）。定理1.2は既に知られている線形独立性への別証明であり、原典第1節には先行研究の案内がある。算術テンソル幾何を使う箇所は第3節の正方形の評価である。これが標数二での定理4.2の安定性を支える。二つの定理の仮定は異なる。
+\section*{前提と範囲}
+ローラン多項式、有限体、行列の階数を使う。テンソルの制限は \bookref{1}{第1巻}、四点の配置の比較は \bookref{22}{第22巻} も参照できる。スペクトル空間の構成と純粋な整除性に関する比較を \Gref{算術テンソル幾何の原稿} および主原稿から引用する。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{正方形の頂点一と三には同じ添字 $i$、二と四には同じ添字 $j$ を置いた。二つの添字は独立に $m$ 通りを動く。線の交点では添字を交換しない。表紙の等式では $k$ は標数二の有限体である。}
+\chapterfree{定数項を対角線の組に変える}\label{map}
+\noindent 等式から始める道と、欠けた観測から始める道で、必要な評価がどう違うかをたどる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　五つの変数}\\交換関係の計算から、欲しい一項だけを残す操作へ};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　共通の座標}\\有限個の係数を変数として凍結し、二つの比を作る};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　係数の分離}\\カルティエ作用素で\\指数の幅を狭める};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　正方形の費用}\\対角線と隣辺の\\長さの差を測る};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　整数での安定性}\\小さい誤りと二の倍数を分け、有限体の評価へ戻す};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　共通の重み}\\異なる指数を\\同じ一変数から読む};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　欠落と誤り}\\消えた点の個数と\\読み取りの誤りを分ける};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　行列の階数との違い}\\全ての分割で最大階数を持つ比較相手を作る};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 線形独立性だけなら序章、第1章、第2章で一巡する。安定性を知るには第3章の指数の差を確認し、第5、6章へ進む。第4章は有限体での費用に下界が付く理由を扱う。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　五つの変数を一周する}\label{zero}
+\Cl{原典 pp.1–3、予想1.1、定理1.2、補題2.1。本章では係数が自明な二変数の例で、座標を替えるという意味を確かめる。}
+\section{一つを残して一つを替える}\label{cycle}
+$x,y$ を独立な不定元とし、有理関数体 $\Q(x,y)$ で
+\[x_1=x,\qquad x_2=y,\qquad x_{i+1}=\frac{1+x_i}{x_{i-1}}\]
+とする。隣り合う二つの変数を組にして、片方を交換する。最初の三回は
+\[
+ x_3=\frac{1+y}{x},\qquad
+ x_4=\frac{x+y+1}{xy},\qquad
+ x_5=\frac{1+x}{y}.
+\]
+例えば $x_5$ を計算すると
+\[x_5=\frac{xy+x+y+1}{xy}\frac{x}{1+y}=\frac{(1+x)(1+y)}{y(1+y)}.\]
+分母に現れかけた二項式が消え、最後は単項式の分母だけが残る。さらに $x_6=x,\ x_7=y$ である。順番を忘れれば変数の組は五つで一周する。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\u/\v in {0/1/2,1/2/3,2/3/4,3/4/5,4/5/1}{
+\node[blk](a\i)at({3.55*cos(90-72*\i)},{2.06*sin(90-72*\i)}){$(x_{\u},x_{\v})$};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}{\draw[go](a\i)--(a\j);}
+\node[slate]at(0,0){$x_{i-1}x_{i+1}=1+x_i$};
+\end{tikzpicture}
+\captionof{figure}{各辺は一回の交換である。どこから始めても元の二つの変数を有理式で復元できる。}
+\end{panel}
+\section{積に使ってよい変数}\label{allowed}
+同じ組の中の変数だけを使った非負整数冪の積 $x_i^a x_{i+1}^b$ をクラスター単項式という。指数零を許すので一も含む。隣接する二つの組が共通の変数を持つため、例えば $x_2^3$ は二か所で書けても同じ単項式として数える。
+\paragraph{何でも掛けるとどうなるか}
+異なる組から自由に変数を取って $x_1x_3$ を許すと
+\[x_1x_3-x_2-1=0 .\]
+三項の明らかな関係ができる。$x_1,x_3$ はどの組にも一緒に含まれない。従ってこの式はクラスター単項式の線形独立性に反しない。
+\begin{center}\small\begin{tabular}{lcl}\toprule 候補&許されるか&理由\\\midrule $x_2^2x_3$&可&第二の組の積\\$x_1^2x_5^3$&可&最後の組の積\\$x_3x_5$&不可&両方を含む組がない\\$1$&可&全ての指数が零\\\bottomrule\end{tabular}\end{center}
+\section{一項を選んで割る}\label{extract}
+選んだ項を $U_0=x_1x_2=xy$ とする。$U_1=x_2^2,\ U_2=x_2x_3,\ U_3=x_4$ との比を、$U_0$ を含む組で書く。
+\[
+ \frac{U_1}{U_0}=x^{-1}y,\quad
+ \frac{U_2}{U_0}=x^{-2}(1+y),\quad
+ \frac{U_3}{U_0}=x^{-1}y^{-2}+x^{-2}y^{-1}+x^{-2}y^{-2}.
+\]
+どの比にも $x^0y^0$ は現れない。従って $U_0$ で割って定数項を取る操作 $\CT$ により
+\[\CT_{x,y}\left(\frac{\sum_{\nu=0}^3 n_\nu U_\nu}{U_0}\right)=n_0.\]
+\begin{panel}
+\begin{tikzpicture}[x=1.18cm,y=.88cm]
+\draw[ax](-3.15,0)--(1.55,0)node[right]{$x$ の指数};
+\draw[ax](0,-2.65)--(0,1.78)node[above]{$y$ の指数};
+\foreach \i in {-2,-1,1}{\node[below right,slate]at(\i,0){\scriptsize $\i$};}
+\foreach \i in {-2,-1,1}{\node[right,slate]at(.04,\i){\scriptsize $\i$};}
+\foreach \a/\b in {-1/1,-2/0,-2/1,-1/-2,-2/-1,-2/-2}{\fill[tealbook](\a,\b)circle(.082);}
+\fill[coral](0,0)circle(.103);
+\node[alt]at(3.8,-1.45){選んだ項\\$U_0/U_0=1$};
+\draw[go](2.6,-1.22)--(.18,-.09);
+\end{tikzpicture}
+\captionof{figure}{比の各単項式を指数の点で表した。橙の原点は $U_0$ にしか現れない。この原点での分離を一般の交換列で示すのが第2章である。}
+\end{panel}
+四つの比が関数として与えられれば、以上は正確な恒等式である。ところが有限体上の値しか手元にないと、$u^{Q-1}=1$ が全ての $u\in\Fq^\times$ で成り立つので、異なる指数が同じ値を持つ。さらに一部の点を取り除くと、全体にわたる打ち消しも崩れる。後半ではこの変化を定量的に扱う。
+\exercises
+\begin{exercise}
+$x_6=x,\ x_7=y$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$1+x_5=(x+y+1)/y$ を $x_4$ で割れば $x$。続いて $(1+x)/x_5=y$ を得る。いずれも有理関数としての約分である。
+\end{proof}
+\begin{exercise}
+$x_3x_4$ を $x,y$ で展開し、全ての項の $x$ の指数が負であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$(1+y)(x+y+1)/(x^2y)$ となる。分子での $x$ の次数は高々一で、分母の二を引くと高々負一である。
+\end{proof}
+\begin{exercise}
+$\F_5^\times$ に限って $u^4$ と一の値を比較せよ。差のローラン多項式の定数項はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+全ての非零点で値は一致する。しかし $u^4-1$ の定数項は $-1=4$ である。値だけで定数項を求めるには指数の範囲を制御する必要がある。
+\end{proof}
+\chapter{係数も含めて座標をそろえる}\label{c1}
+\Cl{原典 pp.2–3、第2節、補題2.1。係数を固定して評価する操作と、係数そのものを一つの変数として残す操作を使い分ける。}
+\section{二種類の加法を見分ける}\label{seed}
+係数半体 $\PPs$ とは、乗法について可換群であり、分配法則を満たす可換かつ結合的な演算 $\oplus$ を備えたものである。例えば $t^\Z$ に
+\[t^a\oplus t^b=t^{\min(a,b)}\]
+を入れる。乗法による分配法則は $\min(a+c,b+c)=\min(a,b)+c$ から出る。一方、群環 $\Z\PPs$ は各元を基底とする有限な整数係数形式和である。ここでの $+$ と $\oplus$ は異なる。上の例で $1\oplus t=1$ だが、群環の $1+t$ は二項の和である。
+\paragraph{交換する向きを決める}
+一つの種に可変変数 $x_1,\ldots,x_n$、係数 $y_1,\ldots,y_n\in\PPs$、交換行列 $B=(b_{ij})$ を置く。$B$ は整数行列で、正の整数 $d_i$ に対し $d_ib_{ij}=-d_jb_{ji}$ が成り立つとする。特に $b_{kk}=0$。$[a]_+=\max(a,0)$ と書く。方向 $k$ での交換は
+\[
+ x'_k x_k=
+ \frac{y_k}{1\oplus y_k}\prod_i x_i^{[b_{ik}]_+}
+ +\frac{1}{1\oplus y_k}\prod_i x_i^{[-b_{ik}]_+}
+\]
+である。他の変数は保つ。係数と行列も交換に伴って変化するが、以下では各段の分子が $x_k$ を使わない二項の和であることを用いる。
+\begin{example}[係数を残した一段]
+$B=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ とし、上の $t^\Z$ の例で $y_1=t$ とする。すると
+\[x_1'=\frac{t x_2+1}{x_1},\qquad x_1=\frac{t x_2+1}{x_1'}.\]
+$t$ を一にすれば序章の交換になる。分子に $1\oplus t$ をもう一度足すわけではない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1){$x_1$};
+\node[alt](b)at(7.4,1){$x'_1$};
+\node[blk](c)at(0,-1){$x_2,\ t$};
+\node[blk](d)at(7.4,-1){$x_2,\ t$};
+\draw[go](a)--node[above]{$(1+t x_2)/x_1$}(b);
+\draw[go](c)--node[below]{そのまま}(d);
+\draw[slate,dashed](c)--(b);
+\end{tikzpicture}
+\captionof{figure}{右上を作る分子には残る二変数だけが現れる。交換の前後は互いの有理関数体を与える。}
+\end{panel}
+\section{係数倍まで区別できるか}\label{normalize}
+考えるのは有限個の相異なる対 $(p_\nu,M_\nu)$ である。ここで $p_\nu\in\PPs$、$M_\nu$ はいずれかの一つの組の変数の非負整数冪の積である。$U_\nu=p_\nu M_\nu$ とする。$M_\nu$ の等しさは有理関数として判定する。
+\begin{lemma}[係数の回収]
+$U_\nu=U_\mu$ なら $p_\nu=p_\mu$ かつ $M_\nu=M_\mu$ である。
+\end{lemma}
+\begin{proof}
+差を含まない有理式で初期可変変数を全て一に送り、加法を $\oplus$ と解釈する。等しい二つの表示は分母を払うと、非負整数係数の群環上の多項式の恒等式になる。これを半体で評価しても等しく、分母の値は乗法群の元なので元の式に戻せる。ここでは群環の負の係数まで含めた環準同型を作っていない。
+
+一つ前の変数の値が全て一なら、交換の右辺の評価は
+\[\frac{y_k}{1\oplus y_k}\oplus\frac{1}{1\oplus y_k}=\frac{y_k\oplus1}{1\oplus y_k}=1.\]
+従って帰納的に全クラスター変数が一に送られる。両辺の評価から $p_\nu=p_\mu$ が出る。もとの等式でこの係数を約分すれば $M_\nu=M_\mu$ となる。
+\end{proof}
+\paragraph{凍結変数を有限個にする}
+$M_0$ を含む組と各 $M_\nu$ を含む組を選び、有限回の交換で結ぶ。各交換で現れる二つの正規化済み係数、$p_\nu$、必要なローラン展開で現れる群環の基底元を集め、生成する乗法部分群を $\Gamma$ とする。ローラン現象により各展開は有限和であり、集めた元は有限個である。ローラン現象そのものは原典文献 [7] の定理3.1を用いる。
+
+$\PPs$ は乗法について捩れを持たない。実際、$g^d=1$ なら $a=1\oplus g\oplus\cdots\oplus g^{d-1}$ に対して $ga=a$ なので $g=1$。よって有限生成部分群 $\Gamma$ は自由アーベル群である。基底を $t_1,\ldots,t_f$ と選ぶと
+\[\Z\Gamma\simeq\Z[t_1^{\pm1},\ldots,t_f^{\pm1}].\]
+この $t_i$ を交換で替えない凍結変数とする。こうして原典は係数半体全体が有限生成であることを仮定せずに済ませている。
+\section{正と逆で別の座標を使う}\label{ratio}
+$z$ を $M_0$ を含む可変変数と凍結変数からなる座標、$z^{(\nu)}$ を $M_\nu$ についての同様の座標とする。
+\[S_\nu=U_\nu/U_0,\qquad R_\nu=U_0/U_\nu .\]
+$z$ では $U_0$ が単項式で、$U_\nu$ はローラン多項式。従って $S_\nu$ は整数係数のローラン多項式である。逆の座標では $R_\nu$ が同じ性質を持つ。一つの座標だけで両方をローラン多項式にする必要はない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){座標 $z$\\$U_0$ が単項式};
+\node[alt](b)at(8.2,0){座標 $z^{(\nu)}$\\$U_\nu$ が単項式};
+\node[blk](c)at(0,-1.95){$S_\nu\in\Z[z^{\pm1}]$};
+\node[alt](d)at(8.2,-1.95){$R_\nu\in\Z[(z^{(\nu)})^{\pm1}]$};
+\draw[go](a)--node[above]{有限回の交換}(b);
+\draw[go](a)--(c);\draw[go](b)--(d);
+\draw[slate,<->,>=Stealth](c)--node[above]{$S_\nu R_\nu=1$}(d);
+\end{tikzpicture}
+\captionof{figure}{下段の積は共通の有理関数体で計算する。各座標で有限の台を持つのは、そこで分母が単項式になっている側である。}
+\end{panel}
+\paragraph{逆が定数になる可能性}
+$\nu>0$ とする。もし $R_\nu$ が全変数について定数なら、それと $S_\nu$ は整数で逆数どうしだから $\pm1$ である。可変変数と凍結変数に数として全て一を入れ、通常の足し算で正の有理式を評価すると正になる。ゆえに一しかない。しかし前節により $U_0=U_\nu$ はあり得ない。従って $R_\nu$ は非定数である。この評価と、前節で半体の $\oplus$ を用いた評価とは目的が違う。
+\paragraph{どの素数で還元するか}
+交換の分子は凍結変数も含めると係数一の二単項式の和であり、同じ単項式が重なっても奇素数では消えない。したがって奇素数での還元後も交換は双有理であり、分母を払った逆数の恒等式も残る。各 $R_\nu$ から指数が零でない項を一つ選び、その整数係数の素因子も除けば非定数性も保てる。比の個数が有限だから除く素数は有限個である。
+\notice{標数二には別の注意が要る}{交換行列の第 $k$ 列が零なら分子の二つの可変指数が等しくなり得る。自明係数なら $x_k'x_k=2$ であり、標数二で交換が壊れる。第5章からは孤立した可変方向を持たない場合を考える。}
+\clearpage
+\exercises
+\begin{exercise}
+$t^\Z$ の例で $y_k=t^{-2}$ とする。二つの正規化済み係数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1\oplus t^{-2}=t^{-2}$ なので最初は一、次は $t^2$。半体での和は $1\oplus t^2=1$ になる。
+\end{proof}
+\begin{exercise}
+$U_0=x_1,\ U_1=x'_1$ として、係数を残した一段の交換で $S_1,R_1$ をそれぞれ適切な座標で書け。
+\end{exercise}
+\begin{proof}[解答]
+$S_1=(1+t x_2)/x_1^2$、$R_1=(1+t x_2)/(x'_1)^2$。それぞれ有限和だが、片方を同じ座標で逆数にすれば二項式の分母が生じる。
+\end{proof}
+\begin{exercise}
+$U_0=x_1,\ U_1=t x_1$ とする。凍結変数を定数扱いして可変変数だけの定数項を取ると何が起こるか。
+\end{exercise}
+\begin{proof}[解答]
+比は $t$ で、可変変数については定数項 $t$ が残る。$t$ も含めて取れば指数一なので定数項は零になる。異なる係数倍まで分けるのに必要な違いである。
+\end{proof}
+\begin{exercise}
+$R=1+6z^{-1}$ はどの素数で非定数性を失うか。
+\end{exercise}
+\begin{proof}[解答]
+二と三である。これは交換そのものが定義できるかとは別の条件で、選んだローラン係数を還元して調べる。
+\end{proof}
+\chapter{カルティエ作用素で端の項を消す}\label{c2}
+\Cl{原典 p.3、補題2.2と定理1.2の証明。体 $k$ は有限体、$Q$ はその位数の正整数冪とする。全ての座標に凍結変数を含める。}
+\section{指数を剰余類に分ける}\label{residues}
+一変数で $Q=3$ とする。整数 $u$ は負でも $u=3v+\eta,\ 0\le\eta<3$ と一意に書ける。例えば $-4=3(-2)+2$ である。標数三の体 $\F_3$ では
+\[
+ F=z^{-4}+2z^{-3}+z+z^6
+   =(2z^{-1}+z^2)^3+z\cdot1^3+z^2(z^{-2})^3 .
+\]
+ここで括弧を三乗したときの混合項は標数三で消える。三で割り切れる指数だけを残して指数を三で割る操作は、右辺第一項の括弧の中を取り出す操作である。
+\begin{panel}
+\begin{tikzpicture}[x=.77cm,y=1cm]
+\draw[ax](-5.7,1.3)--(7.4,1.3);
+\draw[ax](-5.7,-.83)--(7.4,-.83);
+\foreach \i in {-5,...,7}{\draw[slate](\i,1.22)--(\i,1.38);
+\node[above,slate]at(\i,1.44){\scriptsize $\i$};}
+\foreach \i in {-4,1}{\fill[slate](\i,1.3)circle(.082);}
+\foreach \i/\j in {-3/-1,6/2}{
+\fill[coral](\i,1.3)circle(.11);\fill[tealbook](\j,-.83)circle(.11);
+\draw[go](\i,1.14)--(\j,-.66);\node[below]at(\j,-.95){$\j$};}
+\node[slate]at(-4.1,-.37){$C_3$};
+\end{tikzpicture}
+\captionof{figure}{上段の四つの指数のうち、三の倍数である二点だけが残る。係数は変えず、原点からの距離を三分の一にする。}
+\end{panel}
+\begin{definition}[有理関数での定義]
+$z^\eta=\prod_i z_i^{\eta_i}$ と書く。$F\in k(z_1,\ldots,z_r)$ を
+\[F=\sum_{0\le\eta_i<Q}z^\eta F_\eta^Q,\qquad \cart(F)=F_{\ze}\]
+と分解してカルティエ作用素 $\cart$ を定める。
+\end{definition}
+ローラン多項式では指数を座標ごとに分ければよい。全ての係数 $a\in k$ で $a^Q=a$ となる。分数 $P/D$ では $PD^{Q-1}/D^Q$ と書いて分子を分解する。一意性は、二つの分解の差を取り、全ての $F_\eta$ に共通な分母の $Q$ 乗を掛ければ分かる。剰余類の異なる単項式の間で打ち消しが起こらないからである。特に
+\[\cart(F+G)=\cart(F)+\cart(G),\qquad \cart(A^Q F)=A\cart(F).\]
+一般に積をそのまま積へ送る操作ではない。$z$ と $z^{-1}$ はどちらも消えるが、その積は一である。
+\section{交換で作用素が変わらない}\label{invariant}
+一つの座標だけを $z'_j=P/z_j$ と交換する。$P$ は他の座標だけの非零有理関数である。残りの変数は全て同じとする。
+\begin{lemma}[交換との両立性]
+同じ有理関数に対して、交換の前後で定義した二つの $\cart$ は等しい。
+\end{lemma}
+\begin{proof}
+上の分解で $F_\eta^Q$ は作用素の外に $F_\eta$ として出せる。従って $z^\eta$ だけ見ればよい。$\eta_j>0$ の場合
+\[z_j^{\eta_j}=P^{\eta_j}(z'_j)^{Q-\eta_j}\big((z'_j)^{-1}\big)^Q .\]
+$P^{\eta_j}$ を残りの変数の剰余類で分解しても、$z'_j$ の指数は法 $Q$ で $Q-\eta_j$。これは零でないから交換後でも消える。$\eta_j=0$ なら交換する変数はそもそも式に出ず、どちらの作用素も残りの座標で同じ判定をする。
+\end{proof}
+したがって交換が有限回続いても両端で同じ作用素を使える。この主張を「座標を替えても全ての有理関数の定数項が定義される」と読み替えないこと。定数項を取り出すのはローラン多項式になった座標で、さらに $Q$ を選んだ後のことである。
+\begin{example}[交換後に分母が出る例]
+$\F_3$ 上で $z'=(1+y)/z$ とする。$F=z/(1+y)$ は $z'$ で書けば $(z')^{-1}$ だから $C_3(F)=0$。元の座標でも
+\[F=\frac{z(1+y)^2}{(1+y)^3}\]
+とすれば、分子の全ての項で $z$ の指数が一であることから同じ結論となる。
+\end{example}
+\section{逆数の台の端を比べる}\label{shrink}
+ローラン多項式 $F=\sum_\mu a_\mu z^\mu$ の台は $\supp F=\{\mu:a_\mu\ne0\}$。空でない有限の台について半径 $d(F)=\max_{\mu\in\supp F}\norm\mu_\infty$ と置く。ここでは座標を明示して使う。
+\begin{lemma}[カルティエ分離]
+$S$ が一方の座標でローラン多項式、$R=1/S$ が交換で結ばれたもう一方の座標で非定数ローラン多項式なら、最初の座標で $\CT(S)=0$ である。
+\end{lemma}
+\begin{proof}
+$Q>d(S)$ とする。全座標の指数が $Q$ の倍数になるのは原点だけだから $\cart(S)=c=\CT(S)$。共通の有理関数体で $R^{Q-1}=R^QS$ なので
+\[\cart(R^{Q-1})=R\cart(S)=cR .\]
+左辺を今度は $R$ の座標で計算できる。$d=d(R)>0$ とする。積 $R^{Q-1}$ の各指数は高々 $Q-1$ 個の寄与の和で、各座標の絶対値は $(Q-1)d$ 以下。従って作用素を通過した指数は
+\[\norm\mu_\infty\le\floor{(Q-1)d/Q}<d.\]
+もし $c\ne0$ なら右辺にはノルム $d$ の指数が実際に一つ以上ある。矛盾である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.74cm,y=.53cm]
+\draw[ax](-5.7,0)--(6.05,0);\draw[ax](0,-5.3)--(0,5.7);
+\draw[coral,very thick](-5,-5)rectangle(5,5);
+\fill[tealbook,opacity=.16](-4,-4)rectangle(4,4);
+\draw[tealbook,thick](-4,-4)rectangle(4,4);
+\fill[coral](5,2)circle(.135);
+\node[slate,anchor=west]at(6.2,2.25){$cR$ の端};
+\node[tealbook,fill=white,fill opacity=.8,text opacity=1,inner sep=2pt]at(0,2.68){$C_Q(R^{Q-1})$ の範囲};
+\node[below]at(4,-5.1){$4$};\node[below]at(5,-5.1){$5$};
+\end{tikzpicture}
+\captionof{figure}{二変数で $d=5,\ Q=7$ の場合。作用素を通すと各指数の絶対値は $\lfloor30/7\rfloor=4$ 以下である。端の係数が残る側と一致できない。}
+\end{panel}
+この証明で $Q$ を選ぶ条件は $Q>d(S)$。逆数側の $d(R)$ より大きくする必要はない。$R^{Q-1}$ の項どうしが打ち消し合えば台がさらに小さくなるだけで、上の評価は保たれる。
+\section{整数の係数に戻る}\label{integer}
+第1章の各対 $(S_\nu,R_\nu)$、$\nu>0$ に対して、十分大きい全ての素数 $p$ で $\F_p$ に還元し、必要な $Q=p^a$ を選ぶ。補題から $\CT(S_\nu)$ はそのような全ての $p$ で割り切れる。還元の前には一つの固定された整数なので零である。
+\begin{theorem}[定理1.2の導出]
+整数の歪対称化可能な交換行列と係数半体 $\PPs$ を持つクラスター代数の、相異なるクラスター単項式は $\Z\PPs$ 上一次独立である。
+\end{theorem}
+\begin{proof}
+有限な関係式を仮定し、群環係数を整数係数の有限和に展開する。同じ $(p_\nu,M_\nu)$ をまとめ、零係数を除けば
+\[\sum_{\nu=0}^s n_\nu U_\nu=0,\qquad n_0\ne0 .\]
+$U_0$ で割り、$M_0$ を含む座標で凍結変数も含めた定数項を取る。$S_0=1$ の寄与は $n_0$、他は全て零で矛盾する。
+\end{proof}
+\paragraph{さらに読めること}
+一つの組で単項式にならないクラスター単項式の展開に、可変指数が全て非負の項 $p z^\alpha$ があったとする。これで割ればその整数係数を定数項として取り出せる。今示した消滅からこのような項は存在できない。各項ごとに少なくとも一つ負の可変指数がある。全ての項に共通して負となる一座標を見つける必要はない。
+\exercises
+\begin{exercise}
+$\F_5$ で $C_5(3x^{-10}y^5+x^5y^4+2)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+第一項は両指数が五で割れ、第二項の $y$ の指数は割れない。従って $3x^{-2}y+2$ となる。
+\end{proof}
+\begin{exercise}
+$Q=3$ で $C_3(1/(1-x))$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$(1-x)^2/(1-x)^3$ とする。分子のうち指数が三で割り切れるのは定数項一だけなので、結果は $1/(1-x)$ である。
+\end{proof}
+\begin{exercise}
+$d(R)=11,\ Q=3$ のとき作用後の半径の上界を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\lfloor22/3\rfloor=7$ である。$Q$ が半径より小さくても厳密な縮小がある。
+\end{proof}
+\begin{exercise}
+整数係数に戻る段階で一つの素数だけで消滅を示せば十分か。
+\end{exercise}
+\begin{proof}[解答]
+例えば整数の六は法三で零だが整数では非零。任意に大きな素数での消滅があれば、絶対値より大きい素数で割り切れることから零だと分かる。
+\end{proof}
+\chapter{正方形で測るテンソルの費用}\label{c3}
+\Cl{原典 pp.4–5 第3節、pp.8–9 第4節。本章以降、$\log$ の底は二とする。正方形の頂点は巡回順に $1,2,3,4$ とし、辺の長さは一とする。}
+\section{添字を共有する距離}\label{diagonal}
+体 $k$ 上、$S=\{1,2,3,4\}$ の各頂点に一つずつベクトル空間を置く。非空部分集合 $I\subset S$ と正整数 $d$ に対して
+\[D_I(d)=\sum_{a=0}^{d-1}\bigotimes_{i\in I}e_a\]
+と書く。$e_a$ は $k^d$ の標準基底で、$I$ の外の頂点では一次元の自明な因子一を補う。二頂点であれば行列としての単位行列であり、三頂点なら三か所で同じ添字が一致する条件を表す。
+\paragraph{長さの取り方}
+$\Delta(I)$ を $I$ の凸包の周長の半分とする。二点なら線分の長さ、一点なら零である。正方形での値を並べると次のようになる。
+\begin{center}\small\begin{tabular}{lcc}\toprule $I$&$\Delta(I)$&$d^{\Delta(I)/2}$\\\midrule 隣接二点&$1$&$d^{1/2}$\\対角二点&$\sqrt2$&$d^{1/\sqrt2}$\\三頂点&$1+1/\sqrt2$&$d^{1/2+1/(2\sqrt2)}$\\全頂点&$2$&$d$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,4,8}{
+\draw[slate!48](\i,0)rectangle++(2.36,2.36);
+\foreach \x in {0,2.36}{\foreach \y in {0,2.36}{\fill[slate](\i+\x,\y)circle(.057);}}}
+\draw[coral,line width=1.6pt](0,0)--(2.36,2.36);
+\draw[tealbook,line width=1.6pt](0,2.36)--(2.36,0);
+\draw[tealbook,thick,fill=mist](4,2.36)--(6.36,2.36)--(6.36,0)--cycle;
+\draw[coral,line width=1.6pt](8,0)--(10.36,0);
+\node at(1.18,-.55){対角二本};\node at(5.18,-.55){三頂点};\node at(9.18,-.55){隣辺一本};
+\end{tikzpicture}
+\captionof{figure}{左の二本では添字を独立に使う。中央と右を一つずつ使った場合と、後で費用の指数を比べる。}
+\end{panel}
+\section{制限と和の二段階}\label{budget}
+二つのテンソルの積では同じ頂点の因子をまとめる。例えば $D_{\{1,2,3\}}(d) \otimes D_{\{3,4\}}(m)$ の第三頂点は $k^d\otimes k^m$ である。各頂点の空間に別々の線形写像を掛けて得るテンソルを、もとのテンソルの制限という。一つの写像は他の頂点にしかない添字を読むことはできない。
+\begin{definition}[原典の費用]
+$A=\sum_j A_j$ と書き、各 $A_j$ を $\bigotimes_\nu D_{I_{j\nu}}(d_{j\nu})$ の制限とする。その全ての有限な表示について
+\[\Bk(A)=\inf\sum_j\prod_\nu d_{j\nu}^{\Delta(I_{j\nu})/2}\]
+と定める。空積を許し、零テンソルでは空和を許す。
+\end{definition}
+単純テンソル $v_1\otimes\cdots\otimes v_4$ は各頂点で一を $v_i$ に送ればよいので、費用は高々一である。従って常に有限の表示がある。二つの表示をつなげ、各々の下限へ近づければ
+\[\Bk(A+B)\le\Bk(A)+\Bk(B).\]
+また $c\in k^\times$ なら $\Bk(cA)=\Bk(A)$。一つの頂点で係数を掛け、逆向きには $c^{-1}$ を掛ければよい。この二つの性質により、標本を一つ失うことの影響を評価できるようになる。
+\paragraph{二本の対角線}
+$\rho=\sqrt2$ として
+\[
+ \YY=D_{\{1,3\}}(m)\otimes D_{\{2,4\}}(m)
+ =\sum_{0\le i,j<m}e_i\otimes e_j\otimes e_i\otimes e_j.
+\]
+右辺を単純テンソルごとに数えれば $m^2$ であるが、対角線の共有を使えば
+\[\Bk(\YY)\le m^{\rho/2}m^{\rho/2}=m^\rho .\]
+この上界が最良であることを標数二の有限体で示すのが次章の目的である。
+\begin{example}[三通りの行列化]
+$\YY$ で左の二頂点を行添字、残りを列添字とする。$12\mid34$ の行列は $(i,j)$ がそのまま列に移るので階数 $m^2$。$14\mid23$ では順序を交換する置換行列で階数は同じ。$13\mid24$ では行も列も等しい添字の組に限られ、残る $m\times m$ の部分は全て一なので階数一となる。
+\end{example}
+\clearpage
+\section{別の配置で競合する項を作る}\label{cheaper}
+$a,b,c,d$ を四頂点の並べ替えとし、$a,b$ が隣接、$c,d$ も隣接するとする。二つのベクトル $u_h,v_h\in k^m$ と行列 $A_h\in\Mat_m(k)$ を $0\le h<2m$ について選び、
+\[T_{ab\mid cd}=\sum_{h=0}^{2m-1} u_h^{(a)}\otimes v_h^{(b)}\otimes A_h^{(cd)}\]
+と置く。ここで $A_h$ は $\sum_j(A_he_j)\otimes e_j$ として二頂点に配置する。この $T$ は三頂点の共有一個と、隣辺の共有一個の積から作れる。実際、必要な線形写像は
+\[
+ \begin{array}{c|cccc}
+ \text{頂点}&a&b&c&d\\\hline
+ \text{入力}&e_h&e_h&e_h\otimes e_j&e_j\\
+ \text{出力}&u_h&v_h&A_he_j&e_j
+ \end{array}
+\]
+となり、$c$ でちょうど二つの添字が合流する。費用は
+\[
+ \Bk(T)\le (2m)^{(1+1/\sqrt2)/2}m^{1/2}
+ <2m^\kappa,\qquad \kappa=1+\frac{1}{2\sqrt2}.
+\]
+二種類の隣り方の和 $W=T_{12\mid34}+T_{14\mid23}$ なら高々 $4m^\kappa$。指数の差は
+\[\rho-\kappa=\frac{3-2\sqrt2}{2\sqrt2}>0\]
+である。分子は $(\sqrt2-1)^2$ なので確かに正である。この差は約 $0.06066$ と小さい。
+\begin{panel}
+\begin{tikzpicture}[x=.75cm,y=.88cm]
+\draw[ax](0,0)--(13.5,0)node[right]{$\log_2 m$};
+\draw[ax](0,0)--(0,3.65);
+\draw[tealbook,very thick](0,0)--(12.9,3.13);
+\draw[coral,very thick](0,2)--(12.9,2);
+\draw[slate,dashed](8.24,0)--(8.24,2);
+\foreach \x/\j in {0/0,4/16,8/32,12/48}{\node[below]at(\x,0){$\j$};}
+\node[tealbook]at(4.6,3.1){$(\rho-\kappa)\log_2 m$};
+\node[coral,anchor=west]at(9.55,1.54){$\log_2 4$};
+\end{tikzpicture}
+\captionof{figure}{$m^\rho>4m^\kappa$ の条件を対数で比較した。横軸の数値は $\log_2m$ を示す。係数四を超えるにも相当に大きい $m$ を要する。}
+\end{panel}
+\section{複素数で測る値}\label{spectral}
+原典が用いる通常スペクトル点は、制限で増えず、テンソル積を数の積に、全頂点でブロックを分けた直和を数の和に送る関数である。正の定数を掛けたその対数を $H$ とする。平面の有限配置を、点の追加や取り除きと両立する形で扱い、二点の $D_{\{a,b\}}(2)$ に対する値を二点間の距離に合わせる。このような両立する系での値の上限を $P(A)$ とし、
+\[P(0)=-\infty,\qquad \mathcal S(A)=2^{P(A)/2},\quad \mathcal S(0)=0\]
+と置く。以下、整数テンソルにも複素数へ係数を移してこの記号を使う。
+\paragraph{半周長の出どころ}
+平坦な配置での対角テンソルの法則 $H(D_I(2))=\Delta(I)$ は原典文献 [16] の入力である。$D_I(d)^{\otimes j}$ は $D_I(d^j)$ と基底の付け替えで等しく、$d^j$ を両側から二の冪で挟めば
+\[H(D_I(d))=\Delta(I)\log d\]
+となる。固定した系で全頂点の直和に対応する指数化は $\Delta(S)=2$ で割って行う。直和から和への制限があるから、各系での不等式に上限を使って
+\[\mathcal S(A+B)\le \mathcal S(A)+\mathcal S(B)\]
+を得る。正方形の中心から各頂点に長さ $1/\sqrt2$ の線を一本ずつ引くと、中心で四本の添字を用意し各頂点へ配れる。各因子の次元が $m$ のとき、任意のテンソルで
+\[P(A)\le4\frac1{\sqrt2}\log m=2\rho\log m.\]
+$\YY$ は対角線の法則によりこの上限に達する。標数二の体での分解を複素数の分解とみなすことはできない。次章ではこの隔たりを整除性によって埋める。
+\clearpage
+\exercises
+\begin{exercise}
+$m=2$ で二本の対角線の表示の費用と単純テンソルに分けた表示の費用を比べよ。
+\end{exercise}
+\begin{proof}[解答]
+前者は $2^{\sqrt2}\simeq2.665$、後者は四である。費用の定義は整数値を要求しない。
+\end{proof}
+\begin{exercise}
+$T_{ab\mid cd}$ の $h$ の範囲を $0\le h<m$ に変えた場合、同じ方法で得る上界を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+三頂点の共有が次数 $m$ で足りるので $m^{(1+1/\sqrt2)/2}m^{1/2}=m^\kappa$ である。
+\end{proof}
+\begin{exercise}
+$\YY$ を一頂点対三頂点に行列化したときの階数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+頂点一を取り出せば $i$ ごとの異なる行が、頂点三の異なる基底上に支えを持つ。それぞれ非零で階数は $m$。対称性から他も同じである。
+\end{proof}
+\begin{exercise}
+$4m^\kappa<m^\rho$ が $m=2^{32}$ と $2^{34}$ のどちらで成立するか。
+\end{exercise}
+\begin{proof}[解答]
+$(\rho-\kappa)32\simeq1.941$、$(\rho-\kappa)34\simeq2.062$ なので後者だけである。小さい例で下界が負になっても漸近的な差とは矛盾しない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{二の倍数と小さい誤りを分ける}\label{c4}
+\Cl{原典 pp.4–8、補題3.1、命題3.2・3.3。$\mathcal S(A)=2^{P(A)/2}$ とする。整数上の安定性を、標数二での下界のためと、最後の読み取りでの誤りのための二度使う。}
+\section{二つの誤差を同じ量で測らない}\label{stability}
+整数テンソル $A$ が $\YY$ と法二で一致すれば、各成分には任意の偶数が足されていてよい。従って $\norm{A-\YY}_F$ はいくらでも大きくなり得る。ここで $\norm{L}_F$ は全成分の二乗和の平方根である。一方、法二で少しだけ一致しない場合、その違いを記録するには零と一の四階の配列で十分である。
+\begin{prop}[整数での安定性、原典命題3.2]
+整数テンソルで $\YY=A+2G+L$ と書け、
+\[\alpha=\log(1+3\norm{L}_F/m)<\tfrac12\]
+とする。$h_2(x)=-x\log x-(1-x)\log(1-x)$ と定め、$0\log0=0$ とする。このとき
+\[P(A)\ge2\rho\log m-\frac{2h_2(\alpha)}{1-\alpha}.\]
+特に $L=0$ のとき $P(A)=2\rho\log m$ である。
+\end{prop}
+$G$ の大きさに制約がないことが大切である。$L$ が $q$ 個の一を持つ零一配列なら $\norm{L}_F=\sqrt q$。従って $q=o(m^2)$ のとき $\alpha\to0$ となり、$\mathcal S(A)\ge(1-o(1))m^\rho$ を得る。全成分は $m^4$ 個だから、許されるのは単に全体に対する割合が零に近づく誤りより狭い。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](y)at(0,0){$Y_m$};
+\node[blk](a)at(4,1.36){$A$};
+\node[alt](g)at(4,0){$2G$};
+\node[alt](l)at(4,-1.36){$L$};
+\node[anchor=west,slate]at(5.5,1.36){値を下から測る};
+\node[anchor=west,slate]at(5.5,0){二の冪で消す};
+\node[anchor=west,slate]at(5.5,-1.36){二乗和で測る};
+\foreach \i in {a,g,l}{\draw[go](y)--(\i);}
+\end{tikzpicture}
+\captionof{figure}{偶数成分の絶対値が巨大でもよい。$L$ の方は、例えば一か所の反転を一という整数で表す。}
+\end{panel}
+\section{純粋な整除性の比較}\label{divisibility}
+原典補題3.1を述べる。平面内の固定した有限点集合 $V$ に少なくとも二点があるとする。二点ごとの共有 $D_{\{a,b\}}(d_{ab,N})$ の積を $Y_N'$ と書き、$\sum_{ab}\log d_{ab,N}=O(N)$ とする。整数テンソル $Z_N$ が
+\[Z_N\equiv Y_N'\pmod{2^{k_N}},\qquad k_N/N\to\infty\]
+を満たすとする。全ての距離を増やさない配置での通常スペクトル値に共通の上界 $c_N\ge0$ があるなら
+\[c_N\ge\sum_{ab}\norm{a-b}\log d_{ab,N}-o(N).\]
+この主張で合同精度が $N$ に比例するだけでは仮定を満たさない。命題3.2で最初に持つのは法二の情報だから、精度を増幅する操作が必要になる。
+\paragraph{補題での精度の使い道}
+原典は背理法により、右辺の主項と $c_N$ の間に $N$ に比例する差があれば、二つの固定テンソル $T,X$ でモジュラーなスペクトル値の順序と通常の比較が衝突するように選ぶ。これには原典文献 [16] の平面比較とスカラー拡大の定理が要る。数値的な要点を取り出すと、ある $n$ が $N$ と同程度で
+\[T^{\otimes n}=A_0+P_0,\qquad 2^{k_N}\mid P_0\]
+となる。$b$ 乗を展開すると、$P_0$ を $\delta b$ 個より多く使う項には $2^{\floor{\delta b k_N}}$ が掛かる。任意の必要精度 $2^{cnb}$ に対して、先に $\delta>0$ を小さくした後でも $\delta k_N>2cn$ を選べるのがこの仮定である。
+
+逆に少数しか使わない項は、$P_0$ の成分ごとの表示が $2^{C_Tn}$ 項としても、その分の個数が $2^{C_Tn\delta b}$ 以下になる。配置の選び方は高々 $2^b$ で、$nb$ 当たりの対数は $1/n$。この二つの負担を小さくした上で、原典は通常の制限の比較と二進有理数への丸めを行い、モジュラーな順序の矛盾を導く。以下では補題そのものを入力とする。
+\section{格子に並べて精度を作る}\label{lattice}
+$w=2\rho\log m,\ d=w-P(A)$ とする。$\norm{L}_F<m$ なので、$\YY$ の $m^2$ 個の一のうち少なくとも一か所で $L$ は零である。そこでは $A$ は奇数であり、$A\ne0$。目標に反して
+\[d>\frac{2h_2(\alpha)}{1-\alpha}\]
+と仮定する。三つの頻度 $p_A,p_L,p_G$ のエントロピーを $h(p)=-\sum p_i\log p_i$ とする。$p_G=0,\ p_L\le\alpha$ では $h_2$ の単調性から
+\[-p_A d+2h(p)\le-(1-\alpha)d+2h_2(\alpha)<0 .\]
+連続性とコンパクト性により、$\lambda>\alpha,\ u>0,\ \lambda+u<1/2$ と十分小さい $\delta>0$ を選び、
+\[
+   -p_A d+2h(p)+3\delta<0
+   \quad(p_L\le\lambda,\ p_G\le u)
+\]
+を一様に満たせる。原典の式(3.2)である。
+\paragraph{内部は多数、外へ出る線は少数}
+原典は有限本の補助の二点共有を加える。ある配置での上界を、距離を増やさない任意の配置でも、補助線の費用と微小な $\delta$ を加えて使えるようにするためである。この一様化には通常スペクトル空間の拡張とコンパクト性を用いる。
+
+補助線を含む頂点数を $r$ とする。$\{1,\ldots,R\}^r$ の各格子点に一つずつ、さらに $t=R^3$ 組を並べる。$N=tR^{r-1}$ とすれば場所の総数は $RN$。各二点共有の両端を隣のものとつなぐ。頂点 $a,b$ に対して $e_a-e_b$ 方向へ一つ動くと、隣の端が同じ場所に来るよう、$e_a$ を平面上の点 $a$ に送る線形写像を使う。座標を最後に $R$ で割る。
+\begin{panel}
+\begin{tikzpicture}[x=.83cm,y=.81cm]
+\foreach \j in {0,1,2}{
+\draw[tealbook,thick](-.56,\j)--(11.05,\j);
+\foreach \i in {0,...,5}{\fill[white](2*\i,\j)circle(.17);\draw[slate](2*\i,\j)circle(.17);}
+\fill[coral](-.56,\j)circle(.096);\fill[coral](11.05,\j)circle(.096);}
+\draw[slate,>=Stealth,<->](0,-.52)--node[below]{$1/R$}(2,-.52);
+\node[slate]at(5.15,2.66){一つの方向に沿う列};
+\end{tikzpicture}
+\captionof{figure}{各列の両端だけが外に残る。等しい添字を強制する線をつなげれば、端から端まで一つの共有となる。図は一方向の模式図である。}
+\end{panel}
+直線上での変位は同じ向きに足されるから、各種類の線について総延長は $RN\norm{a-b}/R=N\norm{a-b}$。補助分を含む一個の費用を対数で $w_*$ と書けば、理想的な境界の費用は $Nw_*$ となる。境界の添字の総ビット数は $O(N)$ である。
+\paragraph{小さなノルムの誤りを消す}
+各端で独立な符号つき置換を入れる。入力の列数 $n_{\rm in}$ の行列 $T$ では、符号を平均するとグラム行列の非対角成分が消え、置換を平均すると対角成分が揃う。従って入力の変換を $U$ として
+\[\E(U^t T^t T U)=\frac{\norm T_F^2}{n_{\rm in}}I .\]
+一般の線形汎関数で各線を向きづけ、処理に循環がない順序を取ると、条件付き期待値でこの比が位置ごとに掛かる。元の二本で入力数は $m^2$。$\epsilon=\norm{L}_F/m$ とする。
+
+まず $\YY=(\YY-L)+L$ と展開する。$L$ を $\lambda RN$ 個より多く使う項の和の二乗平均平方根について、原典は次の上界を得る。
+\[
+ \begin{aligned}
+ &2^{O(N)}\sum_{j>\lambda RN}\binom{RN}{j}\epsilon^j(1+\epsilon)^{RN-j}\\
+ &\hspace{8mm}\le 2^{O(N)}\left(2^{-\lambda}(1+3\epsilon)\right)^{RN}.
+ \end{aligned}
+\]
+各項に一より大きい $2^{j-\lambda RN}$ を掛けてから、二項展開の全ての項を足した。$\lambda>\log(1+3\epsilon)$ なので右辺は一未満になる。ある符号と置換の選択でこの和のノルムは一未満。整係数であるため、その和は正確に零である。
+\paragraph{偶数倍だけを含む誤り}
+次に $\YY-L=A+2G$ と展開し、$2G$ が $uRN$ 個を超える項を落とす。変化は $2^{\floor{uRN}}$ の倍数である。精度を $N$ で割ると $uR$ に漸近し、必要な無限大への発散がここで得られた。
+\paragraph{頻度を指定する費用}
+各格子点で $t$ 個を三種類の比率 $p$ で配置する数は $2^{t h(p)}$ 以下である。多項定理で $(p_A+p_L+p_G)^t=1$ の対応する項だけを残せば分かる。順序を選ぶ共通添字は正方形の全頂点に配るので、対数で $2t h(p)$ 以下となる。これが式(3.2)の係数二である。原典は補助線の一様化とエントロピーの凹性から、保持した項に対し費用を $N(w_*-\eta)$ 以下に抑える。ここで $\eta>0$ は固定である。
+
+最後に境界を十分細かい固定の網へ移す。移動の代価と理想的な費用の差をそれぞれ $\eta N/4$ 以下に取る。各点の頻度の選び方を全て足すための代価も $O(R^r\log(t+1))=o(N)$。整数の合同を保ったまま、固定した点集合で純粋な整除性の比較に反する。これが原典の命題3.2の導出である。補助線の選択と、内部へ距離を増やさずに延ばす評価は原典 pp.6–8 の議論に依存する。
+\section{有限体から出て有限体へ戻る}\label{interpolation}
+\begin{theorem}[原典命題3.3]
+$k$ が標数二の有限体なら $\Bk(\YY)=m^\rho$。
+\end{theorem}
+\begin{proof}
+上界は既に得た。$k=\F_2[X]/(f)$ を拡大次数 $e$ の表示とし、費用 $B$ の任意の分解を取る。各局所写像の行列を次数 $e-1$ 以下の整数係数多項式で持ち上げる。四つの写像を掛けるから、得られた多項式テンソル $Z(X)$ の各座標の次数は高々 $4(e-1)$。どの複素数 $x$ で評価しても同じ共有の積と和で表示されるので $\mathcal S(Z(x))\le B$。
+
+$f$ のモニックな整数係数持ち上げで割った余りの定数係数を取る写像を $\pi_e$ とする。これを成分ごとに使って
+\[D_t=\pi_e\big(Z(X)^{\otimes t}\big)\]
+を作る。法二では元の冪基底の定数座標を取るので、$D_t\equiv\YY^{\otimes t}=Y_{m^t}\pmod2$。最後の等式では各頂点の添字を $m$ 進の $t$ 桁としてまとめた。整数での安定性から $\mathcal S(D_t)=(m^\rho)^t$ が分かる。
+
+他方、$Z(X)^{\otimes t}$ の次数は $4(e-1)t$ 以下である。異なる $4(e-1)t+1$ 点の値で補間すれば、線形汎関数 $\pi_e$ もそれらの評価の線形結合で表せる。よって
+\[(m^\rho)^t\le\big(4(e-1)t+1\big)B^t.\]
+$t$ 乗根を取って $t\to\infty$ とすれば $m^\rho\le B$。任意の分解で成り立つため下限を取ってよい。
+\end{proof}
+\exercises
+\begin{exercise}
+$m=100$ で $L$ が十六個の一を持つとき、$\alpha$ は仮定を満たすか。
+\end{exercise}
+\begin{proof}[解答]
+$\norm L_F=4$ より $\alpha=\log_2(1.12)\simeq0.164<1/2$。$G$ についての評価は要らない。
+\end{proof}
+\begin{exercise}
+非零の整数テンソルのフロベニウスノルムが一以上であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+少なくとも一成分が絶対値一以上である。従って二乗和も一以上。項ごとの零性が必要なのではなく、捨てる項の和にこの性質を使う。
+\end{proof}
+\begin{exercise}
+$t=R^3$ を代入して $R^r\log(t+1)/N$ の極限を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$N=R^{r+2}$ なので比は $\log(R^3+1)/R^2$。従って零に近づく。
+\end{proof}
+\begin{exercise}
+拡大次数 $e=3$、テンソル冪 $t=5$ なら補間に何点あればよいか。
+\end{exercise}
+\begin{proof}[解答]
+次数は $4(3-1)5=40$ 以下なので四十一点でよい。これは有限体上の評価点の数ではなく複素数上での補間点の数である。
+\end{proof}
+\chapter{全ての単項式に同じ重みを使う}\label{c5}
+\Cl{原典 pp.8–9、補題4.1。ここから $k=\Fq$、$Q=2^e$ を十分大きく取り、$m=\floor{Q^{1/5}}$ とする。$Q$ を動かす前に比のリストと必要な交換経路を決める。}
+\section{代入できる標本を選ぶ}\label{usable}
+$\F_2$ 上の $r\ge1$ 変数のローラン多項式
+\[S_0=1,\qquad S_\nu=\sum_\gamma c_{\nu\gamma}z^\gamma,\qquad c_{\nu 0}=0\quad(\nu>0)\]
+を考える。クラスター単項式の比であれば、第2章で整数としての定数項が零と分かった後に、法二に還元している。第2章の分離補題を初めから標数二で全ての比に使う必要はない。
+\paragraph{可変方向の孤立}
+標数二で交換経路上の式も読むため、初期の交換行列に零の列がないと仮定する。行列の歪対称化可能性により零列は同じ添字の零行と同値である。孤立した添字では、ほかの方向の交換をしてもその行と列は零のままであり、自分の方向の交換では符号が変わるだけである。交換は逆にたどれるため、最初になければ途中にも生じない。従ってどの交換分子でも二単項式の可変指数が異なり、法二で零多項式にはならない。
+\paragraph{一変数への代入}
+全ての $S_\nu$ の台から零を除いた和集合を $\BB$、その濃度を $b$ とする。これとは別に、計算途中で零にしたくない有限個の非零多項式を指定する。例えば交換で現れる各座標の分子と分母がそれである。整数 $B$ と
+\[a=(1,B,\ldots,B^{r-1}),\quad n_\gamma=a\cdot\gamma,\quad \iota(u)=(u^{a_1},\ldots,u^{a_r})\]
+を用い、$\BB\cup\{0\}$ で $n_\gamma$ が互いに異なり、さらに各指定多項式の台の中でも異なるようにする。異なる二指数で値が一致する条件は $B$ についての非零整数多項式の根になる条件である。避けるべき整数は有限個で済む。
+\begin{example}[序章の六つの指数]
+$B=5$ とする。序章で $U_0$ 以外の比に現れた指数は次のように送られる。
+\begin{center}\small\begin{tabular}{crrrrrr}\toprule $\gamma$&$(-1,1)$&$(-2,0)$&$(-2,1)$&$(-1,-2)$&$(-2,-1)$&$(-2,-2)$\\\midrule $n_\gamma$&$4$&$-2$&$3$&$-11$&$-7$&$-12$\\\bottomrule\end{tabular}\end{center}
+相異なり、零も含まない。この表と原点に関する最大の差は十六なので、後で使う法 $C$ は十七でよい。ほかに非零を要求する式があれば、その台の中でも衝突がないかを点検する。
+\end{example}
+指定多項式は代入後も非零の一変数ローラン多項式である。負冪を単項式倍で払い、普通の多項式にしたときの次数の総和を $D$ とする。$u\in\kb$ のうちどれかを零にする個数は高々 $D$。これは $Q$ を動かしても一定である。そのような点を除いたものを使用可能な標本と呼ぶ。
+\section{定数項に正方形を出現させる}\label{digits}
+まず四つのベクトル値ローラン多項式を作る。各指数 $i,j$ は $0,\ldots,m-1$ を動くとする。
+\[
+ \begin{array}{ll}
+ F_{1,0}(u)=\sum_i e_i u^i,&F_{2,0}(u)=\sum_j e_j u^{mj},\\
+ F_{3,0}(u)=\sum_i e_i u^{-i},&F_{4,0}(u)=\sum_j e_j u^{-mj}.
+ \end{array}
+\]
+これらのテンソル積の定数項には $i+mj=i'+mj'$ が必要である。両辺を法 $m$ で比べて $i=i'$、残りから $j=j'$。従って定数項は $\YY$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=.88cm,y=.77cm]
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+\pgfmathtruncatemacro{\a}{\i+4*\j}
+\draw[slate!52](\i,\j)rectangle++(1,1);
+\node at(\i+.5,\j+.5){$\a$};}}
+\draw[coral,very thick](2,3)rectangle++(1,1);
+\node[blk](a)at(8.46,3.5){$14=2+4\cdot 3$};
+\node[alt](b)at(8.46,1.15){$e_2\otimes e_3\otimes e_2\otimes e_3$};
+\draw[go](2.5,4.04)--(2.5,4.42)--(5.82,4.42)--(5.82,3.5)--(a);\draw[go](a)--(b);
+\end{tikzpicture}
+\captionof{figure}{$m=4$ での二桁表示。一つの指数の一致から対角の二組の一致を同時に読み取れる。}
+\end{panel}
+\paragraph{隣接する二組を出す三桁表示}
+第3章の $T_{ab\mid cd}$ を一つ選び、$n=2m$ とする。対応する四因子を頂点 $a,b,c,d$ の順に
+\[
+ \begin{array}{ll}
+ \displaystyle\sum_{i<n}u_i u^i,&
+ \displaystyle\sum_{i'<n}v_{i'}u^{ni'},\\[4pt]
+ \displaystyle\sum_{h<n,\ j'<m}(A_he_{j'})u^{-(1+n)h-n^2j'},&
+ \displaystyle\sum_{j<m} e_j u^{n^2j}
+ \end{array}
+\]
+と取る。添字は全て零から始める。$u_i$ はベクトル、$u$ は変数である。今度の定数項の条件は
+\[i+ni'+n^2j=h+nh+n^2j' .\]
+各桁が $n$ 未満なので $i=i'=h,\ j=j'$ が必要十分である。従って定数項は $\sum_h u_h\otimes v_h\otimes A_h$ である。四因子の順序を本来の頂点の順に戻しておく。
+\section{交差する選択を除く}\label{modes}
+各 $\beta\in\BB$ に二つの $T_{12\mid34},T_{14\mid23}$ を用意し、その和を $W_\beta$ とする。先ほどの対角線の組も含めて合計 $L_0=1+2b$ 個の選択肢がある。これらをモードと呼び、$t=0,\ldots,L_0-1$ で番号を付ける。$\beta_0=0$、他の各 $\beta$ は二回ずつ $\beta_t$ として現れる。頂点 $j$ での多項式を $F_{j,t}$ と書く。
+\paragraph{四つの和を一度だけ掛ける}
+各モードの単純テンソルを別々に足すと、一標本の費用がモード数に応じて増えかねない。先に各頂点でベクトルを足せば、一標本は一つの単純テンソルで済む。そこで
+\[
+ \begin{gathered}
+ C>\max_{\gamma,\beta\in\BB\cup\{0\}}|n_\gamma-n_\beta|,\qquad
+ R_0=16m^3+1,\\
+ (\tau_1,\tau_2,\tau_3,\tau_4)=(1,L_0,L_0^2,-1-L_0-L_0^2)
+ \end{gathered}
+\]
+として、正整数 $C$ を固定する。同じ重み
+\[G(u)=\bigotimes_{j=1}^4\left(\sum_{t=0}^{L_0-1}u^{C R_0\tau_jt-\ind_{j=1}n_{\beta_t}}F_{j,t}(u^C)\right)\]
+を全ての $S_\nu$ に使う。第一の因子だけに $-n_{\beta_t}$ を入れる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.83cm]
+\foreach \j/\a in {0/1,1/3,2/9,3/-13}{
+\node[slate]at(2.48*\j,3.9){$\tau=\a$};
+\foreach \i in {0,...,2}{
+\draw[slate!42,fill=mist](2.48*\j-.8,\i*1.13)rectangle++(1.6,.86);
+\node at(2.48*\j,\i*1.13+.43){$t=\i$};}}
+\draw[coral,thick,rounded corners](-.91,1.05)rectangle(8.35,2.07);
+\node[coral]at(3.72,-.62){$1+3+9-13=0$};
+\end{tikzpicture}
+\captionof{figure}{$b=1$ の三モード。各列から一つ選ぶ。四つの番号を揃えた横一列は残り、異なる番号を混ぜた選択は消える。}
+\end{panel}
+\section{指数を三段階で調べる}\label{common}
+\begin{lemma}[同時係数抽出、原典補題4.1]
+十分大きい $Q$ で、全ての $\nu$ について
+\[\sum_{u\in\kb}S_\nu(\iota(u))G(u)=c_{\nu0}\YY+\sum_{\beta\in\BB}c_{\nu\beta}W_\beta .\]
+各 $u$ で $G(u)$ のテンソル階数は高々一である。
+\end{lemma}
+\begin{proof}
+各因子からモード $t_j$ を選んだとき、一つの項の全指数は
+\[E=n_\gamma-n_{\beta_{t_1}}+C\left(R_0\sum_{j=1}^4\tau_j t_j+f\right).\]
+ここで $f$ は四因子の中の元の指数の和である。三桁表示の最大の絶対値は $(1+2m)(2m-1)+(2m)^2(m-1)=4m^3-1$。二桁表示の指数もこれ以下。従って異なるモードを交ぜても $|f|<R_0$ である。$L_0,C$ は固定で、$m^3=O(Q^{3/5})$ なので十分大きい $Q$ で $|E|<Q-1$。
+
+$\kb$ は位数 $Q-1$ の巡回群である。$0<|E|<Q-1$ の場合は生成元の $E$ 乗を掛けても総和が変わらないから $\sum_{u\in\kb}u^E=0$。$E=0$ での和は標数二で $Q-1=1$。従って残る指数を次の順で特定できる。
+\begin{enumerate}
+\item 法 $C$ で $n_\gamma-n_{\beta_{t_1}}=0$。絶対値が $C$ 未満なので整数としても零であり、指数の選択から $\gamma=\beta_{t_1}$。
+\item 残りを $C$ で割り、法 $R_0$ で $f=0$。やはり絶対値の上界から整数として零である。
+\item $t_1+L_0t_2+L_0^2t_3=(1+L_0+L_0^2)t_4$。$L_0>1$ なら三桁の一意性から $t_1=t_2=t_3=t_4$。$L_0=1$ ならもとから一通りである。
+\end{enumerate}
+揃ったモードで $f=0$ の項を集めれば、前節までの定数項の計算が使える。零のモードから $\YY$、他の二つずつから $W_\beta$ が得られる。各 $u$ ではベクトル四つの積なので階数の主張も従う。
+\end{proof}
+\notice{全点で和を取った意味}{$S_\nu$ はローラン多項式として $\kb$ の全点で評価できる。交換経路が壊れる点での値を実際に観測できなくても、比較の基準となる全点の和には含める。次章で差し引く。}
+\clearpage
+\exercises
+\begin{exercise}
+$n_{(r,s)}=r+Bs$ とする。$(2,1)$ と $(5,0)$ が衝突する整数 $B$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2+B=5$ なので三。整数上でこの値を一つ避ければこの二点は分離する。有限体での周期はさらに別途調べる。
+\end{proof}
+\begin{exercise}
+$m=3$ で対角線を出す指数 $i+3j=7$ の基底テンソルを書け。
+\end{exercise}
+\begin{proof}[解答]
+$i=1,\ j=2$ なので $e_1\otimes e_2\otimes e_1\otimes e_2$ である。
+\end{proof}
+\begin{exercise}
+$L_0=3$ のとき $t_4=2$ として他の三つを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$t_1+3t_2+9t_3=26$。全て二とした場合の最大値に等しいから三つとも二である。
+\end{proof}
+\begin{exercise}
+標数二で $E=Q-1$ が許されると指数の抽出はどこで破れるか。
+\end{exercise}
+\begin{proof}[解答]
+全ての非零 $u$ で $u^{Q-1}=1$ なので和は一になり、零指数の寄与と区別できなくなる。
+\end{proof}
+\chapter{欠けた標本と読み違えたビット}\label{c6}
+\Cl{原典 pp.9–10、定理4.2と式(4.1)・(4.2)。第一の評価は有限体上の費用についての不等式、第二の評価は整数に持ち上げた後のスペクトル値についての不等式である。}
+\section{三モードで指数を検算する}\label{test}
+前章の補題のうち、指数の選別だけを小さい場合に確かめる。ここでは $m=2$ を先に固定し、周期が十分長くなるように $Q=8192$ を用いる。これは $m=\floor{Q^{1/5}}$ を置く漸近評価とは独立の計算例である。$S_0=1,\ S_1=z$ で一変数とする。$\BB=\{1\}$ なので $b=1,\ L_0=3$。$C=2,\ R_0=129$ を取り、頂点ごとの指数のリストを作る。モード一の位置順を $(1,2,3,4)$、モード二の位置順を $(1,4,2,3)$ とする。後者は $14\mid23$ に対応する。
+\paragraph{数える対象}
+$r_1=\{0,1,2,3\},\ r_2=\{0,4,8,12\},\ r_3=\{-5h-16j:0\le h<4,\ 0\le j<2\},\ r_4=\{0,16\}$ と置く。以下は $u^C$ を代入する前の各因子の指数である。
+\begin{center}\small\begin{tabular}{ccccc}\toprule モード&頂点一&頂点二&頂点三&頂点四\\\midrule 零&$\{0,1\}$&$\{0,2\}$&$\{0,-1\}$&$\{0,-2\}$\\一&$r_1$&$r_2$&$r_3$&$r_4$\\二&$r_1$&$r_3$&$r_4$&$r_2$\\\bottomrule\end{tabular}\end{center}
+各頂点で一つのモードと一つの指数を選ぶ。選択数は
+\[(2+4+4)(2+4+8)(2+8+2)(2+2+4)=13440.\]
+ベクトルや行列の成分はまとめて一つの係数とし、同じ指数であっても別の選択は別々に数える。四つの指数の和を $f$ とすれば、検査する全指数は
+\[
+ E=n-\ind_{t_1>0}+2\bigl(129(t_1+3t_2+9t_3-13t_4)+f\bigr),
+\quad n=0,1 .
+\]
+次は本巻で上の表の全ての組を列挙し、$8191$ で割り切れる個数と絶対値の最大を求めた結果である。
+\begin{center}\small\begin{tabular}{crcccc}\toprule $n$&$\max\abs E$&全て零&全て一&全て二&混合\\\midrule $0$&$6745$&$4$&$0$&$0$&$0$\\$1$&$6746$&$0$&$8$&$8$&$0$\\\bottomrule\end{tabular}\end{center}
+表の「全て零」などは四つのモード番号を指す。定数項には $i,j$ が二通りずつで四組、他方には各モードで $h$ が四通り、$j$ が二通りで八組。大きな有限体上で実際に総和を作らなくても、指数の選別だけで残る項が確かめられる。
+\section{標本が一つ欠けるごとの負担}\label{deletion}
+以下では再び前章の $m=\floor{Q^{1/5}}$ とする。使用可能な標本の任意の部分集合を $\Omega$ とし、
+\[d_\Omega=|\kb\setminus\Omega|,\qquad\Phi_\Omega(S)=\sum_{u\in\Omega}S(\iota(u))G(u)\]
+と定める。$d_\Omega$ は初めから使えなかった点も含む。任意の $\lambda_\nu\in k$ に対し、選んだ項の係数を一にして
+\[\Theta=\Phi_\Omega(1)+\sum_{\nu>0}\lambda_\nu\Phi_\Omega(S_\nu)\]
+と置く。$E$ を $k$ 上の任意の誤差テンソルとする。
+\begin{theorem}[標本の欠落に対する原典式(4.1)]
+上の準備のもと、十分大きい $Q$ で
+\[\Bk(\Theta+E)\ \ge\ m^\rho-4b\,m^\kappa-d_\Omega-\Bk(E).\]
+\end{theorem}
+\begin{proof}
+全点での和を取れば、前章の補題と $c_{\nu0}=0$（$\nu>0$）により
+\[\YY+\sum_{\beta\in\BB}c_\beta W_\beta,\qquad c_\beta=\sum_{\nu>0}\lambda_\nu c_{\nu\beta}\]
+となる。一点 $u$ を取り除いたとき、なくなるのは
+\[\left(1+\sum_{\nu>0}\lambda_\nu S_\nu(\iota(u))\right)G(u)\]
+という一つの単純テンソルまたは零だけである。係数は変わっても $G(u)$ は共通である。従って
+\[\YY=(\Theta+E)+Z,\qquad \Bk(Z)\le4b\,m^\kappa+d_\Omega+\Bk(E).\]
+第4章の $\Bk(\YY)=m^\rho$ と劣加法性から従う。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.77cm]
+\foreach \i in {0,...,11}{
+\foreach \j in {0,...,2}{\fill[tealbook](.75*\i,\j)circle(.076);}}
+\foreach \i in {3,9}{
+\draw[coral,thick,rounded corners](.75*\i-.25,-.33)rectangle++(.5,2.66);
+\draw[coral,thick](.75*\i,-.17)--(.75*\i,2.17);}
+\foreach \j/\a in {0/S_2,1/S_1,2/1}{\node[left]at(-.37,\j){$\a$};}
+\node[slate]at(4.1,-1){同じ標本を縦一列にそろえる};
+\end{tikzpicture}
+\captionof{figure}{標本二つを全候補から同時に消した。消えた六個の値は $G(u)$ の共通性により二個分の負担にまとめられる。}
+\end{panel}
+保持した点で、線形結合後のスカラーの読みを一つ変更しても、変化はやはり一つの $G(u)$ のスカラー倍なので高々一を見込めばよい。標本ごとの読みと、全てを足した後のテンソル成分の読みとは別である。
+\section{いつ正の下界になるか}\label{positive}
+不等式を $m^\rho$ で割ると
+\[\frac{\Bk(\Theta+E)}{m^\rho}\ge1-4b\,m^{-(\rho-\kappa)}-\frac{d_\Omega+\Bk(E)}{m^\rho}.\]
+比のリストを固定してから $Q$ を大きくするので $b$ は一定。$d_\Omega+\Bk(E)=o(m^\rho)$ なら右辺は一に近づき、特に十分大きいところで $\Theta+E\ne0$ となる。逆に標本を一様な割合で失えば、$Q$ はおよそ $m^5$ だからこの条件を大きく超える。この定理は任意の正の欠落率を許すものではない。
+\paragraph{恒等式との接続}
+整数の関係 $\sum n_\nu U_\nu=0$ があるとする。全係数の共通の二の冪を割れば、ある係数が奇数になる。その項を $U_0$ とし、法二で $U_0$ で割れば
+\[1+\sum_{\nu>0}\lambda_\nu S_\nu=0 .\]
+使用可能な点で評価し共通の重みを掛けて足すと $\Theta=0$。使用不能な点だけを除いた場合は $d_\Omega\le D$、$E=0$ とでき、上の正の下界に反する。これにより孤立方向のない場合には観測からの矛盾でも線形独立性に戻れる。
+\section{一つのビットを取り出した後}\label{readout}
+次は成分ごとの読み取りを扱う。体 $k$ を標準冪基底 $1,\theta,\ldots,\theta^{e-1}$ で書き、各成分から一の係数を $\F_2$ に取り出す写像を $\pi_0$ とする。これは $\F_2$ 線形であり、零と一をそのまま残す。体準同型である必要はない。
+\begin{theorem}[整数への持ち上げに対する原典式(4.2)]
+固定した $\varepsilon>0$ に対し $d_\Omega+\Bk(E)=O(m^{\rho-\varepsilon})$ とする。$\pi_0(\Theta+E)$ のうち $o(m^2)$ 個のビットを反転する。反転後の各成分を法二で与える任意の整数テンソル $A$ に対し
+\[\mathcal S(A)\ge(1-o(1))m^\rho .\]
+\end{theorem}
+\begin{proof}
+先の $\YY=(\Theta+E)+Z$ を用いる。$Z$ の分解で費用が $4b\,m^\kappa+d_\Omega+\Bk(E)+1$ 以下のものを選ぶ。下限が達成されるとは限らないため一を足した。第4章の補間を今回は $t=1$ で使う。$\pi_0(Z)$ を法二で与える整数テンソル $Z_*$ を取れて
+\[\mathcal S(Z_*)\le(4(e-1)+1)\big(4b\,m^\kappa+d_\Omega+\Bk(E)+1\big).\]
+$e=\log Q=O(\log m)$ であり、$\log m$ は固定した正の冪の差には及ばない。従って右辺は $o(m^\rho)$ である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\Theta+E$\\有限体のテンソル};\node[alt,text width=31mm](b)at(4.6,0){$\pi_0$ で一成分を読む\\ビットを反転};\node[blk,text width=31mm](c)at(9.2,0){$A$\\任意の整数持ち上げ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中央で反転した場所を整数テンソル $L$ に記録する。元の誤差 $E$ と同じ量で数えていない。}
+\end{panel}
+反転した位置を一、他を零とする整数テンソル $L$ を作ると、$\norm L_F=o(m)$。$\YY$ は零と一でできているので
+\[\YY-(A+Z_*)-L\equiv0\pmod2 .\]
+第4章の安定性により $\mathcal S(A+Z_*)\ge(1-o(1))m^\rho$。最後に
+\[\mathcal S(A)\ge\mathcal S(A+Z_*)-\mathcal S(Z_*)\]
+から結論を得る。
+\end{proof}
+\notice{条件の違い}{第一の式で正の下界を得るだけなら $o(m^\rho)$ でよい。第二の式で原典が冪の余裕を置くのは、拡大次数に応じた補間点数が掛かるためである。その後のビット反転は別に $o(m^2)$ 個で測る。}
+\clearpage
+\exercises
+\begin{exercise}
+使用不能が三点、使用可能な点からさらに四点を失った。$d_\Omega$ は幾つか。
+\end{exercise}
+\begin{proof}[解答]
+全非零点からの差なので七。使用不能な点も全点のモーメントには含まれていた。
+\end{proof}
+\begin{exercise}
+$d_\Omega=m$、$\Bk(E)\le m^{4/3}$ なら第二の評価のための正の $\varepsilon$ を一つ取れ。
+\end{exercise}
+\begin{proof}[解答]
+$4/3<\sqrt2$ なので $\varepsilon=(\sqrt2-4/3)/2$ で足りる。
+\end{proof}
+\begin{exercise}
+$d_\Omega$ が $m^\rho/\log m$ 程度なら、二つの評価の証明で何が言えるか。$E=0$ とする。
+\end{exercise}
+\begin{proof}[解答]
+第一の下界を $m^\rho$ で割ると一に近づく。第二の証明では $\log m$ を掛けた後に誤差が無視できるとは言えず、冪の余裕の条件にも入らない。
+\end{proof}
+\begin{exercise}
+$m^{3/2}$ 個程度のビット反転が許されることをノルムから示せ。
+\end{exercise}
+\begin{proof}[解答]
+$\norm L_F=O(m^{3/4})$、従って $\norm L_F/m=O(m^{-1/4})\to0$。これは第一段階での $E$ の費用とは独立の条件である。
+\end{proof}
+\chapter{全ての行列化で階数が大きくても}\label{c7}
+\Cl{原典 pp.10–12、命題5.1。最後に、競合する項がどの意味で複雑になり得るかを調べる。ここでも $m=\floor{Q^{1/5}}$、$b$ と比の個数は固定する。}
+\section{三つの二対二分割}\label{cuts}
+第5章の $W_\beta$ にはベクトルと行列を選ぶ自由が残っていた。$\nu>0$ の完全なモーメントは
+\[A_\nu=\sum_{\beta\in\BB} c_{\nu\beta}W_\beta .\]
+第3章で全ての選び方に対して $\Bk(A_\nu)\le4b m^\kappa$ と分かっている。もしこの上界の原因が単に一つの行列化の階数の小ささにあるなら、行列の計算だけでも識別できそうである。原典は次の選択が同時にできることを示す。
+\begin{prop}[原典命題5.1]
+$b>0$ とする。十分大きい $Q$ で各 $W_\beta$ を選び、次を満たせる。
+\begin{enumerate}
+\item 係数列が非零の各 $A_\nu$ は、全成分が非零でどの二分割での行列化も最大階数である。
+\item 任意の非零係数列 $a\in k^b$ による $A(a)=\sum_\beta a_\beta W_\beta$ を、異なる二頂点で任意の非零共変ベクトル二つにより縮約すると、残る行列の階数は少なくとも $m-O(\sqrt m)$ である。
+\item $j_0=o(m)$ を固定する。どの $A(a)$ からも、二つの行列の積型のテンソルを高々 $j_0$ 個引いた後、三つの二対二分割の階数は全て $m^2-o(m^2)$ 以上に保てる。各積で組分けを変えてよい。
+\end{enumerate}
+\end{prop}
+第二、第三項での $a$ は任意の非零列であり、第一項では実際の有限リストだけを調べる。さらに第三項の積型とは、例えば成分が $B_{i_1i_2}C_{i_3i_4}$ の形になることを指す。二行列の通常の積ではない。
+\begin{panel}
+\begin{tikzpicture}[x=.89cm,y=.89cm]
+\foreach \j in {0,4.7,9.4}{
+\draw[slate!55](\j,0)rectangle++(2.1,2.1);
+\foreach \x/\y/\l in {0/2.1/1,2.1/2.1/2,2.1/0/3,0/0/4}{\node[fill=white,inner sep=2pt]at(\j+\x,\y){$\l$};}}
+\draw[coral,thick,dashed](-.3,1.05)--(2.4,1.05);
+\draw[tealbook,thick](4.7,2.1)circle(.28);\draw[tealbook,thick](6.8,0)circle(.28);
+\draw[coral,thick,dashed](10.45,-.32)--(10.45,2.42);
+\node at(1.05,-.62){$12\mid34$};\node at(5.75,-.62){$13\mid24$};\node at(10.45,-.62){$14\mid23$};
+\end{tikzpicture}
+\captionof{figure}{一番目では $14$ と $23$ の各組が分割をまたぐ。三番目では $12$ と $34$ がまたぎ、中央ではどちらの選択でもまたぐ。}
+\end{panel}
+\section{大きな階数を持つ選択}\label{random}
+各モードで $u_h,v_h$ に、$2m$ 個の相異なる非零パラメータに対するヴァンデルモンド列
+\[(1,\xi,\ldots,\xi^{m-1})^t\]
+を使う。それぞれどの $m$ 本も基底で、全ての成分が非零である。行列 $A_h$ は各々独立に一様に選ぶ。係数 $a_\beta\ne0$ を一つ選び、他の周波数を固定すると、残る周波数の行列の一様性は失われない。
+\paragraph{一つの行列式が零多項式でない理由}
+二対二の分割を一つ定める。二組がともに分割をまたぐモードを選び、そこで最初の $m$ 個の行列を単位行列、残りを零とする。もう一方のモードも零とする。選んだ周波数の寄与は行列化すると、行と列の順序を除いて
+\[\left(\sum_{h<m} u_h v_h^t\right)\otimes I_m .\]
+括弧は二つの基底行列の一方ともう一方の転置との積で可逆である。従って行列式の最高次部分が零多項式でない。他の周波数の固定された寄与はその最高次部分を変えない。
+
+行列式の次数は高々 $m^2$、各成分は非零の一次式に定数を加えたもの。シュワルツ・ジッペルの評価から、一つの係数列に対してどれかが失敗する確率は
+\[\frac{m^4}{Q}+\frac{3m^2}{Q}.\]
+実際の候補は固定した有限個であり、$m^4/Q\to0$。一頂点対三頂点で階数が落ちれば、消去する非零の共変ベクトルをさらに別の一頂点の共変ベクトルと組み合わせて二対二の行列の核ができる。従って第一項全体が高確率で成り立つ。
+\clearpage
+\section{全ての縮約の同時評価}\label{contraction}
+異なる二頂点を固定し、非零の共変ベクトル $x,y$ をそれぞれに作用させる。二つが別の組に入るモードを選べば、転置や文字の交換を除き、得られる行列には
+\[\sum_{h<2m}\langle v_h,x\rangle u_h(A_h y)^t\]
+という形の項が現れる。$\langle v_h,x\rangle=0$ となる添字は高々 $m-1$ 個である。もし $m$ 個以上なら一つの基底を全て消し、$x=0$ になる。従って係数が非零の $u_h$ は全体を張る。固定した非零の $y$ に対して $A_h y$ は独立一様である。これらから行列全体への線形写像が全射なので、上の和も行列全体で一様になる。
+\begin{lemma}[一様な正方行列の階数欠損]
+$k$ 上の一様な $m$ 次行列 $B$ について $1\le d\le m$ なら
+\[\Pr(m-\rk B\ge d)\le4Q^{-d^2}.\]
+\end{lemma}
+\begin{proof}
+固定した $d$ 次元部分空間を核に含む確率は $Q^{-md}$。一方、独立な順序つき $d$ 本を数え、同じ部分空間を張る基底の個数で割ると、部分空間の総数は
+\[\prod_{i=0}^{d-1}\frac{Q^m-Q^i}{Q^d-Q^i}\le Q^{d(m-d)}\prod_{j=1}^d(1-Q^{-j})^{-1}.\]
+$Q\ge2$ で分母の積は $1/4$ より大きい。最初の二項で $3/8$ 以上、残りの積で $1-\sum_{j\ge3}2^{-j}=3/4$ 以上を使えばよい。有限和で確率を抑えれば結論を得る。
+\end{proof}
+頂点の選択は六通り、共変ベクトル二本と係数列を合わせても高々 $Q^{2m+b}$ 通り。$d=\ceil{\sqrt{2m+b+3}}$ とすると、いずれかで欠損が $d$ 以上になる確率は高々 $24Q^{-3}$。この評価で第二項が得られる。
+\section{行列の積を引いた後}\label{correction}
+最後に分割、係数列、引く補正を一つずつ固定する。各組が分割をまたぐモードの、非零の係数を持つ周波数の最初の $m$ 行列以外を固定する。両側でヴァンデルモンド基底に替えれば、補正後の行列は
+\[M+\diag(B_1,\ldots,B_m)\]
+の形になる。$M$ は固定、$B_i$ は独立一様な $m$ 次行列である。最初のブロックの階数と同じ大きさの正則小行列を選び、その行と列を使って消去する。最初のブロックの残りの行と列は捨てる。基底変換は階数を変えず、行と列を捨てても階数は増えない。
+\begin{panel}
+\begin{tikzpicture}[x=.78cm,y=.78cm]
+\foreach \i in {0,...,3}{
+\fill[tealbook!22](\i,3-\i)rectangle++(1,1);
+\node at(\i+.5,3.5-\i){$B_{\the\numexpr\i+1\relax}$};}
+\draw[slate!75,step=1](0,0)grid(4,4);
+\draw[coral,very thick](0,3)rectangle(1,4);
+\draw[go](4.45,2)--(6.15,2);
+\foreach \i in {0,...,2}{
+\fill[tealbook!22](6.6+\i,2.5-\i)rectangle++(1,1);
+\node at(7.1+\i,3-\i){$B_{\the\numexpr\i+2\relax}$};}
+\begin{scope}[shift={(6.6,.5)}]\draw[slate!75,step=1](0,0)grid(3,3);\end{scope}
+\node[slate]at(2,-.56){固定部分 $M$ を省略};
+\node[slate]at(8.1,-.56){固定部分だけが変わる};
+\end{tikzpicture}
+\captionof{figure}{先頭のブロックから消去する。未開封の対角ブロックには、既に見た部分で決まる行列が足されるだけで、一様性は残る。}
+\end{panel}
+各段で、次に開く対角ブロックは、それまでの選択で条件を付けても一様な行列の平行移動である。これはシュール補行列で引く項が、消去に使った小行列と非対角部だけで決まるからである。順に現れる欠損を $d_i$ とすると、得られる全階数は $\sum_i(m-d_i)$ 以上。指定した欠損列の確率は $4^m Q^{-\sum_i d_i^2}$ 以下となる。従って $\sum d_i^2\ge(\sum d_i)^2/m$ より
+\[\Pr(\rk<m^2-r_0)\le(4(m+1))^m Q^{-r_0^2/m}.\]
+補正一個につき三通りの組分けと、高々 $Q^{2m^2}$ 通りの行列二つの選択がある。零を追加して個数を $j_0$ 個に揃えられる。$r_0=\ceil{3\sqrt{j_0+1}\,m^{3/2}}$ と取ると $j_0=o(m)$ より $r_0=o(m^2)$。全ての失敗確率の和は
+\[3Q^b(3Q^{2m^2})^{j_0}(4(m+1))^m Q^{-r_0^2/m}=o(1)\]
+となる。実際、最後の負の指数の絶対値は $9(j_0+1)m^2$ 以上で、他の因子の $Q$ を底とする対数を上回る。第一、第二の失敗確率も零へ行くので、三条件を同時に満たす選択が存在する。
+\notice{何を識別したか}{二対二の階数だけを見れば、選んだ $\YY$ には階数一の分割さえあり、比較相手は全分割で最大になり得る。正方形の配置に応じた費用を用いると、前者には $m^\rho$ が必要で、後者は $4b\,m^\kappa$ で足りる。この順序が欠落に対する余裕を生む。}
+\clearpage
+\exercises
+\begin{exercise}
+分割 $12\mid34$ で両方の組が分割をまたぐのは $12\mid34$ 型と $14\mid23$ 型のどちらか。
+\end{exercise}
+\begin{proof}[解答]
+後者である。$1$ と $4$、$2$ と $3$ はそれぞれ別の側に位置する。
+\end{proof}
+\begin{exercise}
+$m=3$ で異なる非零の六個のパラメータから作った列のうち、固定した非零共変ベクトルで消せるのは高々幾つか。
+\end{exercise}
+\begin{proof}[解答]
+二本。三本消せれば三次のヴァンデルモンド行列が可逆であることに反する。
+\end{proof}
+\begin{exercise}
+$m=20,b=2$ のとき、縮約の同時評価のために選ぶ $d$ と得られる階数下界を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$d=\lceil\sqrt{45}\rceil=7$。欠損が七未満なら階数は $20-6=14$ 以上になる。
+\end{proof}
+\begin{exercise}
+$j_0=\floor{\sqrt m}$ のとき $r_0$ の増え方を調べよ。
+\end{exercise}
+\begin{proof}[解答]
+$\sqrt{j_0+1}=O(m^{1/4})$ より $r_0=O(m^{7/4})$。全行数 $m^2$ に対する割合は $O(m^{-1/4})$ で零へ行く。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{交換とローラン展開}
+\begin{indexsheet}
+\indexrow{cycle}{cluster variables}{交換で得る変数}{2 §2}
+\indexrow{allowed}{cluster monomial}{一つの組の中の積}{2 T1.2}
+\indexrow{extract}{constant coefficient}{選んだ項を読む係数}{2 T1.2後}
+\indexrow{seed}{coefficient semifield}{二種類の加法}{2 T1.2}
+\indexrow{seed}{exchange matrix}{歪対称化可能な行列}{2 T1.2}
+\indexrow{seed}{mutation}{一方向の交換}{2 §2}
+\indexrow{normalize}{coefficient group ring}{群環の整数係数への展開}{2 §2}
+\indexrow{normalize}{frozen coordinates}{有限個の凍結変数}{2 L2.1}
+\indexrow{normalize}{torsion-free}{乗法群の捩れなし}{3 L2.1証明}
+\indexrow{ratio}{Laurent phenomenon}{交換後も単項式の分母}{3 L2.1証明}
+\indexrow{residues}{Frobenius splitting}{冪で割れる指数の抽出}{3 §2}
+\indexrow{invariant}{chart change}{座標交換との両立}{3 §2}
+\indexrow{shrink}{Cartier separation}{台の半径の縮小}{3 L2.2}
+\indexrow{integer}{proper Laurent}{負の可変指数の存在}{3 L2.2後}
+\end{indexsheet}
+\clearpage
+\section*{正方形の比較と整除性}
+\begin{indexsheet}
+\indexrow{diagonal}{unit square}{一辺一の正方形}{4 §3}
+\indexrow{diagonal}{convex hull}{凸包の半周長}{4 §3}
+\indexrow{budget}{restriction}{各因子への線形写像}{4 §3}
+\indexrow{budget}{budget}{共有と和に要する費用}{4 §3}
+\indexrow{cheaper}{adjacent pairs}{二組の隣辺}{8 §4}
+\indexrow{spectral}{spectral point}{制限で単調な値}{4 §3}
+\indexrow{spectral}{flat diagonal law}{対角テンソルと半周長}{4 §3}
+\indexrow{divisibility}{pure divisibility}{二の冪による比較}{4 L3.1}
+\indexrow{stability}{integral stability}{整数持ち上げでの下界}{5 P3.2}
+\indexrow{lattice}{signed permutations}{符号つき置換}{7 P3.2証明}
+\indexrow{lattice}{Gram matrix}{二乗平均を計算する行列}{7 P3.2証明}
+\indexrow{lattice}{boundary tensor}{端に残る共有の積}{6 P3.2証明}
+\indexrow{interpolation}{power basis}{冪基底の定数座標}{8 P3.3証明}
+\indexrow{interpolation}{interpolation}{複素数上での補間}{8 P3.3証明}
+\end{indexsheet}
+\clearpage
+\section*{標本の抽出と階数}
+\begin{indexsheet}
+\indexrow{usable}{isolated mutable}{孤立した可変方向}{2 T1.2後}
+\indexrow{usable}{excluded}{代入できない値}{8 §4}
+\indexrow{digits}{base-$m$ digits}{二桁表示の一意性}{9 L4.1証明}
+\indexrow{modes}{modes}{四つの因子の選択}{9 L4.1証明}
+\indexrow{common}{coefficient extraction}{共通の重みによる抽出}{9 L4.1}
+\indexrow{test}{total exponent}{指数の検算}{9 L4.1証明}
+\indexrow{deletion}{usable parameters}{観測に使える標本}{9 T4.2}
+\indexrow{positive}{error tensor}{有限体での誤差}{9 式(4.1)}
+\indexrow{readout}{readout}{座標を選んだ読み取り}{10 式(4.2)}
+\indexrow{cuts}{bipartite cut}{頂点集合の二分割}{10 P5.1}
+\indexrow{random}{Vandermonde}{独立な列の選択}{10 P5.1証明}
+\indexrow{contraction}{covectors}{二頂点での縮約}{11 P5.1証明}
+\indexrow{correction}{diagonal blocks}{行列を順に消去する単位}{11 P5.1証明}
+\indexrow{correction}{Schur}{消去後に残る行列}{11 P5.1証明}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Qiyue Tang, \orig{\textit{Arithmetic Tensor Geometry and Cluster Algebras (II): Another Proof of the Conjecture on Linear Independence of Cluster Monomials}}（Hexagon 2612.03326v1）。
+
+\paragraph{独立性だけを証明する}
+原典 p.2 の補題2.1で二種類の係数の和を区別し、p.3 の補題2.2で $Q$ の選択と二つの座標を追う。最後に、整数係数に戻る場所と、群環係数に戻る場所を分けて読もう。この段階まで正方形は現れない。
+\paragraph{なぜ正方形を使うか}
+p.4 の式(3.1)と p.8 の命題3.3を照合する。p.9 の冒頭で $\kappa$ を計算し直し、二本の対角線の指数 $\rho$ と比べる。命題3.3を支える整数の安定性には pp.5–8 の命題3.2が要る。p.7 の二乗平均の評価では、捨てる和が整数であることをどこで使ったかを調べる。
+\paragraph{重みを自分で作る}
+p.9 の補題4.1で零モードの四因子をまず $m=2$ で展開する。本巻第6章の検算では一つの非零周波数を加えた。原典の一般の結論では $m$ を体の位数とともに増やす点に注意する。
+\paragraph{どの誤差に耐えるか}
+pp.9–10 の定理4.2の二式で、有限体上の費用、標本の個数、反転するビット数を別々に書き出す。最後に pp.10–12 の命題5.1を読み、第一項で対象にする係数列と、残る二項で対象にする係数列の数を比べる。
+\notice{読後の問い}{候補ごとに別の重みを用いてよいとしたら、一点の欠落を一単位の費用で処理する議論はどこで止まるだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
