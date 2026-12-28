@@ -8,11 +8,13 @@ import re
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT / "pdf"
 MANIFEST = PDF / "build.json"
+README = ROOT / "README.md"
 
 
 def volumes():
@@ -20,7 +22,8 @@ def volumes():
     numbers = {6}
     for directory, extension in ((ROOT / "src", "tex"), (PDF, "pdf")):
         for file in directory.glob("vol*." + extension):
-            match = re.fullmatch(r"vol([1-9][0-9]*)", file.stem)
+            stem = file.stem.split("-", 1)[0] if extension == "pdf" else file.stem
+            match = re.fullmatch(r"vol([1-9][0-9]*)", stem)
             if match:
                 numbers.add(int(match[1]))
     if MANIFEST.exists():
@@ -33,7 +36,39 @@ def volumes():
     return tuple(f"vol{i}" for i in sorted(numbers))
 
 
+def output_name(vol, source):
+    # The TeX title also includes the volume number and edition, separated by
+    # full-width spaces. Vol. 1 displays the series title instead of 本編.
+    title = re.search(r"pdftitle=\{([^{}]+)\}", source)
+    fields = title[1].split("　") if title else []
+    if len(fields) < 3 or fields[-3] != f"第{vol[3:]}巻":
+        raise SystemExit(f"{vol}: check the volume number and pdftitle")
+    heading = fields[0] if vol == "vol1" else fields[-2]
+    short = unicodedata.normalize("NFC", heading.removeprefix("算術テンソル幾何と"))
+    if not short.strip() or re.search(r'[/\\:*?"<>|#%()\[\]\x00-\x1f]', short):
+        raise SystemExit(f"{vol}: unsafe or empty PDF title")
+    return f"{vol}-{short}.pdf"
+
+
+def filenames():
+    names = {}
+    refs = {}
+    for vol in VOLUMES:
+        path = ROOT / "src" / (vol + ".tex")
+        if not path.is_file():
+            raise SystemExit("Missing source: " + vol)
+        source = path.read_text(encoding="utf-8")
+        names[vol] = output_name(vol, source)
+        refs[vol] = re.findall(r"\\bookref\{([^{}]*)\}", source)
+    for vol, links in refs.items():
+        for link in links:
+            if f"vol{link}.pdf" not in names.values():
+                raise SystemExit(f"{vol}: unknown bookref: {link}")
+    return names
+
+
 VOLUMES = volumes()
+NAMES = filenames()
 
 
 def digest(path):
@@ -42,7 +77,8 @@ def digest(path):
 
 def inputs(vol):
     return {"tex": digest(ROOT / "src" / (vol + ".tex")),
-            "pdf": digest(PDF / (vol + ".pdf")), "builder": digest(Path(__file__))}
+            "pdf": digest(PDF / NAMES[vol]), "filename": NAMES[vol],
+            "builder": digest(Path(__file__))}
 
 
 def pending():
@@ -83,6 +119,36 @@ def compile_book(volume, scratch):
     return result
 
 
+def previous_paths(volumes):
+    # Remove only a previously published PDF whose hash we still recognise.
+    previous = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    for vol in volumes:
+        record = previous.get(vol, {})
+        name = record.get("filename", vol + ".pdf")
+        if not re.fullmatch(vol + r"(?:-[^/\\]+)?\.pdf", name):
+            raise SystemExit(f"{vol}: unexpected previous PDF name")
+        old = PDF / name
+        if name != NAMES[vol] and old.exists():
+            if old.is_symlink() or digest(old) != record.get("pdf"):
+                raise SystemExit(f"Refusing to remove modified PDF: {name}")
+            yield old
+
+
+def update_readme():
+    # Keep the table and the reading guides in sync with the same publication.
+    if not README.is_file():
+        return
+    text = README.read_text(encoding="utf-8")
+
+    def link(match):
+        name = NAMES[match[1]].replace(" ", "%20")
+        return f"(pdf/{name})"
+
+    revised = re.sub(r"\(pdf/(vol[1-9][0-9]*)(?:-[^)\n]+)?\.pdf\)", link, text)
+    if revised != text:
+        README.write_text(revised, encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
@@ -103,11 +169,15 @@ def main():
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             products = list(pool.map(lambda v: compile_book(v, scratch), volumes))
         # A TeX failure in any volume leaves the published set untouched.
+        obsolete = list(previous_paths(volumes))
         for product in products:
-            product.replace(PDF / product.name)
+            product.replace(PDF / NAMES[product.stem])
+        for path in obsolete:
+            path.unlink()
+        update_readme()
         data = {vol: inputs(vol) for vol in VOLUMES}
         state = scratch / "build.json"
-        state.write_text(json.dumps(data, indent=2) + "\n")
+        state.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         state.replace(MANIFEST)
 
 

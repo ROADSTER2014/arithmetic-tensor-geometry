@@ -113,7 +113,14 @@
 \newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
 \newcommand{\ind}{\mathbf 1}
 \newcommand{\pos}[1]{\left(#1\right)_+}
-\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
 \newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
 \newcommand{\exercises}{\section*{演習と解答}}
 \newcommand{\Cp}{\C_p}
@@ -258,7 +265,7 @@
 \section*{原典と位置づけ}
 \noindent\key{原典}\enspace Sayed Barez, \orig{\textit{Irreducibility of Automorphic Galois Representations over Totally Real and CM Fields}}（Hexagon 2612.09242v1）。定理Aと命題4.1を読む。\barez{公開ページ} の自己申告では主にAIが本文を生成し、執筆者が理解したとする部分はない。依存するプレプリントを含め、以下は対象版の論証の解説である。
 \section*{前提と範囲}
-半単純表現、局所因子、測度の積分を用いる。第4章以降では \bookref{25}{第25巻} と \bookref{35}{第35巻} の構成を使う。原典の文献11の参照箇所については第4章と巻末で照合した。
+半単純表現、局所因子、測度の積分を用いる。第4章以降では \bookref{25-合成算術コホモロジー}{第25巻} と \bookref{35-数体上の強いBSD公式}{第35巻} の構成を使う。原典の文献11の参照箇所については第4章と巻末で照合した。
 
 本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
 
@@ -326,7 +333,7 @@ $P$ をユニタリに規格化したものを $\pi$ とする。有限個の例
 \[L^S(s,\pi\times\pi^\vee)\]
 を取る。尖点性の下で $s=1$ に単純極を持つ。ここは \cog{Cogdell の講義の定理9.2} などから用いる解析的入力である。良い有限素点 $v$ の佐武行列を $A_v$ とすれば、局所因子の最初の係数は $\abs{\tr A_v}^2$ となる。これは $\End(V)$ の算術フロベニウスのトレースにも等しい。
 \paragraph{まだ残る問題}
-$\End(V)$ から自明表現を $m$ 本外し、残りの積が一で正則かつ零でないことを言えれば、極の位数から $m=1$ となる。\bookref{64}{第64巻} の極の定理を使うには根の大きさと重さの条件が要る。ここで得られる局所的な評価だけでは、その条件は直ちに確保できない。
+$\End(V)$ から自明表現を $m$ 本外し、残りの積が一で正則かつ零でないことを言えれば、極の位数から $m=1$ となる。\bookref{64-連結モノドロミー群}{第64巻} の極の定理を使うには根の大きさと重さの条件が要る。ここで得られる局所的な評価だけでは、その条件は直ちに確保できない。
 原典では残りの積にその非消滅を先に仮定せず、最初の係数を大きさで切り分ける。高い素数冪と剰余次数の大きな素点はまとめて正の測度に残す。目標はある固定した $C$ に対し
 \[(m-1)\log\frac{X^{1/8}}{2m+2}\le C\qquad(X\text{ が十分大きい})\]
 を得ることである。左辺は $m\ge2$ なら発散する。
@@ -416,7 +423,7 @@ $\cR=(\chi^w)^{\oplus m}\oplus\LieR$ と分ける。適当な非零代数的係�
 まず $\lambda_0=1$ とする。整数性と増大度は誘導の多項式と主項の引き算による。右移動 $f(g)\mapsto f(gh)$ は、行列係数の中で評価するベクトルを動かすので、移動の張る空間は $\LieR$ の有限直和の部分商となる。そこに円分冪は残らない。後の格子の正規化で係数を変更してもこの除外は変わらず、他の素点で分母のない倍率を選べる。
 \end{proof}
 \paragraph{導手三十七の例}
-\bookref{64}{第64巻} の $y^2+y=x^3-x$ では $F=\Q,\ m=1$ であり、$w=1$ を取れる。$B_p=a_p^2/p$ だから $c_p=a_p^2-p$ であり、同巻の対称二乗の跡が再登場する。
+\bookref{64-連結モノドロミー群}{第64巻} の $y^2+y=x^3-x$ では $F=\Q,\ m=1$ であり、$w=1$ を取れる。$B_p=a_p^2/p$ だから $c_p=a_p^2-p$ であり、同巻の対称二乗の跡が再登場する。
 \begin{center}\small\begin{tabular}{rrrrr}\toprule $p$&$a_p$&$B_p$&$c_p$&$\abs{\tr A_p^2}^2$\\\midrule 3&$-3$&3&6&1\\5&$-2$&$4/5$&$-1$&$36/25$\\11&$-5$&$25/11$&14&$9/121$\\13&$-2$&$4/13$&$-9$&$484/169$\\17&0&0&$-17$&4\\\bottomrule\end{tabular}\end{center}
 高い素数冪を一乗の値だけから無視できないことが最後の行に現れている。
 \exercises
