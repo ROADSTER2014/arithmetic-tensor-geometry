@@ -1,0 +1,1184 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第54巻　算術テンソル幾何と三点のCampana条件　v01},pdfsubject={重複度と数体の無限素点},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第54巻\quad 算術テンソル幾何と三点のCampana条件}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.06752v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\origash}[1]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\origbel}[1]{\href{https://arxiv.org/pdf/1311.2529\#page=6}{#1}}
+\newcommand{\origtest}[1]{\href{https://github.com/sapinedamo/weak-campana-sums/blob/a2703f9e534b4ec6e1d1228a04b62e448d6cfd17/paper/series/Reproduction/Progressions/earlier/gains.py}{#1}}
+\newcommand{\origlog}[1]{\href{https://github.com/sapinedamo/weak-campana-sums/blob/a2703f9e534b4ec6e1d1228a04b62e448d6cfd17/paper/series/Reproduction/Progressions/earlier/gains.log}{#1}}
+\newcommand{\omitset}{\mathcal T}
+\newcommand{\badset}{\mathcal B}
+\newcommand{\collision}{\mathcal C}
+\newcommand{\ii}{\iota}
+\newcommand{\al}{\alpha}
+\newcommand{\sig}{\sigma}
+\newcommand{\lam}{\lambda}
+\newcommand{\val}{\nu_v}
+\newcommand{\logp}{\log^+}
+\newcommand{\fs}{F_{56}}
+\newcommand{\fe}{F_{48}}
+\newcommand{\fn}{F_{96}}
+\newcommand{\fo}{F_{88}}
+\newcommand{\wtp}{P_U}
+\newcommand{\GV}{\mathcal S_v}
+\newcommand{\ordv}{\op{ord}_v}
+\newcommand{\ph}{\Phi}
+\newcommand{\ka}{\kappa}
+\newcommand{\ta}{\theta}
+\newcommand{\gm}{\gamma}
+\newcommand{\pmass}{\dd R}
+\newcommand{\dmass}{\frac{\dd z}{z^2}}
+\newcommand{\pw}{\omega}
+\newcommand{\de}{\partial}
+\newcommand{\detp}[2]{[#1,#2]}
+\newcommand{\digon}{\mathcal D}
+\newcommand{\pointb}[1]{\fill[ink]#1circle(2.6pt);}
+\newcommand{\pointw}[1]{\draw[tealbook,thick,fill=white]#1circle(2.15pt);}
+\newcommand{\pointr}[1]{\fill[coral]#1circle(2.7pt);}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,54};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第54巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){三点のCampana条件};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){重複度と数体の無限素点};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \x in {-32,32}{
+\begin{scope}[shift={(\x,6)}]
+\ifnum\x<0
+\draw[sea,thick](-21,-5)--(21,-5)--(0,14)--cycle;
+\draw[sea,thick](-21,-5)..controls(-15,-23)and(15,-23)..(21,-5);
+\draw[white](-21,-5)--(-4,-11) (21,-5)--(3,0) (0,14)--(12,22);
+\foreach \a/\b in {-21/-5,21/-5,0/14}{\fill[white](\a,\b)circle(2.5pt);}
+\foreach \a/\b in {-4/-11,3/0,12/22}{\fill[sun](\a,\b)circle(2.5pt);}
+\foreach \a/\b in {0/-5,0/-18.5,10.5/4.5,-10.5/4.5,-12.5/-8,12/-2.5,6/18}{\draw[draw=white,fill=ink](\a,\b)circle(2.1pt);}
+\node[sea]at(0,-26){$14\ \longrightarrow\ 56$};
+\else
+\draw[sea,thick](-21,1)--(21,1);
+\foreach \h in {-20,22}{\draw[sea,thick](-21,1)..controls(-12,\h)and(12,\h)..(21,1);}
+\draw[white](-21,1)--(-4,8) (-21,1)--(-25,-13) (21,1)--(4,-6);
+\foreach \a/\b in {-21/1,21/1}{\fill[white](\a,\b)circle(2.5pt);}
+\foreach \a/\b in {-4/8,-25/-13,4/-6}{\fill[sun](\a,\b)circle(2.5pt);}
+\foreach \a/\b in {0/1,0/16.75,0/-14.75,-12.5/4.5,-23/-6,12.5/-2.5}{\draw[draw=white,fill=ink](\a,\b)circle(2.1pt);}
+\node[sea]at(0,-26){$12\ \longrightarrow\ 48$};
+\fi
+\end{scope}}
+\draw[white,opacity=.23](0,-23)--(0,32);
+\node[sun,font=\large]at(0,-34){$3^4-2^5=7^2$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \frac12+\frac1k+\frac1\ell<1,\qquad L=\Q\quad\text{or}\quad L=\Q(\sqrt{-d})\quad(d>0)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $81-32=49$ では、左の二数は四乗と五乗、右の数は平方である。各数の素因数の指数が、それぞれ四、五、二以上であればよいと緩めても、互いに素な例は有限個だろうか。
+
+本巻ではこの問いを、射影直線上で三つの点にどれだけ近づくかという問題に移す。素数ごとの情報を高さに比べるために、球面に小さなグラフを描く。辺を一本取り除くだけで、分子を測るか分母を測るかを変えられる例も見る。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Santiago Pineda Montoya, \orig{\textit{Dessins and finiteness for split three-point Campana conditions}}（Hexagon 2612.06752v1）。定理Aの証明を中心に、定理Bで数体に移ると残る項も扱う。原典が用いるのは \origash{文献[3]のスペクトル高さ不等式} と \origbel{文献[4]のグラフと被覆の対応} である。有限性は全ての点の列挙とは別の結論である。
+\section*{前提と範囲}
+合同式と一変数の積分から始める。後半で数体の高さ、局所体、射影直線の被覆を使う。スペクトル比較の背景は \bookref{14}{第14巻}、一つの点を二層で測る別の例は \bookref{53}{第53巻} にある。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{零の上の葉を三つずつ持つ二つのグラフ。白い中空の点を入れてから次数を数える。四乗写像と合成し、左は分子、右は分母が大きいときに用いる。}
+\chapterfree{三点の接触と四つの被覆}\label{map}
+\noindent 測ろうとする量を最初に決める。第2、3章は素数ごとの寄与をどう足すか、第4、5章はその和にどの被覆を使うかを扱う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　弱い重複度条件}\\分子と分母と差に現れる素数を、三つの点への接触として読む};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　高さと向き}\\分子と分母を選び、逆像全体の高さが一つの高さで抑えられることを示す};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　一点の比較}\\四つの目標を作り\\接触一単位の利得を求める};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　局所での損失}\\分岐指数と接触の差が\\どれだけ残るかを数える};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　四と五の被覆}\\二枚の絵から次数五十六と四十八の写像を作り、有理数の例外を抑える};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　三と七の被覆}\\一つの葉を取り去ると\\なぜ向きが変わるかを調べる};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　数体に移る}\\実数とは限らない値と\\有理な標点を区別する};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　無限素点での損失}\\実二次体の単数を計算し、標点が動いても有効な条件を調べる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 表紙の等式を序章で調べ、第4章の二枚の図で四、二、五がどこに現れるかを探してみよう。第2章の二つの数値は第5章でも使う。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　素数の指数から三点への接触へ}\label{zero}
+\Cl{原典 pp.1–3、第1節、定理A、B。$L$ を数体とし、射影直線の三点は相異なり、一つずつ $L$ 上で定義されているとする。}
+\section{近づくなら決めた深さまで}\label{contact}
+有限素点 $v$ の整規格化した付値を $\ordv$ と書く。局所体の素元で値一を取る。有理数では単に分子の素数の指数から分母の指数を引く。
+\begin{definition}[弱い Campana 条件]
+$x\in L\setminus\{0,1\}$ に対し
+\[j_0=(\ordv x)_+,\qquad j_1=(\ordv(1-x))_+,\qquad j_\infty=(-\ordv x)_+ .\]
+$t_+=\max(t,0)$ である。固定した有限個の素点を除き、それぞれが零または指定した重複度 $k,2,\ell$ 以上であることを求める。条件を課さない素点を例外素点と呼ぶ。
+\end{definition}
+\paragraph{正の値は一つまで}
+$\ordv x>0$ なら $1-x$ は単元。$\ordv x<0$ なら $\ordv(1-x)=\ordv x<0$。$\ordv x=0$ のときだけ $j_1$ が正になり得る。全て零でも構わない。例えば重複度四なら、正の値として四、五、六などを許す。四の倍数という制約はない。
+\paragraph{任意の三点から始める}
+射影点の座標を、両方が整で少なくとも一方が単元となるように取る。二点 $P,Q$ の接触次数はその二行の行列式 $\detp P Q$ の付値である。代表行の変更は単元倍なので値は変わらない。$P=[x:1]$ と $[0:1],[1:1],[1:0]$ の場合、この定義が上の三式になる。$x$ の付値が負ならまず $[1:1/x]$ に直す。
+\section{有理数の場合の三整数}\label{integers}
+$x=Y/Z$ は既約で $Z>0$ とする。
+\[A=\abs Y,\qquad J=\abs{Y-Z},\qquad C=Z.\]
+三数は二つずつ互いに素で、一つは他の二つの和である。逆に $J=A+C$ なら $Y=-A$、$J=\abs{A-C}>0$ なら $Y=A$ と取ることで有理数を回復する。$j_0,j_1,j_\infty$ はそれぞれ $v_p(A),v_p(J),v_p(C)$ である。
+\begin{panel}
+\begin{tikzpicture}[x=13.8mm,y=10mm]
+\foreach \x/\p/\m/\n in {0/0/81/{3^4},3.1/1/49/{7^2},6.2/\infty/32/{2^5}}{
+\node[blk,minimum width=23mm](t)at(\x,1.9){$\p$};
+\node[alt,minimum width=23mm](b)at(\x,0){$\m=\n$};
+\draw[go](t)--(b);}
+\draw[slate](0,-.5)--(0,-.85)--(6.2,-.85)--(6.2,-.5);
+\node[below]at(3.1,-.87){$81-32=49$};
+\end{tikzpicture}
+\captionof{figure}{$x=81/32$。三、七、二で接触する先はそれぞれ零、一、無限遠である。他の素数では接触しない。}
+\end{panel}
+\begin{example}[七の倍数でなくてもよい]
+$x=343/512$ なら $A=7^3,\ J=13^2,\ C=2^9$ となる。三、二、七の重複度に対して、二での指数九は七以上なので条件を満たす。例外にする素数は一つも要らない。
+\end{example}
+\section{必要な組は二つ}\label{signatures}
+\begin{theorem}[原典定理A]
+$L=\Q$ または固定した虚二次体とする。三標点と有限個の例外素点を固定する。$3\le k\le\ell$ が整数で
+\[\frac1k+\frac1\ell<\frac12\]
+なら、重複度 $2,k,\ell$ の弱い条件を満たす三標点以外の $L$ 有理点は有限個である。
+\end{theorem}
+\paragraph{数の順序}
+原典では小さい順の組 $(2,k,\ell)$ で種類を表す。座標を決めるときには $0,1,\infty$ の順に $(k,2,\ell)$ を置く。零と無限遠の入れ替えを使うので、この二つの順を区別する。
+\begin{prop}[小さい二つの組への帰着]
+$(2,3,7)$ と $(2,4,5)$ に対して示せば十分である。
+\end{prop}
+\begin{proof}[整数の境界]
+$k=3$ なら $1/\ell<1/6$ より $\ell\ge7$。$k=4$ なら $\ell\ge5$。$k\ge5$ ではもともと $\ell\ge5$ である。どの重複度も大きくすれば条件を満たす集合は広がらない。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}
+$x=-125/2187$ で $A,J,C$ を分解せよ。
+\end{exercise}
+\begin{proof}[解答]
+$A=5^3,\ C=3^7,\ J=2312=2^3\cdot17^2$ なので $(2,3,7)$ の例である。
+\end{proof}
+\begin{exercise}
+$x=81/32$ と $1/x$ では七での接触の相手が変わるか。
+\end{exercise}
+\begin{proof}[解答]
+変わらない。七では分子、分母が単元であり、差の符号だけが変わる。一への接触はどちらも二である。
+\end{proof}
+\begin{exercise}
+$(2,4,4)$ や $(2,3,6)$ が定理の仮定に入らない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+いずれも三つの逆数の和が一になる。厳密な不等式を必要とする。
+\end{proof}
+\chapter{分子と分母のどちらを測るか}\label{c1}
+\Cl{原典 pp.2–4 の選択、pp.7–8 の命題3.4の大域部分、pp.13–14 の積公式。次数 $d$ の被覆を固定する。数体の次数には $[L:\Q]$ を使う。}
+\section{対数高さが数えるもの}\label{height}
+$L$ の有限素点 $v\mid p$ に対し
+\[\val=\frac{\ordv}{\ordv(p)},\qquad n_v=\frac{[L_v:\Q_p]}{[L:\Q]},\qquad \abs{x}_v=p^{-\val(x)} .\]
+$\sum_{v\mid p}n_v=1$ である。整数であるべき接触次数と、高さに使う $\val$ は、分岐する素点で違う値になる。
+\begin{definition}[絶対対数高さ]
+$\logp t=\max(\log t,0)$ と書き、$x\ne0$ に対し
+\[h(x)=\frac1{[L:\Q]}\sum_{\sig:L\hookrightarrow\C}\logp\abs{\sig x}+\sum_{p,v\mid p}n_v\logp\abs x_v.\]
+$\logp t-\logp(1/t)=\log t$ と積公式を使うと $h(x)=h(1/x)$。体を拡大しても、一つの場所の上の重みを足すともとの重みになるので値は変わらない。
+\end{definition}
+\begin{example}[$x=81/32$ で計算する]
+有限部分は $\log32$、無限部分は $\log81-\log32$ である。逆数なら有限部分は $\log81$、無限部分は零。どちらも高さは $\log81$。一般にも $x=Y/Z$ なら
+\[h(x)=\log Z+\max(0,\log\abs Y-\log Z)=\log\max(A,C).\]
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=16.2mm,y=11mm]
+\foreach \y/\lab in {1.86/x,.52/{1/x}}{\node[left]at(0,\y+.39){$\lab$};}
+\fill[tealbook!35](0,1.86)rectangle(5.196,2.64);
+\fill[coral!38](5.196,1.86)rectangle(6.592,2.64);
+\fill[tealbook!35](0,.52)rectangle(6.592,1.3);
+\draw[dashed,slate](6.592,.18)--(6.592,3.12)node[above]{$\log81$};
+\node at(2.6,2.25){$\log32$};\node at(5.89,2.25){無限};
+\node at(3.3,.91){有限部分だけで $\log81$};
+\end{tikzpicture}
+\captionof{figure}{棒の全長は同じ。零への接触を集めるには、分母を測る有限部分の式を逆数に適用する。}
+\end{panel}
+\section{高さの左辺と右辺}\label{orient}
+これからの目標は、被覆を選んだ向きで $y=Y/Z$ と書き、ある $s>1$ と例外素数の費用 $E$ を用いて
+\[s\log\abs Y\le h(y)+E\]
+を得ることである。$E$ は $y$ の高さに比例して増えないようにしたい。
+\paragraph{向きを固定すると困る例}
+表紙では $s\simeq1.088809$ を用いる。$\log81\simeq4.39445$ に対し、$s\log81\simeq4.78472$、$s\log32\simeq3.77352$。左に小さい数を取ると、既に右の高さより小さい。大きい方なら $(s-1)\log81\le E$ が残る。このわずかな差から上限を得たい。
+\paragraph{逆数の条件}
+$x$ を $1/x$ に替えると零と無限遠の接触が入れ替わる。$1-1/x=(x-1)/x$ より一への接触は変わらない。従って $(2,4,5)$ では、$A\ge C$ で $(4,2,5)$、$C>A$ で $(5,2,4)$ を上限とする分岐指数の配置を用意する。
+\begin{center}\small\begin{tabular}{cccc}\toprule 組&$y=x$ の次数&$y=1/x$ の次数&共通の $s$\\\midrule $(2,4,5)$&56&48&$s_4>1.0888$\\$(2,3,7)$&88&96&$s_3>1.00606$\\\bottomrule\end{tabular}\end{center}
+表の向きは $x$ がもとの座標であることを前提にする。例えば $x=343/512$ では $y=512/343$ とし、次数九十六の方を使う。
+\section{一つの逆像と全ての逆像}\label{fibre}
+$\ii^2=-1$ とする。$F$ は数体 $K$ 上の有理関数で、$K$ に $\ii$ を含めておく。$F(\infty)\ne y$ とし、$F(U)=y$ が相異なる $d$ 個の点を持つとする。これらの集合を $y$ の上のファイバーという。
+\begin{definition}[比較する射影点]
+各 $U$ について
+\[P_U=[1-U:\ii(1+U)]\]
+を作る。$h_2([a:b])$ は有限素点で最大ノルム、無限素点でユークリッドノルムを使う射影高さである。例えば有理点で $a,b$ が互いに素な整数なら $h_2=\tfrac12\log(a^2+b^2)$。
+\end{definition}
+\begin{prop}[ファイバーの高さの総和]
+$F=P/Q$ とし、分子、分母は互いに素な多項式で係数は $K$ の整数とする。$n=[K:\Q]$ と置き、$\norm{\cdot}_1$ は係数の絶対値の和とする。このとき
+\[\sum_{F(U)=y} h_2(P_U)\le h(y)+d\log2+\frac1n\sum_{\sig:K\hookrightarrow\C}\log\big(\norm{P^\sig}_1+\norm{Q^\sig}_1\big).\]
+\end{prop}
+\paragraph{係数一の意味}
+一点ずつ $h(U)\le h(y)+O(1)$ とだけ書いて足すと、右辺は $d h(y)+O(1)$ になってしまう。$s$ は二より小さい。右の高さの係数を一にするには、逆像が同じ一つの多項式を共有することを使う。
+\begin{panel}
+\begin{tikzpicture}[x=11mm,y=9.5mm]
+\node[blk](y)at(0,1){$y$};
+\foreach \i/\lab in {0/{U_1},1/{U_2},2/{U_3},3/{U_4}}{
+\node[alt,minimum width=12mm](m\i)at(3,{\i-0.5}){$\lab$};
+\draw[ax](m\i.west)--(y.east);}
+\node[blk,text width=36mm](z)at(8,1){$P(T)-yQ(T)$\\の全ての根};
+\draw[slate,decorate,decoration={brace,amplitude=4pt}](4,2.95)--(4,-.95);
+\draw[go](4.32,1)--(z);
+\end{tikzpicture}
+\captionof{figure}{次数四での模式図。各根を点として使う一方、高さの上限には全ての根を含む多項式を一回用いる。}
+\end{panel}
+\section{係数の評価と積公式}\label{mahler}
+\begin{proof}[ファイバーの高さの総和]
+$D_y(T)=P(T)-yQ(T)$ とする。次数は $d$ であり、分解体で $D_y(T)=a_d\prod_U(T-U)$ と書ける。有限素点ではガウスノルム、すなわち係数の絶対値の最大が乗法的なので
+\[\log\mathfrak m_v(D_y)=\log\abs{a_d}_v+\sum_U\logp\abs U_v .\]
+ここで $\mathfrak m_v$ をそのガウスノルムとした。乗法性は最大係数を一に正規化し、二つの非零な還元多項式の積も非零であることから分かる。
+無限素点では $\log\mathfrak m_v$ を単位円上での $\log\abs{D_y}$ の平均とする。イェンセンの公式により一つの因子 $T-U$ の平均は $\logp\abs U$。単位円上の零点も対数特異点は積分できるので、同じ式を得る。全ての場所で足せば $a_d$ の項は積公式により消えて $\sum h(U)$ が残る。
+有限素点でのノルムの上限は $\max(1,\abs y_v)$、無限素点では
+\[\mathfrak m_v(D_y)\le\max(1,\abs{\sig y})\big(\norm{P^\sig}_1+\norm{Q^\sig}_1\big).\]
+従って $\sum h(U)$ が高さ一個と係数の項で抑えられる。最後に有限素点で $(1,U)$ から $P_U$ への行列は整、無限素点では
+\[\abs{1-U}^2+\abs{1+U}^2=2(1+\abs U^2)\le4\max(1,\abs U)^2 .\]
+各点に高々 $\log2$ を加えればよい。
+\end{proof}
+有理数 $y=Y/Z$ では $ZP-YQ$ としてもよい。首位係数は変わっても、全ての場所で足し合わせれば同じ高さが出る。この証明は数体上の $y$ でも使える。
+\exercises
+\begin{exercise}
+$Y=-14641,\ Z=243$ でどちらの向きを使うか。
+\end{exercise}
+\begin{proof}[解答]
+$A=11^4>C=3^5$、$J=14884=122^2$。次数五十六の向きで $y=x$ を測る。
+\end{proof}
+\begin{exercise}
+$x=343/512$ で $x$ の有限部分と $1/x$ の有限部分は何か。
+\end{exercise}
+\begin{proof}[解答]
+順に $\log512,\log343$。零への接触を $\log512$ だけ得るには $y=1/x$ が必要である。
+\end{proof}
+\begin{exercise}
+$F(T)=T^d,\ y=2$ とすると根の高さの和は幾つか。
+\end{exercise}
+\begin{proof}[解答]
+各根は $d$ 乗すると二なので高さは $(\log2)/d$。足せば $\log2$ となる。
+\end{proof}
+\begin{exercise}
+$P$ と $Q$ が同次数で $F(\infty)=y$ なら証明のどこを変える必要があるか。
+\end{exercise}
+\begin{proof}[解答]
+$P-yQ$ の最高次が消える。無限遠にある逆像も数えるため、斉次式を使うか座標を変えなければならない。
+\end{proof}
+\chapter{逆像の一点で使う比較}\label{c2}
+\Cl{原典 pp.4–7、命題3.1、式(3.1)、(3.2)。利得の数値は pp.10–11 と p.17。\origash{文献[3]} の指定された版の定理3.3、補題2.2、2.4を用いる。}
+\section{四乗根を有理な目標に移す}\label{gaussian}
+$F$ が $\pw^4=1$ の四点に単純零点を持つようにする。$U$ が $\pw$ に近いと $P_U$ も $P_\pw$ に近い。ここで有理な点にするのは近づく先である。比較の対象 $P_U$ は $\Q$ 上にないことが必要である。
+\begin{center}\small\begin{tabular}{cccc}\toprule $\pw$&$[1-\pw:\ii(1+\pw)]$&原始行 $\al$&$S=h_2([\al])$\\\midrule $1$&$[0:2\ii]$&$(0,1)$&$0$\\$-1$&$[2:0]$&$(1,0)$&$0$\\$\ii$&$[1-\ii:\ii-1]$&$(1,-1)$&$(\log2)/2$\\$-\ii$&$[1+\ii:1+\ii]$&$(1,1)$&$(\log2)/2$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=10.8mm,y=10.8mm]
+\draw[tealbook!70,thick](0,0)circle(1.7);
+\draw[slate!70](-1.68,0)--(1.68,0) (0,-1.68)--(0,1.68);
+\foreach \x/\y/\lab/\posn in {1.7/0/1/right,-1.7/0/{-1}/left,0/1.7/\ii/above,0/-1.7/{-\ii}/below}{
+\fill[coral](\x,\y)circle(2pt)node[\posn=1.6pt]{$\lab$};}
+\draw[go](2.7,0)--(4.36,0)node[midway,above]{$P_U$};
+\begin{scope}[shift={(7.1,0)}]
+\foreach \a in {0,90}{\draw[tealbook,thick,rotate=\a](-1.89,0)--(1.89,0);}
+\foreach \a in {45,135}{\draw[coral,thick,rotate=\a](-2.17,0)--(2.17,0);}
+\node[right]at(1.89,0){$-1$};\node[above]at(0,1.89){$1$};
+\node[right]at(1.51,-1.5){$\ii$};\node[right]at(1.51,1.5){$-\ii$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左の四つの複素数を右の有理直線に送る。右のラベルは変換前の四乗根。原始行の長さは二種類にそろう。}
+\end{panel}
+\paragraph{基底を完成させる}
+$\al$ の各成分が互いに素なら、ベズーの等式で $\beta$ を選び、$\al,\beta$ を行とする行列の行列式を一にできる。目標の近くで $P_U=[\al+t\beta]$ と表す。例えば $(1,1),(0,1)$ を選べば
+\[t=\frac{\ii(1+U)}{1-U}-1=\frac{(1+\ii)(U+\ii)}{1-U}.\]
+奇素数では $U$ が $-\ii$ に近いと分母は単元。$t$ の付値をそのまま $U+\ii$ の付値として読める。
+\section{二層を使う区間を選ぶ}\label{order}
+$E/\Q$ は必要な点を含む有限ガロア拡大とする。有理な目標 $[\al_v]$ と重み $w_v\ge0$ を有限素点ごとに取る。重みは有限個を除いて零である。有限個の互いに交わらない区間 $[l,h)$ 上で位数 $i=1,2$ を指定し、他で零とする関数を $o$ とする。測度 $\pmass=\dd z/z^2$ を用い
+\[R=\sum_{[l,h)}i(1/l-1/h)>0,\qquad \lam=\frac1R\sum_{i=2}(1/l-1/h).\]
+最後の和は位数二の区間について取る。二層の合計に対する二層目だけの重みなので、$0\le\lam\le1/2$。
+\paragraph{局所の二つの関数}
+$\val(p)=1$ の単位で $c\ge0,\ d'\le c$ とする。
+\[I_1(x;c,d')=\min(x/2,c-x/2),\quad I_2(x;c,d')=\min(x,d',2c-x).\]
+傾き $t$ の付値を少なくとも $c$、一次の係数 $\de t$ の付値を少なくとも $d'$ と見積もる。新しい変数 $x$ には $zw_v$ を入れる。$I_1$ は二つの座標から小さい付値を取る式で、$I_2$ は第一層が零の入力に制限して次の層まで測った和である。
+\paragraph{一次の係数の約束}
+評価写像 $\ta:W(\OO_{\Cp^\flat})\to\OO_{\Cp}$ の核を $\xi=p-\langle p\rangle$ で生成する。$\langle t\rangle$ は整合する冪根からの乗法的持ち上げ、$\wt t$ は $p$ を可逆にして $\xi^2$ を法とした代数的持ち上げとする。このとき
+\[\de t=\ta\big((\wt t-\langle t\rangle)/\xi\big).\]
+選び方による誤差は $t$ の整な倍。上の二式では $d'\le c$ までしか使わない。二層の計算そのものは \bookref{53}{第53巻} 第5章にもある。本巻では $\log p$ を外に出すので、$c$ などは $p$ の指数の単位となる。
+\section{点を替えても同じ定数}\label{uniform}
+\begin{prop}[原典命題3.1]
+$P\in\PP^1(E)\setminus\PP^1(\Q)$ とする。$D_v^0$ を接触の費用を引く前の各層の最小付値の積分とする。$D_v^0$ だけは $\log p$ を含む。$S_v=\log\norm{\al_v}_2$ として
+\[\GV(P)=\frac{D_v^0}{R\log p}-\frac{w_v S_v}{R}.\]
+$o$ だけで決まる定数 $\ph$ について
+\[\sum_{p,v\mid p} n_v(\log p)\GV(P)\le h_2(P)+\ph .\]
+また $P=[\al_v+t\beta_v]$ で前節の二つの下限があれば
+\[\GV(P)\ge\frac1R\left(\sum_{[l,h)}\int_l^h I_i(zw_v;c,d')\dmass-w_vS_v\right).\]
+\end{prop}
+\paragraph{どこでテンソル幾何を使うか}
+\origash{文献[3]} の定理3.3は、配置したテンソルの測定から得られるスペクトル比較を非有理な標点に使う形である。全区間で同じ標点 $P$ を使うため、重みを各場所で自由に選べる。恒等計量を用い、$\beta_o=\int o(z)\dd z/z$ と置く。原始行の高さは非負なので、文献[3]の式(3.8)の $\max(S_v,-\beta_o/2)$ は $S_v$ である。高さの積分は $R h_2(P)$。
+\paragraph{定数を一つにまとめる}
+素数 $p$ でのスカラーの接触に
+\[C_p^0=(\log p)\sum_{j\ge1}\int o(z)o(z/p^j)\dmass\]
+を用いる。台が $[a,b]$ に含まれれば $p^j\le b/a$ の項しかない。無限素点での同符号の項を文献[3]の式(2.3)に従い $C(o)$ と置く。同じ標点なので各区間対の符号は全て正一で、式の前の負号は残す。反射の項は全て正の符号にして
+\[D_+(o)=\tfrac14\iint\frac{o(z)o(z')}{z+z'}\frac{\dd z}z\frac{\dd z'}{z'}\]
+で抑える。隣り合う区間の同符号の積分でも端点近くの特異性は $1/(u+v)$ 型で積分できる。例えば単位正方形での積分は $2\log2$ である。
+局所から引いていた接触の費用を右へ移すと、$\sum_{v\mid p}n_v=1$ より
+\[\ph=\frac{C(o)+D_+(o)+\sum_p C_p^0}{2R}.\]
+体の次数も $P$ も現れない。逆像が動いても定数を使い回せる。
+\paragraph{局所の向き}
+$z=p^su,\ 1\le u<p$ と書く。同じ $u$ に属する周波数は入力を共有する。先に読んだ周波数で零となる制約を外すと入力の範囲が広がり、最小付値は下がり得る。従って個別の最小付値を足せば下限が得られる。文献[3]の補題2.4で各区間は $(\log p)I_i(zw_v;c,d')$ 以上。補題2.2で実数の重みに拡張し、$p^{-s}\dd u/u^2=\dd z/z^2$ を使う。これで局所式が得られる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){同じ標点を\\各周波数で使う};\node[alt,text width=31mm](b)at(4.6,0){個別の読み取りで\\下限を得る};\node[blk,text width=31mm](c)at(9.2,0){高さと一つの\\定数に収める};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{下限の計算で入力の制約を外しても、スカラーの接触は既に定数 $\ph$ に含めてある。}
+\end{panel}
+\section{接触一単位を積分する}\label{gain}
+\begin{definition}[利得の係数]
+\[G(w,S,d')=\frac{\sum_{[l,h)}\int_l^h I_i(zw;1,d')\dmass-wS}{R}.\]
+$c\ge0,\ d'\le1$ とし、$w_v=cw,\ \val(t)\ge c,\ \val(\de t)\ge cd'-u,\ u\ge0$ なら
+\[\GV(P)\ge cG(w,S_v,d')-\lam u .\]
+\end{definition}
+これは $I_i$ の斉次性と、$d'$ の不足が二層目だけに影響することから分かる。特に重み零で、座標が整かつ $\val(\de t)\ge-D$ なら $-\lam D$ を得る。
+\paragraph{四方向の和}
+軸に $w_0$、対角線に $w_1$ を使う。$k_0=3,4$ を比較に必要な最小の接触次数とする。四つの目標を合わせて
+\[s_{k_0}=2\big(G(w_0,0,1-1/k_0)+G(w_1,(\log2)/2,1-1/k_0)\big).\]
+$k_0=4$ のときの三つの区間は $1,1.125,2.845,2.999$ を端点とし、順に一層、二層、一層を使う。$k_0=3$ のときは $[1,3)$ を全て二層で測る。
+\begin{center}\small\begin{tabular}{cccccc}\toprule $k_0$&$w_0$&$w_1$&軸の $G$&対角線の $G$&$s_{k_0}$ の概数\\\midrule 4&.550&.463&.34489731&.19950712&1.08880886\\3&.550&.460&.31645245&.18658059&1.00606609\\\bottomrule\end{tabular}\end{center}
+\paragraph{積分が分かれる場所}
+一層なら $1/w$、二層なら $d'/w,(2-d')/w$ で切る。ただし区間内部の分点だけを用いる。どの部分でも
+\[\int_a^b (mz+n)\dmass=m\log(b/a)+n(1/a-1/b).\]
+例えば四の軸の二層区間では分点が $15/11,25/11$。この部分は
+\[\tfrac{11}{20}\log\frac{15/11}{9/8}+\tfrac34\left(\tfrac{11}{15}-\tfrac{11}{25}\right)+2\left(\tfrac{11}{25}-\tfrac{200}{569}\right)-\tfrac{11}{20}\log\frac{569/200}{25/11}\]
+となる。両端の一層も加え、$R$ で割る。三の一組は第5章で詳しく扱う。
+\clearpage
+\exercises
+\begin{exercise}
+二層だけで $[1,3)$ を使うと $R,\lam$ は幾つか。
+\end{exercise}
+\begin{proof}[解答]
+$R=2(1-1/3)=4/3$、$\lam=(2/3)/(4/3)=1/2$。
+\end{proof}
+\begin{exercise}
+$[1,2.999)$ で $C_p^0$ が正になり得る素数冪は何か。
+\end{exercise}
+\begin{proof}[解答]
+$p^j<2.999$ より二だけ。区間の端点一個の重なりは測度零である。
+\end{proof}
+\begin{exercise}
+対角線の目標 $[1:-1]$ で $w=.463$ なら引く項は何か。
+\end{exercise}
+\begin{proof}[解答]
+$R$ で割る前に $.463(\log2)/2$ を引く。軸ではこの項は零である。
+\end{proof}
+\begin{exercise}
+$I_2$ で $c=4,\ d'=3,\ x=4$ なら二層の和の下限は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\min(4,3,4)=3$。一次の係数が上限を決める区間内にある。
+\end{proof}
+\chapter{分岐が生む損失を数える}\label{c3}
+\Cl{原典 pp.6–8、補題3.2、3.3、命題3.4と式(3.3)。$F=P/Q$ は $0,1,\infty$ の外で不分岐とし、$F(\infty)\ne y$。$K$ に分岐する三つの値の全ての逆像を入れておく。}
+\section{分岐指数と点の個数}\label{good}
+$F$ が値 $\al$ を取る点を一つ選び、そこで消える座標を $t$ とする。値の側でも $\al$ で消える局所座標を取る。写像が $t^e u(t),\ u(0)\ne0$ と書けるとき、$e$ が分岐指数である。例えば $t\mapsto t^4$ は零で指数四、無限遠でも逆数で見て四、残りでは一である。
+\paragraph{被覆から決まる有限集合}
+$\badset$ に二、$K$ で分岐する素数、分岐指数を割る素数を入れる。さらに次のいずれかが起こる素数も入れる。
+\begin{itemize}
+\item 斉次分子と分母の還元が共通零点を持つ。
+\item 三つの値の逆像に含まれる異なる二点が同じ点に還元される。
+\item 局所的に原始な一次式を用いて三つのファイバーを分解したとき、取り出した定数が単元にならない。
+\end{itemize}
+非零の終結式、二点の行列式、有限個の係数で検査でき、除外は有限個で済む。この集合と、もとの問題で例外とした $S$ は区別する。
+\paragraph{よい還元の意味}
+$\badset$ の外では、全ての中心で分岐指数が保たれる。単純零点で微分は零でないので還元写像は分離的である。もとの分岐指数だけで $\sum(e-1)=2d-2$ に達し、微分の因子から得る全分岐の次数を使い切る。従って他に新しい分岐はない。
+\begin{prop}[一つの中心の近くにある逆像]
+$p\notin\badset$、値の側の局所座標の付値を $j>0$ とする。指数 $e$ の中心の近くには $e$ 個の逆像があり、その局所座標の付値は $j/e$ である。
+\end{prop}
+\begin{proof}[単元の部分を除く]
+$t^eu(t)$ の単元 $u(0)$ の $e$ 乗根を必要なら不分岐拡大で取る。$p\nmid e$ より級数の係数を一つずつ比較して $u(t)^{1/e}$ を整な係数で作れる。$T=tu(t)^{1/e}$ は一次係数が単元で、開単位円板上で逆変換がある。従って問題は $T^e$ を指定した値にすることに帰着する。単根が $e$ 個あり、付値は $j/e$、拡大は馴分岐、すなわち分岐指数が $p$ と互いに素となる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=13.3mm,y=8mm]
+\node[blk](u)at(0,1){$j=2$};
+\foreach \y in {0,1,2,3,4}{\fill[coral](4.1,{\y-.99})circle(2.3pt);
+\draw[ax](4,{\y-.99})--(u.east);}
+\node[above]at(4.1,3.12){$j/e=2/5$};
+\node[alt,text width=33mm]at(7.26,1){各点で $3/5$\\五点で $3$};
+\draw[slate,decorate,decoration={brace,amplitude=4pt}](4.39,3.23)--(4.39,-1.2);
+\draw[go](4.7,1)--(5.68,1);
+\end{tikzpicture}
+\captionof{figure}{分岐指数五の中心で接触が二の場合。五本に分かれるので、一次係数の不足の合計に分母五は残らない。}
+\end{panel}
+\section{一次の係数と不足分}\label{tame}
+$\mathcal L(t)=\de t/t$ と書く。冪根の選び方で生じる違いは整な元なので、負の付値を評価するには影響しない。比についても積の対数微分則で延ばせる。整元の和、積では、持ち上げの関係式の差を $\xi$ で割ると整な誤差の範囲で通常の法則が成立する。
+\paragraph{馴分岐のとき}
+不分岐体の整元の一次係数は整である。これは剰余体で分離的な方程式を用いて示せる。馴分岐指数 $e$ の体で非零の整元 $t$ について
+\[\val(\mathcal L(t))\ge-1,\qquad \val(\de t)\ge\max\{\val(t)-1,1/e-1\}.\]
+実際、不分岐部分を広げて素元を $\pi=p^{1/e}$ と取れば $\mathcal L(\pi)$ の付値は少なくとも $-1$。整係数で $\pi$ の冪に展開すると $1/e-1$ の下限が出る。さらに $t=\pi^m u$ と単元を分けると対数微分から $\val(t)-1$ も出る。
+\paragraph{重みを掛けない逆像}
+原始行の単元成分で割る座標を取る。中心の座標との差は付値 $j/e$ 以上で、中心は不分岐体上にある。従って一次係数の付値は $\min(0,j/e-1)$ 以上である。前章の重み零の評価を $e$ 個足せば、失い得る量は
+\[e\lam(1-j/e)_+=\lam(e-j)_+ .\]
+正の接触が $e$ 以上ならこの損失はない。三つの分岐値のどれにも還元されない点では単根の持ち上げで全て不分岐となる。
+\paragraph{四つの単純零点}
+$y$ の零への接触が $j>0$ なら、四つの目標に近い逆像が一個ずつある。各傾きの付値は $j$ で、一次の係数は $j-1$ 以上。必要な値 $j(1-1/k_0)$ との差は $1-j/k_0$ である。従って対応する $jw_0,jw_1$ を使えば、四点の合計は
+\[s_{k_0}j-4\lam(1-j/k_0)_+\]
+以上となる。$j\ge k_0$ なら再び不足はない。ここで $\pw^4=1$ の各点を単純零点にしておくことが効く。
+\section{例外の素数で大きな冪を残す}\label{wild}
+例外素数が有限個でも、一つの素数の指数は初めから有界とは言えない。$m=(\val(y))_+$ に比例する項を取り逃がさないようにする。
+\begin{lemma}[局所次数だけからの評価]
+局所体の次数が高々 $b$、分岐指数が $e$ とする。非零の整元 $t$ に対して
+\[\val(\de t)\ge\val(t)-1-v_p(e)\ge\val(t)-D_p(b),\qquad D_p(b)=1+\floor{\log_p b}.\]
+\end{lemma}
+\begin{proof}[微分した方程式を使う]
+最大不分岐部分体上で素元 $\pi$ は次数 $e$ のアイゼンシュタイン多項式 $H$ の根である。$H'(\pi)$ の各非零項の付値は一を法として $(j-1)/e,\ 1\le j\le e$ の異なる値を持つ。従って最小値の打ち消しはなく、最高次の項で抑えれば
+\[\val(H'(\pi))\le v_p(e)+(e-1)/e.\]
+$H(\pi)=0$ に一次の計算を使うと $H'(\pi)\de\pi$ が整である。単元 $u$ を基底 $1,\pi,\ldots,\pi^{e-1}$ で展開すると、付値の剰余が異なるため係数は整であり、$\val(\de u)\ge-\val(H'(\pi))$。$t=\pi^m u$ で $\mathcal L(t)$ を評価すると $\pi$ で割る分だけさらに $1/e$ を失う。これが求める式である。
+\end{proof}
+\paragraph{重み零で済む範囲}
+各有理な目標を零とする座標で $F=P_j/Q_j$ とし、係数を局所的に整にして少なくとも一つを単元とする。四点全てで $\val(P'_j(0))\le b_p$ とする。単純零点なので有限の $b_p\ge0$ を選べる。$n=[K:\Q]$ なら各逆像の局所次数は有理な $y$ に対して高々 $dn$ である。
+\begin{prop}[一つの素数での総和の下限]
+$s=s_{k_0}$ と略す。全ての逆像に対して
+\[\sum_{F(U)=y}\GV(P_U)\ge sm-(2b_p+2)s-d\lam D_p(dn)\]
+となるように重みと目標を選べる。ただし比較定理を適用する段階で各 $P_U$ の非有理性が必要である。
+\end{prop}
+\begin{proof}[二通りの近さ]
+$m\le2b_p+2$ なら右辺の初めの二項の和は非正。全てを重み零にし、単元で割った整な傾きに補題を適用する。傾きが零なら一次も零で損失はない。
+$m>2b_p+2$ なら $P_j-yQ_j$ の定数項の付値は $m$ 以上、一次係数の付値は高々 $b_p$。ヘンゼルの補題から各目標で $\val(t)\ge m-b_p$ の点がある。この四点は別々である。二つの目標との行列式がともに付値一を超えれば、原始行を基底に完成して両目標の相互の行列式も付値一を超える。しかし四つの目標間では行列式は $\pm1,\pm2$ に限られる。
+$c=m-b_p$ として重みを $cw_i$ とする。一次係数の不足は高々 $D_p(dn)$ である。従って四点で $sc-4\lam D_p(dn)$ 以上、残りで $-(d-4)\lam D_p(dn)$ 以上が得られる。$b_p$ を $2b_p+2$ に緩めて主張が従う。
+\end{proof}
+\section{分岐指数を表にすれば足りる}\label{deficit}
+$E_a$ を $a=0,1,\infty$ の上に現れる分岐指数の一覧とする。重複も数え、どの一覧も総和は $d$ となる。$N_0=\abs Y,\ N_1=\abs{Y-Z},\ N_\infty=Z$ とする。
+\[W_a(j)=\sum_{e\in E_a}(e-j)_+ +\ind_{a=0}(4-4j/k_0)_+\qquad(j\ge1).\]
+\begin{panel}
+\begin{tikzpicture}[x=13mm,y=8mm]
+\draw[ax](0,0)--(6.3,0)node[right]{$j$};
+\draw[ax](0,0)--(0,4.8);
+\foreach \x in {1,...,6}{\node[below]at(\x,0){$\x$};}
+\foreach \y in {1,...,4}{\node[left]at(0,\y){$\y$};}
+\draw[tealbook,thick](1,4)--(5,0)--(6,0);
+\draw[coral,thick,dashed](1,3)--(4,0);
+\foreach \x in {1,...,5}{\fill[tealbook](\x,5-\x)circle(2pt);}
+\node[right]at(3.17,3.17){$(5-j)_+$};
+\node[right,coral]at(4.27,1.87){$(4-j)_+$};
+\end{tikzpicture}
+\captionof{figure}{実線は指数五の中心、破線は $k_0=4$ のとき四つの単純零点を合わせた損失係数。$j$ が増えると値は増えない。}
+\end{panel}
+\begin{prop}[原典命題3.4]
+全ての $P_U$ が非有理点なら、被覆と選んだ測定で決まる $K_F$ について
+\[s\log\abs Y\le\log\max(\abs Y,Z)+K_F+\lam\sum_{a=0,1,\infty}\ \sum_{\substack{p\mid N_a\\p\notin\badset}}W_a(v_p(N_a))\log p .\]
+\end{prop}
+\begin{proof}[全ての逆像の上下の評価を足す]
+各 $P_U$ に前章の命題を適用し、全 $d$ 点について足す。左はこの章の素数ごとの下限と $\sum_p v_p(Y)\log p=\log\abs Y$ を用いる。右は第1章の総和の評価を使う。$K_F$ には係数の項、$d(\log2+\abs\ph)$ と
+\[\sum_{p\in\badset}\big((2b_p+2)s+d\lam D_p(dn)\big)\log p\]
+を取ればよい。各点での比較の基礎は $\Q$ である。$K$ は写像と逆像の位置を記述するための体として使った。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}
+$e=4,\ j=3$ のとき一つの中心から失い得る量は幾つか。
+\end{exercise}
+\begin{proof}[解答]
+各点で高々 $\lam/4$。四点を足して $\lam$。
+\end{proof}
+\begin{exercise}
+$k_0=4,\ j=2$ で四つの単純零点に必要な一次係数は幾つか。
+\end{exercise}
+\begin{proof}[解答]
+一つにつき $2(1-1/4)=3/2$。保証されるのは一なので、不足の合計は二である。
+\end{proof}
+\begin{exercise}
+$p=2,\ b=56$ で $D_p(b)$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$32\le56<64$ なので $1+5=6$。
+\end{proof}
+\begin{exercise}
+$W_1(1)$ を次数と一の逆像の個数で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$d-\#E_1$。分岐指数の総和は $d$ で、それぞれ一ずつ引く。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{四と五を二枚の絵にする}\label{c4}
+\Cl{原典 pp.9–11、補題3.5、定理3.6。写像の式の代わりに、三つの値の上の分岐指数を読み取れる絵を使う。これをデッサンと呼ぶ。}
+\section{球面で面の長さを数える}\label{dessin}
+黒点と白点を辺で結んだ連結なグラフを球面上に描き、補集合の各成分が円板だとする。辺の交差は端点だけで、各辺は色が違う二点を結ぶ。
+\begin{theorem}[デッサンと被覆の対応から使う部分]
+\origbel{原典の文献[4]命題1.4} によれば、このような絵を区間 $[0,1]$ の逆像とする $\Qa$ 上の有理関数が存在し、$0,1,\infty$ の外で不分岐となる。黒点は零、白点は一に写り、それぞれの次数、すなわち端点として現れる回数が分岐指数である。面は一つずつ極に対応し、境界長の半分が指数になる。
+\end{theorem}
+\paragraph{二色にする前の数え方}
+まず黒点だけで描き、各辺を白点で一度だけ二分する。元の辺が $b$ 本なら関数の次数は $2b$ で、一の上に指数二の点が $b$ 個ある。面の境界は二倍になってから二で割るので、元の長さをそのまま使える。面を一周するとき、行き止まりの辺は往復する。球面を平面に描いた場合の外側も一つの面である。
+\begin{panel}
+\begin{tikzpicture}[x=10.6mm,y=9.3mm]
+\begin{scope}
+\draw[tealbook,thick](-2,-.6)--(2,-.6)--(0,1.6)--cycle;
+\draw[tealbook,thick](-2,-.6)..controls(-1.45,-2.4)and(1.45,-2.4)..(2,-.6);
+\draw[ink](-2,-.6)--(-.35,-1.15) (2,-.6)--(.25,.03) (0,1.6)--(1.27,2.34);
+\foreach \x/\y/\v/\side in {-2/-.6/4/left,2/-.6/4/right,0/1.6/3/left}{
+\pointb{(\x,\y)}\node[\side]at(\x,\y){$\v$};}
+\foreach \x/\y/\v/\side in {-.35/-1.15/0/right,.25/.03/1/above,1.27/2.34/\infty/right}{
+\pointr{(\x,\y)}\node[\side,coral]at(\x,\y){$\v$};}
+\foreach \x/\y in {0/-.6,0/-1.95,1/.5,-1/.5,-1.175/-.875,1.125/-.285,.635/1.97}{\pointw{(\x,\y)}}
+\node at(0,-2.62){$f_{14}$};
+\end{scope}
+\begin{scope}[shift={(6.35,0)}]
+\draw[tealbook,thick](-2,0)--(2,0);
+\foreach \h in {-2.63,2.63}{\draw[tealbook,thick](-2,0)..controls(-1.1,\h)and(1.1,\h)..(2,0);}
+\draw[ink](-2,0)--(-.2,.83) (-2,0)--(-2.49,-1.45) (2,0)--(.24,-.75);
+\foreach \x/\v/\side in {-2/5/left,2/4/right}{\pointb{(\x,0)}\node[\side]at(\x,0){$\v$};}
+\foreach \x/\y/\v/\side in {-.2/.83/0/right,-2.49/-1.45/1/right,.24/-.75/\infty/left}{
+\pointr{(\x,\y)}\node[\side,coral]at(\x,\y){$\v$};}
+\foreach \x/\y in {0/0,0/1.9725,0/-1.9725,-1.1/.415,-2.245/-.725,1.12/-.375}{\pointw{(\x,\y)}}
+\node at(0,-2.62){$f_{12}$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{濃色の数字は次数、朱色は葉に与える座標 $t$ である。朱色の点も黒点として数える。どの図でも $t=0$ と $\infty$ の葉の隣の次数が異なる。}
+\end{panel}
+\clearpage
+\section{四乗で二つの葉だけを変える}\label{leaves}
+左図には下の二辺に挟まれた長さ四の面と、長さ五の二面がある。二辺の間に出ている葉を往復するので $2+2=4$ となる。三角形の側でも $3+2=5$。右図は三面とも $2+2=4$。どちらも次数一の黒点、すなわち葉が三個ある。
+\paragraph{三点を指定する}
+射影直線の座標変換で葉を $t=0,1,\infty$ とする。これらが写る値はいずれも零である。この後 $t=U^4$ を代入し、$\fs=f_{14}(U^4),\ \fe=f_{12}(U^4)$ と置く。零と無限遠の葉は一個ずつ指数四になる。他の中心は全て同じ指数を持つ四点に分かれる。$t=1$ から来る四点が第2章の単純零点である。
+\begin{center}\small\begin{tabular}{cccc}\toprule 関数&零の上&一の上&無限遠の上\\\midrule $f_{14}$&$4^2,3,1^3$&$2^7$&$5^2,4$\\$f_{12}$&$5,4,1^3$&$2^6$&$4^3$\\$\fs$&$4^{10},3^4,1^4$&$2^{28}$&$5^8,4^4$\\$\fe$&$5^4,4^6,1^4$&$2^{24}$&$4^{12}$\\\bottomrule\end{tabular}\end{center}
+表の肩の数字は個数である。例えば $\fs$ の零の側では $4\cdot10+3\cdot4+1\cdot4=56$ となる。$4^{10}$ の十の内訳は二点の四倍と二つの葉である。
+\section{有理な標点が生じるとき}\label{reflection}
+\begin{lemma}[二つの葉を交換する対称性]
+$b=14,12$ とし、$y\in\Q\setminus\{0,1\}$ とする。$f_b(U^4)=y$ となる逆像のどれかで $P_U$ が有理なら、そのような $y$ は各被覆につき高々 $2b$ 個である。
+\end{lemma}
+\begin{proof}[反転と複素共役]
+$P_U$ を共役に移すと $P_{1/\ol U}$ に等しい。これは行を $-\ol U$ 倍して分かる。$U\mapsto P_U$ は行列式が零でない射影変換なので、$P_U$ が有理なら $U=1/\ol U$。$t=U^4$ と置き、係数を共役にした関数を $\ol f_b$ と書くと
+\[f_b(t)=y=\ol y=\ol f_b(1/t).\]
+恒等式なら、写像 $t\mapsto1/\ol t$ は $[0,1]$ の逆像を保ち、両端の色も保つ。$0,\infty$ の葉を入れ替えるため白点を除いた後でその隣の次数は等しい。しかし左図は四と三、右図は五と四。そこで両辺の分母を払うと次数 $2b$ の非零斉次式が得られ、根も像も高々 $2b$ 個である。
+\end{proof}
+ここで実数であることを使ったのは $y$ に対してである。有理な $P_U$ が生じる条件を $y$ が実数でない場合に扱うには、もう一つ工夫がいる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){有理な $P_U$};\node[alt,text width=31mm](b)at(4.6,0){$\abs U=1$ と\\実数値の $f_b$};\node[blk,text width=31mm](c)at(9.2,0){二つの関数の\\一致点を数える};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{図の非対称性は最後に使う。単位円上の全ての点が有理な標点になると仮定する必要はない。}
+\end{panel}
+\section{例外の積に掛かる係数}\label{costfour}
+$R_S=\prod_{p\in S}p$ とする。$M=\max(A,C)$ と置く。
+\begin{theorem}[原典定理3.6]
+序章の三整数について、$S$ の外でそれぞれ $A,J,C$ に四、二、五の条件を課す。$S$ によらない定数 $\ka$ が存在して
+\[(s_4-1)\log M\le\ka+\lam\log R_S\begin{cases}44&A\ge C,\\37&C>A.\end{cases}\]
+\end{theorem}
+\begin{proof}[順序を合わせる]
+$k_0=4$ とする。$A\ge C$ なら $\fs$、$C>A$ なら $\fe$ を使い、$y$ は分子の絶対値が $M$ となる向きで選ぶ。どちらでも $F(\infty)=0$ で、$y$ の逆像は全て相異なる有限の点である。よい素数で $S$ の外なら、表の指数が正の接触の下限以下で、かつ零への正の接触は四以上となる。従って $W_a$ は全て零。
+$S$ の中では各 $W_a(1)$ を出す。零の上だけは点の個数を次数から引いた後に $4-4/4=3$ を加える。
+\begin{center}\small\begin{tabular}{cccc}\toprule 関数&$W_0(1)$&$W_1(1)$&$W_\infty(1)$\\\midrule $\fs$&$56-18+3=41$&$56-28=28$&$56-12=44$\\$\fe$&$48-14+3=37$&$48-24=24$&$48-12=36$\\\bottomrule\end{tabular}\end{center}
+素数ごとに三つのうち高々一つを払えばよい。第3章の命題を用い、$K_F$ は二つのうち大きい方を取る。有理な標点が生じる有限個の $y$ についても、$(s_4-1)h(y)$ の最大を定数に加えておく。
+第2章の式に各分点を入れれば $R=18490127/15357879,\ \lam=8253248/18490127$。対数の誤差を次章の方法で評価すると
+\[1.0888088609<s_4<1.0888088610.\]
+係数が正で、$S$ を固定すれば $M$ が有界、従って $J\le2M$ も有界である。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}
+左図で二分する前の頂点数と辺数から面数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+球面のオイラー標数は二。$6-7+F=2$ より三面。長さの総和は $4+5+5=14$ である。
+\end{proof}
+\begin{exercise}
+$f_{12}$ の三つの葉から生まれる零点の個数と指数は何か。
+\end{exercise}
+\begin{proof}[解答]
+六個。指数が四のもの二個、一のもの四個である。総和は十二。
+\end{proof}
+\begin{exercise}
+$p\in S$ が $J$ を割り $v_p(J)=2$ のとき、よい素数での損失は幾つか。
+\end{exercise}
+\begin{proof}[解答]
+一の上で全て指数二なので零。$S$ にあっても最大の損失が必ず生じるわけではない。
+\end{proof}
+\begin{exercise}
+$x=81/32$ に使う表の行と、$p=3,7,2$ での形式的な $W_a$ の値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\fs$ の行で $W_0(4)=W_1(2)=W_\infty(5)=0$。実際に二は $\badset$ に入るため、その寄与の証明には第3章の別の評価を使う。
+\end{proof}
+\chapter{三と七で葉を一本外す}\label{c5}
+\Cl{原典 pp.11–13、補題4.1、定理4.2、系4.3。三への接触では四乗写像の分岐が大きすぎる。二つの指数四をいずれも七の側に置く。}
+\section{全ての周波数で二層を読む}\label{bandthree}
+$k_0=3$ とし、接触一単位当たり $d'=2/3$ を確保できるとして、まず四の場合と同じ区間と重みで試す。軸と対角線の $G$ は順に約 $.32057365,\ .17905951$。四方向の和は約 $.99926632$ であり、左辺の高さが右辺の高さに届かない。
+\paragraph{両端の一層をやめる}
+$[1,3)$ を全て二層とし、対角線の重みを $.460$ にする。$u=2/(3w),\ v=4/(3w)$ と置く。軸では $u=40/33,\ v=80/33$、対角線では $u=100/69,\ v=200/69$。両方とも $1<u<v<3$ なので
+\[\mathcal I(w)=w\log u+\tfrac23(1/u-1/v)+2(1/v-1/3)-w\log(3/v).\]
+第一項は増加する部分、第二項は一定の部分、残りの二項は減少する部分を積分した値である。$R=4/3$ だから費用を引いた後で
+\[s_3=\tfrac32\big(\mathcal I(.55)+\mathcal I(.46)-.23\log2\big).\]
+\begin{panel}
+\begin{tikzpicture}[x=43mm,y=43mm]
+\draw[ax](0,0)--(2.24,0)node[right]{$z$};
+\draw[ax](0,0)--(0,.9);
+\draw[tealbook,thick](0,.55)--(.21212,.66667)--(1.42424,.66667)--(2,.35);
+\draw[coral,thick,densely dashed](0,.46)--(.449275,.66667)--(1.89855,.66667)--(2,.62);
+\foreach \x/\valx in {0/1,1/2,2/3}{\draw(\x,0)--++(0,-.04)node[below]{$\valx$};}
+\foreach \x in {.21212,1.42424}{\fill[tealbook](\x,.66667)circle(2pt);\draw[tealbook,dotted](\x,0)--(\x,.66667);}
+\foreach \x in {.449275,1.89855}{\fill[coral](\x,.66667)circle(2pt);\draw[coral,dotted](\x,0)--(\x,.66667);}
+\node[left]at(0,.6667){$2/3$};
+\node[tealbook]at(1.7,.33){$.55$};
+\node[coral]at(.28,.36){$.46$};
+\end{tikzpicture}
+\captionof{figure}{$I_2(zw;1,2/3)$ の二つのグラフ。どちらも上端の水準は同じで、そこに達する時刻と離れる時刻が変わる。積分の測度は $\dd z/z^2$。}
+\end{panel}
+\paragraph{小数の向きを決める}
+対数の引数を二の冪で割って $1\le x\le2$ にし、$t=(x-1)/(x+1)$ と置く。$2/(1-t^2)$ の等比級数を積分して
+\[0\le\log x-2\sum_{j=0}^{39}\frac{t^{2j+1}}{2j+1}\le\frac{2t^{81}}{81(1-t^2)} .\]
+$\log2$ 自身もこの式に入る。正の係数の項には下端、負の項には上端を用いれば下限となる。逆の選択で上限となり、有理数だけで
+\[1.0060660871<s_3<1.0060660872\]
+と囲める。原典補題4.1の桁数なら項数を二十まで減らせる。別の検算として $r=1/z$ とすれば、測度は区間の向きを直して $\dd r$ となり、各片で $m/r+n$ を積分して同じ値を得る。
+\section{三角形の各辺を二重にする}\label{triangle}
+三角形の頂点を $V_0,V_1,V_2$ とし添字は三を法とする。二重にした辺の間を二角形と呼ぶ。$V_i,V_{i+1}$ の作る二角形の内側で $V_i$ を基点とするループを描き、その中でさらに $V_i$ と葉 $L_i$ を一本の辺で結ぶ。
+\begin{panel}
+\begin{tikzpicture}[x=10.7mm,y=10.7mm]
+\foreach \i in {0,1,2}{
+\begin{scope}[rotate={120*\i},shift={(0,2.5)},rotate=-120]
+\draw[tealbook,thick](0,0)--(4.33013,0);
+\draw[tealbook,thick](0,0)..controls(.78,-2.1)and(3.48,-2.1)..(4.33013,0);
+\draw[ink,thick,fill=mist](0,0)..controls(.76,-.05)and(2.55,.01)..(2.56,-.59)..controls(2.57,-1.33)and(1.03,-1.33)..(0,0);
+\draw[coral,thick](0,0)--(1.7,-.54);
+\pointr{(1.7,-.54)}
+\pointb{(0,0)}
+\end{scope}}
+\node[above]at(0,2.5){$V_0$};\node[left]at(-2.16,-1.25){$V_1$};\node[right]at(2.16,-1.25){$V_2$};
+\draw[go](.23,.49)--(-.55,-.64)--(.65,-.64)--(.23,.49);
+\begin{scope}[shift={(5.4,0)}]
+\node[blk,text width=32mm](a)at(0,1.9){三つの基点\\$4+2+1=7$};
+\node[alt,text width=32mm](b)at(0,.15){三つの葉\\各 $1$};
+\node[blk,text width=32mm](c)at(0,-1.8){八つの面\\各 $3$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{白点を入れる前のグラフ。中央の細い矢印は二角形に含まれるループの基点からもう一方の頂点へ進む順を表す。矢印は辺の本数に含めない。}
+\end{panel}
+\paragraph{八つの面}
+もとの三角形の内側と外側が二面。各二角形には、二辺とループの外側を合わせた長さ三の面、ループと葉への往復を合わせた長さ三の面がある。従って全部で $2+3\cdot2=8$ 面となる。十二辺、六頂点で $6-12+8=2$ とも確かめられる。
+白点を入れた後の関数を $f$ とすると次数二十四。葉を順に $0,1,\infty$ に置く。$\fn=f(U^4)$ とすれば指数四は零の上に二個現れる。$C>A$ のとき $C$ を測るため、零で七まで許される配置である。
+\section{一角形を単純な極として使う}\label{cut}
+$A$ を測るには零の上が三以下でなければならない。そこで白点を入れる前に $L_2$ とそこへの辺を消す。ループの中の面が長さ一の一角形となり、$V_2$ の次数は六に下がる。白点を入れた関数を $g$ とする。
+\begin{panel}
+\begin{tikzpicture}[x=11.6mm,y=11.6mm]
+\foreach \i in {0,1}{
+\begin{scope}[shift={({5.95*\i},0)}]
+\draw[tealbook,thick](0,0)--(4.33,0);
+\draw[tealbook,thick](0,0)..controls(.78,-2.55)and(3.48,-2.55)..(4.33,0);
+\draw[ink,thick,fill=mist](0,0)..controls(.76,-.06)and(2.76,-.03)..(2.76,-.81)..controls(2.76,-1.74)and(1,-1.63)..(0,0);
+\pointb{(0,0)}\pointb{(4.33,0)}
+\node[above]at(0,0){$V_2$};\node[above]at(4.33,0){$V_0$};
+\ifnum\i=0
+\draw[coral,thick](0,0)--(1.8,-.73);\pointr{(1.8,-.73)}
+\node[right,coral]at(1.8,-.73){$L_2$};
+\node at(2.165,-2.39){$1+2=3$};
+\else
+\node[coral]at(1.86,-.73){$t=1$};
+\node at(2.165,-2.39){$1$};
+\fi
+\end{scope}}
+\draw[go](4.57,-.72)--(5.74,-.72);
+\end{tikzpicture}
+\captionof{figure}{右のループ内部の点は新しい関数 $g$ の単純な極であり黒点ではない。この点を $t=1$ に取ると、$1/g$ には単純零点ができる。}
+\end{panel}
+$L_0,L_1$ を $t=0,\infty$ とし、一角形の極を $t=1$ とする。$\fo=1/g(U^4)$ とすれば極と零点が入れ替わる。一は逆数を取っても一である。
+\begin{center}\small\begin{tabular}{cccc}\toprule 関数&零の上&一の上&無限遠の上\\\midrule $f$&$7^3,1^3$&$2^{12}$&$3^8$\\$g$&$7^2,6,1^2$&$2^{11}$&$3^7,1$\\$\fn$&$7^{12},4^2,1^4$&$2^{48}$&$3^{32}$\\$\fo$&$3^{28},1^4$&$2^{44}$&$7^8,6^4,4^2$\\\bottomrule\end{tabular}\end{center}
+\paragraph{葉が入れ替わらない理由}
+どちらでも $P_U$ が有理で $y$ が有理なら、前章と同様、$b=f,g$ として $b(t)=\ol b(1/t)$ となる。今度は葉の付け根の次数がどちらも七ということがある。そこで各ループを含む二角形を探す。二本の辺で切った両側のうち、第三の頂点がない側がその二角形である。基点から相手へ矢印を付けると長さ三の有向閉路が復元される。矢印を保つ置換は巡回置換だけで、二つの葉を交換できない。従って同じ有限性の議論が使える。
+\section{指数六千六百五十六}\label{costthree}
+\begin{theorem}[原典定理4.2]
+$A,J,C$ の条件を三、二、七とすれば、$S$ に依存しない定数により
+\[M=\max(A,C)\ll R_S^{6656}.\]
+\end{theorem}
+\begin{proof}[小さい差を残す]
+$k_0=3$。$A\ge C$ なら $\fo$、$C>A$ なら $\fn$ を使う。$F(\infty)$ は前者で無限遠、後者で零であり、どちらでも $y$ とは異なる。よい素数で $S$ の外の損失はない。$S$ では前章同様に
+\begin{center}\small\begin{tabular}{cccc}\toprule 関数&$W_0(1)$&$W_1(1)$&$W_\infty(1)$\\\midrule $\fn$&$96-18+8/3=242/3$&48&64\\$\fo$&$88-32+8/3=176/3$&44&74\\\bottomrule\end{tabular}\end{center}
+を得る。$\lam=1/2$ を掛けた後の最大は $121/3$。有限例外を含む定数を $K'$ として
+\[.00606\log M\le K'+\tfrac{121}3\log R_S .\]
+$121/(3\cdot.00606)=6655.6655\ldots<6656$。$R_S\ge1$ なので指数を切り上げられる。これで有理数の二種類がそろった。
+\end{proof}
+\exercises
+\begin{exercise}
+$g$ の面の長さの合計から次数を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$7\cdot3+1=22$。葉の往復が消えた分だけ二つ減った。
+\end{proof}
+\begin{exercise}
+一角形を作らず $1/f(U^4)$ を使うと何が足りないか。
+\end{exercise}
+\begin{proof}[解答]
+零の上が全て指数三で、四つの単純零点がない。第2章の四方向から利得を取り出せない。
+\end{proof}
+\begin{exercise}
+$x=343/512$ を測る関数と $y$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$C>A$ より $\fn$、$y=512/343$。$v_2(512)=9,\ v_{13}(169)=2,\ v_7(343)=3$ なので向きは七、二、三に合う。
+\end{proof}
+\begin{exercise}
+$s_3$ の下限を $1.006$ に緩めても同じ指数をこの計算で得られるか。
+\end{exercise}
+\begin{proof}[解答]
+得られない。$121/(3\cdot.006)>6722$。有限性だけならこれでも十分である。
+\end{proof}
+\chapter{数体の中で向きをそろえる}\label{c6}
+\Cl{原典 pp.13–15、定理5.1、系5.2。$x$ が属する体 $L$ と、選んだ被覆の係数や中心を含む固定した体 $K$ の役割を区別する。}
+\section{無限素点に残る高さ}\label{arch}
+共役の絶対値が一を超えるかどうかを調べる。$r=[L:\Q]$ として
+\[L_\pm(x)=\tfrac1r\sum_{\sig:L\hookrightarrow\C}(\pm\log\abs{\sig x})_+,\qquad u(x)=\min\{L_+(x),L_-(x)\}.\]
+$L_-(x)=L_+(1/x)$ だから、$y=x$ と $y=1/x$ のうち $L_-(y)=u(x)$ となる方を選べる。第1章の式を $1/y$ に適用して
+\[\sum_{p,v\mid p}n_v(\val y)_+\log p=h(1/y)-L_-(y)=h(x)-u(x).\]
+どの埋め込みにも同じ $y$ を使う。各埋め込みで有利な方を別々に選ぶ操作では、一つの代数的な逆像を全ての場所で比較できなくなる。
+\begin{panel}
+\begin{tikzpicture}[x=11mm,y=10.5mm]
+\foreach \y/\name/\len/\rest/\labelr in {2/x/5.8/2.2/{L_-(x)},.4/{1/x}/3/5/{L_+(x)}}{
+\fill[tealbook!35](0,\y)rectangle(\len,\y+.83);
+\fill[coral!30](\len,\y)rectangle(8,\y+.83);
+\node[left]at(0,\y+.415){$\name$};
+\node at(\len/2,\y+.415){零への接触};
+\node at({\len+\rest/2},\y+.415){$\labelr$};}
+\draw[slate,decorate,decoration={brace,amplitude=4pt}](0,3.05)--(8,3.05)node[midway,above=4pt]{$h(x)$};
+\draw[dashed,slate](5.8,1.91)--(5.8,1.25);
+\end{tikzpicture}
+\captionof{figure}{同じ高さを二通りに分ける模式図。上の向きで測ると右に残る部分が小さい。この例では $u(x)=L_-(x)$。}
+\end{panel}
+\begin{theorem}[原典定理B、定理5.1]
+$[L:\Q]\le B$ とし、序章の重複度条件を例外素点の外で仮定する。$\omitset$ を例外素点の下にある有理素数と $L$ で分岐する有理素数の集合とする。$k=3$ なら $s=s_3$、$k\ge4$ なら $s=s_4$ として
+\[(s-1)h(x)\le s\,u(x)+O_B(1+\log R_{\omitset}).\]
+$R_{\omitset}=\prod_{p\in\omitset}p$ である。定数は $L$ の取り方にも $\omitset$ にも依存しない。
+\end{theorem}
+\section{非有理な標点だけのとき}\label{field}
+$y$ の向きに対応する関数を選ぶ。第1章の表の通り、必要なのは四個の関数だけである。$U$ を全て動かしても $P_U$ が有理にならなければ、個々の標点に対して第2章の比較が使える。
+\paragraph{付値の単位}
+$p\notin\omitset\cup\badset$ なら $L,K$ とも不分岐である。合成体も局所的に不分岐で、$y$ での $\val$ の値は整規格化した接触次数に一致する。さらに大きな体に移っても $\val(p)=1$ として計算すればこの値は変わらない。従って第3章の分岐指数の計算によって不足は零になる。
+\paragraph{例外での次数}
+$p\in\omitset\cup\badset$ なら、$y$ を添加するのに高々 $B$ 倍の次数が必要となる。$m=(\val y)_+$ は整数とは限らないが、$2b_p+2$ との大小比較も、持ち上げで得る $\val(t)\ge m-b_p$ も有効である。不足の上界には
+\[(2b_p+2)s+d\lam D_p(dnB),\qquad D_p(dnB)\le1+\log_2(dnB)\]
+を用いる。$\badset$ の外なら単純零点の一次係数が単元なので $b_p=0$ でよい。$\badset$ 自身は固定、残りは $\log R_{\omitset}$ の定数倍で済む。ここで $n=[K:\Q]$ は関数ごとに固定してある。
+\paragraph{足し合わせる}
+分解体まで拡大したときの重みの総和を使う。第1章の $P-yQ$ の証明には有理数という仮定が要らなかった。従って
+\[s(h(x)-u(x))\le\sum_{F(U)=y}h_2(P_U)+O_B(1+\log R_{\omitset})\]
+\[\le h(x)+O_B(1+\log R_{\omitset}).\]
+これで最初の場合を終える。
+\section{一つでも有理な標点があるとき}\label{rational}
+$P_U=[a:b]$ で $a,b$ は互いに素な有理整数とする。$a,b,a-b,a+b$ は全て非零。もし零なら $U^4=1$ となり $y=0$ だからである。射影変換の逆を取って
+\[U=\frac{b-\ii a}{b+\ii a},\quad D=b+\ii a .\]
+\begin{center}\small\begin{tabular}{cc}\toprule 近づく先 $\pw$&$D(U-\pw)$\\\midrule $1$&$-2\ii a$\\$-1$&$2b$\\$\ii$&$(1-\ii)(b+a)$\\$-\ii$&$(1+\ii)(b-a)$\\\bottomrule\end{tabular}\end{center}
+\paragraph{四つの一次式が受け継ぐ下限}
+$p\notin\omitset\cup\badset$ が右のどれかを割るとする。$p$ は奇素数。$D$ も同じ場所で消えれば、二つの式から $a,b$ がともに消える。例えば $b+a=0$ と $D=0$ を剰余体で連立すれば $(\ii-1)a=0$ で、$\ii-1$ は単元である。従って $D$ は単元。$U$ は対応する単純零点だけに近づき、$\val y$ はその整数一次式の素数の指数に一致する。
+この指数は両方の向きで三以上である。従って $a^2,b^2$ での正の指数は六以上、$\abs{a^2-b^2}$ では少なくとも二である。$a^2$ と $b^2$ は互いに素で異なるので、$A=a^2,\ C=b^2,\ J=\abs{a^2-b^2}$ に第4章の定理を使える。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){有理な標点\\$[a:b]$};\node[alt,text width=31mm](b)at(4.6,0){有理数の問題\\$a^2,\abs{a^2-b^2},b^2$};\node[blk,text width=31mm](c)at(9.2,0){固定した関数で\\$h(y)$ を抑える};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{第4章が有理な例外を絵の対称性だけで処理したため、ここで同じ定理を数体の証明に使える。}
+\end{panel}
+\paragraph{高さに戻る}
+$\badset$ を例外に追加してもその費用は定数である。従って
+\[\log\max(\abs a,\abs b)\ll1+\log R_{\omitset}.\]
+$U$ の式を代入した $F$ は $a,b$ の次数 $d$ の斉次式二つで表せる。係数の分母を一度払い、有限素点でノルムを一以下、無限素点で係数の絶対値の和を使えば
+\[h(y)\le d\log\max(\abs a,\abs b)+O(1).\]
+これは定理Bの必要な結論を与える。$y$ 自身の実数性はこの手順では使わなかった。
+\section{高さの上限から有限性へ}\label{finite}
+$\omitset$ が固定され、ある $\epsilon>0$ で $u(x)\le(1-1/s-\epsilon)h(x)$ なら、定理Bから
+\[s\epsilon h(x)\ll_B1+\log R_{\omitset}.\]
+高さが有界となる。次数 $r'\le B$ の原始最小多項式のマーラー測度は $\exp(r'h(x))$。その根の積を展開すれば各係数の絶対値は $2^{r'}\exp(r'h(x))$ 以下で、可能な整数係数は有限個しかない。
+\begin{corollary}[原典系5.2と定理A]
+$L=\Q$ または固定した虚二次体なら、序章の有限性が成立する。
+\end{corollary}
+\begin{proof}[一つの絶対値]
+$\Q$ では無限素点は一つ。虚二次体では二つの埋め込みが互いに複素共役なので絶対値が等しい。いずれも $L_+,L_-$ の少なくとも一つが零である。$\epsilon=(1-1/s)/2$ と置ける。三つの相異なる標点が一般の位置にあれば、それらを $0,1,\infty$ に送る行列と逆行列の分母を割る有限個の素点を例外に加える。他では原始行と行列式の付値を保つ。最後に逆変換で戻せばよい。
+\end{proof}
+\exercises
+\begin{exercise}
+$\Q(\ii)$ の $x=2+\ii$ で $L_\pm$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+両方の絶対値は $\sqrt5$ なので $L_+=(\log5)/2,\ L_-=0$。この計算だけでは有限素点の条件は保証されない。
+\end{proof}
+\begin{exercise}
+同じ素数の上に多くの素点があっても費用に個数が掛からないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+各寄与を $n_v$ 倍し、$\sum_{v\mid p}n_v=1$ を使うからである。
+\end{proof}
+\begin{exercise}
+$a,b$ が互いに素で、奇素数が $a-b$ と $a+b$ をともに割ることがあるか。
+\end{exercise}
+\begin{proof}[解答]
+両方を割れば $2a,2b$ を割る。奇素数では互いに素であることに反する。
+\end{proof}
+\begin{exercise}
+有理な標点を一つ見つけた後、他の標点の高さを全て足す必要があるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。一組の整数 $a,b$ の大きさから関数の値 $y$ 自身の高さを直接抑えられる。
+\end{proof}
+\chapter{測れずに残る部分を調べる}\label{c7}
+\Cl{原典 pp.15–17、実二次体の例、系5.3、5.4、適用範囲。$\epsilon$ は同じ族を通して正の定数に固定する。}
+\section{実二次体で高さが全て残る}\label{unit}
+\begin{example}[$\Q(\sqrt5)$ の単数]
+$x=(3+\sqrt5)/2$ の最小多項式は $T^2-3T+1$。定数項は一、$T=1$ での値は負一。従って $x,1-x$ とも代数的整数でノルムが $\pm1$ の単数である。全ての有限素点で三つの接触次数が零となり、どの重複度を指定しても弱い条件が成り立つ。
+\end{example}
+実数としては $x>1$ で、もう一つの埋め込みでは $x^{-1}$ となる。従って
+\[h(x)=\tfrac12\log x=L_+(x)=L_-(x)=u(x).\]
+\begin{panel}
+\begin{tikzpicture}[x=20.2mm,y=10mm]
+\draw[ax](-2.85,0)--(2.85,0)node[right]{$\log\abs{\sig x}$};
+\draw[dashed,slate](0,-.7)--(0,2.75);
+\node[below]at(0,0){$0$};
+\draw[tealbook,very thick](0,1.05)--(2.1,1.05)node[midway,above]{$\log x$};
+\draw[coral,very thick](0,2.25)--(-2.1,2.25)node[midway,above]{$-\log x$};
+\fill[tealbook](2.1,1.05)circle(2.3pt);
+\fill[coral](-2.1,2.25)circle(2.3pt);
+\node[below]at(2.1,1.05){$\sqrt5$};
+\node[below]at(-2.1,2.25){$-\sqrt5$};
+\end{tikzpicture}
+\captionof{figure}{二つの埋め込みを $\sqrt5$ の像で示した。高さは右側の長さの半分、逆数での高さは左側の長さの半分。どちらも有限素点からの寄与は零である。}
+\end{panel}
+$s(h-u)$ が零になる例なので、この評価からは高さを抑えられない。これは有限性に反する無限族を与えたものではない。例えば $x$ を $x^n$ に替えたときに $1-x^n$ が単数であり続ける保証はない。既に $n=2$ で $\Nm(1+x)=5$ となる。
+\section{ノルムで向きを検査する}\label{norm}
+$L=\Q(x)$ として $(x)=\mathfrak a/\mathfrak b$ を互いに素な整イデアルの商に書く。$r=[L:\Q]$、絶対イデアルノルムを $\Nm$ とする。
+\begin{prop}[原典系5.3の判定式]
+\[h(x)-u(x)=\frac1r\log\max(\Nm\mathfrak a,\Nm\mathfrak b).\]
+\end{prop}
+\begin{proof}[局所次数のうち何が残るか]
+$v\mid p$ の分岐指数と剰余次数を $e_v,f_v$ とする。$n_v=e_v f_v/r$ だから、$\val y=\ordv(y)/e_v$ を掛けると $e_v$ が消える。正の付値だけを集めれば $\mathfrak a$ の素イデアルごとのノルム $p^{f_v}$ が現れ、
+\[h(x)-L_-(x)=\frac{\log\Nm\mathfrak a}{r},\qquad h(x)-L_+(x)=\frac{\log\Nm\mathfrak b}{r}.\]
+大きい方を取ればよい。
+\end{proof}
+\paragraph{二つの比を比べる}
+$h(x)>0$ の場合、必要な条件は
+\[\frac{\log\max(\Nm\mathfrak a,\Nm\mathfrak b)}{r h(x)}\ge1/s+\epsilon.\]
+代数的整数なら分子は $\log\abs{\Nm_{L/\Q}x}$ だけとなる。先ほどの単数では零。全ての共役の絶対値が一以上なら比は一である。$u/h$ で言えば許される上端は $1-1/s$ に達しない値で、四の場合は約 $.081565$、三の場合は約 $.006030$ が境界となる。
+\section{点に応じて例外が変わるとき}\label{moving}
+$D(x)$ に、三つの正の接触のどれかが指定より小さい場所の下の素数と、$\Q(x)$ で分岐する素数を、一個ずつ掛ける。悪い場所が一つもない素数は、分岐しなければ含めない。
+\begin{corollary}[原典系5.3]
+次数が高々 $B$ の族で $u(x)\le(1-1/s-\epsilon)h(x)$ が成立し、$h(x)\to\infty$ に沿って $\log D(x)=o(h(x))$ なら、異なる点は有限個である。
+\end{corollary}
+\begin{proof}[一様性を使う場所]
+無限にあれば次数の制限と前章の係数の評価から高さが無限大に向かう列を取れる。定理Bで $\omitset$ の積を $D(x)$ とし、
+\[s\epsilon\le C_B\left(\frac1{h(x)}+\frac{\log D(x)}{h(x)}\right)\]
+を得る。右が零に収束するので矛盾する。$C_B$ を点ごとに取り直す必要がないことが重要である。
+\end{proof}
+\begin{example}[間違えやすい例]
+$x=2^m$ で、二の指数は大きく、$u(x)=0$。だが $2^m-1$ の各素因数も調べなければならない。$m=5$ なら $2^m-1=31$ で一への接触は一だけ。$(2,4,5)$ の座標では $D(x)=31$ となる。二だけを調べて例外の積が一定だと結論することはできない。
+\end{example}
+\section{三つの標点も動かす}\label{motion}
+$P_0,P_1,P_\infty,P$ を相異なる四つの $L$ 有理点とする。行列式を使って
+\[x=\frac{\detp P{P_0}\detp{P_1}{P_\infty}}{\detp P{P_\infty}\detp{P_1}{P_0}},\qquad H=h(P_0)+h(P_1)+h(P_\infty)\]
+と置く。$h$ は全ての素点で座標の最大ノルムを用いる射影高さである。$x$ は各代表元の選択に依存しない複比で、$P$ を動かすと三つの標点を $0,1,\infty$ に送る。
+\begin{panel}
+\begin{tikzpicture}[x=12.8mm,y=9mm]
+\foreach \x/\u/\v in {0/2/0,2.5/5/1,5.3/8/2,8/\infty/\infty}{
+\node[blk,minimum width=17mm](a)at(\x,2.37){$\u$};
+\node[alt,minimum width=17mm](b)at(\x,0){$\v$};
+\draw[go](a)--(b);}
+\node at(1.24,1.23){$\bmod\,3$};
+\draw[coral,thick](0,2.9)--(0,3.23)--(2.5,3.23)--(2.5,2.9);
+\node[above]at(1.25,3.23){同じ還元};
+\end{tikzpicture}
+\captionof{figure}{三標点が $2,5,\infty$、調べる点が $8$ の場合は $x=(8-2)/3=2$。三で割るため、三では接触が保存されるとは限らない。}
+\end{panel}
+\paragraph{衝突する素数の積}
+$\collision$ を三標点のどれか二つが同じ点に還元される場所の下の有理素数の集合とする。相異なる二点 $U,V$ に対し、積公式と無限素点での行列式の三角不等式から
+\[\sum_{p,v\mid p}n_v\log\frac{\norm U_v\norm V_v}{\abs{\detp U V}_v}\le h(U)+h(V)+\log2.\]
+各項は非負である。同じ還元なら局所的に原始な代表を取り、少なくとも $f_v(\log p)/r\ge(\log p)/B$ が出る。三組で足し合わせ
+\[\log R_{\collision}\le B(2H+3\log2).\]
+\paragraph{行列とその余因子}
+複比の分子と分母を並べる行列を $M$ とする。局所的な原始座標ならその行列式は
+\[\detp{P_0}{P_\infty}\detp{P_1}{P_\infty}\detp{P_1}{P_0}\]
+であり、$\collision$ の外で単元。そこで接触次数は変わらない。高さには大域的な代表を使う。$M$ もその余因子転置行列も各成分が三標点の座標の積二項の差である。従って作用させたときの最大ノルムは、もとのノルムと三標点のノルムの積に、無限素点だけで四を掛けて抑えられる。両方向を用いて
+\[\abs{h(P)-h(x)}\le H+\log4 .\]
+\begin{corollary}[原典系5.4]
+三標点に関する条件の下で $(s-1)h(P)\le s\,u(x)+O_B(1+H+\log R_{\omitset})$。さらに $H+\log R_{\omitset}=o(h(P))$ と $u(x)\le(1-1/s-\epsilon)h(x)$ が成り立つ族では $P$ は有限個となる。
+\end{corollary}
+\begin{proof}[大きな高さの列を除く]
+$x$ に定理Bを使い、$\omitset$ に $\collision$ を加えた費用と高さの差を上の二式で抑える。高さが発散するなら $h(x)/h(P)\to1$。一方 $s\epsilon h(x)\ll_B 1+H+\log R_{\omitset}$ を $h(P)$ で割ると右は零に収束する。
+\end{proof}
+\exercises
+\begin{exercise}
+実二次体の例で $\Nm(1-x^2)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\Nm(1-x)\Nm(1+x)=-5$。従って五の上に次数一で指数一の素イデアルが現れる。
+\end{proof}
+\begin{exercise}
+$x=5/7$ のときノルムの式はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$\mathfrak a=(5),\ \mathfrak b=(7)$ で右は $\log7$。左は $u(x)=0$ なので同じ値になる。
+\end{proof}
+\begin{exercise}
+$D(x)$ が $h(x)^3$ 以下なら、高さが発散するとき必要な増加条件を満たすか。
+\end{exercise}
+\begin{proof}[解答]
+満たす。$\log D(x)/h(x)\le3\log h(x)/h(x)\to0$ である。無限素点の条件は別に必要。
+\end{proof}
+\begin{exercise}
+標点 $2,5,\infty$ と $P=8$ で、三での接触はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+八と二、八と五の差は六と三でどちらも指数一。移した点二は零、一のどちらへの接触も零。標点同士の衝突を除く必要が分かる。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{三つの接触と一点の比較}
+\begin{indexsheet}
+\indexrow{contact}{weak Campana condition}{弱い重複度条件}{1 §1}
+\indexrow{contact}{contact orders}{接触次数}{1 §1}
+\indexrow{contact}{locally primitive}{局所的に原始}{1 §1}
+\indexrow{integers}{primitive weak sums}{原始な弱い和}{10 T3.6}
+\indexrow{signatures}{minimal signature}{最小の組}{1 要旨}
+\indexrow{height}{absolute logarithmic height}{絶対対数高さ}{2 §1}
+\indexrow{orient}{orientation}{測る向き}{1 要旨}
+\indexrow{fibre}{complete fibre}{逆像の全体}{4 依存図}
+\indexrow{mahler}{leading coefficient}{首位係数}{8 P3.4証明}
+\indexrow{mahler}{product formula}{積公式}{8 P3.4証明}
+\indexrow{gaussian}{rational flags}{有理な目標}{7 L3.3}
+\indexrow{order}{compatible roots}{整合する冪根}{5 §3}
+\indexrow{order}{scalar contact}{スカラーの接触}{5 §3}
+\indexrow{uniform}{isolated readings}{個別の読み取り}{5 P3.1}
+\indexrow{gain}{homogeneity}{斉次性}{6 §3}
+\end{indexsheet}
+\clearpage
+\section*{分岐と四つのデッサン}
+\begin{indexsheet}
+\indexrow{good}{local parameter}{局所変数}{8 P3.4証明}
+\indexrow{good}{ramification degree}{分岐因子の次数}{8 §3}
+\indexrow{tame}{logarithmic coefficient}{対数の一次係数}{6 §3}
+\indexrow{wild}{wild ramification}{野性分岐}{6 L3.2前}
+\indexrow{wild}{Eisenstein equation}{アイゼンシュタイン方程式}{6 L3.2証明}
+\indexrow{deficit}{index multiset}{指数の重複付き集合}{8 P3.4前}
+\indexrow{dessin}{boundary length}{面の境界の長さ}{9 L3.5証明}
+\indexrow{leaves}{distinguished leaves}{指定した葉}{9 L3.5}
+\indexrow{reflection}{unequal valencies}{異なる次数}{9 L3.5証明}
+\indexrow{costfour}{double band}{二層で測る区間}{10 T3.6}
+\indexrow{bandthree}{coordinate target}{座標軸の目標}{11 L4.1}
+\indexrow{triangle}{pendant edge}{葉へ出る辺}{12 T4.2証明}
+\indexrow{cut}{monogon}{一角形}{12 T4.2証明}
+\indexrow{cut}{directed cycle}{有向閉路}{12 T4.2証明}
+\indexrow{costthree}{exceptional primes}{例外素数}{12 C4.3}
+\end{indexsheet}
+\clearpage
+\section*{数体での例外と動く三標点}
+\begin{indexsheet}
+\indexrow{arch}{archimedean loss}{無限素点での損失}{13 T5.1}
+\indexrow{arch}{integral normalization}{整規格化}{13 §5}
+\indexrow{field}{unramified extension}{不分岐拡大}{14 T5.1証明}
+\indexrow{field}{Gauss norm}{ガウスノルム}{14 T5.1証明}
+\indexrow{rational}{primitive pair}{互いに素な一組}{14 T5.1証明}
+\indexrow{rational}{linear forms}{一次形式}{14 T5.1証明}
+\indexrow{finite}{minimal polynomial}{最小多項式}{14 T5.1証明}
+\indexrow{finite}{imaginary quadratic field}{虚二次体}{15 C5.2}
+\indexrow{unit}{real quadratic unit}{実二次体の単数}{15 §5.1}
+\indexrow{norm}{absolute ideal norm}{絶対イデアルノルム}{15 C5.3}
+\indexrow{moving}{defective places}{条件の不足する素点}{15 C5.3証明}
+\indexrow{motion}{moving split markings}{動く有理三標点}{16 C5.4}
+\indexrow{motion}{collision}{還元での衝突}{16 C5.4証明}
+\indexrow{motion}{adjugate}{余因子転置行列}{16 C5.4証明}
+\indexrow{bandthree}{numerical certificate}{数値の保証}{17 §7}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Santiago Pineda Montoya, \orig{\textit{Dessins and finiteness for split three-point Campana conditions}}（Hexagon 2612.06752v1）。
+
+\paragraph{目標と依存関係}
+p.2 の定理A、Bを読み、p.4 の依存関係の図で先に使うのが有理数の場合であることを確認する。三標点を正規化する前の局所的な定義は p.1 の最後にある。
+\paragraph{不等式を組み立てる}
+p.5 の式(3.1)は上限、式(3.2)は下限である。前者に含まれる外部の結果は \origash{文献[3]} の定理3.3、後者には同じ文献の局所的な補題を使う。pp.6–7 の補題3.2、3.3を通じ、p.8 の式(3.3)の $K_F$ と $W_a$ のうちどちらに各素数が入るかを追う。
+\paragraph{図と数字の検算}
+p.9 の図1は白点を既に含む。p.13 の図2では白点をこれから入れる。頂点の周りの半辺を順番に並べ、辺を反対にたどってから次の半辺へ進む置換の巡回長を求めると、二分前の面の長さを検算できる。p.17 の \origtest{数値計算} は指定された版で実行し、\origlog{記録} の末尾二行および本巻の別変数による積分と照合した。これで確かめたのは利得の大小であり、被覆の存在には \origbel{文献[4]} を使う。
+\paragraph{体を替えるとき}
+p.14 の証明では非有理な標点を扱った後で、整数の四つの一次式が突然現れる。ここで一度 p.10 の定理3.6に戻り、$S$ が変わっても定数が同じであることを確かめる。pp.15–16 の系5.3、5.4ではこの一様性と無限素点の仮定が両方必要になる。p.17 に有限性と列挙の違いが明記されている。
+\notice{読後の問い}{重複度を上げると接触の条件は強くなる。実二次体の単数の例でそれでも損失が減らないのはなぜか。有限素点の条件と無限素点の向きを一つずつ検査してみよう。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
