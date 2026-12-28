@@ -1,0 +1,1137 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第41巻　算術テンソル幾何と近似スタビライザーランク　v01},pdfsubject={量子状態の重ね合わせに必要な項数},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第41巻\quad 算術テンソル幾何と近似スタビライザーランク}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Gref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://arxiv.org/pdf/2612.22763v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\cx}{\mathrm{CNOT}}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\Fd}{\F_2}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\Nx}{\Lambda_x}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Eu}{\mathbb E}
+\newcommand{\cn}{\chi_\delta}
+\newcommand{\fro}[1]{\norm{#1}_{\mathrm F}}
+\newcommand{\on}[1]{\norm{#1}_{\mathrm{op}}}
+\newcommand{\Hx}{H_x}
+\newcommand{\Wx}{W_x}
+\newcommand{\Ft}{\mathcal F}
+\newcommand{\cxu}{C_x(u)}
+\newcommand{\df}{\mathrm{diag}}
+\newcommand{\iid}{\mathrm{iid}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,41};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第41巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){近似スタビライザーランク};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){量子状態の重ね合わせに必要な項数};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=10mm,y=10mm]
+\foreach \i in {0,...,6}{
+\pgfmathsetmacro{\ly}{3.23-1.08*\i}
+\draw[sea!42!ink](-5.6,\ly)--(5.6,\ly);
+\foreach \j in {-1,1}{
+ \draw[sea!85!white,line width=.61pt](-4.96,\ly+.29*\j)--(-1.26,\ly+.29*\j);
+ \draw[sea!85!white,line width=.61pt](1.26,\ly+.29*\j)--(4.96,\ly+.29*\j);
+ \fill[white](-4.96,\ly+.29*\j)circle(.045);
+ \fill[white](4.96,\ly+.29*\j)circle(.045);
+ }
+\pgfmathtruncatemacro{\codebit}{(\i==0)||(\i==2)||(\i==3)||(\i==6)}
+\ifnum\codebit=1
+ \draw[sun,line width=1.1pt](-1.26,\ly+.29)--(1.26,\ly-.29);
+ \draw[ink,line width=3pt](-1.26,\ly-.29)--(1.26,\ly+.29);
+ \draw[sun,line width=1.1pt](-1.26,\ly-.29)--(1.26,\ly+.29);
+ \node[sun]at(-5.93,\ly){$1$};
+\else
+ \draw[white,line width=.8pt](-1.26,\ly+.29)--(1.26,\ly+.29);
+ \draw[white,line width=.8pt](-1.26,\ly-.29)--(1.26,\ly-.29);
+ \node[sea]at(-5.93,\ly){$0$};
+\fi}
+\draw[white,opacity=.5,rounded corners](-1.62,-3.83)rectangle(1.62,3.83);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \chi_\delta(\psi_m)\ \ge\ (1-\delta^2)\,2^{cm}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 一つの量子状態を、扱いやすい状態の重ね合わせで書く。ぴったり一致させるには多くの項が必要でも、少しの誤差を許せば項数を大幅に減らせるかもしれない。誤差が一割でも九割でも、複製数を増やすにつれて必要な項数が指数的に増えることを、どう確かめるのだろう。
+
+鍵は、近似したい状態をいったん単位行列の近似に移すことである。単位行列と、二つのレジスターの一部を交換する行列は、行列の階数では同じに見える。長方形の上でどの点を結ぶかを調べると、両者を区別できる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Farrokh Labib・Vincent Russo, \orig{\textit{Exponential lower bounds on approximate stabilizer rank from planar tensor stability}}（arXiv 2612.22763v1）。定理1の三つの下界を扱う。原典は系2で \Gref{算術テンソル幾何の近似定理} の整除誤差を零と置き、複素テンソルのノルム誤差を扱う。数値は原典第5.1節のパラメータを用い、本巻でも上下から評価した。
+\section*{前提と範囲}
+ベクトル空間、ユニタリ行列、条件付き期待値を用いる。量子ビットの記法と部分交換は例で導入する。三者スタビライザー状態の標準形と平面上の比較定理は引用する。配置による費用の測り方は \bookref{40}{第40巻} とも比較できる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{七つの位置のそれぞれで二つの量子ビットを並べた。左の数字が一の位置だけで上下の線を交換する。全体で一つの部分交換を表す。符号語の選び方は第3章で調べる。}
+\chapterfree{誤差をどこで測るか}\label{map}
+\noindent 近似に伴う誤差は復元する列の側に集め、部分交換は正確なまま残す。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　二つの量子状態}\\近似の項数と、一本の直線への射影を比較する};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　平面での費用}\\単位行列の近くでは対角線の費用が失われにくい};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　部分交換の射影}\\ベル基底で符号を読み\\小さい空間を選ぶ};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　項数の下界}\\交換の和を抑え\\列数の節約を換算する};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　二組の積の検査}\\積が一致する場合だけを残し、出力のずれを分類する};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　列の復元}\\少ないビットでラベルを\\分けて誤差を減らす};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　指数を計算する}\\数値の余裕を調べ\\四つの T 状態を使う};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　全ての長さへ}\\誤差二分の一から、任意の固定誤差の下界へ戻す};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 一対の量子ビットから始めるなら序章と第2章へ。下界の論理だけを先に知るには第3章の末尾で必要な列数を見て、第6章、第7章の順に進む。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　近い状態を何項で作れるか}\label{zero}
+\Cl{原典 pp.1–2、第1.1節、定理1。自然対数 $\ln$ を除き対数の底は二とする。複素内積は第二変数について線形に取る。}
+\section{位相を一か所だけ替える}\label{states}
+一量子ビットの空間は $\C^2$ である。標準基底を $\ket0,\ket1$ と書く。$n$ 個なら空間は $(\C^2)^{\otimes n}$、基底は二進列 $x$ で添字づけた $\ket x$ であり、次元は $2^n$ である。$\ket{01}$ は $\ket0\otimes\ket1$ の略である。
+\paragraph{対象を二つ用意する}
+$\ket+= (\ket0+\ket1)/\sqrt2$、$\zeta=\exp(\mathrm i\pi/4)$ とする。$T=\diag(1,\zeta)$ を作用させると $\ket T=(\ket0+\zeta\ket1)/\sqrt2$。もう一つは三ビットの基底に
+\[\CCZ\ket{abc}=(-1)^{abc}\ket{abc}\]
+と作用するゲートである。$\CCZ\ket{+++}$ は八個の振幅が $1/\sqrt8$ で、ただし $\ket{111}$ の成分だけは $-1/\sqrt8$ になる。複製を並べた二つの系列を
+\[t_m=\ket T^{\otimes m},\qquad c_m=(\CCZ\ket{+++})^{\otimes m}\]
+と書く。どちらも長さ一のベクトルである。同じ $m$ でも量子ビットの総数は $m$ と $3m$ で異なる。
+\begin{panel}
+\begin{tikzpicture}[x=1.08cm,y=1cm]
+\draw[ax](-.38,0)--(8.19,0);
+\foreach \i/\w in {0/000,1/001,2/010,3/011,4/100,5/101,6/110,7/111}{
+\ifnum\i=7
+\draw[coral,line width=3.8pt](\i,0)--(\i,-1.04);
+\else
+\draw[tealbook,line width=3.8pt](\i,0)--(\i,1.04);
+\fi
+\node[below]at(\i,-1.14){\scriptsize $\w$};}
+\node[anchor=east,tealbook]at(-.43,1.04){$1/\sqrt8$};
+\node[anchor=east,coral]at(-.43,-1.04){$-1/\sqrt8$};
+\end{tikzpicture}
+\captionof{figure}{$c_1$ の振幅。各基底ベクトルが出る確率は同じなのに、最後の振幅だけ符号が違う。この符号の規則が積の検査を可能にする。}
+\end{panel}
+\section{何を一項として数えるか}\label{rank}
+パウリ行列 $X,Z$ は $X\ket a=\ket{a+1},\ Z\ket a=(-1)^a\ket a$ である。ビットの加法は $\Fd$ 上で行う。各量子ビットでこれらを作用させ、位相 $\mathrm i$ の冪も含めて生成する群がパウリ群である。共役でこの群を保つユニタリ変換をクリフォード変換という。例えばアダマール行列
+\[H=\frac1{\sqrt2}\vct{1&1\\1&-1}\]
+は $X,Z$ を交換する。位相ゲート $\diag(1,\mathrm i)$ や制御否定 $\ket{a,b}\mapsto\ket{a,b+a}$ もクリフォード変換である。
+\begin{definition}[スタビライザーランク]
+$\ket0^{\otimes n}$ のクリフォード変換による像をスタビライザー状態という。ベクトル $v$ をそのような状態 $s_i$ の線形結合で書く最小項数を $\chi(v)$ とする。単位ベクトル $\psi$ に対し
+\[\cn(\psi)=\min\left\{R:\norm{\psi-\sum_{i=1}^R\alpha_i s_i}_2\le\delta,\quad \alpha_i\in\C\right\}.\]
+近似に使う和が単位ベクトルである必要はない。$\delta=0$ なら $\chi_0(\psi)=\chi(\psi)$。
+\end{definition}
+$\ket+$ は $H\ket0$ なので一項である。$\ket T$ も二つの基底ベクトルを使えば二項。$T$ と名のつくゲートが何回現れたかと、いま定義した項数は別の量である。
+\section{一本の直線にどれだけ近いか}\label{fidelity}
+$v\ne0$ を固定する。$v$ の方向に最も近い近似を探すときは、係数を変えられる。直交射影の公式から
+\[
+ \begin{aligned}
+ \min_{\alpha\in\C}\norm{\psi-\alpha v}_2^2
+ &=1-\frac{|\ip{\psi}{v}|^2}{\norm v_2^2}\\
+ &=1-F(\psi,v)
+ \end{aligned}
+\]
+である。$F$ は二乗した重なりである。従って $\norm{\psi-v}_2\le\delta<1$ なら必ず $F\ge1-\delta^2$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.4,0)--(8.5,0)node[right]{$\C v$};
+\draw[go](0,0)--(5.6,2.25)node[above]{$\psi$};
+\draw[coral,very thick](0,0)--(5.6,0);
+\draw[dashed,slate](5.6,0)--node[right]{$\sqrt{1-F}$}(5.6,2.25);
+\draw[slate](5.3,0)--(5.3,.3)--(5.6,.3);
+\node[below,coral]at(2.8,0){$\sqrt F$};
+\end{tikzpicture}
+\captionof{figure}{射影した成分と残差の直交を二次元に描いた。$v$ の長さを一にそろえる制約がないから、足の位置をそのまま使える。}
+\end{panel}
+\begin{theorem}[原典定理1]
+$(\psi_m,c)$ が $(t_m,0.003403)$ または $(c_m,0.013612)$ であるとする。原典の主張は、各非零 $v$ と各 $m\ge1$ に対して
+\[\chi(v)\ge 2^{cm}F(\psi_m,v),\qquad \cn(\psi_m)\ge(1-\delta^2)2^{cm}\]
+であり、さらに各 $0\le\delta<1$ を固定すると十分大きい $m$ で $\cn(\psi_m)\ge 2^{cm}$ となる、というものである。
+\end{theorem}
+最後の結論では係数 $1-\delta^2$ が消えている。前の式でこの係数を一に置き換える操作はできない。第6章で指数にわずかな余裕を残し、第7章で固定した損失を吸収する。
+\exercises
+\begin{exercise}
+$\ket T$ を $\ket+$ の方向に近似したときの最小誤差を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$F=\abs{1+\zeta}^2/4=(2+\sqrt2)/4=\cos^2(\pi/8)$。従って最小誤差は $\sin(\pi/8)$。この誤差を許せば一項で足りる。
+\end{proof}
+\begin{exercise}
+$v$ と $3\mathrm i v$ で $\chi$ と $F$ はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+どちらも変わらない。分解の係数を全て定数倍でき、重なりの分子と分母は同じ絶対値の二乗倍を受ける。
+\end{proof}
+\begin{exercise}
+$c_m$ の近似で $\delta=1/2$ とする。全ての $m$ に対する下界が一を超える条件を書け。
+\end{exercise}
+\begin{proof}[解答]
+$(3/4)2^{0.013612m}>1$、すなわち $m>\log_2(4/3)/0.013612$。整数なら $m\ge31$ で少なくとも二項が必要だとこの評価から読める。
+\end{proof}
+\chapter{単位行列を平面に置く}\label{c1}
+\Cl{原典 pp.3–4、第2節、式(1)、系2、補題3、4。長方形の横幅を変えて、同じテンソルに異なる上界を作る。}
+\section{つなぎ方から長さを測る}\label{cost}
+二つの $k$ ビット列 $i,j$ を入力し、同じ順に出す行列を $I$ とする。入出力の四つの添字を独立に見て
+\[I=\sum_{i,j}\ket{i}_A\ket{j}_B\bra{i}_{A'}\bra{j}_{B'}\]
+と表す。係数だけを見れば、各端点に一つずつ空間を置いた四階テンソルである。二つの点で同じ添字を共有する和を線で表す。例えば $i$ の和が作る線は $A'$ と $A$ を結ぶ。
+\begin{definition}[長方形の配置]
+$0<x<1$ に対し $y_x=\sqrt{1-x^2}$ とし、
+\[A=(x,y_x),\quad B=(-x,y_x),\quad A'=-A,\quad B'=-B\]
+を頂点とする集合を $\Nx$ と書く。有限配置 $\Lambda$ の凸包の周長の半分を $W(\Lambda)$ とする。線分ではその長さである。長方形と中心 $O$ を使う三角形で
+\[\Wx=W(\Nx)=2(x+y_x),\qquad W(\{A,B,O\})=1+x.\]
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\lab in {0/4,5.2/{16/5}}{
+\begin{scope}[shift={(\dx,0)}]
+\draw[rulegray](-1.26,-1.68)rectangle(1.26,1.68);
+\foreach \i/\j/\s/\l in {-1/1/B/above,1/1/A/above,-1/-1/{A'}/below,1/-1/{B'}/below}{
+\fill[ink](\i*1.26,\j*1.68)circle(.045)node[\l]{$\s$};}
+\node at(0,-2.64){費用 $\lab$};
+\end{scope}}
+\draw[go](-1.26,-1.68)--(1.26,1.68);
+\draw[go](1.26,-1.68)--(-1.26,1.68);
+\draw[go,coral](3.94,-1.68)--(3.94,1.68);
+\draw[go,coral](6.46,-1.68)--(6.46,1.68);
+\end{tikzpicture}
+\captionof{figure}{$x=3/5$ での一対。左の交点では線をつながない。右は $A'$ の入力が $B$ に着く。四つの端点の名は固定したままである。}
+\end{panel}
+各線の費用が「両端の距離 $\times$ 共有ビット数」であれば、左では $2+2=4$、右では $2y_x+2y_x=4y_x$。一対を交換するごとに $4(1-y_x)$ を節約できる。一方、行列の階数はどちらも四である。
+\section{費用を加える二つの規則}\label{system}
+\paragraph{何を仮定するか}
+各配置で非負の値 $F_\Lambda$ をテンソルに割り当てる。非零の単純テンソルで一、零で零、各点での線形写像で増えず、テンソル積で積に、全ての点で別々のブロックを取る直和で和になるものとする。各点で積の因子はまとめる。費用を
+\[H(Z)=W(\Lambda)\log F_\Lambda(Z),\qquad H(0)=-\infty\]
+とする。序章の重なり $F(\psi,v)$ とこの $F_\Lambda$ は別の関数である。次の二条件を含め、平面の全ての配置で同時に使える系を考える。
+\begin{center}\small\begin{tabular}{ll}\toprule 条件&費用への効果\\\midrule 空いた点に一次元の因子を足す&変わらない\\全点で同じ $d$ 通りの添字を共有する&$W(\Lambda)\log d$\\\bottomrule\end{tabular}\end{center}
+二点で $d=2^q$ と置けば、先ほどの線の規則が従う。非零定数倍は一点での可逆な線形変換なので費用を変えない。積の費用は加えればよいが、和ではまず直和にしてから各点でブロックを足し合わせる。従って
+\[2^{H(\sum_i Z_i)/W(\Lambda)}\le\sum_i 2^{H(Z_i)/W(\Lambda)}.\]
+$N$ 項が全て費用 $h$ 以下なら和は $h+W(\Lambda)\log N$ 以下となる。原典の式(1)である。$\Lambda$ は和を作る時点の集合なので、三角形なら長方形の係数を用いる必要はない。
+\section{わずかな誤差で対角線はどれだけ短くなるか}\label{stability}
+拡大縮小した配置 $\eta\Nx$ での費用を $H_{x,\eta}$、$\eta=1$ のとき $H_x$ と略す。$w=4k$ とおけば $H_x(I)=w$。フロベニウスノルムは各成分の絶対値の二乗の和の平方根で、対角成分が $2^{2k}$ 個なので $\fro I=2^k$。
+\begin{theorem}[平面における安定性、原典系2]
+同じ型の複素テンソル $X$ に対して
+\[\alpha=\log(1+3\fro{I-X}/\fro I)<1\]
+ならば、$h_2(a)=-a\log a-(1-a)\log(1-a)$ とし、端では連続に延長して
+\[(1-\alpha)\left(w-\sup_H H_x(X)\right)\le \Wx h_2(\alpha).\]
+上限は先に述べた平面上の系全体を走る。
+\end{theorem}
+この部分が算術テンソル幾何から来る。原典では剰余に関する近似定理に、目標 $I$、近似 $X$、ノルムで測る残差 $I-X$、整除性で測る残差零を代入する。中心 $O$ と四頂点との距離がいずれも一なので、残差の係数 $K_L$ は $0\le K_L\le 4k-w=0$。ここで引用した上界にはエントロピーだけが残る。
+\paragraph{使う向き}
+固定した $x$ で相対誤差が $o(1)$ なら $\alpha\to0$ であり、上限は $4k-o(1)$ 以上。今後、費用の上界はどの系にも一様に示す。ある一つの系で小さな値が出ても上限の下界とは矛盾しない点に注意する。
+\section{長方形を移すときの損と三角形の利点}\label{move}
+$L_x(b)=1-xb-y_xy_b$ と置く。単位ベクトル $(x,y_x)$ と $(b,y_b)$ の距離の二乗の半分だから非負で、$x=b$ のときだけ零である。
+\begin{lemma}[原典補題3を四つの同じ幅の端点に使う]
+ある固定した $\gamma>0$ について、どの系でも、全ての $0<\eta<1$ について
+\[H_{b,\eta}(Z)\le\eta\{w-wL_x(b)-\gamma k\}\]
+が十分大きい $k$ で成り立てば、固定した $\gamma'>0$ を取って $H_x(Z)\le w-\gamma' k$ とできる。
+\end{lemma}
+\begin{proof}
+小さい長方形の各頂点から対応する目標の頂点まで、$k$ ビットずつ線を足す。元の端で二つの添字を等しいものだけ残して和を取ると、新しい端に同じテンソルが移る。この縮約は局所的なので、追加費用は高々
+\[w\sqrt{1-2\eta(1-L_x(b))+\eta^2}\le w\{1-\eta(1-L_x(b))+\eta^2/2\}.\]
+最後は $\sqrt{1+t}\le1+t/2$ である。仮定と足すと $w-\eta\gamma k+2k\eta^2$。例えば $\eta=\min(1/2,\gamma/4)$ と取ればよい。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate](-1.75,-2)rectangle(1.75,2);
+\draw[tealbook,thick](-1,-.63)rectangle(1,.63);
+\foreach \i in {-1,1}{\foreach \j in {-1,1}{
+\draw[go,coral](\i,\j*.63)--(\i*1.75,\j*2);
+}}
+\node[right]at(1.84,1.94){$\Nx$};
+\node[tealbook]at(0,0){$\eta\Lambda_b$};
+\begin{scope}[shift={(7,0)}]
+\draw[fill=mist,draw=tealbook,thick](-1.75,2)node[above]{$B$}--(0,0)node[right]{$O$}--(1.75,2)node[above]{$A$}--cycle;
+\draw[fill=sand,draw=coral,thick](-1.75,-2)node[below]{$A'$}--(0,0)--(1.75,-2)node[below]{$B'$}--cycle;
+\node at(0,1.26){$W$};
+\node at(0,-1.26){$\ol W$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左は四本の線による移動。右は二つの行列を三角形に置き、中心に置いた列の添字を縮約する操作。右図の $W$ は行列を表す。}
+\end{panel}
+\paragraph{安価な添字を中央に置く}
+三者のスタビライザー状態は、各点でのクリフォード変換で、一点だけの状態、二点が一ビットを共有する EPR 対、三点が一ビットを共有する GHZ 状態の積にできる。これは原典が用いる Bravyi、Fattal、Gottesman の標準形である。$\eta\Lambda_b$ の上半分で外側の一ビットに $\eta b$、中心の一ビットに $\eta(1-b)$ を割り当ててみよう。
+\begin{center}\small\begin{tabular}{lcc}\toprule 状態&割当ての合計&費用\\\midrule 外側同士の EPR 対&$2\eta b$&$2\eta b$\\中心と外側の EPR 対&$\eta$&$\eta$\\三点の GHZ 状態&$\eta(1+b)$&$\eta(1+b)$\\\bottomrule\end{tabular}\end{center}
+一点だけの費用は零である。従ってビット数を $n_A,n_B,\ell$ とすれば、総費用は高々 $\eta\{b(n_A+n_B)+(1-b)\ell\}$ である。反対側も同じ。この上界のうち $\ell$ を小さくするのが第2章以降の課題である。
+\exercises
+\begin{exercise}
+$x=3/5$ で四対のうち三対を交換した費用を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+交換しない一対が四で、他は一対当たり $16/5$。従って合計 $4+48/5=68/5$。全てそのままのときの費用 $16$ から $12/5$ を節約した。
+\end{proof}
+\begin{exercise}
+$\alpha<1$ は相対誤差にどのような制限を課すか。
+\end{exercise}
+\begin{proof}[解答]
+$1+3\fro{I-X}/\fro I<2$ なので $1/3$ 未満。元の状態の許容誤差 $1/2$ をそのままここに入れることはできない。
+\end{proof}
+\begin{exercise}
+$Z_1,Z_2$ がいずれも全ての系で $H_x(Z_i)\le 4k-\gamma k$ を満たす。差の費用を評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+符号は費用を変えないので $H_x(Z_1-Z_2)\le4k-\gamma k+\Wx$。$\Wx$ は $k$ によらず、例えば $k\ge2\Wx/\gamma$ で欠損は $\gamma k/2$ 以上。
+\end{proof}
+\begin{exercise}
+三角形で $(n_A,n_B,\ell)=(k,k,2k-j)$ としたときの上界と、列を一ビット減らす効果を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$\eta\{2k-(1-b)j\}$。一ビット減らすと上界は $\eta(1-b)$ 減る。$b$ が小さいほど同じ削減量で大きく費用を下げる。
+\end{proof}
+\chapter{一部を交換して射影を作る}\label{c2}
+\Cl{原典 pp.2、5、第1.2節、第3.1節、補題5。全てのベルベクトルを一度に使う必要がない理由を、符号の直交性から導く。}
+\section{一対の交換と符号}\label{partial}
+二量子ビットの交換を $S$ と書く。$\ket{ij}$ を $\ket{ji}$ に移すので、$\ket{00},\ket{11}$ は動かず、$\ket{01},\ket{10}$ は互いに移る。そこで長さをそろえた和と差を取ると、次の固有基底ができる。
+\begin{center}\small\begin{tabular}{ccc}\toprule $(x,y)$&ベルベクトル $B_{x,y}$&$S$ の固有値\\\midrule $(0,0)$&$(\ket{00}+\ket{11})/\sqrt2$&$+1$\\$(0,1)$&$(\ket{00}-\ket{11})/\sqrt2$&$+1$\\$(1,0)$&$(\ket{01}+\ket{10})/\sqrt2$&$+1$\\$(1,1)$&$(\ket{01}-\ket{10})/\sqrt2$&$-1$\\\bottomrule\end{tabular}\end{center}
+負号を受ける最後の一本はシングレットと呼ばれる。この直線への直交射影を $P_-$ とすると、各列に作用させて
+\[P_-=(I-S)/2,\qquad I=2P_-+S\]
+が分かる。階数四の行列を階数一の射影と、配線の短い交換との組にした。
+\paragraph{一対ごとの展開が抱える問題}
+$k$ 対で $(I-S)^{\otimes k}$ を展開すると、ただ一対しか交換しない項も含まれる。その費用は $4k-4(1-y_x)$。第1章で矛盾を得るには $k$ に比例する節約が欲しい。そこで、許す交換を絞り、射影の次元が増えることは受け入れる。
+\section{複数の交換を同時に対角化する}\label{sign}
+$d=(d_i)\in\Fd^k$ に対し、$d_i=1$ の位置で二つのレジスターのビットを入れ替える行列を $S_d$ とする。二度交換すると元に戻り、違う位置の操作は可換なので $S_d S_{d'}=S_{d+d'}$。特に $S_0=I$ である。
+\begin{definition}[ラベルと積]
+$a=(x,y)\in\Fd^{2k}$ に対し
+\[B_a=2^{-k/2}\sum_{q\in\Fd^k}(-1)^{q\cdot y}\ket{q,q+x},\qquad p(a)=x*y\]
+とする。$*$ は成分ごとの積、内積の値は $\Fd$ に取る。ここで $x$ はビット列であり、配置の添字の実数とは文脈で区別する。
+\end{definition}
+$x$ が違えば台が重ならない。同じ $x$ で $y$ を変えると、内積は $2^{-k}\sum_q (-1)^{q\cdot(y+y')}$ である。$y\ne y'$ なら異なる一か所を反転して項を対にすれば零。以上で $4^k$ 本が正規直交基底をなす。一対ずつ表を当てはめると
+\[S_dB_a=(-1)^{d\cdot p(a)}B_a.\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.7cm]
+\foreach \j/\nm in {0/x,1/y,2/{p(a)},3/d,4/{d*p(a)}}{\node[anchor=east]at(0,-\j){$\nm$};}
+\foreach \i/\u/\v/\d in {1/1/1/0,2/0/1/1,3/1/0/1,4/1/1/1,5/1/1/0}{
+\pgfmathtruncatemacro{\sng}{\u*\v}
+\pgfmathtruncatemacro{\neg}{\sng*\d}
+\ifnum\sng=1 \fill[mist](1.12*\i-.44,.4)rectangle(1.12*\i+.44,-2.42);\fi
+\ifnum\neg=1 \fill[sand](1.12*\i-.44,-2.63)rectangle(1.12*\i+.44,-4.4);\fi
+\foreach \j/\a in {0/\u,1/\v,2/\sng,3/\d,4/\neg}{\node at(1.12*\i,-\j){$\a$};}}
+\draw[slate](.5,-1.5)--(6.2,-1.5);
+\draw[slate](.5,-3.5)--(6.2,-3.5);
+\draw[go](6.37,-4)--(7.7,-4)node[right]{$-1$};
+\end{tikzpicture}
+\captionof{figure}{シングレットは第一、第四、第五の位置にある。交換する第二、第三、第四の位置との共通部分は一個なので符号は負である。}
+\end{panel}
+\section{同時固有空間を選ぶ}\label{sector}
+$r$ 次元の部分空間 $D\le\Fd^k$ を一つ固定し、その基底を行に持つ $r\times k$ 行列を $G$ とする。許すのは $d\in D$ の交換だけである。各ラベルに対し、基底の交換の固有値をビットにして並べると $Gp(a)$ となる。これをシンドロームといい、
+\[\Sc_s=\{a:Gp(a)=s\},\qquad s\in\Fd^r\]
+と書く。$x$ を全て一として $Gy=s$ を解けばどの $s$ にも元がある。全ラベル数を $2^r$ で割った平均は $M=2^{2k-r}$ だから、最小の集合 $\Sc=\Sc_s$ を選べば $1\le\abs\Sc\le M$ である。
+\begin{prop}[射影恒等式、原典補題5]
+$\sigma(G^{\mathsf T}v)=(-1)^{v\cdot s}$ とする。$4^k$ 行 $4^k$ 列の行列 $U$ の列を、$a\in\Sc$ では $B_a$、それ以外では零とする。このとき $\on U=1$ であり
+\[I=2^r UU^{\mathsf T}-R_0,\qquad R_0=\sum_{0\ne d\in D}\sigma(d)S_d.\]
+\end{prop}
+\begin{proof}
+$\on U$ は単位ベクトルを移した先の長さの上限。正規直交する列を一部残したので一となり、$UU^{\mathsf T}$ は残った列の張る部分空間への直交射影である。$U$ は実行列であることを使った。
+各 $B_a$ に $2^{-r}\sum_{d\in D}\sigma(d)S_d$ を作用させると、掛かる係数は
+\[2^{-r}\sum_{v\in\Fd^r}(-1)^{v\cdot(s+Gp(a))}=\ind_{a\in\Sc}.\]
+この和は同じ射影を与える。$d=0$ の項を取り出せばよい。
+\end{proof}
+\section{二対で全ての列を数える}\label{two}
+$k=2$、$G=(1\ \ 1)$ とする。二対とも交換するか両方とも残すかの二通り。シンドロームはシングレット数の偶奇である。一対に正の固有値は三本、負の固有値は一本なので、偶数が $3^2+1=10$ 本、奇数が $2\cdot3=6$ 本になる。
+\begin{panel}
+\begin{tikzpicture}[x=1.2cm,y=.8cm]
+\foreach \i/\z in {0/00,1/01,2/10,3/11}{
+\node at(\i,1){$\z$};\node at(-1,-\i){$\z$};
+\foreach \j in {0,...,3}{
+\pgfmathtruncatemacro{\odd}{(\i==3)+(\j==3)}
+\ifnum\odd=1 \node[alt,minimum width=10mm,inner sep=2pt]at(\i,-\j){$-$};
+\else\node[blk,minimum width=10mm,inner sep=2pt]at(\i,-\j){$+$};\fi}}
+\node[alt]at(5.4,-.32){選ぶ六本};
+\node[blk]at(5.4,-2.38){残り十本};
+\end{tikzpicture}
+\captionof{figure}{各行が第一対のラベル、各列が第二対のラベル。右下では負号が二度現れ、正に戻る。色の付いた各マスが行列の一列に対応する。}
+\end{panel}
+小さい方を選ぶと $s=1$、$\sigma(11)=-1$ だから $I=2UU^{\mathsf T}+S_{11}$ となる。$U$ は十六列のままだが、非零の六本を指定するには三ビットあればよい。次章では少ない添字から元の列に戻す任意の線形写像を許しても成立する下界を考える。
+\clearpage
+\exercises
+\begin{exercise}
+$k=1$ で $B_{1,1}$ に $P_-$ と $I-P_-$ を作用させよ。
+\end{exercise}
+\begin{proof}[解答]
+$SB_{1,1}=-B_{1,1}$ なので $(I-S)B_{1,1}/2=B_{1,1}$、後者は零である。正の三本には逆に作用する。
+\end{proof}
+\begin{exercise}
+$G$ の各行が独立であることが $\sigma$ の定義にどう使われるか。
+\end{exercise}
+\begin{proof}[解答]
+$G^{\mathsf T}$ は単射だから、同じ符号語 $d$ に二つの異なる $v$ が対応することはない。加法を符号の積に移す写像が一意に定まる。
+\end{proof}
+\begin{exercise}
+$G=(1\ \ 0)$ のとき、小さい集合の大きさと、非自明な交換が節約する費用を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+第一対だけがシングレットに固定され、第二対は自由なので四本。交換は一対だけで $4(1-y_x)$ を節約する。例の六本の場合の節約の半分である。
+\end{proof}
+\begin{exercise}
+$S_d$ の跡が $2^{2k-\wtb(d)}$ となることを示せ。ここで $\wtb$ は一の個数とする。
+\end{exercise}
+\begin{proof}[解答]
+置換行列の跡は固定する基底の個数。交換位置の二つの値は等しい必要があり、他は全て自由である。従って自由なビットが $2k-\wtb(d)$ 個残る。
+\end{proof}
+\chapter{交換の和と列の長さ}\label{c3}
+\Cl{原典 pp.5–6、第3節、式(3)、(4)、補題6。以後 $x,u,b$ は長方形の位置を与える実数とし、$k$ とともに動かさない。}
+\section{一つの交換から全ての交換へ}\label{code}
+$D$ の次元が大きいほど平均の列数は少なくなるが、交換が指数的に増える。しかも単に交換位置の最小個数を数えるだけでは、全ての項に一番高い費用を付けてしまう。原典が見るのは次の重み付きの和である。
+\[\lambda=\frac{4(1-y_u)}{W_u},\quad T(D)=\sum_{0\ne d\in D}2^{-\lambda\wtb(d)}.\]
+配置を $\eta\Lambda_u$ とすれば、交換一か所の節約は $4\eta(1-y_u)$。第1章の和の規則で幅 $\eta W_u$ で割ると、ちょうど $\lambda$ が現れる。
+\begin{definition}[配置と符号の条件]
+$\lambda<1$ を満たす $u$ と $x$ を取り、
+\[0<\rho<\cxu=1-\log(1+2^{-\lambda})-\frac{4L_x(u)}{W_u},\qquad r=\floor{\rho k}\]
+と置く。$u$ での節約から $x$ に移すときの損を差し引いた値が、許される符号の率を決める。
+\end{definition}
+\begin{lemma}[よい符号の存在]
+この条件の下で、次を満たす $r$ 次元の $D$ がある。
+\[T(D)\le 2^r\left(\frac{1+2^{-\lambda}}{2}\right)^k\le 2^{-4kL_x(u)/W_u-(\cxu-\rho)k}.\]
+\end{lemma}
+\begin{proof}
+$k\times r$ 行列 $A$ の成分を独立に公平なビットにする。固定した非零 $v\in\Fd^r$ について、$Av$ の成分は互いに独立で一様。従って
+\[\E\left[\sum_{v\ne0}2^{-\lambda\wtb(Av)}\right]=(2^r-1)\left(\frac{1+2^{-\lambda}}2\right)^k.\]
+平均以下となる $A$ を一つ取る。右辺は仮定から一未満であり、核に非零の $v$ があればその一項で一に達してしまう。よって単射で、$D=\im A$ とすれば重複なく数えられる。二つ目の不等式は $r\le\rho k$ と $\cxu$ の式を整理したものである。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1.12cm,y=1cm]
+\draw[ax](-.12,0)--(8.6,0)node[right]{$j$};
+\draw[ax](0,-.1)--(0,3.08);
+\foreach \i/\ct in {0/1,1/8,2/28,3/56,4/70,5/56,6/28,7/8,8/1}{
+\fill[tealbook!23](\i-.14,0)rectangle(\i+.14,2.8*\ct/70);
+\fill[coral](\i-.14,0)rectangle(\i+.14,{2.8*\ct/70*pow(2,-.5*\i)});
+\node[below]at(\i,0){\scriptsize $\i$};}
+\node[anchor=west,tealbook]at(5.64,2.89){$\binom{8}{j}$};
+\node[anchor=west,coral]at(5.64,1.94){$\binom{8}{j}2^{-j/2}$};
+\end{tikzpicture}
+\captionof{figure}{$k=8$、$\lambda=1/2$ のときの一様な像の数え方。下の濃い部分を足し、$2^8$ で割ると一入力当たりの期待値になる。符号を選ぶ前なので零も入る。}
+\end{panel}
+\section{別の同時固有空間も抑える}\label{correction}
+小さい空間を選んだ後も、誤りのために別の空間が混ざる。第2章末の跡の計算を使うと、任意の $s'$ で
+\[
+\begin{aligned}
+ \abs{\Sc_{s'}}&=2^{-r}\sum_{d\in D}\sigma_{s'}(d)\tr S_d\\
+ &\le M\left(1+\sum_{0\ne d\in D}2^{-\wtb(d)}\right)\le 2M .
+\end{aligned}
+\]
+ここで $\sigma_{s'}$ は $s$ を $s'$ に替えた指標である。$\lambda<1$ なので括弧内は $1+T(D)$ 以下。平均から $\abs\Sc\le M$ を出すだけでは、別の空間に対するこの一様な上界は得られない。
+\paragraph{交換の和の費用}
+$R_0$ の各符号の絶対値は一。どの系でも和の規則から
+\[2^{(H_{u,\eta}(R_0)-4k\eta)/(\eta W_u)}\le T(D).\]
+したがって
+\[H_{u,\eta}(R_0)\le\eta\{4k-4kL_x(u)-W_u(\cxu-\rho)k\}.\]
+第1章の移動の補題で $H_x(R_0)\le4k-\gamma_0 k$ となる $\gamma_0>0$ が取れる。交換の符号による相殺には一度も頼っていない。全ての符号の選び方に同じ上界が有効である。
+\section{射影の近似が要求する精度}\label{lemma6}
+$U$ が正確に得られるなら $2^r UU^{\mathsf T}$ には大きな費用が必要である。$U$ を行列 $W$ で置き換えるときに許せる誤差を逆算する。
+\begin{lemma}[原典補題6]
+$W$ は $(k,k,\ell)$ ビットの三者スタビライザー状態から、最後のレジスターだけに任意の線形写像を施した項の $N$ 項の和とする。係数は写像に含める。$k\to\infty$ のとき
+\[\on W\le1,\qquad 2^{2r-2k}\fro{W-U}^2=o(1)\]
+であれば、各 $0<b<1$ に対して
+\[(1+b)\log N\ge (1-b)(2k-\ell)-2kL_x(b)-o(k).\]
+\end{lemma}
+\begin{proof}[まず近似誤差を移す]
+$\dagger$ は共役転置である。$P=2^r WW^\dagger$ と置く。この行列が射影であるとは仮定しない。
+\[WW^\dagger-UU^\dagger=(W-U)W^\dagger+U(W-U)^\dagger.\]
+フロベニウスノルムは片側からの積で作用素ノルム倍までしか増えない。$W,U$ はともに縮小写像だから
+\[\frac{\fro{P-R_0-I}}{2^k}\le 2^{r-k+1}\fro{W-U}=o(1).\]
+従って第1章の安定性により $\sup_H H_x(P-R_0)\ge4k-o(1)$。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=33mm](a)at(0,0){スタビライザー\\$N$ 項の和};
+\node[blk,text width=33mm](b)at(0,-1.87){共役を取った\\$N$ 項の和};
+\node[alt,text width=26mm](c)at(4,-.93){中心で\\列を縮約};
+\node[blk,text width=30mm](d)at(7.93,-.93){定数倍して\\$P=2^r WW^\dagger$};
+\draw[go](a.east)--(c.north west);
+\draw[go](b.east)--(c.south west);
+\draw[go](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{線形写像で列数が増えても操作は中心で行える。三角形上で和を作ってから積を取る順番で、和に払う幅を小さく保つ。}
+\end{panel}
+\begin{proof}[続いて費用を移す]
+一つの三角形で $N$ 項を足す。各項の費用は高々 $\eta\{2k-(1-b)(2k-\ell)\}$。列の変換は中心だけででき、和で $\eta(1+b)\log N$ が増える。共役でもスタビライザー状態は保たれるので、もう一つの三角形に同じ推定を使える。中心での縮約と定数倍の後は
+\[H_{b,\eta}(P)\le\eta\{4k-2(1-b)(2k-\ell)+2(1+b)\log N\}.\]
+結論が偽なら、ある $\eps>0$ と無限部分列で、$(1+b)\log N$ は $(1-b)(2k-\ell)-2kL_x(b)$ より $\eps k$ 以上小さい。代入して配置を移すと、$P$ の費用まで $4k$ より $k$ の定数倍だけ小さくなる。差 $P-R_0$ で増える分は高々 $\Wx$ なので、先ほどの安定性と矛盾する。
+\end{proof}
+\paragraph{残った課題}
+$2k-\ell$ を $k$ に比例して大きくすることと、$2^{2r-2k}\fro{W-U}^2$ を零へ送ることを両立させたい。もし全列で単に同じ小さな定数の誤差を許すと、非零列が $M$ 本に達する場合には規格化後に $2^r$ 倍の損が出る。このため各列の近似の仕方が重要になる。
+\exercises
+\begin{exercise}
+$D$ が全空間なら $T(D)$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+重みで分類し、二項定理から $(1+2^{-\lambda})^k-1$。固定した $\lambda>0$ では指数的に増えるので、第1章の節約をこの方法で得られない。
+\end{proof}
+\begin{exercise}
+符号の選択で異なる $v$ に対する $Av$ の独立性は必要か。
+\end{exercise}
+\begin{proof}[解答]
+不要である。各 $v\ne0$ の像の分布と、期待値の加法性だけを使った。例えば三入力 $v,v',v+v'$ の像には必ず線形関係がある。
+\end{proof}
+\begin{exercise}
+$T(D)\le 2^{-\nu k}$、$\nu>0$ なら、各非零語の重みを下から評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+一項でも総和以下だから $2^{-\lambda\wtb(d)}\le2^{-\nu k}$。よって $\wtb(d)\ge\nu k/\lambda$。逆にこの最小重みだけから同じ和の上界は直ちには出ない。
+\end{proof}
+\begin{exercise}
+$b=x$、$\ell=2k-\floor{k/5}$ のとき補題6の与える漸近的な下界を書け。
+\end{exercise}
+\begin{proof}[解答]
+$L_x(x)=0$ なので $\liminf(\log N)/k\ge(1-x)/(5(1+x))$。移動の損がない選択でも正の指数が出る。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{二つの積が一致するか}\label{c4}
+\Cl{原典 pp.6–7、第4.1、4.2節、式(5)、(6)。章内で $x,y$ は長さ $k$ のビット列とする。符号 $D$ とシンドローム $s$ は第3章までに選んだものを使う。}
+\section{誤差を直交基底に分ける}\label{twirl}
+ここから初めて近似状態を使う。
+\[f=\sum_{i=1}^R\beta_i s_i,\qquad \norm{f-c_{2k}}_2\le 1/2\]
+とする。$s_i$ はスタビライザー状態である。目標 $c_{2k}$ は合計 $6k$ ビットのどの基底でも振幅の絶対値が同じである。従って $Z^e$ を、$e$ の一の位置だけにパウリ $Z$ を作用させる演算とすると
+\[\ip{Z^e c_{2k}}{Z^{e'} c_{2k}}=2^{-6k}\sum_q(-1)^{q\cdot(e+e')}=\ind_{e=e'}.\]
+これは全空間の正規直交基底である。誤差に対して
+\[f-c_{2k}=\sum_{e\in\Fd^{6k}}\alpha_e Z^e c_{2k},\qquad \sum_e\abs{\alpha_e}^2\le1/4\]
+と展開する。$\alpha_0$ も含み得る。$e$ を一つずつ誤りのパターンとして追うのは計算上の分解であり、回路で $e$ を読み取る操作はしない。
+\paragraph{交差項を消す}
+$C=\CCZ^{\otimes 2k}$ とし、一様に選んだビット列 $\xi$ に対して $CX^\xi C$ を作用させる。$C$ は対角で $C^2=I$、$X^\xi$ は全ての $\ket+$ を固定するので、
+\[CX^\xi C Z^e c_{2k}=(-1)^{\xi\cdot e}Z^e c_{2k}.\]
+$e=0$ の成分はそのままで、異なる二つのパターンに掛かった符号の積の期待値は零。例えば $\alpha_1 w_1+\alpha_2w_2$ の両項が別々のパターンから来るなら、$w_1,w_2$ が平行でも平均二乗ノルムでは交差項が消える。
+\paragraph{操作の種類}
+$\CCZ$ 自体はクリフォード変換でない。一方、一番目のビットだけを反転する場合、反転前後の符号の積は $(-1)^{xyz+(x+1)yz}=(-1)^{yz}$。従って共役した $X$ は $X$ と残る二ビットへの制御 $Z$ の積となる。制御 $Z$ は制御否定の標的の前後に $H$ を入れれば得られる。他の位置も同様で、複数の $X$ の共役もそれらの積だから全体はクリフォード変換である。
+\section{位相から積の列を読む}\label{product}
+$2k$ 個の三つ組を一様に並べ替え、先頭と末尾の $k$ 個ずつに分ける。並べ替えは $\xi$ と独立とする。各半分でパターンの第一、第二、第三のビットを集め、$(u_i,v_i,z_i)$、$i=1,2$ と書く。
+\begin{example}[一つの三つ組]
+最初の二値を $x,y$ に固定すると、第三ビットは $\ket0+(-1)^{xy+z}\ket1$ に比例する。$H$ はこれを $\ket{xy+z}$ の定数倍に移す。例えば $x=y=1$ で $z=1$ のとき、積が一でも現れるビットは零である。
+\end{example}
+全ての第三ビットに $H$ を掛け、前節で得た全体の符号を省くと、各半分の状態は
+\[2^{-k}\sum_{a=(x,y)}(-1)^{u_i\cdot x+v_i\cdot y}\ket{x,y,p(a)+z_i}.\]
+二つの半分の全ビットについて第一の値を第二に加え、第二が全て零になる成分だけを残す。このように特定の測定結果を選んで対応する線形成分を取り出す操作を事後選択という。途中で長さ一に戻さずに追う。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dy/\r in {.94/1,-.94/2}{
+\node[blk,minimum width=29mm](a\r)at(0,\dy){$x_\r,\ y_\r$};
+\node[blk,minimum width=37mm](b\r)at(3.9,\dy){$x_\r*y_\r+z_\r$};
+\draw[go](a\r)--(b\r);}
+\node[alt,text width=33mm](c)at(8.1,0){入力をそろえ\\積も比べる};
+\draw[go](b1.east)--(c.north west);\draw[go](b2.east)--(c.south west);
+\draw[<->,slate](a1)--node[right]{$=$}(a2);
+\draw[<->,slate](b1)--node[right]{$=$}(b2);
+\end{tikzpicture}
+\captionof{figure}{二つの入力がそれぞれ一致した後は、第三の列が等しいことと $z_1=z_2$ が同値になる。$u_i,v_i$ は符号にだけ残る。}
+\end{panel}
+$z_1\ne z_2$ なら全てが消える。$z_1=z_2=z$ なら、共通の $x,y$ について同じ積が現れる。ただし $z\ne0$ の場合は、誤った積同士が一致している。この可能性を次の二節で扱う。
+\section{ベル基底を列にする}\label{out}
+生き残った第三のレジスターに $G$ を用い、$G(p(a)+z)=s$ となる成分を選ぶ。この条件は $a\in\Sc_{s+Gz}$ と同じである。第三のレジスターに $\bra+^{\otimes k}$ を作用させて消す。次に独立な一様線形写像 $h:\Fd^{2k}\to\Fd^\ell$ を選び、空のレジスターに $h(a)$ を書き込む。これが列の添字になる。
+\paragraph{最後の基底変換}
+第二の $y$ にアダマール変換を掛けると $q$ の項には $2^{-k/2}(-1)^{q\cdot y}$ が掛かる。$q$ を第一の $x$ に加え、二つの順を取り替えれば $\ket{q,q+x}$。従って $B_a$ が現れる。$h(a)$ はこの変換の前に書いておく必要がある。
+\begin{prop}[原典の式(5)]
+$\xi$ による符号を除き、一致した一つのパターンが作る出力は、共通因子 $2^{-5k/2}$ を除くと
+\[\sum_{a=(x,y)\in\Sc_{s+Gz}}(-1)^{(u_1+u_2)\cdot x+(v_1+v_2)\cdot y} B_a\otimes\ket{h(a)}\]
+となる。一致しなければ零である。
+\end{prop}
+各半分から $2^{-k}$ ずつと、第三の列を消すときの $2^{-k/2}$ が共通因子である。$B_a$ の中に含めた正規化をもう一度掛けない。作った線形変換は、クリフォード変換、補助ビットの追加、基底またはプラス状態への事後選択の合成である。事後選択で各スタビライザー状態が同種の状態の定数倍か零になるという標準的事実から、$f$ の出力は高々 $R$ 項のまま、ビット数は $(k,k,\ell)$ となる。
+\section{一致しやすいずれは何種類か}\label{shift}
+パターンを固定して、第三の誤りの総数を数える。奇数なら二つの半分でずれが一致しない。偶数 $2w$ なら、一様な並べ替えで誤り位置は $2k$ 個から選ぶ $2w$ 個の一様な部分集合となる。
+\begin{lemma}[原典の式(6)の数え上げ]
+\[\Pr(\text{一致})=\frac{\binom kw}{\binom{2k}{2w}}\le\binom kw^{-1}.\]
+\end{lemma}
+\begin{proof}
+一致には、第一の半分で選んだ $w$ 個と同じ位置を第二の半分でも選ぶ必要がある。これが分子。分母には各半分から独立に $w$ 個ずつ取る場合だけで $\binom kw^2$ 通りある。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1.22cm,y=.69cm]
+\foreach \i/\s in {0/1100,1/1010,2/1001,3/0110,4/0101,5/0011}{
+\node at(\i,.8){\scriptsize $\s$};
+\node at(-.8,-\i){\scriptsize $\s$};
+\foreach \j in {0,...,5}{
+\ifnum\i=\j \fill[coral](\i-.32,-\j-.28)rectangle(\i+.32,-\j+.28);
+\else\fill[tealbook!17](\i-.32,-\j-.28)rectangle(\i+.32,-\j+.28);\fi}}
+\node[align=left,anchor=west]at(5.6,-2.5){各半分に二個\\三十六通り\\うち一致は六通り};
+\end{tikzpicture}
+\captionof{figure}{$k=4,w=2$。各半分に二個ずつと限定すると対角の六通りが残る。限定前は $\binom84=70$ 通りで、一致確率は $6/70$ である。}
+\end{panel}
+$t=r/2$ と置き、$\Lc=\{z:\binom{k}{\wtb(z)}\le2^t\}$ とする。これは重みの小さいずれだけを表す集合ではない。全て一のずれも入る。各重みで高々 $2^t$ 個を入れるので $\abs\Lc\le(k+1)2^t$。どのパターンについても、一致してしかも $z\notin\Lc$ である確率は $2^{-t}$ 以下である。
+\exercises
+\begin{exercise}
+$k=2$、第三の誤りが二個ある。二つの半分で一致する確率を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+全六通りのうち各半分で同じ一か所が誤る場合が二通りなので $1/3$。上界 $1/\binom21=1/2$ より小さい。
+\end{proof}
+\begin{exercise}
+$z\ne0$ なのに目標の集合から外れない条件を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+$Gz=0$ ならよい。第三のビット自体には誤りがあっても、シンドロームには見えない。
+\end{proof}
+\begin{exercise}
+$k=1$ で両方の第一ビットだけに誤りがある場合、式(5)の符号はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$u_1=u_2=1$ なので和は零、$v_1=v_2=0$。従ってどの $a$ でも式の符号は正。別に掛かる $\xi$ からの符号は残る。
+\end{proof}
+\begin{exercise}
+全ての第三ビットが誤っているとき、並べ替えで一致を防げるか。
+\end{exercise}
+\begin{proof}[解答]
+必ず両方のずれが全て一になり、防げない。この重みの候補は一個なので $\Lc$ に含めて、次章で列の衝突を避ける。
+\end{proof}
+\chapter{少ない列から復元する}\label{c5}
+\Cl{原典 pp.7–8、第4.2、4.3節、補題7、式(7)。第3章の誤差条件を、期待値を経由して達成する。}
+\section{一つのラベルを守ればよい}\label{isolation}
+理想の入力なら、前章の出力は $\Sc$ に属するベルベクトルを短い列番号 $h(a)$ に割り当てたものである。異なる二つのラベルが同じ列に割り当てられることを衝突と呼ぶ。全てのラベルで同時に衝突が起こらないようにすると列の数が足りない。代わりに、目標を一つ固定して成功確率を求める。
+\begin{definition}[守る集合と列幅]
+$t=r/2$ とし、前章の $\Lc$ を用いて
+\[\Ac=\bigcup_{z\in\Lc}\Sc_{s+Gz},\qquad \ell=\ceil{2k-r+t+2\log(k+1)+4}\]
+と置く。$a\in\Sc$ を固定し、$\Ac$ の中で $h(a)$ を取る元が $a$ だけなら、この試行で $a$ は孤立したという。
+\end{definition}
+零は $\Lc$ に入るため $\Sc\subset\Ac$ である。各集合の大きさは $2M$ 以下、$\abs\Lc\le(k+1)2^t$ なので $\abs\Ac\le 2M(k+1)2^t$。各 $a'\ne a$ に対し、$h(a+a')$ が一様ゆえ衝突確率は $2^{-\ell}$。合併の上界から
+\[\Pr(\text{孤立しない})\le\abs\Ac 2^{-\ell}\le\frac1{8(k+1)}<\frac12 .\]
+同じ $h$ が多くの相手に使われていてもよい。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[mist,rounded corners](-.45,-2.52)rectangle(.45,2.55);
+\foreach \i/\z in {1/a,2/b,3/c,4/d,5/e}{
+\node[circle,fill=white,draw=tealbook,inner sep=2pt,minimum size=6mm](a\i)at(0,3-\i){$\z$};}
+\node[below]at(0,-2.53){$\Ac$};
+\foreach \i/\z in {1/00,2/01,3/10,4/11}{
+\node[blk](b\i)at(5,3.5-1.4*\i){$\z$};}
+\foreach \i/\j in {2/2,3/2,4/3,5/4}{\draw[ax](a\i)--(b\j);}
+\draw[go,coral](a1)--node[above]{$h$}(b1);
+\node[right]at(5.72,2.1){$a$ は孤立};
+\node[right]at(5.72,.7){$b,c$ は衝突};
+\node[alt](x)at(9,-.84){集合外の候補};
+\draw[->,dashed,coral](x.north)--(9,1.41)--(6.15,1.41)--(b1.south east);
+\end{tikzpicture}
+\captionof{figure}{孤立は $\Ac$ の中で考える。ほかの列の衝突は妨げにならない。破線の衝突はあり得るので、その影響を期待値で測る。}
+\end{panel}
+\section{同じ方向の誤差と直交する誤差}\label{noise}
+各試行で符号を変える $\xi$、並べ替え、線形写像を独立に選び直す。出力を、前章の共通因子で割って $4^k$ 行 $2^\ell$ 列の行列 $V_j$ とする。添字 $a$ の試行 $j$ での孤立事象の指示変数を $I_a$ と略し、
+\[V_j\ket{h_j(a)}=dB_a+e_a,\qquad \ip{B_a}{e_a}=0\]
+と分ける。$d$ は複素数、$e_a$ はベクトルである。前章のビット列 $e$ とは異なる。
+\begin{lemma}[二つの平均、原典の式(7)]
+\[\E_\xi\abs{1-d}^2\le1/4,\qquad \E\left[I_a\norm{e_a}_2^2\right]\le\frac12 M2^{-\ell-t}.\]
+左辺の第一の期待値では、並べ替えと列の割り当てを任意に固定する。
+\end{lemma}
+\begin{proof}
+理想入力からは $B_a$ の係数一が出る。他のラベルと衝突しても、ベルベクトルの直交性によりこの係数は変わらない。誤りの各 $e$ からは零または $\pm\alpha_e$ に $\xi$ からの符号を掛けたものが寄与する。二乗して $\xi$ で平均すれば異なる $e$ の積は消え、第一の式を得る。
+直交方向では孤立を仮定すると、理想入力、または一致して $z\in\Lc$ となる誤りからは寄与がない。残る誤りも、まず $\xi$ で平均して別々に数える。一つの誤りについて同じ列に入った他のベルベクトルは互いに直交する。従って二乗ノルムへの寄与は、その個数に $\abs{\alpha_e}^2$ を掛けたもの。
+この段階で $I_a$ を一で上から抑える。シンドロームを固定すれば候補は高々 $2M$ 個で、各衝突確率は無条件で $2^{-\ell}$。さらに並べ替えで一致して $z\notin\Lc$ となる確率は $2^{-t}$ 以下である。よって総和は
+\[2M\cdot2^{-\ell}\cdot2^{-t}\sum_e\abs{\alpha_e}^2\le\tfrac12 M2^{-\ell-t}.\]
+\end{proof}
+\paragraph{条件を外す時点}
+孤立で条件付けた後の衝突確率が $2^{-\ell}$ であるとは言っていない。要らない項を孤立によって消してから、残った非負の量への上界に限って指示変数を取り除いた。この順が重要である。
+\section{既に得た列を捨てない}\label{span}
+$V_1,\ldots,V_j$ の全ての列が張る空間を $E_j$、直交射影を $P_j$ とし、$E_0=0$ とする。目標のベルベクトルに対する二乗距離は
+\[D_j=\norm{(I-P_j)B_a}_2^2 .\]
+空間が増えるので常に $D_j\le D_{j-1}$。さらに孤立時には、まず新しい列を引き、残差を古い空間で近似できる。
+\[
+\begin{aligned}
+ D_j&\le\norm{(I-P_{j-1})\{(1-d)B_a-e_a\}}_2^2\\
+ &\le 2\abs{1-d}^2D_{j-1}+2\norm{e_a}_2^2 .
+\end{aligned}
+\]
+第二行で射影後の二項が直交するとは限らないため、二乗和の二倍を使った。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.2,0)--(9,0)node[right]{$E_{j-1}$};
+\draw[go](0,0)--(5.75,2.65)node[above]{$B_a$};
+\draw[go,coral](0,0)--(3.5,2.16)node[above left]{新しい列};
+\draw[ax,coral](3.5,2.16)--(5.75,2.65);
+\draw[dashed,tealbook](5.75,2.65)--node[right]{$\sqrt{D_{j-1}}$}(5.75,0);
+\draw[slate,dotted](3.5,2.16)--(3.5,0);
+\draw[coral,thick](3.5,2.16)--(5.75,2.16);
+\draw[go,coral](7.8,2.16)--(5.85,2.42);
+\node[right]at(7.79,2.16){残る高さ};
+\end{tikzpicture}
+\captionof{figure}{新しい列を一倍だけ使った後、横方向を古い空間で補う。これで得た高さは最小距離の上界である。実際には新しい列の係数も自由に取れる。}
+\end{panel}
+孤立確率を $p\ge1/2$ とする。過去の試行を固定した条件付き期待値を取ると、孤立しないときの寄与は $(1-p)D_{j-1}$ 以下。孤立と $\xi$ は独立で、前節の第一の式は列の割り当てごとに有効だから
+\[\E[D_j\mid V_1,\ldots,V_{j-1}]\le (1-p+p/2)D_{j-1}+M2^{-\ell-t}.\]
+従って係数を $3/4$ で抑え、$D_0=1$ から等比級数を足すと $\E D_J\le (3/4)^J+4M2^{-\ell-t}$。
+\section{まとめて一つの近似にする}\label{reconstruction}
+\begin{prop}[原典補題7]
+$J=4k$ とする。ある試行の組で $W=P_J U$ は第3章の補題6の条件を $N=JR$ で満たす。
+\end{prop}
+\begin{proof}
+$P_J$ は直交射影なので $\on W\le1$。$W$ の各列は $E_J$ に入るから、その係数を一列ずつ並べれば、ある $2^\ell$ 行 $4^k$ 列の行列 $K_j$ により
+\[W=\sum_{j=1}^J V_j K_j\]
+と書ける。右から掛ける操作は列のレジスターだけで行える。$K_j$ がクリフォード変換である必要はない。この自由を補題6に含めたので、各 $V_j$ の $R$ 項だけを数えればよい。
+誤差の二乗を目標の高々 $M$ 列で足す。零列では誤差がない。$2t=r$ と $\ell$ の定義から
+\[
+\begin{aligned}
+ 2^{2r-2k}\E\fro{W-U}^2
+ &\le 2^r(3/4)^{4k}+4\cdot 2^{2k-\ell-t}\\
+ &\le (81/128)^k+\frac{1}{4(k+1)^2}.
+\end{aligned}
+\]
+ここで $r\le k$ を使った。各 $k$ で総誤差が平均以下の実現を選べばよい。
+\end{proof}
+\exercises
+\begin{exercise}
+$k=1000,r=215$ のとき $\ell$ と $2k-\ell$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$t=107.5$、$2\log 1001$ は約 $19.93$。$\ell=\ceil{1916.43\ldots}=1917$、従って $83$ ビット節約する。小さい $k$ では節約が正でなくてもよい。
+\end{proof}
+\begin{exercise}
+なぜ列ごとに別の成功例を選んで終わるわけにはいかないか。
+\end{exercise}
+\begin{proof}[解答]
+それでは列ごとに別の $J$ 個の行列を必要とする可能性があり、$JR$ 項の上界が失われる。総誤差の期待値を取ることで全列に共通する組が得られる。
+\end{proof}
+\begin{exercise}
+上の証明で $J=k$ とし、$r$ は単に $r\le k$ とだけ見積もった場合、第一項はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+上界は $(3/2)^k$ で消えない。実際の率を使えば $2^\rho(3/4)<1$ のとき $J=k$ でも足りる。
+\end{proof}
+\begin{exercise}
+孤立確率を $p\ge1/4$ しか示せなくても同じ方法は使えるか。
+\end{exercise}
+\begin{proof}[解答]
+係数が $7/8$ 以下となる。例えば $J=8k$ なら $2(7/8)^8<1$、定数項の等比和は八倍以下。$\ell$ の余裕でこの定数も吸収できる。
+\end{proof}
+\chapter{指数の数値と四つの位相}\label{c6}
+\Cl{原典 pp.8–9、第5.1、5.2節、式(8)。まず $c_{2k}$ の誤差 $1/2$ のみを扱い、次に $t_{8k}$ に移す。}
+\section{消える項と残る項}\label{rate}
+$R=\chi_{1/2}(c_{2k})$ とする。第5章から $N=4kR$ として第3章の下界が使える。$r=\floor{\rho k}$ と列の長さの丸めに注意すれば
+\[2k-\ell=\rho k/2-2\log(k+1)+O(1).\]
+従って
+\[
+\begin{aligned}
+ (1+b)\log R
+ &\ge(1-b)(2k-\ell)-2kL_x(b)\\
+ &\quad -(1+b)\log(4k)-o(k).
+\end{aligned}
+\]
+試行数の対数も $\ell$ の対数的な余裕も $k$ で割ると零に収束する。ここで初めて定数だけの不等式を得る。
+\begin{prop}[原典の式(8)]
+第3章の条件の下で
+\[\liminf_{k\to\infty}\frac{\log\chi_{1/2}(c_{2k})}{k}\ge B:=\frac{(1-b)\rho/2-2L_x(b)}{1+b}.\]
+\end{prop}
+一つの変数が全ての役割を兼ねているわけではない。$u$ では交換の総費用を下げ、$b$ では中心の列の短さを利用し、$x$ で両方の結論を合わせる。例えば $b$ を零に近付けると、分子の第一項は増える一方、$L_x(b)$ が $1-y_x$ に近付いて損失が大きくなり得る。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=36mm](a)at(0,1.1){交換の和\\$u=0.85672$};
+\node[blk,text width=36mm](b)at(0,-1.1){射影の積\\$b=0.57331$};
+\node[alt,text width=31mm](c)at(7,0){安定性\\$x=0.61767$};
+\draw[go](a.east)--node[above,sloped]{$4kL_x(u)$}(c.north west);
+\draw[go](b.east)--node[below,sloped]{$4kL_x(b)$}(c.south west);
+\end{tikzpicture}
+\captionof{figure}{同じ目標に移すときの二種類の損。下側の $4kL_x(b)$ は共役と元の二項分をまとめた値である。式(8)では二で割った値が現れる。}
+\end{panel}
+\section{小数点以下の余裕を確かめる}\label{decimals}
+原典の選択
+\[(x,u,b,\rho)=(0.61767,0.85672,0.57331,0.21507)\]
+を有限小数が表す正確な有理数として使う。二つの不等式 $\rho<\cxu$ と $B>0.027225$ を両方とも厳密に確認したい。例えば後者を小数第六位で四捨五入して等号に見せてしまうと、必要な余裕が読めない。
+\paragraph{平方根と対数の上下界}
+$Q=10^{13}$ とし、$a=x,u,b$ のそれぞれで $q^2\le Q^2(1-a^2)<(q+1)^2$ となる非負整数を探す。すると $y_a$ は $q/Q$ 以上 $(q+1)/Q$ 未満である。$1\le z\le2$ では $v=(z-1)/(z+1)$ とすると
+\[0\le\ln z-2\sum_{j=0}^{14}\frac{v^{2j+1}}{2j+1}\le\frac{2v^{31}}{31(1-v^2)}.\]
+実際、$2/(1-t^2)$ の等比展開を零から $v$ まで積分し、残る項の分母を $31$ で下から抑えればよい。$\log z=\ln z/\ln2$ の下界では分子を小さく、分母を大きくする。
+\paragraph{負の指数を二分する}
+$2^{-\lambda}$ を $[1/2,1]$ に挟む。中点 $a$ で $\log(1/a)$ の下界が $\lambda$ の上界より大きければ $a<2^{-\lambda}$。反対側の厳密な不等式が出れば $a$ は上界になる。既存の区間より精密な判定ができない段階では更新を止める。こうすれば不確かな比較で区間を狭めることがない。
+\begin{center}\small\begin{tabular}{crr}\toprule 量 $z$&$10^9z$ の下界&$10^9z$ の上界\\\midrule $y_x$&786437391&786437392\\$y_u$&515781777&515781778\\$y_b$&819338540&819338541\\$L_x(u)$&65199682&65199683\\$L_x(b)$&1525147&1525148\\$\lambda$&705599411&705599412\\$2^{-\lambda}$&613187668&613187669\\$\cxu$&215077196&215077197\\$B$&27225285&27225286\\\bottomrule\end{tabular}\end{center}
+本巻で上の手順によって計算した。各行は最後に外向きに丸めた値で、次の計算には丸める前の有理数を使った。$\lambda<1$ が確かめられ、$\cxu-\rho\ge0.000007196$、$B-0.027225\ge0.000000285$ である。これらはこの選択で得た数値であり、最適値という主張は含まない。
+\section{四つの T 状態で積を一時的に作る}\label{and}
+下界を $T$ 状態に移すため、$t_4$ から $c_1$ を作る。使う補助ビット $q$ を $\ket+$ にして、入力 $x,y$ の積をいったん $q$ に書き、第三の $z$ との間で制御 $Z$ を使う。
+\paragraph{位相を掛ける}
+$\oplus$ はビットの排他的論理和とする。次の等式で外側の足し算と引き算は整数で行う。
+\[q-(q\oplus x)-(q\oplus y)+(q\oplus x\oplus y)=(-2+4q)xy.\]
+$x=0$ または $y=0$ なら項が消し合う。$x=y=1$ の場合は $2q-2(1-q)$ となる。$q$ に加えるビットを順に $x,y,x,y$ と選べば、$q$、$q\oplus x$、$q\oplus x\oplus y$、$q\oplus y$ を一度ずつ通って戻れる。途中で $T,T^\dagger,T,T^\dagger$ の順に作用させれば、上式を指数とする $\zeta$ の冪を掛けられる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\v/\z in {0/q/T,1/{q\oplus x}/{T^\dagger},2/{q\oplus x\oplus y}/T,3/{q\oplus y}/{T^\dagger},4/q/{}}{
+\node[blk,inner sep=3pt](a\i)at(2.63*\i,0){$\v$};
+\node[coral]at(2.63*\i,.77){$\z$};}
+\foreach \i/\j/\l in {0/1/x,1/2/y,2/3/x,3/4/y}{
+\draw[go](a\i)--node[below]{$+\l$}(a\j);}
+\end{tikzpicture}
+\captionof{figure}{補助ビットの値を四回変えて元に戻す。上の記号はその位置で掛ける位相ゲート。中央の正の項を先に実装している。}
+\end{panel}
+$S=\diag(1,\mathrm i)$ とすると $T^\dagger=S^\dagger T$ だから必要な $T$ は四回。補助ビットの状態は
+\[(-\mathrm i)^{xy}\,\frac{\ket0+(-1)^{xy}\ket1}{\sqrt2}\]
+となり、$H$ で $\ket{xy}$ に付く位相 $(-\mathrm i)^{xy}$ は次の $S$ で消える。制御 $Z$ で $(-1)^{xyz}$ を掛け、補助を $\ket\pm$ の基底で測る。負の結果なら $(-1)^{xy}$ が余分に掛かるので $x,y$ の制御 $Z$ で打ち消す。
+\paragraph{ゲート一回を状態一個で賄う}
+$\alpha\ket0+\beta\ket1$ を制御、$\ket T$ を標的として制御否定を施し、標的を測る。零なら定数倍を除いて $\alpha\ket0+\zeta\beta\ket1$、一なら $\zeta\alpha\ket0+\beta\ket1$。後者には $S$ を掛けると全体位相を除いて同じ結果になる。線形性により他のビットと絡んでいてもよい。
+\section{測定後の誤差を保つ枝を選ぶ}\label{branch}
+\begin{prop}[原典第5.2節]
+各 $M\ge1$ と $0\le\delta<1$ に対し $\cn(c_M)\le\cn(t_{4M})$。
+\end{prop}
+\begin{proof}
+三つの $\ket+$ に前節の回路を使うことを $M$ 回繰り返す。測定結果を全て指定した一つの枝を $b$、その線形写像を $K_b$ とする。全結果を含めれば $\sum_bK_b^\dagger K_b=I$。理想入力では $K_b t_{4M}=\gamma_b c_M$、$\sum_b|\gamma_b|^2=1$ である。
+近似入力を $g$ とすれば $\sum_b\norm{K_b(g-t_{4M})}_2^2\le\delta^2$。従って $\gamma_b\ne0$ で誤差が $|\gamma_b|\delta$ 以下の枝が少なくとも一つある。その枝で $K_bg/\gamma_b$ を取る。各枝は補助状態とクリフォード操作、事後選択でできており、定数倍でも項数は増えない。
+\end{proof}
+\exercises
+\begin{exercise}
+$B$ の下界を百万倍した値と $27225$ の差を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+表の下界 $0.027225285$ を百万倍して引くと $0.285$ である。丸め前に正号を確かめる意味がここにある。
+\end{proof}
+\begin{exercise}
+$\log(1/a)$ の上界が $\lambda$ の下界より小さいとき、どちらの端を更新するか。
+\end{exercise}
+\begin{proof}[解答]
+$1/a<2^\lambda$ だから $a>2^{-\lambda}$。上端を $a$ に下げる。
+\end{proof}
+\begin{exercise}
+$xy=1$ で $H$ の後の $S$ を省くと何が起こるか。
+\end{exercise}
+\begin{proof}[解答]
+補助が $-\mathrm i\ket1$ になる。$xy=0$ のときは位相一なので、入力の重ね合わせに対し共通の定数倍として除けない。
+\end{proof}
+\begin{exercise}
+理想の枝が二つあり、それぞれの確率が $1/4,3/4$ のとき、非規格化の誤差が両方とも $0.6\delta$ だった。どちらを選べばよいか。
+\end{exercise}
+\begin{proof}[解答]
+第二の枝である。$\sqrt{3/4}>0.6$ なので割った後の誤差は $\delta$ 以下。第一の枝で割ると $1.2\delta$ になる。
+\end{proof}
+\chapter{全ての長さと固定誤差へ}\label{c7}
+\Cl{原典 p.9、第5.3節、定理1の証明。これまでの下界が直接扱うのは長さが偶数の CCZ 状態、許容誤差 $1/2$ の場合だった。この章では長さ $m$ を固定し、別の変数を無限大にする。}
+\section{平均を取ると一方向だけが残る}\label{average}
+定理の二系列のいずれでも、クリフォード変換 $A$ の分布で
+\[\E A=\ket{\psi_n}\bra{\psi_n}\]
+を満たすものを作れる。平均しているのは行列そのものである。密度行列の共役を平均する式とは区別しよう。
+\paragraph{一個の T 状態}
+パウリ行列 $Y=\mathrm i XZ$ とし、$D=(X+Y)/\sqrt2$ とする。
+\[D=\vct{0&\ol\zeta\\\zeta&0},\qquad D^2=I,\qquad D\ket T=\ket T .\]
+共役により $X,Y$ を入れ替え $Z$ の符号を変えるので $D$ はクリフォード変換である。跡が零なので、残る直交方向の固有値は $-1$。$I,D$ を等確率で選べば平均はちょうど $\ket T\bra T$ となる。
+\paragraph{一個の CCZ 状態}
+均等な三ビット列 $\xi$ で $X^\xi$ を平均する。どの基底から出発しても八個の基底の平均に移るので、平均行列は $\ket{+++}\bra{+++}$ である。両側に $\CCZ$ を掛けると $c_1$ への射影になる。各標本の変換がクリフォード変換であることは第4章で確かめた。どちらの系列でも各複製で独立に選んで積を取れば、期待値の積の公式で求める射影が得られる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.5,0)--(8.5,0)node[right]{$\psi_n$ の方向};
+\draw[go](0,0)--(5.53,1.76)node[above]{$v$};
+\draw[go](0,0)--(5.53,-1.76)node[below]{$Dv$};
+\draw[slate,dashed](5.53,-1.76)--(5.53,1.76);
+\draw[->,coral,line width=1.65pt](0,0)--(5.53,0);
+\node[coral,anchor=west]at(5.72,.58){$(v+Dv)/2$};
+\end{tikzpicture}
+\captionof{figure}{一個の $T$ 状態の場合。係数を実数にした断面で見ると、直交成分が反転する二つのベクトルを平均した点が射影になっている。}
+\end{panel}
+\section{一本のベクトルの複製を増やす}\label{power}
+非零の $v$ は長さ一に直す。$R=\chi(v)$、$F=F(\psi_m,v)$ とする。$F=0$ のとき重なりを使う下界は自明なので $F>0$ とする。固定した $m$ に対して
+\[w=v^{\otimes j},\qquad \alpha=\ip{\psi_{mj}}{w},\qquad \abs\alpha^2=F^j\]
+とする。$w$ は高々 $R^j$ 項。最小項数の乗法性を仮定する必要はない。
+\begin{lemma}[平均二乗誤差]
+前節の分布から $mj$ 個の複製の空間上で行列 $A_1,\ldots,A_L$ を独立に選ぶと、
+\[\E\norm{\frac1{L\alpha}\sum_{i=1}^L A_i w-\psi_{mj}}_2^2=\frac{1-F^j}{LF^j}.\]
+\end{lemma}
+\begin{proof}
+$\E A_iw=\alpha\psi_{mj}$ で、$A_iw$ の長さは一である。従って平均を引いた各ベクトルの二乗ノルムの期待値は $1-\abs\alpha^2$。独立性で異なる添字の内積の期待値は零。$L$ 個足して $L^2\abs\alpha^2$ で割ればよい。
+\end{proof}
+$L=\ceil{4F^{-j}}$ とすれば右辺は $1/4$ 以下。少なくとも一つの選び方で誤差が $1/2$ 以下になる。各 $A_i$ は項数を変えず、最後の定数倍でも変わらないので
+\[\chi_{1/2}(\psi_{mj})\le L R^j .\]
+$F$ が小さいと標本数 $L$ は大きい。しかし $4F^{-j}\le L\le5F^{-j}$ から $\lim_{j\to\infty}(\log L)/j=\log(1/F)$ が正確に残る。
+\section{長さの係数を換算する}\label{limit}
+$j$ を八の倍数に限って大きくする。長さをそろえると次のようになる。
+\begin{center}\small\begin{tabular}{ccc}\toprule $\psi_{mj}$&$k$ の取り方&$c_{2k}$ への移行\\\midrule $t_{mj}$&$mj/8$&$4\cdot(2k)=mj$ 個を使う\\$c_{mj}$&$mj/2$&そのまま\\\bottomrule\end{tabular}\end{center}
+どちらの場合も
+\[\frac{k}{j}\frac{\log\chi_{1/2}(c_{2k})}{k}\le\frac{\log L}{j}+\log R.\]
+左辺の下極限は第6章で評価されている。$m$ は最初から任意の正整数として固定していたから、全ての $m$ で
+\[\log R+\log(1/F)\ge c_*m,\qquad c_*=\begin{cases}0.027225/8 & (T),\\0.027225/2 & (\CCZ).\end{cases}\]
+正規化を戻しても $R,F$ は変わらない。$c_*$ は順に $0.003403125,\ 0.0136125$。いずれも序章の $c$ より厳密に大きい。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){長さ $m$ で固定\\$F,R$ を測る};\node[alt,text width=31mm](b)at(4.6,0){長さ $mj$ へ\\$j\to\infty$};\node[blk,text width=31mm](c)at(9.2,0){長さ $m$ へ戻る\\$R\ge F2^{c_*m}$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{長さに対する下極限から有限長の式を得る。固定した $m$ に対し複製数 $j$ を増やしており、有限長での収束の速さは使わない。}
+\end{panel}
+\section{二つの結論を分けて読む}\label{fixed}
+\begin{proof}[序章の定理の結び]
+$\norm{v-\psi_m}_2\le\delta<1$ なら $v$ は非零である。序章の射影の計算により $F\ge1-\delta^2$。従って全ての $m$ で
+\[\cn(\psi_m)\ge (1-\delta^2)2^{c_*m}\ge (1-\delta^2)2^{cm}.\]
+さらに $\delta$ を固定し、
+\[m\ge \frac{\log(1/(1-\delta^2))}{c_*-c}\]
+なら $2^{(c_*-c)m}(1-\delta^2)\ge1$ だから $\cn(\psi_m)\ge2^{cm}$ となる。
+\end{proof}
+\begin{example}[誤差を変える]
+$\delta=\sqrt{3}/2$ なら $1-\delta^2=1/4$。CCZ の場合、最後の式に $c_*-c=0.0000005$ を使えば、$m\ge4\,000\,000$ は係数を吸収する十分条件である。実際に必要な最小の境界を求めたわけではない。対して $\delta_m=\sqrt{1-2^{-m}}$ では、引くべき対数は $m$ に等しい。同じ議論で係数を吸収することはできない。
+\end{example}
+\paragraph{証明を振り返る}
+状態の近似に許した誤差は、列空間への距離に変えて小さくした。単位行列の近似でようやく平面の安定性を使い、費用に残る差を項数に変えた。最後に重なりから近似を作るときは、複製すること自体が誤差を減らすのではなく、平均を取る回数にも費用を払った。三か所で扱った量を区別すると、有限長の係数の由来まで追える。
+\exercises
+\begin{exercise}
+$F=1$ のとき $L=4$ とする必要があるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。右辺の平均二乗誤差は既に零だから一つでよい。統一した選び方による定数倍は $j$ で割る極限で消える。
+\end{proof}
+\begin{exercise}
+$F=1/2$、$j=8$ のときの $L$ と平均二乗誤差を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$L=4\cdot256=1024$。誤差の二乗の平均は $(1-1/256)/4=255/1024$ である。
+\end{proof}
+\begin{exercise}
+$R_m=2^{\sqrt m}$ 以下の項数で作った非零のベクトルと $c_m$ の重なりを評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+$F\le R_m 2^{-0.013612m}\le2^{\sqrt m-0.013612m}$。従って重なりは零に収束し、直線への距離は一に収束する。
+\end{proof}
+\begin{exercise}
+$1-\delta_m^2=1/m$ のとき、最終的に係数を吸収できるか。
+\end{exercise}
+\begin{proof}[解答]
+できる。必要なのは $\log m\le(c_*-c)m$ であり、$\log m/m\to0$ から従う。これは有限長の式から得られる追加の例である。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{状態の近似と平面の費用}
+\begin{indexsheet}
+\indexrow{states}{magic state}{位相を持つ一ビット状態}{1 §1}
+\indexrow{states}{CCZ gate}{三ビットの符号の変化}{2 §1.1}
+\indexrow{rank}{stabilizer state}{一項と数える状態}{1 §1.1}
+\indexrow{rank}{Clifford}{パウリ群を保つ変換}{1 §1.1}
+\indexrow{rank}{approximate stabilizer rank}{近似に必要な項数}{1 概要}
+\indexrow{fidelity}{squared fidelity}{射影した長さの二乗}{2 T1後}
+\indexrow{cost}{wires}{添字を共有する線}{3 §2}
+\indexrow{cost}{half the perimeter}{配置に付ける幅}{3 §2}
+\indexrow{system}{compatible systems}{平面上で両立する系}{3 §2}
+\indexrow{system}{direct sums}{各点で分ける直和}{3 §2}
+\indexrow{stability}{binary entropy}{小さい誤差への補正}{4 C2前}
+\indexrow{stability}{modular approximation theorem}{算術的な近似定理}{4 C2証明}
+\indexrow{move}{triangles}{中心を含む配置}{3 §2}
+\indexrow{move}{EPR pairs}{二点で共有する一ビット}{4 L4証明}
+\end{indexsheet}
+\clearpage
+\section*{部分交換と近似の構成}
+\begin{indexsheet}
+\indexrow{partial}{singlet}{交換で符号が変わる状態}{5 §3}
+\indexrow{sign}{partial swap}{選んだ位置だけを交換}{3 §2}
+\indexrow{sign}{Bell basis}{正規直交する四本の積}{5 §3.1}
+\indexrow{sign}{coordinatewise multiplication}{各位置での積}{5 §3.1}
+\indexrow{sector}{syndrome}{生成元の符号を記す列}{5 §3.1}
+\indexrow{sector}{character}{符号語に対応する指標}{5 L5}
+\indexrow{two}{sector}{同時固有空間のラベル}{5 L5}
+\indexrow{code}{linear map}{ランダムな符号の構成}{5 式(4)後}
+\indexrow{correction}{trace}{固有空間の大きさ}{5 式(4)後}
+\indexrow{lemma6}{contractions}{積の誤差を制御する行列}{6 L6証明}
+\indexrow{twirl}{twirl}{誤差の交差項を消す操作}{6 §4.1}
+\indexrow{product}{Hadamard gate}{位相を積の値に換える}{6 §4.1}
+\indexrow{out}{postselect}{特定の測定結果を選ぶ}{7 §4.1}
+\indexrow{shift}{Hamming weight}{ずれの一の個数}{7 §4.2}
+\end{indexsheet}
+\clearpage
+\section*{列空間から有限長の下界へ}
+\begin{indexsheet}
+\indexrow{isolation}{linear hash}{短い列番号を割り当てる}{7 式(5)前}
+\indexrow{isolation}{isolated}{一つのラベルを守る条件}{7 §4.2}
+\indexrow{noise}{collision probability}{二つの列番号が重なる確率}{8 L7証明}
+\indexrow{noise}{fault word}{誤りを表すビット列}{8 式(7)後}
+\indexrow{span}{squared distance}{列空間までの距離の二乗}{7 §4.3}
+\indexrow{span}{orthogonal projector}{列空間への直交射影}{7 L7前}
+\indexrow{reconstruction}{column register}{右からの線形変換}{8 L7証明}
+\indexrow{rate}{trials}{独立な試行の回数}{8 §5.1}
+\indexrow{decimals}{Bisection}{区間を狭める手順}{8 式(8)後}
+\indexrow{and}{temporary AND}{積を一時的に保持する}{9 §5.2}
+\indexrow{branch}{measurement branch}{測定結果を指定した枝}{9 §5.2}
+\indexrow{average}{Clifford averaging}{平均で射影を作る}{9 §5.3}
+\indexrow{power}{tensor powers}{固定した長さの複製}{9 §5.3}
+\indexrow{fixed}{finite-length estimate}{全ての長さに対する結論}{9 T1証明}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Farrokh Labib・Vincent Russo, \orig{\textit{Exponential lower bounds on approximate stabilizer rank from planar tensor stability}}（arXiv 2612.22763v1）。
+
+\paragraph{単位行列が現れるまで}
+原典 p.2 の定理1と第1.2節、p.5 の式(2)を往復する。$k=2$ の十六本のうち選んだ六本に、射影恒等式の両辺がどう作用するかを確認する。残りの十本では右辺の交換だけで恒等作用が再現される。
+\paragraph{幾何が必要な一行}
+p.4 の系2の $G=0$ は整除性に関する誤差を使わない指定である。p.5 の生成行列 $G$ と役割が異なる。p.6 の補題6の証明では、交換の和と $WW^\dagger$ に別の長方形を用いた後、補題3でどちらも同じ $x$ に移している。
+\paragraph{誤りを一つ固定する}
+pp.6–7 の式(5)までを、まず $z_1=z_2=0$、次に一致する非零のずれで追う。p.8 の式(7)の第一式は $\xi$ だけの平均であり、第二式では並べ替えと列の割り当ての平均までが必要になる。$2^{2r-2k}$ を掛けて初めて補題6の仮定を確認できる。
+\paragraph{二つの極限を区別する}
+p.8 の式(8)で $k$ を増やすとき、列の節約と試行回数の対数を別々に計算する。p.9 の最後では $m$ を固定したまま $j$ を増やす。八の倍数に限る理由を確かめてから p.2 に戻ると、定理の三つの不等式を順に復元できる。
+\notice{読後の問い}{一回の試行で全ての列を孤立させようとすると、列幅の上界にどんな項が余計に必要になるだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
