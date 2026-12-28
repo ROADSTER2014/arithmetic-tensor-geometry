@@ -1,0 +1,1105 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第44巻　算術テンソル幾何とJeśmanowicz予想　v01},pdfsubject={直角三角形の三辺に異なる指数を付ける},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第44巻\quad 算術テンソル幾何と{\polishname Jeśmanowicz}予想}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Eref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{#1}}
+\newcommand{\Href}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.02877v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\pa}{\alpha}
+\newcommand{\ta}{\tau}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\ddR}{\mathrm dR}
+\newcommand{\RD}{R_D}
+\newcommand{\AB}{A_{\mathrm{inf}}}
+\newcommand{\pd}{\partial}
+\newcommand{\hmark}{h_L}
+\newcommand{\tz}{t^{m_0}}
+\newcommand{\uB}{U}
+\newcommand{\vB}{V}
+\newcommand{\aln}{\mathcal F}
+\newfontfamily\polishname{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,44};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第44巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){{\polishname Jeśmanowicz}予想};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){直角三角形の三辺に異なる指数を付ける};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=10mm,y=10mm]
+\coordinate(A)at(-3.62,-2.65);
+\coordinate(B)at(3.58,-2.65);
+\coordinate(C)at(3.58,2.75);
+\foreach \z in {.25,.5,.75,1}{
+\draw[sea,line width=.65pt,opacity=.7](-3.62,-2.65)--(-3.62+7.2*\z,-2.65)--(-3.62+7.2*\z,-2.65+5.4*\z)--cycle;}
+\foreach \z in {0,1,2,3}{\fill[sun](-3.62+1.8*\z,-2.65)circle(1.58pt);}
+\foreach \z in {0,1,2}{\fill[white](3.58,-2.65+1.8*\z)circle(1.58pt);}
+\foreach \z in {0,1,...,5}{\fill[sea](-3.62+1.44*\z,-2.65+1.08*\z)circle(2.1pt);}
+\draw[sun,very thick](A)--(B);
+\draw[white,very thick](B)--(C);
+\draw[sea,very thick](C)--(A);
+\draw[white,thin](3.18,-2.65)--(3.18,-2.25)--(3.58,-2.25);
+\node[sun]at(0,-3.2){$(4k)^n$};
+\node[white]at(4.37,.05){$(3k)^e$};
+\node[sea,rotate=36.87]at(-.4,.58){$(5k)^z$};
+\foreach \a in {90,150,...,390}{
+\draw[sea!55!ink](-3.72,2.23)++(\a:1.2)--++(\a+120:1.2);
+\fill[sun](-3.72,2.23)++(\a:1.2)circle(1.9pt);}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle (ka)^x+(kb)^y=(kc)^z,\qquad a^2+b^2=c^2$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $3^2+4^2=5^2$ の三つの指数を別々に書き換えて、もう一度等式を作れるだろうか。辺を十倍にして $30,40,50$ で試すとき、三つの指数が同じなら十の冪を払える。異なるときは、十の素因数がどちらの辺にどう含まれるかまで追う必要がある。
+
+この問いは一つの直角三角形から始まる。後半で使う図形は、数直線の無限遠点も含めた射影直線である。三つの冪の関係からこの直線上に六つの点を取り、素数ごとにどの方向に近づくかを測る。二種類の方向のどちらに斜辺を置くかで、見える指数が変わる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Yunbo Tian・Ren Hu・Pan Lian, \orig{\textit{A spectral proof of {\polishname Jeśmanowicz}'s conjecture}}（Hexagon 2612.02877v1）。原典の定理1.1に至る議論を読む。第3章では \Href{射影直線の絶対スペクトル高さ不等式の原稿} の定理2.1を使う箇所を、第4章では \Eref{Beal予想を扱う原稿} の二面体被覆に由来する局所計算を扱う。定理番号と式番号を原典のものと明記して参照する。
+\section*{前提と範囲}
+整除、素因数の指数、自然対数、積分を用いる。ピタゴラス三つ組の表示は \bookref{17}{第17巻} とつながる。高さの比較は \bookref{14}{第14巻} の内容を入力とし、局所体での持ち上げの技術的な評価は出所を示して用いる。有限計算は本巻でも別に実行した。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{三角形の辺を同じ割合で延ばすときと、三辺を別々の冪にするときの違いを表した。左上の六点は後に使う被覆の一点の上にある六つの選択肢を示す。}
+\chapterfree{三辺の指数をどの順に調べるか}\label{map}
+\noindent 小さい指数の議論と高さの議論は、斜辺の範囲を確認するところで合流する。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　直角三角形}\\共通因子を抜き、二つの脚の順序と指数の読み方を決める};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　素数ごとの比較}\\三つの項が互いに素になるところまで共通因子を移す};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　小さい指数}\\一より小さい整数と\\有限探索を使う};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　六つの点}\\高さの定理から\\一つの上界を得る};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　四つの積分}\\一つの素数での近さを、対数に掛かる係数に換える};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　斜辺の置き方}\\二種類の比較の後で\\残る指数を調べる};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　三、六、七}\\正の整数を作り\\二変数を抑える};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　最後のふるい}\\素数ごとの検査を重ね、全ての場合を点検する};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad $(e,z,n)=(3,6,7)$ を追うには、第1章の分解から第5章末に進み、第6章で得た上界を第7章で使う。途中の小数の意味は第3、4章で確かめられる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　正しい等式はもう一つあるか}\label{zero}
+\Cl{原典 pp.1–2、定理1.1と第2節冒頭。整数は断りのない限り正とし、$(u,v)$ は文脈により順序対または最大公約数を表す。}
+\section{三辺と倍率}\label{tri}
+直角を挟む二辺を脚と呼ぶ。三辺が整数なら、二つの脚の最大公約数 $k$ で斜辺も割れる。実際 $k^2$ が斜辺の二乗を割るので、各素数の指数を半分にすればよい。従って三辺を $ka,kb,kc$ と書き、以後の $c$ を共通因子を除いた斜辺とする。
+\begin{definition}[原始と標準]
+$a^2+b^2=c^2$ かつ $(a,b)=1$ のとき $(a,b,c)$ を原始ピタゴラス三つ組という。倍率 $k$ を固定した式
+\[(ka)^x+(kb)^y=(kc)^z\]
+において、元の二乗の等式に戻る $(x,y,z)=(2,2,2)$ を標準解と呼ぶ。
+\end{definition}
+\begin{theorem}[{\polishname Jeśmanowicz}予想についての原典の結論]
+原典の定理1.1は、どの原始ピタゴラス三つ組とどの正整数 $k$ を選んでも、正整数の指数で得られる解は標準解のみであると主張する。
+\end{theorem}
+\begin{panel}
+\begin{tikzpicture}[x=8mm,y=8mm]
+\draw[tealbook,thick,fill=mist](0,0)--node[below]{$4$}(4,0)--node[right]{$3$}(4,3)--node[above left]{$5$}cycle;
+\draw[go](5,1.35)--node[above]{$k=2$}(7,1.35);
+\draw[coral,thick,fill=sand](8,-.35)--node[below]{$8$}(13.2,-.35)--node[right]{$6$}(13.2,3.55)--node[above left]{$10$}cycle;
+\end{tikzpicture}
+\captionof{figure}{比を保って辺を延ばす。数値は実際の辺の長さで、左右の縮尺は異なる。}
+\end{panel}
+\begin{example}[指数を一つずつ選ぶ]
+$6^x+8^y=10^3$ としてみる。$8^3<1000<8^4$、$6^3<1000<6^4$ なので、大きくとも $6^3+8^3=728$ までである。三乗の斜辺に届くには、どちらかの脚の指数が三を超えなければならない。一般の三角形ではそのような指数を初めから排除できるとは限らない。
+\end{example}
+\clearpage
+\section{整数の二つの平方に戻す}\label{param}
+互いに素な二脚はともに奇数になれない。平方を四で割った余りは零か一だからである。奇数の脚を $a$ とすれば、$c$ は奇数で $(c,a)=1$ である。従って
+\[\frac{c+a}{2}\cdot\frac{c-a}{2}=\left(\frac b2\right)^2\]
+の左の二因子の公約数は和 $c$ と差 $a$ をともに割る。各因子は平方となる。大きい方を $u^2$、小さい方を $v^2$ と書くと
+\[a=u^2-v^2,\qquad b=2uv,\qquad c=u^2+v^2 .\]
+$u>v\ge1$、$(u,v)=1$ であり、和が奇数だから偶奇が異なる。逆にこれらの条件から原始三つ組が復元できる。とくに $4\mid b$、$c\equiv1\pmod4$、$c\ge5$。三を法にすると、どちらか一方だけの脚が三で割れる。両脚が三の倍数でないと二乗和が $2\bmod3$ となるためである。
+\begin{center}\small\begin{tabular}{cccccc}\toprule $u$&$v$&奇数の脚&偶数の脚&$c$&小さい脚の二乗\\\midrule 2&1&3&4&5&9\\3&2&5&12&13&25\\4&1&15&8&17&64\\4&3&7&24&25&49\\\bottomrule\end{tabular}\end{center}
+\paragraph{どちらが長いかは決めない}
+以後の $(s,r)$ は $(a,b)$ または $(b,a)$ とする。$s\le c-1$ を使えば
+\[r^2=(c-s)(c+s)\ge c^2-(c-1)^2=2c-1>c.\]
+同じ式で $s$ と $r$ を交換できる。$c$ が大きくても、脚は少なくとも $\sqrt c$ より長い。
+\section{三つの指数を並べる習慣}\label{order}
+$(ks)^e+(kr)^n=(kc)^z$ と書く。原典の順序は次の図である。斜辺の指数は必ず中央に置く。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=8mm]
+\foreach \x/\v/\t in {0/e/s,4/z/c,8/n/r}{
+\node[blk,minimum width=21mm](n\x)at(\x,1.65){$\v$};
+\node at(\x,0){$k\t$};
+\draw[go](\x,.36)--(n\x.south);}
+\node[coral]at(2,1.65){$<$};
+\node[coral]at(6,1.65){$<$};
+\node[slate]at(4,-.76){\small $k>1$ で標準解以外を仮定し、$e\le n$ とする場合};
+\end{tikzpicture}
+\captionof{figure}{真ん中が斜辺という記法は常に使う。不等号には条件が付く。}
+\end{panel}
+$k=1$ ではこの不等号を無条件には使わない。両脚の指数が三以上なら、後に $s^e\le r^n$ と値で並べ、最大の項が全体の半分以上になるようにする。小さい指数と小さい冪は別の概念である。
+\notice{最初の点検}{$(3,6,7)$ は $s$ が三乗、斜辺が六乗、$r$ が七乗という指定である。指数を $(x,y,z)$ で書いた順序に機械的に入れないようにする。}
+\exercises
+\begin{exercise}
+$(a,b,c)=(7,24,25)$ の $u,v$ を復元せよ。
+\end{exercise}
+\begin{proof}[解答]
+$(25+7)/2=16$、$(25-7)/2=9$ なので $u=4,v=3$。
+\end{proof}
+\begin{exercise}
+$(a,b)=1$ なら $(b,c)=1$ となる理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$b,c$ の公約素数は $c^2-b^2=a^2$ を割り、$a$ を割ることになる。
+\end{proof}
+\begin{exercise}
+$c=25$ で $r^2\ge2c-1$ が等号になるのはどちらの脚か。
+\end{exercise}
+\begin{proof}[解答]
+$r=7$ である。等号条件はもう一方の脚が $c-1$ であることなので、$s=24$ と決まる。
+\end{proof}
+\chapter{共通因子がどちらの脚に移るか}\label{c1}
+\Cl{原典 pp.2–3、補題2.1、2.2。素数 $p$ に対し $v_p(N)$ を整数 $N$ の素因数 $p$ の指数とし、差に使うときは絶対値を取る。}
+\section{まず斜辺より大きい指数を探す}\label{sizes}
+$e\le n$ とする。二脚の和が斜辺を超えるので $z=1$ はない。$z>2$ かつ $n\le z$ ならば
+\[\frac{(ks)^e+(kr)^n}{(kc)^z}\le (s/c)^z+(r/c)^z<(s/c)^2+(r/c)^2=1 .\]
+$z=2$ で $n\le z$ のときは等号に両脚の二乗が必要である。一方、$n\ge2z$ なら $(kr)^n\ge(k^2r^2)^z>(kc)^z$。従って標準解以外では
+\[z<n<2z .\]
+この部分は $k$ によらない。$e\ge z$ をどこまで除けるかが問題である。
+\begin{lemma}[二つの冪の差の付値]
+$p\nmid UV$、$p\mid U-V$ とし、$p=2$ なら $4\mid U-V$ も仮定する。$j\ge1$ に対し
+\[v_p(U^j-V^j)=v_p(U-V)+v_p(j).\]
+\end{lemma}
+\begin{proof}
+$j$ が $p$ と互いに素なら、差を $U-V$ で割った商は $jV^{j-1}$ と合同である。$j=p$ なら $U=V+w$ として展開する。一次の項 $pV^{p-1}w$ の付値は $1+v_p(w)$、中間項はこれより大きい。最後の $w^p$ についても $p=2$ のときの仮定まで使えば同じである。これを繰り返す。
+\end{proof}
+\section{三種類の並び方を除く}\label{split}
+以後この節は $k>1$ とする。$e<z$ が必要なことを、原典の補題2.1に従って示す。
+\paragraph{二脚の指数が等しい場合}
+$e=n>z$ なら $k^{n-z}(s^n+r^n)=c^z$ である。$n$ が奇数なら $s+r$ が $c^z$ を割る。しかし $(s+r)^2=c^2+2sr$、$c$ は奇数で $sr$ と互いに素なので $(s+r,c)=1$ で矛盾する。
+
+$n=2j$ なら、$c$ の素因数を法に $s^2\equiv-r^2$。$j$ が偶数だと和は $2r^{2j}$ と合同で、その素因数では割れない。$j$ が奇数なら先の補題を $s^2,-r^2$ に使う。$c$ の素因数しか現れないので
+\[\frac{s^{2j}+r^{2j}}{c^2}\mid j.\]
+ところが凸性により左辺は $(c^2/2)^{j-1}$ 以上である。ここで $j>1$ だから $j$ を超える。
+\paragraph{一方だけが斜辺と等しい場合}
+$e=z$ なら $r^n\mid c^z-s^z$。$z$ が奇数なら $c+s\mid r^2$ より $c+s\mid 2s^z$ となる。$c+s>2$ は $s$ と互いに素である。偶数 $z=2j$ なら $c^2-s^2=r^2$ に付値の補題を使い、$r^{n-2}\mid j$ を得る。$2\mid r$ のときは確かに $4\mid r^2$ である。$r\ge3$、$n\ge 2j+1$ に反する。
+\paragraph{両方とも斜辺を超え、互いに異なる場合}
+$z<e<n$ とする。$p\mid k$ で三項の付値の最小値を取る項は少なくとも二つある。唯一なら、その冪を払って $p$ を法に見ると一項だけが零にならない。従って $p\mid c$、$p\nmid sr$ であり、$(e-z)v_p(k)=zv_p(c)$。$k$ の素因数だけからなる $c$ の部分を $D'$ とすると
+\[s^e+k^{n-e}r^n=(c/D')^z\le (c/2)^z.\]
+左辺は長い方の脚の $z$ 乗を超え、その脚自体が $c/2$ より大きい。
+\section{最小の付値を二か所で取る}\label{powers}
+以上で $k>1$ なら $e<z<n$ となった。同じ検査を再び行う。今度は $p\mid k$ に対して $p\mid s$ が必要であり、$r,c$ は $p$ で割れない。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=6mm]
+\draw[ax](-.6,0)--(9.6,0);
+\draw[ax](-.6,0)--(-.6,6.5)node[above]{$v_p$};
+\fill[tealbook!50](.6,0)rectangle(2.2,2);
+\fill[coral!46](.6,2)rectangle(2.2,4);
+\fill[tealbook!50](4,0)rectangle(5.6,4);
+\fill[tealbook!50](7.4,0)rectangle(9,5.6);
+\draw[coral,dashed,thick](-.6,4)--(9.6,4);
+\node at(1.4,1){$e b$};\node at(1.4,3){$e a$};
+\node at(4.8,2){$z b$};\node at(8.2,2.8){$n b$};
+\foreach \x/\t in {1.4/{(ks)^e},4.8/{(kc)^z},8.2/{(kr)^n}}{\node[below]at(\x,0){$\t$};}
+\end{tikzpicture}
+\captionof{figure}{$a=v_p(s),b=v_p(k)$。左の付値に $ea$ が加わって中央と同じ高さになる。棒は関係を示す模式図である。}
+\end{panel}
+\begin{prop}[共通因子の分解]
+$g=(e,z), f=e/g,d=(z-e)/g,m_0=f(n-z)$ と置く。$k>1$ の標準解以外から、一意な $t>1,E\ge1$ が得られ、
+\[k=t^f,\qquad s=t^d E,\qquad (t,E)=1,\qquad E^e+\tz r^n=c^z.\]
+最後の三項は二つずつ互いに素である。
+\end{prop}
+\begin{proof}
+図の等式は $f v_p(s)=d v_p(k)$。$(d,f)=1$ なので $(v_p(s),v_p(k))=(d b_p,f b_p)$ と一意に書ける。$t=\prod_{p\mid k}p^{b_p}$ とすれば $s$ の $p\mid k$ の部分は全て $t^d$ に入っている。残りを $E$ とし、元の式を $k^z$ で割る。$e(f+d)=zf$ により第一項は $E^e$ になる。互いに素であることは $(t,E)=1$ と原始性から従う。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$(e,z,n)=(3,6,7)$};\node[alt,text width=31mm](b)at(4.6,0){$f=d=m_0=1$\\$k=t,\ s=tE$};\node[blk,text width=31mm](c)at(9.2,0){$E^3+tr^7=c^6$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後まで残る指数のとき、倍率は一乗で新しい式に現れる。}
+\end{panel}
+\section{倍率が一のときに残る条件}\label{prim}
+$k=1$ では $t=1,E=s$ として最後の式を使える。$z=2$ で未決なのは $s+r^n=c^2$、$n>2$ だけであり、$r^2\mid s(s-1)$ より $r^2\mid s-1$ となって大きさが合わない。
+\paragraph{隣り合う指数}
+$e\le2,n=z+1$ と仮定し、$z$ が偶数なら $w=r$、奇数なら $w=c$ とする。$r^2\equiv c^2\pmod{s^2}$ より $s^e+(w-1)w^z\equiv0\pmod{s^2}$。$e=2$ なら $s^2\mid w-1$。$e=1$ ならまず $w\equiv1\pmod s$、次いで $s^2\mid s+w-1$。ともに $0<w-1<s+w-1<2c-1\le s^2$ に反する。
+\paragraph{指数の公約数}
+どの $k$ でも $j=(n,z)>1$ なら二つの $j$ 乗の差を因数分解して
+\[(ks)^e=(kc)^z-(kr)^n>(kc)^{z-z/j}.\]
+従って $e>z-z/j$。$z<n<2z$ なら $j>1$ は $z\ge4$ でしか起こらないから、$e\le2$ のとき $(n,z)=1$ である。
+\clearpage
+\exercises
+\begin{exercise}
+$e=2,z=5,n=6$ で $k$ と $s$ を $t,E$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$g=1,f=2,d=3$ より $k=t^2,s=t^3E$。$m_0=2$ である。
+\end{proof}
+\begin{exercise}
+$e=2,z=6,n=7$ でも $k$ は平方になるか。
+\end{exercise}
+\begin{proof}[解答]
+$g=2,f=1$ なので分解から分かるのは $k=t$、$s=t^2E$ までである。平方という条件は出ない。
+\end{proof}
+\begin{exercise}
+$j>1$ のとき、二つの $j$ 乗の差の評価が真に大きくなる理由を説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+大きい底を $A$、小さい底を $B$ とする。$A-B\ge1$ で、もう一つの因子は $A^{j-1}$ に少なくとも一つの正の項を足したものになる。
+\end{proof}
+\begin{exercise}
+$k=1,e\le2,z=6$ なら $n$ の候補は何か。
+\end{exercise}
+\begin{proof}[解答]
+$8\le n<12$ と $(n,6)=1$ より $11$ だけである。
+\end{proof}
+\chapter{小さい指数と有限の探索}\label{c2}
+\Cl{原典 pp.3–8、定理1.2、命題2.4、3.1、補題3.3–3.9。まず $c$ の大きさによらない議論を読み、最後に $c$ と $z$ に上限を付ける。}
+\section{第五乗の手前まで}\label{low}
+\begin{theorem}[原典の定理1.2]
+次の三範囲では標準解だけがある。いずれか一つに該当すればよい。
+\begin{center}\small\begin{tabular}{ccc}\toprule 斜辺の指数&脚の小さい方の指数&倍率\\\midrule $z\le4$&任意&任意\\$z=5$&一&任意\\$z\le6$&二以下&一\\\bottomrule\end{tabular}\end{center}
+\end{theorem}
+$z=2$ で $k>1$ に残るのは $(1,2,3)$ である。どのように整数の取り得る値を狭めるか、この場合を詳しく見る。
+\begin{example}[辺の差を二回掛ける]
+$s+k^2r^3=kc^2$ を $r^2$ で見ると $ks\equiv1\pmod{r^2}$。$D=c-s$、$h=(ks-1)/r^2$ と置く。$r^2=D(2s+D)$ を使えば
+\[hD^2+1=s(k-2hD).\]
+左辺は正の $s$ の倍数である。他方、$kr^3<c^2$ より
+\[hD^2<\frac{sc^2}{\sqrt D(c+s)^{5/2}}<\frac{s}{\sqrt c}.\]
+$s\ge3,c\ge5$ だから $hD^2+1<s$ となる。同じ補題2.3では $(2,3,4)$ について $kc-1$ を $r^2$ で割り、$k=2$ という平方でない値に追い込む。
+\end{example}
+\paragraph{三乗と四乗}
+$z=3$、$k=1$、両脚の指数が三以上なら、両方が四以上のとき $s^4+r^4\ge c^4/2>c^3$。一方が三なら $c+s\mid r^2\mid c^3-s^3$ から矛盾する。$z=4$ では原典の補題2.2と命題2.4が、指数の一つが四の場合と $(3,4,n)$、$n\ge5$ をそれぞれ除く。後者の要点は $4hD^2-t^2$ という正の整数を三未満に抑えることである。ここでの $h$ は命題2.4の整数で、値は四を法に零か三に限られる。
+\section{小さい正の誤差を作る}\label{approx}
+$e\le2$、$3\le z\le6$ とし、$X=kc,Y=kr,Z=ks$ と略す。この節の $S,T$ は正の実平方根である。
+\[U=X+Z=S^2,\qquad N=X-Z=T^2,\qquad ST=Y,\qquad q=N/U.\]
+$Z^e+Y^n=X^z$ を $(U/2)^z$ で割る。$h=2z-n$、$K=2^z$ とすれば
+\[V=\frac{KT^n}{S^h}=(1+q)^z-\delta,\qquad \delta=\frac{2^{z-e}(1-q)^e}{U^{z-e}} .\]
+$U\ge8,N\ge1$ より $\delta/q<2^{z-e}/(N U^{z-e-1})\le2<z$、従って $1<V<(1+q)^z<K$。これを $U$ について解き直すと
+\[\left(\frac{K}{(1+q)^z}\right)^{2/h}N^{n/h}< U < K^{2/h}N^{n/h}.\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$U$ の下界};\node[alt,text width=31mm](b)at(4.6,0){$q=N/U$ の上界};\node[blk,text width=31mm](c)at(9.2,0){$(1+q)^z$ の上界};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右から左に戻って $U$ の下界を更新できる。これが近似の誤差を小さくする。}
+\end{panel}
+\begin{example}[$(z,n)=(3,5)$ の誤差を平方する]
+$h=1$。$N=1$ なら $q\le1/8$、$N\ge2$ でも $U>N^5$ より $q<1/16$。$C=3+3q+q^2$ と書けば
+\[0<8T^5-S=S(qC-\delta)<\frac{CV}{8T^3}<1.\]
+最後に $C\le3(1+q)^2$、$V<(1+q)^3$、$3(9/8)^5<8$ を使った。$S,T$ が整数である必要はない。差の平方が
+\[64N^5-16YN^2+U\]
+という整数だからである。従って矛盾する。
+\end{example}
+\paragraph{どこまで同じ手で届くか}
+$z+2\le n<2z$ かつ $(z,n)=1$ なら候補は次の六組で尽きる。
+\begin{center}\small\begin{tabular}{ccc}\toprule $h$&$(z,n)$&原典の処理\\\midrule 1&$(3,5),(4,7),(5,9),(6,11)$&補題3.3、誤差の平方\\2&$(5,8)$&補題3.3、一次項まで残す\\3&$(5,7)$&補題3.4、二度目の消去\\\bottomrule\end{tabular}\end{center}
+$h=3$ で小さい項まで消すには、誤差に $KT^{n-4}$ を掛ける。$F=(1+q)^z$、$C=(F-1-zq)/q^2$ とし、$FC=a+bq+q^2H$ と書く。積 $KT^{n-4}S^3q^2=UV$ を使うと
+\[\begin{aligned}P&=KT^{n-4}(S^3+zST^2-KT^n)+aU+bN\\&=-\frac{N^2}{U}H+\delta(UC+KT^{n-4}S^3).\end{aligned}\]
+$z=5,n=7$ では $a=10,b=60$。原典は負号と $P/k$ の十六を法とする制約を合わせる。このように誤差の低次の項を選んで消す工夫が第6章にも現れる。
+\section{一つだけ大きい指数}\label{adjacent}
+$n=z+1$、$e\le2$ なら $k>1$。第1章と同じ $w$ を用い、第1章の分解後の式を $E^2$ で調べると、原典の補題3.2の条件は
+\[E^2\mid kw-1\quad(e=2),\qquad E^2\mid kw-1+ks\quad(e=1).\]
+後者では $kw\equiv1\pmod E$ を先に得てから $k^z$ を掛け、$Ek^z=ks$ を使う。$e=2$ の $(2,4,5)$ は補題3.5がこれを利用する。
+
+$e=1$ では $Z=X^z-Y^{z+1}$ が決まる。$X,Y$ をある法の下で全て動かし、$X^2\equiv Y^2+Z^2$ を満たすときだけ $U,N,Y$ の整係数多項式を評価できる。補題3.6では $z=4$ で別途 $0<P<150$ と抑えた整数
+\[\begin{aligned}P={}&17728N^2+69632N^4+155Y-84992YN^2\\&+15264Y^2-4352Y^3+4224U^2\end{aligned}\]
+が使われる。各法で許される余りとの共通部分を取ると次のようになる。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=7mm]
+\foreach \x/\n/\v in {0/a/{1,\ldots,149},3.7/b/{39,84,99,114},7.2/c/{84,99,114},10.3/d/{99}}{\node[blk](\n)at(\x,0){$\v$};}
+\draw[go](a)--node[above,font=\small]{$9,11,25$}(b);
+\draw[go](b)--node[above]{$7$}(c);
+\draw[go](c)--node[above]{$13$}(d);
+\node[alt](e)at(10.3,-1.75){該当なし};\draw[go](d)--node[right]{$19$}(e);
+\end{tikzpicture}
+\captionof{figure}{補題3.6の多項式に対して残る整数。本巻では六つの法の計 $1\,406$ 組について余りを計算した。}
+\end{panel}
+$z=5$ では補題3.7が別の整数を $0<P<39$ に入れ、法 $16,3,7,11$ で排除する。この四表も計 $435$ 組から再現した。$z=3$ は原典 p.7 末の $0<8N^2-3N-U<1$ で終わる。以上の誤差評価のうち、補題3.4–3.7の詳細な係数の選択と上下界には原典の証明を用いた。
+\section{倍率を無限に走らせずに済む理由}\label{box}
+\begin{lemma}[原典の補題3.8]
+$(s,r,c)$ と $n>z$ を固定し $j=n-z$ と書く。$e<z$ の解があるなら、倍率は
+\[k=\floor{\left(\frac{c^z-1}{r^n}\right)^{1/j}}.\]
+\end{lemma}
+\begin{proof}
+$C=c^z,R=r^n,A=C-k^jR$ と置く。整数 $A$ は正で、$A=(ks)^e/k^z<C/(kc)$。従って $(k+1)A<C$ である。そのため
+\[((k+1)^j-k^j)R\ge k^{j-1}R=(C-A)/k>A.\]
+$k^jR\le C-1$ かつ $(k+1)^jR>C$ となる。
+\end{proof}
+\paragraph{有限範囲の再計算}
+原典の補題3.9は $c\le2^{17}$、$z\le24$ を全ての $k$ について除外する。原始三つ組は序章の $u>v\ge1$、$u^2+v^2\le2^{17}$ のうち偶奇が異なり互いに素なものから作る。両脚を入れ替えながら $3\le z\le24$、$1\le j<z$ の順に $R=r^{z+j}$ を計算し、$R\ge C$ になればその $z$ での探索を終える。
+
+$k=1$ では $C-R$ が $s^1$ から $s^{47}$ の一つかを調べる。$2^jR<C$ のときは、さらに補題の整数根を使う。$k^z(C-k^jR)$ を $ks$ で高々 $z-1$ 回、余りが出るまで割り、ちょうど一に達するかを確かめる。
+\begin{center}\small\begin{tabular}{lr}\toprule 検査項目&本巻の再計算\\\midrule 原始三つ組&$20\,868$\\$k=1$ での冪の検索&$697\,619$\\$k>1$ の候補&$625\,345$\\商と余りの計算&$636\,585$\\標準解以外&$0$\\\bottomrule\end{tabular}\end{center}
+\notice{次の章への入力}{$z\le24$ なら $c>2^{17}$ とできる。$z\ge25$ にはこの計算を適用できず、$c\ge5$ を使う。この境界を忘れると高さの比較が過大になる。}
+\exercises
+\begin{exercise}
+$U=9,N=1$ はどの原始三つ組と脚の順を与えるか。
+\end{exercise}
+\begin{proof}[解答]
+$X=5,Z=4,Y=3$ より $k=1$、$(s,r,c)=(4,3,5)$。
+\end{proof}
+\begin{exercise}
+$(5,8)$ で $S^h(1+zq)-KT^n$ が整数になる理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+$h=2$ なので $U+5N-32N^4$ になる。
+\end{proof}
+\begin{exercise}
+$s=4,r=3,c=5,z=3,n=4$ で補題の倍率を計算し、解かを確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$k=\floor{124/81}=1$。$125-81=44$ は四の冪ではない。補題は必要条件だけを与える。
+\end{proof}
+\begin{exercise}
+$k=1$ にも $e<z$ を要求してよいか。
+\end{exercise}
+\begin{proof}[解答]
+この探索では許されない。両脚の指数が三以上のときも含めるため、$e<2z\le48$ を使って冪の表を作る。
+\end{proof}
+\chapter{二面体被覆で一つの高さを測る}\label{c3}
+\Cl{原典 pp.9–12、系4.1、補題4.2、命題4.3。ここから $\log$ は自然対数。脚を使った式は章末で戻す。$U,q$ は第2章の平方根や比とは別に定める。}
+\section{和を六つの点に変える}\label{cover}
+二つずつ互いに素な非零整数 $A,B,C$ を
+\[A=B+C,\quad 0<A\le\min(\abs B,\abs C),\quad M=\max(\abs B,\abs C),\quad\pa=A/M\]
+となるように置く。例えば $1=5-4$ で $B=-4,C=5$ と取れる。同符号では条件を満たせない。二つの符号が違うので $-B/C$ は正で、一ではない。
+\begin{definition}[被覆の点]
+一の原始三乗根 $\zeta$ を固定して
+\[q^2=-B/C,\qquad U^3=(1+q)/(1-q),\qquad P_U=[1-U:\zeta-\zeta^2U]\]
+とする。角括弧では二つの座標を同じ非零数倍した点を同一視する。
+\end{definition}
+$q$ の符号を変えると $U^3$ が逆数になる。$U$ を $\zeta U$ に変える操作と、$1/U$ に変える操作は、正三角形の回転と反転と同じ関係をもつ。これが二面体という名の由来である。$q$ は実数で $\abs U\ne1$ なので六つの選択は異なる。さらに $U$ から $P_U$ への一次分数変換の行列式は零でない。
+\begin{panel}
+\begin{tikzpicture}[x=8mm,y=8mm]
+\foreach \x/\n in {0/{$A=B+C$},4/{$q$ と $-q$}}{\node[blk]at(\x,0){\n};}
+\draw[go](1.8,0)--(2.5,0);
+\foreach \i in {0,1,2}{
+\draw[tealbook,thick](10,0)++(90+120*\i:1.9)--++(240+120*\i:3.291);
+\draw[coral,thick](10,0)++(90+120*\i:.92)--++(240+120*\i:1.593);
+\draw[slate,dotted](10,0)++(90+120*\i:.92)--++(90+120*\i:.98);
+\fill[tealbook](10,0)++(90+120*\i:1.9)circle(2pt);
+\fill[coral](10,0)++(90+120*\i:.92)circle(2pt);}
+\draw[go](5.62,.22)--(7.8,1.2);
+\draw[go](5.62,-.22)--(7.8,-1.2);
+\node[right]at(10,1.9){$U$};
+\node at(10,.04){\small $1/U$};
+\end{tikzpicture}
+\captionof{figure}{$U$ の候補を二つの三角形に分けた模式図。点線は互いに逆になる代表から始めて同じ回数だけ回転した組を結んでいる。}
+\end{panel}
+\paragraph{有理点でないこと}
+実際の複素共役では $\zeta$ も共役になる。$\ol{P_U}=P_{1/\ol U}$ であり、もし $P_U$ が有理なら $U=1/\ol U$ となって矛盾する。この事実は、ある一本の直線に重みが偏った場合に効く。
+\section{短い方向と長い方向}\label{metric}
+$K$ を必要な点と共役を含む有限ガロア数体とし、$v\mid p$ では $n_v=[K_v:\Qp]/[K:\Q]$ とする。$\abs p_v=p^{-1}$、有限素点での行ベクトルのノルムは二成分の最大値。無限素点では次の $L$ を使う。
+\[LL^{\mathsf T}=\frac2{\sqrt3}\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},\qquad \det L=1.\]
+非零行 $x$ に対し
+\[\hmark([x])=\frac1{[K:\Q]}\sum_{\iota:K\hookrightarrow\C}\log\norm{\iota(x)L}_2+\sum_{v\ \mathrm{有限}}n_v\log\norm x_v .\]
+積公式により代表の取り方に依存しない。原始整数行 $(r,s)$ の有限部分は零で、無限部分では長さの二乗が $2(r^2+rs+s^2)/\sqrt3$ になる。
+\begin{center}\small\begin{tabular}{ccc}\toprule 旗の型&符号を除いた代表&高さ $S_j$\\\midrule 短い旗 $j=0$&$(0,1),(1,-1),(1,0)$&$\tfrac12\log2-\tfrac14\log3$\\長い旗 $j=1$&$(2,-1),(1,1),(1,-2)$&$\tfrac12\log2+\tfrac14\log3$\\\bottomrule\end{tabular}\end{center}
+ここで旗とは二次元空間の中の一次元の方向を指定することである。上の二行は $U^3=1,-1$ の点での方向に対応する。例えば $U=1$ で第一成分は零、$U=-1$ で $(2,-1)$ になる。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=9mm]
+\begin{scope}[shift={(0,0)}]
+\foreach \a in {0,60,120}{\draw[tealbook,thick](\a:1.23)--(\a+180:1.23);}
+\foreach \a in {30,90,150}{\draw[coral,thick](\a:2.13)--(\a+180:2.13);}
+\draw[dotted,slate](0,0)circle(1.23);
+\draw[dotted,slate](0,0)circle(2.13);
+\end{scope}
+\node[blk,align=left]at(5,.98){短い旗 $\ S_0$\\$r^2+rs+s^2=1$};
+\node[alt]at(5,-.98){長い旗 $\ S_1$\\$r^2+rs+s^2=3$};
+\end{tikzpicture}
+\captionof{figure}{$L$ を掛けた後の方向。長い方の半径は短い方の $\sqrt3$ 倍となる。}
+\end{panel}
+\section{算術テンソル幾何から入る不等式}\label{spectral}
+二つの周波数区間を $[1,h),[h,H_1)$、$h=11/4,H_1=19/5$ とし、同じ $P=P_U$ を一つ固定する。各区間で二層、一層ずつ読む、という意味で重複度を $f=2,1$ とする。外では $f=0$。$\ddR(x)=\dd x/x^2$ とし
+\[R=\int f\ddR=2-1/h-1/H_1=\frac{287}{209},\qquad \ta=\frac{1-1/h}{R}=\frac{19}{41}.\]
+各有限素点で整数基底の第一行 $\pa_v$ が指定する旗に重み $W_v=w_v\log p\ge0$ を置く。重みが正の場所は有限個。$S_v=\hmark([\pa_v])$ とする。原典は前の条件を全て満たす列について、各段で読める零でない値の付値の最小値を集計し $D_v^0$ と書く。これを次章で下から評価する。
+
+同じ素数の異なる段の重なりは
+\[C_p^0=(\log p)\sum_{a\ge1}\int f(x)f(x/p^a)\ddR(x),\qquad C^0=\sum_p C_p^0\]
+である。$H_1<4$ なので $p^a$ は二と三しかない。
+\begin{theorem}[一つの標点に対する比較（原典の系4.1）]
+$P$ の異なるガロア共役に総量 $R$ を均等に置き、各旗の直線に $n_vW_v$ を加える。どの直線も総量の半分を超えないとき
+\[\sum_{v\ \mathrm{有限}}n_v(D_v^0-C_p^0/2-W_v S_v)\le R\hmark(P)+(C_P+D_+)/2.\]
+\end{theorem}
+これは \Href{絶対スペクトル高さ不等式} の定理2.1を上の $L,f,P$ に使ったもの。$C_P$ は同方向の項、$D_+$ は反射項の符号を全て正に置き換えた上界である。以下では、この二つを含む一つの数だけが必要になる。
+
+逆数区間 $[1/H_1,1/h],[1/h,1]$ では $\ddR$ が普通の長さになる。$C_P,D_+$ の式は原典 p.10 冒頭にあり、$F(x)=x\log x$、$F(0)=0$ の二階微分を用いる。例えば異なる二つの区間 $[a,b],[b,d]$ 間の核 $1/(t'-t)$ の積分は $F(d-a)-F(b-a)-F(d-b)$ となる。本巻で値を計算すると
+\[\begin{aligned} C^0&=\tfrac{156}{209}\log2+\tfrac{8}{57}\log3,\quad C_P\simeq-2.070442,\quad D_+\simeq0.379509,\\(C_P+D_++C^0)/(2R)&\simeq-0.371163869612.\end{aligned}\]
+厳密な端点には原典の式(4.3)の対数の剰余評価と補題4.2を使う。
+\section{重みの制約を外し、六点を平均する}\label{dihedral}
+$g_v$ が有限個の場所を除いて零で $Rg_v\log p\le D_v^0-W_vS_v$ とする。系の適用範囲なら $\sum_{v\mid p}n_v=1$ を使って
+\[\sum_v n_vg_v\log p<\hmark(P)-0.371\]
+を得る。$v$ の和は有限素点を表す。半分を超える直線があるときも、同じ結論が原典の補題4.2で保たれる。
+\paragraph{なぜ一本の直線を調べればよいか}
+$P$ は非有理で、どの共役にも $R/2$ 以下しか来ない。重すぎる直線は従って有理な旗である。その原始行を $\alpha$、上と外の重みを $W_1,W_2$ とすると $W_1-W_2>R$。$P=[x]$ と旗の近さの総和は、行列式と積公式から
+\[\sum_v n_v\log\frac{\norm x_v}{\abs{\det(\alpha,x)}_v}\le \hmark(P)+\hmark(\alpha).\]
+原典 p.11 の列の選択により、旗の費用を引いた後の定数は高々 $C^0/R-\tfrac12\log(hH_1)<-0.684$ になる。偏りを許すのはこの別計算による。
+\paragraph{大きい項の六分の一}
+$\mu^3=1-q,\lambda=\mu U$ と置く。$P_U$ を表す行 $\mu(1,\zeta)-\lambda(1,\zeta^2)$ の二成分の小さい方の付値を $-v(C)/6+\delta_v$ と書く。六点で $\sum_{v\mid p}n_v(g_v+\delta_v)$ を平均したものを $G_p$ とする。二行 $(1,\zeta),(1,\zeta^2)$ は $L$ を掛けた後に直交し、長さの二乗はともに $\sqrt3$ である。従って
+\[Z=(\abs C/M)^{1/3}\bigl(\abs{1+q}^{2/3}+\abs{1-q}^{2/3}\bigr)\]
+の三乗を展開し、$\abs{1-q^2}=\abs{A/C}$ を使うと次の結論を得る。
+\begin{prop}[原典の式(4.5)]
+$\RD=\tfrac12\log Z$、$Z^3=4-2\pa+3\pa^{2/3}Z$、$Z>0$ とすると
+\[\sum_p G_p\log p<\frac{\log M}{6}+\RD+\frac14\log3-0.371 .\]
+\end{prop}
+有限部分の $\log\abs C/6$ が無限部分の換算と合わさって $\log M/6$ となる。六点が一つのガロア軌道をなすという仮定は使っていない。この上界に、各素数から集める下界をぶつける。
+\clearpage
+\exercises
+\begin{exercise}
+$A=1,B=-4,C=5$ で $q^2,\pa$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$q^2=4/5$、$M=5$ より $\pa=1/5$。
+\end{proof}
+\begin{exercise}
+$S_1-S_0$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$\tfrac12\log3$。同じ重みなら長い旗のほうが費用が大きい。
+\end{proof}
+\begin{exercise}
+$p=3$ のとき $C_p^0/\log p$ を直接積分せよ。
+\end{exercise}
+\begin{proof}[解答]
+$3\le x<19/5$ で $f(x)=1,f(x/3)=2$ なので $2(1/3-5/19)=8/57$。
+\end{proof}
+\begin{exercise}
+三次方程式が正の根を一つだけもつことを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$Z^2-(4-2\pa)/Z$ は $Z>0$ で狭義増加で、負の無限大から正の無限大まで動く。これを $3\pa^{2/3}$ と比べる。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{素数ごとの下界を四つの積分で作る}\label{c4}
+\Cl{原典 pp.9、12–15、補題5.1–5.3、式(5.1)、(5.2)。ここでは $v(p)=1$ とする。対数に戻すときは $\log p$ を一度だけ掛ける。}
+\section{一層目の値と二層目の係数}\label{coeff}
+旗の方向を整数基底の第一行 $\alpha_v$ に取り、もう一行を $\beta_v$ とする。点を $[\alpha_v+\sigma\beta_v]$ と書くと、$\sigma$ の付値が大きいほど旗に近い。一層目で同じ値をもつ二つの持ち上げが、次の層でどの程度違うかも必要になる。
+\paragraph{一次の差を読む環}
+$\C_p$ の整数環を $\mathcal O_{\C_p}$ とし、
+\[V=\varprojlim_{x\mapsto x^p}\mathcal O_{\C_p}/p,\quad \AB=W(V),\quad \xi=p-\langle p\rangle\]
+とする。$W$ は Witt ベクトル、山括弧は両立する冪根の系に対応する乗法的な代表である。原典の補題5.1によれば、$\theta\langle t\rangle=t$ とする写像 $\theta$ の核は $\xi\AB$。$\AB[1/p]/(\xi^2)$ では代数的な $t$ の代数的持ち上げ $\widetilde t$ と山括弧との間に
+\[\widetilde t=\langle t\rangle+\xi\pd t\]
+と書ける。係数は $\C_p$ で読む。根の選択を変えたときの $\pd t$ の違いは $t\mathcal O_{\C_p}$ に入る。通常の微分と全て同じ規則で計算することはできない。
+\paragraph{原典から使う付値の条件}
+分岐指数 $b$ が $p$ と互いに素な順分岐の場合、積の規則と一様化元の多項式を使うと、整な $t$ について
+\[v(\pd t)\ge \max\{-1+1/b,v(t)-1\}.\]
+原典の補題5.1が与えるこの評価は、接触の次数が大きいほど二層目でも多くの付値を確保できるという形で働く。激しく分岐し得る二と三では別に点検する。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$P=[\alpha_v+\sigma\beta_v]$};\node[alt,text width=31mm](b)at(4.6,0){$v(\sigma)\ge\ell$\\$v(\pd\sigma)\ge d$};\node[blk,text width=31mm](c)at(9.2,0){重み $w$ を選び\\$J_j(\ell,d,w)$ を得る};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$\ell$ は旗への近さ、$d$ は持ち上げの一次の差に対する下界である。}
+\end{panel}
+\section{素数がどの項を割るか}\label{contact}
+$p$ が $A,B,C$ のいずれかを割るとき、その一項だけの付値を $m>0$ とする。$p\mid B$ なら短い旗、$p\mid C$ なら長い旗を使う。$p>3$ で $p\mid B$ なら $v(q)=m/2$ なので
+\[U^3-1=2q/(1-q)\]
+の付値も $m/2$。一の三乗根は剰余体で区別でき、三つの因子 $U-\omega$ のうち一つだけがこの付値をもつ。旗との行列式にはさらに $\zeta-\zeta^2$ が掛かるが、ここでは単元である。同様に $p\mid C$ なら $1/q$ と $-U$ を使う。
+\paragraph{二と三で変わる値}
+原典の補題5.2を使う。表中の $\delta_v$ は第3章で点の座標を正規化したときの補正である。$a_+=\max(a,0)$ と書く。
+\begin{center}\small\begin{tabular}{lccc}\toprule 条件&$\ell$&$d$&$\delta_v$\\\midrule $p>3,\ p\mid BC$&$m/2$&$m/2-1$&0\\$p>3,\ p\mid A$&0&$-(1-m/3)_+$&0\\$2\mid BC$&$1+m/2$&$m/2-1$&0\\$2\mid A,\ m=2$ または $m\ge5$&0&0&$1/3$\\$2\mid A,\ m=3,4$&0&$-2/3$&$1/3$\\$3\mid A$&0&$-1/2-(1-m/3)_+$&0\\$3\mid B,\ m\ge3$&$(m-3)/2$&$\max(-1/2,(m-5)/2)$&$1/2$\\$3\mid B,\ m=1,2$&0&$m/6-3/2$&$m/6$\\$3\mid C,\ m\ge3$&$(m-1)/2$&$(m-3)/2$&0\\$3\mid C,\ m=1,2$&0&$(m-3)/2$&0\\\bottomrule\end{tabular}\end{center}
+二では分子の二が接触に一を加える。三では $\rho=\zeta-\zeta^2$ に対し $\rho^2=-3$ であり、三つの根を単元の差で分離できない。原典 pp.13–14 は $m\ge3$ のとき $\epsilon=1,-1$ を $B,C$ に対応させ、$(\epsilon U-1)/\rho$ を新しい変数にする。剰余多項式の導関数が $-1$ になるため小さい根を区別できる。$m=1,2$ の特殊な行には同じ議論を流用しない。
+
+この後 $A=E^e$ とする。$E$ が偶数なら $t$ が奇数で、$4\mid s$ から $4\mid E$ となる。従って $2\mid A$ で $m=1$ の行は不要である。
+\section{二層の最小値を積分する}\label{pivots}
+周波数 $x$ と重み $w$ の積を $y=wx$ とする。$a=v(\sigma),b'=v(\pd\sigma)$、$r=\min(y,a)$ と置く。一つの周波数だけを考え、原典の補題5.3で共通のずれ $-y/2$ を除いた第一の最小付値は $r$。その値を零にした列について、$\xi$ で割った次の読み取りには $r$ と $b'+y-r$ が現れる。従って一層だけなら $r-y/2$、二層の和なら
+\[r+\min(r,b'+y-r)-y=\min(y,b',2a-y).\]
+別の周波数で課した条件を外すと候補が広がるので、この計算は下界として使える。重なりの $C_p^0$ は第3章の定数に残してある。
+\begin{definition}[旗の費用を引いた値]
+旗の型 $j$ と接触の下界 $\ell,d$ に対して
+\[\begin{aligned} R J_j(\ell,d,w)={}&\int_1^h\min(wx,d,2\ell-wx)\frac{\dd x}{x^2}\\ &+\int_h^{H_1}\min(wx/2,\ell-wx/2)\frac{\dd x}{x^2}-S_jw.\end{aligned}\]
+原典の式(5.1)により $g_v=J_j(\ell,d,w)$ を使える。
+\end{definition}
+$w=0$ とすれば $-\ta(-d)_+$ になる。例えば $2\mid A,m=3,4$ の行では補正も入れて $1/3-2\ta/3=1/41$ を確保できる。$3\mid B,m=1$ では $1/6-4\ta/3=-37/82$ である。零の重みでも二層目に損失があり得る。
+\section{交点を有理数で書く}\label{integrals}
+\begin{example}[短い旗で $m=9$ の場合]
+$\ell=9/2,d=7/2,w=47/20$ を選ぶ。第一積分の最小値は $wx$ から $7/2$、さらに $9-wx$ へと変わる。その境目は $70/47$ と $110/47$。第二積分では全域で $9/2-wx/2$ を採用する。
+\begin{panel}
+\begin{tikzpicture}[x=30mm,y=10mm]
+\draw[ax](.85,0)--(4,0)node[right]{$x$};
+\draw[ax](1,-.1)--(1,4.3);
+\draw[slate,dashed](1,3.5)--(2.75,3.5);
+\draw[slate,dotted](2.75,0)--(2.75,3.9);
+\draw[tealbook,very thick](1,2.35)--(1.48936,3.5)--(2.34043,3.5)--(2.75,2.5375);
+\draw[coral,very thick](2.75,1.26875)--(3.8,.035);
+\foreach \x/\y/\v in {1/2.35/1,1.48936/3.5/{70/47},2.34043/3.5/{110/47},2.75/1.26875/h,3.8/.035/H_1}{
+\draw[slate,dotted](\x,0)--(\x,\y);
+\node[below,font=\small]at(\x,0){$\v$};}
+\node[below]at(1.87,3.4){二層};\node[above]at(3.33,1.25){一層};
+\end{tikzpicture}
+\captionof{figure}{積分前の最小値。$h$ を境に層の数が変わる。実際にはさらに $x^2$ で割る。}
+\end{panel}
+各部分では $(ax+b)/x^2$ の原始関数が $a\log x-b/x$ である。二つの積分は順に約 $1.98440953522,0.07215792786$。$S_0w$ を引き $R$ で割ると $1.3745604087536\ldots$ となる。厳密な比較には原典 p.15 の有理数による挟み撃ちを用いる。
+\end{example}
+\begin{center}\small\begin{tabular}{cccccc}\toprule 記号&型&$\ell$&$d$&$w$&$J_j$ が超える値\\\midrule $U_6$&0&3&2&1.52&0.84091\\$U_9$&0&4.5&3.5&2.35&1.37456\\$V_5$&1&2.5&1.5&0.79&0.27352\\$V_7$&1&3.5&2.5&1.21&0.42363\\\bottomrule\end{tabular}\end{center}
+\paragraph{四つから他の値を作る}
+線形形式の最小値は、入力の和に対してそれぞれの最小値の和以上になる。非負の定数倍も保つ。従って同じ型の三つ組は重みも含めて加えられる。$U_5=3U_6/4,\ U_7=(2U_6+U_9)/3,\ U_8=(U_6+2U_9)/3,\ V_6=(V_5+V_7)/2$ とする。$U_5$ は $\ell=9/4$ で足りる。次は $J_0(U_m)>mb_m$、$J_1(V_m)>mg_m$ を与える原典の式(5.2)の表である。
+\begin{center}\small\begin{tabular}{cccccc}\toprule $m$&5&6&7&8&9\\\midrule $b_m$&.126&.14015&.14554&.14958&.1527\\$g_m$&.0547&.05809&.0605&用いない&用いない\\\bottomrule\end{tabular}\end{center}
+\exercises
+\begin{exercise}
+$v(\sigma)\ge4,v(\pd\sigma)\ge3$ なら $U_8$ を使えるか。
+\end{exercise}
+\begin{proof}[解答]
+使える。$(U_6+2U_9)/3$ の第一、第二成分はちょうど $4,3$ である。
+\end{proof}
+\begin{exercise}
+$3\mid B,m=2$ で零の重みを選んだ下界は何か。
+\end{exercise}
+\begin{proof}[解答]
+$1/3-\ta(3/2-1/3)=-17/82$。
+\end{proof}
+\begin{exercise}
+$V_6$ の第三成分と $6g_6$ を比較するのが適切でない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+第三成分は $(.79+1.21)/2=1$ という選んだ重みである。比較すべき量は積分後の $J_1(V_6)>(.27352+.42363)/2=.348575>6g_6$ である。
+\end{proof}
+\begin{exercise}
+第一積分で $\ell=3,d=2,w=38/25$ なら、最小の直線が変わるのはどこか。
+\end{exercise}
+\begin{proof}[解答]
+$wx=2$ と $6-wx=2$ の解 $25/19,50/19$。二本の斜線同士が交わる $75/38$ では定数二が小さい。
+\end{proof}
+\chapter{斜辺の置き方で変わる指数の範囲}\label{c5}
+\Cl{原典 pp.15–18、補題6.1、命題6.2、6.3、補題7.1、命題7.2。第4章の $b_m,g_m$ を使う。原典に合わせて小数は表示した桁で終わる有理数である。}
+\section{二つの割り当て}\label{positions}
+第1章の $E^e+\tz r^n=c^z$ を $A=B+C$ にする。二つの置き方とも $M=c^z,\pa=E^e/c^z$。$A$ を他の二項の絶対値以下にすることを、それぞれ確認してから用いる。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=9mm]
+\node[blk](a)at(0,0){$A=E^e$};
+\node[blk](b)at(4.1,1.1){$B=-t^{m_0}r^n$};
+\node[alt](c)at(8.25,1.1){$C=c^z$};
+\node[blk](d)at(4.1,-1.1){$B=c^z$};
+\node[alt](e)at(8.25,-1.1){$C=-t^{m_0}r^n$};
+\draw[go](a)--(b);\draw[go](a)--(d);
+\node at(6.15,1.1){$+$};\node at(6.15,-1.1){$+$};
+\node[above,tealbook]at(4.1,1.68){短い旗};\node[above,coral]at(8.25,1.68){長い旗};
+\end{tikzpicture}
+\captionof{figure}{$B,C$ を交換しても右辺は同じだが、素数ごとの係数と小さい付値での損失は異なる。}
+\end{panel}
+第3章の上界から対数をまとめるため
+\[\aln(x)=x-0.371+(1/4+\ta/2)\log3\]
+と置く。$\ta/2$ は三で失ってよい分である。また原典の式(4.6)によれば $0\le b\le.153$ で
+\begin{center}\small\begin{tabular}{ccc}\toprule $\pa$ の上限&$Z$ の上界&$\RD-b\log(1-\pa)$ の上界\\\midrule $1/125$&1.613&.2405\\$2^{-17}$&1.591&.2331\\$2^{-51}$&1.589&.232\\\bottomrule\end{tabular}\end{center}
+例えば第一行では $\pa^{2/3}\le1/25$ を三次式に代入し、$-\log(1-\pa)\le\pa/(1-\pa)$ を使う。$\pa\le1/2$ しかないときは $\RD<.313$ とし、対数の項を別に抑える。
+\section{長い旗に斜辺を置く}\label{long}
+$e\le2,5\le z\le7$ なら $c>2^{17}$。$\pa<c^{e-z}<2^{-51}$ なので $A$ は確かに最小となる。$L=\ta(1-e/3)$ と置く。$B$ の付値には $b=b_{n_0}$、$C$ には $g=g_{z_0}$ を掛ける。
+\begin{center}\small\begin{tabular}{lccc}\toprule 条件&$(n_0,z_0)$&$\mu$&$q_2$\\\midrule $e=2,z=5,n=6$&$(6,5)$&$b$&$.42$\\$z=6,7,\ n=z+1$&$(7,6)$&$b+\ta/2$&0\\$z=7,\ n\ge9$&$(9,7)$&$L(7-e)/e$&$.3\ind_{\{e=1\}}$\\\bottomrule\end{tabular}\end{center}
+最初の二行は $k>1$、最後の行は $k\ge1$。原典の式(6.1)が与える下界は
+\[G_p\ge b v_p(B)+g v_p(C)-L v_p(E)-\mu v_p(k)-\tfrac{\ta}{2}\ind_{\{p=3\}}+q_2\ind_{\{p=2\}}.\]
+\paragraph{下界の読み方}
+$p\mid c$ なら $p>3$。$m=zv_p(c)\ge z_0$ に対し $(m/z_0)V_{z_0}$ を使う。必要な第一係数の下界は $m/2-m/z_0\le m/2-1$ だから、表の条件で足りる。$p\mid r,\ p\ne3$ では同じ理由で $(m/n_0)U_{n_0}$ が使える。$p\mid E$ では重みを零にし、$p\mid k$ では小さい付値で足りない分を $\mu v_p(k)$ に含める。
+
+第二行の $3\mid r$ を例に取ると $m\ge7$ であり、$\tfrac12U_6+\tfrac{m-7}7U_7$ を使える。$m=7$ では必要な組が $(3/2,1)$、使える組は $(2,1)$。$\delta_v=1/2$ を含む値は $.84091/2+1/2>7b_7-\ta/2$。二での加算 $q_2$ を含む各素数の点検は原典 p.16 による。
+
+$\log\abs B=z\log c+\log(1-\pa)$ と $\log C=z\log c$ を代入し、第3章の上界と比べる。必要条件は
+\[z(b+g-1/6)\log c<L\log E+\mu\log k+\aln(.232)-q_2\log2 .\]
+これが原典の式(6.2)である。第三行なら $E k^{(7-e)/e}=s<c$ を使って最初の二項を $L\log c$ より小さくできる。$e=1,2$ の順に、左に移した後の下界は $.19784,2.0180$、右の上界は $.18227,.39021$ で両立しない。
+\section{隣り合うときの小さな差}\label{neighbor}
+最初の二行では $Ek^\lambda<c$ かつ $E^2<\eta kc$ という二つの不等式を使う。$\lambda\le(z-e)/e$ とすれば一つ目が従う。二つ目は第2章の整除から得られるが、$e=1,z=6$ だけは係数 $\eta$ を改善する。
+\begin{lemma}[原典の補題6.1の要点]
+$(e,z,n)=(1,6,7)$、$k>1$ のとき $H=(k(s+r)-1)/E^2$ は六以上の整数である。
+\end{lemma}
+\begin{proof}
+第2章の整除で整数となる。$S=ks=k^6E,Y=kr=1-S+HE^2$ とする。$S+Y^7=(S^2+Y^2)^3$ を $E^3$ で調べると $S\equiv S-HE^2-3S^2$、従って $H\equiv-3k^{12}\pmod E$。一方で $p=3,7$ では $-1$ が平方にならず $p\nmid c$。$E+kr^7=c^6$ より $E+kr\equiv1\pmod p$。$p$ が $kE$ を割らないとき、$k$ を割るとき、$E$ を割るときで $H$ の余りはそれぞれ $0,-1,-3$ となる。この二つの法で一から五が全て消える。
+\end{proof}
+$r/c<c^{-1/7}<1/5$ なので $6E^2<k(s+r)<6kc/5$。ここで $\eta=1/5$ が使える。
+\paragraph{係数を選んで消去する}
+$I=(\lambda L-\mu)/(2\lambda+1)$ とする。$I\ge0$ なら二式の対数にそれぞれ $L-2I,I$ を掛けて足す。$I<0$ なら第一式だけを $\mu/\lambda>L$ 倍する。$P=L-I$ または $P=\mu/\lambda$ として
+\[[z(b+g-1/6)-P]\log c<\aln(.232)-q_2\log2+\max(I,0)\log\eta.\]
+下表は原典 p.17 の不等式である。本巻でも各行の $\log c$ を $17\log2$ に置いて比較した。
+\begin{center}\small\begin{tabular}{cccccc}\toprule $e$&$z$&$\lambda$&$\eta$&左辺が超える値&右辺が下回る値\\\midrule 1&6&5&$1/5$&.22353&.21940\\1&7&5&2&.65909&.46378\\2&6,7&2&1&.39069&.39021\\2&5&$3/2$&1&.10999&.09909\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=9mm]
+\draw[ax](-.4,0)--(10.4,0);
+\foreach \x/\s in {0/.3900,2/.3902,4/.3904,6/.3906,8/.3908,10/.3910}{\draw[slate](\x,.1)--(\x,-.1)node[below,font=\small]{$\s$};}
+\draw[coral,very thick,<-](0,.82)--(2.1,.82)node[right]{\small 右辺の上界};
+\draw[tealbook,very thick,->](6.9,1.63)node[left]{\small 左辺の下界}--(10,1.63);
+\draw[dotted](2.1,.82)--(2.1,0);\draw[dotted](6.9,1.63)--(6.9,0);
+\end{tikzpicture}
+\captionof{figure}{第三行を拡大すると、丸めた後にも $.00048$ の隔たりが残る。}
+\end{panel}
+\section{短い旗に斜辺を置く}\label{short}
+$B=c^z,C=-\tz r^n$ とする。$k=1$ で両脚の指数が三以上なら $s^e\le r^n$ と並べる。これで $\pa\le1/2$。他の範囲では $e<z$ で $\pa<1/5$。原典の補題7.1では $z\ge u_0,n\ge v_0$ の行を使う。
+\begin{center}\small\begin{tabular}{ccccc}\toprule 行&$u_0$&$v_0$&$\beta=b_{u_0}$&$\gamma=g_{v_0}$\\\midrule I&8&7&.14958&.0605\\II&6&7&.14015&.0605\\III&5&6&.126&.05809\\\bottomrule\end{tabular}\end{center}
+$L_e=\ta(1-e/3)_+$ とし、倍率からの損失を
+\[T=\begin{cases}0&k=1,\\(\gamma+\ta/2)\log t&k>1,\ m_0=1,\\2\gamma\log t&k>1,\ m_0\ge2\end{cases}\]
+と置く。原典の式(7.1)は
+\[z(\beta+\gamma-1/6)\log c<L_e\log E+T+\aln(\RD-\gamma\log(1-\pa)).\]
+$2\mid r$ ならさらに右辺から $2\gamma\log2$ を引ける。IIIで $m_0\ge3,k>1$ なら $T$ を $(3\gamma/2)\log t$ に下げられる。$p\mid t$ に対し $m=m_0v_p(t)$ とすると $p\ne3,m\ge2$ で $(m-2)V_{v_0}/v_0$ が使えるのに対し、$m=1$ では零の重みでの損失がある。これが $m_0=1$ の区別を必要にする。
+\paragraph{行 I}
+$z\ge8$ で $k>1$ または $k=1,e\le2$ のとき $n>z$。$L_e\log E+T\le(2\ta/3)\log(tE)<(2\ta/3)\log c$、また $k>1$ なら $E\le s/2$ を使って $\pa<1/125$。$k=1$ でもこの範囲では同じ上界である。従って
+\[[(.21008-1/6)z-2\ta/3]\log c<\aln(.2405)<.39871.\]
+$8\le z\le24$ では左辺が $.45205$ を超え、$z\ge25$ では $c\ge5$ だけで $1.24955$ を超える。
+\paragraph{行 III と原始三つ組}
+$k=1$ で両脚の指数が三以上、$z\ge5$ とする。$r^n\ge c^z/2>c^{z-1}$ から $n\ge z$。$n=z=5$ なら $c+r\mid s^2\mid c^5-r^5$ が不可能なので $n\ge6$。行IIIで $L_e=T=0$。$(.18409-1/6)z\log c<.51148$ が必要になるが、$z\le24$ では左辺は $1.02653$ より大きく、$z\ge25$ でも $.70104$ を超える。
+\paragraph{倍率があり両指数が三以上}
+$5\le z\le7$ に限れば $\pa<2^{-17}$。$z=5$ なら $e=3,4$ で $m_0\ge3$。$e=3$ では $t^2\mid s$、$e=4$ では $t^4r^n<c^5$ と $r^n>c^3$ から、いずれも $t<\sqrt c$。行IIIの改善で
+\[.51316<[5(.18409-1/6)-.75\cdot.05809]\log c<.39131\]
+となり矛盾する。$z=6,7$ で $m_0\ge2$ なら行IIより左の下界は $.97685$ となり、やはり矛盾する。
+\notice{原典の命題7.2の残り}{$m_0=f(n-z)=1$ なら $e\mid z$、$n=z+1$ がともに必要である。$3\le e<z$ と $z=6,7$ に合わせると $(3,6,7)$ に限られる。}
+\clearpage
+\exercises
+\begin{exercise}
+$e=2,z=6$ の行で $I$ の符号を決めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\lambda L=2\ta/3$、$\mu=.14554+\ta/2$ なので $\lambda L-\mu=\ta/6-.14554<0$。
+\end{proof}
+\begin{exercise}
+$z=8,k=1,e=1$ で短い旗に置く量はどれか。
+\end{exercise}
+\begin{proof}[解答]
+$c^8$。$n>8$ なので行Iを使える。
+\end{proof}
+\begin{exercise}
+原始三つ組で両指数が大きいときに、指数順に並べて $r^n\ge c^z/2$ と言えるか。
+\end{exercise}
+\begin{proof}[解答]
+指数順だけからは言えない。$s^e\le r^n$ と値の順に取れば和が $c^z$ であることから従う。
+\end{proof}
+\begin{exercise}
+$e=4,z=6,n=7$ で行IIの損失はどちらになるか。
+\end{exercise}
+\begin{proof}[解答]
+$g=2,f=2,m_0=2$ で $T=2\gamma\log t$。$n-z=1$ だけでは $m_0=1$ と決まらない。
+\end{proof}
+\chapter{三乗、六乗、七乗に残る整数}\label{c6}
+\Cl{原典 pp.18–20、補題8.1と命題8.2の前半。$S,T$ はこの章から整数のパラメータ、$M$ は辺の向きを区別する一または二とする。}
+\section{もう一度三角形に戻る}\label{orientation}
+残った式は $k=t>1,s=tE$ と
+\[E^3+tr^7=c^6 .\]
+第5章の行IIは $m_0=1$ なので、$t$ に掛かる係数が大きい。そこで $t$ を大きくするためには $E$ がどれほど小さくなければならないかを求める。
+\begin{center}\small\begin{tabular}{cccc}\toprule $s$&$M$&$S$&$T$\\\midrule $u^2-v^2$&1&$u$&$v$\\$2uv$&2&$u+v$&$u-v$\\\bottomrule\end{tabular}\end{center}
+どちらでも $(S,T)=1$。第二行では公約数は $2u,2v$ を割る奇数だから一である。
+\[c=\frac{S^2+T^2}{M},\qquad s=\frac{S^2-T^2}{M},\qquad r=\frac{2ST}{M}.\]
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=8mm]
+\foreach \x/\m/\s/\r/\u/\v in {0/1/15/8/4/1,6.4/2/8/15/5/3}{
+\begin{scope}[shift={(\x,0)}]
+\node[blk]at(2,2.55){$M=\m$};
+\node at(2,1.42){$(S,T)=(\u,\v)$};
+\node[alt]at(2,.22){$(s,r,c)=(\s,\r,17)$};
+\end{scope}}
+\draw[go](4.15,1.42)--node[above,font=\small]{交換}(6.2,1.42);
+\end{tikzpicture}
+\captionof{figure}{同じ $(u,v)=(4,1)$ からの二通りの表示。パラメータの変換だけを示す例であり、指数方程式の解の例ではない。}
+\end{panel}
+\paragraph{小さい比}
+$q=(T/S)^2$ と置く。$tr^7<c^6$ かつ $c>2^{17}>5^7$ なので
+\[\frac{2\sqrt q}{1+q}=\frac rc<c^{-1/7}<1/5.\]
+$q<1$ を右に入れると $\sqrt q<(1+q)/10<.2$、再び入れると $q<(1.04/10)^2<1/50$。従って $S>7T$、$c<1.02S^2/M$。
+\section{高さが与える小さい因子}\label{heightE}
+$\eta=\ta/2+.0605$ とする。行IIで $6(.20065-1/6)=.2039$。$M=1$ では $r$ が偶数なので $.121\log2$ を右辺から引ける。$M=2$ では $s$ が偶数である。$2\mid E$ なら $3v_2(E)\ge6$ より $G_2\ge1/3$。$2\mid t$ なら $v_2(t)\ge2$ で零の重みを使え、既に見込んだ損失との差が $(\eta-.0605)v_2(t)\ge\ta>1/3$ となる。
+\begin{prop}[原典の補題8.1]
+どちらの向きでも
+\[E<\frac3M S^{121/200}.\]
+\end{prop}
+\begin{proof}
+$\sigma_1=.121,\sigma_2=1/3$、$C_M=\aln(.2331)-\sigma_M\log2$ と置けば、前章の不等式より
+\[.2039\log c-\eta\log t<C_M .\]
+$t=s/E<c/E$ を代入すると
+\[\eta\log E<C_M+(\eta-.2039)\log c<C_M+\frac{121}{400}\eta\log c.\]
+最後に $\eta(1-121/400)<.2039$ を使った。$c<1.02S^2/M$ に置き換えれば、残る比較は定数だけである。
+\begin{center}\small\begin{tabular}{ccc}\toprule $M$&$C_M$ の上界&$\eta(\log(3/M)+(121/400)\log(M/1.02))$ の下界\\\midrule 1&.30744&.31927\\2&.16027&.17799\\\bottomrule\end{tabular}\end{center}
+これで主張を得る。
+\end{proof}
+$s$ を $S^2$ と同程度と見ると、$E$ はその平方根よりもずっと小さいところまで抑えられた。次はこの冪指数を有理数のまま使う。
+\section{低い次数が消えるように選ぶ}\label{laurent}
+$t=s/E$ を代入し、$K=128/M^2$ とする。原典の式(8.2)は
+\[F_M(S,T,E)=E(S^2+T^2)^6-K(S^2-T^2)(ST)^7-M^6E^4=0 .\]
+特に $K$ は $128$ または $32$。両辺を整理して
+\[B_0=\frac{(1+q)^6}{1-q},\qquad V=\frac{KT^7}{ES^3}=B_0-\frac{M^6 E^3}{(1-q)S^{12}}.\]
+$E<s<S^2/M$、$S>7T$ より $M^6E^3/S^{12}<8/S^6<q$。従って
+\[1<V<B_0<1.16,\qquad T^7<C_*S^{721/200},\qquad C_*=\frac{1.16\cdot3}{MK}.\]
+最後の指数は $3+121/200$ である。
+\paragraph{分母を払える関数}
+$V$ は簡単な関数 $B_0$ に近い。$V$ を $B_0$ に代えたときに最初の九項が零になるように、原典は次のローラン多項式を用意する。
+\[\begin{aligned}A_0(q)&=5057+28579q+65277q^2+74695q^3+41584q^4,\\R(q,x)&=\frac{3786q^7}{x^2}-\frac{989q^4+3026q^5}{x}+A_0(q)\\&\qquad -(5057-1763q)(1-q)x.\end{aligned}\]
+ここには未知係数を入れられる場所が十ある。$x=B_0$ とし共通分母を払うと、$q^0$ から $q^8$ までを消す条件は九本の線形方程式になる。非零の解があることだけでは不十分で、残りの符号を知る必要がある。
+\[\begin{aligned} (1+q)^{12}R(q,B_0)={}&3786q^7(1-q)^2\\&-(989q^4+3026q^5)(1-q)(1+q)^6\\&+A_0(q)(1+q)^{12}-(5057-1763q)(1+q)^{18}\\={}&q^9H(q).\end{aligned}\]
+例えば定数項は $5057-5057=0$、一次は $28579+12\cdot5057-18\cdot5057+1763=0$。本巻で展開し直した $H$ の係数を低い方から並べる。
+\[\begin{gathered}213068,\ 980346,\ 2443896,\ 3903857,\ 4290209,\ 3337125,\\1841971,\ 706471,\ 178713,\ 26677,\ 1763.\end{gathered}\]
+全て正であり、$H(1/50)<234000$。また $1\le x\le B_0$ で
+\[0<-\pd_x R(q,x)<5200(1-q).\]
+実際、$(5057-1763q)(1-q)$ 以外の導関数の寄与の絶対値は $989q^4+3026q^5+7572q^7<(1-q)/100$ である。従って $R(q,V)>R(q,B_0)>0$ である。
+\section{正の整数に一未満の上界を付ける}\label{boundS}
+$P=\tfrac12K^2 S^8R(q,V)$ とする。負の冪の分母は $K^2$ と $S,T$ の冪が打ち消す。正の一次項では $(S^2-T^2)/E=Mt$ が効く。書き出すと
+\[\begin{aligned}P={}&1893E^2-\frac K2 EST(989S^2+3026T^2)\\&+\frac{K^2}2S^8A_0(q)-\frac{K^3}2MtST^7(5057S^2-1763T^2).\end{aligned}\]
+$A_0$ が四次だから $S^8$ で分母がなくなり、$K$ は偶数である。従って $P$ は正の整数となる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$R(q,B_0)>0$};\node[alt,text width=31mm](b)at(4.6,0){$V<B_0$\\$\pd_x R<0$};\node[blk,text width=31mm](c)at(9.2,0){$P\in\Z$\\$P\ge1$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{整数を作ることに加え、零でないことを符号から証明している。}
+\end{panel}
+一方、平均値の定理で差を抑えると
+\[\begin{aligned}0<P&<\frac{K^2}{2}\left(240000\frac{T^{18}}{S^{10}}+5200M^6\frac{E^3}{S^4}\right)\\&<\frac{K^2}{2}\left(240000C_*^{18/7}S^{-73/100}+5200\cdot27M^3 S^{-437/200}\right).\end{aligned}\]
+最初の項は $S^8q^9$ から出る。二番目は $B_0-V$ に導関数の上界を掛けたものである。どちらも $S$ の指数が負になった。
+\paragraph{端点の比較}
+$S=2^{24}$ のとき括弧の外も含め、第一項は $.99$ 未満、第二項は $.001$ 未満である。例えば第一項は
+\[(120000K^2)^{700}C_*^{1800}<(.99)^{700}(2^{24})^{511}\]
+を調べればよい。本巻ではこの式と第二項の二百乗の比較を両方の $M$ で有理数のまま確認した。従って $S\ge2^{24}$ では $P<1$ で矛盾する。さらに
+\[C_*^{200}(2^{24})^{721}<3500^{1400},\qquad (3/M)^{200}(2^{24})^{121}<71000^{200}\]
+から、残る範囲は $T<3500,E<71000$ である。ここで大きい変数 $S$ の全探索をする必要はない。
+\exercises
+\begin{exercise}
+$M=2$ で $K=32$ が出る計算を説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+$tr^7=(s/E)r^7$ に辺の表示を代入すると分母が $M^8 E$、分子に $2^7$ が付く。$M^6E$ を掛けて $128/M^2=32$ が残る。
+\end{proof}
+\begin{exercise}
+$A_0(q)$ の次数が五だと $S^8$ を掛けるだけでは何が残るか。
+\end{exercise}
+\begin{proof}[解答]
+$S^8q^5=T^{10}/S^2$ の分母が残り、その項からは整数性が直ちに出ない。
+\end{proof}
+\begin{exercise}
+$-73/100$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$T^{18}=(T^7)^{18/7}$ より $721\cdot18/(200\cdot7)-10=-73/100$ である。
+\end{proof}
+\begin{exercise}
+$R(q,V)$ が正とは分からず絶対値だけを抑えたら、どこが足りないか。
+\end{exercise}
+\begin{proof}[解答]
+整数 $P$ が零である可能性が残り、$\abs P<1$ だけでは大きな $S$ を除けない。
+\end{proof}
+\chapter{二変数のふるいと証明の結び}\label{c7}
+\Cl{原典 p.20、命題8.2後半と第9節。正整数 $1\le T<3500,1\le E<71000$ が検査対象であり、ここでの $T$ は第6章から引き続き整数とする。}
+\section{素数ごとに可能な余りを作る}\label{allowed}
+$M=1$ なら $s$ が奇数だから $E$ は奇数。$M=2$ なら $T=u-v$ が奇数である。残る条件を奇素数 $p$ ごとに調べる。固定した $T,E$ に対して、ある $S$ が次の全てを満たすことが必要である。
+\[\begin{aligned} F_M(S,T,E)&\equiv0\pmod p,\\(S,T)&\not\equiv(0,0)\pmod p,\\E\equiv0\pmod p&\Longrightarrow S^2\equiv T^2\pmod p.\end{aligned}\]
+二つ目は $(S,T)=1$ から、三つ目は $S^2-T^2=MtE$ から来る。ある一つの素数で $S$ が全く見つからなければ、その組は除ける。
+\begin{lemma}[二つの表への圧縮]
+$T=0,1$ のそれぞれに対し、上の三条件を実現する $S$ が一つでもあるような $E$ の剰余の集合を $D_0(p),D_1(p)$ とする。$T$ が $p$ の倍数なら許される集合は $D_0(p)$、それ以外なら $T^4D_1(p)$ となる。
+\end{lemma}
+\begin{proof}
+どの項でも $S,T$ を $a$ 倍、$E$ を $a^4$ 倍にすると
+\[F_M(aS,aT,a^4E)=a^{16}F_M(S,T,E).\]
+第一項では $4+12$、第二項では $2+14$、第三項では $4\cdot4$ が現れる。$a$ が法 $p$ で零でない限り、残る二条件も往復で保たれる。$T\not\equiv0$ なら $a=T^{-1}$ で一に移り、$a=T$ で戻る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=8mm]
+\node[blk](a)at(0,0){$T\bmod p$};
+\node[blk](b)at(3.95,1){$T\equiv0$};
+\node[alt](c)at(3.95,-1){$T\not\equiv0$};
+\node[blk](d)at(8.2,1){$E\bmod p\in D_0(p)$};
+\node[alt](e)at(8.2,-1){$E\bmod p\in T^4D_1(p)$};
+\draw[go](a)--(b);\draw[go](a)--(c);\draw[go](b)--(d);\draw[go](c)--(e);
+\end{tikzpicture}
+\captionof{figure}{零は逆元がないので、別の表を作る。$M$ も表を作る前に固定する。}
+\end{panel}
+\section{七を法に手で試す}\label{seven}
+$M=1,p=7$ とする。$K=128\equiv2$。$T=0$ なら $S\ne0$、$E=0$ も許されないので、式は $E^3=S^{12}=1$ になる。よって $D_0(7)=\{1,2,4\}$ である。$T=1$ では $S^7=S$ を使える。$S^2+1$ は零にならず、その六乗は一である。従って
+\[E-E^4\equiv 2S(S^2-1)\pmod7.\]
+$E=0$ の列では $S^2=1$ も要求する。七通りずつ代入して得られる表は
+\begin{center}\small\begin{tabular}{ccccccc}\toprule $E$&0&1&2&3&4&6\\\midrule 可能な $S$&$1,6$&$0,1,6$&$0,1,6$&$3$&$0,1,6$&$2$\\\bottomrule\end{tabular}\end{center}
+であり、$E=5$ は現れない。$T=2$ に移ると $2^4\equiv2$ なので、今度は $E\equiv3$ が除かれる。$T$ ごとに表を作り直す必要がないことが分かる。
+\paragraph{再計算の手順}
+各 $M$ で、三から百九十三までの奇素数ごとに、$T=0,1$ と $0\le S,E<p$ を全て調べて二表を作る。次に $1\le T<3500$ を固定し、許した正整数 $E$ を一列に並べる。各素数の表を周期 $p$ で繰り返し、その列との共通部分を取る。空になった時点で、その $T$ に対する以後の検査を省ける。
+\begin{center}\small\begin{tabular}{crrrc}\toprule 向き&$p\le97$&$p\le157$&$p\le193$&最後の $(T,E)$\\\midrule $M=1$&4796&12&1&$(1,1)$\\$M=2$&4953&14&1&$(1,1)$\\\bottomrule\end{tabular}\end{center}
+本巻で整数の各ビットに候補の有無を記録して再計算した件数は、原典の三段階の表と一致した。ここで数えたのは $S$ の候補の個数ではない。各素数に対して別々の $S$ を許している。
+\paragraph{最後の一組}
+$T=E=1$ を第6章の $1<V$ に戻すと、$1<K/S^3$ なので $S^3<K\le128$ である。ところが $S>7T=7$ なので $S^3>343$。これで両方の向きにおいて最後の組も消え、原典の命題8.2が得られる。
+\section{どの分岐にも行き先があるか}\label{finish}
+\begin{proof}[原典の定理1.1へのまとめ]
+標準解以外を仮定する。第2章の定理1.2により $z\ge5$。最初に両脚の指数が三以上かどうかを分ける。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=8mm]
+\node[blk](a)at(5.3,0){$z\ge5$};
+\node[blk](b)at(2.3,-1.6){両方が三以上};
+\node[alt](c)at(8.4,-1.6){小さい方が二以下};
+\node[blk](d)at(.6,-3.45){$k=1$\\値で並べる};
+\node[blk](e)at(4.05,-3.45){$k>1$\\指数で並べる};
+\node[alt](f)at(7.37,-3.45){$n=z+1$};
+\node[alt](g)at(10.43,-3.45){$n\ge z+2$};
+\foreach \x/\y in {a/b,a/c,b/d,b/e,c/f,c/g}{\draw[go](\x)--(\y);}
+\end{tikzpicture}
+\captionof{figure}{場合分けの最初の二段。右側では常に $n>z$ である。}
+\end{panel}
+両方が三以上で $k=1$ なら冪の値を比べて原典の命題7.2(ii)を使う。$k>1$ なら指数の小さい方を $e$ とし、$z\ge8$ は同命題(i)、$5\le z\le7$ は同命題(iii)と、今終えた命題8.2で除く。
+
+一方が二以下ならそれを $e$ とする。第1章より $z<n<2z$、$(n,z)=1$。$z\ge8$ には原典の命題7.2(i)を用いる。残った $5\le z\le7$ で $n\ge z+2$ なら、$z=5,6$ には命題3.1(i)、$z=7$ には命題6.3を使う。$n=z+1$ なら必ず $k>1$。$e=1,z=5$ は定理1.2(ii)、それ以外は命題6.2で除ける。こうして全ての分岐が閉じる。標準解が実際に成り立つことは元の二乗の等式から従う。
+\end{proof}
+\notice{二度の有限計算}{第2章は斜辺の範囲を先に確認し、高さの不等式に必要な下界を得た。第7章では高さの不等式と多項式が先に範囲を与え、最後に二つのパラメータをふるいにかけた。どちらの計算も、そこで調べた範囲を超える主張には前後の証明が欠かせない。}
+\clearpage
+\exercises
+\begin{exercise}
+$M=2$ のとき $T$ を奇数に限る理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+$T=u-v$ で $u,v$ の偶奇が異なるためである。$E$ が奇数とはここでは仮定しない。
+\end{proof}
+\begin{exercise}
+$M=1,p=7,T=3$ で除かれる $E$ の余りを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$3^4\equiv4$ なので、表にない $5$ を四倍した $6$ だけが除かれる。
+\end{proof}
+\begin{exercise}
+各素数で $S$ が一つ見つかれば解があると言えるか。
+\end{exercise}
+\begin{proof}[解答]
+言えない。ある有限個の法での条件を同時に満たしても整数等式が従うわけではない。ここでは必要条件を使って候補を減らした。
+\end{proof}
+\begin{exercise}
+$(e,z,n)=(2,5,7)$ でまず用いる原典の命題はどれか。
+\end{exercise}
+\begin{proof}[解答]
+$(n,z)=1$、$n=z+2$ なので命題3.1(i)。隣り合う場合の命題6.2は使わない。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{三辺と指数の整除}
+\begin{indexsheet}
+\indexrow{tri}{Pythagorean triple}{ピタゴラス三つ組}{1 T1.1}
+\indexrow{tri}{standard}{標準解}{1 §1}
+\indexrow{param}{coprime parameters}{原始三つ組の表示}{2 §2}
+\indexrow{param}{opposite parity}{偶奇が異なる条件}{2 §2}
+\indexrow{order}{signatures}{斜辺を中央に置く順序}{1 §1.1}
+\indexrow{sizes}{valuation formula}{二つの冪の差の付値}{2 L2.1}
+\indexrow{split}{convexity}{等しい二指数の排除}{2 L2.1}
+\indexrow{powers}{common factor}{共通因子の分解}{2 §2}
+\indexrow{prim}{ordered by value}{冪の値による順序}{2 L2.2前}
+\indexrow{low}{divisibility argument}{小さい指数と整除}{3 L2.3前}
+\indexrow{approx}{binomial expansion}{低い次数を残す近似}{4 L3.3前}
+\indexrow{adjacent}{congruence check}{余りによる除外}{6 §3.3}
+\indexrow{box}{multiplier}{倍率の復元}{8 L3.8}
+\indexrow{box}{division steps}{探索での除算回数}{8 L3.9}
+\end{indexsheet}
+\clearpage
+\section*{射影直線の高さと局所計算}
+\begin{indexsheet}
+\indexrow{cover}{dihedral covering}{二面体被覆}{11 §4.3}
+\indexrow{cover}{six marks}{被覆の六点}{11 式(4.4)後}
+\indexrow{metric}{short and long flags}{短い旗と長い旗}{11 §4.3}
+\indexrow{metric}{maximum norm}{有限素点のノルム}{9 §4}
+\indexrow{spectral}{frequency intervals}{二つの周波数区間}{9 §4}
+\indexrow{spectral}{reflection costs}{反射項の費用}{10 §4.2}
+\indexrow{spectral}{stability condition}{一本の直線の質量}{10 C4.1}
+\indexrow{dihedral}{determinant bound}{重すぎる直線の処理}{11 L4.2証明}
+\indexrow{dihedral}{positive root}{高さを与える三次式}{11 P4.3}
+\indexrow{coeff}{Witt polynomials}{持ち上げの準備}{12 §5.1}
+\indexrow{coeff}{tame extension}{順分岐の評価}{12 L5.1}
+\indexrow{contact}{contact}{旗との接触の下界}{13 L5.2}
+\indexrow{pivots}{single-slot estimates}{一つの周波数の下界}{14 §5.3}
+\indexrow{integrals}{breakpoints}{積分の切れ目}{15 §5.3}
+\indexrow{integrals}{superadditive}{下界を足す根拠}{15 式(5.2)前}
+\end{indexsheet}
+\clearpage
+\section*{斜辺の位置と最後の指数}
+\begin{indexsheet}
+\indexrow{positions}{long-flag position}{長い旗への割り当て}{15 §6}
+\indexrow{long}{additional gain}{二での加算}{16 §6.1}
+\indexrow{neighbor}{adjacent signature}{隣り合う指数}{15 L6.1前}
+\indexrow{short}{short-flag position}{短い旗への割り当て}{17 §7}
+\indexrow{short}{slopes}{付値に掛ける係数}{17 L7.1}
+\indexrow{orientation}{orientations}{脚の二つの向き}{18 L8.1}
+\indexrow{heightE}{bound}{小さい因子の上界}{18 §8}
+\indexrow{laurent}{Laurent polynomial}{低い次数を消す関数}{19 P8.2}
+\indexrow{laurent}{coefficients}{残る係数の符号}{19 式(8.4)後}
+\indexrow{boundS}{mean value theorem}{二つの値の差の上界}{20 P8.2}
+\indexrow{allowed}{necessary}{法ごとの必要条件}{20 P8.2}
+\indexrow{seven}{surviving}{残った組の数}{20 P8.2}
+\indexrow{seven}{witnesses}{素数ごとの選択}{20 P8.2}
+\indexrow{finish}{alternatives}{場合の点検}{20 §9}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Yunbo Tian・Ren Hu・Pan Lian, \orig{\textit{A spectral proof of {\polishname Jeśmanowicz}'s conjecture}}（Hexagon 2612.02877v1）。
+
+\paragraph{斜辺と倍率を混同しないために}
+原典 pp.1–2 で式(1.1)を式(2.2)に移す。指数の例に $(3,6,7)$ と $(2,5,6)$ を取り、並べて書く。どちらも $n-z=1$ だが $m_0$ は異なる。原典 p.8 の補題3.9で上限を決めたのは $kc$ ではなく $c$ である。
+\paragraph{算術テンソル幾何を使うところ}
+原典 p.9 の局所での読み取りと p.10 の式(4.2)を分けて読む。絶対スペクトル高さ不等式を用いるのは後者である。p.11 の式(4.4)の $q$ と $U$ を p.13 の $p\mid B$ の説明に戻して、どの付値が旗への近さに移ったかを確かめる。p.14 の式(5.1)では二つの積分に同じ重みを使う。
+\paragraph{数表を読む順序}
+原典 p.15 の式(5.2)で $b_7,g_6$ を取り、p.16 の式(6.2)から p.17 の表の第三行を計算する。その後、斜辺を反対側に移して p.17 の式(7.1)の $m_0=1$ の行を読む。どちらの比較にも p.12 の式(4.6)が入っている。
+\paragraph{最後の多項式が働くところ}
+原典 pp.18–19 の補題8.1で初めて $121/200$ が必要になる。p.19 の式(8.4)で整数性を確かめ、p.20 の二つの負の指数まで読み進める。合同条件に移ってからは、ふるいで最後に残った組を必ず $V$ の式に戻す。第9節の短い証明は各命題の担当する範囲の一覧としても読める。
+\notice{読後の問い}{$E$ の上界を仮に $E<dS^\nu$ として、$S^8q^9$ を小さくするには $\nu$ がどこまで許されるか。$T^7$ に現れる指数 $3+\nu$ と $18(3+\nu)/7-10$ の符号を調べてみよう。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
