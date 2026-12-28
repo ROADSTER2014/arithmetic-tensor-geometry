@@ -1,0 +1,1116 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第56巻　算術テンソル幾何とFrey–Mazur予想　v01},pdfsubject={一つの素数で二本の楕円曲線を比べる},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第56巻\quad 算術テンソル幾何とFrey–Mazur予想}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Gref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\Jref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.05154v3}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\gq}{G_{\Q}}
+\newcommand{\fp}{\F_p}
+\newcommand{\ffp}{\F_{p^2}}
+\newcommand{\vp}{\varphi}
+\newcommand{\al}{\alpha}
+\newcommand{\la}{\lambda}
+\newcommand{\de}{\delta}
+\newcommand{\gam}{\gamma}
+\newcommand{\ct}{\mathcal N}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\nL}{\nu_\ell}
+\newcommand{\wc}{W_\circ}
+\newcommand{\hd}{h^\dagger}
+\newcommand{\tc}{\mathcal T}
+\newcommand{\pd}{\mathcal P}
+\newcommand{\mw}{\mathsf F}
+\newcommand{\sa}{\mathfrak S}
+\newcommand{\ngg}{\mathfrak G}
+\newcommand{\nz}{\mathfrak Z}
+\newcommand{\abf}{\mathfrak F}
+\newcommand{\sht}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\wangfile}[1]{\href{https://hexagonmath.org/src/2612.05154v3}{#1}}
+\newcommand{\zyw}[1]{\href{https://arxiv.org/abs/1508.07660v1}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,56};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第56巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){Frey–Mazur予想};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){一つの素数で二本の楕円曲線を比べる};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \d/\c in {-36/sea,36/sun}{
+\begin{scope}[shift={(\d,0)},xslant=.19]
+\draw[white,opacity=.43](-20,-20)rectangle(20,20);
+\foreach \j in {-2,...,2}{
+\draw[\c,opacity=.47](-20,\j*8)--(20,\j*8);
+\draw[\c,opacity=.47](\j*8,-20)--(\j*8,20);
+\foreach \k in {-2,...,2}{\fill[\c](\j*8,\k*8)circle(1.55pt);}}
+\draw[white,very thick,->,>=Stealth](0,0)--(8,16);
+\draw[white,very thick,->,>=Stealth](0,0)--(-16,8);
+\fill[white](0,0)circle(2.2pt);
+\end{scope}}
+\draw[white,thick,->,>=Stealth](-10,0)--(10,0)node[midway,above=2pt]{$\varphi$};
+\node[white]at(-36,28){$E[p]$};\node[white]at(36,28){$F[p]$};
+\draw[sun,thick,->,>=Stealth](-36,-24)to[bend right=33]node[midway,above=1pt,text=white]{$\Hom_{\Q}(E,F)\ne0\ ?$}(36,-24);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle E[p]\simeq F[p]\quad\Longrightarrow\quad E\sim_{\Q} F\qquad (p\ge317)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 二本の楕円曲線からそれぞれ $p^2$ 個の点だけを残す。加法だけを覚えれば両者はいつでも同じ形になる。各点の座標をガロア群がどう動かすかまで一致するとき、元の曲線同士には何が言えるのだろう。
+
+有理数上に写像を作る問いを、代数閉包上での存在と定義体の二つに分ける。両方で使うのが、素数ごとに費用を記録した高さの不等式である。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Ruixin Wang, \orig{\textit{A Frey–Mazur bound over $\Q$ via Arithmetic Tensor Geometry}}（Hexagon 2612.05154v3）。表紙は \orig{Wang の第3版} の主定理を表す。仮定はガロア加群の同型。本巻では原典の補題と計算結果を明示して使う。とくにスペクトル高さ定理の証明と付録Bの全計算の再現までは含まない。
+\section*{前提と範囲}
+群の表現、楕円曲線の同種写像と還元、付値を使う。高さの比較は \bookref{14}{第14巻}、還元の情報と判別式の大きさを結ぶ話題は \bookref{31}{第31巻} も参照されたい。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{格子の点は分点の模式図で、点の数は縮めてある。上で指定する線形写像と、下で存在を問う曲線間の写像の関係を序章で考える。}
+\chapterfree{分点から曲線に戻る二つの問い}\label{map}
+\noindent 序章で仮定を吟味し、第1章で定義体の問題を取り出す。第2・3章の高さを第4章では一曲線に、第5・6章では二曲線に使う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　分点の同型}\\どのデータを指定するのか。乗数の平方類を両方残す理由を確かめる};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　定義体を下げる}\\ガロア作用の符号を行列に移し、非分裂カルタンの正規化群に帰着する};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　三つの高さ評価}\\分母と分子の付値を\\素数ごとに記録する};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　被覆と共通の核}\\同じ入力に条件を課し\\測定に要る費用を比べる};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　対角線に沿う比較}\\一致している曲線の対で消える関数から法線方向の係数を抜き出す};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　二曲線の積}\\対応の零点を測り\\二重の極で補う};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　高さを消去する}\\同じ重みを全ての場所に\\使い、二端点へ移す};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　境界の検算}\\素数と符号に合う行を選び、二つの存在命題をつなぐ};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第4章に現れる $19$、$211$ と第7章の $317$ はそれぞれ役割が違う。途中の小さい境界をそのまま主定理に移すことはできない。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　分点だけから何が分かるか}\label{zero}
+\Cl{原典 pp.1–3、p.5 第1.1節。$p$ は素数、$\gq=\Gal(\Qa/\Q)$ とする。楕円曲線の間の準同型には原点を保つものを用いる。}
+\section{点の集合から表現へ}\label{torsion}
+\begin{definition}[分点とその同型]
+$E/\Q$ の $p$ 分点の群は $E[p]=\{P\in E(\Qa):[p]P=O\}$。標数が零なので二次元の $\fp$ ベクトル空間である。座標への作用を $\rho_E:\gq\to\GL(E[p])$ と書く。$F$ についても同様に定める。指定された同型
+\[\vp:E[p]\overset{\sim}{\longrightarrow}F[p],\qquad \vp\rho_E(g)=\rho_F(g)\vp\quad(g\in\gq)\]
+を原典はマーキングと呼ぶ。
+\end{definition}
+表現の行列を書くには基底を選ぶ。各 $g$ について別々に行列を取り替えてよいなら、共通の $\vp$ の存在を調べたことにならない。さらに、対角成分だけに注目しても消えてしまう情報がある。
+\begin{example}[上三角の隅の情報]
+位数 $p$ の巡回群の生成元を $I$ と $B=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ に送る二つの表現を比べる。$B^k$ の右上成分は $k$ である。全ての元で特性多項式は $(X-1)^2$、組成因子は自明表現二つで一致する。ところが不変ベクトル全体の次元は $2$ と $1$ であり、同型はない。半単純化はこの差を捨てる。
+\end{example}
+これは仮定の言葉を理解するための線形代数の例である。この二つの表現が実際に特定の楕円曲線から来るとは主張していない。
+\section{交代形式に残る符号}\label{multiplier}
+Weil 対 $e_p$ は二つの分点を一の $p$ 乗根に送る非退化な交代双線形対である。双方で基底の対を同じ原始根 $\zeta$ に取ると
+\[e_p(aP+bQ,cP+dQ)=\zeta^{ad-bc}.\]
+従って $e_p(\vp P,\vp Q)=e_p(P,Q)^\mu$ で定まる乗数 $\mu$ はこの基底での行列式に等しい。原典の符号は $\eps=\chi(\mu)$、$\chi$ はルジャンドル記号である。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=10mm]
+\foreach \x/\a/\b/\s in {0/1/1/{\mu=1},6/2/1/{\mu=2}}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ax](-.5,0)--(3.3,0);\draw[ax](0,-.3)--(0,2.5);
+\filldraw[fill=mist,draw=tealbook,thick](0,0)--(\a,0)--(\a,1.6)--(0,1.6)--cycle;
+\draw[go](0,0)--(\a,0);\draw[go](0,0)--(0,1.6);
+\node at(1.4,-.6){$\s$};\end{scope}}
+\draw[go](3.6,1)--(5.4,1)node[midway,above]{$\diag(2,1)$};
+\end{tikzpicture}
+\captionof{figure}{面積の倍率に対応する行列式。$\F_5$ では $2$ は非平方である。図は基底変換の計算を示し、特定のガロア作用との可換性は仮定していない。}
+\end{panel}
+$\vp$ にスカラー $c\ne0$ を掛けると乗数は $c^2\mu$、逆写像を取ると $\mu^{-1}$ になる。いずれでも符号は変わらない。後で曲線の順序を整えたり $\vp$ の倍を選んだりしても、非平方の行は別に必要である。
+\section{算術的な結論}\label{promise}
+\begin{theorem}[原典の主定理]
+$p\ge317$ とする。$E,F/\Q$ が上の同型を持てば、$\Q$ 上定義された同種写像 $E\to F$ が存在する。乗数にはどちらの符号も許す。
+\end{theorem}
+同種写像は非零の準同型であり、有限核を持ち全射になる。結論には $\psi[p]=\vp$ という指定はない。逆方向には、次数が $p$ と互いに素な有理同種写像なら核に非零の $p$ 分点がなく、分点上の同型を与える。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){分点の同型\\一個の素数 $p$};\node[alt,text width=31mm](b)at(4.6,0){$\Hom_{\Qa}(E,F)\ne0$\\命題42.1};\node[blk,text width=31mm](c)at(9.2,0){$\Hom_\Q(E,F)\ne0$\\定理26.2};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二つ目の矢印にも最初の分点の同型が要る。原典は右の矢印を先に示す。}
+\end{panel}
+\paragraph{適用範囲}
+原典は最初の矢印を $p\ge317$ で、二つ目を $p\ge19$ で述べる。前者を証明する際にも後者の準備で得る命題1.3を使う。この依存関係があるため、まず一曲線の問題を読む。以下で「原典の命題」と表示する主張は同稿の論証を追うための入力である。
+\clearpage
+\exercises
+\begin{exercise}
+$p=5$ で $\mu=2$ をスカラー倍で $1$ にできるか。
+\end{exercise}
+\begin{proof}[解答]
+非零平方は $1,4$ なので、可能な乗数は $2,3$ に限る。逆写像を取っても同じ二つの中にある。
+\end{proof}
+\begin{exercise}
+$B$ が上の行列のとき $B$ と $I$ の不変直線を全て求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$B$ の固有値は $1$ だけで固有空間は第一座標軸である。$I$ の場合は全直線が不変である。
+\end{proof}
+\begin{exercise}
+$p=307$ でマーキングと幾何的同種性が両方既知である。原典のどの主張を使えるか。
+\end{exercise}
+\begin{proof}[解答]
+定理26.2から有理同種性を得る。$307<317$ なので命題42.1を使って幾何的同種性の仮定を外すことはできない。
+\end{proof}
+
+\chapter{同種写像の定義体を下げる}\label{c1}
+\Cl{原典 pp.5–8 補題1.1、1.2、命題1.3、補題1.4、p.84 定理26.2。幾何的同種性を仮定する。この章の $p$ は $19$ 以上。}
+\section{階数一の格子と符号}\label{line}
+$\Qa$ 上の準同型のなす加法群を $\mc H=\Hom_{\Qa}(E,F)$ と書く。ガロア群は $(g\psi)(P)=g(\psi(g^{-1}P))$ で作用する。固定される写像がちょうど $\Q$ 上定義される写像である。
+\begin{lemma}[非 CM の場合]
+$\End_{\Qa}(E)=\Z$、$\mc H\ne0$ とする。$\mc H$ は階数一の自由アーベル群である。生成元 $\psi$ は $g\psi=\xi(g)\psi$ という変換則に従う。ただし $\xi:\gq\to\{1,-1\}$ は指標である。
+\end{lemma}
+\begin{proof}[双対同種写像との合成]
+同種写像 $u:E\to F$ を一つ固定する。$\wh u\circ \psi=0$ ならば $\psi$ の像が $\wh u$ の有限核に含まれるので $\psi=0$。よって $\mc H$ は $\Z$ の零でない部分群に同型である。生成元の取り替えは符号しかない。
+\end{proof}
+$\xi=1$ なら終わりである。以下 $\xi$ を非自明と仮定する。分点の同型 $\vp$ を使って
+\[J_0=\vp^{-1}\psi[p]\in\End_{\fp}(E[p]),\qquad \rho_E(g)J_0\rho_E(g)^{-1}=\xi(g)J_0\]
+とする。$\psi[p]=0$ なら $E[p]\subset\Ker\psi$ より $\psi$ は商写像 $[p]:E\to E$ を経由する。従って $\psi=p\psi'$ となり、生成元であることに反する。$J_0\ne0$ が得られた。逆に、核が直線を含む余地はある。
+\begin{panel}
+\begin{tikzpicture}[x=11mm,y=10mm]
+\node[blk](a)at(0,2){$E[p]$};\node[blk](b)at(6.9,2){$F[p]$};
+\node[alt](c)at(3.45,0){$E[p]$};
+\draw[go](a)--node[above]{$\psi[p]$}(b);
+\draw[go](b)--node[below right]{$\vp^{-1}$}(c);
+\draw[go](a)--node[below left]{$J_0$}(c);
+\end{tikzpicture}
+\captionof{figure}{上の辺には可逆性を求めない。右の辺でガロア作用を戻すと左の辺に符号が残る。}
+\end{panel}
+トレースを取り $\xi(g)=-1$ の元を使うと $\tr J_0=0$。また $\rho_E(g)=I$ なら $\xi(g)=1$ なので、$\xi$ は像の指標ともみなせる。
+\section{全行列群と例外の素数}\label{images}
+\begin{prop}[像が全体のときの矛盾]
+$\rho_E(\gq)=\GL_2(\fp)$ ならこのような $J_0$ はない。
+\end{prop}
+\begin{proof}[二個の行列で十分]
+$I+e_{12},I+e_{21}$ の位数はともに奇素数 $p$ で、$\xi$ はそれぞれで $1$。従って $J_0$ は両者と可換である。$J_0=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ とおく。第一の条件で $c=0,\ a=d$、第二で $b=0$ となる。トレース零から $2a=0$、ゆえに $J_0=0$ で矛盾。
+\end{proof}
+\paragraph{像の分類を使う箇所}
+\zyw{Zywina の定理1.10(ii)、1.11} を原典第1.4節の形で使う。非 CM、$p\ge19$ で、像が全体でなければ、後述の正規化群に含まれる場合と $p=37$ の可約な例外を考えればよい。例外の $j$ は $-7\cdot11^3$ と $-7\cdot137^3\cdot2083^3$ である。
+\paragraph{三十七で階数を仮定しない}
+上三角基底での対角指標を $\al,\beta$ とする。共役作用の下で
+\[0\subset \fp e_{12}\subset\{\text{上三角行列}\}\subset\Mat_2(\fp)\]
+の商に現れるのは順に $\al/\beta,\ {\bf1}\oplus{\bf1},\ \beta/\al$。$J_0$ が初めて入る段の商に $\xi$ が現れるはずである。中段は自明だから除く。行列式は円分指標で全射なので、$\al(g)\beta(g)$ が非平方になる $g$ を取れる。二つの比は積の平方倍で、やはり非平方。一方 $6^2\equiv-1\pmod{37}$ であり $\xi(g)$ は平方である。これで上下の商も除ける。
+\section{非分裂カルタンと二つの平面}\label{cartan}
+\begin{definition}[拡大体の掛け算]
+$E[p]\simeq\ffp$ と同一視し、$z\mapsto az$、$a\in\ffp^\times$ 全体を $T$ とする。これを非分裂カルタン部分群という。正規化群は
+\[\ct=T\rtimes\langle \tau\rangle,\qquad \tau(z)=z^p.\]
+像がこの形の $\ct$ に入るとき、不変な非分裂カルタン構造があるという。
+\end{definition}
+正規化する変換は $T\cup\{0\}$ という体に共役で自己同型を誘導する。恒等写像か $\tau$ を取り除けば、残りは全ての掛け算と可換であり、$1$ の像による掛け算に限られる。ノルム $z^{p+1}$ は、零ベクトル以外で零にならない二次形式である。
+\paragraph{平面を実際に求める}
+$b\ne0,\ b^p=-b$ として $J(z)=bz$ と置く。全ての $\fp$ 線形写像は $z\mapsto az+cz^p$ と一意に書ける。実際 $1,b$ での値は $a+c,(a-c)b$ であり、両方の係数を復元できる。$J$ と可換なら $c=0$、反可換なら $a=0$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=10mm]
+\node[blk](a)at(0,0){$az$\\$\det=\Nm(a)$};
+\node[alt](b)at(7.4,0){$cz^p$\\$\det=-\Nm(c)$};
+\node[blk](c)at(3.7,1.95){$az+cz^p$};
+\draw[go](c)--node[above left]{$XJ=JX$}(a);\draw[go](c)--node[above right]{$XJ=-JX$}(b);
+\node at(3.7,0){$\oplus$};
+\end{tikzpicture}
+\captionof{figure}{四次元の自己準同型空間を二つの二次元空間に分解する。それぞれの中では非零の写像は全て可逆である。}
+\end{panel}
+$\ct/T$ の符号を $\xi$ と書き直す。$J$ はこの符号で変換される。複素共役は位数二で行列式 $-1$、固有値は $1,-1$ だから $T$ の外にあり、$\xi$ は非自明である。
+\notice{ここでの未解決部分}{任意の $J_0$ が可逆だと推論したわけではない。像の分類を経て $\ct$ に入る場合に限り、新たに可逆な $J$ を選べる。この場合そのものを原典命題1.3が排除する。高さを使う第4章の仕事である。}
+\section{虚数乗法のある場合}\label{complex}
+幾何的同種性があると有理自己準同型代数は共役で同型となる。片方が虚二次体 $L$ を持つなら他方も同じである。$\mc H$ はこのとき階数二。単に「生成元が符号で動く」という議論は使えない。
+\paragraph{原典補題1.2の使い方}
+有理 CM 不変量の分類から、二つの整環の導手は $p\ge19$ と互いに素である。$R_L=\OO_L/p\OO_L$ とする。各分点群は階数一の自由 $R_L$ 加群であり、$[p]$ による因子分解と両辺の次元から
+\[\mc H/p\mc H\simeq\Hom_{R_L}(E[p],F[p]).\]
+原典は共通の CM 模型と非スカラーな作用素の中心化代数を用いて $\vp$ の $R_L$ 線形性を確かめる。分岐する $p=19,43,67,163$ では $(p+1)/4$ でのフロベニウスを使う。$R_L$ を常に体と扱うことはできない。
+\paragraph{和を取る理由}
+持ち上げ $\psi$ が有理とは限らない。$\mc H$ 上の作用の有限像を $G$ とすると、その位数は $2\#\OO_L^\times$ を割り $p$ と互いに素。$\sum_{g\in G}g\psi$ は不変で、分点上で $\#G\cdot\vp\ne0$ である。これが必要な有理同種写像となる。
+さらに $p>163$ なら両方 CM のとき、マーキングだけで体の一致が従う。補題1.1による $p$ での非スカラーな惰性像を使う。両 CM 代数はその二次元の中心化代数に一致し、これを中心化するガロア群の部分群から体を復元する。一方だけ CM なら、同じ表現の像が真部分群になるため非 CM 側で命題1.3に反する。
+\exercises
+\begin{exercise}
+$\xi$ の非自明性だけで $\det J_0=0$ は従うか。
+\end{exercise}
+\begin{proof}[解答]
+従わない。二次元では $\det(-J_0)=\det J_0$ である。非分裂カルタンで作った $J$ は符号で変換されても可逆である。
+\end{proof}
+\begin{exercise}
+上三角群による共役の最終段の商が $\beta/\al$ となることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$e_{21}$ を共役したときの左下成分は左から $\beta$、右から $\al^{-1}$ が掛かる。他の成分は上三角の部分空間で消える。
+\end{proof}
+\begin{exercise}
+$1,b$ の基底で $z\mapsto z^p$ の行列式を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1^p=1,\ b^p=-b$ より行列は $\diag(1,-1)$。従って行列式は $-1$ であり、反可換平面の符号も説明できる。
+\end{proof}
+\begin{exercise}
+CM の議論で和を取る代わりに平均を取らない利点は何か。
+\end{exercise}
+\begin{proof}[解答]
+群 $\mc H$ の中で割り算ができる保証はない。和なら準同型のままであり、分点上で掛かる整数が $p$ と互いに素なので非零性を失わない。
+\end{proof}
+
+\chapter{高さの内訳を残す}\label{c2}
+\Cl{原典 pp.5–9 の式(1.1)、(1.8)、pp.20–21 の命題6.1、6.2、pp.37–38 第12.4節。対数は自然対数。$\nL(\ell)=1$、$\nL(0)=+\infty$ とする。}
+\section{分数に含まれる二つの大きさ}\label{height}
+有理不変量 $j$ とその正規化を既約分数で書く。
+\[j=a/b,\qquad t=j/1728=V/N,\quad U=N-V,\qquad b,N>0.\]
+$U,V,N$ はどの二つも互いに素である。二つの高さと実数の場所の寄与を
+\[\begin{aligned}h&=\log\max(\abs a,b)=\log b+h_\infty,&h_\infty&=\log\max(1,\abs j),\\ H&=\log\max(\abs U,\abs V,N)=\log N+d,&d&=\log\max(1,\abs t,\abs{1-t})\end{aligned}\]
+と置く。$d$ を実の深さと呼ぶ。$0\le t\le1$ なら深さは零、$t<0$ なら $\log(1-t)$、$t>1$ なら $\log t$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=15mm,y=10mm]
+\draw[ax](-3.2,0)--(4.5,0)node[right]{$t$};
+\draw[ax](0,-.3)--(0,2.55)node[above]{$d$};
+\draw[very thick,tealbook,domain=-3:0,samples=40]plot(\x,{1.5*ln(1-\x)});
+\draw[very thick,coral](0,0)--(1,0);
+\draw[very thick,tealbook,domain=1:4,samples=40]plot(\x,{1.5*ln(\x)});
+\foreach \x in {-3,0,1,4}{\draw[slate](\x,0)--(\x,-.08)node[below]{$\x$};}
+\node at(-1.86,2.38){$\log(1-t)$};\node at(3.15,2.36){$\log t$};
+\end{tikzpicture}
+\captionof{figure}{$t$ と $1-t$ を取り替えても深さは同じ。分母をいくらでも大きくしながら深さを零に保つことができる。}
+\end{panel}
+約分で消えるのは $g=\gcd(a,1728)$ だから $N/b=1728/g$。従って $b\mid N\mid1728b$、$h\le H+\log1728$。特に $\ell\ge5$ で $\nL(N)=\nL(b)$。$2,3$ では分母の差そのものが後で役立つ。
+\begin{example}[三種類の素数を含む一例]
+$j=7200/17$ とすると $V/N=25/102,\ U=77$。$H=\log102,\ h=\log7200$ となる。$7,11$ は $U$ を一度ずつ割り、$5$ は $V$ を二度割る。極の位数 $m_\ell=\pos{-\nL j}$ は $17$ で $1$ である。$N/b=6$ の寄与を極に混ぜてはならない。
+\end{example}
+\section{カルタン構造があるときの制約}\label{pole}
+ここでは第1章の $\ct$ に像が入る非 CM 曲線を仮定する。$m_\ell>0$ なら二次捻りを許して Tate 曲線を使える。パラメータ $q$ の付値は $m_\ell$。$\zeta_p,q^{1/p}$ を用いる基底ではガロア作用が上三角で、対角は円分指標と自明指標である。捻りは行列に符号を掛けるだけなので比は変えない。
+\begin{lemma}[極は大きく、現れる素数も大きい]
+この状況で $\ell=p$ は極にならない。極では $p\mid m_\ell,\ \ell\equiv\pm1\bmod p$。従って $b>1$ なら
+\[\log b\ge p\log(2p-1),\qquad H\ge p\log(2p-1)+d.\]
+\end{lemma}
+\begin{proof}[正規化群で可能な上三角行列]
+$T$ の元で $\fp$ 上に固有直線を持つものはスカラー。$T$ の外の元はトレース零である。従って固有値の比は $\pm1$ しかなく、$p$ における惰性で位数 $p-1$ の比は取れない。$\ell\ne p$ なら捻った後の惰性は単冪であるが $p\nmid\#\ct$ より自明。$q^{1/p}$ は不分岐拡大にあり、付値 $m_\ell/p$ が整数となる。フロベニウスの比は $\ell\bmod p$。$p\pm1$ は $2$ より大きい偶数なので最小候補は $2p-1$ 以上である。
+\end{proof}
+\paragraph{積分的な場所での惰性}
+$\ell\ge5,\ell\ne p$ で $\nL(j-1728)=1$ なら射影惰性の位数は $2$、$\nL j=1,2$ なら $3$。最小短方程式の判別式の付値を $d_0$ とすると、良い還元に移る座標変換の倍率は $\ell^{d_0/12}$ で、符号を除いた位数は $6/\gcd(6,d_0)$ である。前者なら $3\mid d_0,\ 2\mid d_0+1$、後者なら $2\mid d_0,\ 3\mid d_0+\nL j$ を代入すればよい。$\ell=p$ でこれらの低い位数が現れないことには原典の式(1.7)が要る。
+\section{降下に用いる二つの評価}\label{single}
+$\ell\ge5$ で $\nL U=1$ の $\log\ell$ の和を $S_U$、$\nL V=i$ の和を $S_{V,i}$ とする。$\ell\ne p$ で $j$ が整な同じ範囲の素数について、符号指標 $\xi$ が分岐する和を $S_-$、分岐せず射影惰性位数が $i$ である和を $S_{+,i}$ と書く。位数三の射影惰性は位数二の商には映らないので
+\[S=S_U+\tfrac43S_{V,1}+\tfrac23S_{V,2}\ \le\ \wc=S_-+S_{+,2}+\tfrac43 S_{+,3}.\]
+\begin{prop}[原典命題6.1]
+上の不変構造を仮定する。$19\le p<211$ では $h\le C_*+u_*S$ で、右辺の定数は次のとおりである。
+\begin{center}\small\begin{tabular}{crrrr}\toprule $p$&$19$&$23$ から $31$&$37$ から $47$&$53$ から $199$\\\midrule $C_*$&781&553&500&530\\$u_*$&12.17&12&10.2&9.02\\\bottomrule\end{tabular}\end{center}
+$p\ge211$ では $\hd=\log b+\max(22,h_\infty)$ に対し
+\[\hd\le C_0+\log1728+U_*\wc-25\iota_2\log2-17.5\iota_3\log3.\]
+$(C_0,U_*)$ は $b=1$ で $(156.31,7.144)$、$b>1$ で $(119,7.78)$。$\iota_\ell=1$ は射影惰性が自明でフロベニウスがカルタンの外にある場合で、ほかは零とする。
+\end{prop}
+$\hd$ は実の寄与を下から切り上げた量である。通常の $h$ だけを上から抑えても同じ式は出ない。実際 $L=\log1728$ として $\hd\le H+L+\pos{22-L-d}$ を用い、最後の項を分母の大きさなどで処理する。$b>1$ では $H\ge211\log421+d$ が使える。
+\section{一般の二曲線では何を残すか}\label{pair}
+ここからはカルタン構造を仮定しない。$\ell\ge5$ で各素数への費用を
+\[\phi_\ell=u_0[\nL U=1]+v_0[\nL V=1]+j_2[\nL V=2]+w(m_\ell)\]
+とする。角括弧は指示関数、$j_2$ は係数である。$w(0)=0$ で、正整数上では非負かつ非増加、$m\ge311$ では零である。四項のうち非零になり得る項は高々一つである。
+\begin{prop}[原典命題6.2、式(6.5)]
+有理数 $j$ について
+\[H\le C(d)+\sum_{\ell\ge5}\phi_\ell\log\ell-\sum_{\ell=2,3,5}c_\ell\log\ell .\]
+深さに応じた $C$ の左端値と右端値を次に掲げる。中の二区間は直線補間、最後は定数。境界を共有する行はいずれを用いてもよい。
+\begin{center}\small\begin{tabular}{cccrr}\toprule 記号&深さ&被覆の次数&左&右\\\midrule $\mathrm s$&$[0,7/2]$&12&198&198\\$\mathrm b$&$[7/2,69/2]$&24&149&223\\$\mathrm u$&$[69/2,200]$&120&214&144\\$\mathrm d$&$(200,\infty)$&120&144&144\\\bottomrule\end{tabular}\end{center}
+\end{prop}
+\begin{center}\small\begin{tabular}{crrrr}\toprule 次数&$u_0$&$v_0$&$j_2$&$w(1)$\\\midrule 12&7.099656&9.466208&4.733104&13.905425\\24&7.032921&9.266512&4.467184&13.966825\\120&7.143043&9.447996&4.609907&$59u_0/30$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=11mm,y=10mm]
+\draw[ax](0,0)--(10.2,0)node[right]{$d$};
+\draw[ax](0,0)--(0,3.4)node[above]{$C$};
+\foreach \x/\s in {0/0,1.8/{7/2},5.1/{69/2},8.7/200}{\draw[slate,dashed](\x,0)--(\x,3.08);\node[below]at(\x,0){$\s$};}
+\draw[tealbook,very thick](0,2.19)--(1.8,2.19);\draw[coral,very thick](1.8,.72)--(5.1,2.94);
+\draw[tealbook,very thick](5.1,2.67)--(8.7,.57)--(10,.57);
+\foreach \x/\y/\s/\c in {0/2.19/198/tealbook,1.8/.72/149/coral,5.1/2.94/223/coral,5.1/2.67/214/tealbook,8.7/.57/144/tealbook}{\fill[\c](\x,\y)circle(1.8pt);}
+\node at(.92,2.5){$198$};\node at(2.37,.55){$149$};
+\node at(4.4,3.19){$223$};\node at(5.8,2.88){$214$};\node at(9.4,.9){$144$};
+\end{tikzpicture}
+\captionof{figure}{横の区間を別々の縮尺で表した。段差の左右で $\phi_\ell$ と $c_\ell$ も変わる。切片だけ小さい行を選ぶことはできない。}
+\end{panel}
+\paragraph{小素数の引き算}
+原典第12.4節は $\nL j$ などで場合分けした表を与える。特に $5$ では $\nu_5 V=0$ のとき $c_5$ は次数 $120$ で $3.97$、他の次数で零である。例えば $t=-2^{60}$ は $\nu_5 V=0$ で、$U=1+2^{60}$ は $5$ で割れない。代わりに $t=-2^{62}$ なら $2^{62}\equiv-1\bmod5$、$2^{62}\equiv4\bmod25$ なので $\nu_5 U=1$。この後者では深さが $\mathrm u$ に入り、$5$ の正味は $(7.143043-3.97)\log5$。二つの和に同じ素数が現れる。
+\paragraph{最初の例に戻る}
+$j=7200/17$ なら $d=0$ で次数 $12$、$\nu_2 j=5,\ \nu_3j=2,\ \nu_5 V=2$ から三つの割引は零。右辺は
+\[198+7.099656\log77+4.733104\log5+13.905425\log17\]
+で約 $275.8542$。$H=\log102$ と比べると大きい。後で効くのはこの例での精度よりも、どの素数からいくら引かれるかである。
+\clearpage
+\exercises
+\begin{exercise}
+$t=-2^{62}$ の例で $2^{62}\equiv4\bmod25$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$2^{10}=1024\equiv-1\bmod25$ より $2^{60}\equiv1$。従って $1+2^{62}\equiv5\bmod25$。
+\end{proof}
+\begin{exercise}
+$\nu_5 V=2$ と $m_5=1$ が同時に起こらないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+後者なら $5\mid b$、従って $5\mid N$ である。$\gcd(N,V)=1$ と矛盾する。
+\end{proof}
+\begin{exercise}
+$\mathrm b$ で $d=19$ のときの $C$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$19$ は $7/2$ と $69/2$ の中点なので $C=(149+223)/2=186$。
+\end{proof}
+\begin{exercise}
+次数 $12$ で $H<110$ のとき、割引の最大値が $42.59,28.39,0$ なら直接比較で足りることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$110+42.59\log2+28.39\log3<170.711<198$。費用 $\phi_\ell$ の非負性だけで式(6.5)が従う。
+\end{proof}
+
+\chapter{被覆上で同じ入力を使う}\label{c3}
+\Cl{原典 pp.9–19 第2–5節、pp.21–28 第7・8節、pp.36–38 第12節。第2章の費用の出所を読む。特に一般の対に対する次数十二の式を計算する。}
+\section{独立に次数を指定する比較}\label{spectral}
+\Gref{算術テンソル幾何} から \Jref{同時アデール比較} の定理15.5を経て、原典が直接使うのは \sht{絶対スペクトル高さ不等式} の定理10.2と補題10.3である。ここでの次数は、ある周波数で値だけを指定するか、一次の係数まで指定するかを表す。被覆自体の次数と区別する。
+\paragraph{一つの根から始める}
+$t$ の上の被覆の根 $z$ を一つ固定し、多項式の行を $z$ で評価する。行や旗を含む総虚ガロア拡大を $L$、旗の係数体を $K_0$ とし、次数を $e_L,b_0$ とする。有限素点 $v\mid\ell$ の重みは $\omega_v=[L_v:\Q_\ell]/e_L$。行 $y$ には
+\[\hh([y])=\frac1{e_L}\sum_\iota\log\norm{\iota y}_\iota-\sum_{\ell}\sum_{v\mid\ell}\omega_v\min_j\nu_v(y_j)\log\ell\]
+を用いる。積公式により行全体を定数倍しても変わらない。有限の各場所で重み $w_v\log\ell$ を持つ直線 $\al_v\in\PP^1(K_0)$ を旗として選ぶ。正の重みは有限個とする。
+\paragraph{どの直線の高さを測るか}
+$\sigma:K_0\hookrightarrow L$ ごとに周波数 $u>0$ 上で $n_\sigma(u)=0,1,2$ を階段状に定め、正になる範囲は有界で零から離す。各区間で指定する直線を $P_\sigma(u)$ とし、$g|_{K_0}=\sigma$ について $\Lambda_g=g^{-1}P_\sigma$ とする。次数は $\sigma$ ごとに選べても、同じ $\sigma$ の延長ごとに別々には選ばない。
+\[\dd\mu=\frac{\dd u}{u^2},\qquad M=\sum_\sigma\int n_\sigma\dd\mu,\qquad W=\sum_{\ell,v\mid\ell}\omega_v w_v\log\ell.\]
+各 $g$ の直線に $n_\sigma\dd\mu/e_L$、各旗に $\omega_vw_v\log\ell$ の質量を与える。延長は各 $\sigma$ に $e_L/b_0$ 個、よって全質量は $W+M/b_0$ である。
+\begin{definition}[安定性]
+どの一直線にも全質量の半分を超える質量が載らないとき安定という。旗と測定する直線が一致すれば合算する。違反する直線上の旗の質量を $W_1$ とすれば $2(W_1+M/b_0)>W+M/b_0$、従って $W<2W_1+M/b_0$ である。
+\end{definition}
+\begin{theorem}[原典の式(2.1)]
+所定の計量と周波数の条件を満たす上のデータが安定ならば
+\[\sum_{\ell,v\mid\ell}\omega_v\log\ell\bigl(V_v-b_0w_v\hh(\al_v)\bigr)\ \le\ \frac{b_0}{e_L}\sum_g\int n_\sigma\hh(\Lambda_g)\dd\mu+\Phi.\]
+$V_v$ は次節で説明する局所的な消去の付値の積分、$\Phi$ は無限素点の積分、係数体の分岐と周波数同士の接触から来る項である。
+\end{theorem}
+原典第2.2節は係数体を $L$ から $K_0$ に戻す。消去による和と接触の和の変化が同量であり、前者から後者の半分を引いた変化を、さらに相対的な不同イデアルに由来する項が打ち消す。これが大きな分解体の判別式を右辺に残さない理由である。不安定な根にこの式を使うことはできない。例えば第7.3節は先ほどの $W$ の制約で別に抑えた上で平均を取る。
+\section{共通の核が生む加算項}\label{kernel}
+$1\le x<\ell$ と書いて $u=q_i x,\ q_i=\ell^j,\ i=(\sigma,j)$ とする。原典の局所環は
+\[\sa=W(\OO_{\C_\ell^\flat})\otimes_\Z\OO_{K_0}\]
+である。ここで $W$ は Witt ベクトルを表す。各評価は第一因子でフロベニウスの $j$ 乗の後に $\theta$、第二因子で $\sigma$ を使う。異なる成分には別々の入力がある。同じ成分では全ての評価に共通の二列の入力を使う。
+\paragraph{第一次の係数}
+評価 $\theta_i$ の核の生成元を $\eta_i$ とする。入力を旗に合わせて変換し、指定された行と組み合わせて得る量を $Y_i$ と略記する。最初に $\theta_i(Y_i)$ を読み、これが零になる入力だけに絞れば $\eta_i$ で割れる。二層目では $\theta_i(Y_i/\eta_i)$ を読む。各操作で先行する全ての条件の核に制限し、非零出力の最小付値を $q_i$ で割って足し、$\dd x/x^2$ で積分したものが $V_v$ である。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=10mm]
+\draw[tealbook,very thick,rounded corners=6pt](0,0)rectangle(11,2.4);
+\draw[coral,very thick,rounded corners=5pt](3,.25)rectangle(10.7,2.15);
+\filldraw[draw=tealbook,fill=mist,rounded corners=4pt](6.9,.5)rectangle(10.4,1.9);
+\node at(1.5,1.2){$\sa^2$};\node at(4.95,1.2){$\theta_i(Y_i)=0$};
+\node at(8.65,1.2){$\theta_h(Y_h)=0$};
+\draw[go](1.4,-.4)--(4.8,-.4)node[midway,below]{第一の制限};
+\draw[go](5.1,-.4)--(8.7,-.4)node[midway,below]{第二の制限};
+\end{tikzpicture}
+\captionof{figure}{内側では外側の条件も引き継ぐ。各回に一番外から始めれば、前の消去が残した因子は現れない。}
+\end{panel}
+\paragraph{二列のうちどちらを使うか}
+異なる添字 $i,h$ が同じ成分にあるとき、式(2.2)の接触は $T_{ih}=1/(e_\ell\max(q_i,q_h))$。$e_\ell$ は $K_0$ での分岐指数である。例えば一層ずつで二つの行の深さの下限を $(a_i,b_i),(a_h,b_h)$ とすれば、補題3.1は
+\[\min\{a_i+a_h+T_{ih},\ a_i+b_h,\ b_i+a_h,\ b_i+b_h+T_{ih}\}\]
+を下限に与える。同じ列を二度使う項だけに $T_{ih}$ が現れる。第一列を消去して入力 $X$ を $\eta_i Z-[r]_iY$ とおくと、別の評価で $Z$ に掛かるのが $\theta_h(\eta_i)$ だからである。
+\begin{example}[接触を避ける選択も含める]
+$e_\ell=1,\ q_i=1,\ q_h=5$ とする。両方の深さの下限が $(0,1)$ なら最小値は $1/5$。二行目が $(1,0)$ なら異なる列を使う選択で零となる。単に二つの周波数があるだけで $1/5$ を足すことはできない。
+\end{example}
+二層を二列に分ける場合には一次の係数を含む行列式の下限 $d_i$ を使う。原典の式(3.1)は $d_i\le a_i+b_i-1/(e_\ell q_i)$ も要求する。重なりを使う別の下限と比較はできるが、同じ消去を二回加算してはならない。
+\section{十二次の被覆と三つの係数}\label{legendre}
+Legendre のパラメータを $z^2$ と置くと
+\[t=\frac{4(z^4-z^2+1)^3}{27z^4(1-z^2)^2},\quad t-1=\frac{(z^2+1)^2(2z^2-1)^2(z^2-2)^2}{27z^4(1-z^2)^2}.\]
+零の上は四点で指数三、一の上は六点で指数二、極は $0,\infty$ で指数四、$\pm1$ で指数二。分岐の超過は $4\cdot2+6+2\cdot3+2=22$ で $2\cdot12-2$ に一致する。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=10mm]
+\foreach \x/\s/\c in {0/0/tealbook,4.6/1/coral,9.2/\infty/tealbook}{
+\fill[\c](\x,0)circle(2pt);\node[below]at(\x,0){$\s$};}
+\foreach \a in {-1.2,-.4,.4,1.2}{
+\draw[tealbook](\a,1.7)--(0,0);\node[above]at(\a,1.7){$3$};
+\draw[tealbook](9.2+\a,1.7)--(9.2,0);}
+\foreach \a/\b in {-1.2/4,-.4/4,.4/2,1.2/2}{\node[above]at(9.2+\a,1.7){$\b$};}
+\foreach \a in {-1.5,-.9,-.3,.3,.9,1.5}{
+\draw[coral](4.6+\a,1.7)--(4.6,0);\node[above]at(4.6+\a,1.7){$2$};}
+\end{tikzpicture}
+\captionof{figure}{各点の上の数字は分岐指数。どの列も指数の和は十二である。$\ell\ge5$ ではここに描いた中心同士は衝突しない。}
+\end{panel}
+\paragraph{周波数の選択}
+$E_i=2i+1,\ 0\le i\le8$ として $\abs{u-E_i}<1/2$ を使い、初めの帯の $\abs{u-1}<.12$ だけ二層にする。$A=\int n(4i+1)\dd\mu$ は行の次数の和、$B=\int[n=2]\dd\mu=1/.88-1/1.12$ は二層目の質量。ここでの $n$ は一つの埋め込みにおける層数である。
+極を座標軸側 $a$ と残り $b$ に分け、$(e_L,h_L,\la_L)$ を順に $(4,0,1.018),(2,\tfrac12\log2,.983)$ とする。添字 $L=a,b$ はこの段落では極の種類とする。
+\[\begin{aligned} I_L(m)&=\int_{n=1}\min(\la_Lu/2,E_i-\la_Lu/2)\dd\mu\\&\quad+\int_{n=2}\min(\la_Lu,2-\la_Lu,1-e_L/m)\dd\mu-\la_Lh_L,\\ K_L&=I_L(311),\quad K=2(K_a+K_b),\quad D=K-A.\end{aligned}\]
+$K$ は下から得る分母の係数、$A$ は上から払う係数。差 $D$ は約 $0.205790123$ で正になる。根の深さは $m/e_L$、各極の寄与には $e_L$ 個の枝がある。合計後の不足分を $D$ で割れば
+\[w_{12}(m)=\frac{2m}{D}\pos{K_a-I_a(m)+K_b-I_b(m)}.\]
+$m\ge311$ では二層の切断値 $1-e_L/m$ が基準以上なので零である。
+\paragraph{分子の係数を導く}
+一の上で $\nL U=m>0$ なら各根の深さは $m/2$。重み零のときの二層目の損失は一根につき高々 $B\pos{1-m/2}$ である。$m=1$ だけが残り、十二根で $6B$。零の上では $B\pos{1-m/3}$ だから $m=1,2$ でそれぞれ $8B,4B$。これが式(7.6)の $(u_0,v_0,j_2)=(6,8,4)B/D$ の由来である。$2,3$ の別計算と不安定な根への評価は切片を決めるのに欠かせない。
+\section{深いところで分子を使う}\label{quartic}
+原典第8節では $a=z^k$ と置き、$j$ の分子とは別の文字として $a$ を使う。
+\[t=\frac{(9a-1)^3(1-a)}{64a},\qquad 1-t=\frac{(27a^2-18a-1)^2}{64a}.\]
+一般の対では $k=6,30$ を用いる。零の上で $a=1$ は単純、$a=1/9$ は三重となる。単純な $k$ 本の枝では $\nL V=m$ をそのまま深さとして使える。三重の $3k$ 本では先と同じ損失を見積もる。$\ell\mid k$ はこの議論から外し、原典第10・11節で扱う。
+\paragraph{式(8.6)の読み方}
+単純な枝の係数を合計したものを $K_m$、$K=K_3$ とし、軸からの項を $F$ と置く。今度は $D=K+F-A$ であり、$B$ はこの被覆の二層目の質量である。
+\[u'=\frac{2kB}D,\quad v'=u'+\frac{K-K_1}D,\qquad j'=\frac{u'}2+\frac{2(K-K_2)}D .\]
+一の上では $4k$ 本で一根あたり $B/2$。零の上では三重枝の損失に、単純枝で基準に達しない差を加える。$m=2$ ではその差にも $2$ が掛かる。$k=30$ の極は $30,90$ の二つの指数から
+\[w_{120}(m)=\frac{u_0}2\bigl(\pos{1-m/30}+3\pos{1-m/90}\bigr)\qquad(m>0)\]
+となる。表では切り上げた $u_0$ を使うので既に $m=90$ で消える。
+\paragraph{積分を再計算する}
+一次式の最小値は交点で切れば一区間ずつ積分できる。$0<l<h$ なら
+\[\int_l^h(a+bu)\frac{\dd u}{u^2}=a(1/l-1/h)+b\log(h/l).\]
+原典第7.1節、第8.2・8.3節の帯の端点を有理数で求め、交点で区切り対数を区間で評価した。空でない帯は順に $9,44,1302$ 本。次の $D,B$ は近似、極の費用は小数第六位まで上に丸めた値である。
+\begin{center}\small\begin{tabular}{crrr}\toprule 次数&12&24&120\\\midrule $D$&.205790123&.863638239&4.167683208\\$B$&.243506494&.506158222&.496165647\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{crrrrr}\toprule $m$&1&30&90&310&311\\\midrule $w_{12}$&13.905425&6.378828&2.002431&.004071&0\\$w_{24}$&13.966825&11.095371&6.526343&.013880&0\\\bottomrule\end{tabular}\end{center}
+原典第12.4節と同じく、第一・第二の行を $m=1$ から $311$ まで比較するといずれも非増加となった。この検算は三つの費用係数と極の評価を対象とし、原典の $\Phi$ や小素数の全ての局所評価を検証するものではない。
+\exercises
+\begin{exercise}
+$b_0=2,\ M=4,\ W=5$ とする。ある直線の旗の質量が $1$ のとき、その直線は安定性に違反し得るか。
+\end{exercise}
+\begin{proof}[解答]
+全質量の半分は $3.5$。測定する質量を全て加えても $1+2=3$ なので違反しない。
+\end{proof}
+\begin{exercise}
+$K_0=\Q$ で $\ell=3$、同一成分で $q_i=3,q_h=9$ なら接触はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$e_\ell=1$ なので $1/9$。小さい方の $q_i$ を使うと過大になる。
+\end{proof}
+\begin{exercise}
+十二次の $B$ を分数に直し、$6B/D$ を概算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$B=25/22-25/28=75/308$。$D\simeq.205790123$ を用いて約 $7.0996554$。表の $7.099656$ は上向きの値である。
+\end{proof}
+\begin{exercise}
+$w_{120}(1)$ と $w_{120}(60)$ を $u_0$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+前者は $(29/30+3\cdot89/90)u_0/2=59u_0/30$。後者は第二の項だけ残り $u_0/2$ である。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{対角線で最初に残る係数}\label{c4}
+\Cl{原典 pp.38–57 第13–17節、pp.57–71 第18–21節、pp.71–84 第22–26節。非 CM 曲線に不変な非分裂カルタン構造があると仮定し、命題1.3の矛盾をたどる。}
+\section{グラフを足して関数を作る}\label{correspondence}
+$C_p=X(p)$ を Weil 対を固定した完全レベルのモジュラー曲線とする。複素上では上半平面の商に尖点を加えた曲線で、基底は同時符号まで考える。$j:C_p\to\PP^1$ の次数は $d_p=p(p^2-1)/2$。積 $C_p^2$ の上では、一つの同種条件は典型的に曲線を切り出す。
+\begin{definition}[行列の条件を持つ対応]
+$V\subset\Mat_2(\fp)$ を部分空間とする。整数行列 $X=\left(\begin{smallmatrix}i&b\\c&h\end{smallmatrix}\right)$ で $\det X=k>0,\ X\bmod p\in V$ を満たすもののグラフ $w=(iz+b)/(cz+h)$ を取る。符号と両側のレベル変換を同一視し、閉包を足した因子が $D(k,V)$ である。
+\end{definition}
+斉次二次式 $\det$ の極化を
+\[\mc B(X,Y)=\det(X+Y)-\det X-\det Y=\tr(XY^\#)\]
+とする。$Y^\#$ は余因子を転置した行列。対角の場合には第1章の反可換平面 $\mf T$ と可換平面 $\mf C$ が直交する。実際 $\mf C$ は余因子を取っても閉じており、$\mf T\mf C\subset\mf T$ の各元はトレース零である。
+\paragraph{次数を引くだけでは足りない}
+両射影に沿う次数を零にしても、積の因子には二曲線のヤコビ多様体を結ぶ準同型に相当する成分が残る。原典第13節は直交する二つの空間からの対応を組にして Poisson 和を用い、一次コホモロジーへの作用を消す。無限和をそのまま関数の因子にせず、消去が厳密に成り立つ有限個の有理係数の関係に移すことが重要である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){対応の有限和\\混合成分を消す};\node[alt,text width=31mm](b)at(4.6,0){二方向の次数を引く\\尖点の類が残る};\node[blk,text width=31mm](c)at(9.2,0){共通の倍数を取る\\関数の因子へ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{原典第15.1節では尖点に台を持つ次数零の類が捩れであることを用いる。}
+\end{panel}
+極因子を $I_j=j^*(\infty)$ とする。適切な整数倍を選んだ有限和を $\mc H_n$ とすれば、原典の関数 $R_n$ は
+\[(R_n)=d_p\mc H_n-D_n(\op{pr}_1^*I_j+\op{pr}_2^*I_j)\]
+の形になる。さらに尖点での展開のため定数を正規化した $\wt R_n$ が使われる。
+\section{自動的に消える部分を取り除く}\label{diagonal}
+対 $(E,E)$ にはどの整数倍写像も存在する。$\wt R_n$ の値が零では、積公式に入れることができない。対角線の重複度を $m_n$ とする。スカラー $[b]$ は次数 $b^2$、法 $p$ で常に $\mf C$ に入り、$p\mid b$ なら零行列なので $\mf T$ にも入る。従って両方の和で生じた重複度を足して除く。
+\[B_n(z)=\left(\frac{p}{2\pi\mathrm i}\right)^{m_n}[\xi^{m_n}]\wt R_n(z,z+\xi),\qquad \rho_n(z)=\frac{B_n(z)^6}{\Delta(z)^{m_n}}.\]
+$[\xi^m]$ はべき級数の係数、$\Delta$ は重さ十二のモジュラー判別式である。$B_n$ は重さ $2m_n$ なので $\rho_n$ は重さ零である。非 CM ならば自己準同型は整数倍に尽き、余分に消えるグラフがなく、この係数は非零となる。
+\begin{panel}
+\begin{tikzpicture}[x=11mm,y=9mm]
+\draw[ax](0,0)--(4.5,0)node[right]{$z$};
+\draw[ax](0,0)--(0,3.55)node[above]{$w$};
+\draw[very thick,tealbook](0,0)--(3.5,3.5)node[right]{$w=z$};
+\fill[tealbook](1.6,1.6)circle(2pt);
+\draw[->,thick,coral,>=Stealth](1.6,1.6)--(1.6,3.05)node[midway,left]{$\xi$};
+\node[blk](a)at(8,2.8){$\xi^{m_n}(a_0+a_1\xi+\cdots)$};
+\node[alt](b)at(8,.55){$a_0\ne0$};\draw[go](a)--node[right]{$[\xi^{m_n}]$}(b);
+\end{tikzpicture}
+\captionof{figure}{対角線に沿って動くと値は常に零。横切る方向で同じ次数の項を取り出す。図中の $a_0$ はこの局所展開の定数である。}
+\end{panel}
+\paragraph{一つの関数で全ての場所を比べる}
+原典は正規化因子 $N_n$ と極の係数 $\la_n$ を用い、$\nu_\ell(\rho_n)/(6N_n)+\la_n\nL(b)$ の共役平均の下極限の非負な下界を $G_\ell^{\rm diag}$ とする。$P=211,\ s=(p/P)^{1/3}$ とし、原典の定数を用いると式(17.10)は
+\[\sum_\ell G_\ell^{\rm diag}\log\ell\le\la(s)\hd+K_0+24\log s-12+M(\log p-3.44)+22K .\]
+ここで $K_0$ は第17節の定数である。まず各 $n$ で非零の代数的数に積公式を使い、次に有限個の非負な寄与に絞ってから下極限を取る。各場所で別々に選んだ関数に積公式を適用しているのではない。
+\section{二つの係数を検算する}\label{compare}
+原典第18・19節は還元上の準同型がどの厚さまで持ち上がるかから零点の位数を下から抑える。第20節ではフロベニウスが反可換のときもう一つの平面が寄与する。第17節の二通りの関数の重みは、整な $j$ なら $.35,.65$、それ以外なら $.15,.85$。局所的な候補は共通なので先に重み付き和を作って最小値を取れる。
+\begin{example}[最小化の順序]
+可能な二組の利得が $(0,8),(6,0)$ なら、個別の最小値の平均は零だが、各組の平均の最小値は $3$ である。二つの評価で同じ還元を観測することが後の順序を許す。
+\end{example}
+第2章の $\hd$ の上限を使い、$\wc$ の各素数の費用を同じ場所の利得から引く。第21節の集計を $\mc B,\beta,S_{\rm sc},L_0,K_*,\mc E,\kappa$ と書き、$D=C_0+\log1728$ と置く。この節の $\mc B$ は行列の双線形形式とは別の実数である。原典が得る必要条件は
+\[\mc B+\beta(s-1)+S_{\rm sc}/s^2\le\Lambda(s)D+\mc E+\kappa\log s.\]
+$\Lambda(s)\le L_0+K_*(s-1)$、重みを掛けた後に $\kappa>0$ なので、$\log s\le s-1$ と $s^{-2}\ge1-2(s-1)$ を用いる。従って
+\[\begin{aligned} 0&\ge A_0+A_1(s-1),\\ A_0&=\mc B+S_{\rm sc}-L_0D-\mc E,\\ A_1&=\beta-2S_{\rm sc}-K_*D-\kappa.\end{aligned}\]
+\begin{center}\small\begin{tabular}{crr}\toprule 下限または上限&$j\in\Z$&$j\notin\Z$\\\midrule $\mc B\downarrow$&454.262797&445.366367\\$\beta\downarrow$&55.962865&62.745599\\$S_{\rm sc}\downarrow$&4.939239&6.328272\\$S_{\rm sc}\uparrow$&4.939240&6.328273\\$L_0\uparrow$&2.689711&3.070866\\$K_*\uparrow$&.102844&.117890\\$\mc E\uparrow$&1.454653&9.278580\\$\kappa\uparrow$&7.592874&16.042175\\\bottomrule\end{tabular}\end{center}
+\paragraph{符号が変わる項を二度丸める}
+整な場合を例に取ろう。
+\[A_0\ge454.262797+4.939239-2.689711(156.31+\log1728)-1.454653.\]
+$A_1$ に使うのは $4.939240$ の方である。両列とも表示値から計算し直すと、式(21.1)の右辺の下界は順に
+\[17.267614+21.649292(s-1),\qquad 54.090558+19.139131(s-1).\]
+$s\ge1$ と矛盾する。原典 p.71 によれば $2,3$ の $\iota_\ell$ 項を落として同じ設定で最小化し直すと、定数項は両方負になる。これは小素数の引き算の必要性を示す具体例である。
+\section{小さいレベルの別の比較}\label{small}
+主定理の範囲では既に $p\ge211$ である。ここからは降下を $p=19$ まで広げるための追加部分を読む。$X_{\rm ns}^+(p)$ の点 $P$ と有理 CM 点 $P_D$ について、構造も含めた還元が一致する補助素数の集合を $\mc T_D$ とする。$M_D=\prod_{q\in\mc T_D}q,\ W=\log M_D$ と置く。$j$ の合同だけで一致を決めることはできない。
+\paragraph{上からの比較}
+原典第22節の Taylor 係数の行列式は $P,P_D$ のほかに楕円点の上の行を含む。そのため $(x+1/4)S+yW$ が左辺に現れる。第2章の $S\ge(h-C_*)/u_*$ を入れると、式(23.4)は
+\[\left(\frac{x+1/4}{u_*}-d'-\frac f2\right)h+yW\le R.\]
+ここでは原典第22節の $d$ を $d'$ とした。$f=1/6-1/p$、$R$ は高さを含まない右辺。$S\ge0$ しか使わないと $h$ の係数は負のままになる。原典第23.4節の十区間で正の係数を確保し、$h$ の項を捨てて $W<C_{\rm int}$ を得る。
+\paragraph{下からの比較}
+原典第24–26節ではモジュラー単数の還元を複数の場所で比べ、あり得る初期データを同じ中心 $D$ を持つ群にまとめる。群の中で強制される一致だけを使う。命題26.1の最後は整数比較
+\[50M_D\,10000^{C_{\rm int}}>51\cdot27183^{C_{\rm int}}.\]
+$e<2.7183$ なので $W>C_{\rm int}+\log(51/50)$。同じ中心と同じ集合に対する上界と矛盾する。
+\begin{example}[最も差の小さい整数比較]
+$p=97$ の $D=7,19,28,67$ では $C_{\rm int}=44$ で
+\[M_D=389\cdot971\cdot1553\cdot1747\cdot3299\cdot3881=13120764792091627751.\]
+$M_D(10000/27183)^{44}>1.020643807058>51/50$ となる。
+\end{example}
+本巻では表の候補を入力とし、第25.1節の条件で補助素数を取り直した。$39$ 素数、$360$ 組の $(p,q)$ から表の指定により $258$ 群の積を復元し、全群で最後の整数比較を確認した。第23.4節の係数と区間端の上限も検算し、高さの係数の最小値は $1/3551625$ となった。どの還元が強制されるかの判定自体には原典の計算を用いている。
+\clearpage
+\exercises
+\begin{exercise}
+対角線に沿う零点で $p\mid b$ の整数倍を一度だけ引いたら何が起こり得るか。
+\end{exercise}
+\begin{proof}[解答]
+零行列は両平面に属す。双方から正の重複度が来ていれば一方の零点が残り、取り出した係数が零になって積公式を使えない。
+\end{proof}
+\begin{exercise}
+$s^{-2}\ge1-2(s-1)$ を微分を使わずに示せ。
+\end{exercise}
+\begin{proof}[解答]
+正の $s^2$ を掛けて差を取ると $2s^3-3s^2+1=(s-1)^2(2s+1)\ge0$。
+\end{proof}
+\begin{exercise}
+先の二組の利得で重みを $.35,.65$ に替えたときの共通の最小値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\min(.65\cdot8,.35\cdot6)=2.1$。第一の成分と第二の成分で別の組を選んではならない。
+\end{proof}
+\begin{exercise}
+$p>37$ で非 CM 曲線の像が全体になるという原典の系26.3を、降下から説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+像の分類で残る $\ct$ の場合、二次捻りへの幾何的同型 $\iota:E\to E^\xi$ と第1章の $J$ について $\iota[p]J$ は二つの符号が消えてガロア同変となる。降下なら有理同種写像があるが、$\Z\iota$ に非零の不変元はない。
+\end{proof}
+
+\chapter{二曲線の積とテータ行列式}\label{c5}
+\Cl{原典 pp.39–40 第13.1節、pp.84–107 第27–32節。以下 $p\ge317$ とし、マーキングがあっても $\Hom_{\Qa}(E,F)=0$ と仮定する。第1・4章から両方とも非 CM としてよい。}
+\section{一次元と三次元を組にする}\label{orthogonal}
+分点の同型をシンプレクティック基底で表した行列を $\Psi$ とする。$\mu=\det\Psi$ である。第4章と同じ行列式の極化に対し
+\[S=\fp\Psi,\qquad Z=S^\perp=\{X:\tr(X\Psi^\#)=0\}\]
+を取る。$S$ は直線、$Z$ は三次元であり、対角の場合の二平面とは次元が違う。今度は対の上を通る同種対応がないので、第4章の関数の値は零にならない。
+\begin{prop}[行列式が固定されたときの個数]
+$p\nmid k$ とし、符号で割る前に $\det X=k\bmod p$ とする。$S$ に入る行列は $1+\chi(\mu k)$ 個、$Z$ に入る行列は $p(p+\chi(-\mu k))$ 個である。
+\end{prop}
+\begin{proof}[直線とその直交補空間]
+$X=c\Psi$ なら $c^2=k/\mu$。一方 $X=Y\Psi$ と書けば $Z$ の条件は $\tr Y=0$。$Y=\left(\begin{smallmatrix}x&y\\z&-x\end{smallmatrix}\right)$ として
+\[yz=-k/\mu-x^2.\]
+右辺が非零なら $y$ の選択は $p-1$ 通り、零なら二本の軸から原点の重複を引いて $2p-1$ 通り。零となる $x$ は $1+\chi(-\mu k)$ 個なので、$p(p-1)+p(1+\chi(-\mu k))$ が答えである。
+\end{proof}
+\paragraph{計算例}
+$p=317,\ \mu=1$ なら $-1$ は平方、$2$ は非平方である。$k=1$ の個数は $2$ と $317\cdot318$、$k=2$ では $0$ と $317\cdot316$。直線からの寄与が消える次数でも直交側は残る。
+\section{補助的な評価写像}\label{theta}
+原典は対応のほかに、極での評価を改善する別の関数を作る。正整数の組 $z_0=(K,D;a,b)$ に
+\[\gcd(K,D)=\gcd(a,b)=1,\quad ab\text{ は奇数},\quad Da^2+Kb^2<p\]
+を課し、$N=pab$ と置く。この $N$ は第2章の分母 $N_i$ とは別の補助レベルである。$\chi(KD)=\eps$ なら、$\vp$ をスカラー倍して
+\[\det\psi=\la=(b/a)^2 K/D\]
+を満たす $\psi$ を符号まで一意に選べる。$1+\la\ne0$ も上の不等式から従う。
+\paragraph{評価する点は何個か}
+$A=E\times F$、積の主偏極を $L$ とする。$\Gamma=\op{graph}(\psi)+(E[b]\times F[a])$ の二項は位数が互いに素で、$\#\Gamma=p^2b^2a^2=N^2$。類 $NL$ の直線束の切断も $N^2$ 次元なので、一般の平行移動上での評価の行列式を取れる。
+\paragraph{二種類の行列の大きさ}
+$\tau,\tau'$ を二曲線の周期、$q=\exp(2\pi\mathrm i\tau)$ とする。一次元の切断を
+\[f_i(\tau,z)=\sum_{r\equiv i\ (N)}q^{r^2/(2N)}\exp(2\pi\mathrm i r z)\]
+で表す。対角な $\psi=\diag(u,v)$ なら、積 $f_i f'_j$ の $N^2$ 個の成分を次のように並べて、サイズ $N$ の行列 $M_\psi$ にする。
+\begin{center}\small\begin{tabular}{cccc}\toprule &法 $p$&法 $b$&法 $a$\\\midrule 行の添字&$i+uj$&$i$&$j$\\列の添字&$vi-j$&$j$&$i$\\\bottomrule\end{tabular}\end{center}
+法 $p$ の変換の行列式は $-1-uv\ne0$、他は取り替えだけで、確かに並べ替えである。一般の $\psi$ ではさらに有限フーリエ変換などを用いる。平行移動が左からの行列代数を生成することから、元の評価行列式は単元を除き $(\det M_\psi)^N$ になる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$N^2$ 個の積\\$f_i f'_j$};\node[alt,text width=31mm](b)at(4.6,0){$N$ 行 $N$ 列に整理\\$\det M_\psi$};\node[blk,text width=31mm](c)at(9.2,0){動く因子を除く\\$R_\psi^\theta$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{切断の評価の行列は $N^2$ 行 $N^2$ 列。中央の小さい行列式とはべきが異なる。}
+\end{panel}
+\[\det M_\psi(z,z')=R_\psi^\theta(\tau,\tau')\theta(\tau,Nz)\theta(\tau',Nz').\]
+ここで $\theta(\tau,z)=\sum_{r\in\Z}q^{r^2/2}\exp(2\pi\mathrm i r z)$。原典の式(28.4)は平行移動則を比較してこの形を得る。$R_\psi^\theta$ は両変数で重さ $(N-1)/2$ を持つので
+\[\mf R_\psi=p^{12N}\frac{(R_\psi^\theta)^{24}}{(\Delta(\tau)\Delta(\tau'))^{N-1}}\]
+と正規化する。位相を消すため必要な共通のべきを取り、評価後にそのべきで対数を割る。
+\section{零点の種類と重複度}\label{divisor}
+\begin{prop}[原典命題27.1]
+$\mc D_h$ を、次数 $h$ で分点への制限が $\psi$ の非零スカラー倍である同種写像のグラフの和とする。符号を同一視する。開いた部分で $R_\psi^\theta$ の零因子は次の条件を満たす三つ組にわたる $\sum s\mc D_h$ となる。
+\[\begin{gathered}j\ge0,\quad n,m>0,\qquad Dn\equiv Km\pmod p,\\ s=(2j+1)N-b^2n-a^2m>0,\qquad h=nm-j(j+1)p^2>0.\end{gathered}\]
+ここで $j$ は整数の添字である。各項で $4h<p^2,\ p\nmid nm,\ 4j<N$ が成り立つ。
+\end{prop}
+これは行列のサイズを数えただけでは得られない部分である。原典第27節は主偏極アーベル曲面の族で零因子の台を制限し、フーリエ・ヤコビ係数を使って重複度を回収する。特に幾何的に同種でない点では零因子を踏まない。
+\begin{example}[一番小さい補助データ]
+$K=D=a=b=1$ の場合、$j=0,\ n=m=1$ は $s=p-2,\ h=1$ を与える。$j=0,\ n=m=2$ なら $s=p-4,\ h=4$。第二の計算は次数四の条件を表し、整数倍 $[2]$ のように核が巡回群でない同種写像も除いていない。
+\end{example}
+\section{二つの極での合同条件}\label{poles}
+一つの素数 $\ell$ で $m=\pos{-\nL j_E},\ n=\pos{-\nL j_F}$ と置き直す。原典の式(29.2)は
+\[\begin{aligned} m>0,\ n=0&\ \Longrightarrow\ p\mid m,\quad \ell\ge(\sqrt p-1)^2,\\ m,n>0&\ \Longrightarrow\ (p\mid m\iff p\mid n)\end{aligned}\]
+を与える。一方だけが極で $\ell\ne p$ の場合、Tate 側の捻りを除いた単冪惰性が消え、$p\mid m$。フロベニウスの跡は一方が $\pm(\ell+1)$、他方は絶対値 $2\sqrt\ell$ 以下の整数に合同である。両整数は等しくないから $p\le(\sqrt\ell+1)^2$。$\ell=p$ には原典第29.1節の有限平坦群の議論を使う。
+\paragraph{共通の直線が見えるとき}
+両方が極で $p\nmid mn$ なら、Tate 基底で $\vp$ は上三角となる。対角を $u,v$ とすれば単冪行列を絡める条件から $um\equiv vn\bmod p$ である。$\de=u/v$ と置くと $n\equiv\de m$。$p\mid m,n$ の場合には同じ直線の一致が自動的に従うとは限らない。
+上三角の整数行列の対角を $i,j>0$ とすれば、$S$ で許されるのは $i\equiv\de j$ のとき右上成分が法 $p$ で一通り。$Z$ なら $vi+uj=0$、つまり $i\equiv-\de j$ のとき全ての $p$ 通りである。各二項式の位数の下限は $\min(mi,nj)/p$。式(29.3)はこの二種類の和を $\Gamma_\de(m,n)$ に集める。固定した $\de$ では単調、正の一次同次、凹である。
+\paragraph{楕円の面積から来るもう一つの下限}
+同じ場所で行列式の各置換項を取る。原典第29.3節によれば $N$ 個の異なる整数点 $(i,j)$ が現れ、その重みを $mi^2+nj^2$ としてよい。各点を中心に辺長一の正方形を描く。正方形の上での $mX^2+nY^2$ の積分は中心値に $(m+n)/12$ を加えたものとなる。
+\begin{panel}
+\begin{tikzpicture}[x=8mm,y=8mm]
+\foreach \i/\j in {-2/0,-1/0,0/0,1/0,2/0,-1/1,0/1,1/1,-1/-1,0/-1,1/-1}{
+\filldraw[draw=tealbook,fill=mist](\i-.5,\j-.5)rectangle(\i+.5,\j+.5);
+\fill[tealbook](\i,\j)circle(1.2pt);}
+\draw[go](3.1,0)--(5.2,0);
+\filldraw[draw=coral,fill=sand,thick](8.6,0)ellipse(2.5 and 1.40056);
+\draw[ax](5.7,0)--(11.5,0);\draw[ax](8.6,-1.85)--(8.6,1.85);
+\node at(0,-2.2){面積 $N$};\node at(8.6,-2.2){同じ面積の楕円};
+\end{tikzpicture}
+\captionof{figure}{二次形式の値が小さい領域から面積を満たす。点の配置は仕組みを表す模式図である。}
+\end{panel}
+面積 $N$ の集合のうち積分が最小なのは $mX^2+nY^2\le N\sqrt{mn}/\pi$ という楕円。二集合の差の部分は面積が等しく、楕円の外では内側以上の値を持つからである。変数を $\sqrt m X,\sqrt n Y$ に替えると円盤上の積分になり、最小値は $N^2\sqrt{mn}/(2\pi)$。従って正規化した追加の位数は
+\[\Xi\ \ge\ \frac{24}{2N(N-1)}\left(\frac{N^2\sqrt{mn}}{2\pi}-\frac{N(m+n)}{12}\right)=\frac{6N\sqrt{mn}/\pi-m-n}{N-1}.\]
+これが式(29.5)である。二項式による寄与とは異なる関数の評価なので、後に重みを選んで合わせられる。
+\clearpage
+\exercises
+\begin{exercise}
+$\eps=-1$ のとき $K=D=1$ の補助行列式を選べるか。
+\end{exercise}
+\begin{proof}[解答]
+$\chi(KD)=1$ なので選べない。$a,b$ の変更も乗数を平方倍するだけである。
+\end{proof}
+\begin{exercise}
+$K=D=a=b=1$ で $j=0$ の全ての三つ組を記述せよ。
+\end{exercise}
+\begin{proof}[解答]
+$n+m<p,\ n\equiv m\bmod p$ より $1\le n=m\le(p-1)/2$。$h=m^2,\ s=p-2m$ となる。
+\end{proof}
+\begin{exercise}
+$m=2,\ n=3$ で $p=317$ とする。$\de$ を法 $p$ で求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\de\equiv3$ なので $\de\equiv160$。$i=3,\ j=2$ は $i\equiv\de j$ を満たし、$mi=nj=6$ である。
+\end{proof}
+\begin{exercise}
+単位正方形で増える積分が $(m+n)/12$ であることを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+中心からのずれを $x,y$ とすれば一次の項は奇関数で消える。$\int_{-1/2}^{1/2}x^2\dd x=1/12$ を二方向で使えばよい。
+\end{proof}
+
+\chapter{二つの高さを消去する}\label{c6}
+\Cl{原典 pp.100–107 第31・32節、pp.107–129 第33–41節。$P$ は選んだ範囲の左端、$p$ は実際の素数。正規化不変量は $j/1728$ と書き、ここから $t$ を別の実変数に使う。}
+\section{二種類の積公式を足す}\label{product}
+各曲線を端 $i=1,2$ と呼び、第2章の $H_i,d_i,b_i,N_i$ を使う。まず補助データ $z=(K,D;a,b)$ を一つ固定する。第5章の正規化で生じた $p^{12N}$ は大きな定数に見える。しかし標数 $p$ の成分に沿う位数を数えると、対応する無限素点の費用が消える。実際、原典第31.5節の式(31.4)は
+\[\sum_\ell\Xi_{\ell,z}\log\ell\le\sum_{i=1}^2\{H_i+\Theta(d_i)-\log(N_i/b_i)\}.\]
+$\Xi_{\ell,z}$ は補助行列式の追加の位数の下界、$\Theta$ は第28.3節で与える実の費用である。$H_i-\log(N_i/b_i)=d_i+\log b_i$ に注意する。
+\paragraph{何を別に数えているか}
+標数 $p$ の成分に沿って関数全体が割れる分を垂直方向、同種対応などのグラフが評価点に近付く分を水平方向の寄与という。原典の式(31.5)では対応から作った関数についても垂直方向を分離する。第32節で $p$ での水平な零点をさらに数える際には、垂直方向の評価が対象の円板全体で成立することが必要である。補助行列式については $p$ の内部の点でこの追加を使わない。
+\paragraph{合成した式}
+各 $z$ の非負な重みを $f_z$ とし、$\mw=\sum f_z$、$\pd_\ell=G_\ell^{\rm hor}+\sum_z f_z\Xi_{\ell,z}$ とする。$G_\ell^{\rm hor}$ は対応の水平な位数の下界である。$I=\{i:d_i>200\}$。原典の式(37.4)をまとめると
+\[\begin{aligned} \sum_\ell\pd_\ell\log\ell&\le K_\infty-[I=\varnothing]\tc(r)-\gam_r m_\infty\\&\quad+\sum_i\left((\al+\mw)\left(H_i-\log\frac{N_i}{b_i}\right)+\wh f_i+\mw\Theta(d_i)\right).\end{aligned}\]
+$\wh f_i$ は対応の側の実の費用、$\tc(r)$ は複素共役で選ばれる格子からの下界である。深い端があるときは固定した円周上の上限を最大値原理で延長するため、同じ $\tc(r)$ を引けない。両端が深いときの $\gam_r m_\infty$ は以下の例外的な調整に使う。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){対応の関数\\水平な寄与 $G_\ell^{\rm hor}$};\node[alt,text width=31mm](b)at(4.6,0){全ての場所で固定\\重み $f_z$};\node[blk,text width=31mm](c)at(9.2,0){補助行列式\\追加分 $\Xi_{\ell,z}$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{同じ重みで左辺の位数と右辺の費用を足す。各素数で有利な行列式だけを選ぶと右辺も変わってしまう。}
+\end{panel}
+\section{大きな極を持つ端を区別する}\label{types}
+\[r=\sqrt{p/P},\qquad t=1-1/r,\qquad 0\le t<1 .\]
+$\ell=2,3,\ell\ge5$ に順に $k_\ell=1380,1000,530$ を割り当てる。各曲線で次の少なくとも一方が成り立つときに型 $\mathrm D$、それ以外を型 $\mathrm B$ とする。
+\paragraph{第一条件}
+ある $\ell\ge(\sqrt p-1)^2$ で $m_{i,\ell}=\pos{-\nL j_i}$ が正の $p$ の倍数である。
+\paragraph{第二条件}
+ある $\ell$ で $m_{i,\ell}\ge k_\ell r^2$ である。
+\begin{center}\small\begin{tabular}{cccc}\toprule 二本の型&$\mathrm{DD}$&$\mathrm{DB}$&$\mathrm{BB}$\\\midrule 幅 $\kappa$&1.145&1.2&1.44\\深さの組数&10&16&10\\\bottomrule\end{tabular}\end{center}
+同型の端は深さの区間 $\mathrm s,\mathrm b,\mathrm u,\mathrm d$ の順に並べる。二つとも $\mathrm B$ かつ深いときは $d_1\ge d_2$ にする。型 $\mathrm D$ は有限素点での条件、区間 $\mathrm d$ は実の条件であり、片方から他方は分からない。順序を変えるときには同型を逆に取る。
+\paragraph{補助行列式を決める順序}
+まず第7章の符号付きの行を決め、型と深さをそろえる。原典付録Aで重みと両端の係数が決まる。条件 $\chi(KD)=\eps$ を満たす項を実際に使う。総量 $\mw$ はあらかじめ上から決めておき、余りは $(1,j';1,1)$、$1\le j'\le p-2,\ \chi(j')=\eps$ に割り当てる。非零平方と非平方はそれぞれ $(p-1)/2$ 個あるので $p-1$ を除いても選べる。余りには第5章の面積だけによる下限を用いる。
+\section{高さに掛かる係数を動かす}\label{adjust}
+$\mathrm D$ の端には $\rho_i\ge0$、$\mathrm B$ の端には $\gam_i\ge0$ を割り当て、他方の係数は零とする。$s=1+\kappa^2$、原典第33節の正の定数 $\de_0$ を用い $\al=s-\de_0/r,\ \al_0=s-\de_0$ とする。本章の $s$ は第4章の三乗根とは別である。
+\paragraph{なぜ切り上げられるか}
+もとの項 $(\al+\mw)H_i$ に $(\rho_i-\gam_i/r^2)H_i$ を足して引く。足した方の係数は
+\[\begin{aligned} \al+\mw+\rho_i-\gam_i/r^2&=\al_0+\mw+\rho_i-\gam_i+(\de_0+2\gam_i)t-\gam_i t^2\\&\le X_i(t):=\al_0^++\mw+\rho_i-\gam_i+(\de_0^++2\gam_i)t.\end{aligned}\]
+$+$ は上向きの丸めであり、$\gam_i<\al_0$ で係数は正である。$H_i\ge0$ により先に $X_iH_i$ まで増やし、次に第2章の不等式を入れられる。増やした係数は割引にも掛ける。以下では $c_{\ell,i}$ と $\phi_{\ell,i}$ は既に $X_i$ 倍した値とする。
+\paragraph{引いた方をどこに置くか}
+$H_i=d_i+\log b_i+\log(N_i/b_i)$ と展開する。$\log b_i$ を左に移すと極の位数に $\rho_i-\gam_i/r^2$ が掛かる。$\la=\al_0+\mw$ とし、分母の差には $\al+\mw\ge\la$ を使う。余分な $-\rho_i\log(N_i/b_i)$ は右辺で捨て、$\gam_i$ に伴う正の分は $\log1728$ を用いて実の費用に含める。この結果
+\[P_\ell=\pd_\ell+\sum_i\left(\la\nL(N_i/b_i)+c_{\ell,i}+\left(\rho_i-\frac{\gam_i}{r^2}\right)m_{i,\ell}-[\ell\ge5]\phi_{\ell,i}\right).\]
+特に $5$ で引き算と足し算が同居する。深い端では原則 $\gam_i=0$。二つとも深い $\mathrm B$ の第二端に限り、$d_2\le m_\infty+119$ と第37節の条件を使って正の項を相殺できる。
+\paragraph{実の費用の端点}
+例えば中の二区間 $J$ では
+\[M_i=\max_{x\in\del J}\{X_i C_i(x)+\wh f(x)+\mw\Theta(x)-\rho_i x+\gam_i(x+\log1728)\}.\]
+括弧内が $x$ の凸関数なので両端で十分である。浅い端と深い端には原典第40.3節の定数を使う。こうして式(40.5)
+\[\sum_\ell P_\ell\log\ell+[I=\varnothing]\tc(r)\ \le\ K_\infty+M_1+M_2\]
+には、もう $H_1,H_2$ が現れない。
+\section{素数の範囲を二端点で調べる}\label{affine}
+$\pd(P)=\{\ell\text{ 素数}:\ell<(\sqrt P-1)^2\}$ とする。その各 $\ell$ で $P_\ell$ の非負な一次式の下界 $Y_\ell$ を取る。両方の $j$ が整な場合と極がある場合の小さい方を使う。前者では $16\ell<p^2$ なら、共通のフロベニウスの持ち上げについて二つの跡は合同かつ差の絶対値が $4\sqrt\ell$ 以下で $4\sqrt\ell<p$なので整数として一致する。そこから原典第34節の還元上の準同型の格子が得られる。後者では小さい $\ell$ に片側だけの極はなく、両側の合同を使える。
+\paragraph{共有を保つもう一つの例}
+原典の第4行で、$\ell\ge5,\ \ell\ne p$、射影惰性の位数三で向きが等しい場合、$O=\Z[\omega],\ \omega^2+\omega+1=0$ とすると全ての補助データが $O/pO$ の同じ直線 $\fp\vp$ を使う。第38・39節はこの制約を保ったまま複数の位数を評価する。個々の最悪の向きや直線が同時に実現できるとは限らない。
+\paragraph{追加分を数える}
+型 $\mathrm D$ ごとに条件を証明する場所を一つ選ぶ。第一条件を優先する。既に用いた $Y_\ell$ を引いた後の追加分を $D_{\rm loc}$ とする。第二条件の場所が二端で一致したら $\Gamma_\de(m,n)$ を一回だけ使って両端を同時に評価する。範囲外では非負性を使い、$p$ に許す損失は $E_{\rm loss}(1-t)$ である。
+\[(1-t)\log p=\frac{\log P+2\log r}r\le\log P\]
+は $r\ge1,\ \log P>2$ による。原典第36節の実の下限を合わせると式(40.6)になる。
+\[\begin{aligned} 0\ge L(t):={}&\sum_{\ell\in\pd(P)}Y_\ell\log\ell+D_{\rm loc}+[I=\varnothing]\bigl(\tc(1)+t\tc'(1)\bigr)\\ &-K_\infty-E_{\rm loss}\log P-M_1-M_2 .\end{aligned}\]
+ここで上下の評価は各端点で指定した値を直線補間したものを使う。
+\begin{panel}
+\begin{tikzpicture}[x=9mm,y=8mm]
+\foreach \x in {0,7}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ax](0,0)--(5,0);\draw[ax](0,0)--(0,3.3);
+\draw[slate,thick](0,.5)--(4.4,2.9);\draw[slate,thick](0,2.9)--(4.4,.5);
+\node[below]at(0,0){$0$};\node[below]at(4.4,0){$1$};
+\end{scope}}
+\draw[tealbook,very thick](0,.5)--(4.4,.5);
+\draw[coral,very thick](7,2.9)--(11.4,2.9);
+\node at(2.2,-1){小さい方の両端};\node at(9.2,-1){大きい方の両端};
+\end{tikzpicture}
+\captionof{figure}{左の緑線は二直線のどちらの下にもある。右の橙線は中央で両方より上に出る。}
+\end{panel}
+複数の可能性に対する一次式の下界があれば、各端点で最小を取って結んだ線はどの可能性でも使える。一方、同じ量への二つの下界から各端点で大きい方を選び直して結ぶことはできない。原典はそのような選択を区間全体について固定する。$t=1$ は補間のための端点で、対応する楕円曲線を構成する必要はない。
+\clearpage
+\exercises
+\begin{exercise}
+$\mathrm{DD}$ の深さの組数が十になる理由を示せ。
+\end{exercise}
+\begin{proof}[解答]
+同じ区間の組が四通り。異なる二つの区間を選ぶのが $\binom42=6$ 通り。端の順序をそろえれば合わせて十通りである。
+\end{proof}
+\begin{exercise}
+$p=P$ と $p=4P$ に対応する形式的な $t$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+順に $0,1/2$。後者は素数の例を与えるためではなく、変数変換の確認である。
+\end{proof}
+\begin{exercise}
+$\gam_i=0$ なら $-\gam_i t^2$ を捨てるところで損失は出るか。
+\end{exercise}
+\begin{proof}[解答]
+出ない。ただし $\al_0,\de_0$ を上に丸めることによる差は別にある。
+\end{proof}
+\begin{exercise}
+下界 $t,1-t$ を同時に持つ量について、各端で大きい方を選ぶ危険を式で示せ。
+\end{exercise}
+\begin{proof}[解答]
+量そのものが $\max(t,1-t)$ の場合、両端値は $1$ である。補間すると定数 $1$ だが中央で実際の量は $1/2$ にすぎない。
+\end{proof}
+
+\chapter{素数と符号を最後まで追う}\label{c7}
+\Cl{原典 pp.107–109 第33節、pp.124–130 第40–42節、pp.130–137 付録A・B。原典の数値を用いるところと、表から直接追算できるところを分ける。}
+\section{七つの範囲と九つの行}\label{ranges}
+各行は $p\ge P$ と、実際の $p$ での平方指標を指定する。次表の $-d$ は正整数 $d$ が非平方という指定である。$\chi(-d)=1$ を意味しない。
+\begin{center}\small\begin{tabular}{crlc}\toprule 行&$P$&指標の指定&$\eps$\\\midrule 1&317&$-2,-3,-5,7,11,-13$&$+,-$\\2&331&$-2$&$+,-$\\3&331&指定なし&$-$\\4&337&$2,3,-5,7,-11$&$+$\\5&351&$2,-3$&$+$\\6&359&$2,3,5,-7$&$+$\\7&364&指定なし&$+$\\\bottomrule\end{tabular}\end{center}
+\paragraph{境界のすぐ上}
+$317$ 以上 $364$ 未満の素数は七つである。Euler の規準により $a^{(p-1)/2}\bmod p$ が $1$ か $-1$ かを計算すると次の行が使える。上の表は互いに重なるので使える行が一意である必要はない。
+\begin{center}\small\begin{tabular}{crrrrrrr}\toprule $p$&317&331&337&347&349&353&359\\\midrule 平方の行&1&2&4&2&2&5&6\\非平方の行&1&3&3&3&3&3&3\\\bottomrule\end{tabular}\end{center}
+例えば $p=353$ では $2^{176}\equiv1,\ 3^{176}\equiv-1\bmod353$ で第5行を使える。$351$ を法にして判定してはいけない。$p\ge364$ では平方に第7行、非平方に第3行を使えばよい。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=10mm]
+\foreach \x/\p/\a/\b in {0/317/1/1,1.43/331/2/3,2.86/337/4/3,4.29/347/2/3,5.72/349/2/3,7.15/353/5/3,8.58/359/6/3,10.55/{\ge364}/7/3}{
+\node at(\x,2.7){$\p$};
+\node[blk]at(\x,1.6){$\a$};\node[alt]at(\x,.3){$\b$};}
+\node at(-1.2,1.6){$+$};\node at(-1.2,.3){$-$};
+\draw[slate,dashed](9.5,-.25)--(9.5,3);
+\end{tikzpicture}
+\captionof{figure}{枠内は行番号。右端は全てのより大きな素数を一括して扱う。七つの素数で成功したことだけでその先を推測するのではない。}
+\end{panel}
+\section{付録の重みを一組だけ展開する}\label{audit}
+各行と許された符号を合わせると $2+2+1+1+1+1+1=9$ 通り。第6章の型と深さの組を加えると $9(10+16+10)=324$ 通りである。一組につき $t=0,1$ の両端で調べるため、端点は $648$ 件ある。
+\paragraph{表の読み方}
+原典付録Aには $54$ 種類の補助データと $69$ 個の設定番号がある。深さの組の明記された番号を先に使い、残りだけに星印の設定を適用する。第4行では重みや両端の係数の分母は $10^8$、ほかは $10^6$。補助データの四整数そのものは割らない。
+\begin{example}[第6行、二つの端がともに中の第一区間]
+$p=P=359,\ \eps=+,\ \mathrm{BB}$ で二つとも $\mathrm b$ とする。設定番号は $60$。$\rho_i=0,\ \gam_1=.227048,\ \gam_2=0$ である。重みの分子を付録の番号順に二段に分けて示す。
+\begin{center}\small\begin{tabular}{crrrrrr}\toprule 番号&1&3&4&7&12&16\\\midrule 分子&104175&102743&76744&53991&32853&17345\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{crrrrrr}\toprule 番号&20&21&27&29&36&38\\\midrule 分子&16362&9277&3949&28&27520&13365\\\bottomrule\end{tabular}\end{center}
+分子の和は $458352$。この行の指定を $17$ 以下の素数まで補う式(40.1)の最大値も $\mw=.458352$ である。実際の $p$ では $13^{179}\equiv-1\bmod359$。番号 $21$ は $(1,13;1,3)$ なので除かれる。残る項の合計は $.449075$、差の $.009277$ を余りとして補う。
+\end{example}
+\paragraph{格子の細分数}
+第33.2節は面積 $V$ の格子の最短ベクトル $e$ と、これを基底に延長する $f$ を選ぶ。平行移動と符号により $0\le c=\pair e f/\abs e^2\le1/2$。$u=\abs e^2/V$ とすると、$e,f,f-e$ の長さの二乗を $V$ で割った数は
+\[u,\qquad u^{-1}+c^2u,\qquad u^{-1}+(1-c)^2u.\]
+第二が第一以上だから $u^2(1-c^2)\le1$。両変数を $1/64$ ごとに分け、$i\le64u\le i+1,\ j\le64c\le j+1$ とする。閉区間で重なる境界も含めると残す長方形は
+\[\sum_{j=0}^{31}\left(1+\floor{\frac{64^2}{\sqrt{64^2-(j+1)^2}}}\right)=2169.\]
+これは $i^2(64^2-(j+1)^2)\le64^4$ の整数比較だけでも求められる。格子の全形状を囲むための分割であり、$2169$ 個の点だけを代入する方法とは異なる。
+\section{全体の下限と一場所の下限}\label{result}
+原典 p.130 の表から、式(40.6)の右辺について各符号付き行で三つの型の最小を取った。右端は第41節で先に必要となる局所的な非負性検査の下限である。二つの列を足すことはしない。
+\begin{center}\small\begin{tabular}{cccrr}\toprule 行&符号&全体で最小の型&全体&局所\\\midrule 1&$+$&DD&44.366745&.007804\\1&$-$&DD&48.709769&.004434\\2&$+$&BB&66.978537&.013339\\2&$-$&DB&44.716469&.004535\\3&$-$&BB&112.667381&.013348\\4&$+$&DD&46.250478&.019704\\5&$+$&BB&90.183595&.179865\\6&$+$&BB&44.298312&.031448\\7&$+$&DD&75.386790&.080712\\\bottomrule\end{tabular}\end{center}
+最も小さい局所の数は第1行の負号、$\mathrm{DD}$ で両端が $\mathrm s$ の場合。全体の最小は先ほどの設定 $60$ の $t=0$ に現れる。後者の内訳は原典が別に示す丸めた値から
+\[L(0)>1299.788826+195.232504-1450.723019=44.298311.\]
+表の $44.298312$ より最後の一桁が小さい。各項を先に丸めた場合に保証できるのはここまでだが、矛盾には正であれば足りる。
+\paragraph{どの計算を使ったか}
+本巻では指標の表、格子の分割数、全 $324$ 組の設定への割り当て、重み表の非零の $748$ 項について補助データの条件を確認し、式(40.1)の総量を計算した。全 $648$ 端点での局所評価の再構成には原典の結果を用いる。設定の網羅性と下限の正しさは別々の検査である。
+\clearpage
+\section{二つの矢印をつなぐ}\label{conclusion}
+\begin{prop}[原典命題42.1]
+$p\ge317$ で $E,F/\Q$ にマーキングがあれば $\Hom_{\Qa}(E,F)\ne0$ である。
+\end{prop}
+\begin{proof}[原典の不等式と計算結果から]
+CM があれば補題1.2、1.4と命題1.3で処理される。両曲線が非 CM で幾何的に同種でないと仮定する。符号と素数から行を選び、実際の二端の型と区間で重みを決めると第6章の式は $0\ge L(t)$ を要求する。一方、原典第42.2節では両端で下限が正となる。直線補間した下限は $0\le t<1$ の全域で正であり、矛盾する。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){命題1.3\\一曲線の構造を排除};\node[alt,text width=31mm](b)at(4.6,0){命題42.1\\幾何的同種性};\node[blk,text width=31mm](c)at(9.2,0){定理26.2\\有理同種性};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{命題1.3は定理26.2の証明にも入る。二曲線の問題で初めて必要になる境界が $317$ である。}
+\end{panel}
+\begin{corollary}[原典の主定理]
+$p\ge317$ は降下の仮定 $p\ge19$ も満たす。得られた幾何的同種性と元のマーキングに定理26.2を用いると、$\Q$ 上の同種写像が存在する。
+\end{corollary}
+この論証で $317$ が最小の可能な境界かどうかは決まらない。また、任意に指定した $\vp$ をそのまま誘導する写像の構成も結論に含まれていない。
+\clearpage
+\exercises
+\begin{exercise}
+$p=337$、非平方の乗数に第4行を使えるか。
+\end{exercise}
+\begin{proof}[解答]
+使えない。平方指標の指定が合っても第4行は正号専用である。第3行を用いる。
+\end{proof}
+\begin{exercise}
+設定 $60$ で余りを $(1,1;1,1)$ に回せるか。
+\end{exercise}
+\begin{proof}[解答]
+$\eps=+$ で $\chi(1)=1$、かつ $1+1<p$ なので可能。この余りに使うのは面積による基本の下限である。
+\end{proof}
+\begin{exercise}
+形状の細分で $j=31$ のとき許す最大の $i$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$i\le4096/\sqrt{4096-1024}=128/\sqrt3$ より $73$。$i=0$ の区画も数に入れる。
+\end{proof}
+\begin{exercise}
+元の $\vp$ がなく、$E$ と $F$ が $\Qa$ 上同型であることだけが分かる。降下を使えるか。
+\end{exercise}
+\begin{proof}[解答]
+分点のガロア同型が欠けている。非 CM 曲線とその非自明な二次捻りは幾何的に同型でも、幾何的準同型の格子に非零の不変元がない。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{分点と定義体}
+\begin{indexsheet}
+\indexrow{torsion}{full modules}{分点の加群全体}{1 序}
+\indexrow{torsion}{marking}{指定した分点の同型}{1 序}
+\indexrow{multiplier}{Weil pairing}{ヴェイユ対}{1 序}
+\indexrow{multiplier}{multiplier}{交代形式の乗数}{5 §1.1}
+\indexrow{promise}{rational isogeny class}{有理同種類}{1 序}
+\indexrow{promise}{geometric isogeny}{幾何的同種性}{1 序}
+\indexrow{line}{rank-one lattice}{階数一の格子}{1 序}
+\indexrow{line}{primitivity}{生成元の原始性}{7 L1.4}
+\indexrow{images}{reducible}{可約}{7 §1.4}
+\indexrow{images}{centralizer}{中心化代数}{6 L1.2}
+\indexrow{cartan}{nonsplit Cartan structure}{非分裂カルタン構造}{7 §1.4}
+\indexrow{cartan}{anisotropic quadratic forms}{非等方二次形式}{7 §1.4}
+\indexrow{cartan}{anticommuting}{反可換}{8 §1.4}
+\indexrow{complex}{complex multiplication}{虚数乗法}{6 §1.3}
+\indexrow{complex}{ramified cases}{分岐する場合}{6 L1.2}
+\end{indexsheet}
+\clearpage
+\section*{高さと消去}
+\begin{indexsheet}
+\indexrow{height}{real depth}{実の深さ}{5 §1.1}
+\indexrow{pole}{Tate curve}{テイト曲線}{8 §1.5}
+\indexrow{pole}{projective inertia}{射影惰性}{9 §1.6}
+\indexrow{single}{supersingular reduction}{超特異還元}{5 L1.1}
+\indexrow{single}{discounts}{局所的な割引}{20 §6}
+\indexrow{pair}{charges}{素数ごとの費用}{21 §6.2}
+\indexrow{spectral}{independent orders}{独立に指定する次数}{9 §2.1}
+\indexrow{spectral}{coefficient field}{係数体}{9 §2.2}
+\indexrow{spectral}{stability}{安定性}{10 §2.2}
+\indexrow{spectral}{different term}{不同イデアルの項}{10 §2.2}
+\indexrow{kernel}{Witt vectors}{ウィットベクトル}{11 §2.3}
+\indexrow{kernel}{common kernel}{共通の核}{13 §3}
+\indexrow{kernel}{pivot sum}{消去で読む付値の和}{14 L3.1}
+\indexrow{legendre}{Legendre cover}{ルジャンドル被覆}{21 §7}
+\indexrow{quartic}{simple branch}{単純な枝}{27 §8.3}
+\end{indexsheet}
+\clearpage
+\section*{対応と積公式}
+\begin{indexsheet}
+\indexrow{correspondence}{isogeny correspondences}{同種対応}{38 §13}
+\indexrow{correspondence}{principal divisor}{主因子}{45 §15.1}
+\indexrow{diagonal}{scalar multiplicities}{スカラー由来の重複度}{54 §17.1}
+\indexrow{compare}{diagonal product formula}{対角線での積公式}{57 §17.5}
+\indexrow{small}{marked coincidences}{構造を含む一致}{72 P22.1}
+\indexrow{orthogonal}{orthogonal complement}{直交補空間}{39 §13.1}
+\indexrow{theta}{theta determinant}{テータ行列式}{84 §27}
+\indexrow{theta}{product principal polarization}{積の主偏極}{85 §27.1}
+\indexrow{divisor}{multiplicities}{重複度}{84 §27}
+\indexrow{poles}{double poles}{二つの極}{92 §29}
+\indexrow{product}{vertical orders}{垂直方向の位数}{100 §31}
+\indexrow{product}{horizontal zeros}{水平方向の零点}{103 §32}
+\indexrow{types}{types of ends}{両端の型}{124 §40.1}
+\indexrow{affine}{common centre}{共通の中心}{122 §39}
+\indexrow{audit}{depth pairs}{深さの組}{129 §42.2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Ruixin Wang, \orig{\textit{A Frey–Mazur bound over $\Q$ via Arithmetic Tensor Geometry}}（Hexagon 2612.05154v3）。
+
+\paragraph{主定理から逆にたどる}
+p.130 の証明は命題42.1と p.84 の定理26.2を使う。二つの仮定を p.1 と照合し、まず pp.7–8 の補題1.4を読む。$p\ge317$ に絞るなら、降下のために pp.71–84 の小レベルの計算を先に終える必要はない。
+\paragraph{高さが使われる二箇所を対照する}
+文献[17–19]のうち直接の入力は \sht{文献[19]} の定理10.2と補題10.3であり、p.10 の式(2.1)の形で用いる。p.20 の式(6.2)は p.71 の式(21.1)に、p.21 の式(6.5)は pp.125–126 の式(40.5)、(40.6)につながる。小レベルには p.76 の式(23.4)がある。
+\paragraph{行列式と局所評価を照合する}
+p.85 の命題27.1、p.91 の式(28.4)、p.95 の式(29.5)ではそれぞれ零点の重複度、動く因子、置換項に現れる点の位置が問題となる。p.103 の第31.5節を経て p.120 の式(37.4)で二つの積公式が合わさる。
+\paragraph{検算できた範囲}
+\wangfile{第3版の配布原稿} の表と式から、第3章の積分と極の費用、第4章の丸めた係数と式(26.1)、第7章の条件の割り当てなどを追算した。pp.135–137 の付録Bが記す別の検算用ファイル一式は、参照した配布原稿には含まれていなかった。原典の全計算の再実行や形式検証を済ませたという意味ではない。著者による AI 利用と形式検証についての記載は p.137 にある。
+\notice{読後の問い}{$j/1728$ の分母を $j$ の分母と同じとみなしたら、どの二素数で式(40.3)が変わるだろう。分母の差を保った場合と、最初から捨てた場合を $j=7200/17$ で比べてみよう。}
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
