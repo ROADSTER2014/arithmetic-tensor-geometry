@@ -1,0 +1,1137 @@
+% !TeX program = xelatex
+% 2026-12-28 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第57巻　算術テンソル幾何と多項式値の同時ふるい　v01},pdfsubject={素数ごとに異なる冪を避ける},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第57巻\quad 算術テンソル幾何と多項式値の同時ふるい}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\bookref}[2]{\href{https://github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol#1.pdf}{#2}}
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.07779v1}{#1}}
+\newcommand{\bealspecref}[1]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/SpectralBound/Inequality.lean}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\htp}{\op{ht}}
+\newcommand{\vp}{v_p}
+\newcommand{\kk}{\mb k}
+\newcommand{\FF}{\mb F}
+\newcommand{\denp}{\mathfrak S}
+\newcommand{\lam}{\lambda}
+\newcommand{\al}{\alpha}
+\newcommand{\argp}{\overline{\Q}_p}
+\newcommand{\con}{\mc C}
+\newcommand{\mset}{\mc M}
+\newcommand{\mut}{\mu_p}
+\newcommand{\Bad}{\Sigma}
+\newcommand{\sel}{S_p}
+\newcommand{\mx}{M_\sigma}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Dloc}{\mathcal D}
+\newcommand{\Wsum}{\mathcal W}
+\newcommand{\htg}{\mathcal L}
+\newcommand{\sg}{\sigma}
+\newcommand{\ep}{\eps}
+\newcommand{\om}{\omega}
+\newcommand{\Indx}[1]{\mathbf{1}_{#1}}
+\newcommand{\divs}{\mid}
+\newcommand{\lev}{\ell}
+\newcommand{\sieverec}[1]{\href{https://hexagonmath.org/2612.07779v1}{#1}}
+\newcommand{\sievesrc}[1]{\href{https://hexagonmath.org/src/2612.07779v1}{#1}}
+\newcommand{\defsrc}[1]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean}{#1}}
+\newcommand{\jetsrc}[1]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets.lean}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,57};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第57巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){多項式値の同時ふるい};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){素数ごとに異なる冪を避ける};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \j in {0,...,7}{
+\foreach \k in {0,...,11}{
+\pgfmathtruncatemacro{\v}{12*\j+\k+1}
+\pgfmathtruncatemacro{\a}{mod(\v,4)==0 || mod(\v+1,8)==0}
+\pgfmathtruncatemacro{\b}{mod(\v,9)==0 || mod(\v+1,27)==0}
+\coordinate (z)at({8.5*(\k-5.5)},{8.5*(3.5-\j)});
+\ifnum\a=1\draw[sun,thick](z)circle(2.45mm);\fi
+\ifnum\b=1\draw[sea,thick]($(z)+(-1.75,-1.75)$)rectangle($(z)+(1.75,1.75)$);\fi
+\ifnum\a=0\ifnum\b=0\fill[white](z)circle(.96mm);\fi\fi
+}}
+\node[text=sun]at(-27,-40){$4\mid n\quad\text{or}\quad8\mid n+1$};
+\node[text=sea]at(27,-40){$9\mid n\quad\text{or}\quad27\mid n+1$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle N(\FF,\kk;H)=H\prod_p(1-\lam_p)+O_{D,A,\eps}(H^{1/2+\eps})$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2026.12\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $n$ が平方数の倍数を避け、同時に $n(n+1)$ が立方数の倍数を避けるようにしたい。ただし避けるのは一より大きい平方数と立方数である。$n=2$ は通るが、$n=7$ は隣の数が八なので落ちる。百までにいくつ残るだろう。
+
+この問いでは、同じ素数で二つの条件が重なる。次に、複数の素数を組み合わせたとき、周期が調べたい区間より長くなる。二つの難しさを順に解いていく。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Weidi Zhao・Lun Bi・Bohan Zhao, \orig{\textit{Spectral height inequalities and a uniform sieve for power-free polynomial values}}（Hexagon 2612.07779v1）。定理Bの証明を中心に、定理Aと定理3.1で使うスペクトル評価2.2まで遡る。書誌情報は \sieverec{配布ページ} に従う。配布された全50頁の PDF は第1頁欄外が v2 と表示されている。頁・節・式番号はこの PDF を指す。
+\section*{前提と範囲}
+合同式と包除原理から始める。第2・3章は $p$ 進付値、ヘンゼルの補題、数体上の場所を用いる。高さの比較には \bookref{14}{第14巻}、二列の不等式の別の応用には \bookref{15}{第15巻} も参照できる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左上から一行十二個ずつ、$1$ から $96$ を並べた。円は $2$ で落ちる数、四角は $3$ で落ちる数で、重なりも描いた。白い点の中にはまだ $5$ や $7$ で落ちる数がある。}
+\chapterfree{一つの周期から一様な評価へ}\label{map}
+\noindent 序章の問いを繰り返し使う。先に数え方を知りたいときは第1章の後に第5章へ進み、第6章で大きな素数の評価が必要になったときに第2章へ戻ってもよい。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　同時に通る整数}\\二つの多項式の例で局所密度を計算し、定理Bの一様性を読む};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　禁止する剰余類}\\内容を取り除き、重根の上で持ち上がりが多いときも少数の類にまとめる};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　根と付値}\\一つの根に渡せる\\超過分を取り出す};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　二列の不等式}\\区間の長さに合わせて\\第二列の計量を決める};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　全ての根を足す}\\良い素数での評価と、原始性を使って悪い素数を戻す評価を分ける};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　包除の切断}\\法が境界をまたぐ\\組だけを残す};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　短い列での再適用}\\残した類ごとに\\別の多項式を作る};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　積の正値と誤差}\\局所密度の下限を出し、相対誤差と高い冪の問題を区別する};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第5章の $80$ は、相殺されるはずの項の片方だけが切断で消える例である。第6章では同じ $80$ を短い列の添字で表し直す。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　二つの条件を同時に課す}\label{zero}
+\Cl{原典 pp.1–3、定理B、式(1.3)。$H\ge2$ は整数、$\log$ は自然対数。素数は $p$、整数 $n$ は $1\le n\le H$ とする。}
+\section{百までにいくつ残るか}\label{sample}
+$F_1(T)=T,\ F_2(T)=T(T+1)$ とする。全ての $p$ に対し $p^2\nmid F_1(n),\ p^3\nmid F_2(n)$ を求めたい。隣り合う整数は互いに素なので後者は $p^3\nmid n,\ p^3\nmid n+1$ の組である。前者が既に $p^3\mid n$ を排除している。結局、落ちるのは
+\[n\equiv0\pmod{p^2}\quad\text{または}\quad n\equiv-1\pmod{p^3}\]
+のときである。二つの類には共通の整数がない。
+\begin{example}[素数二の一周期]
+法 $8$ の剰余類 $0,4$ と $7$ が落ちる。各条件の通過率は $3/4$ と $6/8$、積は $9/16$ だが、両方を通る割合は $5/8$ になる。共通の引数を二回独立に抽選してはいけない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=12mm,y=9mm]
+\foreach \i in {0,...,7}{
+\node at(\i,2.7){$\i$};\foreach \y in {0,1,2}{\filldraw[fill=mist,draw=tealbook!40,rounded corners=2pt](\i-.37,\y-.31)rectangle(\i+.37,\y+.31);}}
+\foreach \i/\j in {0/2,4/2,0/1,7/1,0/0,4/0,7/0}{\node[coral]at(\i,\j){$\times$};}
+\foreach \i in {1,2,3,5,6}{\fill[tealbook](\i,0)circle(2pt);}
+\node[anchor=east]at(-.55,2){$4\mid n$};\node[anchor=east]at(-.55,1){$8\mid n(n+1)$};
+\node[anchor=east]at(-.55,0){合計};
+\end{tikzpicture}
+\captionof{figure}{掛け算の前に同じ素数の禁止条件を合併する。剰余類零は二つの条件で落ちるが一回だけ数える。}
+\end{panel}
+$H=100$ では $p\ge11$ はもう落とさない。実際 $n\le100<11^2$、$n+1\le101<11^3$ である。小さい素数から順に消すと
+\begin{center}\small\begin{tabular}{crrrrr}\toprule 最後に調べた素数&なし&2&3&5&7\\\midrule 残る整数の個数&100&63&53&50&48\\\bottomrule\end{tabular}\end{center}
+答えは $48$。これが大きい $H$ でどのような割合に落ち着くのかが次の問いである。
+\section{素数をまたぐところで積にする}\label{density}
+一つの剰余類 $a\bmod p^j$ の割合は $p^{-j}$ である。これは $\Z_p$ の確率 Haar 測度 $\mut(a+p^j\Z_p)$ と一致する。今の例で $p$ の禁止割合は $\lam_p=p^{-2}+p^{-3}$。$2$ と $3$ の条件を合わせると、法 $8$ の五つと法 $27$ の二十三の剰余類を自由に組にできる。中国剰余定理から長さ $216$ の一周期で $115$ 個である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){法 $8$ の通過数\\$5$};\node[alt,text width=31mm](b)at(4.6,0){組の個数\\$5\cdot23=115$};\node[blk,text width=31mm](c)at(9.2,0){法 $216$ での密度\\$115/216$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{法 $8$ と法 $27$ が互いに素であることが積を保証する。長さ百の区間は周期の途中で終わる。}
+\end{panel}
+$5,7$ の条件まで掛けると密度は $26197/52920$。これに百を掛けると約 $49.50$ である。さらに大きい $p$ はこの標本を一個も落とさないが、局所密度には寄与する。この二つの打ち切りを区別しよう。
+\section{原典定理B}\label{theorem}
+\begin{definition}[条件の指定]
+$D\ge1$ は整数、$A\ge0$ は実数とする。$\FF=(F_1,\ldots,F_r)$ は非定数の整数係数多項式の列で、各 $F_i$ は $\Q$ 上分離的、つまり重根を持たない。係数の絶対値の最大を $\htp(F_i)$ と書き
+\[\sum_i\deg F_i\le D,\qquad\max_i\htp(F_i)\le H^A\]
+とする。各 $i,p$ に $k_{i,p}\in\{2,3,\ldots\}\cup\{\infty\}$ を指定し、$\infty$ はその検査を省く印とする。
+\end{definition}
+\[\Omega_p=\bigcup_{i:\,k_{i,p}<\infty}\{t\in\Z_p:p^{k_{i,p}}\mid F_i(t)\},\qquad \lam_p=\mut(\Omega_p).\]
+全ての値が非零であり、全ての $\Omega_p$ を避ける $n$ の個数を $N(\FF,\kk;H)$ と書く。検査を省いた場合にも零の値は数えない。
+\begin{theorem}[同時に指定した素数冪を避ける個数]
+上の条件の下で $\denp=\prod_p(1-\lam_p)$ は収束し、任意の $\eps>0$ に対して
+\[N(\FF,\kk;H)=H\denp+O_{D,A,\eps}(H^{1/2+\eps}).\]
+全ての $\lam_p<1$ なら $\denp>0$ で、相対誤差は $O_{D,A,\eps}(H^{-1/2+\eps})$ となる。
+\end{theorem}
+$H$ ごとに多項式も指数も替えられる。定数は $D,A,\eps$ にのみ依存する。多項式の係数の最大公約数が一であることや、異なる多項式が互いに素であることは仮定しない。とくに序章の二つの多項式は $T$ を共有している。
+\clearpage
+\exercises
+\begin{exercise}
+$n=6,7,8$ のうち序章の二条件を通るものを挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$6$ は平方自由で $42$ は立方自由。$7$ では $8\mid56$、$8$ では $4\mid8$。従って $6$ だけである。
+\end{proof}
+\begin{exercise}
+$p=3$ の禁止類を法 $27$ で書け。
+\end{exercise}
+\begin{proof}[解答]
+$0,9,18,26$ である。$27\mid n$ は既に $9\mid n$ の条件に含まれる。
+\end{proof}
+\begin{exercise}
+全ての指数が $\infty$ なら常に $N=H$ か。
+\end{exercise}
+\begin{proof}[解答]
+整数根を除く必要がある。例えば $F_1(T)=T-1$ なら $N=H-1$ で、局所積は $1$ である。
+\end{proof}
+
+\chapter{禁止する剰余類をまとめる}\label{c1}
+\Cl{原典 p.7 式(3.1)、pp.15–16 第6.1・6.2節、p.17 第7.1節。$\vp(p)=1,\ \vp(0)=+\infty$ とする。多項式の内容とは係数の正の最大公約数を指す。}
+\section{一つの素数を固定する}\label{content}
+$\Omega_p$ を数えるだけなら、有限な $k_{i,p}$ の最大値を $K$ として法 $p^K$ の全剰余を走査できる。しかし $K$ に上限がなく、内容に $p$ が含まれると多数の剰余類がまとまって現れる。例えば $F(T)=3(T+1)$ に対し $9\mid F(t)$ となる $t$ は、法九で $2,5,8$ の三類だが、法三の一類で足りる。
+\begin{definition}[内容から来る指数]
+$F=\sum a_jT^j$ について $c_p(F)=\min_j\vp(a_j)$ とする。$k<\infty$ に対する条件 $p^k\mid F(t)$ は、$c_p(F)\ge k$ ならば常に成り立つ。$c_p(F)<k$ ならば
+\[p^{k-c_p(F)}\mid P(t),\qquad P(T)=p^{-c_p(F)}F(T).\]
+右辺の多項式 $P$ の法 $p$ での還元は零多項式ではない。
+\end{definition}
+「零多項式でない」と「各点で値が零でない」は別である。例えば $T^p-T$ は法 $p$ で零多項式ではないが全ての剰余で零になる。必要な判定はあくまで禁止する集合の合併が $\Z_p$ を覆うかどうかである。
+\begin{example}[条件を一つ省いたとき]
+$p=3$ で $9\mid3(t+1)$ と $27\mid(t+1)$ の二条件があれば、後の禁止類は前の禁止類に含まれる。最初の指数を $\infty$ に替えると、禁止割合は $1/3$ から $1/27$ に下がる。片方を使わないことと全条件を使わないことを区別する。
+\end{example}
+\section{重根の先を何本にまとめられるか}\label{cells}
+\begin{lemma}[原典補題6.1]
+$P\in\Z[T]$ の還元 $\ol P\in\F_p[T]$ が零でないとする。$j\ge1$ に対し
+\[\{t\in\Z_p:p^j\mid P(t)\}\]
+は高々 $\deg\ol P$ 個の互いに交わらない剰余類の和で表せる。各類の法は $p^l$、$1\le l\le j$ で、類によって違ってよい。
+\end{lemma}
+\begin{proof}[指数についての帰納法]
+$j=1$ では体上の根の個数に対する評価でよい。根 $a\bmod p$ の重複度を $m$ とし、代表元を同じ文字で書く。
+\[P(a+T)=\sum_u c_uT^u,\qquad p\mid c_u\ (u<m),\quad p\nmid c_m .\]
+そこで $s=\min_u(\vp(c_u)+u)$ と置くと $1\le s\le m$ となる。$j\le s$ なら $a+p\Z_p$ 全体が入る。$j>s$ ならば
+\[Q(T)=p^{-s}P(a+pT)\]
+の還元は零でなく、$u>s$ の係数は零になるので $\deg\ol Q\le s$。帰納法を指数 $j-s$ で使うと高々 $s$ 個の類で足りる。変数を $a+pT$ で戻した類は法の指数が一だけ増す。上限は $1+j-s\le j$。この根から来る個数は高々 $m$。異なる根にわたって足せば重複度の和は $\deg\ol P$ 以下である。
+\end{proof}
+\begin{example}[二本に分かれる枝]
+$P(T)=T^2-9,\ p=3$ とする。法三で零は二重根。$P(3T)=9(T^2-1)$ より $s=2$ で、法九での解は全て $t\equiv0\bmod3$ にまとまる。法二十七では $T\equiv\pm1\bmod3$、すなわち $t\equiv3,6\bmod9$。法二十七の六つの解を法九の二類で尽くせる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=10.4mm,y=9.6mm]
+\node[blk](a)at(5,4.2){$t\equiv0\pmod3$};
+\foreach \x/\z/\l in {1/0/b,5/3/c,9/6/d}{
+\node[alt](\l)at(\x,2.25){$t\equiv\z\pmod9$};\draw[go](a)--(\l);}
+\node[text=coral]at(1,.55){$27\nmid P(t)$};
+\foreach \x/\z in {4/3,5/12,6/21,8/6,9/15,10/24}{
+\node[draw=tealbook!70,circle,inner sep=2pt](z\z)at(\x,.5){$\z$};}
+\foreach \z in {3,12,21}{\draw[go](c)--(z\z);}
+\foreach \z in {6,15,24}{\draw[go](d)--(z\z);}
+\end{tikzpicture}
+\captionof{figure}{下段は法二十七の代表。中央と右の二本では、その下の全ての類が条件を満たすので中段で止められる。}
+\end{panel}
+\section{多項式の条件を合わせる}\label{nest}
+同じ素数の類 $a+p^i\Z_p,\ b+p^j\Z_p$ は、交わるなら片方がもう一方を含む。実際 $i\le j$ とすると、共通点があれば $a\equiv b\bmod p^i$ である。そこで各 $F_i$ から来る禁止類を集め、同じものを一つにし、他の類に含まれるものを取り除く。
+\begin{prop}[合併の大きさ]
+$\lam_p<1$ なら $\Omega_p$ は高々 $D$ 個の互いに交わらない類の族 $\con_p$ によって表される。類 $C$ の法を $m(C)$ とすれば
+\[\lam_p=\sum_{C\in\con_p}\frac1{m(C)}.\]
+\end{prop}
+なぜなら内容の処理後に補題を使え、一つの多項式から出る個数はもとの次数以下だからである。$F_i$ 同士の終結式は使っていない。共通因子を許せる理由の一つがここにある。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$p$ ごとに内容を除く\\指数の減少};\node[alt,text width=31mm](b)at(4.6,0){各多項式で枝を圧縮\\根の重複度以下};\node[blk,text width=31mm](c)at(9.2,0){重なりを除く\\高々 $D$ 個の類};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{法を大きい方で統一しない。第5章で各類の本来の法を掛け合わせる。}
+\end{panel}
+\section{例外の素数はどれだけあるか}\label{good}
+多項式 $F$ の最高次係数を $a$ とし、$R_F=\abs{\Res(F,F')}$ と置く。分離的なので $R_F\ne0$。
+\[\Bad(F)=\{p:p\mid aR_F\},\qquad S=\bigcup_i\Bad(F_i).\]
+$p\notin\Bad(F)$ を $F$ に対して良い素数という。法 $p$ でも次数が保たれ、$F,F'$ は共通根を持たない。単根 $a_0$ が法 $p^j$ まで持ち上がっていれば
+\[F(a_0+p^ju)\equiv F(a_0)+p^juF'(a_0)\pmod{p^{j+1}}\]
+から次の桁 $u\bmod p$ がただ一つ定まる。従って $p\notin S$ では元の指定どおり全ての法を $p^2$ 以上に選べて、$\lam_p\le D/p^2$ を得る。類をまとめ過ぎて小さい法に変えないことも大切である。
+\paragraph{係数とともに動く例外}
+$R_F$ は大きさ $2\deg F-1$ の Sylvester 行列式であり、その成分は絶対値で $DH^A$ 以下である。従ってある $D,A$ だけによる定数 $C$ について
+\[(\#S+1)!\le\prod_{p\in S}p\le\prod_i\abs{a_i}R_{F_i}\le H^C.\]
+最初の不等式は小さい順で $j$ 番目の素数が少なくとも $j+1$ であることから来る。$s=\#S$ として階乗の大きい方の半分だけでも $\log((s+1)!)\ge(s/2)\log(s/2)$。従って $s=o(\log H)$ が一様に従い、任意の固定した $C_1>1$ で $C_1^s=H^{o(1)}$ となる。
+\clearpage
+\exercises
+\begin{exercise}
+$p=2,\ F(T)=4(T+1)$ で指数が $2,3,5$ のときの禁止割合を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $1,1/2,1/8$。内容の指数が二なので、後の二つでは $T+1$ をそれぞれ二と八で割る条件になる。
+\end{proof}
+\begin{exercise}
+$P=T^2-9$ で $81\mid P(t)$ となる類を小さい法で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$t=3u$ とおくと $9\mid(u-1)(u+1)$。両因子は同時に三で割れないから $u\equiv\pm1\bmod9$。従って $t\equiv3,24\bmod27$。
+\end{proof}
+\begin{exercise}
+法 $4$ の $1$ と、法 $8$ の $5,7$ を合併した割合を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$5\bmod8$ は $1\bmod4$ に含まれる。$7\bmod8$ だけを追加して $1/4+1/8=3/8$。
+\end{proof}
+\begin{exercise}
+$F=T^2+1$ の $\Bad(F)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$a=1,\ R_F=4$ なので $\{2\}$。法二で $T^2+1=(T+1)^2$ となり、根の持ち上げを単根の公式で扱えない。
+\end{proof}
+
+\chapter{付値の超過分を一つの根に渡す}\label{c2}
+\Cl{原典 p.1 定理A、pp.7–10 第3節。ここから第4章までは多項式を一本にする。$F\in\Z[T]$ は次数 $d\ge1$、分離的で、$B\ge\max(2,\htp(F))$ とする。$B$ と $H$ の間に大小の仮定はない。}
+\section{剰余類ごとに一点を選ぶ}\label{excess}
+大きい素数の平方で割り切れる回数を調べたい。$p^2$ ごとに根を数え、一つの類の点数を $H/p^2+O(1)$ とすれば、$p^2>H$ での主な問題はこの一個の誤差である。素数ごとに一個ずつ失う代わりに、実際に起きた割り切れ方に重みを付けて全体を評価する。
+\begin{definition}[超過分と選択条件]
+非零の値に対して $e=\vp(F(n))$ とする。$e\ge2$ のとき $(e-1)\log p$ をその素数からの超過分と呼ぶ。各素数で
+\[\sel\subset\{1\le n\le H:F(n)\ne0,\ p^2\mid F(n)\}\]
+を任意に選ぶ。ただし $\sel$ の異なる二点は法 $p^2$ で異なるものとする。$\Wsum(F,H)$ を $\sum_p\sum_{n\in\sel}(\vp(F(n))-1)\log p$ の最大値とする。
+\end{definition}
+個々の $p$ で、現れる剰余類の中から付値の最大の点を一つずつ選べばよい。非零の有限個の値しか使わないので実際の和は有限である。$p^2\ge H$ では端から端までの差も $H-1$ 以下なので条件は自動的である。
+\begin{theorem}[原典定理A、式(1.2)]
+$F$ がさらに原始的、すなわち内容が一ならば
+\[\Wsum(F,H)\le132\,C_d\sqrt H\log(2BH),\qquad C_d=d(d^2+4).\]
+\end{theorem}
+\begin{example}[法二十五で二点を選ぶ]
+$F(T)=T^2+1,\ H=80$ とする。$p=5$ では次の二つの列がある。各点の下は $\vp(F(n))$ である。
+\begin{panel}
+\begin{tikzpicture}[x=11mm,y=10mm]
+\foreach \x/\a/\b in {0/7/18,3/32/43,6/57/68}{
+\ifnum\x=6\def\col{alt}\def\j{3}\else\def\col{blk}\def\j{2}\fi
+\node[\col](a\x)at(\x,2.3){$\a$};\node[\col](b\x)at(\x,.25){$\b$};
+\node[below]at(\x,1.95){$\j$};\node[below]at(\x,-.10){$\j$};}
+\foreach \z in {a,b}{\draw[go](\z0)--node[above]{$+25$}(\z3);\draw[go](\z3)--node[above]{$+25$}(\z6);}
+\node[anchor=west]at(7.1,2.3){$7\bmod25$};
+\node[anchor=west]at(7.1,.25){$18\bmod25$};
+\end{tikzpicture}
+\captionof{figure}{各段の右端を採用するとこの素数の最大寄与は $4\log5$。六点全てを採用することはできない。}
+\end{panel}
+$F(57)=3250=5^3\cdot26,\ F(68)=4625=5^3\cdot37$。法五の二つの単根からの持ち上げはそれぞれ一意であり、表以外の列はない。
+\end{example}
+\section{根を代数的整数に直す}\label{resultant}
+$F$ の符号を選び最高次係数を $a>0$ とする。根 $\xi_1,\ldots,\xi_d$ を全て含み、$\sqrt{-1}$ も含む有限ガロア拡大 $K/\Q$ を取る。$y_j=a\xi_j$ とすると
+\[G(Y)=a^{d-1}F(Y/a)=\prod_{j=1}^d(Y-y_j)\]
+はモニックな整数係数多項式である。実際最高次項は $Y^d$、次数 $i\le d-1$ の係数には $a^{d-1-i}$ が掛かる。
+\paragraph{根の大きさ}
+各複素埋め込みで $\abs{\sg\xi_j}\le1+B/a$ である。これより大きい絶対値 $x$ なら $B\sum_{i<d}x^i<Bx^d/(x-1)<ax^d$ で最高次項を消せない。従って $\abs{\sg y_j}\le a+B\le2B$ となる。
+\begin{prop}[二つの終結式]
+$\Delta=\abs{\Res(G,G')}$ とする。次が成立する。
+\[1\le\Delta\le(4B)^{d(d-1)},\qquad R_F=a^{1-(d-1)(d-2)}\Delta,\qquad\Bad(F)=\{p:p\mid a\Delta\}.\]
+\end{prop}
+\begin{proof}[差を何回掛けるか]
+$\Delta=\prod_{j<k}\abs{y_j-y_k}^2$ は零でない整数である。各差は高々 $4B$、二乗を数えれば指数は $d(d-1)$。一方
+\[R_F=a^{2d-1}\prod_{j<k}\abs{\xi_j-\xi_k}^2=a^{2d-1-d(d-1)}\Delta .\]
+指数を整理すればよい。$p\nmid a$ では二つの付値は一致し、$p\mid a$ は初めから例外に含めてある。
+\end{proof}
+一次のとき空積は一で、$\Delta=1,\ R_F=a$ となる。$a$ を含める必要があることを最も簡単に確認できる。
+\section{付値が十分大きいときの変数変換}\label{hensel}
+選んだ $n\in\sel$ に対し $h_p=\vp(R_F)$ とする。$e=\vp(F(n))\le2h_p+1$ なら、根に渡す整数 $b_{n,p}$ を零とする。それ以外では $s=\vp(F'(n)),\ m=e-s$ として $b_{n,p}=m-1$ とする。
+\begin{lemma}[根への割り当て]
+この定義は意味を持ち、
+\[0\le e-1-b_{n,p}\le2h_p .\]
+$b_{n,p}>0$ なら $m\ge2$ であり、$\Z_p$ の単元 $u$ が存在して $n+p^mu$ は $F$ の根になる。さらに $P(U)=p^{-e}F(n+p^mU)$ は整数係数で $\abs{P'(u)}_p=1$ である。
+\end{lemma}
+\begin{proof}[終結式と一次項]
+零を渡す場合の差は明らかである。$e>2h_p+1$ のとき、整数係数の $U_0,V_0$ による恒等式 $U_0F+V_0F'=\pm R_F$ を $n$ で評価すると $s\le h_p$。従って $m\ge h_p+2$ で、残る差は $s$ である。展開
+\[P(U)=p^{-e}F(n)+p^{m-e}F'(n)U+\sum_{i\ge2}c_i p^{im-e}U^i,\qquad c_i\in\Z\]
+では定数項と一次係数の付値が零、残りは $im-e\ge2m-e=e-2s>0$。よって $P$ は法 $p$ で非零定数項を持つ一次式に還元される。単根を持ち上げれば必要な単元 $u$ を得る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=9.9mm,y=9mm]
+\draw[ax](0,0)--(11.4,0)node[right]{$e$};
+\draw[slate,dashed](5,-.5)--(5,2.4);
+\draw[very thick,coral](.5,1.25)--(5,1.25);
+\draw[very thick,tealbook](5.65,1.25)--(10.8,1.25);
+\fill[coral](5,1.25)circle(2pt);\fill[tealbook](5.65,1.25)circle(2pt);
+\node at(2.55,1.97){$b_{n,p}=0$};\node at(8.25,1.97){$b_{n,p}=e-s-1$};
+\node[below left]at(5,0){$2h_p+1$};\node[below right]at(5.65,0){$2h_p+2$};
+\end{tikzpicture}
+\captionof{figure}{整数 $e$ に対する二つの規則。良い素数では $h_p=0$ なので対象の $e\ge2$ は全て右側に入る。}
+\end{panel}
+\begin{example}[導関数も割れる場合]
+$F(T)=T^2-9,\ p=3,\ n=246$ とする。$h_p=2,\ e=6,\ s=1,\ m=5$ で、変換後の式は $83+164U+81U^2$。$u=-1$ を取ると $246-3^5=3$ に着く。超過指数 $5$ のうち $4$ を根に渡し、残りは $1$ である。
+\end{example}
+\section{一つの場所と一つの根}\label{assign}
+各 $v\mid p$ ごとに $K$ の $\argp$ への埋め込みを選ぶ。$b_{n,p}>0$ のとき、先ほどの根 $n+p^mu$ に写る $\xi_j$ はただ一つである。この $(n,p)$ をその場所で $j$ に割り当てる。
+\[\abs{\xi_j-n}_v=p^{-m}\le p^{-2}.\]
+同じ $(j,v)$ に別の $n'$ も割り当てられると $\abs{n-n'}_p\le p^{-2}$ なので $n\equiv n'\bmod p^2$。これは選択条件に反する。この一意性で、次章の各場所に一つの直線 $(1,n)$ を用意できる。$v$ が変われば対応する $j$ は変わり得る。
+\exercises
+\begin{exercise}
+$F=T^2+1,\ p=5,\ n=57$ で変換後の $P$ と $u\bmod5$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$m=e=3$ なので $P=26+114U+125U^2$。法五では $1+4U$ で $u\equiv1$。
+\end{proof}
+\begin{exercise}
+$F=T^2-9,\ p=3,\ n=6$ では超過指数のうちいくらを渡すか。
+\end{exercise}
+\begin{proof}[解答]
+$F(6)=27$ なので $e=3\le5=2h_p+1$。規則では零を渡し、残りの $2$ は $2h_p$ 以下である。
+\end{proof}
+\begin{exercise}
+$F=2T^2+T-1$ で $G$ と $\Delta$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$G(Y)=2F(Y/2)=Y^2+Y-2$。根は $1,-2$ なので $\Delta=9$ である。$R_F=18$ とも整合する。
+\end{proof}
+\begin{exercise}
+法 $p$ での単射を要求しても同じ定理Aを全ての選択に使えるか。
+\end{exercise}
+\begin{proof}[解答]
+法 $p$ で単射なら法 $p^2$ でも単射だから、そのような選択には使える。ただし $p$ で重根があると同じ類から法 $p^2$ で異なる点を取りたい場合を失う。
+\end{proof}
+
+\chapter{二列のスペクトル高さ不等式}\label{c3}
+\Cl{原典 pp.5–7、補題2.1、スペクトル評価2.2、補題2.3。\defsrc{文献[29]の定義} と \bealspecref{文献[28]の定理} をどの形で使うかを確認する。本章の $T$ は実数のパラメータを表す。}
+\section{一次の変化を測る写像}\label{jet}
+$K/\Q$ を実埋め込みのない有限ガロア拡大とする。各有限素点 $v\mid p$ で $K\hookrightarrow\argp$ を選び、$\abs p_v=p^{-1}$ とする。局所次数の重みを $n_v=[K_v:\Q_p]/[K:\Q]$ とすれば、固定した $p$ ごとに $\sum_{v\mid p}n_v=1$ である。
+\begin{definition}[局所写像]
+写像 $\Dloc:\argp\to\C_p$ が任意の $x,y$ について
+\[\begin{aligned} \abs{\Dloc(x+y)-\Dloc(x)-\Dloc(y)}_p&\le\max(\abs x_p,\abs y_p),\\ \abs{\Dloc(xy)-x\Dloc(y)-y\Dloc(x)}_p&\le\abs x_p\abs y_p \end{aligned}\]
+を満たすとする。この二式だけを課す。連続性も、誤差のない微分法則も要請しない。
+\end{definition}
+第2章で作った $p^mu$ は普通の絶対値では $p^{-m}$ である。その像についてどれだけ小さいと保証できるだろう。以下では「整」を $p$ 進絶対値が一以下であることに用いる。
+\begin{lemma}[原典補題2.1]
+整な有理数の像は整である。整な $y$ が $G\in\Z[T]$ の根なら $\abs{G'(y)\Dloc(y)}_p\le1$。さらに $y,\Dloc(y)$ がともに整なら、$m\ge1$ について $\abs{\Dloc(p^my)}_p\le p^{1-m}$。
+\end{lemma}
+\begin{proof}[誤差の残る計算]
+和の規則に $0,0$ を代入すると $\Dloc(0)=0$。積に $1,1$ を代入すると $\Dloc(1)$ は整である。加法と加法逆元を使って全整数に拡張する。整な有理数 $a/b$ は $p\nmid b$ と書け、$b(a/b)=a$ に積の規則を用いて $\abs b_p=1$ で割ればよい。
+整な入力について両規則の誤差は整なので、帰納的に
+\[\Dloc(G(y))-G'(y)\Dloc(y)\in\OO_{\C_p}\]
+が分かる。$G(y)=0$ として第二の主張を得る。最後に $\abs{\Dloc(p)}_p\le1$ から始め、$p^m=p\,p^{m-1}$ に積の規則を使う。$m\ge2$ なら右辺で抑える三つの大きさは $p^{-1}p^{2-m},p^{1-m},p^{-m}$ 以下である。得られた評価を $p^my$ にもう一度使えばよい。
+\end{proof}
+\paragraph{二つの使い道}
+$G'(y)$ が単元なら $\Dloc(y)$ は整である。一般に $\Delta=\abs{\Res(G,G')}\ne0$ なら、終結式の恒等式より $\abs{G'(y)}_p\ge p^{-\vp(\Delta)}$ である。従って
+\[\abs{\Dloc(y)}_p\le p^{\vp(\Delta)} .\]
+前者を変換後の $P$ と $u$ に、後者を代数的整数 $y_j$ とそのモニックな式に用いる。
+\section{行列と直線を指定する}\label{two}
+$x\in\OO_K^2$ を非零の行とする。二列の行列 $L$ の行に $x$ の全ガロア共役を入れる。同じ行への重複した指定は許され、整な行を追加してから末尾には零行を二本置く。複素埋め込みについての等重み平均を $\op{Av}_\sg$ と記し
+\[\mx=I_2+(\sg L)^*(\sg L),\qquad J=\op{Av}_\sg \tfrac12\log\det\mx .\]
+$*$ は共役転置である。非零の整数行 $\al$ に対して
+\[S(\al)=\op{Av}_\sg\left(\tfrac14\log\det\mx+\tfrac12\log(\al\mx^{-1}\al^{\mathsf T})\right).\]
+$\mx$ は正定値なので二つの対数は定義される。ここで $S(\al)$ は一本の行の費用であり、例外素数の集合 $S$ と区別する。
+\paragraph{各有限素点の指定}
+整数行 $\al_v,\beta_v$ を行列式一の組に選ぶ。$b_v=\det(x,\beta_v)\ne0$ として
+\[z_v=\frac{\det(\al_v,x)}{b_v}.\]
+$x=b_v\al_v+b_v z_v\beta_v$ であり、$z_v$ は $\al_v$ からのずれを表す。非負の $w_v,\lam_v$ を $w_v\lam_v=0$ の下で取り、有限個の場所以外ではともに零とする。全ての局所写像について
+\[\abs{z_v}_v\le e^{-w_v},\qquad \abs{\Dloc(z_v)}_p\le e^{-w_v+\lam_v}\]
+を要求する。$W=\sum_v n_vw_v,\ \Lambda=\sum_v n_v\lam_v$ と置く。$\lam_v$ は局所写像に許す損失で、禁止割合 $\lam_p$ との関係はない。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=10mm]
+\draw[ax](-.4,0)--(6,0)node[right]{$\al_v$};
+\draw[ax](0,-.25)--(0,2.75)node[above]{$\beta_v$};
+\draw[go](0,0)--(4.45,1.95)node[above]{$x$};
+\draw[dashed,coral](4.45,0)--(4.45,1.95)node[midway,right]{$b_vz_v$};
+\draw[very thick,tealbook](0,0)--(4.45,0)node[midway,below]{$b_v$};
+\node[alt]at(9.15,1.26){$\al_v=(1,n)$\\$\beta_v=(0,1)$\\$z_v=\xi_j-n$};
+\end{tikzpicture}
+\captionof{figure}{基底での座標の比を取り出す模式図。右は $x=(a,a\xi_j)$ の場合である。実際には $p$ 進絶対値で測る。}
+\end{panel}
+\section{比較定理の帯を一つにする}\label{band}
+\begin{theorem}[原典のスペクトル評価2.2]
+上の局所条件と行列の条件を満たすとする。$T\ge2,\ R=T-1$ とする。ある $\rho>R$ が存在し、$K^2$ の全ての一次元部分空間 $U$ について
+\[\frac W2-\sum_{v:\al_v\in U}n_vw_v\ge\rho\]
+ならば
+\[\sum_v n_vw_v\bigl(\log T-S(\al_v)\bigr)\le R\bigl(J+6\log T+\Lambda\bigr).\]
+\end{theorem}
+\paragraph{算術テンソル幾何を使う箇所}
+外部入力は \bealspecref{Spectral.inequality} である。原典の式(2.7)に現れる量を順に簡約しよう。帯を $[1/T,1)$ とすると
+\[\int_{1/T}^1\frac{\dd u}u=\log T,\qquad\int_{1/T}^1\frac{\dd u}{u^2}=T-1=R.\]
+旗のパラメータを $(w,c,d)=(w_v,w_v,w_v-\lam_v)$ と置く。原典文献[29]の \jetsrc{局所条件} の指数は $c/\log p,\ d/\log p$ だから、例えば $p^{-c/\log p}=e^{-c}$ と一致する。評価する局所積分は
+\[\Psi_v=\int_{1/T}^1\min\{w_v,\ 2c/u-w_v,\ d/u\}\frac{\dd u}u.\]
+$w_v>0$ なら $\lam_v=0$ で最小値は常に $w_v$。$w_v=0$ なら $-\lam_v/u$ となる。従って $\Psi_v=w_v\log T-R\lam_v$ が得られる。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=9mm]
+\foreach \x in {0,6.7}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ax](.45,0)--(5,0)node[right]{$u$};
+\draw[ax](.7,-1.9)--(.7,2.25);
+\draw[slate,dashed](1.1,-1.85)--(1.1,2.1);
+\draw[slate,dashed](4.4,-1.85)--(4.4,2.1);
+\node[below]at(1.1,-1.85){$1/T$};\node[below]at(4.4,-1.85){$1$};\end{scope}}
+\fill[tealbook!11](1.1,0)rectangle(4.4,1.18);
+\draw[tealbook,very thick](1.1,1.18)--(4.4,1.18)node[midway,above]{$w_v$};
+\fill[coral!11](7.8,0)--plot[domain=1.1:4.4,samples=43](6.7+\x,{-1.9/\x})--(11.1,0)--cycle;
+\draw[coral,very thick,domain=1.1:4.4,samples=43]plot(6.7+\x,{-1.9/\x});
+\node at(9.35,1.16){$-\lam_v/u$};
+\end{tikzpicture}
+\captionof{figure}{最小値そのものを縦に取った図。積分ではさらに $\dd u/u$ を掛ける。右の損失の係数は $\log T$ ではなく $R$ になる。}
+\end{panel}
+原典の式(2.7)は次の形である。
+\[\sum_v n_v(\Psi_v+2R\delta_v-w_vS(\al_v))\le R(J+2\log T+4\Theta(T)).\]
+$x$ は整なので $\delta_v=-\log\max_i\abs{x_i}_v\ge0$。また、
+\[2\Theta(T)=\frac{T\log T}{T-1}-\log(T-1)-\gamma-\log(2\pi).\]
+$\gamma$ はオイラー定数。$T\ge2$ なら $T/(T-1)\le2$ から $\Theta(T)\le\log T$。非負の項を左で落とし損失を移せば目的の式(2.6)となる。
+\section{区間に合わせて計量を決める}\label{metric}
+\begin{lemma}[原典補題2.3]
+局所条件を満たし、$\mx=C_\sg\diag(1,1+H^2)$ とする。正の重みでは $\al_v=(1,t),\ \abs t\le H$。ある $Z\ge H$ があって
+\[J\le2\log(2Z),\quad\Lambda\le\log Z,\quad\sum_{v:\al_v\in U}n_vw_v\le\log Z\quad(\text{全ての直線 }U)\]
+なら $W\le128\sqrt H\log(2Z)$。
+\end{lemma}
+\begin{proof}[対角成分の比を残す]
+$D_0=1+H^2$ と置く。費用を計算すると $C_\sg$ の対数が完全に消える。
+\[S((1,t))=\tfrac14\log D_0+\tfrac12\log(1+t^2/D_0)\le\log2+\tfrac12\log H .\]
+ここで $D_0\le2H^2$ と $1+t^2/D_0\le2$ を使った。$T=4\sqrt H$ と選べば左辺の一単位あたりの利得 $\log T-S$ は $\log2$ 以上である。
+$W\le2(R+\log Z)$ なら $R<4\sqrt H$ から直ちに結論が出る。そうでなければ $\rho=W/2-\log Z>R$ なので初めて比較定理が使える。$\log T\le2\log(2Z)$ より
+\[W\log2\le R(2+12+1)\log(2Z)\le60\sqrt H\log(2Z).\]
+$\log2\ge1/2$ よりこの場合は $120$ で足りる。両方を覆う原典の定数 $128$ を採用する。
+\end{proof}
+\notice{平方根はどこから来たか}{$t$ が $H$ まで動いても費用は $\tfrac12\log H$ に抑えられる。これを少し超える対数長が必要なので $T$ を $\sqrt H$ の定数倍にできる。右辺にはその $T-1$ が現れる。}
+\clearpage
+\exercises
+\begin{exercise}
+$z_v=p^3u$ で $u,\Dloc(u)$ が整なら $w_v=2\log p,\ \lam_v=0$ を取れるか。
+\end{exercise}
+\begin{proof}[解答]
+$\abs{z_v}_v\le p^{-3}$、補題2.1で $\abs{\Dloc(z_v)}_p\le p^{-2}$。両方を満たす。
+\end{proof}
+\begin{exercise}
+$w_v=0,\ \lam_v=\log3,\ T=5$ なら $\Psi_v$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$-\log3\int_{1/5}^1 u^{-2}\dd u=-4\log3$ である。
+\end{proof}
+\begin{exercise}
+$C_\sg$ が費用から消えても、なぜ大きさを抑える必要があるか。
+\end{exercise}
+\begin{proof}[解答]
+$J$ には $\tfrac12\log(C_\sg^2D_0)=\log C_\sg+\tfrac12\log D_0$ として残るからである。
+\end{proof}
+\begin{exercise}
+安定性の条件で $W/2-\log Z=R$ だけを示した。評価を直ちに使えるか。
+\end{exercise}
+\begin{proof}[解答]
+$\rho>R$ は厳密な不等号なので使えない。この場合は $W=2(R+\log Z)$ そのものを使う。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{全ての根の評価を足す}\label{c4}
+\Cl{原典 pp.8–10 定理3.1と定理Aの証明、系3.2、例3.3。$a,y_j,G,\Delta,R_F$ は第2章の記号を使う。第6章で必要なのは本章の良い素数への評価である。}
+\section{根と区間を同じ行列に入れる}\label{matrix}
+根の番号 $j$ を固定し、$x=(a,y_j)$ とする。$L$ に全ての根 $y=y_1,\ldots,y_d$ ごとに次の六行を入れる。
+\[(a,y),\ (a,-y),\ (y,0),\ (y,0),\ (0,a),\ (0,a).\]
+全てのガロア共役が現れる。各複素埋め込みで $u=\sg y$ とすると、初めの二行から来る積の和は
+\[\begin{pmatrix}a^2&au\\a\ol u&\abs u^2\end{pmatrix}+\begin{pmatrix}a^2&-au\\-a\ol u&\abs u^2\end{pmatrix}=2\diag(a^2,\abs u^2).\]
+残る四行が $2\diag(\abs u^2,a^2)$ を加える。ここまでの $\mx$ は $C_\sg I_2$ であり
+\[C_\sg=1+2\sum_{l=1}^d(a^2+\abs{\sg y_l}^2).\]
+一行 $(0,H)$ を追加し、全ての $y$ に対して $(0,aH),(0,yH)$ を各二行ずつ追加する。最後に零行を二つ加えると、第二対角成分だけ $H^2 C_\sg$ 増えて所望の $\mx=C_\sg\diag(1,1+H^2)$ が得られる。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=9mm]
+\foreach \x/\y/\ht/\cl in {0/0/1.15/tealbook,1.1/0/1.15/tealbook,4/0/1.15/tealbook,5.1/0/1.15/tealbook,5.1/1.15/2.1/coral}{
+\fill[\cl!25,draw=\cl](\x,\y)rectangle(\x+.75,\y+\ht);}
+\draw[go](2.35,1.3)--(3.55,1.3);
+\node at(.92,-.52){$C_\sg I_2$};
+\node at(4.93,-.52){$\mx$};
+\draw[slate](5.95,2.17)--(6.55,2.17);\node[anchor=west]at(6.55,2.17){$H^2C_\sg$};
+\node[align=left,anchor=west]at(6.55,.65){第二列だけに\\行を加える};
+\end{tikzpicture}
+\captionof{figure}{対角成分の変化。橙の増分には単位行列から来る $H^2$ も必要で、そのために $(0,H)$ を一度だけ入れる。高さの比は模式的に描いた。}
+\end{panel}
+\paragraph{一つの上限で扱う}
+$Y=2BH,\ Z=Y^{d^2+3}$ とする。第2章の根の上界を使うと $C_\sg\le1+10dB^2\le(d+1)Y^2\le Z$。また
+\[a\Delta\le B(4B)^{d(d-1)}\le Z,\qquad\abs{F(n)}\le(d+1)BH^d\le Z.\]
+ここで $Y\ge4B,\ d+1\le2^d$ が使える。従って $J\le\log(2ZH)\le2\log(2Z)$ となる。
+\section{割り当ての有無で行を選ぶ}\label{places}
+\paragraph{対応する $n$ がある場合}
+第2章で根 $j$ に $n$ を割り当てた $v\mid p$ では
+\[\al_v=(1,n),\quad\beta_v=(0,1),\quad w_v=b_{n,p}\log p,\quad\lam_v=0 .\]
+$b_v=a$、$z_v=\xi_j-n=p^mu$ である。$P'(u)$ は単元だから $\Dloc(u)$ は整。よって $\abs{\Dloc(z_v)}_p\le p^{1-m}=e^{-w_v}$。これが付値を全て使わず $m-1$ を使った理由である。
+\paragraph{対応する $n$ がない場合}
+$w_v=0$ でも局所条件は残る。$r=\vp(a),\ s_p=\vp(\Delta)$ とすると、$a,y_j$ の局所写像の像の絶対値は $p^{s_p}$ 以下である。大きい絶対値の成分で小さい方を割るようにする。
+\begin{center}\small\begin{tabular}{cccc}\toprule 条件&$\al_v$&$\beta_v$&$z_v$\\\midrule $\abs a_v\ge\abs{y_j}_v$&$(1,0)$&$(0,1)$&$y_j/a$\\$\abs a_v<\abs{y_j}_v$&$(0,1)$&$(-1,0)$&$-a/y_j$\\\bottomrule\end{tabular}\end{center}
+分母 $b_v$ は絶対値が $p^{-r}$ 以上である。積 $b_vz_v$ が符号付きの分子なので、積の規則と $\abs{z_v}_v\le1$ により
+\[\abs{b_v\Dloc(z_v)}_p\le p^{s_p},\qquad \abs{\Dloc(z_v)}_p\le p^{r+s_p}.\]
+符号を変えたときの誤差は和の規則から整である。$\lam_v=(r+s_p)\log p$ とでき、場所を足しても $\Lambda\le\log(a\Delta)\le\log Z$ で済む。
+\paragraph{一本の直線の質量}
+正の重みを持つ行 $(1,n)$ が同じ直線にあれば第一成分から比例係数は一、従って $n$ は同じである。この線に集まる質量は
+\[\sum_{p\mid F(n)}\left(\sum_{v\mid p}n_v\right)\vp(F(n))\log p=\log\abs{F(n)}\le\log Z\]
+以下である。左辺は上から抑えるために全素因数を入れたもの。前章の補題の条件がこれでそろった。
+\section{場所と根の順序を替える}\label{sumroot}
+根 $j$ に対する $W$ を $W_j$ とする。前章から $W_j\le128\sqrt H\log(2Z)$。各 $(n,p)$ について $b_{n,p}>0$ なら $v\mid p$ ごとにちょうど一つの根に渡した。従って
+\[\sum_p\sum_{n\in\sel}b_{n,p}\log p=\sum_{j=1}^d W_j\le128d\sqrt H\log(2Z)\le128 C_d\sqrt H\log(2BH).\]
+最後は $\log(2Z)\le(d^2+4)\log(2BH)$ による。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=10mm]
+\node[blk](a)at(0,1.25){$(n,p)$};
+\node[alt](b)at(3.8,2.5){$v_1$};\node[alt](c)at(3.8,0){$v_2$};
+\node[blk](d)at(8.25,2.5){$W_2$};\node[blk](e)at(8.25,0){$W_1$};
+\draw[go](a)--(b);\draw[go](a)--(c);
+\draw[go](b)--node[above]{$n_{v_1}b_{n,p}\log p$}(d);
+\draw[go](c)--node[above]{$n_{v_2}b_{n,p}\log p$}(e);
+\node at(5.55,1.23){$n_{v_1}+n_{v_2}=1$};
+\end{tikzpicture}
+\captionof{figure}{二つの場所で異なる根に割り当てた例。次数の重みを先に入れておけば、両方の和を取っても元の量が一回分だけ残る。}
+\end{panel}
+\begin{theorem}[原典定理3.1の式(3.2)]
+原始性を仮定せず
+\[\sum_{\substack{1\le n\le H\\F(n)\ne0}}\ \sum_{\substack{p\notin\Bad(F),\ p^2\ge H\\p^2\mid F(n)}}(\vp(F(n))-1)\log p\le128C_d\sqrt H\log(2BH).\]
+\end{theorem}
+実際、良い素数では $h_p=0$ で $b_{n,p}=e-1$、また $p^2\ge H$ なら全ての添字を採用できる。各対の重みは少なくとも $\log2$。従ってこの式を $\log2$ で割るだけでも、値と素数の対の個数を抑えられる。
+\section{原始性を使って残りを戻す}\label{restore}
+ここからは $F$ が原始的とする。各素数で還元は零でないので根は法 $p$ で高々 $d$ 個。その各々に対し、法 $p^2$ までの類の個数は高々 $p$、標本中にある点の個数は高々 $\ceil{H/p}$ である。従って
+\[\#\sel\le d\min(p,\ceil{H/p})\le2d\sqrt H .\]
+$p\le\sqrt H$ なら第一、そうでなければ第二を用いた。式(3.6)による残りは高々
+\[\sum_p2h_p\log p\cdot2d\sqrt H=4d\sqrt H\log R_F\le4d\sqrt H\log Z.\]
+これを前節の $128$ の評価に足すと定理Aの $132$ が得られる。$\log p$ だけを重みにした式(3.3)には、悪い素数を $2d\sqrt H\log(a\Delta)$ で戻せるので $130$ で足りる。
+\begin{example}[悪い素数一つの寄与]
+奇素数 $\ell$ に対して $F_\ell(T)=T^2+\ell^2,\ H=\ell^2-1$ とする。$n=\ell,2\ell,\ldots,(\ell-1)\ell$ は法 $\ell^2$ で異なり、全て $\ell^2\mid F_\ell(n)$。従って $\Wsum(F_\ell,H)\ge(\ell-1)\log\ell$ である。$B=\ell^2$ のときこれは $\sqrt H\log(2BH)$ と同程度になる。固定した一本の多項式の最良の誤差を示す例ではない。
+\end{example}
+\paragraph{最小公倍数と比較する}
+非零の $\abs{F(n)}$ の最小公倍数を $L_F$、その相異なる素因数の積を $\rad L_F$ とする。空のときは一とする。各 $p$ で最大付値の一点だけを選べば
+\[\log(L_F/\rad L_F)\le\Wsum(F,H)\]
+となる。根の類が複数あると等号とは限らない。$F=T^2+1,\ H=80$ の第2章の例に戻ると、$5$ 以外で平方が現れるのは
+\begin{center}\small\begin{tabular}{crrr}\toprule $p$&13&17&29\\\midrule $n$&70&38&41\\$F(n)/p^2$&29&5&2\\\bottomrule\end{tabular}\end{center}
+よって $\Wsum=\log(5^4\cdot13\cdot17\cdot29)$ だが、最小公倍数からの値での $5$ の指数は $3-1=2$。差は $2\log5$ である。
+\exercises
+\begin{exercise}
+$x=(a,y_j)$ に対し $(0,1),(-1,0)$ を使うと $z_v$ に負号が付く理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$\det((0,1),x)=-a,\ \det(x,(-1,0))=y_j$ なので比は $-a/y_j$ となる。
+\end{proof}
+\begin{exercise}
+$p^2=H$ のときも全添字を選べる理由を確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+二点の差の絶対値は高々 $H-1$。同じ類となる非零の差は少なくとも $p^2=H$ 必要である。
+\end{proof}
+\begin{exercise}
+$F(T)=p^2(T+1),\ H=B=p^2$ は定理Aにどう影響するか。
+\end{exercise}
+\begin{proof}[解答]
+この $p$ で $H$ 点全てを選べ、寄与は $H\log p$ 以上である。$p$ を大きくすると次数一の一様な平方根評価を超える。この例は原始的でない。
+\end{proof}
+\begin{exercise}
+$F(T)=T+1224$ で $n=1$ が与える二つの平方因子を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$F(1)=1225=5^2\cdot7^2$。位置は一個、素数と位置の対は二個である。$H=20$ なら両方とも $p^2\ge H$ に入る。
+\end{proof}
+
+\chapter{包除の和を法の大きさで切る}\label{c5}
+\Cl{原典 pp.13–16、補題5.1–5.3、命題5.4、式(6.3)。第1章の $\con_p$ に戻る。この章では検査する素数の集合 $\mc P$ を有限とする。}
+\section{標本と密度の二つの展開}\label{expansion}
+$\lam_p<1$ としてよい。もし一つでも $\lam_p=1$ なら、有限個の剰余類が全てを覆い、標本の通過数も局所積も零になる。$I_H$ を $1\le n\le H$ のうち $F_i(n)$ が全て非零のものの集合とする。数える個数は
+\[N_{\mc P}=\sum_{n\in I_H}\prod_{p\in\mc P}\left(1-\sum_{C\in\con_p}\Indx{C}(n)\right).\]
+内側の和が零か一なのは同じ素数の禁止類を交わらないようにしたためである。積を展開すると、各素数で何も取らないか、禁止類を一つだけ取る。
+\begin{definition}[選択とその法]
+選んだ類の集合を $U$ とし、$h(U)=\prod_{C\in U}m(C)$、$h(\varnothing)=1$ とする。各類の法は違う素数の冪なので、共通部分は法 $h(U)$ の一類となる。これを $C_U$ と書く。空の選択では全ての整数とする。
+\end{definition}
+$\denp_{\mc P}=\prod_{p\in\mc P}(1-\lam_p)$ とすれば同じ選択の族を使って
+\[\begin{aligned}N_{\mc P}&=\sum_U(-1)^{\#U}\#(I_H\cap C_U),\\ H\denp_{\mc P}&=\sum_U(-1)^{\#U}\frac{H}{h(U)}.\end{aligned}\]
+どの選択も $\#(I_H\cap C_U)=H/h(U)+O(1+D)$ を満たす。区間の端での誤差は一以下で、除く整数根の総数は高々 $D$ 個だからである。しかし選択が多過ぎれば、この誤差を全て足す方法では一様性が得られない。
+\section{百を境にした例}\label{crossing}
+序章の $H=100$ で $\mc P=\{2,3,5\}$ とする。$2$ の法は $4,8$、$3$ の法は $9,27$、$5$ の法は $25,125$ である。何もしない選択を含めると $3^3=27$ 項ある。このうち $h\le100$ の項を全て書き出す。
+\begin{center}\small\begin{tabular}{ccrl}\toprule $h$&符号&点数&条件または実際の点\\\midrule 1&$+$&100&全て\\4&$-$&25&$4\mid n$\\8&$-$&12&$8\mid n+1$\\9&$-$&11&$9\mid n$\\25&$-$&4&$25\mid n$\\27&$-$&3&$26,53,80$\\36&$+$&2&$36,72$\\72&$+$&1&$63$\\100&$+$&1&$100$\\\bottomrule\end{tabular}\end{center}
+符号付きに足すと $49$。一方、実際の通過数は $50$ である。消えた十八項のうち標本中に点を持つのは $4\mid n,\ 27\mid n+1$ の組だけで、$h=108,\ n=80$。この正の項が戻れば $50$ になる。
+\begin{panel}
+\begin{tikzpicture}[x=10.8mm,y=9.4mm]
+\node[blk](a)at(5,0){$+1\quad h=1$};
+\node[blk](b)at(2,1.95){$-1\quad h=4$};
+\node[blk](c)at(8,1.95){$-1\quad h=27$};
+\node[alt](d)at(5,4.25){$+1\quad h=108$};
+\draw[go](a)--(b);\draw[go](a)--(c);
+\draw[->,coral,thick,>=Stealth](b)--(d);\draw[->,coral,thick,>=Stealth](c)--(d);
+\draw[slate,dashed](.15,3.12)--(9.85,3.12)node[right]{$H$};
+\end{tikzpicture}
+\captionof{figure}{$n=80$ だけに注目する。全体で $1-1-1+1=0$。破線の下の三項だけを残すと $-1$ が残る。}
+\end{panel}
+\paragraph{密度にも同じ操作を施す}
+表の各点数を $100/h$ に替えて足すと $1319/27$、全二十七項の密度側は $2737/54$。差は $99/54=11/6$ である。標本側の差が一だったことからは、この密度側の差の大きさは決まらない。従って別の評価を用意する必要がある。
+\section{境界をまたぐときだけ残る}\label{pairing}
+$n\in I_H$ を固定する。その点を含む禁止類全体を $A(n)$ とする。一つの $p$ から高々一類なので、$A(n)$ の任意の部分集合は許された選択である。
+\begin{lemma}[原典第6.2節の相殺]
+$h(A(n))\le H$ なら、その点で $h(U)\le H$ に切っても誤差はない。$h(A(n))>H$ のとき、任意に一つ $C\in A(n)$ を固定すれば、残した符号付き和は
+\[\sum_{\substack{U\subset A(n)\setminus\{C\}\\ h(U)\le H<h(U)m(C)}}(-1)^{\#U}\]
+に等しい。
+\end{lemma}
+\begin{proof}[一つ足す操作]
+$C$ を含まない $U$ と $U\cup\{C\}$ とを組にする。両方残る場合、符号が逆で消える。両方消えた場合も寄与はない。後者だけを残すことは法が増えるため不可能。前者だけ残る条件が表示した二つの不等式である。全ての項を残した場合は二項定理で $\Indx{A(n)=\varnothing}$ となる。
+\end{proof}
+$h(A(n))>H$ なら完全な和は零である。従って各 $C$ ごとの式で絶対値を取り、さらに全ての $C$ について上から足してよい。上の図では失われた一つの項に対し、境界をまたぐ矢印は二本ある。この数え過ぎは許す。
+\paragraph{平方だけの場合}
+$m(C)=p^2$ の場合は $b=\prod_{C\in U}p$ と書けば条件は $b\le\sqrt H<bp$。原典補題5.2では各 $p$ での上界を $\log p$ 倍して足す。全積 $Q$ が $\sqrt H$ より大きければ積の対数は $\log\sqrt H$ より大きく、共通の係数が取れる。冪が混ざる場合は実際の $h$ を使えば同じ組分けができる。
+\section{一般の検査値を残したいとき}\label{budget}
+第6章で必要なのは前節の相殺までである。ここでは同じ発想が、通過したかどうか以外の量にどう広がるかを示す。有限集合 $A$ 上の部分集合の族 $\mc I$ が空集合を含み、部分集合を取る操作で閉じているとする。重み $w_p>0$ を与え、$w(U)=\sum_{p\in U}w_p$ とする。法の積の問題なら $w_p$ をその法の対数とすればよい。
+\begin{definition}[差分と境界]
+交わらない $U,V$ に対して
+\[\Delta_Ug(V)=\sum_{W\subset U}(-1)^{\#U-\#W}g(V\cup W)\]
+と定める。この式で $\subset$ は等号も許す。$U+p=U\cup\{p\}$ と書く。$\del A$ は $U\subset A,\ U\in\mc I,\ p\in A\setminus U,\ U+p\notin\mc I$ を満たす組 $(U,p)$ の集合である。
+\end{definition}
+\begin{prop}[原典補題5.3]
+全ての交わらない $U,V$ で $\abs{\Delta_Ug(V)}\le M(U)$ ならば
+\[\abs{g(A)-\sum_{\substack{U\subset A\\ U\in\mc I}}\Delta_Ug(\varnothing)}\le\sum_{(U,p)\in\del A}\frac{w_p}{w(U+p)}M(U+p).\]
+\end{prop}
+\begin{proof}[削除の順序を平均する]
+$V$ と交わらない $A$ に対し左の絶対値の中を $g(A\cup V)-\sum_{U\subset A,\ U\in\mc I}\Delta_Ug(V)$ に替えて $R(A,V)$ とする。$p\in A$ で、$\Delta_Ug(V+p)=\Delta_Ug(V)+\Delta_{U+p}g(V)$ を使うと
+\[R(A,V)=R(A\setminus\{p\},V+p)+\sum_{U:(U,p)\in\del A}\Delta_{U+p}g(V).\]
+一項ずつ、残っている要素から重みに比例する確率で $p$ を選び、$A$ から $V$ に移す。最後の $R(\varnothing,V)$ は零。ある境界 $(U,p)$ が現れるのは $U+p$ のうち $p$ が最初に動くときである。他の要素が動く間も $U+p$ 内の確率の比は一定だから、その確率は $w_p/w(U+p)$。三角不等式を用いて平均を取れば結論が出る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=9mm]
+\node[blk](a)at(0,1.6){$\{a,b,c\}$};
+\node[alt](b)at(5,3.2){$a$ を先に除く};
+\node[blk](c)at(5,1.6){$b$ を先に除く};
+\node[blk](d)at(5,0){$c$ を先に除く};
+\foreach \i/\j in {b/1,c/2,d/3}{\draw[go](a)--node[midway,above,sloped]{$\j/6$}(\i);}
+\node[align=left]at(9.2,1.6){$\frac16+\frac26+\frac36=1$};
+\end{tikzpicture}
+\captionof{figure}{重みが $1,2,3$ で、全体集合だけを落とす場合。三方向の係数を足すとちょうど一になる。}
+\end{panel}
+例えば $\mc I$ が全ての真部分集合、$g(V)=\Indx{V=A}$ なら $M\equiv1$ とできる。左辺も右辺も一になり、右辺全体を一様に小さくはできない。これは原典命題5.4の例である。
+\clearpage
+\exercises
+\begin{exercise}
+表で法 $72$ に対応する条件と解を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$8\mid n+1,\ 9\mid n$ であり $n\equiv63\bmod72$。$1$ から $100$ には $63$ だけある。
+\end{proof}
+\begin{exercise}
+$H=100$ のとき法 $100$ を落とす切断に変えると、標本側の和はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+$n=100$ に対する正の一項が落ちるため、$49$ から $48$ に下がる。従って切断の等号を曖昧にできない。
+\end{proof}
+\begin{exercise}
+$n=80$ の境界で $C$ に法 $27$ の類を固定すると残る小さい側の法は何か。
+\end{exercise}
+\begin{proof}[解答]
+法 $4$ だけ。空の選択との組は $27\le100$ なので相殺される。$4\cdot27>100$ である。
+\end{proof}
+\begin{exercise}
+$g(V)=\Indx{V=\varnothing}$ について $\Delta_Ug(\varnothing)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+和の中で $W=\varnothing$ の項だけが残り $(-1)^{\#U}$ を得る。通常の包除の符号が現れる。
+\end{proof}
+
+\chapter{短い等差数列で評価を使い直す}\label{c6}
+\Cl{原典 pp.15–17、式(6.1)–(6.3)と定理Bの絶対誤差の証明。$S$ は例外素数の集合、$\mc P$ は検査する有限集合である。$\om(h)$ は相異なる素因数の個数。}
+\section{法の総数を抑える級数}\label{moduli}
+第5章の選択 $U$ の法 $h$ は $p\notin S$ で割れるなら必ず $p^2$ で割れる。各素数について第1章で残した類は高々 $D$ 本。従って
+\[\mset=\{h\ge1:\vp(h)\ne1\ (p\notin S)\}\]
+と置けば、可能な $h$ は $\mset$ に属し、一つの $h$ から来る選択は高々 $D^{\om(h)}$ 個である。実際に現れない高い冪も含めて上から抑える。
+\begin{lemma}[原典の式(6.2)]
+$0<\eta<1/2,\ \sg=1/2+\eta$ を固定する。一様に
+\[U_\sg:=\sum_{h\in\mset}\frac{D^{\om(h)}}{h^\sg}=H^{o(1)}\]
+である。ここで $o(1)$ は $D,A,\eta$ を固定したときのものとする。
+\end{lemma}
+\begin{proof}[良い素数には一次の項がない]
+積に分けると
+\[U_\sg=\prod_{p\notin S}\left(1+\frac{Dp^{-2\sg}}{1-p^{-\sg}}\right)\prod_{p\in S}\left(1+\frac{Dp^{-\sg}}{1-p^{-\sg}}\right).\]
+最初の積は $2\sg>1$ から全素数に広げても有限である。第二の各因子は $1+D/(2^\sg-1)$ 以下で、個数は $o(\log H)$。第1章の結論を使えばよい。
+\end{proof}
+\paragraph{分かれ目が二分の一になる理由}
+良い素数に対し指数一の法まで許すと、最初の積に $p^{-\sg}$ が現れて $\sg$ を $1/2$ 近くに取るこの証明は崩れる。指定した指数の最大値は使っていないので、$k_{i,p}$ を大きくしても上限の定数は変わらない。
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=10mm]
+\foreach \j/\s in {0/0,1/1,2/2,3/3,4/4,5/5}{\node at(1.52*\j,2.7){$\s$};}
+\foreach \j in {0,2,3,4,5}{\fill[tealbook](1.52*\j,1.55)circle(3pt);}
+\foreach \j in {0,...,5}{\fill[coral](1.52*\j,.4)circle(3pt);}
+\node[coral]at(1.52,1.55){$\times$};
+\node[anchor=east]at(-.55,2.7){$\vp(h)$};
+\node[anchor=east]at(-.55,1.55){$p\notin S$};
+\node[anchor=east]at(-.55,.4){$p\in S$};
+\foreach \y in {1.55,.4}{\node at(8.8,\y){$\cdots$};}
+\end{tikzpicture}
+\captionof{figure}{数え上げのために広げた法の集合。実際の禁止類にこの全ての指数が現れる必要はない。}
+\end{panel}
+\section{残した項の端数と密度の残り}\label{round}
+$h\le H$ に切った二つの和を $N_{\le H}$ と $H\denp_{\le H}$ と書く。第一の記号は符号付きの和である。前章で各項の誤差を $1+D$ 以下と評価したから
+\[\begin{aligned} \abs{N_{\le H}-H\denp_{\le H}}&\le(1+D)\sum_{\substack{h\in\mset\\h\le H}}D^{\om(h)},\\ H\abs{\denp_{\mc P}-\denp_{\le H}}&\le H\sum_{\substack{h\in\mset\\h>H}}\frac{D^{\om(h)}}h .\end{aligned}\]
+前者は $1\le(H/h)^\sg$、後者は $H/h\le(H/h)^\sg$ である。和の範囲が交わらないので両方を足しても $(1+D)H^\sg U_\sg$ 以下である。
+標本の方の $\abs{N_{\mc P}-N_{\le H}}$ は残っている。$h>H$ でも剰余類に一点含まれ得るので、これを $H/h$ で直接抑えてはいけない。例の法 $108$ では $1>100/108$ である。
+\section{境界の組を一本の列に制限する}\label{short}
+第5章で残る可能性のある組を、小さい方の選択 $U$ でまとめる。$h=h(U)\le H$ とし、追加する類の法を $p^l$ と書く。必要な条件は
+\[h\le H<hp^l,\qquad p\nmid h.\]
+$C_U$ の代表 $a$ を $1-h\le a\le0$ から取る。$n\in C_U$ は
+\[n=a+ht,\qquad 1\le t\le\ceil V,\quad V=H/h\]
+と書ける。実際 $t\le(H-a)/h<V+1$ である。上端が少し余る場合を許し $J_0=\max(2,\ceil V)$ とすれば $J_0\le2V$ である。
+\begin{example}[同じ八十を二方向から見る]
+$H=100$ で $h=4$ として法 $27$ を足す場合は $a=0,\ t=20,\ V=25$。$3^2\le25<27$ である。$h=27$ として法 $4$ を足す場合は $a=-1,\ t=3,\ V=100/27,\ J_0=4$。今度は $2^2>V$ で、ちょうど $2^2=J_0$ となる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=10mm,y=10mm]
+\draw[ax](0,2.5)--(10.7,2.5)node[right]{$n$};
+\foreach \i in {1,...,25}{\fill[tealbook](.4*\i,2.5)circle(1.45pt);}
+\draw[ax](0,.55)--(10.7,.55)node[right]{$n$};
+\foreach \i in {26,53,80}{\fill[tealbook](.1*\i,.55)circle(2pt);\node[below]at(.1*\i,.46){$\i$};}
+\draw[coral,very thick,dashed](8,.55)--(8,2.5);
+\draw[coral,thick](8,2.5)circle(3.8pt);\draw[coral,thick](8,.55)circle(3.8pt);
+\node at(3.5,2.99){$n=4t$};\node at(3.5,1.14){$n=-1+27t$};
+\node[right]at(8.13,1.55){$80$};
+\end{tikzpicture}
+\captionof{figure}{両方の列を同じ $n$ の軸に描いた。下段で $t=4$ の項は $107$ で標本の外にある。評価のためには四項まで拡げられる。}
+\end{panel}
+\paragraph{少数の素数の処理}
+$p\in S$ または $p^2\le V$ なら、対象の素数は高々 $\#S+\sqrt V$ 個。追加する類の法は $p^l>V$ であり、$p\nmid h$ なので $t$ の一つの剰余類になる。実際の $t$ の範囲の長さは $p^l$ 以下だから各類から高々一個。従って合計は $D(\#S+\sqrt V)$ 以下である。ここでは $p^l>V$ と $p^2\le V$ が両立する。
+\section{大きな素数では二列の評価を使い直す}\label{resieve}
+他の素数は $p\notin S,\ p^2>V$。$p^2\ge J_0$ であり、追加する条件が成り立つなら、ある $i$ で
+\[p^2\mid G_i(t)\ne0,\qquad G_i(T)=F_i(a+hT).\]
+\begin{lemma}[変数変換後の仮定]
+$G_i$ は $\Q$ 上分離的で、$p$ は $G_i$ にも良い素数である。また
+\[\htp(G_i)\le(D+1)H^A(2H)^D .\]
+\end{lemma}
+\begin{proof}[根と係数を別に調べる]
+$\Q$ 上の一次変換は可逆である。法 $p$ でも $p\nmid h$ なので可逆で、最高次係数は零にならない。$G_i'(T)=h F_i'(a+hT)$ より単根は単根のままである。次数 $k$ の項の展開で係数の絶対値の和はもとの係数の絶対値の $(\abs a+h)^k$ 倍以下。$\abs a+h\le2H$ を使い全項を足せばよい。
+\end{proof}
+\paragraph{短くした後で内容は増えてもよい}
+例えば $F_i(T)=T$ を $n=4t$ 上で見ると $G_i(T)=4T$。原始性は失われる。必要な $p$ に対する良さは残るので、ここで使うのは第4章の式(3.2)である。$B'=\max(2,(D+1)H^A(2H)^D)$ とすると一つの $i$ について対の個数は
+\[\frac{128C_{\deg F_i}}{\log2}\sqrt{J_0}\log(2B'J_0)\ll_{D,A}\sqrt V\log(2H).\]
+$t,p$ の組が同じなら $\con_p$ から追加できる類は高々一つ。$i$ にわたる和では重複しても上界なのでよい。少数の素数の寄与も $\#S\ll_{D,A}\log(2H),\ V\ge1$ によりこの評価に含まれる。
+\paragraph{全ての選択へ戻る}
+$V=H/h$ を代入し、小さい方の選択を足すと
+\[\begin{aligned} \abs{N_{\mc P}-N_{\le H}}&\ll_{D,A}\sqrt H\log(2H)\sum_{\substack{h\in\mset\\h\le H}}\frac{D^{\om(h)}}{\sqrt h}\\ &\le H^\sg\log(2H)\,U_\sg .\end{aligned}\]
+最終行は $(H/h)^{1/2}\le(H/h)^\sg$ である。端数と密度の残りも合わせ、$\eta<\min(\eps,1/2)$ として $\log(2H)H^{o(1)}\ll H^{\eps-\eta}$ を用いる。これで
+\[N_{\mc P}=H\denp_{\mc P}+O_{D,A,\eps}(H^{1/2+\eps})\]
+が有限集合 $\mc P$ に一様に成り立つ。
+\exercises
+\begin{exercise}
+$H=h$ なら $V=1$ なのに $J_0=2$ とする理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+式(3.2)は標本長が二以上の場合の評価である。余分な一点を加えても非負な重みの上界には差し支えない。
+\end{proof}
+\begin{exercise}
+$p^l>V$ でも $p^2\le V$ となる例を一つ作れ。
+\end{exercise}
+\begin{proof}[解答]
+$p=3,\ l=3,\ V=25$ なら $27>25\ge9$。高い冪を禁止するときにこの場合が必要となる。
+\end{proof}
+\begin{exercise}
+$h=27,\ a=-1$ で $F_1(T)=T$ の場合、$p=2$ での $t=3$ の超過指数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$G_1(3)=80=2^4\cdot5$ より三。$G_1(T)=27T-1$ は二で良い還元を持ち、平方の条件も満たす。
+\end{proof}
+\begin{exercise}
+$h>H$ のとき $(H/h)^\sg$ が $H/h$ 以上なのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+$H/h$ は零と一の間であり、$0<\sg<1$。比を取ると $(h/H)^{1-\sg}>1$ である。
+\end{proof}
+
+\chapter{局所積の正値と相対誤差}\label{c7}
+\Cl{原典 pp.2–5、pp.16–17 定理Bの証明の末尾、pp.42–48 付録B・C。有限の素数から出発した理由を確かめ、固定した多項式と動く多項式の違いを見る。}
+\section{全素数へ移る二つの理由}\label{limit}
+$\mc P$ を小さい順に素数を加えて増やす。$H,\FF,\kk$ を固定しておくと、全ての値が非零である有限個の $n$ については、検査に引っかかり得る素数は $\prod_iF_i(n)$ の素因数だけである。従って標本の個数はある有限段階で正確に定まる。非零条件をここより前に入れておく理由が分かる。
+\paragraph{積の方は収束で渡る}
+$p\notin S$ では $\lam_p\le D/p^2$ だから、$\sum_p\lam_p<\infty$。局所因子に零がなければ、十分大きい $p$ で $0\le-\log(1-\lam_p)\le2\lam_p$ より無限積は正である。標本のように途中で値が決まるとは限らない。第6章の誤差の定数は $\mc P$ に依存しなかったので、この極限で定理Bの絶対誤差が得られる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){標本の個数\\有限段階で確定};\node[alt,text width=31mm](b)at(4.6,0){誤差の定数が\\素数集合に依存しない};\node[blk,text width=31mm](c)at(9.2,0){局所密度の積\\無限積の収束};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{有限集合ごとに別の定数を認めた評価だけでは、この移行は正当化できない。}
+\end{panel}
+\section{動く局所積で割ってよいか}\label{relative}
+$\denp>0$ だけでは、$\FF,\kk$ を動かしたとき $1/\denp$ が重い誤差を生まない保証はない。指数に上限がなくても使える下限が要る。
+\begin{lemma}[空いた一つの剰余類]
+$\lam_p<1$ のとき $1-\lam_p\ge p^{-D}$。
+\end{lemma}
+\begin{proof}[最初に違う桁で分ける]
+全ての禁止類の法が $p^D$ 以下なら、補集合は法 $p^D$ の非空な類の和になる。そうでなければ法 $p^l,\ l>D$ の禁止類 $C$ を一つ選ぶ。$j=1,\ldots,D$ ごとに、$C$ と法 $p^{j-1}$ で一致し、法 $p^j$ で異なる法 $p^j$ の類 $B_j$ を一つ選ぶ。
+各 $B_j$ は $C$ と交わらない。他の禁止類 $C'$ は $C$ と交わらず、全ての点が同じ桁で初めて $C$ から離れる。従って二つの異なる $B_j$ に同時には会えない。$C$ のほかに禁止類は高々 $D-1$ 個だから、少なくとも一つの $B_j$ が丸ごと残る。その測度は $p^{-j}\ge p^{-D}$ である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=10.8mm,y=9.5mm]
+\node[blk](a)at(0,3.6){$\Z_2$};
+\node[blk](b)at(3,3.6){$0\bmod2$};
+\node[blk](c)at(6.4,3.6){$0\bmod4$};
+\node[blk](d)at(9.8,3.6){$0\bmod8$};
+\node[alt](e)at(1.5,1.55){$1\bmod2$};
+\node[alt](f)at(4.7,1.55){$2\bmod4$};
+\node[alt](g)at(8.1,1.55){$4\bmod8$};
+\draw[go](a)--(b);\draw[go](b)--(c);\draw[go](c)--(d);
+\draw[go](a)--(e);\draw[go](b)--(f);\draw[go](c)--(g);
+\node at(1.5,.65){$B_1$};\node at(4.7,.65){$B_2$};\node at(8.1,.65){$B_3$};
+\node[anchor=west]at(9.12,2.51){$\supset C$};
+\end{tikzpicture}
+\captionof{figure}{$D=3,\ C=0\bmod16$ とした例。他に二つ禁止類があっても、三つの橙の類を全て塞ぐことはできない。}
+\end{panel}
+\paragraph{大きい素数の積}
+$p\le2D$ には上の下限を使う。$p>2D$ では、例外でも $1-\lam_p\ge1-D/p>1/2$、良い素数では $1-\lam_p\ge1-D/p^2$。従って
+\[\denp\ge\left(\prod_{p\le2D}p^{-D}\right)2^{-\#S}\prod_{p>2D}(1-D/p^2)\gg_D 2^{-\#S}.\]
+第1章から $1/\denp\le H^{o(1)}$。絶対誤差を $\eps/2$ で適用して
+\[\left|\frac{N(\FF,\kk;H)}{H\denp}-1\right|\ll_{D,A,\eps} H^{-1/2+\eps/2}\frac1{\denp}\ll_{D,A,\eps} H^{-1/2+\eps}.\]
+これで定理Bの二つの主張がそろった。
+\section{百から百万へ}\label{experiment}
+序章の例では $D=3,\ A=0$ が使える。整数を順に並べ、各素数について $p^2,2p^2,\ldots$ と $p^3-1,2p^3-1,\ldots$ に印を付ける。二度印を付けた数を二度除かない。必要な最後の素数は $\sqrt{H+1}$ 以下である。
+\begin{center}\small\begin{tabular}{rrr}\toprule $H$&通過数&通過数を $H$ で割った値\\\midrule 100&48&.480000\\1000&478&.478000\\10000&4791&.479100\\100000&47915&.479150\\1000000&479144&.479144\\\bottomrule\end{tabular}\end{center}
+\paragraph{積を有限の計算で挟む}
+$P_X=\prod_{p\le X}(1-p^{-2}-p^{-3})$ とする。$0\le a_i\le1$ なら $\prod(1-a_i)\ge1-\sum a_i$。$X$ を正整数として和を全整数に広げ、積分で評価すると
+\[P_X\left(1-\frac1X-\frac1{2X^2}\right)\le\denp\le P_X .\]
+$X=200000$ までの素数について各因子を区間演算で掛けた結果、
+\[.47914313<\denp<.47914553.\]
+従って $H=10^6$ の主項は $479143.13$ と $479145.53$ の間にある。実際の $479144$ にかなり近い。この少数の観測から一般の誤差の指数を推定する必要はない。
+\section{固定した多項式と高い冪}\label{variants}
+\paragraph{一本の平方自由値}
+全ての指数を二にして一本の多項式を取れば、禁止割合は法 $p^2$ の根数 $\rho_F(p^2)$ を $p^2$ で割ったものになる。検査する素数だけを選べば原典定理1.1の形を得る。例えば $T^2+1$ は法四で根がなく、奇素数では $p\equiv1\bmod4$ の場合だけ二根が持ち上がる。従って密度は $\prod_{p\equiv1\ (4)}(1-2/p^2)$。
+\paragraph{大きな合成数の平方も数える場合}
+原典定理Cは固定した分離的な非定数 $F$ について、相異なる非定数既約因子数を $s$ とし、$u\ge1$ を固定して
+\[\sum_{\substack{1\le n\le H\\F(n)\ne0}}\sum_{\substack{b>\sqrt H\\b^2\mid F(n)}}u^{\om(b)}\ll_{F,u}\sqrt H(\log(2H))^{su}\]
+を述べる。ここには符号による相殺がない。$F_p(T)=T^4+p^4,\ H=p^4-1$ と動かせば、$n$ が $p$ の倍数のとき全て $b=p^2>\sqrt H$ が使える。該当する $n$ は $p^3-1$ 個なので、右辺の $F$ 依存性を取り除くことはできない。
+\paragraph{三乗以上しか調べない場合}
+全ての有限な指数が $k$ 以上なら、第6章で良い素数の指数を $0$ または $k$ 以上に限り、級数の境目を $1/k$ に動かせる。ただし短い列での評価が $\sqrt V$ のままでは全体を改善できない。原典付録Bの系B.4は追加の高階スペクトル不等式を仮定し、そこで $V^{1/k}$ の評価を得て、誤差を $O_{D,A,k,\eps}(H^{1/k+\eps})$ とする。本文のスペクトル評価2.2はこの追加仮定を含まない。
+\notice{三つの役割}{局所的な剰余類の整理が法の候補を減らし、包除の相殺が残りを短い列に移す。二列のスペクトル評価は、その短い列にも現れる大きな素数の平方をまとめて抑える。}
+\clearpage
+\exercises
+\begin{exercise}
+$\lam_p=1$ となる条件を一つ作れ。
+\end{exercise}
+\begin{proof}[解答]
+$F(T)=4T,\ k_{1,2}=2$ とすれば全ての値が四で割れる。通過数と局所積はともに零であり、相対誤差は定義しない。
+\end{proof}
+\begin{exercise}
+序章の例で $H=216$ なら、$2,3$ だけの通過数はいくらか。全ての素数ではどうか。
+\end{exercise}
+\begin{proof}[解答]
+一周期なので $115$ 個。さらに $5,7,11,13$ を検査すると $105$ 個である。次の $17$ は平方が $216$ を超える。
+\end{proof}
+\begin{exercise}
+$p=2,\ D=3$ で $C=0\bmod16$ のほかに $1\bmod2,\ 2\bmod4$ を禁止した。図のどの類が残るか。
+\end{exercise}
+\begin{proof}[解答]
+$B_3=4\bmod8$ が残り、その測度は $1/8$。$8\bmod16$ も通るので全体の通過率は $3/16$ となる。
+\end{proof}
+\begin{exercise}
+$F(T)=T^4+p^4$ で $n$ が $p$ の倍数なら $p^4\mid F(n)$ となる例は、定理Bと矛盾するか。
+\end{exercise}
+\begin{proof}[解答]
+矛盾しない。定理Bの対象は局所条件を満たす位置の個数と主項の差である。多数の大きな平方因子があること自体はその差の下限を与えない。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{局所密度と多項式の根}
+\begin{indexsheet}
+\indexrow{sample}{power-free values}{指定した冪を避ける値}{2 定理B}
+\indexrow{density}{local probability}{一素数での確率}{2 §1.2}
+\indexrow{density}{common argument}{共通の引数}{2 §1.2}
+\indexrow{theorem}{separable}{重根がないこと}{1 §1.1}
+\indexrow{theorem}{irreducible factors}{既約因子}{2 定理B}
+\indexrow{theorem}{relative error}{主項に対する誤差}{2 定理B}
+\indexrow{content}{content}{係数の最大公約数}{2 定理B}
+\indexrow{cells}{multiplicity}{重複度}{15 L6.1}
+\indexrow{cells}{nonzero reduction}{零でない還元}{15 L6.1}
+\indexrow{nest}{disjoint union}{互いに交わらない和}{15 L6.1}
+\indexrow{nest}{nested}{一方を他方が含む}{15 §6.2}
+\indexrow{good}{leading coefficient}{最高次係数}{7 §3}
+\indexrow{good}{good primes}{良い素数}{5 §1}
+\indexrow{excess}{excess valuations}{付値の超過分}{1 定理A}
+\indexrow{excess}{root class}{根の剰余類}{1 要旨}
+\end{indexsheet}
+\clearpage
+\section*{高さを適用するための準備}
+\begin{indexsheet}
+\indexrow{resultant}{integral roots}{整な根}{8 §3.1}
+\indexrow{resultant}{monic}{最高次係数が一}{8 §3.1}
+\indexrow{resultant}{resultant}{終結式}{6 L2.1}
+\indexrow{hensel}{Hensel’s lemma}{根の持ち上げ}{8 §3.1}
+\indexrow{assign}{injectivity}{単射性}{9 §3.1}
+\indexrow{jet}{local map}{一次の局所写像}{5 §2.1}
+\indexrow{jet}{valuation ring}{付値環}{6 L2.1}
+\indexrow{two}{conjugate transpose}{共役転置}{6 §2.2}
+\indexrow{two}{complex embeddings}{複素埋め込み}{6 §2.2}
+\indexrow{band}{stability condition}{安定性の条件}{7 §2.2}
+\indexrow{band}{reciprocal width}{逆数で測った幅}{7 §2.2}
+\indexrow{metric}{metric}{計量}{7 §2.3}
+\indexrow{matrix}{zero rows}{付け加える零行}{9 §3.1}
+\indexrow{places}{assigned places}{根を指定した場所}{9 §3.1}
+\indexrow{restore}{least common multiple}{最小公倍数}{10 C3.2}
+\end{indexsheet}
+\clearpage
+\section*{切断と誤差}
+\begin{indexsheet}
+\indexrow{sumroot}{large prime squares}{大きい素数の平方}{8 T3.1}
+\indexrow{restore}{primitivity}{原始性}{10 §3.2}
+\indexrow{expansion}{finite expansions}{二つの有限展開}{15 §6.2}
+\indexrow{expansion}{Chinese remainder theorem}{中国剰余定理}{15 §6.2}
+\indexrow{crossing}{truncation error}{切断の誤差}{16 §6.2}
+\indexrow{pairing}{pairing at the cutoff}{境界をまたぐ組}{13 L5.2}
+\indexrow{budget}{weighted truncation}{重み付き切断}{13 L5.3}
+\indexrow{budget}{boundary pair}{境界の組}{14 §5.2}
+\indexrow{moduli}{possible moduli}{現れ得る法}{15 §6.2}
+\indexrow{round}{discarded density terms}{落とした密度の項}{16 §6.2}
+\indexrow{short}{sample length}{標本の長さ}{5 §1}
+\indexrow{resieve}{simplicity of the roots}{単根であること}{16 §6.2}
+\indexrow{limit}{finite products}{有限積}{16 §6.2}
+\indexrow{variants}{unsigned tail}{符号なしの残り}{19 §8}
+\indexrow{variants}{higher orders}{高階の評価}{46 §B.5}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Weidi Zhao・Lun Bi・Bohan Zhao, \orig{\textit{Spectral height inequalities and a uniform sieve for power-free polynomial values}}（Hexagon 2612.07779v1）。
+
+\paragraph{版と著者順を確認する}
+\sieverec{公開記録} とその書誌データには v1 とある。ここから配布される PDF の欄外は v2 で、第1頁の著者は Lun Bi、Bohan Zhao、Weidi Zhao の順である。本巻の書誌欄は公開記録の順を使った。定理Bは p.2、直接の証明は pp.15–17 にある。
+\paragraph{大きな素数だけを先に読む}
+p.8 の式(3.2)には原始性が要らない。p.9 の式(3.9)で根の個数を掛ける前に、pp.6–7 の式(2.4)–(2.6)を一根ずつ使う。二列の行列ではどの行が対角項を調整し、どの行がガロア共役を入れる役割を持つかを区別したい。
+\paragraph{ふるいに戻る}
+p.13 の補題5.2を平方の場合に計算し、p.16 の式(6.3)では法そのものに戻る。$p^l>H/h$ と $p^2>H/h$ の二条件は違う。p.17 冒頭の小素数の議論が、相対誤差の一様性を支える最後の部分である。
+\paragraph{形式検証の範囲}
+原典 pp.47–48 の付録Cは定理3.1と定理1.1などに対応する宣言を挙げ、定理A–Dの全文はその範囲外とする。参照した \sievesrc{原稿の配布物} は組版用のファイルであり、付録に挙がる全宣言の再実行は行っていない。\defsrc{外部入力の定義} と \bealspecref{比較定理} は原典文献[28,29]が指定した版である。第7章の通過数と有限積は別に計算した。
+\notice{読後の問い}{序章の二つの指数を交換すると、$n(n+1)$ が平方自由である条件は $n$ への条件をどこまで含むだろうか。百までの通過数と法の境界をまたぐ最初の例を計算してみよう。}
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2026年12月28日　v01}\par
+
+\end{document}
