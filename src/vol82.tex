@@ -1,0 +1,965 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第82巻　算術テンソル幾何と二次式のふるいと情報の損失　v01},pdfsubject={二組の集計から消える三組の相関},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第82巻\quad 算術テンソル幾何と二次式のふるいと情報の損失}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.02382v1}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\adelicref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.02382v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\sitt}[1]{\href{https://nntdm.net/papers/nntdm-24/NNTDM-24-2-055-062.pdf}{#1}}
+\newcommand{\TA}{T_A}
+\newcommand{\TB}{T_B}
+\newcommand{\cellt}[1]{\lvert #1\rangle}
+\newcommand{\hs}{H_{\rm Sh}}
+\newcommand{\dm}{D_m}
+\newcommand{\phs}{\varphi_S}
+\newcommand{\Pv}{P_{v,\tau}}
+\newcommand{\Pinf}{P_{\infty,\tau}}
+\newcommand{\hit}{\mathcal P}
+\newcommand{\tri}{\{1,2,3\}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,82};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第82巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){二次式のふるいと情報の損失};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){二組の集計から消える三組の相関};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \r/\u/\L in {0/-46/A,1/9/B}{
+\begin{scope}[shift={(\u,-14)}]
+\foreach \h in {0,1}{
+\draw[white,opacity=.55] (11*\h,9*\h) rectangle ++(26,26);
+}
+\foreach \j in {0,1}{\foreach \k in {0,1}{
+\draw[white,opacity=.55](26*\j,26*\k)--++(11,9);
+\foreach \l in {0,1}{
+\pgfmathtruncatemacro{\ok}{mod(\j+\k+\l+\r,2)}
+\ifnum\ok=1 \fill[sun](26*\j+11*\l,26*\k+9*\l)circle(2.15mm);
+\else\draw[sea,fill=ink](26*\j+11*\l,26*\k+9*\l)circle(1.2mm);\fi
+}}}
+\node[white] at(18.5,-9){$T_{\L}$};
+\end{scope}}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle S_A(d)=S_B(d)\quad(1\le d\le D),\qquad H(T_A)-H(T_B)\ge g_m$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 整数が八つある。四つずつに分けて、それぞれを二乗して一を足す。五の倍数は両方に二つ、十三の倍数も二つ、十七の倍数も二つ。どの二つの素数を選んでも、その積の倍数は両方に一つずつある。それなら三つの積の倍数も同じだけあるだろうか。
+
+調べる素数を三組に増やし、割った素数の番号を組ごとに一つ記録する。この三つの番号を同時に残した表が本巻の主役である。序章の八つの整数から始め、第3章では同じ発想で五百十二個を選び、第6章でその差を素点ごとに測る。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Longteng Wang, \orig{\textit{Three-point Counting Tensors For Quadratic Polynomial Values, Sieve Parity, And Arithmetic Tensor Geometry}}（Hexagon 2612.02382v1）。\sourcepageref{2026年12月15日公開の初版}。人と AI の混成原稿で、人が確認し理解した範囲は一部との申告がある。定理1.3、1.5を中心に、比較定理と数論側の入力を明記して読む。原典の定理1.1の計算資料に依存せず、本巻用の有限例を構成した。
+\section*{前提と範囲}
+\bookref{57-多項式値の同時ふるい}{第57巻}、\bookref{61-多変数多項式の平方自由値}{第61巻}で扱った多項式値のふるいを、今回は集計表から何を復元できるかという角度で見る。合同式、行列の階数、テンソル積と直和を使う。特に断らずビットで数える式では $\log_2$ を用いる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左右の立方体は、三つの座標それぞれに零か一を置いた表である。橙の点が一件、白抜きの輪が零件。どの一軸に沿って重ねても四隅に一点ずつ落ちる。番号が一種類のこの図だけでは幾何学的な評価値はまだ離れない。}
+\chapterfree{どの表に差が残るか}\label{map}
+\noindent 数論側では三つの素数を掛けると表の範囲を越えるようにする。幾何側では三頂点で共有できる添字を数える。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　八つの整数}\\二百五十までの除数を一つ残らず比べる};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　三つのラベル}\\割る素数が何番目かを保って三次の表を作る};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　一致する統計量}\\周辺分布と階数\\情報量の違い};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　有限例の作り方}\\五百十二個の整数を\\実際に選び直す};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　高さを制限しない例}\\負のペル方程式から符号と素数のべきを読む};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　正三角形上の差}\\三者の共有と\\二者の共有を比べる};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　各素点での差}\\ノルムの補正項を\\無限素点で計算する};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　零の位置を覚える}\\包除原理と対角部分から何件が復元できるか};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 幾何の議論を急ぐときは、第1章で二つの表を作った後、第5章へ進んでよい。整数列に戻すときには第3、4章の仮定の違いに注意しよう。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　八つの整数から始める}\label{zero}
+\Cl{原典 pp.2–3 の記法と p.10 命題3.1。以下の八つの整数と限界値は本巻の例である。}
+\section{除数の一覧}\label{table}
+$F(n)=n^2+1$ とする。例えば $42^2+1=1765=5\cdot353$ だから、五で割った余りは零になる。$d$ を一つ決めて、この余りが零になる $n$ を数える。
+\begin{definition}[打ち切った除数表]
+有限集合 $E\subset\Z$ と正整数 $D$ に対し
+\[S_E(d)=\#\{n\in E:d\mid F(n)\},\qquad 1\le d\le D\]
+を並べた表をいう。$D$ をふるいの水準と呼ぶ。$d=1$ の欄には集合の大きさが入る。合成数も欄を持つ。
+\end{definition}
+次の二組で $D=250$ とする。各行では、三つの素数 $5,13,17$ のうち割り切れるものの積を $P$ として、残りの $q$ を別の列に書いた。
+\begin{center}\small\begin{tabular}{crrrl}\toprule 集合&$n$&$P$&$q$&$F(n)$ の分解\\\midrule $A$&42&5&353&$5\cdot353$\\&60&13&277&$13\cdot277$\\&106&17&661&$17\cdot661$\\&2452&1105&5441&$5\cdot13\cdot17\cdot5441$\\$B$&16&1&257&$257$\\&372&65&2129&$5\cdot13\cdot2129$\\&412&85&1997&$5\cdot17\cdot1997$\\&1126&221&5737&$13\cdot17\cdot5737$\\\bottomrule\end{tabular}\end{center}
+各行で $n^2+1=Pq$ である。$q$ はどれも $250$ を超える素数である。一番大きい $5737$ でも $76^2$ より小さいので、$73$ 以下の素数で試し割りすれば全行を確かめられる。
+\section{どこで初めて違うか}\label{limit}
+$F(n)$ はどれも平方因子を持たない。$d\le250$ なら $q$ は使えず、三つの積 $1105$ も使えない。従って次の表に載らない欄はすべて零である。
+\begin{center}\small\begin{tabular}{crrrrrrr}\toprule $d$&1&5&13&17&65&85&221\\\midrule $S_A(d)$&4&2&2&2&1&1&1\\$S_B(d)$&4&2&2&2&1&1&1\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ax](0,0)--(11.4,0) node[right]{$d$};
+\fill[mist](0,.05)rectangle(6.1,1.18);
+\foreach \x/\y/\t in {.4/1/1,1.25/.5/5,2/.5/13,2.8/.5/17,3.6/.25/65,4.5/.25/85,5.45/.25/221}{
+\draw[tealbook,very thick](\x,0)--(\x,\y);\node[below]at(\x,0){$\t$};}
+\draw[slate,dashed](6.1,0)--(6.1,1.35)node[above]{$250$};
+\foreach \x/\t/\k/\cc in {7/257/B/coral,8.35/277/A/tealbook,10.6/1105/A/tealbook}{
+\draw[\cc,thick](\x,0)--(\x,.25)node[above]{$\k$};\node[below]at(\x,0){$\t$};}
+\end{tikzpicture}
+\captionof{figure}{左は両組共通の度数、右は一方だけに現れる欄の抜粋。横軸の間隔は詰めた。}
+\end{panel}
+最初の違いは $1105$ より早い。$251$ から $256$ まではどちらも零だが、$257$ は $B$ だけに現れる。観測したい三つの素数に由来する違いと、残りの素因子に由来する違いは別の所に出る。
+\section{素因子の個数の偶奇}\label{sign}
+$\Omega(a)$ を正整数 $a$ の素因子の重複込みの個数、$\lambda(a)=(-1)^{\Omega(a)}$ をリウヴィル関数とする。例えば $45=3^2\cdot5$ では $\Omega(45)=3$ である。上の八行では $P$ と別に素因子が必ず一つあるため、$P$ の素因子の個数の偶奇を反転させればよい。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$A$ は一つか三つ\\$B$ は零か二つ};\node[alt,text width=31mm](b)at(4.6,0){$q$ を加える\\個数が一つ増す};\node[blk,text width=31mm](c)at(9.2,0){$\lambda(F(n))$\\$A$ は正、$B$ は負};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{ここで数えているのは $P$ の素因子。表を眺めるだけでは各行がどう組み合わされたかが見えない。}
+\end{panel}
+\begin{prop}[除数表だけで推定する限界]
+$D=250$ の表だけから $E$ における $\lambda(F(n))$ の平均を一つの実数で推定する規則は、$A,B$ の少なくとも一方で絶対誤差が一以上になる。
+\end{prop}
+\begin{proof}
+同じ表を渡したときの答えを $u$ とする。真の平均は $1,-1$ だから $\abs{1-u}+\abs{-1-u}\ge2$ となる。
+\end{proof}
+\notice{ここで固定した情報}{入力の範囲や並び順には条件を付けていない。例えばこの八行では最小値を教えるだけで二組を区別できる。すべてのふるいに対する一律の限界を得たわけではない。}
+\clearpage
+\exercises
+\begin{exercise}
+$d=25$ の欄がともに零であることを直接確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+五が現れるのは $A$ で $42,2452$、$B$ で $372,412$。いずれも五で割った後の積に五は含まれない。
+\end{proof}
+\begin{exercise}
+両組の素数値の割合はいくらか。その差を用いて推定の誤差を評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+$A$ では零、$B$ では $1/4$。同じ表に同じ予測値を返すなら、少なくとも一方で誤差は $1/8$ 以上である。
+\end{proof}
+\begin{exercise}
+$d=65$ の欄が同じでも、そこに数えられた一行の何が異なるか。
+\end{exercise}
+\begin{proof}[解答]
+$A$ では $2452$ の行で十七も割る。$B$ では $372$ の行で十七は割らない。五と十三を満たす行の数からはこの違いが落ちる。
+\end{proof}
+\chapter{三つの番号を同時に記録する}\label{c1}
+\Cl{原典 p.3 第1.1節、式 (1.2)–(1.5)。集合の添字と、素数の組内の番号を区別する。}
+\section{組の中で何番目か}\label{probes}
+相異なる $3m$ 個の素数を、$m$ 個ずつ三組に分ける。$j$ 番目の組を $\hit_j=\{p_{j1},\ldots,p_{jm}\}$ と書く。同じ列にある三つの素数に共通の番号 $i$ を振ったと考える。
+\begin{definition}[ラベル]
+$E$ のどの $n$ についても各組で $F(n)$ を割る素数は高々一つとする。第 $j$ 組で $p_{ji}$ が割れば $L_j(n)=i$、一つも割らなければ $L_j(n)=0$ と置く。割るときの指数は記録しない。
+\end{definition}
+この条件は整数の選び方への制約である。一つの組に五と十三を入れると、序章の $372$ はどちらでも割れてしまう。勝手に小さい方を選ぶと、十三の出現回数をラベルから数え直せない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \j/\u/\w in {1/101/137,2/109/149,3/113/157}{
+\node at(0,-\j){$\mathcal P_{\j}$};
+\node[blk,minimum width=15mm]at(1.7,-\j){$\u$};
+\node[alt,minimum width=15mm]at(3.7,-\j){$\w$};}
+\node at(1.7,-.2){$i=1$};\node at(3.7,-.2){$i=2$};
+\draw[go](4.9,-2)--(6,-2);
+\node[blk]at(8.3,-2){$n=135956$\\$101,\ 109$ が割る\\$(1,1,0)$};
+\end{tikzpicture}
+\captionof{figure}{組は横に読む。この六素数の例では $F(135956)=101\cdot109\cdot1678993$ である。}
+\end{panel}
+ラベルを決めるだけなら、$n$ を各 $p_{ji}$ で割った余りを二乗し、一を加えて零かを見ればよい。残りの因子が素数かどうかは関係しない。
+\section{表をテンソルとして読む}\label{tensor}
+$\C^{m+1}$ の標準基底を $e_0,\ldots,e_m$ とし、$\cellt{abc}=e_a\otimes e_b\otimes e_c$ と略す。二桁以上の番号のときはコンマで区切る。
+\[T_E=\sum_{n\in E}\cellt{L_1(n),L_2(n),L_3(n)}.\]
+各成分は、指定した三つの番号が同時に観測された件数である。同じラベルを持つ異なる整数があってよい。特に原点 $(0,0,0)$ に重みが集まることがある。
+\begin{example}[第三の番号の消し方]
+$\sigma(e_c)=1$ をすべての $c$ に対して満たす線形形式で第三因子を縮約すると
+\[((\id\otimes\id\otimes\sigma)T_E)_{ab}=\sum_c (T_E)_{abc}\]
+となる。第三因子で $e_0$ の係数を取ると $(T_E)_{ab0}$ だけが残る。前者は第三の条件を問わず、後者は第三の組のどれも割らないことを要求している。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\cellt{111}+\cellt{100}$\\二つのセル};\node[alt,text width=31mm](b)at(4.6,0){第三因子の和\\$\sigma(e_c)=1$};\node[blk,text width=31mm](c)at(9.2,0){$e_1\otimes e_1$\\$+\,e_1\otimes e_0$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{第三座標を単に忘れると、末尾が一の項も残る。零の係数を取れば右の下段だけが残る。}
+\end{panel}
+\section{二つの設計図}\label{models}
+各番号 $i$ に対し次の二組の四つ組を作る。表の行にある三桁は三つのラベルを横に並べたものである。
+\begin{center}\small\begin{tabular}{ccccc}\toprule &第一&第二&第三&第四\\\midrule $A_i$&$iii$&$i00$&$0i0$&$00i$\\$B_i$&$000$&$ii0$&$i0i$&$0ii$\\\bottomrule\end{tabular}\end{center}
+$A_i$ は非零の個数が奇数、$B_i$ は偶数のものを網羅する。各セルに一件ずつ置き、番号を動かして足したテンソルを
+\begin{align*}
+ \TA&=\sum_{i=1}^m(\cellt{iii}+\cellt{i00}+\cellt{0i0}+\cellt{00i}),\\
+ \TB&=m\cellt{000}+\sum_{i=1}^m(\cellt{ii0}+\cellt{i0i}+\cellt{0ii})
+\end{align*}
+と書く。以後 $A,B$ はこの設計に沿った集合とし、各欄を $t$ 件にするときの実際の表は $t\TA,t\TB$ と書く。$t=1$ でも $B$ の零ラベルには $m$ 個の異なる整数を用意する。
+\notice{三つをそろえる理由}{番号の異なる素数が同時に現れることを禁じた。後で $A$ の三か所から零を取り除くと、残りはすべて同じ番号の対角成分になる。各組を独立に並べ替えるなら、対応も記録しておく必要がある。}
+\clearpage
+\exercises
+\begin{exercise}
+$m=2$ で重みが正のセルの数を二つの表で求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$A$ は八。$B$ は $000$ に二件が重なり、残る六件は別の場所なので七。
+\end{proof}
+\begin{exercise}
+$\TB$ の第二因子で $e_0$ の係数を取ると何が残るか。
+\end{exercise}
+\begin{proof}[解答]
+$m e_0\otimes e_0+\sum_i e_i\otimes e_i$ となる。三種の二か所非零のうち、真ん中が零の項だけを加える。
+\end{proof}
+\begin{exercise}
+$L_j(n)=0$ は $F(n)=1$ を意味するか。
+\end{exercise}
+\begin{proof}[解答]
+指定した組に約数がないだけである。序章の $n=16$ は三つとも零だが $F(n)=257$。
+\end{proof}
+\begin{exercise}
+二つの設計を合わせるのに異なるラベルがいくつ必要か。
+\end{exercise}
+\begin{proof}[解答]
+$A$ は $4m$、$B$ は $3m+1$、相互に重ならないので $7m+1$。必要な入力数 $8mt$ とは異なる。
+\end{proof}
+\chapter{一致する集計と異なる集計}\label{c2}
+\Cl{原典 pp.7–8 命題2.1、注意2.2、命題2.3。表を確率に直すところと、行列に直すところを分ける。}
+\section{二つずつ見た分布}\label{marginal}
+第三因子を忘れると $A_i$ は $(i,i),(i,0),(0,i),(0,0)$ の四組になる。$B_i$ はこれと逆の端から始まり、同じ四組を与える。対称性により、どの二因子を残しても同様である。
+\begin{prop}[周辺度数]
+$t=1$ の両モデルで、任意の二つのラベルは同じ度数表を持つ。$m=2$ なら表は
+\[\begin{pmatrix}2&1&1\\1&1&0\\1&0&1\end{pmatrix}.\]
+一般に左上が $m$、零番の行と列のほかの成分は一、残った $m$ 行 $m$ 列は単位行列である。
+\end{prop}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\u/\w in {0/A/1,6.2/B/0}{
+\begin{scope}[shift={(\x,0)}]
+\node[blk]at(.65,0){$\u$\\$L_1=L_2=i$};
+\draw[go](2,0)--(2.8,0);
+\ifnum\w=1 \node[alt]at(3.85,0){$L_3=i$};\else\node[alt]at(3.85,0){$L_3=0$};\fi
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{$i>0$ を固定すると、左の条件を満たす件数は各組で一。一件がどの奥行きにあるかは逆である。}
+\end{panel}
+三つの組からどれか二つを残す度数表がすべて分かっていても、三番目まで指定した件数は決まらない。周辺度数を $4m$ で割れば確率となり、各一組で零の確率は $1/2$、各 $i>0$ の確率は $1/(2m)$ である。
+\section{三つの番号の情報量}\label{entropy}
+一様に入力を一つ選ぶ。ラベル三つの同時確率を $p_{abc}$ とし、正の項について $\hs=\sum p_{abc}\log_2(1/p_{abc})$ とする。$A$ では $4m$ 個が等確率なので $\hs(A)=2+\log_2m$。$B$ では $000$ に $1/4$ が集まり、残る $3m$ 個は一つ $1/(4m)$ になる。
+\[\hs(B)=\tfrac14\log_2 4+\tfrac34\log_2(4m)=2+\tfrac34\log_2m .\]
+\begin{panel}
+\begin{tikzpicture}[x=1.2cm,y=1cm,font=\small]
+\foreach \j in {0,...,15}{
+\pgfmathsetmacro{\u}{\j*.55}
+\draw[white,fill=tealbook!74](\u,1)rectangle++(.55,.55);
+\ifnum\j>3\draw[white,fill=tealbook!74](\u,0)rectangle++(.55,.55);\fi}
+\draw[white,fill=coral!78](0,0)rectangle++(2.2,.55);
+\node[white]at(1.1,.275){$000$};
+\node[left]at(0,1.275){$A$};\node[left]at(0,.275){$B$};
+\end{tikzpicture}
+\captionof{figure}{$m=4$。幅はセルの確率。下段では四件を識別できない。失う二ビットの重みに $1/4$ を掛けると、差は半ビットになる。}
+\end{panel}
+$m=64$ で差は $1.5$ ビットである。これは表の各セルを区別して計算した数である。第5章で使う量は基底を変えても動かず、同じビット数でもこのエントロピーとは計算法が違う。
+\begin{remark}[番号を一つにまとめた場合]
+正の添字を全部 $1$ に送る。$A$ も $B$ も序章の設計の $m$ 倍になる。第一因子の $e_0,e_1$ を交換すると $111$ は $011$ に、$100$ は $000$ に移り、残る二つも移る。従って可逆な局所変換の下で不変な量は、まとめた二表に同じ値を与える。
+\end{remark}
+\section{行列の階数}\label{matrix}
+三次の表を、一つの番号を行に、残り二つを列にして並べ直す。第一因子でこれを行うと $(m+1)\times(m+1)^2$ 行列になる。周辺度数のときと異なり、係数は足していない。
+\begin{prop}[行列化の階数はすべて最大]
+$\TA,\TB$ の三方向それぞれの行列化は、任意の体で階数 $m+1$ を持つ。
+\end{prop}
+\begin{proof}
+第一因子を行にする。次の順序で列を抜き取ればよい。
+\begin{center}\small\begin{tabular}{ccc}\toprule 表&先頭の列&続く $m$ 列（$i=1,\ldots,m$）\\\midrule $\TA$&$(0,1)$&$(i,i)$\\$\TB$&$(1,1)$&$(i,0)$\\\bottomrule\end{tabular}\end{center}
+どちらも先頭は $e_0$。例えば $\TB$ で $(1,1)$ を末尾に持つ項は $\cellt{011}$ のみである。続く列はそれぞれ $e_i$。行数と同じ大きさの単位行列を得た。他の行列化は因子を入れ替えればよい。
+\end{proof}
+$m$ が標数で割り切れても使った小行列は変わらない。一方、$t\TB$ のように整数倍してから標数を変えると、$t$ 自体が零になる場合がある。
+\clearpage
+\exercises
+\begin{exercise}
+$m=3$ として、第一番号が零という条件の下で第二番号が二である確率は何か。
+\end{exercise}
+\begin{proof}[解答]
+零番の行の和は六、その中で二番の列は一なので $1/6$。どちらの表でも同じである。
+\end{proof}
+\begin{exercise}
+$m=64$ で $\hs(A),\hs(B)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$A$ は $2+6=8$、$B$ は $2+3\cdot6/4=6.5$ ビットである。入力を同じ倍率で複製しても確率は変わらない。
+\end{proof}
+\begin{exercise}
+第一因子だけの零と一の交換は、番号を保った $m=2$ の表も移し合うか。
+\end{exercise}
+\begin{proof}[解答]
+$\cellt{222}$ が動かず、$\TB$ にこのセルはないので移し合わない。
+\end{proof}
+\begin{exercise}
+標数二で $m=2$ の $\TB$ を考える。成分 $000$ を失っても階数が三あることを列で示せ。
+\end{exercise}
+\begin{proof}[解答]
+列 $(1,1),(1,0),(2,0)$ が $e_0,e_1,e_2$ になる。成分 $000$ はどの列にも含まれない。
+\end{proof}
+\chapter{設計図を整数で実現する}\label{c3}
+\Cl{原典 pp.10–12 命題3.1、表1、表2と注意1.2（p.4）。水準百万の構成と数値は本巻独自の計算。}
+\section{三つの積を水準の外に置く}\label{criterion}
+$p_{ji}\le D$ とする。各番号で $p_{1i}p_{2i}p_{3i}>D$ と仮定する。指定した三つのラベルのうち正のものに対応する素数全体を $J$ とする。第1章の各欄に異なる整数を $t$ 個ずつ割り当てて
+\[F(n)=q\prod_{p\in J}p,\qquad q>D\ \text{は素数}\]
+を実現できたとしよう。空積は一である。
+\begin{prop}[除数表の一致]
+このときすべての $1\le d\le D$ で $S_A(d)=S_B(d)$ である。$A$ の全行で $\lambda(F(n))=1$、$B$ の全行で $\lambda(F(n))=-1$ が成り立つ。
+\end{prop}
+\begin{proof}
+$q$ は除数 $d$ に使えない。残る積は平方因子を持たず、三つとも使うと $D$ を越える。従って $d>1$ で正の度数が出るのは一素数または二素数の積の場合に限る。その度数は一組または二組の周辺度数で決まる。同じ組の二素数や異なる番号をまたぐ二素数は同時に現れない。$d=1$ は共通の総数 $4mt$。符号は $\Omega(F(n))=1+\#J$ から従う。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){抜き出す素数\\$J$ を固定};\node[alt,text width=31mm](b)at(4.6,0){$n^2\equiv-1$\\$\bmod\,\prod_{p\in J}p$};\node[blk,text width=31mm](c)at(9.2,0){商が素数で\\水準を越えるか};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左の条件で決めた因子をまず確保し、右の検査で他の小さい因子を除外する。}
+\end{panel}
+\section{探索を有限の検算にする}\label{recipe}
+$D=10^6,\ m=64,\ t=1$ とする。四で割って一余る $100$ より大きい素数を小さい順に $192$ 個取る。連続する三つを上から順に第 $i$ 列とする。最初の列は $(101,109,113)$、最後は $(2801,2833,2837)$。最小の三つでも積は $1244017$ となる。
+\begin{example}[入力を一意に選ぶ手順]
+列 $i$ を昇順に取り、各列は
+\[000,\ 001,\ 010,\ 011,\ 100,\ 101,\ 110,\ 111\]
+の順に調べる。一を $i$、零をそのまま零と読んで $J$ を決める。次の計算では大きい整数も丸めない。
+\begin{enumerate}
+\item $c=0,\ h=2$ とする。$J$ の素数を組の順に取り、$p\mid c^2+1$ となるまで $c$ に $h$ を足す。条件を満たしたら $h$ を $ph$ に替えて次へ進む。
+\item $j=0,\ldots,822$ の順に $n=c+jh$ を試す。$n>0$ で未使用、かつ $q=(n^2+1)/\prod_{p\in J}p$ が百万を超える素数なら採用し、この欄を終える。どれも通らなければ失敗とする。
+\end{enumerate}
+\end{example}
+第一段階の $h$ は次の素数と互いに素なので、$c$ は高々 $p$ 通りで全剰余を通る。$p\equiv1\pmod4$ より $-1$ は平方であり、少なくとも一つ解がある。最初に通過する枝だけを選んだ。第二段階の上限 $822$ はこの例を追試するための値である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\c/\h in {0/0/2,3/10/202,6/3848/22018,9/1016676/2488034}{
+\node[blk,text width=22mm]at(\x,0){$c=\c$\\$h=\h$};}
+\foreach \x/\p in {0/101,3/109,6/113}{
+\draw[go](\x+1.3,0)--(\x+1.7,0);
+\node[above]at(\x+1.5,.53){$\p$};}
+\end{tikzpicture}
+\captionof{figure}{第1列の $111$ で、使う素数を一つずつ増やしたときの始点と歩幅。最後に一歩進んで $n=3504710$ が得られる。}
+\end{panel}
+\section{照合に使える数値}\label{verify}
+最初の列で $000$ からは $n=1004,\ q=1008017$ が得られる。図の $111$ からは
+\[3504710^2+1=101\cdot109\cdot113\cdot9873653\]
+となる。すべての欄について探索が終わり、採用した商は平方根以下の整数での試し割りでも素数であることを確かめた。次の和は異なる列を同じ番号で数えてしまった場合などの検算に使える。
+\begin{center}\small\begin{tabular}{lrr}\toprule 量&$A$&$B$\\\midrule 入力数&256&256\\入力の最小値&11194&1004\\入力の最大値&1423574186490&281124104\\入力の合計&9018008298692&6194018644\\採用した最大の $j$&65&822\\水準以内で正の度数の欄数&262&262\\\bottomrule\end{tabular}\end{center}
+各行の相異なる素因子の部分集合をすべて取り、その積に一票ずつ加えた。百万までの $262$ 欄は、$1$ の一欄、素数の $192$ 欄、二素数の積の $69$ 欄である。合計は $1+192+69=262$。水準を越えて最初に異なる欄は $1001093$ で、$A$ に
+\[27746^2+1=769\cdot1001093\]
+がある。この大きさまでには三素数の積はまだ出ない。
+\notice{原典との違い}{原典の定理1.1は $D=2\cdot10^9$ で、さらに入力を $(D,2D]$ に限る。表2の四行の積と素数性を照合したが、全五百十二行の再検証は本巻の主張に含めない。本巻では入力の範囲を緩め、別の五百十二行を上の手順だけで指定した。}
+\exercises
+\begin{exercise}
+$J$ が空のとき第二段階で未使用条件が欠かせない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+毎回 $c=0,h=2$ から始まり、最初に通る $1004$ が六十四回選ばれてしまう。集合として数えるには異なる整数が要る。
+\end{proof}
+\begin{exercise}
+$J$ が空でないとき、異なる欄で同じ $n$ が採用されない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+百万以下の素因子の集合が $J$ そのものであり、それによって元の欄が一意に決まる。空集合だけは番号を復元できない。
+\end{proof}
+\begin{exercise}
+$262$ 欄の度数の和は一組につきいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$256+192\cdot2+69=709$ である。同一の行がいくつもの除数に数えられるため入力数を超える。
+\end{proof}
+\begin{exercise}
+原典の表2では $349,2357,5333$ の三つが使われる。積は水準の外か。
+\end{exercise}
+\begin{proof}[解答]
+積は $4386888469>2\cdot10^9$。二つの積は最大でも $5333^2<2\cdot10^9$ なので、二つまでの条件は表の中にある。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{どれほど水準を上げても残る一致}\label{c4}
+\Cl{原典 pp.12–17 定理4.1、補題4.2–4.6、定理1.3の証明。必要な符号が初めから決まった場合に絞る。}
+\section{ガウス素数の合同条件を決める}\label{choose}
+$D$ 以下で四で割ると一余る素数の集合から $J$ を選ぶ。今度は残りまで素数にする条件を緩めて
+\[n^2+1=\Delta y^2,\qquad \Delta=r\prod_{p\in J}p,\quad r>D\ \text{は素数}\]
+を目指す。平方を掛けても $\lambda$ の値は変わらない。難しいのは $y$ に望まない小素因子が紛れ込むことである。
+\begin{lemma}[二進の選択]
+$p,q\in J$ が異なるとき、ルジャンドル記号で $(-1)^{a_{pq}}=(\frac qp)$ とし、$a_{pp}=0$。次の $\F_2$ 上の線形写像が可逆になるように $b_p\in\F_2$ を選べる。
+\[(M_b f)_p=b_p f_p+\sum_{q\in J}a_{pq}(f_p+f_q).\]
+\end{lemma}
+\begin{proof}
+$\det M_b$ は各変数で高々一次であり、$\prod b_p$ の係数は一である。全代入にわたり和を取ると、変数が一つでも欠ける単項式はその変数の二通りで消える。全変数を含む項の和は一だから、どこかで行列式は一。空集合なら空の行列式を一とする。
+\end{proof}
+$\Z[\mathrm i]$ で $p=\pi_p\bar\pi_p$ と分解し、単元を掛け $\pi_p\equiv1\bmod2$ とする。実部と虚部の偶奇は異なるので可能である。$\Pi=\prod_{p\in J}\pi_p$ と置く。$p$ を法に $\mathrm i$ に $-1$ の二つの平方根を代入する写像は
+\[\Z[\mathrm i]/(p)\simeq\F_p\times\F_p,\qquad z\mapsto(z(t_p),z(-t_p))\]
+を与える。$\pi_p$ の二つの値はちょうど一方が零で、非零の方を $t_p$ に選ぶ。すると $\Pi(t_p)\ne0$ である。
+\paragraph{指定する剰余}
+ガウス素数 $\rho$ に対し、次の条件をまとめて課す。
+\begin{enumerate}
+\item $\rho\equiv\mathrm i\bmod2$。
+\item $p\in J$ では $\rho(t_p)=\Pi(t_p)^{-1}$。もう一方を、積 $\rho(t_p)\rho(-t_p)$ の二次指標が $(-1)^{b_p}$ になるように選ぶ。
+\item $\ell\le D,\ \ell\equiv1\bmod4$ の素数で $\ell\notin J$ なら、$\rho\Pi$ が $\ell$ を法に有理整数の平方非剰余 $c_\ell$ と一致するようにする。
+\end{enumerate}
+どれも可逆な剰余の指定で、中国剰余定理で一つにまとめられる。\sitt{Sittinger の命題4.2} をこの固定した可逆剰余類と開いた第一象限に用いると、該当する $\rho$ は無数にある。軸上を避けたのでノルム $r$ は十分大きく取れば四で割って一余る有理素数である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$M_b$ を可逆に\\する $b$ を選ぶ};\node[alt,text width=31mm](b)at(4.6,0){二つの剰余で\\$\rho$ に条件を課す};\node[blk,text width=31mm](c)at(9.2,0){$r=\rho\bar\rho$ と\\$\Delta$ が決まる};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{第二の条件は $\Pi$ の値を消すことと、$r$ の二次指標を指定することを両立させる。}
+\end{panel}
+\section{一つの行列を二度使う}\label{equation}
+正のペル方程式 $U^2-\Delta V^2=1$ の正整数解で $U$ が最小のものを取る。非平方の正整数に対するペル方程式の解の存在を用いた。$\Delta\equiv1\bmod4$ だから $U$ は奇数、$V$ は偶数である。隣り合う二整数は互いに素で、積が $\Delta(V/2)^2$ なので
+\[(U-1)/2=a s^2,\qquad (U+1)/2=c t^2,\qquad ac=\Delta\]
+と書ける。$r$ と反対の側に属す $p\in J$ を $f_p=1$、同じ側を零とする。$ct^2-as^2=1$ を $p$ で見れば、反対側の因子の積は平方剰余である。負号が付く場合も $-1$ は平方である。
+\[1=\left(\frac rp\right)^{f_p}\prod_{q\ne p}\left(\frac qp\right)^{f_p+f_q}=(-1)^{(M_bf)_p}.\]
+従って $f=0$。$\Delta$ は丸ごとどちらかに入る。$a=\Delta$ とすれば $t^2-\Delta s^2=1$ で $t<U$ となり最小性に反する。ゆえに $a=1$、$s^2-\Delta t^2=-1$ が解けた。
+\paragraph{共役のどちらを選ぶか}
+負の方程式の任意の正整数解 $x^2+1=\Delta y^2$ を取る。法四で $x$ は偶数、$y$ は奇数。$x+\mathrm i,x-\mathrm i$ は互いに素である。実際、共通の素因子は $2\mathrm i$ を割り、奇数のノルムを割れない。一意分解により $\rho$ が現れる側を選んで
+\[x+\sigma\mathrm i=\epsilon\rho\prod_{p\in J}\pi'_p\,\gamma^2,\qquad \sigma=\pm1,\quad \pi'_p\in\{\pi_p,\bar\pi_p\}\]
+と書ける。$\gamma$ のノルムは $y$ で奇数、よって $\gamma^2\equiv1\bmod2$。法二の条件から単元 $\epsilon$ は $\pm1$ に限られる。
+$\pi'_p$ に共役を選んだときだけ $f_p=1$ と改めて置く。$\mathrm i$ に $u=\sigma x\bmod p$ を代入すると、左辺は $2x=(x+1)^2\ne0$。従って $\pi'_p(u)\ne0$ より $u=(-1)^{f_p}t_p$。右辺を、基準値 $\rho(t_p)\Pi(t_p)=1$ と比べる。
+\begin{center}\small\begin{tabular}{lll}\toprule 因子&基準と入れ替わる場合&比の二次指標\\\midrule $\rho$&$f_p=1$&$(-1)^{b_p}$\\$\pi'_p$&常に基準と同じ値&$1$\\$\pi'_q,\ q\ne p$&$f_p+f_q=1$&$(-1)^{a_{pq}}$\\\bottomrule\end{tabular}\end{center}
+入れ替わった二つの値の比と積は平方倍しか違わず、積はノルムである。$\epsilon,\gamma(u)^2$ も平方だから再び $M_bf=0$、従ってすべて $\pi'_p=\pi_p$ となる。
+もし第三の条件にある $\ell$ が $x^2+1$ を割るとすれば、今度は $\ell$ で $\mathrm i$ に $\sigma x$ を入れる。非零の平方 $(x+1)^2$ が $\epsilon c_\ell\gamma(\sigma x)^2$ に等しくなり矛盾する。二は割らず、四で割って三余る素数も $-1$ が平方でないため割らない。これで水準内の素因子はちょうど $J$ となった。
+\section{べき乗で指数を上げる}\label{powers}
+$\alpha=s+t\sqrt\Delta$ とし $\alpha^k=x_k+y_k\sqrt\Delta$ と置く。奇数 $k$ でノルムは $-1$ である。$p\in J$ に対して $\alpha^p$ の根号の係数は
+\[y_p=\sum_{\nu\ {\rm odd}}\binom p\nu s^{p-\nu}t^\nu\Delta^{(\nu-1)/2}\]
+で $p$ の倍数になる。端以外は二項係数が、$\nu=p$ では $\Delta$ が $p$ の倍数だからである。$k$ が $p$ の倍数なら $\alpha^p$ のべきの根号の係数も $p$ で割れる。
+\begin{example}[$\Delta=65$]
+$D=5,\ J=\{5\}$ で $8^2+1=5\cdot13$ から出発する。小さい素数の除外はこの場合直接確かめられる。
+\[(8+\sqrt{65})^5=534568+66305\sqrt{65}.\]
+$66305$ が五の倍数になり、$534568^2+1$ は $5^3$ で割り切れる。符号は最初と同じ正である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ax](0,0)--(11,0);
+\foreach \x/\t in {.5/1,3.5/D^{1/3},6.5/D^{2/3},9.5/D}{
+\draw[slate](\x,-.1)--(\x,.1);\node[below]at(\x,-.1){$\t$};}
+\foreach \x/\t in {3.8/p,7.1/p^2,10.4/p^3}{
+\fill[coral](\x,0)circle(2pt);\node[above]at(\x,.15){$\t$};}
+\draw[dashed,slate](9.5,0)--(9.5,.95);
+\end{tikzpicture}
+\captionof{figure}{対数目盛で $p>D^{1/3}$ の例。三つ掛けた除数は表の外だが、二乗は表に入ることがある。}
+\end{panel}
+\begin{theorem}[原典定理1.3の算術部分]
+$m$ を固定し $D$ を十分大きくする。算術級数の素数定理により $(D^{1/3},2D^{1/3}]$ 内に四で割って一余る素数を $3m$ 個取れる。これらを三組に分ければ、設計図の各欄を任意の共通倍率で、すべて合成数値を取るように実現でき、除数表は一致し、両組で符号は反対になる。
+\end{theorem}
+\begin{proof}
+欄の $J$ ごとに上の $\Delta$ を作り、$k\ge3$ を $\prod_{p\in J}p$ の奇数倍から選べば $x_k$ はいくらでも大きくでき、$y_k\ge k$ である。水準内の候補は一、素数、素数の二乗、二素数の積しかない。二乗の欄も各出現で指数が三以上なので一乗の欄と同じになる。残りは第3章の数え方と同じ。符号は $\lambda(\Delta y_k^2)=(-1)^{1+\#J}$ である。
+\end{proof}
+\exercises
+\begin{exercise}
+$J$ が空のとき負のペル方程式を得る議論はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$\Delta=r$ が素数なので $ac=r$ は初めから二通りしかない。最小性で $a=r$ を除く。
+\end{proof}
+\begin{exercise}
+$J=\{5\}$ で $r=13$ は $M_b$ の可逆性に必要な条件を満たすか。
+\end{exercise}
+\begin{proof}[解答]
+$13\equiv3\bmod5$ は非平方なので $b_5=1$。行列は $(1)$ である。
+\end{proof}
+\begin{exercise}
+なぜこの範囲では $p^2$ を調べた後に $p^4$ の有無を確認しなくてよいか。
+\end{exercise}
+\begin{proof}[解答]
+$p>D^{1/3}$ から $p^3>D$。それ以上のべきはすべて表の外になる。
+\end{proof}
+\begin{exercise}
+この構成で $000$ が素数を表すとは限らない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$J$ が空でも $r y_k^2$ の形で $y_k>1$ を選んだ。指定した素数が割らないことだけが保証される。
+\end{proof}
+\chapter{正三角形で差を証明する}\label{c5}
+\Cl{原典 pp.8–10 第2.3節、定理2.4。平面上の評価量の存在は原典の引用する比較結果から用いる。}
+\section{二者と三者で違う重み}\label{geometry}
+単位正三角形の三頂点の集合を $S$ とし、一つの頂点に一つの因子を置く。空でない部分集合 $I\subset S$ の凸包の半周長を $W(I)$ と書く。線分では長さ、点では零とする。$I$ 上の共有添字は
+\[D_I(d)=\sum_{a=1}^d\bigotimes_{x\in I}e_a\]
+であり、残りの頂点には固定した非零ベクトルを置く。$\dm=D_S(m)$ と略す。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \s/\k in {0/1,6.1/2}{
+\begin{scope}[shift={(\s,0)}]
+\draw[slate,dashed](0,0)--(3,0)--(1.5,2.598)--cycle;
+\ifnum\k=1
+\draw[tealbook,very thick](0,0)--(3,0);
+\node[above]at(1.5,2.65){$e_0$};\node[below]at(1.5,-.15){$W=1$};
+\else
+\draw[coral,very thick,fill=sand](0,0)--(3,0)--(1.5,2.598)--cycle;
+\node[above]at(1.5,2.65){$e_a$};\node[below]at(1.5,-.15){$W=3/2$};\fi
+\foreach \p in {(0,0),(3,0),(1.5,2.598)}{\fill[ink]\p circle(2pt);}
+\node[left]at(-.05,0){$e_a$};\node[right]at(3.05,0){$e_a$};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{同じ $a$ について和を取る。左は上の頂点が固定、右は三つとも動く。線の太い部分の凸包を測る。}
+\end{panel}
+\atgref{算術テンソル幾何} の定理1.1、\adelicref{アデール比較} の定理A.1のような、以下の性質を持つ幾何学的な評価量 $H$ を取る。本巻ではビット単位とし、$H(0)=-\infty$ とする。
+\begin{enumerate}
+\item 各頂点で線形写像をかけても増えない。
+\item 固定した一次元の因子を付け外ししても変わらず、$H(D_I(d))=W(I)\log_2 d$。
+\item $\phs(T)=2^{2H(T)/3}$ は、三頂点のそれぞれで別の直和成分を使うテンソルの直和に関して加法的である。
+\end{enumerate}
+非零のスカラー倍と可逆な基底変換は、逆も使えるので値を変えない。固定ベクトルを一か所に持つテンソルは、残る二点の行列の階数が $r>0$ なら行と列の基底を変えて共有添字にできる。従って $H=\log_2r$ である。
+\section{片方は射影し、もう片方は足し合わせる}\label{decompose}
+直和 $U\oplus V$ の各頂点に $(u,v)\mapsto u+v$ を施すと通常の和 $U+V$ が得られる。ここから
+\[\phs(U+V)\le\phs(U)+\phs(V)\]
+が従う。通常の和で使えるのはこの向きの不等式である。
+\begin{theorem}[共通の上下界]
+第1章の二表は次の不等式を満たす。
+\begin{align*}
+ \tfrac32\log_2m&\le H(\TA)\le\tfrac32\log_2(m+3),\\
+ H(\TB)&\le U_m:=\tfrac32\log_2\big((m+1)^{2/3}+2m^{2/3}\big).
+\end{align*}
+\end{theorem}
+\begin{proof}
+各頂点で $e_0$ だけを零に写す射影 $\pi$ をかける。$\pi^{\otimes3}\TA=\dm$ から下界が出る。上界には $u=\sum_{i=1}^m e_i$ として
+\[\TA=\dm+u\otimes e_0\otimes e_0+e_0\otimes u\otimes e_0+e_0\otimes e_0\otimes u\]
+を使う。最後の三項の $\phs$ はそれぞれ一なので、全体は $m+3$ 以下である。$\TB$ は次のように分ける。
+\[\TB=\left(m\cellt{000}+\sum_i\cellt{ii0}\right)+\sum_i\cellt{i0i}+\sum_i\cellt{0ii}.\]
+各項で一因子が固定される。最初の行列は $\diag(m,1,\ldots,1)$、残りは零番の行と列を除くと $m$ 次単位行列である。$\phs$ の上界は三つの階数をそれぞれ $2/3$ 乗して足したものになる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\TB$ を三分割\\固定頂点が違う};\node[alt,text width=31mm](b)at(4.6,0){階数\\$m+1,\ m,\ m$};\node[blk,text width=31mm](c)at(9.2,0){$2/3$ 乗して和\\最後に対数};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{上界を作る段階で三頂点すべての重み $3/2$ に戻す。行列の対数を直接三つ足すとこの評価を失う。}
+\end{panel}
+\section{なぜ二十八から離れるか}\label{threshold}
+差の下界を $g_m=\tfrac32\log_2 m-U_m$ と書く。$m^{2/3}$ で割ってから比べると
+\[g_m>0\quad\Longleftrightarrow\quad m^{1/3}>2+(1+1/m)^{2/3}.\]
+左辺は増加、右辺は減少する。$m=27$ では左辺が三、右辺は三を超える。$m=28$ では $29^{2/3}<9.45,\ 28^{2/3}<9.23$ を三乗で確かめれば、$9.45+2\cdot9.23<28$ である。
+\begin{center}\small\begin{tabular}{rrrr}\toprule $m$&$\tfrac32\log_2m$&$U_m$&$g_m$\\\midrule 27&7.132331&7.149962&$-0.017631$\\28&7.211032&7.201806&0.009226\\64&9.000000&8.384925&0.615075\\\bottomrule\end{tabular}\end{center}
+ここで小数は表示の桁に丸めた。負の下界から実際の大小は判定できない。また
+\[g_m=\tfrac12\log_2 m-\tfrac32\log_2\big(2+(1+1/m)^{2/3}\big)\]
+なので、第二項は有界、第一項は無限に増える。第4章の構成ではまず $m$ を決め、それに合わせて $D$ を大きくする。任意の共通倍率 $t\ge1$ で $H$ は変わらない。
+\exercises
+\begin{exercise}
+単純テンソル $u\otimes v\otimes w\ne0$ の $H,\phs$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+各ベクトルを基底の第一元に取ると共有添字が一つ。従って $H=0,\phs=1$。
+\end{proof}
+\begin{exercise}
+$H(U+V)=H(U)+H(V)$ と置けないことを単純な例で示せ。
+\end{exercise}
+\begin{proof}[解答]
+$U=\cellt{111},V=\cellt{222}$ なら両者の値は零だが、和は二次元の三者共有で $H=3/2$ である。
+\end{proof}
+\begin{exercise}
+$m=64$ で $\TA$ の上界と下界の幅はどれほどか。
+\end{exercise}
+\begin{proof}[解答]
+$\tfrac32\log_2(67/64)=0.09913378\ldots$ ビット。この幅と二表の差の下界は違う量である。
+\end{proof}
+\begin{exercise}
+三頂点すべてで $\pi$ をかけた $\TB$ は何になるか。
+\end{exercise}
+\begin{proof}[解答]
+どの項も少なくとも一つの $e_0$ を含むので零になる。この射影は $\TB$ の有効な上界を直接与えない。
+\end{proof}
+\chapter{同じ差をすべての素点で測る}\label{c6}
+\Cl{原典 pp.20–21 第6節、p.5 定理1.5の式 (1.6)、(1.7)。外部入力はアデール比較定理A.1。}
+\section{評価する係数体を決める}\label{places}
+$K=\Q(\mathrm i)$ とする。実埋込みはなく、複素共役な二つの埋込みで一つの無限素点をなす。有限素点 $v$ は $\Z[\mathrm i]$ の非零素イデアルに対応する。下にある有理素数が $p$ なら $\abs p_v=p^{-1}$ とする。無限素点では普通の複素絶対値を使う。
+\begin{definition}[係数ノルム]
+$T$ の成分を $t_\nu$ として
+\[F_v(T)=\begin{cases}\max_\nu\abs{t_\nu}_v&v\ \text{有限},\\(\sum_\nu\abs{t_\nu}^2)^{1/2}&v=\infty.\end{cases}\]
+一つの因子に作用する線形写像にも、同じ規約のベクトルノルムから作用素ノルムを定める。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){有理素数 $p_{ji}$\\整数を割る};\node[alt,text width=31mm](b)at(4.6,0){件数を係数に\\$T_E$ を作る};\node[blk,text width=31mm](c)at(9.2,0){$K$ の素点 $v$\\係数を測る};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右の素点は、左で採用した素数の上にあるものに限らない。例えば二の上でも比較する。}
+\end{panel}
+$T$ の計数係数を先に $p$ で割った余りに直すと、$m=64$ では $000$ の係数が標数二で消える。ここでの $K_v$ は標数零であり、二の上でも $64$ は零にならず、絶対値が $1/64$ になる。
+\section{比較定理から抜き出す三つの規則}\label{rules}
+\adelicref{OpenAI の比較定理A.1}（p.6）を適用する。原稿の $\lambda>0$ をリウヴィル関数と区別して $\tau$ とし、値を $\log 2$ で割る。対応する $H$ と、各 $v$ で得られる確率分布の台にある任意の局所評価 $\Pv$ について、次を用いる。
+\begin{enumerate}
+\item 一つの因子に作用素ノルム一以下の写像をかけても局所評価は増えない。$c\ne0$ なら $\Pv(cT)=\Pv(T)+\tau\log_2\abs c_v$。
+\item 三者の共有添字の値は有限素点で $\tfrac32\log_2m$、無限素点で $(\tfrac32+\tfrac\tau2)\log_2m$ である。
+\item $K$ 上の非零テンソルについて $\Pv(T)\le H(T)+\tau\log_2 F_v(T)$。
+\end{enumerate}
+大域的には素点にわたる期待値の不等式もあるが、以上の三つは分布の台の各点で使える。これがすべての素点に同じ向きの差を出せる理由になる。
+\begin{example}[射影と成分の和]
+第5章の $\pi$ は座標を一つ消すだけで、最大値も二乗和も増やさない。$e_1$ に作用させればノルムは一である。一方、第1章の $\sigma$ は複素側で $\sum_{i=0}^m e_i$ のノルムを $\sqrt{m+1}$ から $m+1$ に増やす。両者を置き換えて局所単調性を使うことはできない。
+\end{example}
+\section{補正項のどこが相殺するか}\label{cancel}
+三回の射影で $\Pv(\TA)\ge\Pv(\dm)$。他方、$\TB$ は係数 $m$ のセルが一つ、係数一が $3m$ 個だから、第三の規則に必要な数は
+\[F_v(\TB)=1\quad(v\ \text{有限}),\qquad F_\infty(\TB)=\sqrt{m(m+3)} .\]
+従って有限素点では常に差が $g_m$ 以上。無限素点では
+\begin{align*}
+ \Pinf(\TA)-\Pinf(\TB)
+ &\ge \left(\tfrac32+\tfrac\tau2\right)\log_2m-U_m-\tfrac\tau2\log_2(m(m+3))\\
+ &=g_m-\tfrac\tau2\log_2(m+3).
+\end{align*}
+$\log_2m$ に掛かる二つの補正が相殺した。共通の $c\in K^\times$ を掛けても、局所値は同じだけ動くから差は変わらない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ax](0,0)--(10.4,0)node[right]{$\tau$};
+\draw[ax](0,-.75)--(0,2.6)node[above]{下界};
+\draw[tealbook,thick](0,2)--(9.8,2)node[right]{有限};
+\draw[coral,thick](0,2)--(9.6,-.367)node[right]{無限};
+\draw[slate,dashed](5,0)--(5,.767)--(0,.767);
+\fill[coral](5,.767)circle(2pt);
+\node[below]at(5,0){$1/8$};\node[below left]at(8.112,0){$0.20279\ldots$};
+\node[left]at(0,2){$g_{64}$};\node[left]at(0,.767){$0.23594\ldots$};
+\end{tikzpicture}
+\captionof{figure}{$m=64$ での差の下界。右下がりの線が横軸と交わる点は、この評価から正を保証できる範囲の端である。}
+\end{panel}
+\begin{corollary}[第3章の五百十二行]
+$m=64,\tau=1/8$ とする。$U_{64}=8.3849254066\ldots$ だから $g_{64}=0.6150745933\ldots$。無限素点の下界は $g_{64}-(\log_2 67)/16=0.2359440189\ldots$ である。従って有限素点で $0.615074$、無限素点で $0.235944$ ビットをそれぞれ超える。
+\end{corollary}
+\clearpage
+\exercises
+\begin{exercise}
+$v$ が二の上にあるとき $\TB$ の係数 $m=64$ は小さい。$F_v$ はなぜ一か。
+\end{exercise}
+\begin{proof}[解答]
+残りに係数一が $192$ 個ある。最大値で測るので $1/64$ は全体の値を左右しない。
+\end{proof}
+\begin{exercise}
+$c=2$ 倍すると、二の上と無限素点でそれぞれ局所値はいくら動くか。
+\end{exercise}
+\begin{proof}[解答]
+二の上では $-\tau$、無限素点では $+\tau$。どちらの表にも同じ変化が起きる。
+\end{proof}
+\begin{exercise}
+$g_m>0$ のとき無限素点でも正の差を保証する $\tau$ の範囲を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$0<\tau<2g_m/\log_2(m+3)$。$m=64$ では上端は約 $0.202791$ である。
+\end{proof}
+\begin{exercise}
+$m=28,\tau=1/8$ ではどうか。
+\end{exercise}
+\begin{proof}[解答]
+有限素点の下界は約 $0.009226$ だが、無限素点では約 $-0.300411$。この方法で後者の大小は決まらない。
+\end{proof}
+\chapter{零番のセルを数え直す}\label{c7}
+\Cl{原典 pp.21–23 第7.1–7.3節、命題7.1、定理1.6。ここでは整数のラベルを一般の有限な観測結果に広げる。}
+\section{どの位置が特別か}\label{marked}
+知りたいのは $Z_E=(T_E)_{000}$ である。$\TA$ の第一因子だけで零と一を入れ替えてみよう。$\cellt{100}$ が $\cellt{000}$ に移り、$Z_E$ は零から一になる。行列化の階数、$H$、すべての局所評価は変わらない。交換行列とその逆はいずれの素点でもノルム一だからである。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){零の位置を固定\\各組で「なし」};\node[alt,text width=31mm](b)at(4.6,0){二組以下の集計\\$C_E$ を求める};\node[blk,text width=31mm](c)at(9.2,0){三組とも非零\\その数を引く};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{第一段階の意味を固定してから、残りの二段階を包除原理で結ぶ。}
+\end{panel}
+$I\subseteq\tri$ に対し、すべての $j\in I$ で $L_j(n)>0$ となる $n$ の個数を $N_I$ と書く。添字をつなぎ $N_{12}=N_{\{1,2\}}$ などと略す。$N_\varnothing=\#E$ である。
+\[C_E=N_\varnothing-N_1-N_2-N_3+N_{12}+N_{13}+N_{23}.\]
+各 $n$ について $\prod_{j=1}^3(1-\ind_{L_j(n)>0})$ を展開し、足すと
+\[Z_E=C_E-N_{123}\]
+となる。残る $N_{123}$ は $\pi^{\otimes3}T_E=T_E^+$ の全成分の和である。
+\section{周辺度数が一致する場合}\label{recover}
+第2章の二つずつの表と度数が一致すると仮定する。ここでは $t=1$ で、確率だけの一致では足りない。$C_E=4m-3\cdot2m+3m=m$ である。三つとも正のセル $(a,b,c)$ があると、第一・第二の表から $a=b$、第二・第三から $b=c$。さらに $(a,a)$ の度数は一だからそのセルの重みも一しかない。
+\begin{theorem}[対角に残った個数]
+上の仮定で
+\[Z_E=m-\phs(T_E^+)\ \ge\ m-\phs(T_E).\]
+\end{theorem}
+\begin{proof}
+正のセルの個数を $k$ とすると $N_{123}=k$。$k>0$ なら番号を振り直すと $T_E^+$ は $D_S(k)$ になり、$\phs(T_E^+)=k$。$k=0$ でも規約により同じ等式が成り立つ。射影が評価を増やさないことから結論を得る。
+\end{proof}
+\begin{example}[六十四個の番号]
+$H(T_E)\le U_{64}$ をさらに仮定すると
+\[Z_E\ge64-65^{2/3}-32=15.83376\ldots\]
+で、整数に切り上げると十六件以上である。実際に第3章の $B$ は六十四件を持つ。上界だけを使ったので残りの四十八件まで保証するとは言っていない。
+\end{example}
+第3章では $q$ が素数だから、零番は素数値と一致する。第4章は同じ度数で $t=1$ にでき、$B$ の $H$ も同じなのに、零番の全件が合成数値になる。従って元の整数について追加の情報が必要である。
+\section{同時に動かせるセルを残す}\label{distance}
+一般の $T_E^+\ne0$ では、三つとも正の番号を持つ非零セルの集合を $V$、係数の最大を $w$ とする。一つの座標とその値を固定したとき、含まれる $V$ の元が高々 $\delta$ とする。同じ位置に同じ番号を一つでも持つ二つのセルを辺で結ぶ。次数は $d_0=3(\delta-1)$ 以下である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\c/\l in {0/tealbook/111,2.6/coral/122,5.2/tealbook/222,7.8/tealbook/233,10.4/tealbook/333}{
+\node[draw=\c,fill=mist,thick,rounded corners,inner sep=5pt]at(\x,0){$\l$};}
+\foreach \x in {0,2.6,5.2,7.8}{\draw[slate](\x+.53,0)--(\x+2.07,0);}
+\draw[coral,thick](0,.43)to[bend left=19]node[midway,above]{距離二}(5.2,.43);
+\end{tikzpicture}
+\captionof{figure}{$111$ と $222$ の座標だけを残しても $122$ が生き残る。距離二まで消すと、このように二つの選択を混ぜるセルを防げる。}
+\end{panel}
+一つを選び、元のグラフで距離二以内のものを候補から消す。一度に消えるのは自分を含め $1+d_0+d_0(d_0-1)=1+d_0^2$ 個以下。最後に選んだ個数を $k$ とすれば $\#V\le(1+d_0^2)k$ となる。
+各位置で選んだセルが使う番号だけを残す。二つの選択から番号をもらうセルが残ると、それを経由して二つが距離二以内となる。ゆえに残るのは選択したセルだけで、各位置で番号の重なりはない。第一因子の基底ごとに係数の逆数を掛ければ $D_S(k)$ が得られる。これより
+\[N_{123}\le w\#V\le w(1+d_0^2)\phs(T_E),\quad Z_E\ge C_E-w(1+d_0^2)\phs(T_E).\]
+\notice{自然な区間での読み方}{$X>2,\ X<n\le2X$ なら、合成数 $n^2+1$ は $n$ 以下の素因子を持つ。$2X$ 以下の全素数を三組にし、各組で該当すれば最小の一つを記録すれば、三つとも零の条件は素数値と一致する。ただし今度は周辺度数も $w,\delta$ も別に評価する必要がある。}
+\exercises
+\begin{exercise}
+$A_1$ と $B_2$ を合わせた八件の表で $Z_E$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$m=2$ の周辺度数を持ち、正の対角は $\cellt{111}$ だけである。よって $Z_E=2-1=1$。
+\end{proof}
+\begin{exercise}
+$m=64$ で先の十六件のうち、零番の全体に合成数値が高々三件と別に分かったとする。$F(n)>1$ なら何件の素数値が得られるか。
+\end{exercise}
+\begin{proof}[解答]
+入力の件数として少なくとも十三件。異なる入力が同じ値を取るときは異なる素数の個数とは限らない。
+\end{proof}
+\begin{exercise}
+図の五頂点で $111$ をまず選んだ場合、どれが次の候補か。
+\end{exercise}
+\begin{proof}[解答]
+$122,222$ まで消える。$233,333$ は距離三、四なので残る。この二つのどちらを選んでも選択数は二。
+\end{proof}
+\begin{exercise}
+なぜ自然な区間の素数値はどの組にも当たらないか。
+\end{exercise}
+\begin{proof}[解答]
+$n>X>2$ なら $n^2+1>X^2>2X$。素数なら $2X$ 以下に素因子はない。逆向きには $\floor{\sqrt{n^2+1}}=n$ を使う。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{除数と集計表}
+\begin{indexsheet}
+\indexrow{table}{scalar divisibility table}{除数ごとの個数の表}{1 要旨}
+\indexrow{limit}{sieve level}{表に含める除数の上限}{2 §1}
+\indexrow{sign}{Liouville function}{素因子数の偶奇}{3 §1}
+\indexrow{probes}{disjoint blocks}{素数を重ならない組に分ける}{3 §1.1}
+\indexrow{probes}{at-most-one-hit}{各組で高々一つ}{3 §1.1}
+\indexrow{probes}{discrete observable}{各組での番号}{3 §1.1}
+\indexrow{tensor}{counting tensor}{件数を係数にした表}{3 式1.2}
+\indexrow{models}{canonical model pair}{奇数個と偶数個の二表}{3 式1.3}
+\indexrow{marginal}{pairwise marginal}{二つを残す周辺分布}{7 P2.1}
+\indexrow{entropy}{Shannon entropy}{セルを区別する情報量}{7 P2.1}
+\indexrow{entropy}{coordinate swap}{零と一の交換}{7 注意2.2}
+\indexrow{matrix}{flattening ranks}{行列に並べたときの階数}{7 P2.3}
+\indexrow{matrix}{identity matrix}{抜き出した小行列}{8 P2.3}
+\indexrow{criterion}{squarefree}{素因子が重複しない}{11 P3.1}
+\indexrow{criterion}{matched pair}{同じ番号の二つの素数}{11 P3.1}
+\end{indexsheet}
+\clearpage
+\section*{整数の実現と平面の重み}
+\begin{indexsheet}
+\indexrow{recipe}{Chinese remainder theorem}{合同式を順番に重ねる}{11 §3.1}
+\indexrow{verify}{Divisor and rank audit}{除数一覧と階数の照合}{12 §3.1}
+\indexrow{verify}{finite certificate}{有限計算の範囲}{4 注意1.2}
+\indexrow{choose}{multilinear polynomial}{各変数に関して一次以下}{13 L4.2}
+\indexrow{choose}{quadratic nonresidue}{排除のための非平方}{14 L4.3}
+\indexrow{choose}{first quadrant}{軸上の素数を除く}{14 L4.3}
+\indexrow{equation}{smallest positive integer solution}{正のペル方程式での選択}{14 L4.4}
+\indexrow{equation}{Orientation rigidity}{ガウス素数の共役の選択}{15 L4.5}
+\indexrow{powers}{odd powers}{負のノルムを保つ}{16 L4.6}
+\indexrow{powers}{common multiplicity}{全設計の複製回数}{17 §4.5}
+\indexrow{geometry}{half the perimeter}{重みとなる半周長}{8 §2.3}
+\indexrow{geometry}{unit equilateral triangle}{単位正三角形}{8 §2.3}
+\indexrow{decompose}{direct sums}{直和での加法性}{8 H3}
+\indexrow{decompose}{subadditivity}{通常の和に対する上界}{10 T2.4}
+\indexrow{threshold}{strictly positive}{差の下界が正となる範囲}{9 T2.4}
+\end{indexsheet}
+\clearpage
+\section*{局所計算と件数の復元}
+\begin{indexsheet}
+\indexrow{places}{archimedean place}{複素埋込みの対}{20 §6.1}
+\indexrow{places}{operator norms}{局所写像の大きさ}{20 §6.1}
+\indexrow{rules}{Borel probability distribution}{局所評価の分布}{20 §6.1}
+\indexrow{rules}{shared-index tensor}{添字を共有する対角}{20 式6.1}
+\indexrow{rules}{tensor products}{積で局所値を足す}{20 §6.1}
+\indexrow{cancel}{single-site contractions}{一因子ずつの縮小}{21 §6.2}
+\indexrow{cancel}{nonzero scalar}{共通のスカラー倍}{21 §6.2}
+\indexrow{cancel}{Two distinct roles}{二種類の素数の使い分け}{21 注意6.1}
+\indexrow{marked}{empty-hit coordinate}{該当なしを表す特別な位置}{21 §7}
+\indexrow{marked}{inclusion–exclusion}{三組の包除原理}{22 §7.1}
+\indexrow{marked}{permutation matrix}{位置を替えて値を保つ}{22 P7.1}
+\indexrow{recover}{positive-label projection}{正のラベルだけ残す射影}{22 §7.3}
+\indexrow{distance}{simple graph}{番号の重なりを結ぶ}{23 §7.3}
+\indexrow{distance}{neighbor}{近くのセルを候補から外す}{23 §7.3}
+\indexrow{distance}{coordinate projections}{座標ごとの制限}{23 §7.3}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Longteng Wang, \orig{\textit{Three-point Counting Tensors For Quadratic Polynomial Values, Sieve Parity, And Arithmetic Tensor Geometry}}（Hexagon 2612.02382v1）。
+
+\paragraph{原典の順と本巻の順}
+\orig{Longteng Wang の初版} の式 (1.3)、(1.4) を紙に書き出し、零が一つもない項、零が一つだけの項、二つ以上ある項に色を分けるとよい。第2節の証明から、第6節の局所比較、第7節の個数の下界まで同じ色分けが役に立つ。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&対応する議論&本巻\\\midrule pp.2–5&表、設計、定理1.3と1.5&序章、第1章\\pp.7–10&周辺分布、階数、定理2.4&第2、5章\\pp.10–12&有限の設計とその検査&第3章\\pp.12–17&合同条件と負のペル方程式&第4章\\pp.20–21&すべての素点での比較&第6章\\pp.21–23&零番の件数と射影&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{引用する三つの入力}
+第4章のガウス素数には \sitt{B. D. Sittinger, \textit{Quotients of primes in an algebraic number ring}}（2018年、p.58、命題4.2）を用いた。原典定理4.1には符号を任意に指定するための追加の素数があり、本巻では不要な場合だけを扱った。第5、6章は \atgref{OpenAI, \textit{Arithmetic tensor geometry}} 定理1.1、\adelicref{\textit{Adelic comparison for tensors and Hodge filtrations}} 定理A.1（p.6）の性質を前提とする。両原稿は12月9日付、2026年12月11日公開である。
+\paragraph{次に読む箇所}
+水準と入力の大きさを同時に動かすときは原典第5節、係数の高さと幾何学的な評価の大小が逆転する例は第8.4節にある。これらは本巻の計算から独立して読む必要がある。
+\notice{読後の問い}{第7章で周辺度数をすべて $t$ 倍にする。正の対角の係数が一とは限らないとき、その係数の上限と、$H$ から保証できる零番の件数を求めよう。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
