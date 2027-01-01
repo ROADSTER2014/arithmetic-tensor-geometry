@@ -1,0 +1,937 @@
+% !TeX program = xelatex
+% 2027-01-02 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第144巻　算術テンソル幾何と特異値が一致するテンソルの変換　v01},pdfsubject={一定数のコピーで足りるとき、一つで足りるとき},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第144巻\quad 算術テンソル幾何と特異値が一致するテンソルの変換}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.11508v1}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.11508v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\Tpol}{\mathcal T}
+\newcommand{\LLam}{\mathcal L}
+\newcommand{\coordc}{c_N^{\mathrm{coord}}}
+\newcommand{\preM}{\preceq_{\mathrm{mod}}}
+\newcommand{\GG}{\mathbf 1}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\slack}{\mathfrak h}
+\newcommand{\Kfield}{\mathbb K}
+\newcommand{\nn}{\mathbb N_0}
+\newcommand{\covar}{\operatorname{Cov}}
+\newcommand{\ProjL}{\operatorname{proj}_L}
+\newcommand{\Bbox}{[0,1]^d}
+\newcommand{\inkey}{\operatorname{in}}
+\newcommand{\Cprof}{\mathcal C}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,144};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第144巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){特異値が一致するテンソルの変換};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){一定数のコピーで足りるとき、一つで足りるとき};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \j/\n in {0/4,1/4,2/2,3/2,4/1,5/1}{
+\pgfmathsetmacro{\yy}{24-9.6*\j}
+\foreach \i in {1,...,\n}{
+\pgfmathsetmacro{\xx}{-48+8*(\i-1)}
+\fill[sea](\xx,\yy)circle(2.2);}}
+\foreach \j/\n in {0/2,1/2,2/8,3/2}{
+\pgfmathsetmacro{\yy}{21-14*\j}
+\foreach \i in {1,...,\n}{
+\pgfmathsetmacro{\xx}{12+6.4*(\i-1)}
+\fill[sun](\xx,\yy)circle(2.2);}}
+\node[text=white]at(-8,0){\Large$P$};\node[text=white]at(1,0){\Large$Q$};
+\draw[white!60](-3.5,-27)--(-3.5,27);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle R^N\ \le\ c_N\ \le\ c_N^{\mathrm{coord}}\ \le\ C(P,Q)R^N$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+左右に十四個ずつ点がある。どの点も二つの単位行列の積を表し、同じ行の点では二つの大きさが同じである。この二つのテンソルを七通りに行列化しても、特異値の表は完全に一致する。
+
+片方をもう片方に変えるにはいくつ必要だろうか。一つでは足りず、二つで足りる。二乗してからも二つで足りる。では、どれほど大きな冪を取っても個数が一定の範囲に収まるのはなぜだろうか。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Kevin Cui, \orig{\textit{Tensor restriction with identical flattening spectra}}（Hexagon 2612.11508v1）。\sourcepageref{Kevin Cui の第1版}（2026年12月29日）、全30ページ。登録欄では主に AI が生成し、人による確認と理解の報告はない。原稿の論証を読むための解説であり、独立した査読や形式的な検証を意味しない。
+\section*{前提と範囲}
+pp.13–14 の定理12が主題。pp.5–12 の補題と比較定理を必要な範囲で証明する。最後の二乗の割当表は本巻で補った。計算量の分類は扱わない。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{青緑は供給する $P$、橙は目標の $Q$。行ごとの点の数は序章の表の重複度を上から順に表す。点は非零成分一個を表すものではない。}
+\chapterfree{二種類の結論を分けて読む}\label{map}
+\noindent 冪に対して何を数えるのかを確かめ、下界を与える被覆と、上界を与える座標の割当を別々に構成する。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　二本の単位行列}\\十四個のブロック\\冪と直和の違い};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　特異値の表}\\代入による判定\\指数のアフィン包};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　被覆の費用}\\入れ子の空間\\各切り口の重み};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　一つの場合}\\最小値を積分\\係数を逆算};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　二つの誤差}\\合同式による検査\\指数の下界};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　局所的な個数}\\重み付きの分布\\格子と丸め};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　一定数の保証}\\立方体の面\\コピーの割当};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　二つで足りる例}\\一乗と二乗の表\\仮定の必要性};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 最初の例の計算は序章、第1章、第7章だけでも追える。第3章の一つの場合の証明には、後半の確率論の見積りは必要ない。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　二つの単位行列を一組にする}\label{zero}
+\Cl{原典 pp.4–5、式(1)、補題1と比較の定義。例は pp.15–16 の命題15に付随する $h=1$ の場合。}
+\section{共有する添字と全体のラベル}\label{block}
+$d\ge2$ とし、$2d$ 本の脚を $i^+,i^-$ の $d$ 組に分ける。全ての脚が同じ番号を共有する大きさ $q$ の対角テンソルを $D(q)$、第 $i$ 組だけが共有して他を一次元にしたものを $E_i(q)$ と書く。後者は二脚で見ると単位行列である。
+\begin{definition}
+係数が非負整数の非零多項式 $P$ を、同じ単項式を繰り返してよい和で表す。
+\[P(X)=\sum_{j=1}^m X^{a(j)},\quad X^a=\prod_i X_i^{a_i},\qquad \Tpol(P)=\bigoplus_{j=1}^m\prod_{i=1}^d E_i(2^{a_i(j)}).\]
+積では同じ脚の空間をテンソル積にまとめる。直和では全ての脚でブロックを分ける。座標は $(j,u_i)$ で、$j$ は全脚共通、$u_i$ は第 $i$ 組の二脚で共通。この条件を満たす位置に一、他に零が入る。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\l/\u in {0/{1^+}/{(j,u)},3/{1^-}/{(j,u)},6/{2^+}/{(j,v)},9/{2^-}/{(j,v)}}{
+\node[blk]at(\x,0){$\u$};\node at(\x,-.8){$\l$};\draw[coral](\x,.4)--(\x,1.41);}
+\draw[coral,very thick](0,1.41)--node[above]{$j$}(9,1.41);
+\draw[tealbook,thick](.83,0)--node[above]{$u$}(2.17,0)(6.83,0)--node[above]{$v$}(8.17,0);
+\end{tikzpicture}
+\captionof{figure}{四脚での読み方。橙の $j$ が違えば全ての脚で別ブロックとなる。青緑の $u,v$ は独立に動く。}
+\end{panel}
+$s,t$ を指数とすると、二変数の一つのブロック $X^sY^t$ に非零成分が $2^{s+t}$ 個ある。加法は直和、乗法は積に対応し、積を展開してから脚ごとの座標を並べ替えても同じである。
+\section{四十二次元の四脚}\label{fourteen}
+次の式を展開し、正の項を $P$、負の項の符号を変えたものを $Q$ とする。
+\[P-Q=(X-Y)^2(2-X)(2-Y).\]
+\begin{center}\small\begin{tabular}{lrlr}\toprule $P$ の項&個数&$Q$ の項&個数\\\midrule $X^2$&4&$X^3$&2\\$Y^2$&4&$Y^3$&2\\$X^2Y$&2&$XY$&8\\$XY^2$&2&$X^2Y^2$&2\\$X^3Y$&1&&\\$XY^3$&1&&\\\bottomrule\end{tabular}\end{center}
+各側の総数は十四。第一組の一脚の次元は $P(2,1)$、第二組では $P(1,2)$。例えば第一組では $4\cdot4+4+2\cdot4+2\cdot2+8+2=42$。$Q$ 側でも同じで、両側とも $P(2,2)=Q(2,2)=96$ 個の非零成分がある。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一つの単項式\\$X^3Y$};\node[alt,text width=31mm](b)at(4.6,0){二つの大きさ\\$(8,2)$};\node[blk,text width=31mm](c)at(9.2,0){非零成分\\$8\cdot2=16$ 個};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{指数の組と次元の組を混同しない。以後は指数の組を表に使う。}
+\end{panel}
+\section{冪を取ってから直和を取る}\label{copies}
+供給を $A=\Tpol(P)$、目標を $B=\Tpol(Q)$ とする。体 $\Kfield$ 上で各脚の線形写像によって
+\[D(K)A^{\otimes N}\ \longrightarrow\ B^{\otimes N}\]
+が可能となる最小の正整数 $K$ を $c_N$ と書く。左辺は $A^{\otimes N}$ を $K$ 個直和したもの。冪の指数 $N$ とは別の数である。
+\begin{center}\small\begin{tabular}{ll}\toprule 条件&許す写像や極限\\\midrule 通常&任意の体上での各脚の線形写像\\座標&各基底を零か一つの基底に送り、整数で厳密に一致\\複素閉包&同じ個数で得られる複素テンソルの極限まで許す\\\bottomrule\end{tabular}\end{center}
+座標写像は異なる基底を同じ基底に送ってもよい。必要個数を $\coordc$ とすると、通常の個数も複素閉包での個数もこれ以下である。指数を $\lim_N N^{-1}\log_2 c_N$ と呼ぶ。二つの変換を掛ければ $c_{M+N}\le c_M c_N$ なので、対数の劣加法性から極限は存在する。これが零のとき同じ冪どうしの漸近変換が可能という。
+\clearpage
+\exercises
+\begin{exercise}
+$P=2XY$ のとき各脚の次元と非零成分数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+各脚は二次元の空間二つの直和で四次元。非零成分は $2\cdot2\cdot2=8$ 個。
+\end{proof}
+\begin{exercise}
+$\Tpol(P)^2$ のブロック数は十四個の例でいくつか。
+\end{exercise}
+\begin{proof}[解答]
+順序のある二文字の語なので $14^2=196$。同じ指数でも区別する。
+\end{proof}
+\begin{exercise}
+直和を先に二個取り、その後 $N$ 乗したらコピー数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$D(2)^{\otimes N}$ は $D(2^N)$ と同値だから $2^N$ 個。二個のままではない。
+\end{proof}
+
+\chapter{全ての特異値が一致する条件}\label{c1}
+\Cl{原典 p.13 の補題11と式(18)、定理12の前半。特異値は元の零一配列を複素数体上で行列化して比較する。}
+\section{二乗した値を多項式に記録する}\label{histogram}
+脚を空でない二組に分け、一方を行、他方を列にした行列を作る。切り口が第 $i$ 組を二つに分けるならその $i$ を集合 $S$ に入れる。一つのブロック $a$ について、分かれた組は単位行列、分かれない組は二乗ノルム $2^{a_i}$ の一つのベクトルとして現れる。
+\[\text{非零の特異値の個数}=2^{\sum_{i\in S}a_i},\qquad \text{各特異値の二乗}=2^{\sum_{i\notin S}a_i}.\]
+二乗が $2^j$ である特異値を一つにつき $T^j$ と記録する。全脚での直和は、行列化した両側がともにブロック番号を読める。従って記録の多項式は足し合わされる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){分かれた組\\$2^{a_i}$ 個};\node[alt,text width=31mm](b)at(4.6,0){$X_i=2$\\重複度に寄与};\node[blk,text width=31mm](c)at(9.2,0){残った組は $T^{a_j}$\\二乗値に寄与};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一つの単項式で、係数が個数を、次数が二乗値の対数を表す。}
+\end{panel}
+\begin{lemma}
+全ての行列化で次元と特異値が零の重複度まで一致する条件は
+\[P(Z_1,\ldots,Z_d)=Q(Z_1,\ldots,Z_d)\quad\text{in }\Z[T],\qquad Z_i\in\{2,T\}\]
+が全ての選択で成り立つことである。
+\end{lemma}
+\begin{proof}
+$S$ が空でも一組を丸ごと他から切り離せばよい。$d\ge2$ なので可能である。$S$ が非空なら該当する各組から一脚ずつ選ぶ。これで全代入を得る。逆に代入が一致すれば非零の特異値が一致する。一本だけ切るとその階数はその脚の次元だから、全ての形状が一致し、零の個数まで決まる。
+\end{proof}
+\section{七通りを三行で見る}\label{seven}
+序章の例で $P-Q$ は $X=Y,\ X=2,\ Y=2$ のいずれでも零。二つの多項式は違うが、補題の検査には全て合格する。
+\begin{center}\small\begin{tabular}{lrlr}\toprule 切り方&通り数&共通の記録&階数\\\midrule 組を分けない&1&$8T^2+4T^3+2T^4$&14\\一組だけ分ける&4&$16+16T+8T^2+2T^3$&42\\両方を分ける&2&$96$&96\\\bottomrule\end{tabular}\end{center}
+一行目の行列は $1764$ 行 $1764$ 列なので、零の特異値は $1750$ 個。第三行も同じ形で零は $1668$ 個。第二行では小さい側の次元が $42$ である。
+\begin{panel}
+\begin{tikzpicture}[x=.09cm,y=.79cm]
+\foreach \y/\w/\l in {3/14/{0},1.5/42/{1},0/96/{2}}{
+\fill[mist](0,\y)rectangle(96,\y+.78);
+\fill[tealbook](0,\y)rectangle(\w,\y+.78);
+\node[left]at(0,\y+.39){$\l$ 組};
+\node[right]at(97,\y+.39){$\w$};}
+\end{tikzpicture}
+\captionof{figure}{分かれる組の数と階数。薄い帯は比較用に固定した長さ九十六であり、零の特異値の個数を表すものではない。}
+\end{panel}
+\section{共通のアフィン包を取り出す}\label{affine}
+多項式 $U=\sum_{j=1}^m X^{a(j)}$ に対し実ベクトル $x$ で
+\[f_U(x)=\log_2 U(2^x),\qquad \pi_{U,j}(x)=2^{x\cdot a(j)-f_U(x)}\]
+と置く。$2^x$ は各座標でとる。重複も別の文字として数えれば $\pi$ は正の確率分布で
+\[\nabla f_U(x)=p_U(x)=\sum_j\pi_{U,j}(x)a(j),\qquad \nabla^2 f_U(x)=(\ln2)\covar_{\pi_U(x)}(a).\]
+実際、$\partial_i\pi_{U,j}=(\ln2)\pi_{U,j}(a_i(j)-p_{U,i})$ である。
+代入の補題により $f_P,f_Q$ は各直線 $\ones+t\ones_S$ 上で一致する。ここで $\ones$ は全成分一、$\ones_S$ は該当成分のみ一。動く座標で $T=2^{1+t}$、固定座標で $2$ を代入した。一本の座標方向の一、二階微分から平均と共分散の対角を得る。二座標方向の二階微分から両方の対角を引き、二で割れば非対角も得られる。
+全ての文字が正の確率を持つから、方向 $u$ の分散が零になるのは $u\cdot a(j)$ が一定のときに限る。よって共分散の像は指数間の差が張る空間。ここに平均を足したアフィン空間が指数集合のアフィン包であり、$P,Q$ で共通になる。
+\clearpage
+\begin{theorem}
+原典の定理12を記す。全ての行列化の特異値が一致するとし、
+\[R=\max_{X\in[1,2]^d}\frac{Q(X)}{P(X)}\]
+と置く。$R\ge1$ であり、通常の個数も複素閉包の個数も
+\[R^N\le c_N\le\coordc\le C(P,Q)R^N.\]
+さらに一つでも $c_N=1$ となる $N\ge1$ があれば $P=Q$。このとき座標の置換だけで同じになる。
+\end{theorem}
+$P(\ones)=Q(\ones)$ は $T=1$ を全変数に代入して得るので $R\ge1$。下界と一つの場合を第2–3章、上界を第5–6章で示す。
+\exercises
+\begin{exercise}
+ブロック $X^3Y$ で第一組だけを分けると記録は何か。
+\end{exercise}
+\begin{proof}[解答]
+$8T$。特異値は $\sqrt2$ が八個。
+\end{proof}
+\begin{exercise}
+三行の記録に $T=2$ を代入すると何になるか。
+\end{exercise}
+\begin{proof}[解答]
+全て九十六。フロベニウスノルムの二乗が行列化で変わらないことに対応する。
+\end{proof}
+\begin{exercise}
+$\pi_{U,j}(0)$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$1/m$。共分散の比較をした点はこれとは異なる $\ones$ である。
+\end{proof}
+\begin{exercise}
+例の $R$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+立方体上 $P-Q\ge0$、対角線上で等号なので一。
+\end{proof}
+
+\chapter{切り口を選べる被覆}\label{c2}
+\Cl{原典 pp.5–7、補題2、系3、命題5。脚の集合を $V$ と書き、部分集合 $S$ 側の空間を $V_S$ と書く。}
+\section{一つの階数と複数の切り口}\label{cover}
+空でも全体でもない脚の部分集合の空でない族 $\LLam$ を固定する。二つずつ見て常に互いに素か一方が他方に含まれるとき、層状族という。各 $S\in\LLam$ に部分空間 $W_S\subseteq V_S$ を選び、
+\[T\in\sum_{S\in\LLam} W_S\otimes V_{S^c},\qquad \dim W_S\le b_S\]
+を満たせば被覆と呼ぶ。一つの切り口だけなら最小の $b_S$ は行列階数である。
+\begin{definition}
+各 $S$ に正の単価 $t_S$ を付けて、被覆の費用の最小値を $M_t(T)=\min\sum_S t_S b_S$ とする。各脚での線形写像により被覆も移せるので費用は増えない。二つの被覆を足せば、和の費用は費用の和以下である。
+\end{definition}
+\begin{example}
+二組の脚で $S_0=\{1^+,1^-\},\ S_1=\{1^+\},\ S_2=\{2^+\}$ とする。ブロック $X^sY^t$ の三つの階数は $1,2^s,2^t$。どこで覆うかにより必要な次元が異なる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.88cm]
+\node[blk](r)at(0,1.8){全ての脚};
+\node[blk](a)at(-2,0){$S_0$};
+\node[alt](b)at(1,0){$S_2$};
+\node(c)at(3.2,0){$2^-$};
+\node[alt](d)at(-3.15,-1.8){$S_1$};
+\node(e)at(-.75,-1.8){$1^-$};
+\foreach \i/\j in {d/a,e/a,a/r,b/r,c/r}{\draw[go](\i)--(\j);}
+\end{tikzpicture}
+\captionof{figure}{包含関係の木。枠のある点で条件を課し、残る脚は双対空間全体を使う。矢印は検査を下から組み合わせる順である。}
+\end{panel}
+\section{失われる重みを数える}\label{weights}
+各脚の基底に整数の重みを付け、$T$ の全ての非零成分で重みの総和が零だとする。非零成分の集合上に確率分布を置き、$S$ 側の重みの和が一つの値を取る確率の最大を $p_S$ とする。
+\begin{lemma}
+どの被覆についても $\sum_S b_S p_S\ge1$。複素数体の場合は、同じ $b_S$ の被覆を持つテンソルの極限が $T$ の場合も成立する。
+\end{lemma}
+\begin{proof}
+木の根として全体を加える。各 $S$ で、その直下の子に残った双対部分空間 $U_C$ と、子に含まれない脚の双対全体との積を $F_S$ とし、
+\[U_S=F_S\cap W_S^\perp,\qquad \dim F_S-\dim U_S\le b_S\]
+とする。根では $U_V=F_V$ と置く。根の検査は各 $S$ の条件を満たし、被覆の各項を消すので $U_V(T)=0$。
+複素数で極限を許す場合は、この空間の組に対して次元が一定の部分列を取る。各次元の部分空間の全体はコンパクトなグラスマン多様体なので、全てが収束する部分列がある。積、包含、次元差の評価、根の消失は極限で保たれる。被覆の和の次元そのものを保存する必要はない。
+双対基底にも対応する整数重みを付ける。部分空間 $U$ の各非零元で最も軽い成分を取り、それらの張る空間を $\inkey(U)$ とする。重み順の消去法で各段に独立な先頭成分を取れるから次元は同じ。包含は保たれ、積についても
+\[\inkey(U\otimes U')=\inkey(U)\otimes\inkey(U')\]
+となる。右辺は左辺に含まれ次元が合うからである。根の消失も残る。先頭の重みが零ならそこだけで $T$ への値が決まり、零以外なら先頭成分の値が自動的に零となる。
+この操作の後は空間が重みごとの直和である。$F_S$ から $U_S$ に移る際に次元が減る重みは高々 $b_S$ 個。もし $\sum_S b_Sp_S<1$ なら全ての減少を避ける非零成分が存在する。その座標を読む検査は、子から順に見て各 $U_S$ に残る。根で非零値を返してしまい矛盾する。
+\end{proof}
+\section{各ブロックで最も安い切り口を選ぶ}\label{exact}
+\begin{prop}
+全脚での直和 $T=\bigoplus_jT_j$ で、各 $T_j$ が共有添字の積であるとする。切り口 $S$ における第 $j$ ブロックの階数を $r_{jS}$ とすれば
+\[M_t(T)=\sum_j m_j,\qquad m_j=\min_{S\in\LLam}t_Sr_{jS}.\]
+複素閉包で費用を測っても同じである。
+\end{prop}
+\begin{proof}
+各ブロックで最小を与える切り口を選び、行列階数で分解すれば右辺が上界となる。逆には $M=\sum_jm_j$ として確率 $m_j/M$ でブロックを選び、各共有添字を独立一様に選ぶ。
+添字の各値について、読む脚の重みの和を零にする。このとき $S$ 側に残るのは両側で読む添字の寄与だけである。全脚で読むブロック番号も含め、異なる交差添字の列に異なる和を与えられる。実際、違いのある値について一方の脚に一を足し反対側で一を引けば、その一致条件は恒等式でない。避けるべき有理超平面は有限個なので全て避ける整数重みがある。整数は次数を付けるために使い、体の元に写す必要はない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){ブロック $j$\\確率 $m_j/M$};\node[alt,text width=31mm](b)at(4.6,0){切り口を横切る\\$r_{jS}$ 通り};\node[blk,text width=31mm](c)at(9.2,0){各重みの確率\\$m_j/(Mr_{jS})$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{交差添字を固定した残りは左右で独立に選べる。各行列化の階数が交差添字の組数になる理由である。}
+\end{panel}
+よって $p_S\le t_S/M$。補題から $1\le\sum_S b_Sp_S\le\sum_S t_S b_S/M$ が従う。
+\end{proof}
+\exercises
+\begin{exercise}
+$X^2Y$ の三切り口の単価を $(5,1,3)$ とした費用はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$\min(5,4,6)=4$。
+\end{proof}
+\begin{exercise}
+一つの切り口だけで覆う最小次元が階数になる理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+行列の列空間を含む必要があり、その列空間を取れば十分である。
+\end{proof}
+\begin{exercise}
+ブロック番号も重みで区別するのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+異なるブロックの同じ重みの確率が足されるのを防ぎ、一つの $j$ の項だけで評価するため。
+\end{proof}
+\begin{exercise}
+有限体でも有限個の超平面を避けられるという主張を使ったか。
+\end{exercise}
+\begin{proof}[解答]
+重みを有理数体上で選び、分母を払って整数にする。有限体上で超平面を避ける必要はない。
+\end{proof}
+
+\chapter{一つのコピーから全係数を読む}\label{c3}
+\Cl{原典 pp.7–9、命題5に続く積分、定理7の下界、pp.13–14 の定理12の後半。}
+\section{最小値から幾何平均へ}\label{integrate}
+切り口を $0,\ldots,h-1$ と番号付けし、$\sum_i\alpha_i=1,\ \alpha_i>0$ とする。$t_0=1$ に固定し、$r_i>0$ について
+\[\alpha_0\int_{(0,\infty)^{h-1}}\min_i(t_i r_i)\prod_{i=1}^{h-1}\alpha_i t_i^{-1-\alpha_i}\,\mathrm dt_i=\prod_i r_i^{\alpha_i}.\]
+実際、最小値を $0<u<\min_i(t_ir_i)$ である範囲の長さに置き換える。非負なので積分の順序を変えられ、$t_i>u/r_i$ の積分は $(r_i/u)^{\alpha_i}$。残りは
+\[\alpha_0\int_0^{r_0}\prod_{i\ge1}(r_i/u)^{\alpha_i}\,\mathrm du=\prod_i r_i^{\alpha_i}.\]
+切り口が一つならそのままの等式である。ブロックごとに適用してから和を取る。
+\begin{panel}
+\begin{tikzpicture}[x=1.4cm,y=1cm]
+\draw[ax](0,0)--(6,0)node[right]{$t_1$};
+\draw[ax](0,0)--(0,3.55);
+\draw[tealbook,very thick](0,0)--(1.5,3)--(5.55,3);
+\draw[coral,thick](.8,1.6)--(5.55,1.6);
+\draw[slate,dashed](.8,1.6)--(.8,0)node[below]{$u/2$}(1.5,3)--(1.5,0)node[below]{$3/2$};
+\node[left]at(0,1.6){$u$};\node[left]at(0,3){$3$};
+\node[above]at(3.7,3){$\min(3,2t_1)$};
+\end{tikzpicture}
+\captionof{figure}{$r_0=3,\ r_1=2$ の例。青緑の値が $u$ より大きい範囲は $t_1>u/2$。橙の線は右へ無限に続く。}
+\end{panel}
+重要なのは等号の扱いである。二つの費用の間に全単価で不等式があり、積分後に等しければ、積分前にも全単価で等しい。一点で真に異なるなら連続性で開集合で異なり、密度が正だから積分が違ってしまう。$t_0$ の固定は一次同次性で外せる。
+\clearpage
+\section{立方体の任意の点で下界を得る}\label{line}
+$x\in[0,1]^d$ を固定する。第一組を $0,x_1$ に、第二組を $1-x_2,1$ に置き、残りは $0,x_i$ に置く。位置を小さい順に並べ、異なる位置の隙間で左側の脚を選ぶ。これらは包含関係で一列に並ぶ層状族である。
+\begin{panel}
+\begin{tikzpicture}[x=9.2cm,y=1cm]
+\draw[slate,thick](0,0)--(1,0);
+\foreach \x/\a in {0/{1^+},.3/{1^-},.6/{2^+},1/{2^-}}{
+\fill[tealbook](\x,0)circle(2pt);\node[above]at(\x,.12){$\a$};}
+\foreach \l/\r/\m in {0/.3/.3,.3/.6/.3,.6/1/.4}{
+\draw[<->,coral](\l,-.48)--node[below]{$\m$}(\r,-.48);}
+\end{tikzpicture}
+\captionof{figure}{$(x_1,x_2)=(0.3,0.4)$ のとき切り口の重みは左から $0.3,0.3,0.4$。中央では両方の組がそれぞれ同じ側にある。}
+\end{panel}
+各隙間の長さ $\ell_S$ の和は一。単項式 $X^a$ のブロックが各切り口で持つ階数の幾何平均は、各組が全長 $x_i$ だけ切られるため
+\[\prod_S r_S^{\ell_S}=2^{\sum_i a_i x_i}.\]
+これを $N$ 乗の全ブロックについて足すと $P(2^x)^N$。$K$ コピーから目標が得られるとき、全ての単価で $M_t(B^{\otimes N})\le K M_t(A^{\otimes N})$。複素閉包でも供給の最小被覆の各次元は極限前の全ての像に使える。前節より
+\[Q(2^x)^N\le K P(2^x)^N.\]
+$2^x$ は $[1,2]^d$ を動く。従って $K\ge R^N$。
+\section{右微分が数える語}\label{derivative}
+ある $N$ で $K=1$ とする。今度は切り口を
+\[S_0=\{1^+,1^-\},\qquad S_i=\{i^+\}\quad(1\le i\le d)\]
+とする。$1<u<2^{1/d}$ を取り、$\alpha_i=\log_2 u$（$i\ge1$）、$\alpha_0=1-d\log_2u$ とする。指数 $a$ の語の階数は $(1,2^{a_1},\ldots,2^{a_d})$。幾何平均を足した値は $P(u,\ldots,u)^N$ で、特異値の一致から $Q$ 側と等しい。従って全ての単価で被覆費用は一致する。
+各整数 $k_i$ に対し $t_i=(3/2)2^{-k_i}$ と置く。一語の寄与は
+\[\min(t_0,t_12^{a_1},\ldots,t_d2^{a_d}).\]
+$t_0=1$ における右微分が一となるのは、全ての $a_i\ge k_i$ のときである。他項が全て $3/2$ 以上か、一つでも $3/4$ 以下かの二択だからである。よって全ての閾値について上側の語数 $D_P(k)=\sum_{a:\ \forall i,\ a_i\ge k_i}[X^a]P^N$ が重複込みで $Q$ 側と等しい。
+\begin{example}
+二変数なら $X^sY^t$ の係数は
+\[D_P(s,t)-D_P(s+1,t)-D_P(s,t+1)+D_P(s+1,t+1).\]
+序章の $P$ を一乗で取ると $D_P(2,1)=3,\ D_P(3,1)=1,\ D_P(2,2)=D_P(3,2)=0$ で、係数は二と復元できる。
+\end{example}
+一般にも各座標で差を取ると $P^N=Q^N$。正の座標で両辺の正の $N$ 乗根を取れば、開集合で一致する多項式だから $P=Q$。逆に同じ多項式ならブロック順と座標をそろえればよい。
+\exercises
+\begin{exercise}
+$r_0=3,\ r_1=2,\ \alpha_0=\alpha_1=1/2$ の積分値は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\sqrt6$。
+\end{proof}
+\begin{exercise}
+第一組と第二組を違う向きに置いた理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+$x_i$ が全て小さくても両端の零と一に脚があり、隙間の総和を一にできる。
+\end{proof}
+\begin{exercise}
+$u=2^{1/d}$ を避けるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+$\alpha_0=0$ になり正の積分密度による等号の議論を使えない。
+\end{proof}
+\begin{exercise}
+$3/2$ をどの範囲で動かせるか。
+\end{exercise}
+\begin{proof}[解答]
+一より大きく二より小さい任意の数で、閾値以上と未満を一の両側に分けられる。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{整数の検査で二つの誤差を許す}\label{c4}
+\Cl{原典 p.5、pp.8–9 の補題6と定理7。比較の定義は \atgref{算術テンソル幾何の基礎稿} p.12 の定義5.1に対応する。}
+\section{順序を付けて精度を選ぶ}\label{modular}
+有理数での近似にも目を向ける。整数の $A,B$ に対して $B\preM A$ は、全ての $\eps>0$ と正整数 $c$ に対し、十分大きな全ての $N$ について
+\[B^{\otimes N}=Z_N+G_N+L_N,\qquad (G_N)_i\in2^{cN}\Z,\quad\abs{(L_N)_i}\le2^{-cN}\]
+とできることをいう。$Z_N$ は $A^{\otimes N}$ の $K\le2^{\eps N}$ 個の直和からの局所写像による像とする。写像の各成分は分母が二の冪の有理数で、絶対値と分母は $2^{b_0N}$ 以下。$b_0$ は $c,\eps$ と入力に依存してよい。コピー数の上限を $2^{(\rho+\eps)N}$ に替えたとき許される $\rho\ge0$ の下限を $\rho_{\rm mod}$ と書く。
+第3章の直線の切り口を使い、個数を $h\le2d-1$ とする。目標の局所次元の積の上限を一乗で $D\ge2$ として、最初に
+\[c>2+(2d-1)\log_2D\]
+を選ぶ。各脚について全ての写像の分母を共通の二の冪で払う。脚ごとに掛けた指数の合計は $0\le B_N\le bN$ であり、$b$ は全脚での上限を合わせた定数である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$D,d$ から $c$};\node[alt,text width=31mm](b)at(4.6,0){比較の仮定から\\$b$ と写像};\node[blk,text width=31mm](c)at(9.2,0){検査の法\\$2^{B_N+cN}$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$c$ は後で得られる分母の上限に合わせて選ぶことができない。}
+\end{panel}
+供給の各ブロックを一番安い切り口で分ける。交差添字を固定すれば残りの成分は左右に分離して整数の積になる。分母を払った写像を作用させて
+\[2^{B_N}Z_N=\sum_{S}\sum_{j=1}^{b_S} u_{Sj}\otimes v_{Sj},\qquad \sum_S t_Sb_S=K M_t(A^{\otimes N})\]
+とできる。両因子は整数である。
+\section{値そのものをそろえず剰余をそろえる}\label{grid}
+第2章の木を有理数体で使う。$N\ge h$ とし $M=2^{\floor{N/h}}$ とする。子の整数基底と残る脚の座標の双対基底を掛けて、$F_S$ の整数成分の基底を用意する。$s=\dim F_S$ として、各係数を $0,\ldots,M-1$ のいずれかに取る。得られる $M^s$ 本を、$u_{Sj}$ への値の組を $2^{B_N+cN}$ を法として分類する。
+\begin{lemma}
+最大の類の一点から他の点への差の張る空間を $U_S$ とすれば
+\[\dim F_S-\dim U_S\le\frac{(B_N+cN)b_S}{\floor{N/h}}\le 2h(b+c)b_S.\]
+\end{lemma}
+\begin{proof}
+類の個数は高々 $2^{(B_N+cN)b_S}$。最大の類は次元 $\dim U_S$ のアフィン空間に含まれ、独立な座標への射影で高々 $M^{\dim U_S}$ 点を含む。従って $M^{s-\dim U_S}\le2^{(B_N+cN)b_S}$。最後は $\floor{N/h}\ge N/(2h)$ による。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,1,2,3}{\foreach \j in {0,1,2,3}{
+\pgfmathtruncatemacro{\r}{mod(\i+\j,2)}
+\ifnum\r=0\fill[tealbook](\i,\j)circle(.087);\else\draw[coral](\i,\j)circle(.087);\fi}}
+\draw[go](0,0)--(2,0);\draw[go](0,0)--(1,1);
+\node[blk]at(7,2.32){$x+y\equiv 0\pmod 2$};
+\node[alt]at(7,.74){$x+y\equiv 1\pmod 2$};
+\end{tikzpicture}
+\captionof{figure}{二変数の小さな例。青緑の点の差 $(2,0),(1,1)$ は法二で条件を満たすが、有理数体上の張る空間は全体である。}
+\end{panel}
+差から一次独立なものを選び、それを次の段階の基底にする。合同条件を次へ伝える間はこの整数基底そのものを使う。有理数体上の張る空間に移ると、分母で割る操作が混じり得るからである。
+\section{根で初めて有理数体の議論に戻る}\label{low}
+根の積基底の一本を $\varphi$ とする。各節点で作った差に戻しても整数係数の和なので、各 $u_{Sj}$ との対は指定の法で零となり、$v_{Sj}$ も整数である。従って $\varphi(Z_N)\in2^{cN}\Z$。
+一段で掛かる係数の絶対値和は高々 $MD^N$。積基底の絶対値和は積になるので、節点を全て数えて
+\[\norm\varphi_1\le(MD^N)^h\le2^{(1+h\log_2 D)N}.\]
+$B^{\otimes N}$ は零一配列だから、値は絶対値が $2^{cN}$ 未満の整数。$L_N$ への値は絶対値一未満で、他の三項が整数なので零。残った値も $2^{cN}$ の倍数より零である。ここで初めて根の有理線形結合も目標を消すといえる。
+第2章の重みの証明で余次元を $2h(b+c)b_S$ に替え、目標側の分布 $p_S\le t_S/M_t(B^{\otimes N})$ を使う。結局
+\[M_t(B^{\otimes N})\le 2(2d-1)(b+c)K M_t(A^{\otimes N}).\]
+第3章の積分を行ってから $N$ 乗根を取れば、$K$ の前の定数は一に近づく。この下界より $\rho_{\rm mod}\ge\log_2 R$。逆向きは第6章の整数座標写像で両方の誤差を零とすればよい。
+\exercises
+\begin{exercise}
+$N=10,\ h=3$ のとき $M$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$2^{\floor{10/3}}=8$。
+\end{proof}
+\begin{exercise}
+同じ剰余の差で作った基底を任意の有理基底で置き換えられるか。
+\end{exercise}
+\begin{proof}[解答]
+合同条件には使えない。偶数二を二で割れば奇数一になってしまう。
+\end{proof}
+\begin{exercise}
+$b$ を大きくしても $\varphi$ の絶対値和の上界に影響しないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+基底の係数の大きさは格子の幅 $M$ で決まる。$b$ は失う次元の上限に現れる。
+\end{proof}
+\begin{exercise}
+$K$ に掛かる定数を $N$ 乗根で消せるために何を固定するか。
+\end{exercise}
+\begin{proof}[解答]
+入力、誤差率、必要な精度を固定し、分母の増大率が $N$ に依存しないことを使う。
+\end{proof}
+
+\chapter{同じ指数を持つ語をまとめて数える}\label{c5}
+\Cl{原典 pp.11–12、補題10。定理9の上界に必要な二つの評価を示す。指数の値と出現回数の組を区別する。}
+\section{確率を付け直して係数を読む}\label{counting}
+第1章の $U$ に戻り、$m$ 個の文字を確率 $\pi_j=\pi_{U,j}(x)$ で独立に $N$ 回選ぶ。指数の和が $a$ になる確率は、その和を持つ各語の確率が同じなので
+\[\nu_{U,x,N}(a)=([X^a]U^N)\,2^{x\cdot a-N f_U(x)}.\]
+指数集合のアフィン包を $A_0$、方向空間を $L=A_0-A_0$、その次元を $r$ と書く。$p=p_U(x)$ は一回の平均。$x$ は立方体 $[0,1]^d$ を動く。以下の正定数は $U$ に依存し、行ごとに取り直してよい。
+\begin{example}
+$U=1+X+X^2$ とし、第二変数は使わない。$x=0$ で $N=4$ のとき一回の指数の平均は一。和が四となる三組の出現回数は次の通りである。
+\begin{center}\small\begin{tabular}{rrrr}\toprule 零の回数&一の回数&二の回数&語数\\\midrule 0&4&0&1\\1&2&1&12\\2&0&2&6\\\bottomrule\end{tabular}\end{center}
+従って $\nu(4)=19/81$。三文字の回数を一組に固定するよりも、同じ和に寄与する全ての組を数えると大きくなる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=.96cm,y=.16cm]
+\draw[ax](-.6,0)--(9,0)node[right]{$a$};
+\foreach \x/\n in {0/1,1/4,2/10,3/16,4/19,5/16,6/10,7/4,8/1}{
+\fill[tealbook](\x-.32,0)rectangle(\x+.32,\n);
+\node[below]at(\x,0){$\x$};\node[above]at(\x,\n){$\n$};}
+\fill[coral](3.68,0)rectangle(4.32,19);
+\end{tikzpicture}
+\captionof{figure}{$(1+X+X^2)^4$ の係数を並べた。橙は表の三つを足した値。ここでは文字数三に対してアフィン次元は一。}
+\end{panel}
+\section{平均から離れた一点の上界}\label{upper}
+\begin{lemma}
+一様に次が成立する。
+\[\nu_{U,x,N}(a)\le C N^{-r/2}\exp(-cN\norm{a/N-p}^2).\]
+また、ある $\eta>0$ があって $z\in A_0,\ \norm{z-p}\le\eta$ に対し少なくとも一つの $a$ が
+\[\norm{a-Nz}\le C,\qquad \nu_{U,x,N}(a)\ge c N^{-r/2}\exp(-CN\norm{z-p}^2)\]
+を満たす。ノルムはユークリッドノルムとする。
+\end{lemma}
+$r=0$ なら全ての和が同じなので明らか。以下 $r>0$ とする。まず立方体を少し広げた固定コンパクト集合で、どの文字の確率にも正の下限がある。アフィン独立な $r+1$ 文字を選び、その外に出た位置と文字を先に確定する。残る抽出回数 $l$ は、指数的に小さい確率の例外を除き $cN$ 以上。これは選んだ文字群に入る回数が二項分布であることによる。
+残る回数の総和と指数の和を指定すると、アフィン独立性から各文字の個数が決まる。条件付きの多項分布の一点の確率は $O(l^{-r/2})$。実際、各個数が平均の半分以上ならスターリングの評価で、出現比率 $\sigma$ と条件付き確率 $\pi'$ に対して
+\[\frac{l!}{\prod_j(l\sigma_j)!}\prod_j(\pi'_j)^{l\sigma_j}\le C l^{-r/2}\exp(-l D(\sigma\Vert\pi')).\]
+相対エントロピー $D(s\Vert t)=\sum_{s_j>0}s_j\ln(s_j/t_j)$ は非負。どれかが半分未満ならその一文字の二項分布の裾だけで指数的に小さい。よって全ての点で $CN^{-r/2}$ を得る。
+さらに到達可能な $a$ について $h=a/N-p,\ x'=x+\eps h$ とする。$h$ は有界で、小さい固定 $\eps$ なら $x'$ は先のコンパクト集合に入る。確率の比の底二対数は
+\[\log_2\frac{\nu_{U,x,N}(a)}{\nu_{U,x',N}(a)}=N(f_U(x')-f_U(x)-\eps h\cdot(a/N))\le N(-\eps+C\eps^2)\norm h^2.\]
+勾配が $p$、ヘッセ行列が有界であることを使った。$\eps$ を十分小さく取って第一の評価が従う。
+\section{近い指数の一つで下界を作る}\label{lower}
+$\sum_jw_j=0$ の下で $w\mapsto\sum_j w_j a(j)$ は $L$ への全射だから線形な右逆を持つ。これで $z-p$ を持ち上げて $\pi$ に足すと、平均が $z$ である確率 $\pi'$ を作れる。$\eta$ を小さく取れば全成分に一様な正の下限を残せる。$N\pi'$ をまず切り捨て、不足分だけ小数部分の大きい順に一ずつ足して、各成分で誤差一以内、総数 $N$ の個数を得る。対応する和を $a$ とすれば $\norm{a-Nz}=O(1)$。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){平均を $z$ に移す};\node[alt,text width=31mm](b)at(4.6,0){整数の個数に\\丸める};\node[blk,text width=31mm](c)at(9.2,0){和 $a$ が同じ\\別の個数も足す};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$Nz$ 自身が実現できるとは限らない。丸めた後の $a$ の位置は有界な誤差までで足りる。}
+\end{panel}
+列を $(1,a(j))$ とする行列の核は次元 $m-1-r$ で、整数ベクトルの実基底を取れる。その各係数を $0$ から $\floor{\sqrt N}$ までの整数で動かし、先の個数に加える。総数も指数和も変わらず、大きな $N$ ならどの個数も正である。
+得られる各出現比率 $\sigma$ について、$\ln u\le u-1$ から
+\[D(\sigma\Vert\pi)\le\sum_j\frac{(\sigma_j-\pi_j)^2}{\pi_j}\le C(\norm{z-p}^2+1/N).\]
+一組の個数が出る確率はスターリングの下界から $cN^{-(m-1)/2}\exp(-ND(\sigma\Vert\pi))$ 以上。組の数が $N^{(m-1-r)/2}$ 以上あるから積の冪は $N^{-r/2}$。有限個の小さい $N$ は丸めた一組と確率の一様な下限だけで定数を調整できる。これで第二の評価も示した。
+\exercises
+\begin{exercise}
+例の三文字の個数を和を変えずに動かす方向を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(1,-2,1)$。個数の和も指数の和も変わらない。
+\end{proof}
+\begin{exercise}
+例で指数の和が三になる語数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$(1,3,0)$ の四通りと $(2,1,1)$ の十二通りで十六。
+\end{proof}
+\begin{exercise}
+偶数指数しかないときでも下界は使えるか。
+\end{exercise}
+\begin{proof}[解答]
+使える。指定した実数点そのものではなく近い到達可能な指数を一つ選んでいる。
+\end{proof}
+\begin{exercise}
+$m=6,\ r=2$ のとき丸めた組を何方向に動かせるか。
+\end{exercise}
+\begin{proof}[解答]
+核の次元は $6-1-2=3$。約 $N^{3/2}$ 組を足して確率の冪を $N^{-1}$ にする。
+\end{proof}
+
+\chapter{同じ供給に割当が集中しないために}\label{c6}
+\Cl{原典 pp.11–12、定理9と式(17)。最後の座標写像は p.10 の整数構成も参照する。}
+\section{指数が足りない座標を補う}\label{demand}
+$p_N(a)=[X^a]P^N,\ q_N(b)=[X^b]Q^N$ とする。ここで小文字の $p_N,q_N$ は語の個数であり、$p_P(x),p_Q(x)$ は一回の平均である。
+指数 $a$ の供給から $b$ の目標を一つ作る。各 $i$ で $a_i>b_i$ なら大きな単位行列を切り詰める。不足分については同じ $a$ の異なる語を集める。必要な語数は
+\[2^{\slack(b-a)},\qquad \slack(w)=\sum_i\max(w_i,0)=\max_{x'\in[0,1]^d}x'\cdot w .\]
+この個数の直和に共通な番号を、不足座標のそれぞれに必要な二進桁に分ける。第 $i$ 組は自分の分だけを残し、他の桁を読み捨てる。どの出力の組にも入力の組がちょうど一つ残るので、整数係数一の座標写像が得られる。
+\begin{example}
+$a=(2,1),\ b=(1,3)$ なら供給は $(4,2)$、目標は $(2,8)$ という次元の組。第一組を二まで切り詰め、第二組の二を八にするため四語を束ねる。第一組が四語の区別を忘れても第二組は区別している。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.73cm]
+\foreach \i in {0,...,3}{
+\draw[slate!70](0,1.32*\i)rectangle(3,1.32*\i+1);
+\filldraw[tealbook,fill=mist](0,1.32*\i)rectangle(1.5,1.32*\i+1);
+\draw[coral,->,thick](3.22,1.32*\i+.5)--(6,1.32*\i+.5);
+\filldraw[tealbook,fill=mist](6.3,1.23*\i)rectangle(7.8,1.23*\i+1.23);
+\node[right]at(7.85,1.23*\i+.615){$\i$};}
+\node[below]at(1.5,-.15){四語を切り詰める};\node[below]at(7.05,-.15){第二組を連結};
+\end{tikzpicture}
+\captionof{figure}{横幅を第一組、縦幅を第二組の次元で表した模式図。右の番号は第二組に付け加える二ビット。}
+\end{panel}
+\clearpage
+\section{どの供給指数を選ぶか}\label{cone}
+第1章の共通アフィン包を $A_0$、その方向を $L$ とする。$q_N(b)>0$ を固定し $y=b/N$。立方体 $B_0=[0,1]^d$ で $f_P(x)-x\cdot y$ を最小にする $x$ を選ぶ。
+\[p=p_P(x),\quad q=p_Q(x),\quad K=L\cap\{w:w\cdot(x'-x)\le0\ \text{全ての }x'\in B_0\}.\]
+一次の最適性条件より $v=y-p\in K$。$q-p$ の閉凸錐 $K$ への直交射影を $\delta$ とする。$0<\tau<1$ を小さく取り、
+\[z=p+\tau(v-\delta).\]
+射影は距離を広げず $v$ を固定するから $\norm{z-p}\le\tau\norm{y-q}$。さらに $y-z=(1-\tau)v+\tau\delta\in K$。従って $\slack(y-z)=x\cdot(y-z)$ である。この二条件を同時に得るのが $\delta$ を引く目的である。
+\begin{example}
+一次元の計算で $x=1,\ K=[0,\infty),\ p=1,\ q=y=3/2$ とする。$v=\delta=1/2$ なので $z=p$。単に $p+\tau(y-p)$ とすると、右辺 $\tau\abs{y-q}$ が零であるのに左辺 $\abs{z-p}$ は正となる。
+\end{example}
+$\tau$ を一様に小さくできるのは $y,q$ が有界だからである。第5章の下界を $P,z$ に用い、$\norm{a-Nz}\le C$ の供給指数 $a$ を一つ選ぶ。立方体の各座標の幅は一だから
+\[0\le\slack(b-a)-x\cdot(b-a)\le\norm{a-Nz}_1\le C'.\]
+第5章の上界を $Q,y$ に使い、係数の式に戻せば
+\[\begin{aligned}\frac{2^{\slack(b-a)}q_N(b)}{p_N(a)}&=2^{\slack(b-a)-x\cdot(b-a)}\left(\frac{Q(2^x)}{P(2^x)}\right)^N\frac{\nu_{Q,x,N}(b)}{\nu_{P,x,N}(a)}\\&\le C_1 R^N\exp\bigl((C_2\tau^2-c_1)N\norm{y-q}^2\bigr).\end{aligned}\]
+両者の $N^{-r/2}$ が消える。$C_2\tau^2<c_1$ とすれば、これで各 $b$ が使う割合は制御できる。
+\section{同じ供給を何度使うか}\label{bounded}
+まだ異なる $b$ が同じ $a$ に集中し得る。選んだ $x$ が立方体のどの面の相対内部にあるかで分ける。全体も面に含める。固定した面では $K$ は一定で、同じ面の二点の差は $K$ に直交する。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$b/N=y$};\node[alt,text width=31mm](b)at(4.6,0){面ごとに\\$y$ と $z$ を比較};\node[blk,text width=31mm](c)at(9.2,0){$Nz$ が $a$ の近くなら\\$b$ も一定範囲};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{面の数は高々 $3^d$。入力が固定なら $N$ とともに増えない。}
+\end{panel}
+同じ面にある二つの選択をプライムで区別する。$z-p,z'-p'$ は $K$ の元の差の定数倍である。第1章の共分散は $L$ 上で正定値、立方体はコンパクトなので、線分に沿ってヘッセ行列を積分すると
+\[(x-x')\cdot(z-z')=(x-x')\cdot(p-p')\ge c\norm{\ProjL(x-x')}^2.\]
+$z-z'\in L$ なので左辺を内積の不等式で抑えて $\norm{\ProjL(x-x')}\le C\norm{z-z'}$。$r=0$ なら両辺は零でよい。二つの平均は $x$ の $L$ 成分だけに依存する。直交成分を足すと全ての文字の重みの分子に同じ係数が掛かるからである。平均の微分は有界で、同じ錐への射影も距離を増やさない。従って
+\[y=z/\tau+(1-1/\tau)p+\delta\quad\Longrightarrow\quad\norm{y-y'}\le C_\tau\norm{z-z'}.\]
+同じ $a$ に割り当てた場合 $N\norm{z-z'}\le2C$ だから $\norm{b-b'}$ は一定以下。固定次元の整数点の数はこの半径だけで抑えられる。面ごとに足しても定数個である。
+各 $a$ で必要な語数を合計し、$K_N=\ceil{C_3R^N}$ 個の直和から重複しないように予約すれば足りる。異なる語は全ての脚で別ブロックだから、予約ごとに第1節の操作を行える。$R\ge1$ なので端数を定数に吸収して $\coordc\le(C_3+1)R^N$。これで第1章の定理が証明された。座標写像は高さ零なので第4章の指数も $\log_2 R$ である。
+\exercises
+\begin{exercise}
+$a=(1,3,2),\ b=(2,2,4)$ のとき一語に何語必要か。
+\end{exercise}
+\begin{proof}[解答]
+不足は $(1,0,2)$ で合計三ビット。八語を使う。
+\end{proof}
+\begin{exercise}
+$x$ が立方体の内部なら $K$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+全ての方向に少しずつ動けるので零だけ。従って $y=p$。
+\end{proof}
+\begin{exercise}
+丸めの損が一定倍になるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+指数での損が $\norm{a-Nz}_1=O(1)$ に抑えられ、二のその冪は定数である。
+\end{proof}
+\begin{exercise}
+$R=1$ で $P\ne Q$ なら全ての冪について何が言えるか。
+\end{exercise}
+\begin{proof}[解答]
+必要な個数は二以上で、入力に依存するある定数以下。その間で一定の値になるとはまだいえない。
+\end{proof}
+
+\chapter{十四個のブロックに戻る}\label{c7}
+\Cl{原典 p.14 の平方根の例と pp.15–16 の命題15。二つの割当表は本巻の構成で、特に二乗の場合を補った。}
+\section{一乗の二十と二十八}\label{first}
+序章の $P,Q$ に戻る。二つの切り口 $\{1^+\},\{2^+\}$ に単価一を付ける。$X^iY^j$ の費用は $2^{\min(i,j)}$。第2章の公式で
+\[M(P)=8\cdot1+6\cdot2=20,\qquad M(Q)=4\cdot1+8\cdot2+2\cdot4=28.\]
+ここでは $M(P)$ を $\Tpol(P)$ の費用の略記とした。$20<28$ だから一つでは足りない。二つで足りることを次のように確認する。
+\begin{center}\small\begin{tabular}{ccrrr}\toprule 供給指数&目標指数&一組に使う語数&作る個数&供給の消費\\\midrule $(3,1)$&$(3,0)$&1&2&2\\$(2,0)$&$(2,2)$&4&1&4\\$(2,1)$&$(1,1)$&1&4&4\\\bottomrule\end{tabular}\end{center}
+全ての行について両座標を同時に交換した行も使う。例えば中央行では $(4,1)$ という次元のブロックを四個まとめ、第二組で番号を読み $(4,4)$ を一個作る。交換した行からもう一個できる。表は合計二十語を使い、二直和分の二十八語から余る八語は捨てる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){供給二個\\二十八語};\node[alt,text width=31mm](b)at(4.6,0){二十語を使う\\八語は捨てる};\node[blk,text width=31mm](c)at(9.2,0){目標一個\\十四語};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{語数が減っても一語の中の次元は変わる。右端の非零成分数は九十六である。}
+\end{panel}
+\section{二乗なら四つ必要か}\label{second}
+一乗の変換を掛けるだけなら四コピーだが、二乗の語を直接数え直す。係数を畳み込むと、同じ二切り口の費用は
+\[M(P^2)=744,\qquad M(Q^2)=840.\]
+従って二つ以上必要である。次の表は供給 $2P^2$ からの構成である。全て指数で書く。「交換」は両座標を同時に入れ替えた行も使うという意味である。
+\begin{center}\small\begin{tabular}{ccrrrl}\toprule 供給&目標&一組の語数&作る個数&使える語数&交換\\\midrule $(6,2)$&$(6,0)$&1&2&2&有\\$(5,1)$&$(6,0)$&2&2&16&有\\$(5,2)$&$(5,2)$&1&8&8&有\\$(4,4)$&$(4,4)$&1&4&4&無\\$(4,1)$&$(4,1)$&1&32&32&有\\$(3,3)$&$(3,3)$&1&40&48&無\\$(2,2)$&$(2,2)$&1&64&64&無\\\bottomrule\end{tabular}\end{center}
+第二行では第二組を一次元に落とし、第一組の $32$ を二語使って $64$ とする。第一行で得る二語と合わせて目標の $(6,0)$ 四語になる。
+\[Q=2X^3+2Y^3+8XY+2X^2Y^2.\]
+この式を二乗すると、例えば $(3,3)$ は両端の立方の積から八、$XY$ と $X^2Y^2$ の積から三十二で合計四十。表の全出力は $196$ 語であり、供給は $392$ 語中 $200$ 語を使う。したがって
+\[c_1=c_2=2\]
+はどの体でも、複素閉包でも、座標写像だけでも成立する。全ての $N$ で二つで足りるという結論まではこの表から出ない。
+\section{どの仮定が効いているか}\label{contrast}
+\begin{example}
+$P_0=X^2+Y^2,\ Q_0=2XY$ では $P_0-Q_0=(X-Y)^2$ より $R=1$。しかし指数のアフィン包は線と点で異なり、特異値も一致しない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1.55cm,y=1.05cm]
+\draw[ax](-.25,0)--(2.7,0)node[below]{$i$};
+\draw[ax](0,-.3)--(0,2.7)node[left]{$j$};
+\draw[tealbook,thick](0,2)--(2,0);
+\fill[tealbook](0,2)circle(2.1pt)node[left]{$(0,2)$};
+\fill[tealbook](2,0)circle(2.1pt)node[below]{$(2,0)$};
+\fill[coral](1,1)circle(2.5pt)node[right=2mm]{$(1,1)$};
+\node[blk]at(4.8,2.1){$P_0$ の二点};
+\node[alt]at(4.8,.5){$Q_0$ の一点};
+\end{tikzpicture}
+\captionof{figure}{青緑の二点を結ぶ直線上に橙がある。二つの分布の平均が一致しても分散は一致しない。}
+\end{panel}
+$P_0^N$ では指数 $(2k,2N-2k)$ の語が $\binom Nk$ 個。目標では $(N,N)$ が $2^N$ 個。先の二切り口から
+\[c_N\ge\frac{2^N}{W_N},\qquad W_N=\sum_{k=0}^N\binom Nk2^{-\abs{2k-N}}.\]
+最大の二項係数は $O(2^N/\sqrt N)$ で、重みの和は三以下。従って $c_N$ は少なくとも定数倍の $\sqrt N$ だけ増える。逆に $k=\floor{N/2}$ の語だけ使っても、それぞれ不足は高々一ビット、中央の個数は $\gg2^N/\sqrt N$。二語ずつ束ねればよいので上界も $O(\sqrt N)$ である。
+\notice{入力を替えたとき}{原典の命題15は $P-Q$ の $X,Y,2$ をそれぞれ $X^h,Y^h,2^h$ に替えた族に対し、下界 $\min(\sqrt N,2^{h/4})/100$ を示す。特異値が全て一致しても、入力を通じて一律の定数は取れない。この族での下界は原典からの引用である。}
+\exercises
+\begin{exercise}
+一乗の表で捨てる八語の指数を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+$(2,0)$ と $(0,2)$ が各四語余る。残りの供給は使い切る。
+\end{proof}
+\begin{exercise}
+二乗の表で $(5,1)$ は供給一個の中に何語あるか。
+\end{exercise}
+\begin{proof}[解答]
+$(3,1)$ と $(2,0)$ の積を二順序で作るので $2\cdot1\cdot4=8$ 語。
+\end{proof}
+\begin{exercise}
+二乗の目標の非零成分はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$Q(2,2)^2=96^2=9216$ 個。
+\end{proof}
+\begin{exercise}
+最後の例で指数が零でも個数が有界でないことと、第1章の定理は両立するか。
+\end{exercise}
+\begin{proof}[解答]
+両立する。例えば $P_0(2,T)=4+T^2,\ Q_0(2,T)=4T$ で特異値一致の仮定を満たさない。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{単位行列の積と特異値}
+\begin{indexsheet}
+\indexrow{block}{identity matrices}{単位行列}{1 概要}
+\indexrow{block}{disjoint pairs}{互いに素な対}{1 概要}
+\indexrow{block}{direct sum}{直和}{4 第2節}
+\indexrow{block}{Repeated exponents}{重複する指数}{4 式(1)の後}
+\indexrow{fourteen}{positive and negative coefficient parts}{係数の正負の部分}{15 第6.3節}
+\indexrow{copies}{coordinate map}{座標写像}{5 第2節}
+\indexrow{copies}{complex Euclidean closure}{複素空間での閉包}{5 第2節}
+\indexrow{copies}{submultiplicativity}{劣乗法性}{5 第2節}
+\indexrow{histogram}{singular values}{特異値}{13 第6節}
+\indexrow{histogram}{equal cut spectra}{全行列化の特異値一致}{13 第6節}
+\indexrow{seven}{histograms}{度数の記録}{13 補題11}
+\indexrow{affine}{gradient}{勾配}{13 定理12}
+\indexrow{affine}{covariance}{共分散}{13 定理12}
+\indexrow{affine}{affine span}{アフィン包}{13 定理12}
+\indexrow{affine}{one-copy rigidity}{一コピーの剛性}{13 定理12}
+\end{indexsheet}
+\clearpage
+\section*{被覆の費用と二つの誤差}
+\begin{indexsheet}
+\indexrow{cover}{laminar}{層状の}{5 第3節}
+\indexrow{cover}{cover}{被覆}{5 式(2)}
+\indexrow{weights}{probability distribution}{確率分布}{5 補題2}
+\indexrow{weights}{rooted inclusion tree}{包含関係の根付き木}{6 補題2}
+\indexrow{weights}{complex Grassmannians}{複素グラスマン多様体}{6 補題2}
+\indexrow{weights}{initial spaces}{先頭成分の空間}{6 補題2}
+\indexrow{exact}{crossing labels}{両側に現れる添字}{6 系3}
+\indexrow{exact}{global direct sum}{全脚での直和}{7 命題5}
+\indexrow{integrate}{weighted geometric means}{重み付き幾何平均}{8 第3節}
+\indexrow{line}{prefix cuts}{順序の先頭での切断}{9 第4節}
+\indexrow{derivative}{right derivative}{右微分}{14 定理12}
+\indexrow{derivative}{finite differences}{有限差分}{14 定理12}
+\indexrow{modular}{dyadic entries}{二進有理数の成分}{5 第2節}
+\indexrow{grid}{affine space}{アフィン空間}{8 補題6}
+\indexrow{low}{Integral tests}{整数係数の検査}{8 補題6}
+\end{indexsheet}
+\clearpage
+\section*{指数の分布と割当}
+\begin{indexsheet}
+\indexrow{counting}{sum of exponents}{指数の和}{11 第5節}
+\indexrow{upper}{multinomial atom}{多項分布の一点の確率}{11 補題10}
+\indexrow{upper}{relative entropy}{相対エントロピー}{11 補題10}
+\indexrow{upper}{binomial tail}{二項分布の裾}{11 補題10}
+\indexrow{lower}{linear right inverse}{線形な右逆写像}{11 補題10}
+\indexrow{lower}{rounded counts}{丸めた個数}{12 補題10}
+\indexrow{demand}{deficient pair}{次元が不足する対}{10 第4節}
+\indexrow{cone}{Euclidean projection}{直交射影}{12 定理9}
+\indexrow{cone}{convex}{凸な}{12 定理9}
+\indexrow{bounded}{relative interiors}{相対内部}{12 定理9}
+\indexrow{bounded}{Hessian}{ヘッセ行列}{12 定理9}
+\indexrow{bounded}{constant factor}{定数倍}{12 定理9}
+\indexrow{first}{minimum copy count}{最小コピー数}{16 第6.3節}
+\indexrow{second}{copy counts}{コピーの個数}{13 定理12}
+\indexrow{contrast}{binomial coefficient}{二項係数}{14 式(19)の証明}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Kevin Cui, \orig{\textit{Tensor restriction with identical flattening spectra}}（Hexagon 2612.11508v1）。
+
+\paragraph{下界と上界の出典}
+\orig{Cui の第1版} の定理12を読むには、定理7の下界と定理9の上界が必要である。第1章で定理12の仮定から、定理9が要求するアフィン包の一致を先に導いた。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&主な内容&本巻\\\midrule pp.4–5、15–16&入力、比較、十四ブロックの例&序章\\p.13&補題11、定理12の仮定&第1章\\pp.5–7&補題2、系3、命題5&第2章\\pp.7–9、13–14&積分と右微分&第3章\\pp.5、8–9&二誤差の比較と補題6&第4章\\pp.11–12&補題10の上下界&第5章\\pp.10–12&座標写像と定理9&第6章\\pp.14–16&式(19)と命題15&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{算術的な比較の位置}
+\atgref{基礎稿の定義5.1} を用いるのは第4章である。\bookref{42-グラフテンソルの二つの分割}{第42巻}では二つの切り口、\bookref{72-単位行列の階数と近似誤差}{第72巻}では単位行列の近似、\bookref{142-四脚テンソルの上側量子汎関数}{第142巻}では四脚のスペクトル点を扱った。本巻で一つのコピーから係数を復元する論証は、厳密な像またはその複素閉包での比較を使う。
+\paragraph{計算の確認}
+序章の二配列を非零成分から作り、全七通りで行列と転置の積の固有値を有理数で計算した。零行・零列を除いた計算では最後に元の形状から零の重複度を復元した。第7章では多項式の係数を畳み込み、割当ごとに目標ブロックの各添字が一度ずつ出ることを一乗の九十六成分、二乗の九千二百十六成分で確認した。
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月02日　v01}\par
+
+\end{document}
