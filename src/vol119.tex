@@ -1,0 +1,875 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第119巻　算術テンソル幾何と可換環上の漸化式の零点判定　v01},pdfsubject={ねじれを分離し、同じ添字で二度調べる},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第119巻\quad 算術テンソル幾何と可換環上の漸化式の零点判定}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.01979v4}{#1}}
+\newcommand{\vojref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.01979v4}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\dsref}[1]{\href{https://arxiv.org/pdf/2510.27603v3}{#1}}
+\newcommand{\goelref}[1]{\href{https://github.com/david44hello/paper_skolem-problem-commutative-rings/tree/dd0714c79825dbb0d5c82adf5a0666a7b067d067}{#1}}
+\newcommand{\rQ}{R_{\Q}}
+\newcommand{\bn}{\beta_n}
+\newcommand{\gam}{\gamma}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,119};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第119巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){可換環上の漸化式の零点判定};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){ねじれを分離し、同じ添字で二度調べる};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \n in {0,...,16}{
+\pgfmathsetmacro{\x}{6.8*\n-54.4}
+\node[white,font=\scriptsize]at(\x,25){$\n$};
+\foreach \y in {13,0,-16}{\draw[white!40!ink](\x,\y)circle(1.25);}}
+\foreach \n in {0,1,4,7,10,13,16}{\fill[sea]({6.8*\n-54.4},13)circle(1.45);}
+\foreach \n in {0,1,4,16}{\pgfmathsetmacro{\x}{6.8*\n-54.4}
+\draw[sun,thick](\x,10.5)--(\x,-13);
+\fill[white](\x,0)circle(1.45);
+\fill[sun](\x,-16)circle(1.7);}
+\node[white]at(0,-26){$\{0\}\ \cup\ \{4^j:j\ge0\}$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle R=\Z[t]/(2t),\qquad R\hookrightarrow\Q\times\F_2[t]$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $2t=0$ と決めた環で、$(1+t)^4-1-t^4$ は零だろうか。展開すれば $4t+6t^2+4t^3$ なので確かに零である。ところが四を六に変えると途中に奇数の係数が現れる。
+
+この環には整数がそのまま入る一方、二倍すると消える元もある。二つの性質を切り分けると別々の列が得られる。両方で同じ番号の項が零になるかを調べるのが本巻の課題である。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Dave Goel, \orig{\textit{The Skolem Problem Is Decidable in Every Finitely Generated Commutative Ring}}（Hexagon 2612.01979v4）。\sourcepageref{Hexagon 第4版}（2026年12月25日更新、全34ページ）p.6 定理2、特に(c)。\goelref{著者公開版 v5} と原稿は同一。p.33 謝辞によれば著者の監督のもとで主に AI が作成したプレプリントである。
+\section*{前提と範囲}
+\bookref{118-有理数列のSkolem問題}{第118巻}の漸化式の分解と \bookref{8-Vojta予想}{第8巻}の Vojta 不等式を用いる。正標数では \dsref{Dong と Shafrir の第3版} を別に用いる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{上段の緑は第6章の列を有理数に移したときの零、中央の白は標数二での零。縦線が通る位置だけを最下段に黄で示した。}
+\chapterfree{同じ添字を二つの側から調べる}\label{map}
+\noindent ねじれを分離したら、有理数に移した環で候補を作る。残る等差数列を正標数の側で検査する。逆に戻せる理由は第1章の単射にある。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　問い}\\標数零と\\ねじれなしの違い};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　分離}\\環を二つに写す\\消去と飽和};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　数体}\\最小和から\\高さの上界へ};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　標数零}\\特殊化と\\べき零元の保存};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　正標数}\\素数冪と\\正規集合};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　共通部分}\\等差数列に沿い\\部分列を取る};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　実例}\\二の冪を\\四の冪に絞る};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　一般化}\\多項式条件と\\行列の軌道};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 表紙の計算は序章、第1章、第4章、第6章で追える。第2、3章は標数零で使う比較の射程を、第5、7章は二つの枝を組み合わせる手順を扱う。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　標数零の環で二の冪だけが残る}\label{zero}
+\Cl{原典 p.6 定理2(a)–(c)、p.24 定理2(b)の証明。以下 $\N=\{0,1,\ldots\}$。環は可換で単位元を持ち、入力には関係式が含まれる。}
+\section{有限生成という条件}\label{ring}
+正整数 $r$ と $\gamma_0,\ldots,\gamma_{r-1},c_0,\ldots,c_{r-1}\in R$ を与えて
+\[\gamma_{n+r}=\sum_{i=0}^{r-1}c_i\gamma_{n+i}\quad(n\ge0)\]
+で列を決める。$R=\Z[x_1,\ldots,x_d]/I$ とし、$I$ の有限生成系で環を指定する。元は多項式で渡し、元が零かをイデアルへの所属で調べる。
+\begin{definition}[整数によるねじれ]
+正整数 $b$ に対し $bu=0$ となる $u\in R$ をねじれ元と呼ぶ。零以外にそのような元がなければ $\Z$ 上ねじれなしという。標数零は $b\cdot1_R\ne0$ がすべての正整数 $b$ で成り立つことである。
+\end{definition}
+\begin{example}[{$R=\Z[t]/(2t)$}]
+各元を一意に $c+t f(t)$ と書ける。$c\in\Z$、$f$ は係数を零か一に選んだ多項式である。関係式は定数項を変えず、正次数の係数だけを二で割った余りに変える。$1_R$ は整数倍しても消えないが $t$ は二倍で消える。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$7+4t+5t^2$\\元の表示};\node[alt,text width=31mm](b)at(4.6,0){$7+t^2$\\標準的な表示};\node[blk,text width=31mm](c)at(9.2,0){$2(7+t^2)=14$\\定数だけ残る};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{正次数の部分では二で割った余りだけが必要である。定数項には同じ操作をしない。}
+\end{panel}
+\section{原典の反例}\label{powers}
+まず $R'=\Z\times\F_p[t]$ として、原典が Derksen の例から作った列
+\[\gamma_n=\bigl(0,(1+t)^n-1-t^n\bigr)\]
+を考える。第二成分は三つの等比数列の和であり、底を $(1,1+t),(1,1),(1,t)$ と持ち上げれば環上で三次の漸化式を満たす。
+\begin{prop}[零点集合]
+この列の零点はちょうど $n=p^j$、$j\in\N$ である。
+\end{prop}
+\begin{proof}
+$n=0$ では第二成分が $-1$。$n>0$ を $p^j m,\ p\nmid m$ と書くと
+\[(1+t)^n=(1+t^{p^j})^m.\]
+$m=1$ なら両端の項を引くと零になる。$m>1$ なら $t^{p^j}$ は内側の項で、係数は $m\bmod p\ne0$。従って消えない。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.67cm,y=.85cm]
+\draw[ax](-.45,0)--(17.2,0)node[right]{$n$};
+\foreach \n in {0,...,16}{\draw[slate](\n,-.09)--(\n,.09);}
+\foreach \n in {1,2,4,8,16}{\fill[tealbook](\n,0)circle(2.5pt);\node[below]at(\n,-.15){$\n$};}
+\foreach \a/\b/\v in {1/2/1,2/4/2,4/8/4,8/16/8}{\draw[slate](\a,.6)--(\a,.88)--(\b,.88)--(\b,.6);\node[above]at({(\a+\b)/2},.88){$\v$};}
+\end{tikzpicture}
+\captionof{figure}{$p=2$ の場合。隣の零点までの差が限りなく増えるので、正の公差を持つ無限等差数列は含まれない。}
+\end{panel}
+\section{三つの主張の関係}\label{results}
+原典の定理2を零点集合 $Z(\gamma)=\{n:\gamma_n=0\}$ について整理する。
+\begin{itemize}
+\item (a) ねじれのない有限生成環では、有限個の一点集合と等差数列の和集合を計算できる。有限生成 $\Q$ 代数と有限生成の標数零の体も扱う。
+\item (b) 標数零だけを仮定すると、この表示は一般に成り立たない。
+\item (c) ねじれもべき零元も許す有限生成環で、零点が一つでもあるかを判定できる。集合の記述には素数ごとの $p$ 正規集合も認める。
+\end{itemize}
+第118巻で見た停止の仕組みは (a) に入る。(c) の結論には、これに加えて正標数での結果と、元の環へ戻すための単射が必要になる。
+\exercises
+\begin{exercise}
+$\Z[t]/(2t)$ で $2+2t$ は零か。
+\end{exercise}
+\begin{proof}[解答]
+定数項が二なので零ではない。$2t$ の部分だけが消える。
+\end{proof}
+\begin{exercise}
+$\F_2[t]$ で $(1+t)^6-1-t^6$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(1+t^2)^3=1+t^2+t^4+t^6$ より $t^2+t^4$。
+\end{proof}
+\begin{exercise}
+$\{p^j:j\ge0\}$ が有限集合と有限本の等差数列の和集合にならない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+集合は無限なので無限等差数列が少なくとも一本必要。その公差より隣の冪の差が常に大きくなるところで矛盾する。
+\end{proof}
+\chapter{情報を失わずに二つの環へ移す}\label{c1}
+\Cl{原典 p.24 定理2(c)の証明前半。零環なら全項が零なので、以下 $R\ne0$ とする。}
+\section{何が有理化で消えるか}\label{ideal}
+$\rQ=R\otimes_{\Z}\Q$ は零でない整数を可逆にする局所化である。従って
+\[T=\ker(R\to\rQ)=\{u\in R:\exists b\in\Z_{>0},\ bu=0\}.\]
+実際、分数 $u/1$ が零になる条件は、分母として許した何かを掛けると分子が零になることである。$T$ はイデアルであり、$R$ がネーター環なので有限生成である。
+生成元を $u_1,\ldots,u_l$ とし $b_i u_i=0$ を満たす正整数をそれぞれ選べば、その積は $T$ 全体を消す。従って
+\[e=\min\{b>0:bT=0\}\]
+が存在する。$T=0$ の場合は $e=1$ である。$T$ の生成元が分かれば、各整数を順に掛けて等式を確かめる探索は停止する。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$R$\\整数を可逆に};\node[alt,text width=31mm](b)at(4.6,0){$\rQ$\\ねじれは消える};\node[blk,text width=31mm](c)at(9.2,0){$T$ を求める\\最小の $e$ を決める};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中央だけでは零かどうかを判定できない。消えた元を別の写像で検出する。}
+\end{panel}
+\section{二つの核の共通部分}\label{inject}
+\begin{theorem}[基本の単射]
+自然な環準同型
+\[\iota:R\longrightarrow\rQ\times(R/eR),\qquad u\longmapsto(u/1,\ u\bmod eR)\]
+は単射である。
+\end{theorem}
+\begin{proof}
+核は $T\cap eR$。$u=es\in T$ とする。ある正整数 $b$ について $bes=0$ だから $s$ 自身もねじれ元である。$e$ はねじれ元をすべて消すので $es=0$ となる。
+\end{proof}
+特に $T$ は $R/eR$ に埋め込まれる。$e>1$ のとき、この商の標数は $e$ である。実際、$e$ は商全体を消し、もし小さい正整数が単位元を消せば商に入った $T$ も消して最小性に反する。
+\begin{example}[表紙の環]
+$T=(t),\ e=2$ だから $\rQ=\Q,\ R/2R=\F_2[t]$ である。$c+t f(t)$ は $(c,\bar c+t\bar f(t))$ に移る。後者の定数項と前者の偶奇は一致しなければならない。例えば $(0,1)$ は像に入らない。必要なのは単射だけである。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](r)at(0,0){$7+t^2$};
+\node[blk](q)at(4,1){$7\in\Q$};\node[blk](p)at(4,-1){$1+t^2\in\F_2[t]$};
+\node[alt](b)at(8.6,0){定数項が一致\\$7\equiv1\pmod2$};
+\draw[go](r)--(q);\draw[go](r)--(p);\draw[go](q)--(b);\draw[go](p)--(b);
+\end{tikzpicture}
+\captionof{figure}{積の両成分は自由には選べない。一方、両成分が分かれば元の定数項と正次数の係数はすべて決まる。}
+\end{panel}
+\section{有限表示からねじれを計算する}\label{saturation}
+$A=\Z[x_1,\ldots,x_d]$ とする。$I\Q[x_1,\ldots,x_d]$ のモニックなグレブナー基底を作り、各基底要素を $I$ の生成系で書いた式も求める。基底とその式に現れる分母をすべて払える整数を $b>0$ とする。先頭係数が一なので、割り算は $\Z[1/b]$ の中で実行できる。従って
+\[I\Q[x_1,\ldots,x_d]\cap A=I:b^\infty=(I,by-1)\cap A.\]
+中央は、ある $b^k$ を掛けると $I$ に入る元の集合である。最後は補助変数 $y$ に $1/b$ の役をさせて消去したもの。このイデアルを $I$ で割れば $T$ となる。
+\begin{example}[分母を拾う箇所]
+$I=(6t)$ の有理数上のモニックな基底は $t$ 一個で、そこには分母が見えない。だが $t=(1/6)(6t)$ に六が現れる。実際 $(6t):6^\infty=(t)$ であり $T=(\bar t)$、$e=6$。基底の係数だけを見るとこの六を落としてしまう。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}
+$R=\Z/12\Z$ で $T,e,\rQ$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$T=R,\ e=12,\ \rQ=0$。正標数の側だけを調べる。
+\end{proof}
+\begin{exercise}
+$\Z[t]/(2t)$ で $u=t$ の像は何か。
+\end{exercise}
+\begin{proof}[解答]
+$(0,t)$。有理化だけでは消えるが標数二の側で検出できる。
+\end{proof}
+\begin{exercise}
+同じ環で $R/3R$ を使うと何が壊れるか。
+\end{exercise}
+\begin{proof}[解答]
+$3t=t$ なので $t\in3R$。二つの成分ともに $t$ が零に移り、単射でなくなる。
+\end{proof}
+\begin{exercise}
+$R=\Z[t]/(6t)$ で $2\bar t$ を消す最小の正整数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$6\mid2b$ と同値なので三。環全体のねじれ指数は六である。
+\end{proof}
+\chapter{標数零の出発点となる高さの不等式}\label{c2}
+\Cl{原典 pp.19–22 第6節、補題6.1、命題6.2、定理6.3。ここは数体 $K$ 上で行う部分である。\bookref{118-有理数列のSkolem問題}{第118巻} 第3–6章と対応する。}
+\section{座標が足して零になる点}\label{hyper}
+$k$ 個の非零の数の和が零だとする。全項を同じ非零定数倍にしても関係は変わらない。そこで
+\[H_k^\circ=\{[X_1:\cdots:X_k]:\ \sum_i X_i=0,\ \prod_i X_i\ne0\}\subset\PP^{k-1}\]
+を考える。空でない真部分和がどれも消えない点を非退化と呼ぶ。例えば $[1:2:-3]$ は非退化、$[1:-1:2:-2]$ は退化している。
+\begin{lemma}[正次元の対称性を除く]
+$H_k^\circ$ の既約閉部分多様体 $W$ の連結安定化群が正次元なら $W(K)$ は非退化点を含まない。
+\end{lemma}
+\begin{proof}
+最後の座標を一にし、連結安定化群上で前の $k-1$ 座標を動かす指標を $\chi_i$、最後を $\chi_k=1$ とする。$q\in W(K)$ なら $\sum q_i\chi_i=0$ が恒等的に成立する。正次元なら指標は少なくとも二種類ある。異なる指標の一次独立性から同じ指標の項の和は零。これは真部分和である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$[1:-1:2:-2]$};\node[alt,text width=31mm](b)at(4.6,0){$[1:-1:2t:-2t]$\\$t\ne0$};\node[blk,text width=31mm](c)at(9.2,0){$1-1=0$\\$2t-2t=0$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二つの組を別々に動かしても和が消え続ける理由が右端に見える。}
+\end{panel}
+\section{各場所で一回の接触}\label{contact}
+$D_0$ を座標のいずれかが零となる境界とする。無限の場所を含む有限集合 $S$ の外で、局所的に座標を整かつ原始的にしてから還元する。
+\[N_S^{(1)}(D_0,q)=\frac1{[K:\Q]}\sum_{w\notin S,\ q\bmod w\in D_0}\log\#\kappa(w).\]
+$\kappa(w)$ は剰余体である。原典の命題6.2では $k\ge3$ として、非退化な $q\in W(K)$ について
+\[h(q)\le A_W N_{S_W}^{(1)}(D_0,q)+B_W\]
+となる $S_W,A_W,B_W$ を求める。$S_W$ を大きくすると数え上げは小さくなるので、除いた場所の重みの和の $A_W$ 倍だけ定数に足す。
+\paragraph{比較の中身}
+有限安定化群の場合、幾何学的に既約なら解消を取り、境界の被約逆像を $\Delta$ とする。対数標準束 $L=K_{\widetilde W}+\Delta$ の巨大性から、ある $m\ge1$ で例外の外において $h(q)\le m h_L(\tilde q)+C_0$。一方、\vojref{有効な切断型 Vojta 不等式} 定理Aを次数一、許容誤差 $1/(2m)$ で使うと
+\[h_L(\tilde q)\le N_S^{(1)}(D_0,q)+\frac{h(q)}{2m}+C.\]
+合わせて $h(q)\le 2mN_S^{(1)}+2m C+2C_0$ を得る。真の例外は次元を下げて帰納的に扱う。幾何学的に既約でない場合、$K$ 有理点は共役成分すべての共通部分に入るので、ここでも次元が下がる。
+\section{指数部分の比だけを取り出す}\label{ratio}
+$P_i\in K[X]$ と $\lambda_i\in K^\times$ に対し $P_i(n)\lambda_i^n$ の和が最小の消滅和で、各項が非零とする。座標 $X_i=P_i(n)\lambda_i^n$ で $q\in H_k^\circ$ を作る。底が単数でない場所と係数に分母がある場所を $S$ に入れれば、外側の接触は $P_i(n)$ が割れる場所に限られる。積公式と多項式の高さの評価から、それらの総寄与は $\log(n+2)$ の一次式で上から押さえられる。
+\[h\bigl((\lambda_i/\lambda_j)^n\bigr)\le h(q)+h(P_i(n))+h(P_j(n)).\]
+二項なら $q=[1:-1]$ で高さは零。こうして定理6.3の一変数版では計算可能な定数で
+\[n h(\lambda_i/\lambda_j)\le C'_1\log(n+2)+C'_2\]
+を得る。比が一の冪根でなければ高さは正なので、右辺を追い越す位置を計算できる。
+\begin{panel}
+\begin{tikzpicture}[x=.96cm,y=.78cm]
+\draw[ax](0,0)--(11,0)node[right]{$n$};\draw[ax](0,0)--(0,4.6);
+\draw[tealbook,thick](0,0)--(10,4)node[left,yshift=3mm]{$n\delta$};
+\draw[coral,thick,domain=0:10,samples=65]plot(\x,{ln(\x+2)+.7});
+\node[left]at(5,2.94){$\log(n+2)+0.7$};
+\draw[slate,dashed](7.33,0)--(7.33,2.932);
+\end{tikzpicture}
+\captionof{figure}{$\delta=0.4$ の例。右へ行くと一次式の方が大きくなる。実際の打ち切りには正の有理数で高さを下から評価する。}
+\end{panel}
+\exercises
+\begin{exercise}
+$[2:3:-5]$ を $\Q$ 上で $S=\{\infty\}$ として調べ、接触する素数を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+すでに原始的な表示で $2,3,5$ が該当する。
+\end{proof}
+\begin{exercise}
+上の例で $S$ に五を追加すると数え上げはいくら減るか。
+\end{exercise}
+\begin{proof}[解答]
+$\log5$ だけ減る。
+\end{proof}
+\begin{exercise}
+比が $-1$ なら一次の下界はなぜ得られないか。
+\end{exercise}
+\begin{proof}[解答]
+すべての冪が $\pm1$ で高さが零だからである。
+\end{proof}
+\begin{exercise}
+$P_1(n)\lambda_1^n+P_2(n)\lambda_2^n=0$ で両項が非零のとき指数の比を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(\lambda_1/\lambda_2)^n=-P_2(n)/P_1(n)$ と係数の比だけで書ける。
+\end{proof}
+\chapter{体での計算を環へ戻す}\label{c3}
+\Cl{原典 pp.22–23 補題7.1と定理2(a)の証明。超越元のある体と、べき零元のある環で別々に起こる問題を扱う。}
+\section{超越元に値を入れる}\label{specialize}
+有限生成の標数零の体 $F$ で漸化式を行列に直し、零根の影響を外す。分解体を有限拡大で作ると多項式と指数の積の和になる。一の冪根を比に持つ底は、適当な剰余類に分けてまとめる。$F'$ が有理関数体の次数 $D$ の拡大なら、位数 $l$ の原始根を含むとき $\varphi(l)\le D$。超越基底を加えても円分拡大の次数は変わらないからである。従って $l\le2D^2$ まで試せばよい。
+\begin{prop}[補題7.1の使い方]
+有限個の底、係数と必要な逆元を含む有限生成整域 $\mathcal A\subset F'$ を選ぶ。指定した非零元が零にならず、一の冪根でない指定した比が一の冪根にならない数体への準同型 $\sigma:\mathcal A\to K$ を求められる。
+\end{prop}
+\begin{proof}
+ネーター正規化により多項式環上で有限にし、加群生成元数を $D'$ とする。有理点の上の閉点の剰余体の次数は $D'$ 以下。比 $b$ ごとに $b^l=1,\ 1\le l\le2(D')^2$ の有限個の閉条件を避ける。有限支配射で有理点の上のファイバーの合併は稠密なので、これらを避ける点を列挙で見つけられる。
+\end{proof}
+\begin{example}[特殊化で増えた零]
+$\Q(t)$ で $u_n=t^n-2$ とする。$t=2$ と置くと $n=1$ で零だが、$u_1=t-2$ は元の体では零でない。元の零は特殊化後にも零である。この一方向で上界を得て、候補は元の体で検査し直す。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){元の零\\$u_n=0$};\node[alt,text width=31mm](b)at(4.6,0){特殊化した零\\$\sigma(u_n)=0$};\node[blk,text width=31mm](c)at(9.2,0){数体の上界\\$n\le N$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{逆方向の含意は使わない。特殊化後に係数多項式が零になる整数は別に検査する。}
+\end{panel}
+係数の零点集合を $J$ とすれば、調べるのは $\{0,\ldots,N\}\cup J$。空の和になった類はそのまま等差数列を記録する。これで体の場合が終わる。
+\clearpage
+\section{べき零元も座標に残す}\label{primary}
+有限生成 $\Q$ 代数を $\mathcal B=\Q[x_1,\ldots,x_d]/I$ とする。準素分解で $I=\bigcap Q_i$ と書けば
+\[\mathcal B\hookrightarrow\prod_i\Q[x_1,\ldots,x_d]/Q_i.\]
+ここで $Q_i$ を根基に変えると、べき零元を落とす恐れがある。各準素商 $B$ でネーター正規化 $A=\Q[t_1,\ldots,t_s]\subset B$ を取る。$B$ の零因子はべき零であり $A$ の非零元はべき零にならないから
+\[B\hookrightarrow B\otimes_A\Q(t_1,\ldots,t_s)\]
+は単射である。右辺は体上有限次元の代数。基底と積の表を使って状態ベクトルを体上の長いベクトルに直し、零かどうかはすべての座標が零かで検査する。
+\section{二重数で消えた情報を見る}\label{dual}
+$B=\Q[\epsilon]/(\epsilon^2)$ を取る。$1+\epsilon$ を掛ける写像は基底 $(1,\epsilon)$ で
+\[\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad (1+\epsilon)^n-1=n\epsilon.\]
+従って零点集合は $\{0\}$。一方 $\epsilon$ を零にした剰余体では全項が零になる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.8cm]
+\node[blk](r)at(0,0){$n\epsilon$};
+\node[blk](s)at(4,1.2){$(0,n)$};\node[alt](z)at(4,-1.2){$0$};
+\node[blk](one)at(8.8,1.2){零点は $\{0\}$};\node[alt](all)at(8.8,-1.2){零点は $\N$};
+\draw[go](r)--(s)node[midway,above,sloped,font=\small]{基底展開};
+\draw[go](r)--(z)node[midway,below,sloped,font=\small]{剰余体};
+\draw[go](s)--(one);\draw[go](z)--(all);
+\end{tikzpicture}
+\captionof{figure}{忘れてはいけないのは第二座標。べき零元は残したまま、作用だけを体上の行列に変える。}
+\end{panel}
+この例では $B$ にべき零元があっても整数によるねじれはない。逆に表紙の環は $\Q\times\F_2[t]$ に埋め込めるので非零のべき零元はないが、整数によるねじれはある。
+\clearpage
+\exercises
+\begin{exercise}
+$\Q(t)$ 全体に $t=2$ を代入する写像を定められるか。
+\end{exercise}
+\begin{proof}[解答]
+できない。$(t-2)^{-1}$ が定義できない。必要な元を含む部分環を使う。
+\end{proof}
+\begin{exercise}
+二重数環で $(a+b\epsilon)(c+d\epsilon)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$ac+(ad+bc)\epsilon$。
+\end{proof}
+\begin{exercise}
+$\epsilon^2=0$ と $2\epsilon=0$ は同じ条件か。
+\end{exercise}
+\begin{proof}[解答]
+違う。二重数環では $\epsilon^2=0$ だが $2\epsilon\ne0$。
+\end{proof}
+\begin{exercise}
+$\Q[x]/(x^2)$ を $\Q[x]/(x)$ で置き換えるとどんな式が零になるか。
+\end{exercise}
+\begin{proof}[解答]
+例えば $x$ の像が零になる。置換前は基底 $1,x$ の第二成分として残る。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{正標数での零点集合}\label{c4}
+\Cl{原典 pp.24–25 と \dsref{Dong と Shafrir} pp.2–4 定理1.1、命題1.2、1.3、定義2.3、p.12 証明。$p$ は素数とする。}
+\section{素数の冪を含む集合}\label{normal}
+$\Z$ の部分集合で、次の二種類の有限和集合で書けるものを $p$ 正規集合と呼ぶ。
+\begin{enumerate}
+\item $a\Z+b$。ここで $a\ge1,\ b\in\Z$。
+\item 正整数 $l$ と有理数 $c_0,\ldots,c_d$ を用いた
+\[\left\{c_0+\sum_{i=1}^{d}c_i p^{l k_i}: k_1,\ldots,k_d\in\N\right\}.\]
+値はすべて整数であるとする。$d=0$ なら一点集合となる。
+\end{enumerate}
+$\N$ の場合は、ある位置以後でこのような集合と一致し、それより手前は有限個の値を別に与えてよい。従って $\{2^j\}$ も $\{(4^j-1)/3\}$ も二に関する正規集合である。後者では $c_0=-1/3,\ c_1=1/3,\ l=2$。
+\begin{center}\small\begin{tabular}{rrrrrr}\toprule $j$&0&1&2&3&4\\\midrule $4^j$&1&4&16&64&256\\$(4^j-1)/3$&0&1&5&21&85\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$j$ を動かす};\node[alt,text width=31mm](b)at(4.6,0){$k=(4^j-1)/3$\\部分列の番号};\node[blk,text width=31mm](c)at(9.2,0){$1+3k=4^j$\\元の番号};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{分数係数があっても $4^j\equiv1\pmod3$ で整数になる。等差数列に沿った再添字付けで自然に現れる。}
+\end{panel}
+\section{素数と素数冪の間}\label{ppow}
+\begin{theorem}[正標数で使う入力]
+Dong と Shafrir の命題1.2によれば、有限生成可換単位環の標数が $p^a,\ a\ge1$ なら、線形漸化式の零点集合は有効に $p$ 正規集合として求められる。
+\end{theorem}
+指数 $a$ が一より大きいとき、序章のフロベニウスの式は一般には使えない。例えば $(\Z/4\Z)[t]$ では $(1+t)^2-1-t^2=2t\ne0$。同じ例で零点を全部計算してみよう。
+\begin{prop}[法四では一だけ残る]
+$(\Z/4\Z)[t]$ における $\beta_n=(1+t)^n-1-t^n$ の零点集合は $\{1\}$。
+\end{prop}
+\begin{proof}
+法二に落とすと $n=2^j$ に限られる。$j\ge1$ なら
+\[\binom{2^j}{2^{j-1}}=2\binom{2^j-1}{2^{j-1}-1}.\]
+右の二項係数は奇数。実際 $\F_2[t]$ で $(1+t)^{2^j-1}=(1+t^{2^j})/(1+t)=1+t+\cdots+t^{2^j-1}$。従って中央の係数が法四で二となって消えない。$n=1$ は直接代入できる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.68cm]
+\foreach \x/\v in {0/1,1/8,2/28,3/56,4/70,5/56,6/28,7/8,8/1}{
+\node at(\x,2.6){$\v$};\draw[slate](\x,2.1)--(\x,1.55);}
+\foreach \x in {0,...,8}{\node[slate]at(\x,-.4){$\x$};}
+\foreach \x in {1,2,3,5,6,7}{\node[tealbook]at(\x,1){$0$};}
+\node[coral]at(4,1){$2$};\draw[coral](3.63,.49)rectangle++(.74,1.02);
+\foreach \x in {0,8}{\node at(\x,1){$1$};}
+\node[right]at(8.6,2.6){係数};\node[right]at(8.6,1){法四};\node[right]at(8.6,-.4){次数};
+\end{tikzpicture}
+\captionof{figure}{$(1+t)^8$ の係数。両端を取り除くと $2t^4$ が残る。法二ではこの項も消える。}
+\end{panel}
+\section{異なる素数を組み合わせる}\label{composite}
+標数 $e=\prod_{i=1}^s p_i^{a_i}$ の環 $B$ では、中国剰余定理で $B\simeq\prod B/p_i^{a_i}B$ となる。従って零点集合は各成分の零点集合の共通部分である。
+\[Z(\gamma)=\bigcap_i Z(\gamma\bmod p_i^{a_i}B).\]
+この共通部分を計算するのは一般には初等的な合同式だけでは済まない。Dong と Shafrir の命題1.3は、乗法的に独立な底に対応する正規集合の共通部分を、それらの底ごとの正規集合の和集合として計算する。異なる素数は素因数分解の一意性から乗法的に独立である。空かどうかも判定できる。
+\begin{example}[法六]
+$(\Z/6\Z)[t]$ の $\beta_n$ なら法二と法三を調べる。$\{2^j:j\in\N\}\cap\{3^k:k\in\N\}=\{1\}$。従ってここでも一だけが残るが、法四とは理由が違う。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}
+$\{3^{2k}+5:k\in\N\}$ は三に関する正規集合か。
+\end{exercise}
+\begin{proof}[解答]
+$l=2,\ c_0=5,\ c_1=1$ で第二の型になる。
+\end{proof}
+\begin{exercise}
+$\binom{16}8$ を四で割った余りを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\binom{15}7$ で後者の二項係数は奇数。余りは二。
+\end{proof}
+\begin{exercise}
+法十二で $\beta_n$ が零になる添字を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+法四で一だけ残り、その一は法三でも零だから $\{1\}$。
+\end{proof}
+\begin{exercise}
+同じ素数二に関する二集合に、異なる底の命題1.3を直接適用できるか。
+\end{exercise}
+\begin{proof}[解答]
+できない。同じ底での共通部分は同論文 p.4 補題2.4を使う。
+\end{proof}
+\chapter{等差数列の上で再び漸化式を作る}\label{c5}
+\Cl{原典 p.24 定理2(c)の証明後半。ここからは $e>1$ とし、$B=R/eR$ と書く。$e=1$ では有理化の段階だけで答えが得られる。}
+\section{同じ添字で二つの条件を課す}\label{sync}
+第1章の単射から
+\[\gamma_n=0\ \Longleftrightarrow\ \gamma_n/1=0\text{ in }\rQ\quad\text{かつ}\quad \gamma_n\bmod eR=0\text{ in }B.\]
+それぞれの側でどこかに零点があるだけでは足りない。例えば直積環で第一成分が $1,0,1,0,\ldots$、第二成分が $0,1,0,1,\ldots$ と交互に続けば、どの添字でも片方は非零である。
+\begin{panel}
+\begin{tikzpicture}[x=1.1cm,y=.8cm]
+\foreach \x in {0,...,8}{
+\node[slate]at(\x,2.8){$\x$};
+\foreach \y in {0,1.5}{\draw[slate!45](\x,\y)circle(3pt);}}
+\foreach \x in {1,3,5,7}{\fill[tealbook](\x,1.5)circle(3pt);}
+\foreach \x in {0,2,4,6,8}{\fill[coral](\x,0)circle(3pt);}
+\node[left]at(-.5,1.5){第一成分};\node[left]at(-.5,0){第二成分};
+\end{tikzpicture}
+\captionof{figure}{塗りつぶした点が各成分の零点。両段が同じ場所で塗られないため、直積での零点はない。}
+\end{panel}
+有理化の零点集合を $F\cup\bigcup_j(a_j+h_j\N)$ と計算したとする。$F$ は元の環で直接調べる。各等差数列では $B$ 上で $\gamma_{a_j+h_j k}$ がどこで零になるかを調べればよい。
+\section{行列の歩幅を変える}\label{subsequence}
+$\gamma_n=\lambda M^n v$ と書く。$M$ は同伴行列、$\lambda$ は第一成分を読む行ベクトル。$a\ge0,\ h\ge1$ のとき
+\[\gamma_{a+hk}=\lambda(M^h)^k M^a v.\]
+右辺の新しい行列を $P=M^h$ とし、$\det(XI-P)=X^r-\sum_{i=0}^{r-1}d_iX^i$ と書く。可換環でも Cayley--Hamilton の定理が成り立つので
+\[\gamma_{a+h(k+r)}=\sum_{i=0}^{r-1}d_i\gamma_{a+h(k+i)}.\]
+従って部分列を第4章の定理に渡せる。$d_0=0$ のときは最初の一項を直接調べ、添字を一つずらして次数を下げる。全係数が零なら $r$ 項以降は恒等的に零である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$v$ から出発\\$a$ 回進める};\node[alt,text width=31mm](b)at(4.6,0){$M^a v$ を初期値に\\$M^h$ で進む};\node[blk,text width=31mm](c)at(9.2,0){$k$ 番目が\\元の $a+hk$ 番目};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{行列の大きさを増やさずに歩幅を変えられる。添字のずれは初期値に入る。}
+\end{panel}
+\section{一点と等差数列に分けて戻す}\label{combine}
+$S_j=Z((\gamma_{a_j+h_jk}\bmod eR)_{k\ge0})$ を計算すると、答えは
+\[\{n\in F:\gamma_n=0\}\cup\bigcup_j\{a_j+h_j k:k\in S_j\}.\]
+必要性は二つの像が零であることから、十分性は単射から従う。$S_j$ の要素が $c_0+\sum c_i p^{l k_i}$ なら、$a_j+h_jk$ では定数項を $a_j+h_jc_0$、他の係数を $h_j c_i$ に置き換える。有限個の例外と始点も同じ写像で動かす。
+\begin{example}[二つの等差数列だけの場合]
+第一条件が $n=4+6k$、第二条件が $n=1+5l$ なら、$4+6k\equiv1\pmod5$ から $k=2+5j$。従って $n=16+30j$。合同条件だけの解が得られたら、それぞれの数列の始点も満たすかを確かめる。
+\end{example}
+\exercises
+\begin{exercise}
+$\gamma_n=3^n$ の $a=2,h=3$ の部分列の初項と公比は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\gamma_{2+3k}=9\cdot27^k$ より九と二十七。
+\end{proof}
+\begin{exercise}
+$n=2+4k$ と $n=3+6l$ を同時に満たす添字はあるか。
+\end{exercise}
+\begin{proof}[解答]
+前者は偶数、後者は奇数だからない。
+\end{proof}
+\begin{exercise}
+$S_j=\{0,2,4,\ldots\}$ かつ $a_j=7,\ h_j=3$ のとき元の集合は何か。
+\end{exercise}
+\begin{proof}[解答]
+$7+6\N$。始点は七なので一は含まない。
+\end{proof}
+\begin{exercise}
+漸化式 $v_{k+3}=5v_{k+2}+2v_{k+1}$ の先頭を外して次数を下げよ。
+\end{exercise}
+\begin{proof}[解答]
+$w_k=v_{k+1}$ とすれば $w_{k+2}=5w_{k+1}+2w_k$。$v_0$ だけは別に調べる。
+\end{proof}
+\chapter{二の冪を四の冪に絞る}\label{c6}
+\Cl{本巻の計算例。原典の直積環の例を参考に、直積全体より小さい環 $R=\Z[t]/(2t)$ で定理2(c)の手順を実行する。}
+\section{周期三の列を加える}\label{construct}
+\[\beta_n=(1+t)^n-1-t^n,\qquad \eta_{3k}=1,\quad\eta_{3k+1}=0,\quad\eta_{3k+2}=1.\]
+調べる列を $\gamma_n=\beta_n+\eta_n$ と定める。$\eta$ は $E^3-1$ で消え、$\beta$ はシフト $E$ の三次式
+\[f(E)=(E-(1+t))(E-1)(E-t)\]
+で消える。従って積 $f(E)(E^3-1)$ を取れば $\gamma$ は六次以下の漸化式になる。$f$ を展開すると
+\[\beta_{n+3}=2(1+t)\beta_{n+2}-(1+3t+t^2)\beta_{n+1}+t(1+t)\beta_n.\]
+初期値は $-1,0,2t$ である。ここでは $2t=0$。
+\begin{center}\small\begin{tabular}{rllllll}\toprule $n$&0&1&2&3&4&5\\\midrule $\beta_n$&$-1$&0&0&$t+t^2$&0&$t+t^4$\\$\eta_n$&1&0&1&1&0&1\\$\gamma_n$&0&0&1&$1+t+t^2$&0&$1+t+t^4$\\\bottomrule\end{tabular}\end{center}
+\notice{零番目}{$t^0=1$ なので $\beta_0=-1$。正の $n$ で定数項が常に消えるという性質を、ここにまで延ばさない。}
+\section{有理数に移したときの零}\label{rationalpart}
+$R\to\Q$ では $t$ が零に移る。$n\ge1$ なら $\beta_n$ は零に移るので $\gamma_n$ の像は $\eta_n$。初項はすでに零だから
+\[Z_{\Q}=\{0\}\cup(1+3\N).\]
+零番目を元の環で検査すると $-1+1=0$。残るのは $n=1+3k$ である。
+\begin{panel}
+\begin{tikzpicture}[x=.65cm,y=.72cm]
+\foreach \n in {0,...,16}{\node[font=\scriptsize,slate]at(\n,3.2){$\n$};\foreach \y in {0,1,2}{\draw[slate!45](\n,\y)circle(1.7pt);}}
+\foreach \n in {0,1,4,7,10,13,16}{\fill[tealbook](\n,2)circle(2.1pt);}
+\foreach \n in {0,1,4,16}{\draw[coral](\n,1.9)--(\n,0);\fill[ink](\n,1)circle(2.1pt);\fill[coral](\n,0)circle(2.1pt);}
+\node[left]at(-.4,2){$\Q$};\node[left]at(-.4,1){$\F_2[t]$};\node[left]at(-.4,0){$R$};
+\end{tikzpicture}
+\captionof{figure}{各段の色付きの点が零。例えば七は有理数に移すと零だが、標数二の側に $t$ の項が残る。}
+\end{panel}
+\section{部分列の添字を解く}\label{filtered}
+$\F_2[t]$ 上で $\eta_{1+3k}=0$ だから、$\gamma_{1+3k}$ が零になるのは $1+3k=2^j$ のときちょうどである。法三で $2^j\equiv(-1)^j$ なので $j$ は偶数。逆に $j=2l$ なら $k=(4^l-1)/3\in\N$ と取れる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\F_2[t]$ の零\\$1+3k=2^j$};\node[alt,text width=31mm](b)at(4.6,0){$j=2l$\\$k=(4^l-1)/3$};\node[blk,text width=31mm](c)at(9.2,0){元の添字\\$n=4^l$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右端の四の冪に最初に検査した零番目を足す。部分列の $k=0$ と元の $n=0$ は別の点である。}
+\end{panel}
+\begin{prop}[表紙の答え]
+\[Z(\gamma)=\{0\}\cup\{4^l:l\in\N\}.\]
+\end{prop}
+この列なら元の環で直接にも確かめられる。$n>0$ で $\gamma_n=0$ なら定数項から $\eta_n=0$。正次数の係数がすべて偶数である条件が $n=2^j$ を強制する。双方を満たせば確かに零である。
+\begin{center}\small\begin{tabular}{rrr}\toprule $l$&部分列の $k$&元の $n$\\\midrule 0&0&1\\1&1&4\\2&5&16\\3&21&64\\4&85&256\\5&341&$1\,024$\\6&$1\,365$&$4\,096$\\\bottomrule\end{tabular}\end{center}
+\clearpage
+\exercises
+\begin{exercise}
+なぜ $\beta_3=t+t^2$ となるか。
+\end{exercise}
+\begin{proof}[解答]
+$(1+t)^3-1-t^3=3t+3t^2$ の正次数の係数を法二に落とす。
+\end{proof}
+\begin{exercise}
+$n=10$ が $Z_{\Q}$ に入るのに $Z(\gamma)$ に入らない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$10\equiv1\pmod3$ だが二の冪でない。$\beta_{10}$ の $t^2$ の係数は $45$ で奇数。
+\end{proof}
+\begin{exercise}
+$k=21$ に対する元の添字と、対応する二の冪の指数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1+3\cdot21=64=2^6$ だから六。
+\end{proof}
+\begin{exercise}
+$n\equiv2\pmod3$ の正の範囲で $\beta_n=0$ となる集合を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+指数 $j$ が奇数になるので $\{2\cdot4^l:l\in\N\}$。
+\end{proof}
+\chapter{多項式で決まる場所への帰還}\label{c7}
+\Cl{原典 p.6 定理2、pp.22–25 第7節。定理2が扱うのは一つの行列の一つの時間である。複数の写像の時刻を別々に動かす定理3とは区別する。}
+\section{同じ線形軌道を観測する}\label{orbit}
+$A\in M_m(R),\ v\in R^m$ とし、$Q_1,\ldots,Q_s\in R[X_1,\ldots,X_m]$ を与える。共通零点集合を $V$ と書けば、問うのは
+\[\{n\ge0:A^nv\in V(R)\}=\{n\ge0:\forall j,\ Q_j(A^nv)=0\}\]
+である。元の Skolem 問題は同伴行列を使い第一座標だけを読む場合である。積が入っても一つの時刻で評価する限り、漸化式に戻せる。
+\begin{example}[放物線に乗る時刻]
+$R=\Z,\ A=\diag(2,3),\ v=(1,1)^{\mathsf T}$ とし、$Q(X,Y)=X^2-Y$ とする。観測値は $4^n-3^n$ で、初項だけが零である。この列は $w_{n+2}=7w_{n+1}-12w_n$ で生成される。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$A^nv$\\$(2^n,3^n)$};\node[alt,text width=31mm](b)at(4.6,0){$Q(X,Y)=X^2-Y$\\$4^n-3^n$};\node[blk,text width=31mm](c)at(9.2,0){二次の漸化式\\初期値 $0,1$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$Q$ の次数と、得られる漸化式の次数は一般には一致しない。}
+\end{panel}
+\section{単項式を線形に読む}\label{tensor}
+$w=A^nv$ の座標積 $w_{i_1}\cdots w_{i_d}$ は $w^{\otimes d}$ の一つの座標であり
+\[(A^nv)^{\otimes d}=(A^{\otimes d})^n v^{\otimes d}.\]
+$d=0$ は定数一を保つ一次元の作用とする。次数が $D$ 以下の多項式なら $d=0,\ldots,D$ の直和を作り、座標に係数を掛けて足せばよい。行列の大きさは $1+m+\cdots+m^D$ で足りる。特性多項式が観測値を消す。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.9cm]
+\node[blk](v)at(0,0){$(x,y)$};
+\node[blk](c)at(4,1.4){$1$};
+\node[blk](l)at(4,0){$x,y$};
+\node[blk](t)at(4,-1.4){$x^2,xy,yx,y^2$};
+\node[alt](r)at(9,0){$x^2-y$};
+\foreach \n in {c,l,t}{\draw[go](v)--(\n);}
+\draw[go](t)--(r)node[midway,below]{$+1$};\draw[go](l)--(r)node[midway,above]{$-1$};
+\end{tikzpicture}
+\captionof{figure}{次数ごとに値を並べ、必要な座標を読む。$xy$ と $yx$ が等しくても別の座標のままで構わない。}
+\end{panel}
+ここでのテンソル積は多項式を線形化する初等的な操作である。算術テンソル幾何から得た高さの評価を必要とするのは第2章であり、役割が異なる。
+\section{条件がいくつもあるとき}\label{system}
+同じ直和行列を使えば、各 $Q_j$ は同じ漸化式の別々の出力である。正標数の側で同時に零かを調べるには、$s$ 個の値を直積環 $B^s$ の一つの値にまとめる。この環も明示的に表示できる。
+\[B^s\simeq B[e_1,\ldots,e_s]/(e_i^2-e_i,\ e_ie_j\ (i\ne j),\ \sum e_i-1).\]
+$e_i$ は第 $i$ 成分だけが一の元。任意の元は $\sum b_i e_i$ と書け、各成分を読むと係数も一意に決まる。対角的に埋め込んだ係数で同じ漸化式を使える。
+\notice{全体の結論}{零環、ねじれなし、正標数、両方が混じる場合を第1章の単射で分ける。標数零の部分は等差数列まで、残った数列は正標数で調べ、どちらにも通る時刻だけを返す。}
+\clearpage
+\exercises
+\begin{exercise}
+$A=\diag(2,3)$ の二次テンソル冪の対角成分は何か。
+\end{exercise}
+\begin{proof}[解答]
+$4,6,6,9$。中央の二成分は異なる順序の積に対応する。
+\end{proof}
+\begin{exercise}
+$m=3,\ D=2$ の直和の大きさの上界は何か。
+\end{exercise}
+\begin{proof}[解答]
+$1+3+9=13$。
+\end{proof}
+\begin{exercise}
+$Q_1=X-1,\ Q_2=Y-1$ を放物線の例の軌道で同時に零にする時刻はいつか。
+\end{exercise}
+\begin{proof}[解答]
+$2^n=3^n=1$ なので $n=0$。
+\end{proof}
+\begin{exercise}
+直積環で $(a,b)=0$ と $ab=0$ は同じ条件か。
+\end{exercise}
+\begin{proof}[解答]
+同じではない。例えば $(1,0)$ は直積の零でないが $1\cdot0=0$。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{環の表示とねじれ}
+\begin{indexsheet}
+\indexrow{ring}{explicitly presented}{表示を明示した}{6 定理2}
+\indexrow{ring}{unitary ring}{単位元を持つ環}{6 定理2}
+\indexrow{ring}{finitely generated}{有限生成の}{6 定理2}
+\indexrow{ring}{linear recurrence sequence}{線形漸化式で定まる列}{6 定理2}
+\indexrow{powers}{characteristic roots}{特性根}{24 定理2(b)}
+\indexrow{powers}{infinite arithmetic progression}{無限等差数列}{6 定理2(b)}
+\indexrow{results}{singletons}{一点集合}{6 定理2}
+\indexrow{results}{nonreduced}{被約でない}{6 定理2}
+\indexrow{ideal}{torsion ideal}{ねじれイデアル}{24 定理2(c)}
+\indexrow{ideal}{annihilates}{零にする}{24 定理2(c)}
+\indexrow{inject}{natural map}{自然な写像}{24 定理2(c)}
+\indexrow{inject}{injective}{単射の}{24 定理2(c)}
+\indexrow{saturation}{common denominator}{共通分母}{24 定理2(c)}
+\indexrow{saturation}{saturation ideal}{飽和イデアル}{24 定理2(c)}
+\indexrow{saturation}{elimination}{消去}{24 定理2(c)}
+\end{indexsheet}
+\clearpage
+\section*{高さと特殊化}
+\begin{indexsheet}
+\indexrow{hyper}{coordinate boundary divisor}{座標の境界因子}{19 第6節}
+\indexrow{hyper}{non-degenerate points}{非退化点}{20 補題6.1}
+\indexrow{hyper}{linear independence of characters}{指標の一次独立性}{20 補題6.1}
+\indexrow{contact}{proper closed subset}{真の閉部分集合}{21 命題6.2}
+\indexrow{contact}{inductive hypothesis}{帰納法の仮定}{21 命題6.2}
+\indexrow{contact}{rational upper majorant}{有理数による上界}{21 命題6.2}
+\indexrow{ratio}{positive valuation}{正の付値}{21 定理6.3}
+\indexrow{ratio}{total degree}{全次数}{22 定理6.3}
+\indexrow{ratio}{coefficient vector}{係数ベクトル}{22 定理6.3}
+\indexrow{specialize}{root of unity}{一の冪根}{22 補題7.1}
+\indexrow{specialize}{algebraic specialization}{代数的特殊化}{22 補題7.1}
+\indexrow{primary}{primary quotient}{準素イデアルによる商}{23 定理2(a)}
+\indexrow{primary}{multiplication table}{積の表}{23 定理2(a)}
+\indexrow{dual}{nilpotent elements}{べき零元}{23 定理2(a)}
+\indexrow{dual}{finite-dimensional algebra}{有限次元代数}{23 定理2(a)}
+\end{indexsheet}
+\clearpage
+\section*{正標数と軌道}
+\begin{indexsheet}
+\indexrow{normal}{affine shifts}{アフィン変換による移動}{6 定理2(c)}
+\indexrow{ppow}{positive characteristic}{正標数}{24 定理2(c)}
+\indexrow{composite}{composite}{合成数の}{24 定理2(c)}
+\indexrow{sync}{zero set}{零点集合}{24 定理2(c)}
+\indexrow{subsequence}{companion matrix}{同伴行列}{24 定理2(c)}
+\indexrow{subsequence}{trailing zero}{末尾の零}{24 定理2(c)}
+\indexrow{combine}{specified starting point}{指定した始点}{22 第7節}
+\indexrow{combine}{Chinese Remainder Theorem}{中国剰余定理}{22 第7節}
+\indexrow{construct}{Frobenius endomorphism}{フロベニウス自己準同型}{24 定理2(b)}
+\indexrow{rationalpart}{rationalization map}{有理化の写像}{23 定理2(a)}
+\indexrow{filtered}{affine reindexing}{アフィン変換による再添字付け}{25 定理2(c)}
+\indexrow{orbit}{return set}{帰還時刻の集合}{6 定理2}
+\indexrow{tensor}{direct sums}{直和}{24 定理2(c)}
+\indexrow{system}{orthogonal idempotents}{直交するべき等元}{24 定理2(c)}
+\indexrow{system}{finite-product ring}{有限直積環}{24 定理2(c)}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Dave Goel, \orig{\textit{The Skolem Problem Is Decidable in Every Finitely Generated Commutative Ring}}（Hexagon 2612.01979v4）。
+
+\paragraph{対象とした版}
+\orig{Goel の Hexagon 第4版} は本文の日付が2026年12月13日、更新日は同月25日である。著者の \goelref{GitHub の v5}（\texttt{dd0714c}）と TeX 原稿が一致する。原典のうち本巻は定理2への道筋を取り上げた。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&内容&本巻\\\midrule p.6、p.24&定理2とその反例&序章\\p.24&ねじれ指数と単射&第1章\\pp.19–22&トーラスの超平面と高さ&第2章\\pp.22–23&特殊化と準素分解&第3章\\pp.24–25&正標数と部分列&第4、5章\\p.24&多項式条件の線形化&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{正標数の入力をたどる}
+\dsref{Dong と Shafrir（arXiv 第3版）} p.2 命題1.2は素数冪を、p.3 命題1.3は異なる底を扱う。正規集合の定義は pp.3–4、定理1.1の証明と集合の記述は p.12 にある。単なる存在判定から集合の計算へ進む根拠はこの証明の末尾にある。
+\paragraph{補った例の検算}
+第6章の $\beta$ は二項係数と三次漸化式の二通りで計算した。法二では添字 $0$ から $4\,096$ まで、法 $3,4,5,6,7,8,9,11,12$ では $512$ まで照合した。第4章では素数とその平方を区別するため、法四の場合の直接の証明を補った。
+\notice{結論の範囲}{定理2の全体は原典と引用定理に沿った解説である。掲載ページの形式化へのリンクは一部の命題を扱うもので、本巻では全体の形式検証の根拠には用いていない。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
