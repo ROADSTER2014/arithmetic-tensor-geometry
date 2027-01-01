@@ -1,0 +1,843 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第121巻　算術テンソル幾何と冪の丸めとHilbertの既約性　v01},pdfsubject={薄い集合への訪問回数と五次式のガロア群},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第121巻\quad 算術テンソル幾何と冪の丸めとHilbertの既約性}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.12131v1}{#1}}
+\newcommand{\vojref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.12131v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\rphref}[1]{\href{https://github.com/ixixi/rounded-powers-hilbert}{#1}}
+\newcommand{\UH}{\mathrm{UH}}
+\newcommand{\powermap}{\bG_m}
+\newcommand{\Disc}{\operatorname{Disc}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,121};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第121巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){冪の丸めとHilbertの既約性};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){薄い集合への訪問回数と五次式のガロア群};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\draw[white!45!ink](-58,0)--(-8,0);
+\draw[white!45!ink](-33,-24)--(-33,24);
+\draw[white!55!ink](-33,0) circle(20);
+\foreach \n in {1,...,5}{\fill[sea](-33,0)++({60*\n}:20)circle(1.5);}
+\draw[white,thick](-13,0)circle(1.5);
+\draw[->,>=Stealth,sun,thick](-6,0)--(6,0);
+\foreach \n in {0,...,4}{\coordinate (v\n) at ($(33,0)+({90+72*\n}:21)$);}
+\foreach \n/\m in {0/1,1/2,2/3,3/4,4/0}{\draw[sea,thick](v\n)--(v\m);}
+\draw[sun,thick](v0)--(v2)--(v4)--(v1)--(v3)--cycle;
+\foreach \n in {0,...,4}{\fill[white](v\n)circle(1.4);}
+\node[white]at(-33,-28){$C_2$};\node[white]at(33,-28){$S_5$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle q=(3/2)^m,\qquad \sum_{j=0}^{5}\floor{q^j}x^{5-j}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $q=3/2$ として $q,q^2,\ldots,q^5$ をそれぞれ切り捨てると、$1,2,3,5,7$ を得る。これをモニックな五次式の係数に並べよう。元の式の根は円周上に等間隔に並ぶ六点のうちの五点である。切り捨てを行った式では、五つの根のどんな置換もガロア群に現れる。
+
+$q$ を $(3/2)^m$ に替えると、丸めるときの相対誤差は指数的に小さくなる。それでも十分先では、毎回この対称群が得られるという。その理由を薄い集合の定義から考えていく。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Yuri Odagiri, \orig{\textit{Universal Hilbert sets from rounded algebraic powers}}（Hexagon 2612.12131v1）。\sourcepageref{2026年12月30日公開の第1版}、全58ページ、CC BY 4.0。定理 I とその応用を読む。投稿時の申告は本文の生成に主に AI を利用、人による理解は一部。以下の一般結果はこのプレプリントでの主張として扱う。
+\section*{前提と範囲}
+\bookref{8-Vojta予想}{第8巻}の高さと \bookref{19-Zilber–Pink予想}{第19巻}の特別な交わりを参照。本巻で除く集合には被覆の像も含む。トーラス上の幾何学的判定と切断型不等式を使う箇所を中心に読む。第5章の六乗根と第7章の小さな素数での計算は途中式を補った。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左は元の根を $q$ で割った五点。白抜きの $1$ は除く。右は五つの記号で、青緑の辺は五巡回の順序、黄の辺は距離二の互換を巡回で移した組を表す。}
+\chapterfree{丸めた係数をどこまで自由に扱えるか}\label{map}
+\noindent 平方数になるという条件を一つの被覆に直す。次に、どの被覆を先に選んでも十分先では避けるという性質を調べる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　最初の例}\\二つの床関数と\\平方数};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　薄い集合}\\固定した被覆と\\一様な特殊化};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　共役}\\例外を生む冪と\\乗法群の階数};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　局所近似}\\係数の差と\\残す座標};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　分岐}\\切断した計数と\\極の分母};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　訪問回数}\\剰余類別の判定と\\最大上密度};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　置換}\\根の並べ方と\\部分群};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　五次式}\\二つの素数と\\一万項の検算};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第1章から第2章へ進めば、個々の底で許される座標の個数が分かる。第3章から第5章では、なぜその個数が境目になるかを追う。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　切り捨てた後の平方の差}\label{zero}
+\Cl{原典 pp.1–2、p.52 付録 A。ここでは完全冪のうち指数を二に固定する。添字 $m$ は正の整数とする。}
+\section{二十三番目の一致}\label{square}
+$q=(3/2)^m$ とし、$a_m=\floor{q}$、$a_{2m}=\floor{q^2}$ と書く。$q=a_m+\theta_m$ と分けると $0\le\theta_m<1$ だから
+\[D_m=a_{2m}-a_m^2=\floor{2a_m\theta_m+\theta_m^2},\qquad 0\le D_m\le 2a_m.\]
+右辺の上界は $q<a_m+1$ の両辺を二乗して得られる。二つの切り捨てがそれぞれ $1$ 未満しか動かなくても、差の上界には $a_m$ が残る。
+\begin{center}\small\begin{tabular}{rrrr}\toprule $m$&$a_m$&$a_{2m}$&$D_m$\\\midrule 1&1&2&1\\2&2&5&1\\3&3&11&2\\4&5&25&0\\23&$11\,222$&$125\,949\,925$&$16\,641=129^2$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1.15cm,y=.66cm]
+\draw[ax](-.6,0)--(7.65,0)node[right]{$a_{2m}$};
+\foreach \n in {0,...,6}{\draw[slate](\n,.10)--(\n,-.10)node[below]{\small$\the\numexpr9+\n\relax$};}
+\draw[tealbook,ultra thick](0,.48)--(2,.48);\fill[tealbook](0,.48)circle(2pt);\fill[tealbook](2,.48)circle(2pt);
+\node[above] at(1,.6){$D_3=2$};\fill[coral](2.39,0)circle(2.2pt);
+\node[above right] at(2.39,.19){$q^2=729/64$};
+\end{tikzpicture}
+\captionof{figure}{$m=3$。左端は $a_3^2=9$。橙の点を左へ切り捨てた $11$ までの長さが差になる。}
+\end{panel}
+\section{平方になる点をすべて拾う}\label{image}
+二つの整数 $u,v$ について $v-u^2$ が平方数という条件は
+\[(u,v)=(U,U^2+T^2),\quad U,T\in\Q\]
+と同値である。有理数の二乗が整数なら、既約分母を二乗しても分母と分子は互いに素だから分母は $1$。この議論には $T=0$ も含まれる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$(a_m,a_{2m})$\\格子点};\node[alt,text width=31mm](b)at(4.6,0){$T^2=a_{2m}-a_m^2$\\根の存在};\node[blk,text width=31mm](c)at(9.2,0){$(a_m,T)$\\有理点への持上げ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$T$ の符号を変えても像は同じ。一般の点の上では幾何学的に二点があり、放物線上で一点になる。}
+\end{panel}
+目標は、$T$ の範囲を調べ尽くすことから、既知の点がこの像に入る回数を数えることへ変わった。第1章ではこのような像を薄い集合の一種と呼ぶ。
+\section{動かしてよいもの}\label{fixed}
+二乗の代わりに固定した $e\ge2$ を用いれば、$T^e=v-u^2$ が同じ議論を与える。このことだけからは、指数が $m$ とともに変わる場合を扱えない。実際、指数ごとに有限な添字集合を用意しても、その可算和は無限になり得る。原典 p.41 の系9.2は指数が動く場合にも及ぶので、後で違いを見る。
+\exercises
+\begin{exercise}
+$m=3$ で $\theta_m$ と $D_m$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$27/8=3+3/8$ だから、$D_m=\floor{9/4+9/64}=2$。
+\end{proof}
+\begin{exercise}
+$D_m=0$ となる $\theta_m$ の範囲は何か。
+\end{exercise}
+\begin{proof}[解答]
+$q^2<a_m^2+1$ と同値なので $0\le\theta_m<\sqrt{a_m^2+1}-a_m$。
+\end{proof}
+\begin{exercise}
+$v-u^2$ は $\Q(u,v)$ の平方か。
+\end{exercise}
+\begin{proof}[解答]
+素因子 $v-u^2$ での位数は $1$。平方なら偶数なので矛盾する。
+\end{proof}
+
+\chapter{固定した薄い集合と動く多項式}\label{c1}
+\Cl{原典 pp.1–2 の定義、pp.4–5 定義2.1と命題2.2。薄さは数体を明示して使う。}
+\section{点の個数と訪問の回数}\label{thin}
+\begin{definition}[薄い集合]
+数体 $K$ に対し $K^k$ の部分集合が次の二種類の集合の有限和集合に含まれるとき、薄いという。
+\begin{enumerate}
+\item $\bA^k_K$ の真の閉部分多様体の $K$ 有理点。
+\item 整な $K$ 多様体 $V$ から $\bA^k_K$ への支配的で一般点上有限な射で、関数体の拡大次数が二以上のものによる $V(K)$ の像。
+\end{enumerate}
+\end{definition}
+ここで一般点上有限とは、空でない開集合の上で有限になるという意味で用いた。第二種の像は Zariski 稠密でもよい。例として $u\mapsto u^2$ は直線の次数二の射で、その像 $T_{\rm sq}:=\{u^2:u\in\Q\}$ は無限である。
+\begin{panel}
+\begin{tikzpicture}[x=.9cm,y=.65cm]
+\draw[ax](-.45,0)--(10,0)node[right]{$z$};
+\foreach \n in {0,...,9}{\fill[slate](\n,0)circle(1pt);}
+\foreach \n in {0,1,4,9}{\fill[coral](\n,0)circle(2.6pt);\node[below]at(\n,0){$\n$};}
+\foreach \n in {1,2,3}{\draw[go]({\n*\n-.43},1.55)node[above]{$-\n$}--({\n*\n},.22);\draw[go]({\n*\n+.43},1.55)node[above]{$\n$}--({\n*\n},.22);}
+\end{tikzpicture}
+\captionof{figure}{平方写像の有理点像。零の上では二つの根が重なる。図には小さい整数の範囲だけを描いた。}
+\end{panel}
+$\UH_K(z_\bullet)$ とは、任意の固定した薄い集合 $T$ に対し $\#\{m\ge1:z_m\in T\}<\infty$ となること。毎回同じ点を訪ねる列も一点からなる薄い集合で失格になる。各項に応じて $T$ を違う一点に替えることはできない。
+\section{一様性の三つの負担}\label{specialize}
+実ベクトル $\alpha_m$ の近くで特殊化する。$K$ の次数の上限 $B$、多項式の総次数の上限 $D$ を先に固定する。次を定める。
+\[L_m(z)=\log\max(1,\max_i\abs{z_i-\alpha_{m,i}}),\qquad d(K)=\frac{\log\abs{\Disc K}}{[K:\Q]}.\]
+$h(F)$ は係数を一列にした射影点の絶対対数高さ。従って定数倍をしても変わらない。$K(Y)$ で $H$ に関して分離的で $1\le\deg_H F\le\deg F\le D$ の $F\in K[Y_1,\ldots,Y_k,H]$ を考える。
+\begin{definition}[一様特殊化 $\mc U(\alpha)$]
+すべての $B,D$ に対し、$\eta>0,m_0$ が存在し、$m\ge m_0$、$[K:\Q]\le B$、$z\in\Z^k$ と上の $F$ が
+\[L_m(z)+h(F)+d(K)\le\eta m\]
+を満たすとき、$F(z,H)$ は $H$ 次数と分離性を保つ。さらに根の間に全単射があり、これが一般の根と特殊化後の根に働く二つのガロア群の像を共役にする。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$B,D$\\次数を決める};\node[alt,text width=31mm](b)at(4.6,0){$\eta,m_0$\\共通の定数};\node[blk,text width=31mm](c)at(9.2,0){$m,z,K,F$\\範囲内で動く};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{丸めの誤差、多項式の高さ、体の判別式に同じ不等式を課す。定数を個別の多項式ごとに取り直さない。}
+\end{panel}
+\section{近くにも例外がなくなる}\label{avoid}
+\begin{prop}[命題2.2の帰結]
+$\mc U$ のもと、固定した薄い集合 $T$ に対し、ある $c_T>0$ が存在し、十分先の $\alpha_m$ から最大ノルムで $\exp(c_T m)$ 以内に $T$ の整数点はない。
+\end{prop}
+\begin{proof}
+閉集合を消す非零多項式 $A(Y)$ には $A(Y)H-1$ を使う。$A(z)=0$ は次数の低下を生む。被覆は有限個のアフィン開集合で覆い、各開集合の正則関数から $K(Y)$ にないものを取る。なければ関数体が $K(Y)$ に一致してしまう。最小多項式の分母を払えば次数二以上の既約式が得られる。
+
+有理点への持上げがあれば特殊化した式は $K$ に根を持つ。ところが根への推移的な作用を保つので、一つの根だけが全群で固定されることはない。有限個の式と体を固定して $\eta$ を取り、$c_T=\eta/2$ とすれば残りの定数項は十分先で $\eta m/2$ に収まる。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}
+$T=\{4\}$ に同じ列が百回入ったら $\UH$ は破れるか。
+\end{exercise}
+\begin{proof}[解答]
+百回で終わればこの集合についての有限性は満たす。
+\end{proof}
+\begin{exercise}
+$H^2-Y$ は $Y=9$ で分離性を失うか。
+\end{exercise}
+\begin{proof}[解答]
+失わない。二根がともに有理数になり、置換群が小さくなる。
+\end{proof}
+\begin{exercise}
+$L_m(z)=0$ なら $z_i=\alpha_{m,i}$ か。
+\end{exercise}
+\begin{proof}[解答]
+差の絶対値がすべて $1$ 以下でよい。
+\end{proof}
+\begin{exercise}
+$\deg_H F=1$ の場合に検出できる異常を一つ挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+最高次係数の消失による次数低下。閉集合を避ける証明で使った。
+\end{proof}
+\chapter{底から境目の数を求める}\label{c2}
+\Cl{原典 p.2 定理 I、pp.24–25 第8節。正の実代数的数 $X>1$ と相異なる正整数 $D_1,\ldots,D_k$ を固定する。}
+\section{どの丸め方にも共通する条件}\label{threshold}
+$1$ より大きい実代数的整数 $\beta$ で、他の共役すべての絶対値が $1$ 未満なら Pisot 数、すべて $1$ 以下で少なくとも一つが $1$ なら Salem 数という。整数 $2,3,\ldots$ も前者に数える。
+
+$X^h$ がこのどちらかになる最小の正整数 $h$ があれば $\beta=X^h$、$d=[\Q(\beta):\Q]$ とする。次の規則で境目を求める。
+\begin{center}\small\begin{tabular}{lcc}\toprule 種類&$r(X)$&例\\\midrule 該当する正の冪なし&$\infty$&$3/2$\\単数でない Pisot 数&$d$&$1+\sqrt3$\\単数である Pisot 数&$d-1$&$(1+\sqrt5)/2$\\Salem 数&$d/2$&四次の例は本章末\\\bottomrule\end{tabular}\end{center}
+\begin{theorem}[定理 I]
+$\alpha_{m,i}=X^{D_i m}$、$z_m\in\Z^k$、$z_{m,i}=\alpha_{m,i}+O(1)$ とする。このとき
+\[k<r(X)\ \Longleftrightarrow\ \UH_\Q(z_\bullet)\ \Longleftrightarrow\ (\forall K)\ \UH_K(z_\bullet)\ \Longleftrightarrow\ \mc U(\alpha).\]
+ここで $K$ は数体を走る。
+\end{theorem}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$X^h$\\最初の該当冪};\node[alt,text width=31mm](b)at(4.6,0){$\beta_1,\ldots,\beta_d$\\共役の乗法関係};\node[blk,text width=31mm](c)at(9.2,0){$k<r(X)$\\厳密な不等号};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$\sqrt2$ なら $h=2$ で $\beta=2$、$r=1$。この場合一座標ですでに条件を満たさない。}
+\end{panel}
+なぜ最初に冪を調べるのか。$\sqrt2$ 自身は共役 $-\sqrt2$ を持つが、偶数番目は整数そのものになり、四の倍数番目は平方数になる。床を取ってもこの無限列は残る。
+\clearpage
+\section{共役の対数で関係を数える}\label{rank}
+$\beta_i$ を全共役とし $\prod_i\beta_i^{a_i}$ が一の冪根になる整数関係を調べる。Pisot の場合、一つの $\beta_j$ を $\beta$ に送る埋め込みで対数絶対値を取ると
+\[a_j\log\beta=\sum_{i\ne j}a_i w_i,\quad w_i=-\log\abs{\sigma\beta_i}>0,\quad \sum_{i\ne j}w_i=\log\beta-\log\abs{\Nm_{\Q(\beta)/\Q}\beta}.\]
+非単数なら $\abs{a_j}$ 最大の添字を選ぶ。右辺の絶対値は、最大値が正なら左辺の絶対値より真に小さい。従って独立である。単数なら最大の $a_j$ が他の数の正の重み付き平均に等しい。全成分が等しく、実際に共役の積は $\pm1$ だから関係の階数は一である。
+\begin{panel}
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+\draw[slate](0,0)circle(1);\draw[ax](-1.4,0)--(3.1,0);
+\fill[tealbook](2.732,0)circle(2.3pt)node[above]{$1+\sqrt3$};
+\fill[coral](-.732,0)circle(2.3pt)node[below right]{$1-\sqrt3$};
+\draw[slate](6,0)circle(1);\draw[ax](4.6,0)--(8.1,0);
+\foreach \x/\y in {1.722/0,.581/0,-.651/.759,-.651/-.759}{\fill[tealbook](6+\x,\y)circle(2.3pt);}
+\end{tikzpicture}
+\captionof{figure}{左は二次の非単数、右は四次の Salem 数。どちらも独立な方向は二つだが、右は逆数を対にする。}
+\end{panel}
+\section{逆数の対を一つずつ選ぶ}\label{salem}
+Salem の場合、絶対値一の共役の複素共役は逆数である。従って最小多項式とその相反多項式は共通根を持ち、全体が逆数の対に分かれる。一対から一つずつ取ると、選んだ対を $\{\beta,\beta^{-1}\}$ に送る埋め込みでは、他の対はすべて絶対値一。対数を取ればその指数は零である。よって階数は $d/2$。
+
+図の右は $x^4-x^3-x^2-x+1=0$ の根。$y=x+x^{-1}$ は $y^2-y-3=0$ を満たす。二根は一方が $2$ より大きく他方は $(-2,2)$ に入る。$y^2-4$ のノルムは負で平方ではない。従って拡大次数は $2\cdot2$ である。
+\clearpage
+\exercises
+\begin{exercise}
+$X=3/2$ がどの冪でも該当しない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+分母 $2^h$ は消えず、有理数の代数的整数は整数だけである。
+\end{proof}
+\begin{exercise}
+$\beta=1+\sqrt3$ の最小多項式とノルムは何か。
+\end{exercise}
+\begin{proof}[解答]
+$x^2-2x-2$、ノルムは $-2$。
+\end{proof}
+\begin{exercise}
+黄金比は何座標まで許されるか。
+\end{exercise}
+\begin{proof}[解答]
+二次の Pisot 単数なので $r=1$。正の個数では許されない。
+\end{proof}
+\begin{exercise}
+上の四次式で $y^2-4$ のノルムを計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$y^2-4=y-1$ で、二根の和 $1$、積 $-3$ を使い $-3-1+1=-3$。
+\end{proof}
+
+\chapter{場所ごとに見える冪を比べる}\label{c3}
+\Cl{原典 pp.5–8 補題3.1、定理 II、pp.10–13 補題4.1–4.3、p.24 命題8.1。本章では一座標あたり一つの冪を近似する。}
+\section{係数が衝突する場所}\label{local}
+$a_i=X^{D_i}$ の共役をすべて含む有限ガロア拡大 $K_*/\Q$ を固定する。共役の生成する乗法群のねじれを消す数 $M$ を取り、各共役の $M$ 乗の生成する自由群の基底を $g_1,\ldots,g_s$ とする。
+\[m=Mn+c,\quad 0\le c<M,\qquad t_n=(g_1^n,\ldots,g_s^n).\]
+各無限素点 $v$ で $z_m$ に近いものを $P_v(t)=\sum_u p_{v,u}t^u$ と表す。$v$ の埋め込み $\sigma_v$ で見たときに $a_i^m$ になるよう、座標 $i$ に $\sigma_v^{-1}(a_i^c)t^u$、$g^u=\sigma_v^{-1}(a_i^M)$ を置く。有限素点では $z_m$ が整数なので $P_v=0$ を選ぶ。
+\begin{definition}[係数差の張る空間]
+同じ文字 $g^u$ が二か所で増大するときに限り係数を引く。現れない項の係数は零とする。
+\[W=\Span_{K_*}\{p_{v,u}-p_{w,u}:\abs{g^u}_v>1,\ \abs{g^u}_w>1\}.\]
+\end{definition}
+\begin{center}\small\begin{tabular}{lccc}\toprule $g=3/2$&$\abs g_v$&$P_v(t)$&$t$ の係数\\\midrule 実素点&$3/2$&$t$&1\\$2$ 進&$2$&0&0\\$3$ 進&$1/3$&0&対象外\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){実素点\\係数 $1$};\node[alt,text width=31mm](b)at(4.6,0){同じ項が増大\\$1-0=1$};\node[blk,text width=31mm](c)at(9.2,0){$2$ 進素点\\係数 $0$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$M=1,k=1,D_1=1$。二つの場所で増大する方向の係数が一致しないので $W$ は全空間となる。}
+\end{panel}
+\clearpage
+\section{一致する部分と残りを分ける}\label{split}
+$W$ はガロア不変で、有理数の行基本変形を使えるような有理基底を持つ。実際、基底行列の簡約階段形は一意なので各ガロア作用で変わらない。$\ell=\dim W$ とし、核が $W$ の有理な全射 $\pi$ と、$W$ 上同型になる $\ell$ 個の座標を選ぶ写像 $J$ を取る。
+
+増大する場所で $\pi p_{v,u}$ が共通に取る値を $C_u$ とし、そんな場所がなければ零とする。$P=\sum C_u t^u$ と置けば
+\[\pi z_m=P(t_n)+b_n,\quad Z_n=Jz_m,\quad z_m=(\pi,J)^{-1}\bigl(P(t_n)+b_n,Z_n\bigr).\]
+$C_u\ne0$ のとき有限素点では $g^u$ が増大しないので代数的整数。係数の分母は固定され、和 $P(t_n)$ はガロア不変で有理数になる。無限素点での差は増大しない項と近似誤差からなる。従って $L_m=o(m)$ なら $h([1:b_n])=o(n)$、有界誤差なら $b_n$ は有限通りである。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk](z)at(0,0){$z_m$};
+\node[blk](p)at(4,1){$\pi z_m=P(t_n)+b_n$};
+\node[alt](j)at(4,-1){$Z_n=Jz_m$};
+\node[blk](w)at(9,0){$(t_n,Z_n)$\\の評価};
+\draw[go](z)--(p);\draw[go](z)--(j);\draw[go](p)--(w);\draw[go](j)--(w);
+\end{tikzpicture}
+\captionof{figure}{上は場所に共通する式と小さな移動。下は場所別に $JP_v$ で近似し、独立変数 $Z$ として扱う。}
+\end{panel}
+\section{冪写像を先にかける}\label{geometry}
+$[N](t)=(t_1^N,\ldots,t_s^N)$ とする。原典の定理 II の条件は、どの剰余類 $c$ に対しても
+\[(\mathrm G_c)\quad P\circ[N]\colon\powermap^s\to\bA^{k-\ell}\quad(N\ge1)\]
+が支配的で、幾何学的一般ファイバーが整であること。このとき、またこのときに限り $\mc U$ が成り立つ。整性は、像の関数体を代数閉包まで広げても一般ファイバーの座標環が整域であることをいう。
+
+$X=3/2$ では、どの $D_i$ についても実素点と $2$ 進素点の差が第 $i$ 単位ベクトルを与える。従って $k-\ell=0$ で、ファイバーはトーラス全体となる。この場合も $Z$ は残るので、被覆に有理点があるかどうかの議論は必要である。
+\clearpage
+\exercises
+\begin{exercise}
+$M=1,\ X=3/2,\ (D_1,D_2)=(2,3)$ で $P_\infty$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$g=3/2$ を選べるので $(t^2,t^3)$。
+\end{proof}
+\begin{exercise}
+上の例の $P$ と $J$ はどう取れるか。
+\end{exercise}
+\begin{proof}[解答]
+$P$ は一点への写像、$J$ は恒等写像。
+\end{proof}
+\begin{exercise}
+$t\mapsto t$ はすべての $N$ で判定に通るか。
+\end{exercise}
+\begin{proof}[解答]
+$N=2$ で $t^2$ になり、幾何学的一般ファイバーは二点に分かれる。
+\end{proof}
+\begin{exercise}
+$b_n$ が有理数で有界なら有限通りか。
+\end{exercise}
+\begin{proof}[解答]
+固定分母がなければ $1/n$ が反例。本章は分母の一様な上限を使った。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{被覆の分岐をどこで排除するか}\label{c4}
+\Cl{原典 pp.10–19、特に p.15 式(13)、p.17 定理6.1。ここでは持上げが存在するという第5節の仮定の下で、評価の向きと極限の順序を追う。}
+\section{平行移動しても残る微分}\label{logform}
+小さい高さの係数をパラメータとし、部分列上でその閉包の関数体を $E$ とする。$R=E[t_1^{\pm1},\ldots,t_s^{\pm1},Z_1,\ldots,Z_\ell]$ と置く。原典の補題4.2は非零な $R$ の元が十分先で消えないことを、場所ごとの基底変換と部分空間定理で示す。これで持上げを固定した射影モデル $Y'$ 上で調べられる。
+
+各場所で $Q_v=JP_v$、$U_v=Z-Q_v(t)$ とする。$u_i$ をパラメータの超越基底として、次の最高次微分形式を引き戻す。
+\[\omega=\bigwedge_i du_i\wedge\bigwedge_j\frac{dt_j}{t_j}\wedge\bigwedge_a dZ_a.\]
+$Z$ を $U_v$ に替えても、$dQ_v$ から来る $dt_j$ はすでにある微分との外積で零になる。このため、ある場所では $Z$ が大きくても、その場所に合う小さな $U_v$ で同じ形式を測れる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$Z$\\整数の座標};\node[alt,text width=31mm](b)at(4.6,0){$U_v=Z-Q_v(t)$\\場所ごとの残差};\node[blk,text width=31mm](c)at(9.2,0){$\omega$\\共通の形式};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一変数なら $(dt/t)\wedge d(Z-t^3)=(dt/t)\wedge dZ$。平行移動の微分が消える所を確認する。}
+\end{panel}
+\section{一度だけ数える項が零になる}\label{count}
+$D$ を境界の被約単純正規交差因子とする。内部の分岐因子を $D$ に加えない。滑らかな固有モデルと大きな直線束 $A$ に対し、\vojref{切断型 Vojta 不等式の定理 A} を固定体 $K_*$、相対次数一で適用する。任意の正の有理数 $\eps$ とその例外集合の外で
+\[h_{K_{Y'}+D}(y_n)\le N_S^{(1)}(D,y_n)+\eps h_A(y_n)+O_\eps(1).\]
+$S$ の外で $t_n$ は単数、$Z_n$ は整。還元は内部に残り、境界に会う素点を重複度によらず一回ずつ数える項は零になる。パラメータの高さは $o(n)$、各座標の高さは $O(n)$ なので $h_A(y_n)=O(n)$ である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk,text width=41mm](a)at(0,.87){$v\in S$\\$\lambda_{\mc J,v}\ge-o(n)-O_v(1)$};
+\node[blk,text width=41mm](b)at(0,-.87){$v\notin S$\\$\lambda_{\mc J,v}=\lambda_{E_0,v}\ge0$};
+\node[alt,text width=47mm](c)at(6.3,0){$h_{\mc J}\le\eps h_A+o(n)+O_\eps(1)$\\外側の和を制限};
+\draw[go](a)--(c);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$\mc J$ は $\Div(\omega)$ に境界とパラメータの極の補正を足した因子。$E_0$ は外側の評価に現れる有効因子。左上は移動後の座標の小ささを使う。}
+\end{panel}
+図の二つの評価を高さの和に入れ、先に $n$ で割って上極限を取る。その後で $\eps$ を零に近づける。各 $\eps$ について例外集合は固定され、一般性によって十分先で避けられる。従って $\sum_{v\notin S}\lambda_{E_0,v}(y_n)=o(n)$。
+\section{分母と消える行を比べる}\label{pole}
+高さ一の素因子 $F$ の上で分岐指数 $e>1$ と仮定する。その枝だけに位数一の極を持つ $\xi$ を正規化の上で取る。原典 p.16 では境界、パラメータからの因子、内部の分岐の三通りに極を分ける。直前の評価は最後の寄与に必要で、結果として $S$ の外での $\xi(y_n)$ の対数分母の和が $o(n)$ となる。
+
+$\xi^N$ を体の基底で表し、$F$ 以外の分母を払う。残る分母 $F^a$ は位数から $ae\ge N$ を満たす。各場所で $F(t,U_v+Q_v)$ の項の最大の対数重み $\theta_v(F)$ を取り、$w(F)=\sum_{v\in S}\theta_v(F)$ とする。重みは $t^u$ に $\log\abs{g^u}_v$ を与え、$U_v$ は零とする。非単元には補題4.3から $w(F)>0$。
+\[0\le D_0d_B C_*-d'_B a w(F)+(d_B-d'_B)C_N .\]
+これは原典 p.19 の行を除いた後の部分空間定理による比較である。$D_0$ は拡大次数、$d_B$ は単項式の個数、$d'_B$ は分母に由来する関係の個数。$N$ を固定して箱を広げると $d'_B/d_B\to1$。よって
+\[\frac{N}{e}w(F)\le a w(F)\le D_0 C_* .\]
+右辺は $N$ に依存しない。これで分岐は不可能となり、分岐の純性で有限エタールとなる。代数閉包上のトーラスとアフィン空間の積の有限エタール被覆は、ある $[N]$ で引き戻すと自明になる。ここで第3章の全ての $N$ が効く。
+\clearpage
+\exercises
+\begin{exercise}
+$Q_v=t^{-2}$ でも外積は変わらないか。
+\end{exercise}
+\begin{proof}[解答]
+$dQ_v=-2t^{-3}dt$ だから変わらない。
+\end{proof}
+\begin{exercise}
+式(13)で判別式の項が見えない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+基礎体を固定し相対次数一で使うので定数に吸収できる。
+\end{proof}
+\begin{exercise}
+$e=3,N=10$ のとき分母指数 $a$ の下限は何か。
+\end{exercise}
+\begin{proof}[解答]
+$3a\ge10$ から $a\ge4$。
+\end{proof}
+\begin{exercise}
+$C_N$ の一様上界はどこで要るか。
+\end{exercise}
+\begin{proof}[解答]
+要らない。各 $N$ で先に $B$ を無限大にし、$C_N$ の係数を零にする。
+\end{proof}
+
+\chapter{剰余類から訪問頻度を求める}\label{c5}
+\Cl{原典 p.8 定理3.2、pp.24–25、p.30、pp.31–32 補題8.3、pp.35–36 系8.5。六乗根は本巻の計算例。}
+\section{消えずに残る座標}\label{surviving}
+有限な $r=r(X)$ の場合を考える。$M$ は第3章の条件に加えて $2h$ の倍数に取る。絶対値が一より大きい $X$ の共役は $\zeta X$ の形であり、各 $\zeta$ の位数の最小公倍数が $h$ である。$M$ 乗ではこれらの差が消えるが、$c$ 乗の係数で違いが戻ってくる。
+
+座標 $i$ で違いを生む因子は $\zeta^{cD_i}$。また $\sigma(X^a)=X^b$ なら $\sigma$ の位数 $t$ を使って $X^{a^t}=X^{b^t}$、従って $a=b$。異なる指数は混ざらない。このため第3章の射影 $\pi$ が残す座標は
+\[J_c=\{i:h\mid cD_i\},\qquad p_c=\#J_c .\]
+ここで $J_c$ は添字集合で、第3章の座標写像 $J$ とは用途が違う。$\delta=\gcd_i D_i$ とし、$\beta_j$ を共役として、その $M\delta/h$ 乗に対応する単項式を $y_j$ と書く。残った式は
+\[P_i([N]t)=\sum_{j=1}^d \beta_j^{cD_i/h} y_j^{ND_i/\delta},\qquad i\in J_c.\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){係数の一致\\$h\mid cD_i$};\node[alt,text width=31mm](b)at(4.6,0){残る式の本数\\$p_c$};\node[blk,text width=31mm](c)at(9.2,0){自由な変数の数\\$r$ と比較};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$c=0$ では $p_c=k$。すべての剰余類で成功するにはこの場合が一番厳しい。}
+\end{panel}
+\section{境目で平方写像が効く}\label{compare}
+$p_c<r$ なら原典の補題8.3を使う。非単数では独立な $y_j$ の正の冪の和、単数では最後の変数を他の積の逆数で置き換えた和、Salem では逆数の対を含む和になる。いずれも指数は正で相異なり、各正の冪の係数は非零である。補題は全ての $N$ に対して支配性と幾何学的一般ファイバーの整性を与える。後者が重要で、ヤコビアン行列の階数のみからは出ない。
+
+$p_c>r$ は次元だけで不可能。$p_c=r$ で支配的だとしても、関数体の拡大はすでに有限である。先に $[2]$ を行えば次数はさらに $2^r$ 倍になり、標数零の幾何学的一般ファイバーは複数点に分かれる。
+\begin{example}[二つの床の間の関係]
+$X=1+\sqrt3$、$a_j=\floor{X^j}$ とし $m$ は正の偶数とする。他の共役を $\gamma=1-\sqrt3$ とすれば $0<\gamma^m<1$、かつ $X^m+\gamma^m$ は整数だから $a_m+1$ に等しい。従って
+\[\frac{(a_m+1)^2-(a_{2m}+1)}2=(X\gamma)^m=(2^{m/2})^2 .\]
+左辺が平方である二次元の点を集めれば、次数二の被覆の像が偶数番目をすべて含む。$r=2$ の境目が見える。
+\end{example}
+\section{六乗根の残り方}\label{density}
+$X=(1+\sqrt3)^{1/6}$ とする。$\Q(\sqrt3)$ で $1+\sqrt3$ の生成するイデアルのノルムは $2$ で素イデアルとなる。従って $T^6-(1+\sqrt3)$ はここで Eisenstein。$\zeta_6 X$ も共役になり、六の倍数以外の冪では大きな共役が残る。よって $h=6,r=2$。
+\begin{panel}
+\begin{tikzpicture}[x=1.27cm,y=.74cm]
+\foreach \i in {0,...,5}{\node at(\i,3.04){$\i$};}
+\node[anchor=east]at(-.75,3.04){$c$};
+\foreach \j/\d in {2/2,1/3,0/6}{
+\node[anchor=east]at(-.75,\j){$D=\d$};
+\foreach \i in {0,...,5}{\draw[slate!40] (\i-.47,\j-.45)rectangle(\i+.47,\j+.45);}}
+\foreach \i in {0,3}{\fill[tealbook](\i,2)circle(3pt);}
+\foreach \i in {0,2,4}{\fill[tealbook](\i,1)circle(3pt);}
+\foreach \i in {0,...,5}{\fill[tealbook](\i,0)circle(3pt);}
+\foreach \i in {0,2,3,4}{\draw[coral,thick](\i-.44,-.48)rectangle(\i+.44,2.48);}
+\end{tikzpicture}
+\captionof{figure}{指数を $2,3,6$ とする。点は $6\mid cD$ の場所。橙の四列は二個以上の点を持つ。}
+\end{panel}
+原典の定理3.2は失敗する類の有界な丸め全体を一つの薄い集合に入れる。成功する類では、任意に固定した薄い集合への訪問は有限。従って $m\le H$ での訪問回数は高々 $(4/6)H+O_T(1)$ で、ある一つの集合で $(4/6)H+O(1)$ が達成される。これは一つの固定集合についての上密度を最大化した値である。
+\clearpage
+\exercises
+\begin{exercise}
+図の六列の $p_c$ を順に書け。
+\end{exercise}
+\begin{proof}[解答]
+$3,1,2,2,2,1$。
+\end{proof}
+\begin{exercise}
+指数を $2,3$ のみにすると最大上密度はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+両方が残るのは $c=0$ だけだから $1/6$。
+\end{proof}
+\begin{exercise}
+$D_1=6$ のみではどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$p_c=1<2$ で全て成功し、最大上密度は零。
+\end{proof}
+\begin{exercise}
+二次の例で $m=2$ の式を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$a_2=7,\ a_4=55$ だから $(64-56)/2=4$。
+\end{proof}
+\chapter{根の並べ方を保つ}\label{c6}
+\Cl{原典 pp.20–23 補題7.1、7.2と定理 II の証明、p.41 系9.2。ここでは第4章の結論を根の存在の検査につなぐ。}
+\section{一般点で根を持たない式}\label{roots}
+すべての類で $(\mathrm G_c)$ を仮定する。$\mc U$ が失敗すれば、次数の上限は固定したまま $\eta=1/j$ を順に取り、失敗する $m$ を狭義増加に選べる。すると $L_m(z),h(F),d(K)$ はすべて $o(m)$ となる。
+
+まず $\Q(Y)$ 上既約で $H$ 次数二以上の式を考える。特殊化後に有理根が無限回存在すれば、パラメータを固定した関数体で被覆に持上げを得る。第4章の議論でトーラスの冪写像の後に被覆が分裂する。ところが $(\mathrm G_c)$ による相対代数閉性が、そこで得た根を一般の変数の関数体まで戻す。原典の補題7.1は定数の降下と係数だけの特殊化も行い、元の既約性と矛盾させる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){特殊化の有理根\\持上げを作る};\node[alt,text width=31mm](b)at(4.6,0){有限エタール\\冪で自明化};\node[blk,text width=31mm](c)at(9.2,0){一般の根\\既約性に反する};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{有理根の有無で最初の矛盾を得る。根を戻すには冪写像を合成した後の幾何学的条件が要る。}
+\end{panel}
+$K$ が動く場合には、各埋め込み $\sigma$ で根 $r_\sigma$ を一つずつ選び、$\sum_\sigma\sigma(c)r_\sigma$ が根の組を区別するように $c\in K$ を取る。特殊化した $K$ 有理根からはトレースが得られる。補題7.2では判別式の条件から小さな基底を作り、この有理根の検査に戻す。
+\section{群の位数の低下を見つける}\label{orbit}
+根が五個なら並べ方は $5!=120$ 通り。異なる根をすべて並べた列を固定する置換は恒等置換だけである。従って一般の置換群 $G$ が作る各軌道は $\#G$ 個の列を含む。
+
+次数と分離性を保ったとき、適切に根にラベルを付ければ特殊化後の群は $G$ の部分群になる。原典 p.22 では各並べ方に対して $\sum t^{i-1}\alpha_i$ の値が異なるような整数 $t$ を選び、最小多項式の特殊化でこの包含を示す。
+\begin{panel}
+\begin{tikzpicture}[x=1.08cm,y=.65cm]
+\foreach \i/\u in {0/123,1/231,2/312,4/132,5/321,6/213}{\node at(\i,0){$\u$};}
+\draw[tealbook,rounded corners,thick](-.56,-.58)rectangle(6.56,1.75);
+\draw[coral,rounded corners](-.48,-.43)rectangle(2.48,.46);
+\draw[coral,rounded corners](3.52,-.43)rectangle(6.48,.46);
+\node at(3,1.07){$S_3$};
+\node at(1,-1.18){$A_3$};\node at(5,-1.18){$A_3$};
+\end{tikzpicture}
+\captionof{figure}{三根での模型。$S_3$ では全体が一軌道。$A_3$ に下がれば大きさ三の不変集合が生まれる。}
+\end{panel}
+位数が $j<\#G$ に落ちたとすれば、特殊化後には $j$ 個の並べ方からなる不変集合があり、一般にはない。部分集合を区別する値を根にした分解式を作れば、この差は $K$ 有理根の出現となる。各次数の上限に応じて有限通りの大きさだけを調べればよい。原典の図4はこの分解式に補題7.2を適用する順序を説明している。
+\section{指数を固定できる理由}\label{varying}
+序章に戻り $r(X)>2$ とする。$D_m=a_{2m}-a_m^2$ は十分先で $0,1$ を避ける。$D_m=s_m b_m^2$、$s_m$ は平方因子を持たない正の部分、すなわち奇数回現れる素数の積とする。$V=Y_2-Y_1^2$ とおけば
+\[H^2-s_m V\]
+は $V$ に関して Eisenstein で一般には既約。特殊化では $H=s_m b_m$ を根に持つ。係数の高さは $\log s_m$、床の誤差に対して $L_m=0$。従って一様特殊化の対偶から、十分先で $\log s_m>\eta m$ となる。
+\[D_m=y^e\ \Longrightarrow\ s_m\le\abs y,\qquad e\le\frac{\log D_m}{\log s_m}<\frac{m\log X+\log2}{\eta m}.\]
+これで可能な $e\ge2$ が有限個になる。各 $H^e-V$ に固定した式の議論を使えば、一斉に完全冪を排除できる。
+\clearpage
+\exercises
+\begin{exercise}
+並べ方を固定する置換が恒等置換だけなのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+すべての根が一度ずつ現れ、各位置の根を固定するから。
+\end{proof}
+\begin{exercise}
+図で $A_3$ は三つの根に推移的か。
+\end{exercise}
+\begin{proof}[解答]
+推移的である。既約性のみを見てもこの群の低下は検出できない。
+\end{proof}
+\begin{exercise}
+$D=72$ で $D=s b^2$ とせよ。
+\end{exercise}
+\begin{proof}[解答]
+$72=2^3 3^2$ だから $s=2,\ b=6$。
+\end{proof}
+\begin{exercise}
+指数の上界で $s_m\le\abs y$ はなぜか。
+\end{exercise}
+\begin{proof}[解答]
+$s_m$ の各素因子は $y^e$ を割るので $y$ を割り、しかも $s_m$ は平方因子を持たない。
+\end{proof}
+
+\chapter{五次式の五つの根を動かす}\label{c7}
+\Cl{原典 p.1、pp.40–41 第9.1節、p.52 付録 A。ここでは等比数列型の五次式だけを扱う。素数の表は独立に計算した。}
+\section{一般の係数と等比数列の係数}\label{quintic}
+$q=(3/2)^m$ とする。元の式は
+\[\frac{x^6-q^6}{x-q}=(x+q)(x^2+qx+q^2)(x^2-qx+q^2)\]
+なので、分解体は $\Q(\sqrt{-3})$。一方、独立な変数 $Y_1,\ldots,Y_5$ で係数を置いた $x^5+\sum_{j=1}^5Y_jx^{5-j}$ では、根を独立な変数としてその基本対称式を取れば、すべての置換が係数を固定する。従って一般の群は $S_5$ である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$q^j$\\分解体の次数 $2$};\node[alt,text width=31mm](b)at(4.6,0){$Y_j$\\一般の群 $S_5$};\node[blk,text width=31mm](c)at(9.2,0){$\floor{q^j}$\\十分先で次数 $120$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中央から右への移行に定理 I を使う。左の曲線上への特殊化は中央の群を保たない。}
+\end{panel}
+$X=3/2$ は $r=\infty$ で、五座標とも床を取ったとき $L_m=0$。体と多項式が固定なら定義2.1の左辺は有界である。従って十分大きなすべての $m$ で係数を床に替えた式は $S_5$ を保つ。何番からかはこれで決まらない。
+\section{最初の項を手で確かめる}\label{primes}
+$m=1$ では $f=x^5+x^4+2x^3+3x^2+5x+7$。次の二つの剰余を調べる。
+\[\begin{aligned} f\bmod 2&=x^5+x^4+x^2+x+1,\\ f\bmod 5&=(x^2+2)(x^3+x^2+1).\end{aligned}\]
+前者は $0,1$ を根に持たず、唯一のモニック既約二次式 $x^2+x+1$ で割った余りは $1$ である。五次が可約なら次数二以下の因子があるので既約。後者は両因子とも $\F_5$ に根を持たず、異なる既約因子に分かれる。
+
+平方因子のない還元では、根の集合を還元しても点は重ならない。各素数の上で Frobenius の巡回長は各既約因子の次数に等しい。従ってガロア群には五巡回 $\sigma$ と、互いに交わらない二巡回と三巡回の積 $\tau$ がある。$\tau^3$ は互換である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,...,4}{\coordinate (p\i) at ({90+72*\i}:1.45);\node at ({90+72*\i}:1.86){$\i$};}
+\draw[tealbook,very thick](p0)--(p2)--(p4)--(p1)--(p3)--cycle;
+\draw[coral,ultra thick](p0)--(p2);
+\foreach \i in {0,...,4}{\fill[ink](p\i)circle(2pt);}
+\node[blk,align=left]at(5.25,0){$\sigma^i(0\,2)\sigma^{-i}=(i\ \ i+2)$\\添字は $5$ を法とする};
+\end{tikzpicture}
+\captionof{figure}{五巡回でラベルを一つずつ送る。距離二の互換なら図の星形、距離一なら五角形が得られ、ともに連結である。}
+\end{panel}
+連結なグラフの辺の互換は道に沿って両端の互換を生成する。従って群は $S_5$ である。ここで五次式が既約という情報だけでは、どの互換があるかは分からない。
+\section{一万項の検算で分かる範囲}\label{finite}
+各 $j=1,\ldots,5$ で $3^{jm}$ を $2^{jm}$ で割った商を求め、素数を小さい順に調べた。表はそれぞれの分解の型が最初に出た素数である。
+\begin{center}\small\begin{tabular}{rrr}\toprule $m$&$(5)$&$(2,3)$\\\midrule 1&2&5\\2&2&47\\3&2&17\\4&2&3\\5&11&5\\23&13&5\\$3\,841$&13&271\\$10\,000$&11&7\\\bottomrule\end{tabular}\end{center}
+全項で二つの型を確認した。$1\le m\le10\,000$ で最大の素数は $271$。序章の $D_m$ は同じ範囲で整数平方根を二乗して照合し、平方になる添字は $1,2,4,23$ だった。
+\notice{二つの結論の間}{ある $m_0$ 以降の理論と一万以下の検算を合わせても、$m_0>10\,001$ ならその間の添字は残る。二つの結果から「すべての正整数」とは結論できない。}
+\clearpage
+\exercises
+\begin{exercise}
+$q$ から決まる五次式で、$x=q$ は根か。
+\end{exercise}
+\begin{proof}[解答]
+各項 $q^5$ の和は $6q^5\ne0$。分母の零点は消えている。
+\end{proof}
+\begin{exercise}
+$\F_5$ で $x^3+x^2+1$ の五つの値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$0,1,2,3,4$ の順に $1,3,3,2,1$。どれも非零。
+\end{proof}
+\begin{exercise}
+道の長さが二のとき両端の互換を作れ。
+\end{exercise}
+\begin{proof}[解答]
+$(ab)(bc)(ab)=(ac)$。
+\end{proof}
+\begin{exercise}
+五巡回のほかに三巡回だけが分かったときも $S_5$ といえるか。
+\end{exercise}
+\begin{proof}[解答]
+どちらも偶置換で、$A_5$ も含む。これだけではいえない。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{丸めと薄い集合}
+\begin{indexsheet}
+\indexrow{square}{rounded algebraic powers}{丸めた代数的数の冪}{1 標題}
+\indexrow{square}{discrepancy}{差、食い違い}{1 序論}
+\indexrow{image}{thin set}{薄い集合}{1 序論}
+\indexrow{fixed}{perfect power}{完全冪}{1 概要}
+\indexrow{thin}{universal Hilbert property}{普遍 Hilbert 性}{1 序論}
+\indexrow{thin}{repeated visits}{繰り返す訪問}{1 序論}
+\indexrow{specialize}{uniform specialization}{一様特殊化}{2 定理 I}
+\indexrow{specialize}{separability}{分離性}{4 定義2.1}
+\indexrow{specialize}{absolute Galois group}{絶対ガロア群}{4 定義2.1}
+\indexrow{avoid}{polynomial tests}{多項式による判定}{4 命題2.2}
+\indexrow{avoid}{transitivity}{推移性}{4 命題2.2}
+\indexrow{threshold}{threshold}{境目、閾値}{2 定理 I}
+\indexrow{threshold}{Pisot unit}{Pisot 単数}{2 第1節}
+\indexrow{rank}{multiplicative group}{乗法群}{2 定理 I}
+\indexrow{salem}{reciprocal pair}{逆数の対}{25 第8節}
+\end{indexsheet}
+\clearpage
+\section*{局所的な近似と被覆}
+\begin{indexsheet}
+\indexrow{local}{local approximations}{局所近似}{5 §3.1}
+\indexrow{local}{residue class}{剰余類}{5 §3.1}
+\indexrow{local}{infinite place}{無限素点}{5 §3.1}
+\indexrow{split}{row echelon form}{階段形}{6 §3.1}
+\indexrow{split}{uniformly bounded errors}{一様有界な誤差}{6 補題3.1}
+\indexrow{geometry}{geometric generic fiber}{幾何学的一般ファイバー}{6 §3.2}
+\indexrow{geometry}{dominant}{支配的な}{6 §3.2}
+\indexrow{logform}{local changes of basis}{局所的な基底変換}{10 第4節}
+\indexrow{logform}{transcendence basis}{超越基底}{13 §5.1}
+\indexrow{count}{truncated height inequality}{切断型高さ不等式}{15 §5.3}
+\indexrow{count}{counting term}{計数項}{15 §5.3}
+\indexrow{pole}{ramified divisor}{分岐因子}{16 §5.4}
+\indexrow{pole}{positive weight}{正の重み}{12 補題4.3}
+\indexrow{pole}{omitted weight}{除いた行の重み}{19 第6節}
+\indexrow{pole}{branch locus}{分岐軌跡}{19 定理6.1}
+\end{indexsheet}
+\clearpage
+\section*{訪問回数とガロア群}
+\begin{indexsheet}
+\indexrow{surviving}{lists of exponents}{指数の列}{35 §8.6}
+\indexrow{compare}{distinct positive integers}{相異なる正整数}{31 補題8.3}
+\indexrow{density}{largest upper density}{最大上密度}{36 系8.5}
+\indexrow{density}{bounded rounding}{誤差が有界な丸め}{8 定理3.2}
+\indexrow{roots}{rational roots}{有理根}{20 §7.1}
+\indexrow{roots}{moving field}{変動する体}{20 第7節}
+\indexrow{orbit}{subgroup inclusion}{部分群の包含}{22 第7節}
+\indexrow{orbit}{resolvent}{分解式}{23 図4}
+\indexrow{varying}{varying exponent}{可変の指数}{41 §9.2}
+\indexrow{varying}{squarefree}{平方因子のない}{41 §9.2}
+\indexrow{quintic}{splitting field}{分解体}{40 §9.1}
+\indexrow{quintic}{symmetric functions}{対称関数}{40 §9.1}
+\indexrow{primes}{Frobenius element}{フロベニウス元}{52 付録 A}
+\indexrow{primes}{cycle types}{巡回置換の型}{52 付録 A}
+\indexrow{finite}{integer division}{整数除算}{52 付録 A}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Yuri Odagiri, \orig{\textit{Universal Hilbert sets from rounded algebraic powers}}（Hexagon 2612.12131v1）。
+
+\paragraph{原典の二つの道筋}
+\orig{Odagiri の第1版} で閾値だけを計算したいときは、定理 II を認めて第8節へ進める。分岐を調べる場合は第4節の重みから式(13)を経て定理6.1に進む。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&読む内容&本巻\\\midrule pp.1–5&定理 I と命題2.2&序章、第1–2章\\pp.5–9&局所係数と定理 II&第3章\\pp.10–19&基底変換と分岐&第4章\\pp.24–36&共役の階数、補題8.3、系8.5&第2、5章\\pp.20–23&二段階の根の検査&第6章\\p.41&系9.2 の指数の制限&第6章\\pp.40–41、52&五次式と有限計算&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{定理の入力}
+原典の文献 [13] の \vojref{定理 A} は滑らかな固有多様体と被約正規交差因子についての不等式である。変動する体を後で扱える理由は第7節のトレースの構成にある。係数の高さの詳細と分岐の純性の仮定はそれぞれ pp.21–23、p.19 を参照。
+\paragraph{計算と形式化}
+\rphref{著者の公開資料} と原典 pp.52–57 に計算範囲と形式化の説明がある。本巻は等比型の五次式を有限体上で因数分解し、差の平方判定も整数演算でやり直した。別の五次式や群の同時特殊化の数値検証は行っていない。
+\notice{近くの問い}{有界な誤差で近くの整数を取ることと、最近接整数を必ず選ぶことは違う。本巻の閾値の主張には前者で十分である。}
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
