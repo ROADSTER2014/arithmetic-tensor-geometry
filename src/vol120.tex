@@ -1,0 +1,886 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第120巻　算術テンソル幾何と単純漸化式の非負性　v01},pdfsubject={支配項の打ち消しとトーラス上の回転},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第120巻\quad 算術テンソル幾何と単純漸化式の非負性}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://arxiv.org/pdf/2612.33319v1}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://arxiv.org/abs/2612.33319v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\auditref}[1]{\href{https://github.com/fcescob/skolem/blob/v1.0.0/Audit.lean}{#1}}
+\newcommand{\positiveref}[1]{\href{https://github.com/fcescob/skolem/blob/v1.0.0/Positive.lean}{#1}}
+\newcommand{\growthref}[1]{\href{https://github.com/fcescob/skolem/blob/v1.0.0/Effective/Growth.lean}{#1}}
+\newcommand{\jacobref}[1]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/EffectiveVojta/Transfer/NumberFieldJacobian.lean}{#1}}
+\newcommand{\tori}{\mathbb T}
+\newcommand{\brot}{B_{\mathrm{rot}}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\dlogg}{\mathrm d\log}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,120};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第120巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){単純漸化式の非負性};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){支配項の打ち消しとトーラス上の回転};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\draw[white!75!ink,thick](-26,0)circle(23);
+\draw[white!40!ink](-52,0)--(0,0);
+\draw[white!40!ink](-26,-26)--(-26,26);
+\draw[sun,ultra thick](-26,0)++(171.89:23) arc (171.89:188.11:23);
+\foreach \n in {0,...,16}{
+\draw[white!21!ink](-26,0)--++({11.421186*\n}:23);
+\fill[sea](-26,0)++({11.421186*\n}:23)circle(1.03);}
+\fill[sun](-26,0)++(182.739:23)circle(1.55);
+\draw[white!48!ink](11,0)--(59,0);
+\foreach \x/\n/\v in {16/14/16.97,29/15/.486,42/16/-2.95,55/17/6.79}{
+\draw[sea,thick](\x,0)--(\x,\v);\fill[sea](\x,\v)circle(1.3);\node[white]at(\x,-12){$\n$};}
+\draw[sun,thick](42,0)--(42,-2.95);\fill[sun](42,-2.95)circle(1.55);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle w=\frac{99+20\ii}{101},\qquad 99+100\operatorname{Re}(w^{16})<0$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 初項が $199$、次が $19\,899$、その次が $1\,949\,999$。この三つから作るある三次漸化式では、十五番目までの項はすべて正である。ところが十六番目で突然、負になる。その直後にはまた正に戻る。
+
+ひとつ負の項があれば「全項が非負」は崩れる。負の項が見つからないとき、いつ検査を終えられるだろうか。最大の絶対値を持つ根の打ち消しと、単位円の回転が負の領域に入る時刻を順に調べる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Francesco Baccetti, \orig{\textit{The Skolem problem in arbitrary order and positivity for simple recurrences}}（arXiv 2612.33319v1）。\sourcepageref{arXiv 第1版}、2026年12月15日提出、全13ページ。p.10 定理6.1を扱う。p.1 に GPT-6.3 Astra と行った研究、p.13 に著者が研究と検証を指揮した旨の記載がある。
+\section*{前提と範囲}
+\bookref{118-有理数列のSkolem問題}{第118巻}の剰余類と \bookref{8-Vojta予想}{第8巻}の高さを参照。本巻では有効な Vojta 不等式の証明に使う算術ヤコビアン評価まで戻る。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左は $1,w,\ldots,w^{16}$。左端の黄の弧の内側では実部が $-0.99$ より小さい。右は十四番目から十七番目の項を $101^n$ で割った値。負になる点だけ黄にした。}
+\chapterfree{最初の負の項はどこまで遅れ得るか}\label{map}
+\noindent 符号が回転で決まる時刻と、回転が負の領域に届く時刻とは別の問題である。最後に二つの時刻をまとめて、元の列の検査範囲を得る。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　問い}\\すべての項と\\十分先の項};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　剰余類}\\単純性と\\係数の一様な評価};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　打ち消し}\\算術ヤコビアン\\二組の対数微分};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　局所成長}\\消えないことから\\大きさの下界へ};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　支配項}\\絶対値の差と\\符号が決まる時刻};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　負の領域}\\回転の閉包と\\臨界値の代数性};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　停止条件}\\二つの探索と\\元の添字への復元};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　計算例}\\零点の直接証明と\\七番目の負の項};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 表紙の回転は序章、第4章、第5章で追う。第7章の四次漸化式では、回転だけを見ると正しい符号を得られない時刻が実際にある。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　零にならずに符号が変わる}\label{zero}
+\Cl{原典 p.1 式(1.1)、p.10 定理6.1。表紙の三次漸化式は本巻の例である。添字は零から始め、零も非負に含める。}
+\section{十六番目で起きること}\label{example}
+表紙の初期値 $u_0=199,\ u_1=19\,899,\ u_2=1\,949\,999$ と、次の漸化式を用いる。
+\[u_{n+3}=299u_{n+2}-30\,199u_{n+1}+1\,030\,301u_n.\]
+特性多項式は $(X-101)(X^2-198X+10\,201)$。三つの根は $101,99+20\ii,99-20\ii$ であり、すべての絶対値が $101$ である。初期値を確かめれば
+\[u_n=99\cdot101^n+100\operatorname{Re}\bigl((99+20\ii)^n\bigr)\]
+を得る。ここで実部は冪を取った後に読む。$w=(99+20\ii)/101$ とすると $u_n/101^n=99+100\operatorname{Re}(w^n)$。
+\begin{center}\small\begin{tabular}{rrrrrr}\toprule $n$&13&14&15&16&17\\\midrule $u_n/101^n$&13.7584&5.0926&0.1459&$-0.8858$&2.0384\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1.9cm,y=.22cm]
+\draw[ax](-.55,0)--(4.65,0)node[right]{$n$};
+\foreach \x/\y/\n in {0/13.758/13,1/5.093/14,2/.146/15,3/-.886/16,4/2.038/17}{
+\draw[tealbook,thick](\x,0)--(\x,\y);\fill[tealbook](\x,\y)circle(2pt);\node at(\x,-2.6){$\n$};}
+\draw[coral,thick](3,0)--(3,-.886);\fill[coral](3,-.886)circle(2.5pt);
+\node[above]at(2.45,6){$u_n/101^n$};
+\end{tikzpicture}
+\captionof{figure}{正の数で割って縦の尺度をそろえた。十五番目の値は正だが零に近く、十六番目では軸の下に移る。}
+\end{panel}
+$n=0$ から $15$ までは正であることを整数のまま直接確認できる。また $u_n\equiv99\pmod{100}$ だから、どの項も零にならない。零点集合が空だと分かっても符号を決める仕事が残る。
+\clearpage
+\section{二つの問いを分ける}\label{sign}
+\begin{definition}[単純な整数漸化式]
+$N\ge1$、初期値 $a_i$ と係数 $c_i$ は整数とし
+\[u_i=a_i\ (0\le i<N),\qquad u_{n+N}=\sum_{i=0}^{N-1}c_i u_{n+i}.\]
+特性多項式 $f(X)=X^N-\sum_{i<N}c_i X^i$ が重根を持たないとき単純という。本巻の非負性の判定には、さらに $f(0)\ne0$ を課す。
+\end{definition}
+「すべての $n$ で $u_n\ge0$」と、「ある $n_0$ 以後はすべて $u_n\ge0$」を区別する。例えば $u_n=2^n-3$ は後者だけを満たす。根は二と一なので単純である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$-2,-1,1,5,13,\ldots$};\node[alt,text width=31mm](b)at(4.6,0){$n\ge2$ なら正};\node[blk,text width=31mm](c)at(9.2,0){全項が非負か\\答えは否};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一度負になっても十分先は正になり得る。先頭を外した議論だけでは答えが出ない。}
+\end{panel}
+\section{同じ整数で二つを扱う定理}\label{main}
+\begin{theorem}[原典の定理6.1]
+上の仮定に加え $\abs{c_i},\abs{a_i}\le M$ とする。全域で計算可能な関数 $S(N,M)$ が存在し、$S=S(N,M)$ について次が成り立つ。
+\begin{enumerate}
+\item $0\le n\le S$ で常に $u_n\ge0$ なら全項が非負。
+\item 十分先の項がすべて非負なら、すでに $n\ge S$ の全域で非負。
+\end{enumerate}
+\end{theorem}
+$S$ は入力の大きさだけで決まる共通の限界であり、その列で負になる最初や最後の添字と等しい必要はない。実数の符号を無限精度で試す代わりに、最終段階では有限個の整数を比較すればよい。
+\exercises
+\begin{exercise}
+表紙の $w$ が単位円上にあることを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$99^2+20^2=10\,201=101^2$。
+\end{proof}
+\begin{exercise}
+表紙の列が法百で一定であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$(99+20\ii)^n$ の実部は整数で、$101^n\equiv1\pmod{100}$。従って常に九十九に合同。
+\end{proof}
+\begin{exercise}
+$u_n=(-1)^n$ は十分先で非負か。
+\end{exercise}
+\begin{proof}[解答]
+いいえ。いくら先にも奇数の添字があり、そこで $-1$ になる。
+\end{proof}
+\chapter{剰余類に分けて同じ底をまとめる}\label{c1}
+\Cl{原典 p.1 式(1.2)、pp.7–9 第4節。論文の順序を少し変えて、どの指数和に打ち消しの評価を用いるかを先に決める。}
+\section{一の冪根の比を取り除く}\label{period}
+特性多項式の分解体を $F$、$d=[F:\Q]$ とする。ガロア群が根の置換として忠実に作用するので $d\le D=N!$。原典の共通の周期は
+\[P=\bigl((2D)^{D+1}\bigr)!.\]
+位数 $l$ の一の冪根が $F$ にあれば $\varphi(l)\le D$。$\varphi(l)^2/l\ge1/2$ から $l\le2D^2\le(2D)^{D+1}$ なので $l\mid P$。この短い確認は \bookref{118-有理数列のSkolem問題}{第118巻} の方法を用いた。
+各 $0\le j<P$ について $n=N+Pm+j$ と書く。単純で零根のない場合には $u_n=\sum_\alpha c_\alpha\alpha^n$ だから
+\[v_m=u_{N+Pm+j}=\sum_{i=1}^s a_i' b_i^m.\]
+次のように整理する。$\alpha^P=b_i$ が等しい項の $c_\alpha\alpha^{N+j}$ を足して $a_i'$ とし、零の係数を捨てる。残った異なる $b_i,b_l$ の比は一の冪根でない。もしそうなら元の根の比も一の冪根になり、すでに同じ組だからである。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$2^n+(-2)^n$\\周期二で分ける};\node[alt,text width=31mm](b)at(4.6,0){偶数なら $2\cdot4^m$\\奇数なら零};\node[blk,text width=31mm](c)at(9.2,0){空の和は\\非負と確定};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{この例では $n=2m$ または $2m+1$ とした。原典の $P$ はすべての入力を同時に扱うため大きい。}
+\end{panel}
+\section{正の高さを一様に押さえる}\label{sep}
+\begin{lemma}[原典の補題4.2]
+$K\ge d$ を整数とし $A=3^{3K},\ L_0(K)=(4A^2+1)^2$ と置く。$z\in F^\times$ が一の冪根でないなら $h(z)\ge1/L_0(K)$。
+\end{lemma}
+\begin{proof}
+逆なら $1,z,\ldots,z^{L_0(K)}$ はすべて異なり高さは一以下。異なる二点の差の逆数の高さは $2+\log2<3$。一つの複素埋め込みで、点は半径 $A$ の円板にあり、二点間距離は $1/A$ 以上となる。これは $\log\abs x\le d h(x)$ を点と差の逆数に適用すればよい。$2A$ 倍して両座標を切り下げると組は高々 $(4A^2+1)^2$ 個。同じ組に入る二点の距離は拡大後に $\sqrt2$ 未満だが、分離から二以上でなければならず矛盾。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.73cm,y=.73cm]
+\draw[slate!55,step=.73cm] (0,0)grid(5,4);
+\fill[mist](2,1)rectangle(3,2);\draw[tealbook,thick](2,1)rectangle(3,2);
+\fill[coral](2.12,1.13)circle(2pt);\fill[coral](2.82,1.84)circle(2pt);
+\draw[coral](2.12,1.13)--(2.82,1.84);
+\node[align=left,right]at(6,2){一つの升目では距離 $<\sqrt2$\\拡大した二点の距離 $\ge2$};
+\end{tikzpicture}
+\captionof{figure}{同じ升目に二点を入れた仮の図。高さの小さな冪が多すぎると、切り下げた後に衝突が起きる。}
+\end{panel}
+\section{入力から大きさを計算しておく}\label{bounds}
+原典の一般形では係数を多項式 $Q_i(m)$ とし、単純な場合 $Q_i=a_i'$。以後、$d$、正規化した対数判別式 $\delta_F=d^{-1}\log\abs{\operatorname{disc}F}$、項数、次数、底と各係数の高さが $k$ 以下で、異なる底の比の高さが $1/k$ 以上であることを「$k$ の条件」と呼ぶ。次の選択なら全剰余類で使える。
+\begin{align*}
+ R&=NM+M+1,\quad U_0=(N+M+2)^3,\\
+ K&=N+N!+R+P+U_0+PU_0,\qquad J=K(K+1),\\
+ D_0&=2K+2K^3,\qquad A_0=2J!\left(1+J(K+1)^4\right),\\
+ k&=K+D_0+A_0+L_0(K).
+\end{align*}
+$D_0$ は根の単項式から取った整基底候補の判別式による上界。$A_0$ は $m^t b_i^m$ の最初の $s(K+1)$ 個の値を並べ、係数をクラメルの公式で復元したときの高さの上界である。各底に対する一般化固有空間が独立なのでこの補間行列は正則となる。
+\clearpage
+\exercises
+\begin{exercise}
+$N=1$ のとき原典の共通周期はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$D=1$ で $(2D)^{D+1}=4$ だから $P=4!=24$。
+\end{proof}
+\begin{exercise}
+$3^n-(-3)^n$ で偶数と奇数の列を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+偶数側は零、奇数側は $6\cdot9^m$。
+\end{proof}
+\begin{exercise}
+高さの分離で $z$ が一の冪根のときはどこで止まるか。
+\end{exercise}
+\begin{proof}[解答]
+冪がすべて異なるという最初の仮定が成立しない。
+\end{proof}
+\begin{exercise}
+$b_1=2,b_2=4$ で $h(b_1/b_2)$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$h(1/2)=\log2$。絶対値が一未満でも高さは正である。
+\end{proof}
+\chapter{算術ヤコビアンが打ち消しを制限する}\label{c2}
+\Cl{原典 pp.2–6 定理2.1、式(2.5)、補題2.2と2.3。\jacobref{算術ヤコビアン評価の数体版} を原典がどこで使うかを追う。}
+\section{素数を一度だけ数える量}\label{support}
+$F$ の場所 $v$ で $\ell_v(x)=\log\abs{x}_v$ とし、対応する $\Q$ の場所を $w$ とする。$[F_v:\Q_w]/d$ を重みとする和を $\av$ と書く。無限の場所では $\tau_v=0$、$p$ の上では $\tau_v=(\log p)/e_v$ と置く。$e_v$ は分岐指数である。
+\[h(x)=\av\max(0,\ell_v(x)),\qquad R_F(x)=\av\bigl(\tau_v\ind_{\ell_v(x)\ne0}\bigr).\]
+$R_F$ は分子と分母の素因子を重複なしで数える。したがって積公式から
+\[R_F(xy^m)\le R_F(x)+R_F(y)\le2h(x)+2h(y)\qquad (m\ge0).\]
+\begin{example}
+$x=3/5,\ y=2$ とすると $m\ge1$ で $R_{\Q}(xy^m)=\log30$。高さ $h(xy^m)=\log\max(3\cdot2^m,5)$ は一定でない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$3\cdot2^m/5$};\node[alt,text width=31mm](b)at(4.6,0){分子と分母の素数\\$2,3,5$};\node[blk,text width=31mm](c)at(9.2,0){$R_{\Q}=\log30$\\$m$ によらない};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{指数が大きくなっても、底を固定したときの素数の寄与は増えない。}
+\end{panel}
+\section{和が各項よりずっと小さいとき}\label{cancel}
+\begin{theorem}[打ち消しの評価]
+$d\le k,\ 1\le s\le k,\ x_i\in F^\times,\ H\ge0$ とし、$h(x_i)\le kH$ および $h(x_i/x_j)\ge H$（$i\ne j$）を仮定する。$S_x=\sum_i x_i$ が零、または非零で、ある一つの場所 $v$ において全項で $\ell_v(x_i)-\ell_v(S_x)\ge H$ ならば
+\[H\le C(k)\left(1+\delta_F+\tau_v+\sum_i R_F(x_i)\right).\]
+ここで $C$ は全域で計算可能である。零の場合には無限の場所を選べる。
+\end{theorem}
+非零の場合の仮定は $\abs{S_x}_v\le e^{-H}\abs{x_i}_v$ がすべての $i$ について成り立つこと。小さい項を一つ探し、それを取り除いて再び同じ定理を使うために、この量化が重要になる。
+\paragraph{上界の探索}
+$W=1+\delta_F+\tau_v+\sum R_F(x_i)$ とする。原典は整数 $b$ と、$bW<H$ を排除する有限の証明書を対にして列挙する。算術ヤコビアン評価などから得られる有限の一階理論を固定し、そのもとで証明書を検査する。$H$ や対数を実際に比較する手続きは要求しない。
+\section{二組の対数微分と項数の降下}\label{frames}
+証明書を一つも見つけられないと仮定する。有限個の候補は最大のものが失敗すれば同時に失敗する。完全性とコンパクト性を使い、可算飽和なモデルで全標準整数 $b$ に対し $bW<H$ となる状況を得る。以下の $o(H)$ は任意の標準正整数 $l$ について $l\abs z\le H$ という意味で、$z\preceq_H0$ は $lz\le H$ と片側だけを要求する。$H$ はどの標準整数よりも大きく、$W=o(H)$。
+モデル内で $L=\Q(x_1,\ldots,x_s)$ を考える。体の次数を示す内部の数が有界でも、外から見た $L$ は超越元を持ち得る。$\dlogg y=\mathrm dy/y$ と書き、$\dlogg x_i$ から微分の基底を選ぶ。基底と、一つの要素を $\dlogg z$ に置き換えた組の行列式は $1,c$。$c$ はその座標である。
+\[G=\max(-P_0,\ell(c)-P_1),\qquad \av G-\delta_F\preceq_H0.\]
+これは $c\ne0$ のときの式(2.5)で、$P_j$ は各組の局所寄与 $\tau_w\ind_{\ell_w\ne0}$ の最大値と零との最大を表す。$\av P_0=o(H)$。$R_F(z)=o(H)$ なら $\av P_1=o(H)$ でもあり、$\max(0,\ell(c))\le G+P_0+P_1$ から $h(c)=o(H)$。一般の $z$ では $G+P_0\ge0$ とその平均から、固定した場所で $\ell_v(c)\preceq_H0$ を得る。
+\paragraph{一項を消去する}
+異なる二項で対数微分が同じなら比は $\Q$ 上代数的となり、高さが有界で分離に反する。従ってある座標で $d_i\ne d_j$。同じ座標で $\dlogg S_x$ を $e$ とし、和が零なら $e=0$ と定める。
+\[\sum_l (d_l-d_j)x_l=(e-d_j)S_x.\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){最小項数の反例};\node[alt,text width=31mm](b)at(4.6,0){$j$ 番目を消す\\$i$ 番目は残る};\node[blk,text width=31mm](c)at(9.2,0){より短い反例\\最小性に矛盾};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{対数微分で得た係数の高さが小さいため、項数を減らしても必要な分離が残る。}
+\end{panel}
+生き残る係数の高さは $o(H)$。比の高さの変化も $o(H)$ なので、比の高さが $o(H)$ でないという性質は保たれる。右辺が非零なら $\ell_v(e-d_j)\preceq_H0$、左辺の係数の局所対数は絶対値で $o(H)$。従って短い和に、和より大きすぎない項があれば元の和にも存在する。原典の補題2.3はこの弱めた条件で最小反例を排除する。これで証明書の探索が停止する。
+\exercises
+\begin{exercise}
+$R_\Q(2^{20}/3^7)$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+分子と分母の素数を一度ずつ数え $\log6$。
+\end{proof}
+\begin{exercise}
+$\ell_v(x_i)-\ell_v(S_x)\ge H$ を絶対値に直せ。
+\end{exercise}
+\begin{proof}[解答]
+$\abs{x_i}_v\ge e^H\abs{S_x}_v$。
+\end{proof}
+\begin{exercise}
+降下式で第 $j$ 項が消える理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+乗数が $d_j-d_j=0$ になるからである。
+\end{proof}
+\begin{exercise}
+$W\ge1$ のとき $12W<H$ なら $7W<H$ か。
+\end{exercise}
+\begin{proof}[解答]
+そうである。一つの最大候補で有限個の失敗を同時に扱える。
+\end{proof}
+\chapter{消えないことから大きさの下界へ}\label{c3}
+\Cl{原典 pp.6–7 補題3.1、命題3.2、系3.3。符号を決めるために、非零という情報を量的な下界に強める。}
+\section{いつから多項式値は零でないか}\label{eval}
+一般の指数和 $V(m)=\sum_{i=1}^s Q_i(m)b_i^m$ に第1章の $k$ の条件を課す。$s\ge1$ とし $Q_i$ は非零多項式、$b_i\ne0$。$q_i=Q_i(m)$ とすると
+\[h(q_i)\le(k+2)^3(1+\log(m+1)),\qquad q_i\ne0\quad(m>2^{(k+2)^4}).\]
+第一式は単項式ごとに $k+k\log(m+1)$ を使えばよい。第二式は $m$ が根なら $\log\max(1,m)\le\log2+h_{\rm proj}(Q_i)$ となることによる。係数の射影高さは各高さの和で押さえられ、$(k+1)k$ 以下である。
+$r\ge k$ を整数とし、原典の式(3.3)に従って次の数を取る。
+\begin{align*}
+ a&=4(k+2)^3,\qquad p=2r(k+1),\\
+ W_r&=a+C(p)(1+r+r(a+2r)),\\
+ T(k,r)&=2^{(k+2)^4}+(4rW_r)^2.
+\end{align*}
+ここでの $p$ は定理2.1の引数で、素数という条件はない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$m>T(k,r)$};\node[alt,text width=31mm](b)at(4.6,0){$\sqrt{m+1}>4rW_r$};\node[blk,text width=31mm](c)at(9.2,0){$W_r\sqrt{m+1}$\\$<m/(2r)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後は $m+1\le2m$ を使う。$m$ が大きければ平方根の項を確実に吸収できる。}
+\end{panel}
+\section{どの部分和でも一つの項を選べる}\label{subset}
+$\delta_F+\tau_v\le r$ とし、$m>T(k,r)$ に対して $t_0=\sqrt{m+1},\ H=m/(2r),\ x_i=q_i b_i^m$ と置く。$2h(q_i)\le at_0<H$ から
+\begin{align*}
+ h(x_i)&\le mk+h(q_i)\le pH,\\
+ h(x_i/x_j)&\ge m/k-at_0>H\qquad(i\ne j),\\
+ R_F(x_i)&\le2h(q_i)+2h(b_i)\le(a+2r)t_0.
+\end{align*}
+任意の空でない部分集合 $J$ で定理2.1を使おうとすると、その結論の右辺は $C(p)(1+r+r(a+2r))t_0<H$。従って打ち消しの仮定は成立し得ない。$S_J=\sum_{i\in J}x_i$ に対して
+\[S_J\ne0,\qquad \exists j\in J:\quad\abs{x_j}_v\le e^H\abs{S_J}_v.\]
+すべての項に対して言えるとはまだ限らない。
+\section{一つずつ除いて最大の項へ}\label{local}
+一つ選んだ項を除くと三角不等式で
+\[\abs{S_{J\setminus\{j\}}}_v\le(1+e^H)\abs{S_J}_v\le e^{2H}\abs{S_J}_v.\]
+これを繰り返す。最初に一番大きい項を選べなくても、いずれその項を除く番が来る。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$S_{123}$};\node[blk](b)at(4.1,0){$S_{13}$};\node[blk](c)at(8.2,0){$S_1$};
+\draw[go](a)--(b)node[midway,above]{$-x_2$}node[midway,below]{$\le e^{2H}$ 倍};
+\draw[go](b)--(c)node[midway,above]{$-x_3$}node[midway,below]{$\le e^{2H}$ 倍};
+\end{tikzpicture}
+\captionof{figure}{添字は残った項の集合。ここでは第二項、第三項の順に取り除いた。倍率は絶対値についての上限である。}
+\end{panel}
+各項を除く段階の評価を合わせると $\abs{x_i}_v\le e^{2sH}\abs{V(m)}_v$。また $\abs{q_i}_v\ge e^{-d h(q_i)}\ge e^{-kH}$。よって
+\[\abs{V(m)}_v\ge e^{-(2s+k)H}\max_i\abs{b_i}_v^m.\]
+$\tau_v\le k$ なら $r=5k(k+1)$ を選べる。$(2s+k)H\le m/k$ だから、原典の系3.3
+\[\abs{V(m)}_v\ge e^{-m/k}\max_i\abs{b_i}_v^m\qquad(m>T(k,5k(k+1)))\]
+が得られた。この下界は $k$ を大きく置き直すと指数部分が改善する。代わりに使い始められる時刻を計算し直す。
+\clearpage
+\exercises
+\begin{exercise}
+$Q_i$ が非零定数なら多項式の根を除く処理は必要か。
+\end{exercise}
+\begin{proof}[解答]
+個別には不要である。一般形の共通の上界をそのまま使ってもよい。
+\end{proof}
+\begin{exercise}
+$r\ge k$ から $m/k\ge2H$ が従う理由を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$2H=m/r$ であり $1/k\ge1/r$。
+\end{proof}
+\begin{exercise}
+$s=1$ のとき除去の途中で何回残りの和を評価し直す必要があるか。
+\end{exercise}
+\begin{proof}[解答]
+零回。最初の和が唯一の項である。
+\end{proof}
+\begin{exercise}
+$s\le k,\ r=5k(k+1)$ で $(2s+k)H\le m/k$ を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+左辺は $3km/(10k(k+1))=3m/(10(k+1))$ 以下であり、これは $m/k$ 以下。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{絶対値最大の根で符号を決める}\label{c4}
+\Cl{原典 pp.10–11 第6.1節、補題6.2。単純性を使い、各項の係数が $m$ に依存しない場合に戻る。}
+\section{最大の根が複数あるとき}\label{dominant}
+一つの非空の剰余類で複素埋め込みを固定し、次のように分ける。
+\begin{align*}
+ v_m&=\sum_i a_i'b_i^m,\qquad \rho=\max_i\abs{b_i},\qquad I=\{i:\abs{b_i}=\rho\},\\
+ Z_m&=\sum_{i\in I}a_i'b_i^m,\qquad w_i=b_i/\rho,\qquad
+ F(z)=\operatorname{Re}\sum_{i\in I} a_i'z_i.
+\end{align*}
+この章から $F$ は実数値関数を指す。$\tori=\{z\in\C:\abs z=1\}$ とし $w=(w_i)_{i\in I}\in\tori^{\# I}$ とすれば $\operatorname{Re}Z_m=\rho^m F(w^m)$。べき乗は各成分で行う。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate](-2.7,0)--(2.7,0);\draw[slate](0,-2.3)--(0,2.3);
+\draw[tealbook,thick](0,0)circle(2);
+\foreach \x/\y in {2/0,1.2/1.6,1.2/-1.6}{\fill[tealbook](\x,\y)circle(2.5pt);}
+\fill[coral](1.6,0)circle(2.5pt);
+\node[above right]at(1.2,1.6){$3+4\ii$};\node[below right]at(1.2,-1.6){$3-4\ii$};
+\node[above right]at(2,0){$5$};\node[below left]at(1.6,0){$4$};
+\node[align=left]at(6,0){$\rho=5$\\円周に三つ\\内部に一つ};
+\end{tikzpicture}
+\captionof{figure}{第7章の例の四根。半径五の円の内側には四だけがある。円周の三項は一緒に評価する。}
+\end{panel}
+\section{内側の根との隔たり}\label{gap}
+$i\notin I,\ l\in I$ に対し $x=b_i/b_l$ とする。$h(x)\le2k$ で $1-x\bar x$ は零でない。共役体との合成体で次数は高々 $k^2$、高さは $1+4k$ 以下。従って
+\[L=2\cdot3^{k^2(1+4k)},\qquad 1-\abs{x}^2\ge e^{-k^2(1+4k)}\ge2/L.\]
+$1-u\le e^{-u}$ から $\abs{b_i}\le \rho e^{-1/L}$。また $\abs{a_i'}\le e^{k^2}$ なので
+\[\abs{v_m-Z_m}\le k e^{k^2}\rho^m e^{-m/L}.\]
+一方、支配項だけに第3章の系を $q=k+2L$ で適用すると
+\[\abs{Z_m}\ge \rho^m e^{-m/q}\ge \rho^m e^{-m/(2L)}\qquad(m>T(q,5q(q+1))).\]
+後者は支配項の打ち消しを許しながらも、内側の項より遅くしか減らない下界である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){主な和の下界\\$e^{-m/(2L)}$};\node[alt,text width=31mm](b)at(4.6,0){残りとの比を取る\\$k e^{k^2-m/(2L)}$};\node[blk,text width=31mm](c)at(9.2,0){一未満なら\\符号が決まる};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$\rho^m$ で割った後の比較。中央は残りの絶対値を主な和の絶対値で割った量の上界。}
+\end{panel}
+\section{主な和が実数と分からなくてもよい}\label{match}
+\begin{lemma}[原典の補題6.2]
+\[t=1+T(q,5q(q+1))+2L(k+k^2)\]
+とすれば、$m\ge t$ で $v_m<0\ \Longleftrightarrow\ F(w^m)<0$。
+\end{lemma}
+\begin{proof}
+$\log k\le k$ なので上の比の上界は一未満。実数 $v_m$ に対して
+\[\abs{v_m-Z_m}^2=v_m^2-2v_m\operatorname{Re} Z_m+\abs{Z_m}^2<\abs{Z_m}^2.\]
+従って $2v_m\operatorname{Re}Z_m>v_m^2\ge0$。両者は零でなく同符号である。$\rho^m>0$ を使って結論が出る。
+\end{proof}
+支配項がすべての項を占める表紙の例なら初めから残りは零である。一般の場合は内側の根を捨ててもよい時刻が分かるまで待たなければならない。
+\clearpage
+\exercises
+\begin{exercise}
+根が $5,4,-3$ で三つの係数が非零なら、最大絶対値の根はどれか。
+\end{exercise}
+\begin{proof}[解答]
+五だけ。ここでは剰余類に分ける前の根を見ている。
+\end{proof}
+\begin{exercise}
+$x=4/5$ なら $1-\abs{x}^2$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$1-16/25=9/25$。
+\end{proof}
+\begin{exercise}
+$v=0$ で $\abs{v-Z}<\abs Z$ は成り立つか。
+\end{exercise}
+\begin{proof}[解答]
+両辺が同じになるので成り立たない。
+\end{proof}
+\begin{exercise}
+$Z=3+4\ii$ で $v=2$ は符号判定の仮定を満たすか。
+\end{exercise}
+\begin{proof}[解答]
+$\abs{2-Z}^2=17<25=\abs Z^2$ で満たす。$v$ と実部はどちらも正。
+\end{proof}
+\chapter{負の領域を初めて訪れるまで}\label{c5}
+\Cl{原典 pp.11–12 補題6.3、式(6.1)。点の座標が代数的でなくても、臨界値が代数的になることを使う。}
+\section{回転が動ける範囲}\label{closure}
+整数ベクトル $r=(r_i)$ に対し $z^r=\prod_i z_i^{r_i}$ と書く。
+\[\Lambda_w=\{r\in\Z^s:w^r=1\}.\]
+この部分群は有限生成なので、生成元を行に持つ整数行列 $A$ がある。指標による Kronecker の定理から、任意の $t$ に対し
+\[\ol{\{w^m:m\ge t\}}=H_A=\{z\in\tori^s:z^{A_j}=1\text{ が各行で成立}\}.\]
+従って $H_A$ に $F(z)<0$ となる点があれば、任意の時刻以後に負の訪問がある。これは負の領域が開集合であることによる。$F(z)=0$ というだけでは同じ議論はできない。
+\begin{example}[一つの座標に自由度が集まる例]
+$w=(1,\xi,\bar\xi)$、$\xi$ は一の冪根でない単位複素数とする。関係は第一座標が一で、第二と第三の積も一という二つで生成される。従って $H_A=\{(1,z,\bar z):\abs z=1\}$ である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate](-2.55,0)--(2.55,0);\draw[slate](0,-2.17)--(0,2.17);
+\draw[tealbook,thick](0,0)circle(2);
+\draw[coral,line width=2pt](171.89:2)arc(171.89:188.11:2);
+\foreach \i in {0,...,15}{\fill[ink]({11.421186*\i}:2)circle(1.45pt);}
+\fill[coral](182.739:2)circle(2.1pt);
+\draw[slate](-2.02,.16)--(-2.62,1.22)node[above]{$m=15$};
+\draw[slate](-2.02,-.12)--(-2.62,-1.22)node[below]{$m=16$};
+\node[align=left]at(5.1,0){$\xi=(99+20\ii)/101$\\$\operatorname{Re}z<-99/100$};
+\end{tikzpicture}
+\captionof{figure}{表紙の負の領域は単位円の左端の短い弧。十五番目の点は上端のすぐ外、十六番目は内側に入る。}
+\end{panel}
+\section{極小点から残す有限の条件}\label{critical}
+係数を $a_i$ と書き直し、$F(z)=\operatorname{Re}\sum_i a_i z_i$ とする。$w$ が整数行列 $A$ の関係を満たし、負の訪問があるなら、コンパクトな $H_A$ での最小値は負。最小点 $z$ から、$x\in\ker_{\R}A$ に沿う道 $(z_i e^{\ii x_i r})_i$ を考える。$r=0$ で微分すれば
+\[\sum_i\operatorname{Im}(a_i z_i)x_i=0.\]
+従って虚部を並べたベクトルは $A$ の行空間にある。両辺を $2\ii$ 倍するとある複素数 $\mu_j$ で
+\[a_i z_i-\bar a_i/z_i=\sum_j\mu_j A_{ji}.\]
+この条件は関係をすべて生成する行列に限らず、$w$ が満たすどの整数行列についても使える。証明書には、関係の基底を先に計算する手順を入れずに済む。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){負の訪問がある};\node[alt,text width=31mm](b)at(4.6,0){$H_A$ 上の極小点\\方向微分が零};\node[blk,text width=31mm](c)at(9.2,0){行列の行の結合\\式(6.1)};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{有限の条件として残すのは、負の値を持ち、表示した方程式を満たす点の存在である。}
+\end{panel}
+\section{代数的なのはどの値か}\label{value}
+\begin{lemma}[原典の補題6.3]
+次数も係数の絶対値も $p$ 以下の非零整係数多項式の根を、ここでは $p$ で制限された数と呼ぶ。$s,t\le p$ とし、$a_i,b_i$ はこの条件を満たし、$b_i\ne0$、$\abs{w_i}=1,\ w_i^2\bar b_i=b_i$ とする。ある $m\ge t$ で $F(w^m)<0$ なら、$t\le m\le\brot(p)$ にもそのような $m$ がある。$\brot$ は全域で計算可能である。
+\end{lemma}
+\paragraph{証明を追う}
+第2章と同様、負の訪問があるという状況から、各候補 $b$ までに負の訪問があることを保証する証明書を探す。停止しないとすると、可算飽和なモデルでどの標準の時刻 $m\ge t$ にも負の訪問がない。係数 $a_i,b_i$ は標準の整数係数と次数の制約を持つので $\Q$ 上代数的。$w_i$ も代数的である。
+有界な複素数から通常の複素数への標準部を $\circ$ で表す。非零の代数的数はその逆数も有界なので、標準部を取っても零にならない。従って代数的数上では単射である。$w^\circ$ の関係の生成行列 $A$ を選ぶと、これはモデル内の $w$ の関係でもある。通常の複素数では稠密性から $F^\circ$ は $H_A$ 全体で非負である。
+ところがモデル内には先の臨界点条件を満たす負の点 $z$ がある。座標 $z_i$ 自体が代数的かは分からない。そこで $\Q$ 上の微分を取る。
+\begin{align*}
+ \mathrm d(2F(z))&=\mathrm d\sum_i(a_i z_i+\bar a_i/z_i)\\
+ &=\sum_i(a_i z_i-\bar a_i/z_i)\dlogg z_i\\
+ &=\sum_j\mu_j\sum_i A_{ji}\dlogg z_i=0.
+\end{align*}
+最後は $z^{A_j}=1$ の対数微分である。標数零なので $F(z)$ が代数的となる。その負の符号は標準部にも残り、$z^\circ\in H_A$ における非負性と矛盾する。原典はこのように二つ目の探索を終える。
+\exercises
+\begin{exercise}
+$w=-1$ の冪の閉包は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\{-1,1\}$。単位円全体とは限らない。
+\end{proof}
+\begin{exercise}
+$F(z)=1+\operatorname{Re}z$ は単位円上で負になるか。
+\end{exercise}
+\begin{proof}[解答]
+最小は $z=-1$ で零。負の領域は空である。
+\end{proof}
+\begin{exercise}
+$z_1^2z_2^{-3}=1$ の対数微分を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\dlogg z_1-3\dlogg z_2=0$。
+\end{proof}
+\begin{exercise}
+負の値を持つ点の座標に直接、標準部の単射性を使えない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+座標が代数的とは限らないからである。原典は値の微分を調べる。
+\end{proof}
+\chapter{二つの時刻を一つの検査にまとめる}\label{c6}
+\Cl{原典 p.12 定理6.1の証明、p.13 第7節。原典の関数は存在だけでなく計算可能性も要求されている。}
+\section{回転に渡す数の大きさ}\label{size}
+第1章で選んだ $k$ は $a_i',b_i$ の次数と高さを押さえる。次数 $d\le k$、高さ $h(\alpha)\le k$ の代数的数の原始最小多項式の各係数は
+\[2^d\exp(d h(\alpha))\le2^k e^{k^2}\]
+で上から押さえられる。各係数が共役の積の和であり、項数は高々 $2^d$、最高次係数と各共役の絶対値の一以上の部分との積が $\exp(d h(\alpha))$ だからである。従って
+\[p=k+t+3^{2k(k+1)}\]
+なら項数と $t$ まで含めて補題6.3の条件を満たす。$w_i=b_i/\rho$ では $w_i^2\bar b_i=b_i$ も確かである。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){第1章の $k$\\次数と高さ};\node[alt,text width=31mm](b)at(4.6,0){第4章の $t$\\符号が一致};\node[blk,text width=31mm](c)at(9.2,0){第5章の $\brot(p)$\\負の訪問};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{空でない剰余類すべてで同じ $p$ を使えるよう、前の二量を含めた。}
+\end{panel}
+\section{元の番号でどこまで調べるか}\label{stop}
+\[U=t+\brot(p),\qquad S(N,M)=N+P(U+1).\]
+各 $m\le U$ はどの剰余類でも $N+Pm+j\le N+PU+(P-1)=S-1$。逆に $n\ge S$ なら $m>U$。ここで序章の二つの主張を証明する。
+\begin{proof}
+まず $u_0,\ldots,u_S$ が非負とする。それより先に負の項があれば対応する類は空でなく $m\ge t$。補題6.2で負の訪問となり、補題6.3で $t\le m'\le U$ にも負の訪問がある。もう一度補題6.2で列に戻れば、検査済みの範囲で負の項となり矛盾。
+次に十分先では常に非負とする。もし $n\ge S$ で負になれば同様に負の訪問がある。負の領域は開いており、回転のどの末尾も同じ群に稠密だから任意に先で負の訪問がある。そこでは補題6.2が使え、任意に先で負の項があることになり矛盾。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.68cm]
+\fill[sand](0,0)rectangle(2.4,1);\fill[mist](2.4,0)rectangle(8,1);
+\draw[ax](0,0)--(11.4,0)node[right]{$m$};
+\foreach \x/\s in {0/0,2.4/t,8/U,10.4/m_0}{\draw[slate](\x,0)--(\x,1.2);\node[below]at(\x,0){$\s$};}
+\node at(1.2,.5){直接};\node at(5.2,.5){回転で検出};
+\draw[coral,->,thick](10.4,1.4)to[bend right=21]node[above]{負なら戻せる}(5.5,1.4);
+\end{tikzpicture}
+\captionof{figure}{一つの類の内部で見る。$m_0>U$ の負の項から、緑の区間のどこかにある負の項を導ける。矢印は同じ値の再現を意味しない。}
+\end{panel}
+\section{検査手順と計算量}\label{formal}
+入力の段階で $f(0)\ne0,\ \gcd(f,f')=1$ を確かめ、係数と初期値の絶対値の最大を $M$ とする。原典の関数で $S$ を求めれば、最後に必要なのは整数の加算、乗算と符号判定である。どちらの証明書の探索も、実用的な実行時間の上界まで与えてはいない。
+\begin{center}\small\begin{tabular}{ll}\toprule 公開された宣言&扱う主張\\\midrule \growthref{\texttt{Effective.nonCancellation}}&局所での指数和の成長\\\positiveref{\texttt{Positive.thresholds}}&共通の検査範囲の計算可能性\\\auditref{\texttt{Audit.positivity}}&入力から計算できる真偽判定\\\bottomrule\end{tabular}\end{center}
+最後の宣言は、初期値リストと係数リストの長さが一致し、有理数上の特性多項式が分離的で定数項が非零という仮定を持つ。単純性を外した一般の列の全項非負性にまで結論を広げない。
+\exercises
+\begin{exercise}
+$w=b/\abs b$ で $w^2\bar b=b$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$b^2\bar b/\abs b^2=b$。
+\end{proof}
+\begin{exercise}
+$N=3,P=4,U=5$ と仮定して $S$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$3+4(5+1)=27$。数え方だけの例である。
+\end{proof}
+\begin{exercise}
+同じ例で $m=5,j=3$ は元の何番目か。
+\end{exercise}
+\begin{proof}[解答]
+$3+4\cdot5+3=26=S-1$。
+\end{proof}
+\begin{exercise}
+$f=(X-2)^2$ をこの判定に入れられるか。
+\end{exercise}
+\begin{proof}[解答]
+定数項は非零だが重根があるので定理6.1の仮定を満たさない。
+\end{proof}
+\chapter{絶対値五の三根と絶対値四の一根}\label{c7}
+\Cl{原典 p.12 例6.4。ここでは原典に合わせて $u_n$ の記号を使い直す。七番目の符号、零点の一意性と数表は本巻で補った。}
+\section{なぜ七番目で負になるか}\label{fourth}
+\[u_n=2\cdot5^n-(3+4\ii)^n-(3-4\ii)^n-4^n.\]
+特性多項式は $(X-5)(X^2-6X+25)(X-4)$。展開すると
+\[u_{n+4}=15u_{n+3}-99u_{n+2}+345u_{n+1}-500u_n.\]
+$A_n+\ii B_n=(2+\ii)^n$ と置く。$(2+\ii)^2=3+4\ii$ だから、$5^n=A_n^2+B_n^2$ と合わせて
+\[u_n=2(A_n^2+B_n^2)-2(A_n^2-B_n^2)-4^n=4B_n^2-4^n.\]
+ここで $A_{n+1}=2A_n-B_n,\ B_{n+1}=A_n+2B_n$。初期値は $(1,0)$ である。
+\begin{center}\small\begin{tabular}{rrrrrrrr}\toprule $n$&0&1&2&3&6&7&8\\\midrule $A_n$&1&2&3&2&$-117$&$-278$&$-527$\\$B_n$&0&1&4&11&44&$-29$&$-336$\\$u_n$&$-1$&0&48&420&$3\,648$&$-13\,020$&$386\,048$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$B_7=-29$};\node[alt,text width=31mm](b)at(4.6,0){$4B_7^2=3\,364$\\$4^7=16\,384$};\node[blk,text width=31mm](c)at(9.2,0){$u_7=-13\,020$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{三つの支配項の和は正なのに、第四の項を引くと負になる。符号の一致を初項から仮定できない。}
+\end{panel}
+\section{零点は一番目だけ}\label{parity}
+\begin{prop}[本巻での補足]
+この四次漸化式の零点集合は $\{1\}$ である。
+\end{prop}
+\begin{proof}
+$n=0$ は除ける。$n\ge1$ で零になるには $\abs{B_n}=2^{n-1}$ が必要十分。奇数 $n$ なら $(2+\ii)^n\equiv\ii^n\pmod2$ から $B_n$ は奇数で、残るのは $n=1$。これは実際に零である。
+次に $n=2^a m,\ a\ge1,\ m$ は奇数とする。二項展開で $A_m$ に寄与するのは二の奇数乗を含む項。二の一乗の項が $\pm2m$ で、ほかは八の倍数である。従って $v_2(A_m)=1$。偶数番目では $A_{2j}$ が奇数である。
+\[B_{2j}=2A_jB_j.\]
+最初に倍にすると付値が二だけ増え、その後は一ずつ増える。従って $v_2(B_n)=a+1$ であり、零になるには $2^a m=n=a+2$ が必要。$a=1$ なら右辺が奇数で不可能。$a\ge3$ なら $2^a>a+2$。$a=2$ で残る $n=4$ も $B_4=24\ne\pm8$ なので除ける。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1.4cm,y=.67cm]
+\foreach \x/\v/\b in {0/1/0,1/2/2,2/4/3,3/8/4,4/16/5,5/32/6}{
+\node at(\x,2){$\v$};\node[tealbook]at(\x,0){$\b$};
+\draw[slate](\x,.4)--(\x,1.6);}
+\node[left]at(-.6,2){$n$};\node[left]at(-.6,0){$v_2(B_n)$};
+\draw[coral,thick,->](.07,-.4)to[bend right=32]node[below]{$+2$}(.94,-.4);
+\foreach \x in {1,2,3,4}{\draw[go](\x+.07,-.4)to[bend right=32]node[below]{$+1$}(\x+.94,-.4);}
+\end{tikzpicture}
+\captionof{figure}{奇数部分を一とした場合の付値。最初の増分だけ二になるのは $A_1$ が偶数、$A_2$ 以降のこの列が奇数だからである。}
+\end{panel}
+\section{十分先で正と言える理由}\label{late}
+$\xi=(3+4\ii)/5$ とすると、正規化した支配項の和は $2-2\operatorname{Re}(\xi^n)$。$\xi$ の有理数体へのトレースは $6/5$ で、代数的整数ではない。従って一の冪根ではなく、その冪は単位円上で稠密になる。どの末尾を見ても下限は零で、一定の正数で下から押さえる方法は使えない。
+ところが系3.3に必要なのは指数的な下界である。三つの底の比はどれも一の冪根でないから、十分大きい $k$ で $1/k<\log(5/4)$ も満たせば、十分先で
+\[2-2\operatorname{Re}(\xi^n)\ge e^{-n/k}>(4/5)^n.\]
+最初の不等式で絶対値を外せるのは左辺が常に非負だからである。従って十分先では $u_n>0$。
+\begin{center}\small\begin{tabular}{lll}\toprule 列&零点&負の項\\\midrule 表紙の三次列&なし&最初は十六番目、無限にある\\原典の四次列&一番目だけ&初項と七番目を含み有限個\\\bottomrule\end{tabular}\end{center}
+表紙の回転のトレースも $198/101$ と整数ではない。従って左端の開いた弧に何度でも入る。四次列について有限検査で見つかった負の添字がすべてかどうかは、この表では主張していない。
+\clearpage
+\exercises
+\begin{exercise}
+$A_4,B_4$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(3+4\ii)^2=-7+24\ii$ なので $A_4=-7,\ B_4=24$。
+\end{proof}
+\begin{exercise}
+$u_6$ の符号を平方の式で確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$4\cdot44^2-4096=3\,648>0$。
+\end{proof}
+\begin{exercise}
+$n=24$ で $v_2(B_n)$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$24=2^3\cdot3$ なので四。
+\end{proof}
+\begin{exercise}
+$e^{-n/k}>(4/5)^n$ が正整数 $n$ で成り立つための $k>0$ の条件は何か。
+\end{exercise}
+\begin{proof}[解答]
+対数を取り $-1/k>\log(4/5)$、すなわち $1/k<\log(5/4)$。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{整数漸化式と係数}
+\begin{indexsheet}
+\indexrow{example}{characteristic polynomial}{特性多項式}{12 例6.4}
+\indexrow{example}{distinct}{相異なる}{1 概要}
+\indexrow{sign}{integer linear recurrence}{整数の線形漸化式}{1 概要}
+\indexrow{sign}{repeated roots}{重根}{10 第6節}
+\indexrow{main}{separable}{分離的な}{10 定理6.1}
+\indexrow{main}{total computable function}{全域で計算可能な関数}{10 定理6.1}
+\indexrow{main}{nonnegative}{非負の}{10 第6節}
+\indexrow{period}{splitting field}{分解体}{7 §4.1}
+\indexrow{period}{root of unity}{一の冪根}{7 §4.1}
+\indexrow{period}{distinct roots}{相異なる根}{7 §4.1}
+\indexrow{sep}{mutually at distance}{互いの距離が}{8 補題4.2}
+\indexrow{sep}{height gap}{高さの隔たり}{8 §4.2}
+\indexrow{bounds}{algebraic integers}{代数的整数}{8 §4.3}
+\indexrow{bounds}{embedding determinant}{埋め込みの行列式}{8 §4.3}
+\indexrow{bounds}{square system}{正方の連立方程式}{8 §4.3}
+\end{indexsheet}
+\clearpage
+\section*{算術ヤコビアンと局所評価}
+\begin{indexsheet}
+\indexrow{support}{ramification index}{分岐指数}{2 第2節}
+\indexrow{support}{support cost}{台の寄与}{2 第2節}
+\indexrow{support}{product formula}{積公式}{2 第2節}
+\indexrow{cancel}{cancellation bound}{打ち消しの上界}{2 定理2.1}
+\indexrow{cancel}{proof certificate}{証明書}{5 §2.4}
+\indexrow{frames}{countable saturation}{可算飽和性}{3 §2.1}
+\indexrow{frames}{internal mean}{モデル内の平均}{3 §2.1}
+\indexrow{frames}{logarithmic frames}{対数微分の基底}{3 §2.2}
+\indexrow{frames}{rigidity}{剛性}{4 補題2.3}
+\indexrow{eval}{monomial}{単項式}{6 補題3.1}
+\indexrow{eval}{local root bound}{根の局所的上界}{6 補題3.1}
+\indexrow{subset}{nonempty subset}{空でない部分集合}{7 命題3.2}
+\indexrow{local}{local growth}{局所での成長}{7 系3.3}
+\indexrow{local}{remaining sum}{残りの和}{7 系3.3}
+\indexrow{local}{absolute value}{絶対値}{7 系3.3}
+\end{indexsheet}
+\clearpage
+\section*{符号と負の訪問}
+\begin{indexsheet}
+\indexrow{dominant}{maximum modulus}{最大の絶対値}{10 第6節}
+\indexrow{dominant}{dominant sum}{支配項の和}{10 §6.1}
+\indexrow{gap}{conjugate field}{共役体}{10 補題6.2}
+\indexrow{match}{complex embedding}{複素埋め込み}{10 §6.1}
+\indexrow{closure}{compact subgroup}{コンパクト部分群}{11 補題6.3}
+\indexrow{closure}{dense}{稠密な}{11 補題6.3}
+\indexrow{critical}{critical-point condition}{臨界点条件}{11 補題6.3}
+\indexrow{critical}{row space}{行空間}{11 補題6.3}
+\indexrow{value}{standard parts}{標準部}{11 補題6.3}
+\indexrow{size}{primitive integer minimal polynomials}{原始整係数の最小多項式}{12 定理6.1の証明}
+\indexrow{stop}{negative visit}{負の領域への訪問}{12 定理6.1の証明}
+\indexrow{formal}{full initial block}{初期値の全組}{13 第7節}
+\indexrow{fourth}{simple integer recurrence}{単純な整数漸化式}{12 例6.4}
+\indexrow{parity}{zero set}{零点集合}{1 序論}
+\indexrow{late}{infimum}{下限}{12 例6.4}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Francesco Baccetti, \orig{\textit{The Skolem problem in arbitrary order and positivity for simple recurrences}}（arXiv 2612.33319v1）。
+
+\paragraph{原典を開く順序}
+\orig{Baccetti の第1版} p.10 で二つの結論を先に読もう。零点問題の定理1.1が使う命題3.2と、符号の判定が使う系3.3とで必要な情報が違う。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&内容&本巻\\\midrule p.1、p.10&式(1.1)、定理6.1&序章\\pp.7–9&式(4.1)–(4.5)&第1章\\pp.2–6&定理2.1、補題2.2、2.3&第2章\\pp.6–7&部分和の評価と系3.3&第3章\\pp.10–11&符号の一致&第4章\\pp.11–12&負の訪問と臨界値&第5章\\pp.12–13&停止と形式化&第6章\\p.12&例6.4&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{参照した版と範囲}
+\jacobref{OpenAI の数体上の評価} は \texttt{0a7d702} の定式化、著者の \auditref{公開した宣言} は \texttt{v1.0.0} を参照。定理の仮定と結論を照合した。形式化全体の再実行は本巻の検算に含めていない。
+\paragraph{整数の検算}
+二つの列を添字零から $4\,096$ まで、漸化式とガウス整数の冪の両方で計算した。この範囲で表紙の三次列には負の項が百八十三個、四次列には二個あった。四次列はさらに $4B_n^2-4^n$ とも照合した。
+\notice{零点から符号へ}{\bookref{119-可換環上の漸化式の零点判定}{第119巻}は環を広げたときの零点判定、本巻は順序がある整数での非負性を扱った。前者の一般の可換環に大小関係を仮定することはできない。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
