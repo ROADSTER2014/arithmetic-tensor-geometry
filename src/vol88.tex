@@ -1,0 +1,1013 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第88巻　算術テンソル幾何とペアノ算術とフェルマーの最終定理　v01},pdfsubject={標準の高さ上界をめぐる証明案を読む},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第88巻\quad 算術テンソル幾何とペアノ算術とフェルマーの最終定理}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.03585v2}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.03585v2}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\FLT}{\mathsf{FLT}}
+\newcommand{\num}[1]{\overline{#1}}
+\newcommand{\HB}{\mathsf{B}}
+\newcommand{\Obs}{\mathsf{O}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\nd}[1]{\{0,\ldots,2^{#1}-1\}}
+\newcommand{\dig}[1]{[#1]}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\leanpath}[2]{\href{https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/blob/f2dd5c095cc210e9102b6b82ec61978af4993730/flt-pa/#1}{#2}}
+\newcommand{\sqrsite}{
+\coordinate(v1)at(-1.18,1.18);\coordinate(v2)at(1.18,1.18);
+\coordinate(v3)at(1.18,-1.18);\coordinate(v4)at(-1.18,-1.18);
+\draw[slate!55](v1)--(v2)--(v3)--(v4)--cycle;}
+\newcommand{\sqrlab}{\foreach \i/\d in {1/left,2/right,3/right,4/left}{\fill[ink](v\i)circle(2pt)node[\d]{$\i$};}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,88};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第88巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){ペアノ算術とフェルマーの最終定理};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){標準の高さ上界をめぐる証明案を読む};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \x in {-57,-50,...,-15}{\draw[white,opacity=.35](\x,-22)--(\x,20);}
+\foreach \y in {-22,-15,...,20}{\draw[white,opacity=.35](-57,\y)--(-15,\y);}
+\foreach \x in {-57,-50,...,-15}{\foreach \y in {-22,-15,...,20}{\fill[sea](\x,\y)circle(.77mm);}}
+\draw[sea,thick](-57,-22)rectangle(-15,20);
+\draw[sun,thick](-60,25)--(-11,25)node[right]{$\bar b$};
+\draw[white,->,>=Stealth](-8,-1)--(8,-1);
+\draw[white,thick](14,20)rectangle(56,-22);
+\draw[sea,line width=1.6pt](14,20)--(56,-22);
+\draw[sun,line width=1.6pt](14,-22)--(56,20);
+\foreach \x in {14,56}{\foreach \y in {-22,20}{\fill[white](\x,\y)circle(1.8mm);}}
+\draw[white,thick,dashed](35,26)--(35,-28);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \mathsf B\quad\Longrightarrow\quad(\PA\vdash\FLT)\ \lor\ (\PA\vdash\neg\FLT)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 自然数のどの組も方程式を満たさないことと、ある決まった公理からその事実を導く証明が存在することは、どう結び付くのだろうか。
+
+フェルマーの最終定理について、すべての反例の高さがある標準の整数以下であるとペアノ算術で証明できたと仮定する。その整数が手元になくても、肯定か否定のどちらかの証明があるといえる。表紙の矢印はこの条件付きの結論を表す。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Reijo Jaakkola（投稿者）, \orig{\textit{Fermat’s Last Theorem in Peano Arithmetic}}（Hexagon 2612.03585v2）。\sourcepageref{2026年12月17日公開の第2版} は主に AI が生成した証明案である。投稿者は主要三命題の主張は理解しているが証明は理解していないと記す。定理1.3の高さ上界を既知の定理としては用いない。
+\section*{前提と範囲}
+一階論理、整数の合同式、線形代数を用いる。\bookref{15-Beal予想・フェルマーの最終定理}{第15巻}の等指数の場合を、証明に使える公理から問い直す。原典の長い構成は要所を抜き出し、公開された形式化の仮定と照合する。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左は上界を固定した後で調べる格子点の模式図。右は証明案が上界を得るために使う四点の交差である。破線で二つの対角線をともに切っている。}
+\chapterfree{上界を仮定する部分と、上界を求める部分}\label{map}
+\noindent 第1、2章は表紙の含意を扱う。第3章から先は、左辺の仮定をどのように証明しようとしているかを追う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　真理と導出}\\標準の自然数、模型、公理からの証明を区別する};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　一様な上界}\\反例を最小にし、コンパクト性と有限探索を使う};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　指数三}\\模型の中での最小性と\\三乗因子の取り出し};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　四点の試験}\\一桁の交差から\\一般の精度の扱いへ};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　二列の幅}\\有限の試験から平面を得る議論の仮定を読む};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　テンソルの高さ}\\一つのテンソルに対し\\素数の寄与を足す};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　三つの整除条件}\\大きな指数から\\固定した範囲の指数へ};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　残っている仮定}\\五つの上界と公開された形式化の範囲を調べる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第1章の高さ八の箱、第3章の一桁の試験、第7章の指数十一は、それぞれ紙に書いて調べられる。無限に多くの大きさをまとめるときに何が加わるかを意識しよう。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　「正しい」と「証明がある」}\label{zero}
+\Cl{原典 pp.1、3–4 第1節。対象の文と、それについての主張を書き分ける。}
+\section{一つの文がすべての指数を動かす}\label{sentence}
+$\PA$ は一階のペアノ算術とする。帰納法はパラメータを許した各一階の式について用意されている。ここでいう $\FLT$ は文
+\[\forall x,y,z,r\quad\bigl(xyz>0\ \land\ r\ge3\ \longrightarrow\ x^r+y^r\ne z^r\bigr)\]
+である。変数は零を含む自然数の領域を走る。冪の記号は $x^0=1$、$x^{n+1}=x^nx$ に従って定まる関数を、算術の式で表したものの略である。
+\begin{example}[個々の指数での文]
+$r$ に $3$ を入れれば $x^3$ を $x\cdot x\cdot x$ と書ける。$r$ を自由にしておくときには $r$ 個の文字を並べて一つの有限な式を作ることはできない。初項一の列に対して「次は前の項の $x$ 倍」と書き、列を表す数が存在することを使う。
+\end{example}
+\section{証明可能性を主張する場所}\label{syntax}
+$\N\models\FLT$ は通常の自然数における真理を表す。$M\models\PA$ は $M$ が公理をすべて満たすこと。そのような $M$ を $\PA$ の模型（モデル）と呼ぶ。$\PA\vdash\FLT$ は公理から始まる有限の証明が、最後にこの文を導くことを表す。
+\begin{center}\small\begin{tabular}{ll}\toprule 記号&問うていること\\\midrule $\N\models \varphi$&通常の自然数で $\varphi$ は真か\\$\PA\models\varphi$&どの $\PA$ の模型でも $\varphi$ は真か\\$\PA\vdash\varphi$&$\PA$ の証明があるか\\\bottomrule\end{tabular}\end{center}
+一階論理の健全性と完全性により、下の二行は同値である。第一行は指定した一つの模型での主張である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$\PA\vdash\varphi$\\証明がある};
+\node[blk](b)at(4.75,0){$\PA\models\varphi$\\全模型で真};
+\node[alt](c)at(9.48,0){$\N\models\varphi$\\標準模型で真};
+\draw[go]([yshift=2.6mm]a.east)--([yshift=2.6mm]b.west)node[midway,above,font=\small]{健全性};
+\draw[go]([yshift=-2.6mm]b.west)--([yshift=-2.6mm]a.east)node[midway,below,font=\small]{完全性};
+\draw[go](b)--(c)node[midway,above,font=\small]{一例};
+\end{tikzpicture}
+\captionof{figure}{矢印は文一般について使える方向。右端から中央へ戻るには、その文についての追加の議論が要る。}
+\end{panel}
+\section{二つの「または」}\label{decision}
+次の二式では選言の位置が違う。
+\begin{align*}
+ &\PA\vdash(\FLT\lor\neg\FLT),\\
+ &(\PA\vdash\FLT)\ \lor\ (\PA\vdash\neg\FLT).
+\end{align*}
+一行目は古典論理の排中律から従う。二行目でいう「決定する」とは、証明する側をどちらかに定められるという意味である。すべての文を入力して真偽を調べる手続きを求めているわけではない。
+\notice{原典の立場}{原典の定理1.1は二行目、系1.2は肯定側の証明の存在を主張する。定理1.3の上界をどう示すかが証明案の核心となる。}
+\exercises
+\begin{exercise}
+$r\ge3$ を $r\ge2$ に変更した文の否定に一つの証人を与えよ。
+\end{exercise}
+\begin{proof}[解答]
+$3^2+4^2=5^2$。数詞を代入した有限の計算で否定を証明できる。
+\end{proof}
+\begin{exercise}
+すべての模型で真という主張から証明を得るために使うのは何か。
+\end{exercise}
+\begin{proof}[解答]
+一階論理の完全性定理。公理系がすべての文を決定するという主張とは異なる。
+\end{proof}
+\begin{exercise}
+$\N\models\FLT$ から否定の証明を排除するには何を使うか。
+\end{exercise}
+\begin{proof}[解答]
+健全性を使う。否定の証明があれば自然数でも否定が真になる。
+\end{proof}
+\chapter{一つの数詞で反例を抑える}\label{c1}
+\Cl{原典 pp.3–4、6 第1.1、2.1節。外で固定する数と中で動かす数の違いを調べる。}
+\section{数詞をすべて追い越す}\label{standard}
+$n\in\N$ に対し $\num n$ は零から後者を $n$ 回取った数詞である。$M\models\PA$ においてこうした数詞の値を標準元という。各 $n$ について
+\[M\models\forall t\,\bigl(t\le\num n\ \to\ t=\num0\lor\cdots\lor t=\num n\bigr)\]
+が成り立つ。右辺はその $n$ に応じて外で作った有限の式である。従ってどの数詞の値でもない元があれば、それはすべての標準元より大きい。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](0,0)--(5.1,0);\draw[ax](6.55,0)--(11.2,0);
+\foreach \i in {0,...,4}{\fill[tealbook](\i,0)circle(2.5pt)node[below=2pt]{$\overline{\i}$};}
+\node at(5.85,0){$\cdots$};
+\foreach \i/\n in {7.5/{d-1},8.85/d,10.2/{d+1}}{\fill[coral](\i,0)circle(2.5pt)node[below=2pt]{$\n$};}
+\node[tealbook]at(2,.64){数詞の値};\node[coral]at(8.85,.64){非標準元の周り};
+\end{tikzpicture}
+\captionof{figure}{二つの近傍を抜き出した図である。最初の非標準元はない。もし $d$ が非標準なら $d-1$ も非標準である。}
+\end{panel}
+\notice{帰納法の範囲}{非標準模型で「標準元である」を定義する一階の式があれば、零で成立し後者で閉じるから、帰納法ですべての元が標準になる。従ってこの性質をそのまま模型の帰納法に使えない。}
+\section{最小にしてから高さを測る}\label{primitive}
+同じ模型の中で反例が存在し、指数が $r\ge4$ であると仮定する。ここで $r$ は標準とは限らない。$r$ を固定し、
+\[z>0,\quad \exists x,y>0\quad x^r+y^r=z^r\]
+を満たす最小の $z$ を選ぶ。これは算術の式で定めた集合なので、パラメータ $r$ を含む帰納法から得られる最小数原理が使える。三数に共通の約数 $d>1$ があれば $d^r$ で約分し、$z/d$ を使える。ゆえに原始解、すなわち最大公約数一の解がある。
+\begin{definition}[高さと反例の述語]
+$c\ge2$ に対し $h(c)=\min\{t:c\le2^t\}$ と置く。$P(t)$ は指数 $r\ge4$ の正の原始解で $h(z^r)=t$ となるものが存在するという式である。
+\end{definition}
+$x^r,y^r>0$ なので $x,y<z$ かつ $z\ge2$。従ってどの模型でも
+\[2^r\le z^r\le2^t,\qquad r\le t,\qquad x,y,z\le2^t.\]
+この三つの不等式が、後で高さを一つだけ制限すればよい理由である。
+\begin{example}[高さ八の箱を縮める]
+仮に $t\le8$ と決めて $x\le y$ とする。$r=4$ では $z\le4$。$z=2,3,4$ の順に一、三、六組を試せばよい。このうち $(2,2,4)$ は原始でない。$r=5,6,7,8$ では $z=2$、$x=y=1$ だけが候補。合わせて十三組が残る。
+\begin{center}\small\begin{tabular}{crrrrr}\toprule 仮の上界&4&8&10&12&16\\\midrule $1\le x\le y<z,\ 4\le r,\ z^r\le2^b$&1&14&25&110&802\\原始の組&1&13&23&97&680\\方程式を満たした組&0&0&0&0&0\\\bottomrule\end{tabular}\end{center}
+\end{example}
+表は各 $r=4,\ldots,b$ に対し $z$ を二から順に増やし、$z^r>2^b$ で打ち切った本巻の検算である。どの行にも、それ以上を調べる必要がないという情報は含まれない。
+\section{上界を外側に出す}\label{compact}
+\begin{definition}[二つの主張]
+$\HB$ と $\Obs$ を次で表す。
+\begin{align*}
+ \HB:\ &\text{ある }b\in\N\text{ に対して }\PA\vdash\forall t\,(P(t)\to t\le\num b),\\
+ \Obs:\ &\text{どの可算な }\PA\text{ の模型にも非標準の高さを持つ原始解}\\
+ &\text{（指数四以上）が存在しない。}
+\end{align*}
+\end{definition}
+\begin{prop}[コンパクト性を使った言い換え]
+$\HB$ と $\Obs$ は同値である。
+\end{prop}
+\begin{proof}
+$\HB$ なら数詞以下の元はすべて標準である。逆向きは $\HB$ を否定し、新しい定数 $d$ を加えて次を考える。
+\[\PA\ \cup\ \{P(d)\}\ \cup\ \{\num n<d:n\in\N\}.\]
+有限部分で求める下界の最大を $b$ とする。下界が一つもなければ $b=0$ とすればよい。その $b$ で上界を証明できないから、完全性により $\PA$ を満たし $P(d)$ と $\num b<d$ がともに成り立つ模型がある。従ってすべての有限部分が充足可能である。
+コンパクト性定理を使い全体を満たす模型を取る。さらに下方 Löwenheim–Skolem 定理を、定数 $d$ を含む可算言語で適用できる。得た可算模型内の $d$ は非標準であって $\Obs$ に反する。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){上界を証明不能\\各 $b$ について};\node[alt,text width=31mm](b)at(4.6,0){同じ定数 $d$ に\\有限個の下界};\node[blk,text width=31mm](c)at(9.2,0){すべての下界を\\一つの模型で実現};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{有限部分ごとには模型が異なってよい。最後に一つの模型と一つの反例の高さにそろう。}
+\end{panel}
+\section{存在と実行を分ける}\label{finite}
+指数三をすべての模型で除けることは次章で示す。いま $\HB$ を仮定すると、指数四以上の反例がある模型からは標準の有限な箱
+\[1\le x,y,z\le2^b,\qquad4\le r\le b\]
+の中の反例が得られる。箱の中の冪は数詞で逐次計算でき、結果はどの模型でも同じである。
+\begin{center}\small\begin{tabular}{ll}\toprule 有限探索&証明への道\\\midrule 箱に解がある&数詞による証人から $\PA\vdash\neg\FLT$\\箱に解がない&全模型で $\FLT$ が真なので $\PA\vdash\FLT$\\\bottomrule\end{tabular}\end{center}
+この場合分けでは箱の存在だけで足りる。具体的な証明列をこの方法で出力するには上界の証明などの追加の情報が必要になる。逆に $\PA\vdash\FLT$ なら $P(t)$ 自体を一様に否定でき、$b=0$ でよい。以上と健全性をまとめると、外側の数学で
+\[(\PA\vdash\FLT)\quad\Longleftrightarrow\quad\HB\ \land\ (\N\models\FLT).\]
+自然数での既知の定理を使うのは右辺の最後である。これだけでは $\HB$ は得られない。
+\clearpage
+\exercises
+\begin{exercise}
+$h(63),h(64),h(65)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $6,6,7$。二の冪そのものでは桁数より一小さい。
+\end{proof}
+\begin{exercise}
+$P(t)$ で $r$ が非標準なら $t$ はどうか。
+\end{exercise}
+\begin{proof}[解答]
+$r\le t$ なので非標準である。逆に $t$ が非標準でも $r$ までそうだとは限らない。
+\end{proof}
+\begin{exercise}
+最小の $z$ を取るとき、どの仮定が共通因子の消去に必要か。
+\end{exercise}
+\begin{proof}[解答]
+三数で指数が等しいこと。これにより三項から同じ $d^r$ を除ける。
+\end{proof}
+\begin{exercise}
+$\PA\vdash\exists b\,\forall t\,(P(t)\to t\le b)$ という式で $\HB$ の議論をそのまま進められるか。
+\end{exercise}
+\begin{proof}[解答]
+この形からは各模型で内部の上界があると読めるだけである。証人が一つの標準の数詞で足りるという保証を別に要する。
+\end{proof}
+\chapter{指数三を模型の中で処理する}\label{c2}
+\Cl{原典 pp.4–5 第1.2節。最小化する対象と三乗因子の取り出しを省かずに読む。}
+\section{差を表す対と二つの環}\label{eisenstein}
+$M\models\PA$ を一つ固定し、その符号付き整数環を $D$ とする。$a-b$ は対 $(a,b)$ で表し、$(a,b)\sim(c,d)$ を $a+d=b+c$ で定める。整数の多項式の等式は、負号の付く項を反対側に移して $M$ の式に直せる。最小にする量が正の整数なら、符号付きの変数に存在記号を付けても最小数原理が使える。
+\begin{definition}[三乗根を付けた環]
+関係 $\omega^2+\omega+1=0$ を用いて $E=D[\omega]$ を作る。共役は $\bar\omega=\omega^2$ とし、
+\[N(u+v\omega)=u^2-uv+v^2,\qquad 4N=(2u-v)^2+3v^2.\]
+従って非零元のノルムは正で、共役との積だから乗法的である。特に零因子はない。
+\end{definition}
+\paragraph{Bézout の等式を使える理由}
+$E$ の $x$ を $y\ne0$ で割る。$B=N(y)$ とし、$x\bar y$ の二成分を別々に最も近い $B$ の倍数へ丸め $Bq$ とする。余りの候補 $w=x\bar y-Bq$ の両成分の絶対値は $B/2$ 以下である。従って
+\[B\,N(x-qy)=N(w)\le3B^2/4<B^2.\]
+$N(x-qy)<N(y)$ である。二元の線形結合の中からノルム正で最小のものを選べば、それで両元を割った余りはやはり線形結合であり、最小性から零となる。$D$ では正の線形結合を最小にし、通常の余りを取れば同様である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[mist](-1.5,-1.5)rectangle(1.5,1.5);
+\draw[ax](-2.1,0)--(2.1,0)node[right]{$u/B$};\draw[ax](0,-1.85)--(0,1.93)node[above]{$v/B$};
+\draw[tealbook,thick](-1.5,-1.5)rectangle(1.5,1.5);
+\foreach \x/\y in {1.5/-1.5,-1.5/1.5}{\fill[coral](\x,\y)circle(2.5pt);}
+\foreach \x/\y in {1.5/1.5,-1.5/-1.5}{\fill[tealbook](\x,\y)circle(2.5pt);}
+\node[right]at(1.5,1.5){$1/4$};\node[right]at(1.5,-1.5){$3/4$};
+\node[blk,align=left]at(6.13,.03){$-1/2\le u/B,v/B\le1/2$\\[3pt]$N(w)/B^2\le3/4$};
+\end{tikzpicture}
+\captionof{figure}{基底 $1,\omega$ に関する係数を直交座標で描いた。朱の隅で二成分の符号が逆になり、ノルムの上限を取る。}
+\end{panel}
+\section{積が三乗なら}\label{extract}
+以下、互いに素であるとは、二元の線形結合で一が得られることをいう。
+\begin{lemma}[素因数分解を書き下さない取り出し]
+$D$ または $E$ で $ab=c^3$、$a\ne0$、$a,b$ が互いに素なら、$a$ は単元と三乗の積である。
+\end{lemma}
+\begin{proof}
+前節により $a,c$ の公約元 $d$ で $d=ua+vc$ となるものを取る。三乗して展開し $c^3=ab$ を使えば $a\mid d^3$。逆に $a^2,b$ も互いに素なので $pa^2+qb=1$ と書ける。これに $a$ を掛けると
+\[a=pa^3+qc^3.\]
+右辺は $d^3$ の倍数である。相互に割り切れる二元は単元倍しか違わない。
+\end{proof}
+$D$ では単元は $\pm1$ で、そのどちらも三乗である。$E$ ではどの単元が出るかを後から調べる。
+\section{降下の始点を作る}\label{minimize}
+$D$ に $x^3+y^3=z^3$、$xyz\ne0$ を満たす組があるとして、$(xyz)^2$ が最小の組を選ぶ。共通因子は約分できる。さらに $x,y$ の公約元 $d$ は $z^3$ を割るが、$z$ とは互いに素だから単元である。変換 $(x,y,z)\mapsto(y,-z,-x)$ は式と最小値を保つ。従ってどの二数も互いに素である。
+\begin{center}\small\begin{tabular}{crrrrrrrrr}\toprule $n\bmod9$&0&1&2&3&4&5&6&7&8\\\midrule $n^3\bmod9$&0&1&$-1$&0&1&$-1$&0&1&$-1$\\\bottomrule\end{tabular}\end{center}
+三つとも三の倍数でないと、$\pm1$ の二つの和は $\pm1$ に一致しない。変換を使って $z=3c$ としてよく、$3\nmid y$。三を法として $x+y=3l$ と書ける。代入して
+\[l(3l^2-3ly+y^2)=3c^3.\]
+$3\nmid y$ なので $l=3t$。整理する。
+\[x+y=9t,\quad tA=c^3,\qquad A=27t^2-9ty+y^2 .\]
+$t\ne0$ で、$3t,y$ は互いに素である。$A$ を $t$ で割った余りは $y^2$ と合同なので、$t,A$ も互いに素である。従って $t$ は $D$ の三乗である。
+\section{もっと小さい組を取り出す}\label{descend}
+$E$ で $B=(6t-y)+3t\omega$、$\rho=1+2\omega$ とする。直接計算で
+\[B\bar B=A,\qquad B-\bar B=3t\rho,\qquad\rho^2=-3.\]
+$6t-y$ と $3t$ の線形結合で一を作れるから、$B$ と $3t$ も互いに素である。さらに $\rho$ は三の約元なので $B$ は $3t\rho$ とも、従って $\bar B$ とも互いに素。$B(t\bar B)=c^3$ に補題を使い $B=\epsilon(u+v\omega)^3$ を得る。
+\paragraph{単元を消せるのはなぜか}
+三乗の第二成分は $3uv(u-v)$。第一成分も三の倍数なら $B$ の両成分が三の倍数になり矛盾する。$\epsilon=a_0+b_0\omega$ と書き、積の第二成分を三で見ると $b_0$ が三の倍数となる。$4=(2a_0-b_0)^2+3b_0^2$ から $b_0=0$。単元の符号を吸収して
+\[B=(u+v\omega)^3,\qquad t=uv(u-v).\]
+$u,v$ の公約元は $B$ の両成分を割るので単元。三因子は二つずつ互いに素で、積 $t$ は三乗だから、再び補題より $u=a^3,\ v=b^3,\ u-v=d^3$。これで $b^3+d^3=a^3$、$bda\ne0$ が得られた。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$x^3+y^3=z^3$\\$z=3c$};\node[alt,text width=31mm](b)at(4.6,0){$t=(bda)^3$\\$tA=c^3$};\node[blk,text width=31mm](c)at(9.2,0){$b^3+d^3=a^3$\\積が小さくなる};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{三乗の因子を得るため中央で一度だけ環を広げ、最後は元の符号付き整数環で比較する。}
+\end{panel}
+実際 $A\ge1$ なので $\abs{bda}\le\abs c<\abs z\le\abs{xyz}$。これは最小性に反する。ここまでの最小化には $M$ の中で定義した条件しか用いていない。任意の模型で指数三が除かれた。
+\exercises
+\begin{exercise}
+$pa^2+qb=1$ は $sa+tb=1$ からどう得るか。
+\end{exercise}
+\begin{proof}[解答]
+二乗して $s^2a^2+(2sat+t^2b)b=1$ とする。
+\end{proof}
+\begin{exercise}
+$(2+\omega)^3$ の二成分を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+第一成分は $8-6+1=3$、第二成分は $3\cdot2\cdot1=6$。この例では両方とも三の倍数になる。
+\end{proof}
+\begin{exercise}
+符号を許してから積を二乗して最小化する理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+三の倍数を右辺に移す変換で負の数が出る。二乗した積は正のままで変換により変わらない。
+\end{proof}
+\begin{exercise}
+指数が三の倍数 $3s$ のときにもこの議論が使えるか。
+\end{exercise}
+\begin{proof}[解答]
+$s>0$ なら $x^s,y^s,z^s$ が正の三乗の方程式の底となる。指数法則は模型で帰納法により成り立つ。
+\end{proof}
+\chapter{交差を有限の表で調べる}\label{c3}
+\Cl{原典 pp.18–19 第6.1、6.2節。幅一の判定は本巻の補足。以後の $D$ は個数の制限を表す正整数である。}
+\section{四点の組み合わせ}\label{crossing}
+$I_{ij}$ は $i,j$ のビットが一致すれば一、一致しなければ零の配列である。四点を巡回順に並べて
+\[X=I_{13}I_{24},\qquad Y=I_{12}I_{34},\qquad Z=I_{14}I_{23}\]
+と置く。積は各点で添字を束ねるテンソル積で、$X^k$ は各点に $k$ ビットずつを持つ。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}\sqrsite\draw[coral,very thick](v1)--(v3)(v2)--(v4);\sqrlab\node at(0,-1.73){$X$};\end{scope}
+\begin{scope}[xshift=4.55cm]\sqrsite\draw[tealbook,very thick](v1)--(v2)(v3)--(v4);\sqrlab\node at(0,-1.73){$Y$};\end{scope}
+\begin{scope}[xshift=9.1cm]\sqrsite\draw[tealbook,very thick](v1)--(v4)(v2)--(v3);\sqrlab\node at(0,-1.73){$Z$};\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左の交差を、右二つの組み合わせに各点で写像を施し、結果を足すことで近似できるかを問う。交点に第五の点はない。}
+\end{panel}
+$\dig l=\nd l$ と約束する。$\dig0$ には零という一元がある。目標の配列は $x\in\dig k^4$ に対して
+\[E(x)=\ind_{x_1=x_3}\ind_{x_2=x_4}.\]
+$Y^uZ^v$ を使う一項は、$u+v\le k$、$u,v\ge0$ として
+\[2^e\!\sum_{i,j\in\dig u,\ \alpha,\beta\in\dig v} t_1(x_1,i,\beta)t_2(x_2,i,\alpha)t_3(x_3,j,\alpha)t_4(x_4,j,\beta).\]
+上の横辺が $i$、下が $j$、右の縦辺が $\alpha$、左が $\beta$。表 $t_a$ はこれらのうち点 $a$ に接する二つと出力 $x_a$ のみを読む。指数 $e$ は負でもよい。
+\section{精度を二通りに指定する}\label{ternary}
+\begin{definition}[原典の試験 $F(A,D,k)$]
+$A,D,k\ge1$ とする。表の値を $-1,0,1$ に限定し、$-(A+4)k\le e<Ak$ とする。このような項を高々 $2^{\floor{k/D}}$ 個選び、和を $S$ とする。一つの和で
+\[\forall x\in\dig k^4\quad\exists z\in\Z\quad\abs{E(x)-S(x)-2^{Ak}z}\le2^{-Ak}\]
+を満たせるという主張を $F(A,D,k)$ と書く。
+\end{definition}
+和を先に選ぶ。整数 $z$ だけが入力に応じて変わってよい。$2^{Ak}$ の倍数からの距離を見るので、普通の絶対値で遠い数にも合格の機会がある。
+\begin{panel}
+\begin{tikzpicture}[x=.74cm,y=1cm]
+\draw[ax](-5.2,0)--(5.45,0)node[right]{$E-S$};
+\foreach \m in {-4,0,4}{\fill[tealbook!20](\m-.25,-.2)rectangle(\m+.25,.22);\draw[tealbook,very thick](\m-.25,0)--(\m+.25,0);\draw(\m,.12)--(\m,-.12)node[below]{$\m$};}
+\draw[coral,->,>=Stealth](5.4,.87)node[above]{$33/8$}--(4.125,.15);
+\fill[coral](3.5,0)circle(2.6pt)node[above left=2pt]{$7/2$};
+\end{tikzpicture}
+\captionof{figure}{$Ak=2$ で差が青緑の区間に入ればよい。$33/8$ は四から $1/8$ で合格、$7/2$ は $1/2$ 離れ不合格である。}
+\end{panel}
+すべてを $2^{(A+4)k}$ 倍すると、左は整数の $2^{(2A+4)k}$ の倍数からの距離、右は $2^{4k}$ になる。余りと、法から余りを引いた数を調べればよい。有限の表を符号化すればこの試験は算術の式になる。
+\section{幅一でも精度に差がある}\label{onebit}
+$k=1,D\ge2$ なら項は高々一つである。$A=1$ なら $u=v=0$、表はすべて一、$e=-1$ とすればよい。$S$ は常に $1/2$、$E$ は零か一なので誤差はちょうど $1/2$ となる。
+\begin{prop}[幅一の厳しい試験]
+$A\ge3,D\ge2$ では $F(A,D,1)$ は偽である。
+\end{prop}
+\begin{proof}
+空の和では $E=1$ の箇所に届かない。一項を $2^e R$ と書く。$u+v\le1$ から積は高々四つだから $R$ は整数で $\abs R\le4$。$e\ge1$ なら一を偶数で近似できない。$e\le-3$ なら項の絶対値は $1/2$ 以下である。従って $e=-s$、$s=0,1,2$ に限る。
+条件を $2^s$ 倍すると
+\[\abs{2^s E-R-2^{A+s}z}\le2^{s-A}\le1/2.\]
+整数である左辺は零。しかも $2^s+4<2^{A+s}$ なので $z=0$、全入力で $R=2^s E$ が必要である。
+$u=1,v=0$ なら、$i$ の和と $j$ の和を別々に取れるので、$R$ は $(x_1,x_2)$ の関数と $(x_3,x_4)$ の関数の積となる。この分割での行列階数は高々一だが、$E$ は四次単位行列である。$u=0,v=1$ なら分割 $14\mid23$ で $E$ が置換行列になる。両方零ならどちらの分割でも階数は高々一。すべて矛盾する。
+\end{proof}
+\notice{この検査の限界}{大きい幅では一項が横と縦を同時に使え、項の数も増える。幅一の計算は、後のすべての尺度での失敗を保証しない。}
+\exercises
+\begin{exercise}
+$k=2,u=v=1$ で一つの $t_i$ の表にいくつ値があるか。
+\end{exercise}
+\begin{proof}[解答]
+$4\cdot2\cdot2=16$。一入力で足す積の数も $2^{2u+2v}=16$。
+\end{proof}
+\begin{exercise}
+$Ak=3$ で差 $-63/8$ は条件を満たすか。
+\end{exercise}
+\begin{proof}[解答]
+$z=-1$ で距離は $1/8$。端を含むので満たす。
+\end{proof}
+\begin{exercise}
+$k=1$ で分割 $13\mid24$ を選んだときの $E$ の階数は何か。
+\end{exercise}
+\begin{proof}[解答]
+二つの一致条件は片側ずつで完結する。零でない列ベクトルと行ベクトルの積で階数一。
+\end{proof}
+\begin{exercise}
+$F(1,D,1)$ の近似で、一つの位置での誤差を零にする必要はあるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。定数 $1/2$ は全位置で同じ絶対誤差を持つ。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{失敗する幅を二列から探す}\label{c4}
+\Cl{原典 pp.18–19 補題6.2、定理6.3、命題6.5、pp.59–76 付録A–E。定理6.3は原典の証明案の一部として読む。}
+\section{整数の表を三値の表に替える}\label{digits}
+$G(A,D,C,k)$ は前章の試験で、表を絶対値 $2^{Ck}$ 以下の整数にし、$\abs e\le Ck$ としたものとする。$C\ge0$ は模型の中の数でよい。
+\begin{lemma}[精度と項数の交換]
+$k\ge2D(64+4CD)$ なら
+\[G(A+1,2D,C,k)\quad\Longrightarrow\quad F(A,D,k).\]
+\end{lemma}
+\begin{proof}
+各整数を符号付き二進展開して $Ck+1$ 枚の三値の表で表す。例えば $-13=-1-2^2-2^3$。四枚の表の各桁を組み合わせ、四つの桁番号の和を $e$ に足す。展開後の項数は $m=\floor{k/(2D)}$ として高々
+\[(Ck+1)^4 2^m\le m^8 2^m\le 2^{2m}\le 2^{\floor{k/D}}.\]
+実際、$k\le4Dm$、$Ck+1\le(4CD+1)m\le m^2$。また $64^8=2^{48}$ で、$m\ge64$ なら $(1+1/m)^8\le(17/16)^8<2$ だから $m^8\le2^m$ が帰納法で従う。
+$e\ge Ak$ の項は $2^{Ak}$ の倍数に含める。逆に $e<-(A+4)k$ の項を捨てると、誤差は高々
+\[2^k\cdot2^{2k}\cdot2^{-(A+4)k}=2^{-(A+1)k}.\]
+三値なので各積の絶対値は一以下であり、各項で足す積の数が $2^{2u+2v}$ 以下であることを使った。もとの誤差と合わせて高々 $2^{-Ak}$。法も $2^{(A+1)k}$ から $2^{Ak}$ に落とせる。
+\end{proof}
+\begin{example}[$C=D=1$ の場合]
+$k=136$ を取ると $m=68$。表を分けたために項数が増える倍率は高々 $137^4=352275361<2^{29}$。最初の $2^{68}$ 項から出発しても $2^{136}$ 項の中に収まる。
+\end{example}
+\section{標準の五定数を先に取る}\label{lists}
+原典の定理6.3で求めているのは、標準の正整数 $A_*,D_*,T_0,j_1,j_2$ の組である。$t_1=100,\ t_2=10000$ とし、各 $T\ge T_0$ で
+\[k_{i,r}(T)=2^{1+12r+(t_i+1)T-j_i}\quad(i=1,2,\ 0\le r<T)\]
+を作る。指数が正であるように $T_0$ を取った上で、五定数を数詞に替えて
+\[\PA\vdash\forall T\ge T_0\ \exists i\in\{1,2\}\ \exists r<T\quad\neg F(A_*,D_*,k_{i,r}(T))\]
+となるという主張である。以下これを $\mathcal C$ と書く。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\n in {1.4/1,0/2}{
+\node[left]at(-1.14,\y){$i=\n$};
+\foreach \x/\j in {0/0,2.5/1,5/2,9.3/{T-1}}{\node[blk,minimum width=18mm]at(\x,\y){$k_{\n,\j}$};}
+\foreach \x in {0,2.5}{\draw[go](\x+.95,\y)--(\x+1.55,\y);}
+\node at(7.15,\y){$\cdots$};}
+\node[above]at(1.25,1.8){$\times2^{12}$};
+\end{tikzpicture}
+\captionof{figure}{各列の幅は公比 $4096$。どれかが一つ失敗すれば足りる。失敗する位置を $T$ によらず固定する必要はない。}
+\end{panel}
+もし $G(A_*+1,2D_*,C,k)$ がある幅以上で常に成り立てば、両列の初項がその幅と補題のしきい値を越えるように $T$ を大きくできる。すると全試験に合格して矛盾する。ここで $T$ は非標準でもよい。通常の自然数の幅に限った失敗例ではこの論法を支えられない。
+\section{最後の半分の誤差}\label{diagonal}
+原典付録の結びを、必要な中間主張に分ける。$a\sim_\delta b$ とは、ある整数 $z$ に対し $\abs{a-b-2z}\le\delta$ となること。二つの誤差はそれぞれの整数を加えることで足し合わせられる。
+\begin{center}\small\begin{tabular}{ll}\toprule 付録&証明案が要求すること\\\midrule A、B&有限の図を符号化し、交差の置き換えで誤差を管理する\\C&複数の幅の試験から計算の記録を圧縮する\\D.1、D.2&二段階で記述を短くし、各段階の誤差を $1/4$ 以下にする\\E.1&短い記述ごとに、値が一違う入力を作る\\\bottomrule\end{tabular}\end{center}
+ここで D.1、D.2、E.1 は各補題の番号である。元の計算の値を $V_F(x)$、最後の記述の値を $V_B(x)$ とする。原典が立てた中間主張がすべて成り立ち、二列の試験にすべて合格したと仮定する。すると、一つの $B$ が全入力で $V_F(x)\sim_{1/2}V_B(x)$ を満たす。他方、補題E.1で先に固定した計算には、その $B$ に対して $V_F(x)=1+V_B(x)$ となる入力がある。
+\[\exists z\in\Z\quad\abs{1-2z}\le1/2\]
+は不可能である。この最後の一行の検証と、二列の試験から必要な記述を模型の中で一様に作ることは別の仕事である。
+\section{交差と平面の接点}\label{block}
+$4D_*\le b<8D_*$ を満たす二の冪を取る。原典の命題6.1では、ひとまとめにした $b$ 個の因子を一単位とする比較
+\[X^b\preceq Y^b\oplus Z^b\]
+が成立しないことを、平面上で距離と整合するスペクトル汎関数の系の存在と結び付ける。比較の正確な定義は原典第3節にある。
+\paragraph{余りが出ない工夫}
+比較できると仮定したときの命題6.5の数え方を見る。十分大きい試験幅は二の冪なのでちょうど $k=bn$。許される $2^n$ 項の各項を、直和の左右を指定する $2^n$ 通りの列で分ける。項数は
+\[2^{2n}\le 2^{\floor{k/(2D_*)}}.\]
+精度の係数を $b(A_*+1)$ に取れば $b(A_*+1)n=(A_*+1)k$。写像を固定した有限リストから組み立てるため、表と係数の大きさを一つの $C$ で制御する、というのが原典の手順である。これができれば前の $G$ から $F$ への含意を使える。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\mathcal C$ と\\比較の仮定};\node[alt,text width=31mm](b)at(4.6,0){両列で全試験に\\合格して矛盾};\node[blk,text width=31mm](c)at(9.2,0){比較の失敗から\\平面の構成へ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後の矢印は原典第3–5節のスペクトルと距離の議論にも依存する。}
+\end{panel}
+\clearpage
+\exercises
+\begin{exercise}
+$D_*=3$ ならどの二の冪を取るか。
+\end{exercise}
+\begin{proof}[解答]
+$12\le b<24$ から $b=16$。
+\end{proof}
+\begin{exercise}
+二列の試験の解答は、一つの手続きで全部を見つける必要があるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。異なる幅の試験には別々の表を許す。ただし各試験の内部では全入力に共通の表を使う。
+\end{proof}
+\begin{exercise}
+$\sim_{1/4}$ が二段続くとき、法が四に増えるか。
+\end{exercise}
+\begin{proof}[解答]
+増えない。$2z_1+2z_2=2(z_1+z_2)$ なので法二は保たれ、誤差だけが加わる。
+\end{proof}
+\begin{exercise}
+単位正方形で対角線二本の総長を $b$ 倍し、$2b+3$ と比べよ。
+\end{exercise}
+\begin{proof}[解答]
+差は $2b(\sqrt2-1)-3$。$b=4$ で既に $8\sqrt2-11>0$ であり、その後も正である。
+\end{proof}
+\chapter{一つのテンソルで素数を数える}\label{c5}
+\Cl{原典 pp.21–38 定理8.1、命題10.4、第11節、定理12.1。平面と高さ評価を仮定したときの数え方に焦点を絞る。}
+\section{二種類の高さ}\label{power}
+第1章の $h(z^r)$ は一つの正整数を二の冪で抑えた指数である。一方、ここで原典が使う $h_F$ は有理数を成分に持つテンソルの全場所にわたる高さである。以下 $\log$ は自然対数とする。
+\[F_\infty(T)=\sqrt{\sum_i\abs{T_i}^2},\quad F_p(T)=\max_i\abs{T_i}_p,\quad h_F(T)=\sum_v\log F_v(T).\]
+有限の場所では $\abs p_p=1/p$。有理数の積公式により、非零の有理数倍で高さは変わらない。
+\begin{example}[分母のある二成分]
+$T=(3/2,2)$ は $F_\infty=5/2$、$F_2=2$、ほかの $F_p=1$。よって $h_F(T)=\log5$。二倍した $(3,4)$ ではすべての有限の場所でノルムが一になる。高さの和は同じである。
+\end{example}
+原典の幾何学的な量 $H$ は配置に依存する。距離 $\ell$ の二点を結ぶ階数 $r$ の単位行列には $\ell\log r$ を与える。原典は平面を最小性の条件で選び、次の性質を得ると主張している。
+\paragraph{原典の定理8.1が禁じる近似}
+非零の有理テンソル $T$ に対して、$\infty,2$ と分母を割る全素数を含む有限集合 $\Sigma$ を取る。$\delta>0$、$\sum_{v\in\Sigma}a_v<0$ のとき、十分大きい $m$ で全場所 $v\in\Sigma$ に同時に
+\[T^m=E_v+Z_v,\quad H(Z_v)\le m(H(T)-\delta),\quad \log F_v(E_v)\le ma_v\]
+となる同じ形式の有理配列を求めることはできない、という評価である。
+\paragraph{零の近似項だけなら}
+すべて $Z_v=0$ とする。$T$ の非零成分を $t$ とすれば $t^m$ が $E_v$ に現れる。$\Sigma$ 外では $\abs t_v\le1$ なので
+\[0\le\sum_{v\in\Sigma}\log\abs{t^m}_v\le m\sum_{v\in\Sigma}a_v<0.\]
+この場合は積公式だけで矛盾する。$Z_v$ がある場合にこの計算を置き換えるのが原典第8、9節の正方形上の議論である。
+\section{配線を足した後で取り除く}\label{local}
+幅 $w>0$ の配置を固定し、$\lambda>0$ をすべての素数に共通に取る。各素数で
+\begin{align*}
+ c_p(Y)&=H(Y)+\lambda\log F_p(Y),\\
+ r_p(Y)&=\inf_{Y=\sum_i Y_i}\ w\log\sum_i\exp(c_p(Y_i)/w),\\
+ Q_p(T)&=\inf_{n\ge1,W}\frac{r_p(T^n W)-H(W)}n
+\end{align*}
+と定める。$Y_i$ は零でない有理テンソル、$W$ は配置内の二点を結ぶ単位行列のテンソル積であり、空の積も許す。各分解を整数で符号化し、最小値の達成を要求しない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){場所ごとの費用\\$c_p$};\node[alt,text width=31mm](b)at(4.6,0){分解の取り方を\\すべて試す $r_p$};\node[blk,text width=31mm](c)at(9.2,0){冪と補助の配線\\を許す $Q_p$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{足した配線の費用は引き、もとのテンソル一個当たりに戻す。}
+\end{panel}
+\paragraph{総和の上限}
+原典の命題10.4には $Q_p(T)\le c_p(T)$ とともに、異なる素数の有限集合 $P$ に対する評価
+\[\sum_{p\in P}\bigl(H(T)-Q_p(T)\bigr)\le\lambda\left(\log F_\infty(T)+\sum_{p\notin P}\log F_p(T)\right)\]
+がある。$F_p(T)=1$ を満たす素数だけを $P$ に入れれば、右辺にそれらの零項を補ってもよい。これで原典の式（11.1）
+\[\Delta_p:=H(T)-Q_p(T)\ge0,\qquad\sum_{p\in P}\Delta_p\le\lambda h_F(T)\]
+を得る。右辺は $P$ によらない。例えば $T=(3,4)$、$\lambda=2$ でこの式を使えば、$\Delta_p\ge1$ という素数は高々三個である。
+\section{異なる持ち上げを比較する}\label{lifts}
+剰余体上の計算で分かった階数を、同じ有理配列の評価に使いたい。素数 $p$ で整な同じ形の配列 $R,R'$ が同じ非零の像を持ち、成分数が $p^{d_*}$ 以下であるとする。原典の規則から $\lambda>wd_*$ なら
+\[\abs{Q_p(R)-Q_p(R')}\le w\log2 .\]
+実際、差 $D=R-R'$ の成分はすべて $p$ で割れる。$D\ne0$ なら一成分ずつに分解して $H(D)\le wd_*\log p$、よって $Q_p(D)\le(wd_*-\lambda)\log p\le0$。$R,R'$ の費用は単元成分があるので非負。$Q_p$ の和の規則を $R=R'+D$ と逆向きに使えば、二項の大きい方に高々 $w\log2$ を足せばよい。
+\paragraph{長方形での使い道}
+横 $\ell$、縦 $t$ の四隅を $(x,y)$ とする。左右で切った階数を $r_h$、上下で切った階数を $r_v$ とすると原典の式（11.3）は
+\[Q_p(R)\le\ell\log r_h+t\log r_v+w\log2 .\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.27,0)--(6.1,0);\draw[ax](0,-.2)--(0,3.85);
+\draw[tealbook,very thick](0,0)rectangle(2.73,1.58);
+\draw[slate,dashed](0,3.16)--(5.46,0);
+\foreach \x/\y/\n/\d in {5.46/0/{(2x,0)}/below,0/3.16/{(0,2y)}/right,2.73/1.58/{(x,y)}/above right}{\fill[coral](\x,\y)circle(2.5pt)node[\d=2pt]{$\n$};}
+\node[blk]at(8.35,2.4){左右の分割\\$2\ell\log r_h$};\node[alt]at(8.35,.55){上下の分割\\$2t\log r_v$};
+\end{tikzpicture}
+\captionof{figure}{同じ角を二つの配置の中点として作る。端の配置で各階数を使い、中点の不等式で平均する。}
+\end{panel}
+端のそれぞれで剰余行列を階数分解し、二つの写像を整数に持ち上げる。得た配列が元の $R$ と違っていても前の評価で戻れる。両端とも同じ $R$ で比較してから平均するので、追加費用は $w\log2$ 一回である。
+\section{高さと素数の個数の順序}\label{count}
+原典第12節は、特定の行列の条件から一つの有理テンソル $T^\circ$ を固定し、条件に合う大きい素数のそれぞれで $\Delta_p>1$ を得るという構成である。その条件には、標識した一か所を他の場所から見分ける復号写像と、誤差行列の階数の制限とが含まれる。
+\begin{prop}[総和の評価から従うこと]
+式（11.1）が成り立ち、同一の $T^\circ,\lambda$ で各該当素数につき $\Delta_p>1$ が示せるとする。該当性が模型内で算術の式で判定できれば、該当素数は模型内で有界である。
+\end{prop}
+\begin{proof}
+上に有界でなければ、どの有限リストにも末尾より大きい該当素数を加えられる。リストの存在について模型内で帰納法を用い、長さが $\lambda h_F(T^\circ)$ より大きい増加リストを作る。その上の和は式（11.1）に反する。
+\end{proof}
+\notice{模型での有限性}{右辺は標準の実数とは限らない。任意の標準の個数だけ素数を取り出せても足りない。原典 p.38 の末尾が、有限の記録に関する帰納法を必要とする理由である。}
+\exercises
+\begin{exercise}
+$(9,12)$ の高さを無限の場所と有限の場所に分けよ。
+\end{exercise}
+\begin{proof}[解答]
+$\log15$ と $-\log3$ で和は $\log5$。三以外の有限の場所でノルムは一。
+\end{proof}
+\begin{exercise}
+$Q_p$ の定義で $n=1$、空の配線、分解一項とすると何が出るか。
+\end{exercise}
+\begin{proof}[解答]
+$Q_p(T)\le H(T)+\lambda\log F_p(T)$。
+\end{proof}
+\begin{exercise}
+$\Delta_p\ge1/4$ に弱めた場合、リストの長さはどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$4\lambda h_F(T^\circ)$ 以下になる。
+\end{proof}
+\begin{exercise}
+各素数に応じて違う $T_p$ を選び同じ計数ができるか。
+\end{exercise}
+\begin{proof}[解答]
+式（11.1）の左辺に現れるのは一つの $T$ に対する差である。選び直した $T_p$ の差の和にはこの式を直接適用できない。
+\end{proof}
+\chapter{大きな指数を有限の範囲に移す}\label{c6}
+\Cl{原典 pp.39–58 第13–18節。式（13.1）を直接計算し、行列を使う後半で固定すべきものを整理する。}
+\section{三つの線形形式}\label{contact}
+指数 $r\ge4$ の原始解を仮定し、$a=x^r,b=y^r,c=z^r$ とする。$a+b=c$ から $x,y,z$ は二つずつ互いに素である。実際、二つの共通の素因子は三つ目の冪も割り、その底を割る。$h=h(c)$ は非標準としている。
+\[j=\max(1,\floor{r/8}),\quad e=\floor{r/j},\quad(g_1,g_2,g_3)=(x^j,y^j,z^j).\]
+$r<8$ なら $e=r$。$r\ge8$ なら $8j\le r<8(j+1)$ だから $8\le e\le15$。さらに $r=je+s$、$0\le s<j$ と書けば
+\[je\le r,\qquad j(e-1)\ge3r/4.\]
+後者は $r<8$ では $r-1\ge3r/4$、$r\ge8$ では $r-j(e-1)=s+j<2j\le r/4$ による。
+\begin{center}\small\begin{tabular}{crrrrr}\toprule $r$&$j$&$e$&$s$&$j(e-1)$&$3r/4$\\\midrule 7&1&7&0&6&5.25\\15&1&15&0&14&11.25\\16&2&8&0&14&12\\51&6&8&3&42&38.25\\103&12&8&7&84&77.25\\\bottomrule\end{tabular}\end{center}
+$\mu$ を正の整数とし $(X_1,X_2)=(\mu a,\mu b)$ と置く。このとき
+\[g_1^e\mid X_1,\qquad g_2^e\mid X_2,\qquad g_3^e\mid X_1+X_2.\]
+三番目の条件で和の等式が使われている。これらが原典で接触と呼ぶ条件の出発点である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-2,0)--(3.05,0)node[right]{$X_1$};\draw[ax](0,-1.45)--(0,2.32)node[above]{$X_2$};
+\draw[tealbook,very thick](0,-1.36)--(0,2.1)node[left,font=\small]{$X_1=0$};
+\draw[coral,very thick](-1.94,0)--(2.82,0)node[below,font=\small]{$X_2=0$};
+\draw[slate,thick](-1.47,1.47)--(1.4,-1.4)node[right]{$X_1+X_2=0$};
+\fill[ink](1.8,1.3)circle(2.6pt)node[above]{$(\mu a,\mu b)$};
+\node[blk]at(7.03,1.04){三本の直線の式に\\同じ点を代入};
+\node[alt]at(7.03,-.63){値はそれぞれ\\$g_1^e,g_2^e,g_3^e$ の倍数};
+\draw[go](7.03,.53)--(7.03,-.11);
+\end{tikzpicture}
+\captionof{figure}{点は実平面で直線上にある必要はない。三つの値がそれぞれの法で零になるという条件である。}
+\end{panel}
+\section{切り上げと切り捨ての損失}\label{gain}
+$H_0=h\log2$、$L=(\log a+\log b)/H_0\le2$ と置く。冪の指数を比較すると
+\begin{align*}
+ (e-1)\sum_i\log g_i
+ &\ge\tfrac34(\log a+\log b+\log c)\\
+ &\ge\log a+\log b+\tfrac14\log c .
+\end{align*}
+最後は $ab\le c^2$ による。余分な $\log c/4$ を丸めに使う。
+\paragraph{原典の式（13.1）}
+ここでは $h\ge100$ で十分なことまで確かめる。$w_u=\ceil{\log_2 u}/h$（$u\ge1$）、$\epsilon=10^{-4}$、$A\ge1000$、$b_e=\floor{(e-1-\epsilon)A}$ として、$1\le\mu\le2^{\floor{\epsilon h}}$ とする。
+\[(1+\epsilon)(w_{\mu a}+w_{\mu b})+\frac15\le \frac{b_e}A\sum_i w_{g_i}\le4 .\]
+実際 $e\sum_i\log g_i\le3H_0$ で、$\log c/H_0>1-1/h$ である。従って中央は下から
+\[L+\tfrac14(1-1/h)-(\epsilon+1/A)\,3/e\]
+で抑えられる。左辺は上から
+\[L+2\epsilon+(1+\epsilon)(2\epsilon+2/h)+1/5\]
+で抑えられる。前者から後者を引くと $h=100,\ A=1000,\ e=4$ という最も不利な場合でも $0.026$ より大きい。中央の上界は $3+3(e-1)/h\le3.42$ で足りる。
+\begin{example}[数値だけを取り出す]
+$(x,y,z)=(2,3,5)$、$r=51$、$\mu=1$、$A=1000$ で試す。これは反例ではない。計算にはこの段階で $a,b\le c$ しか要らない。$h=119$、三つの底 $g_i$ の二進対数の切り上げは $6,10,14$。中央は $6999\cdot30/(1000\cdot119)$ で約 $1.764$、左は約 $1.309$ である。和に関する整除条件はこの検算には含めていない。
+\end{example}
+\section{二つの表示から一つの復号へ}\label{residue}
+式（13.1）を得ただけでは、前章の行列に関する仮定を満たしたことにならない。原典が構成しようとするものを、式（15.1）と（12.1）から読む。
+\paragraph{展開をそろえる}
+第13.2節の切断 Witt ベクトルの成分に重み $1,p,\ldots,p^{s-1}$ を付ける。点 $z$ における重み $m$ までのジェットとは、Witt 加法で $f(z+\xi)$ を作り、増分の重みが $m$ を超える項を捨てたものである。例えば長さ二で $m<p$ なら第二成分の増分を含む項はすべて消える。第一成分の増分の $m$ 次までが残る。
+原典第14.3節では必要な展開が一致する二つの多項式表示を作る。第15.4節で目指すのは、一つの行列 $G_{\rm cert}$ に対して
+\[G_{\rm cert} S_1\equiv I\ \ (z_*),\qquad G_{\rm cert}D_\ell\equiv0\ \ (z_\ell)\]
+とすることである。合同は指定の重みまでジェットが等しいことを意味する。指定した場所だけで入力を復元し、補助の場所で零を返す。
+\paragraph{同時に小さくする部分}
+第12.2節で $R_{ij}$ は標識 $i$ と経路 $j$ で決まる行列、$F^-$ と $F^+_{ij}$ は射影 $\pi:V\to k^b$ の切断を並べた写像である。$k=\F_p$。原典は
+\[(R_{ij}\otimes I_V)F^- - F^+_{ij}(R_{ij}\otimes I_b)=E_{ij}+E'_{ij}\]
+と分け、一方では $\codim\bigcap_i\ker E_{ij}$ を、他方では各 $\rank E'_{ij}$ を抑える。第17.6節の積 $R_{ij}=Q_{ij}P_0$ はこの違いに対応する。共通の $P_0$ から来る誤差が同じ部分空間で消えることが必要となる。
+\begin{example}[個別の階数では足りない]
+$k^d$ の第 $i$ 座標を読む写像を $E_i$ とすれば、各階数は一でも、全核の交わりは零で余次元 $d$。同じ座標だけを読めば余次元一で済む。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \q/\l in {0/{別々の座標},6.4/{共通の座標}}{
+\begin{scope}[xshift=\q cm]
+\foreach \r in {0,1,2}{
+\foreach \c in {0,1,2}{\draw[rulegray](\c*.74,-\r*.53)rectangle++(.74,.53);}
+\node[left]at(0,.265-.53*\r){$E_{\the\numexpr\r+1\relax}$};
+\pgfmathsetmacro{\co}{ifthenelse(\q==0,\r,0)}
+\fill[tealbook](.74*\co+.37,.265-.53*\r)circle(3pt);}
+\node at(1.11,1.02){\l};
+\draw[go](2.5,-.265)--(3.3,-.265);
+\end{scope}}
+\node at(4.01,-.265){$3$};\node at(10.41,-.265){$1$};
+\end{tikzpicture}
+\captionof{figure}{点が一、空欄が零の行列。三行を積み重ねたときの階数が、共通して消える部分空間の余次元である。}
+\end{panel}
+\clearpage
+\section{最後の素数を選ぶ前に}\label{orderchoices}
+\begin{center}\small\begin{tabular}{ll}\toprule 原典 p.58 の順序&後で変えてはいけないもの\\\midrule 第1段階&長さ $s$、尺度 $A$、消去の上限 $L$\\第2段階&四点の位置と評価の差、行や桁の上限\\第3段階&標準の $B$、次に $K$、次に十分大きい標準の $n$\\第4段階&模型内の有理行列、次元の指数 $D'$、最後に素数 $p$\\\bottomrule\end{tabular}\end{center}
+原典の定理12.1は、決めた有理データに対して十分大きい素数で所定の行列条件が不可能だと主張する。他方、第13–17節がその条件をすべての十分大きい素数で実現すれば矛盾する。模型内のすべてのしきい値を越える $N$ を取り、$N!+1$ の素因子を使えばよい。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){非標準の高さ\\原始解を仮定};\node[alt,text width=31mm](b)at(4.6,0){一つの有理系\\異なる素数で検査};\node[blk,text width=31mm](c)at(9.2,0){大きな素数で\\二つの主張が衝突};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{図は原典の推論の順序。中央の行列構成と、第5章の高さ評価には、未検証の段階がある。}
+\end{panel}
+\exercises
+\begin{exercise}
+$r=31$ で $j,e,s$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$j=3$、$e=10$、$s=1$。$j(e-1)=27\ge93/4$。
+\end{proof}
+\begin{exercise}
+$g_3^e$ が $\mu a+\mu b$ を割る理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+$a+b=z^r$ であり、$g_3^e=z^{je}$、$je\le r$ だからである。
+\end{proof}
+\begin{exercise}
+重み $1,5$ の増分で、重み六まで残る第二成分を含む単項式を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$\xi_1$ と $\xi_0\xi_1$。添字は零から数える。
+\end{proof}
+\begin{exercise}
+$N!+1$ の素因子を選ぶと、なぜ全しきい値を越えるか。
+\end{exercise}
+\begin{proof}[解答]
+$N$ 以下なら $N!$ も割り、一を割ることになる。この論理は模型内の自然数でも成り立つ。
+\end{proof}
+\chapter{形式化された含意を読む}\label{c7}
+\Cl{原典 pp.77–78、投稿者の公開資料。六つの指数による条件は同資料の補足であり、原典第13.1節の十二通りとは区別する。}
+\section{六つの指数で十分な理由}\label{profiles}
+第6章で必要だった二つの不等式だけを抜き出す。
+\[j\ge1,\quad e\ge4,\qquad je\le r,\qquad 3r\le4j(e-1).\]
+固定した $e$ で試すなら $j=\floor{r/e}$ と取るのが最も有利である。右の上限が $j$ とともに増えるからである。
+\begin{prop}[公開資料の六つの選択]
+任意の $r\ge4$ に対し、$e$ を $4,5,6,7,8,10$ のいずれかに取れる。
+\end{prop}
+\begin{proof}
+$r\ge50$ で $e=10$、$j=\floor{r/10}$ とする。$r\le10j+9$ で $j\ge5$ なので $3r\le30j+27\le36j$。これは非標準の $r$ にも通用する。残りは次表で各 $r$ に割り当てた $e$ を代入すればよい。
+\begin{center}\small\begin{tabular}{cl}\toprule $e$&$4\le r<50$ で最初に使える $e$ を選んだときの $r$\\\midrule 4&$4,8,12,16,20,24,28,32,36,40,44,48$\\5&$5,10,15,21,25,26,30,31,35,37,41,42,45,46,47$\\6&$6,13,18,19,33,38,39,43,49$\\7&$7,14,22,23,29$\\8&$9,17,27,34$\\10&$11$\\\bottomrule\end{tabular}\end{center}
+\end{proof}
+\paragraph{六より少なくできるか}
+$r=4,5,6,7$ は $j=1$ で $e=r$ しかない。さらに $r=9$ は $e=8,9$、$r=11$ は $e=10,11$ に限る。実際、$j\ge2$ とすると $r=9$ では $(j,e)=(2,4)$、$r=11$ では $(2,4),(2,5)$ しか候補がなく、いずれも後の不等式に失敗する。
+\begin{panel}
+\begin{tikzpicture}[x=.97cm,y=1cm]
+\foreach \x/\r/\e in {0/4/4,2/5/5,4/6/6,6/7/7,8.2/9/{8,9},10.9/11/{10,11}}{
+\node[blk,minimum width=13mm](a)at(\x,1.4){$\r$};
+\node[alt,minimum width=13mm](b)at(\x,0){$\e$};
+\draw[go](a)--(b);}
+\node[left]at(-.9,1.4){$r$};\node[left]at(-.9,0){$e$};
+\end{tikzpicture}
+\captionof{figure}{下段の候補が互いに交わらないので、この二つの不等式ですべてを覆うなら少なくとも六種類の指数を要する。}
+\end{panel}
+この必要数はこの選択法に限った結論である。別の方法で $\FLT$ を扱う場合にも六種類が必要だという意味を含まない。
+\section{五つの標準上界への別の帰着}\label{five}
+指数 $e$ を外で一つ固定し、正整数 $X,Y,Z,u,v,w$ で $X,Y,Z$ は二つずつ互いに素として
+\begin{align*}
+ X^e u+Y^e v&=Z^e w=c,\\
+ u^3&\le X^{e-4},\quad v^3\le Y^{e-4},\quad w^3\le Z^{e-4}
+\end{align*}
+を考える。この式の解すべてで $c$ に標準の上界を与える文が $\PA$ で証明できることを $B_e$ と書く。
+\paragraph{原始解から作る}
+前節で取った $j,e$ により、$X=x^j$、$u=x^{r-je}$ などと置けば
+\[3(r-je)\le j(e-4)\]
+だから三乗の条件を得る。よって六つの $B_e$ を仮定すればそれぞれの上界の最大が $c=z^r$ を抑え、$h(c)$ も標準の上界を持つ。元の $r$ が標準かどうかを判定する必要はない。
+\begin{example}[指数十一]
+$e=10,j=1$ として $X=x,u=x$。$X^{10}u=x^{11}$ で $u^3=x^3\le x^6$。逆に $e=10$ の条件では $u\le X^2$ の範囲が許され、必ず $u=X$ にはならない。ここが十分条件を強くしている。
+\end{example}
+$e=4$ なら三つの補因子は一。公開資料では、任意の模型で正の解を持たない $X^4+Y^4=Z_0^2$ の降下法を使ってこの場合を除く。$Z_0=Z^2$ とすればよい。従って残る十分条件は
+\[B_5\land B_6\land B_7\land B_8\land B_{10}.\]
+公開資料では、この五つの上界を与える証明は残された課題である。
+\section{定理名の右にある仮定を読む}\label{status}
+原典 p.78 と \leanpath{README.md}{公開資料の説明} に従い、Lean の宣言を数学の言葉で書く。以下で「決定」は序章の二行目を指す。
+\begin{center}\small\begin{tabular}{ll}\toprule 宣言のあるファイル&そこで述べられる関係\\\midrule \leanpath{FLTPA/Reduction.lean}{Reduction}&$\HB\Longleftrightarrow\Obs$\\\leanpath{FLTPA/Conditional.lean}{Conditional}&指数三の証明、$\Obs\Rightarrow$ 決定\\\leanpath{FLTPA/Crossing/PA.lean}{Crossing/PA}&$\mathcal C\Rightarrow$ 原典の系6.4\\\leanpath{FLTPA/Contact/Six.lean}{Contact/Six}&六つの指数による被覆とその必要数\\\leanpath{FLTPA/Contact/Polynomial.lean}{Contact/Polynomial}&固定指数の式と上界の関係\\\leanpath{FLTPA/Contact/Five.lean}{Contact/Five}&$B_4$、残る五条件 $\Rightarrow$ 決定\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[alt](a)at(0,1.05){五つの上界};
+\node[alt](b)at(0,-1.05){原典の幾何学と\\行列の構成};
+\node[blk](c)at(4.05,0){$\mathsf O$\\非標準の高さを除く};
+\node[blk](d)at(8.28,0){$\PA$ で決定};
+\draw[go](a)--(c);\draw[go,dashed](b)--(c);\draw[go](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{上の実線は仮定付きの帰着。下の破線は原典第18節が提案する証明で、形式化が完了していない。どちらも出発点を確認する必要がある。}
+\end{panel}
+\texttt{provable\_of\_height\_obstruction} では $\Obs$ と通常の自然数上の $\FLT$ の両方が引数である。原典定理6.3の $\mathcal C$ と定理1.3の $\HB$ は形式検証の対象外と明記されている。ここで確認したのは宣言の内容と依存関係である。証明案はその範囲を越えた数学的検討を必要とする。
+\exercises
+\begin{exercise}
+$r=9$ に対して $e=8$ とすると $j$ と二つの不等式はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$j=1$ で $8\le9$、$27\le28$。
+\end{proof}
+\begin{exercise}
+$r=53$ のとき $e=10$ の補因子を $x$ の冪で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$j=5$、$u=x^3$。$u^3=x^9\le x^{30}$。
+\end{proof}
+\begin{exercise}
+五つの条件のうち、$B_5$ が求める補因子の制約を書け。
+\end{exercise}
+\begin{proof}[解答]
+$u^3\le X,v^3\le Y,w^3\le Z$。補因子が一のものに限定しない。
+\end{proof}
+\begin{exercise}
+$\Obs$ を受け取る定理が形式検証されたというとき、何を調べれば無条件の結論を確認できるか。
+\end{exercise}
+\begin{proof}[解答]
+その仮定自体を証明する、別の無条件の導出があるかを調べる。公開資料はその部分が残ると明記している。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{証明と模型}
+\begin{indexsheet}
+\indexrow{sentence}{Peano arithmetic}{一階のペアノ算術}{1 範囲}
+\indexrow{sentence}{integer exponentiation}{再帰によって定める冪}{1 範囲}
+\indexrow{syntax}{metatheory}{証明の存在を論じる外側の理論}{3 §1}
+\indexrow{syntax}{natural numbers}{標準の自然数}{3 §1}
+\indexrow{decision}{disjunction}{証明の存在に関する選言}{3 T1.1}
+\indexrow{decision}{tautology}{排中律による恒真式}{3 §1}
+\indexrow{standard}{numeral}{自然数を表す数詞}{3 §1.1}
+\indexrow{standard}{induction predicate}{帰納法を使うための述語}{4 §1.1}
+\indexrow{primitive}{primitive}{共通因子を除いた解}{3 §1.1}
+\indexrow{primitive}{output base}{右辺の冪の底}{3 §1.1}
+\indexrow{compact}{uniform height bound}{模型によらない高さの上界}{3 T1.3}
+\indexrow{compact}{countable model}{可算な模型}{3 §1.1}
+\indexrow{compact}{finitely satisfiable}{どの有限部分も充足可能}{3 §1.1}
+\indexrow{finite}{soundness}{証明から真理を得る健全性}{4 §1.1}
+\indexrow{finite}{finite search}{上界で範囲を限った探索}{4 §1.1}
+\end{indexsheet}
+\clearpage
+\section*{降下と四点の交差}
+\begin{indexsheet}
+\indexrow{eisenstein}{Eisenstein integers}{三乗根を付け加えた整数環}{4 §1.2}
+\indexrow{eisenstein}{signed integers}{差の対による符号付き整数}{4 §1.2}
+\indexrow{eisenstein}{linear combination}{二元の倍数の和}{4 §1.2}
+\indexrow{extract}{cube extraction}{三乗因子の取り出し}{4 §1.2}
+\indexrow{minimize}{minimal signed solution}{積の二乗を最小にする組}{4 §1.2}
+\indexrow{descend}{second coordinate}{三乗の第二成分}{5 §1.2}
+\indexrow{descend}{smaller triple}{積の絶対値が減った組}{5 §1.2}
+\indexrow{crossing}{matchings}{四点を二組に分ける方法}{18 §6.1}
+\indexrow{crossing}{elementary summand}{局所写像を使った一項}{18 §6.2}
+\indexrow{ternary}{bounded test}{範囲が明示された試験}{18 (6.2)}
+\indexrow{onebit}{ternary tables}{値が三通りの表}{18 L6.2}
+\indexrow{digits}{binary digit tables}{桁ごとの表への分解}{19 L6.2}
+\indexrow{lists}{test widths}{二列に並んだ試験の幅}{19 (6.3)}
+\indexrow{diagonal}{description of type A}{一段階目の圧縮後の記述}{71 LD.1}
+\indexrow{block}{blocked spectral plane}{因子を束ねた比較に従う平面}{19 P6.5}
+\end{indexsheet}
+\clearpage
+\section*{高さと上界の条件}
+\begin{indexsheet}
+\indexrow{power}{power height estimate}{テンソル冪の高さ評価}{21 T8.1}
+\indexrow{power}{denominator primes}{分母を割る素数}{21 T8.1}
+\indexrow{local}{finite decomposition}{有理テンソルの有限和表示}{30 §10.1}
+\indexrow{local}{wire product}{単位行列のテンソル積}{30 §10.2}
+\indexrow{lifts}{integral lift}{整数係数への持ち上げ}{33 (11.3)}
+\indexrow{count}{deficits}{固定したテンソルの局所の差}{33 (11.1)}
+\indexrow{count}{matrix obstruction}{行列条件の両立不能性}{35 T12.1}
+\indexrow{contact}{contact exponents}{整除を課す指数}{39 §13.1}
+\indexrow{gain}{multiplier}{両項に掛ける正の整数}{39 (13.1)}
+\indexrow{residue}{Witt ring polynomial}{ベクトルの環演算による式}{39 §13.2}
+\indexrow{residue}{polynomial decoder}{多項式を使う復号写像}{48 §15.4}
+\indexrow{orderchoices}{order of choices}{パラメータを固定する順序}{58 §18}
+\indexrow{profiles}{twelve contact exponents}{原典で扱う十二の指数}{58 §18}
+\indexrow{five}{nonstandard height}{全標準元を越える高さ}{1 要旨}
+\indexrow{status}{partial formalization}{一部について行った形式化}{78 資料}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Reijo Jaakkola（投稿者）, \orig{\textit{Fermat’s Last Theorem in Peano Arithmetic}}（Hexagon 2612.03585v2）。
+
+\paragraph{証明案を読み始める位置}
+\orig{第2版} は全78ページ。初めに p.1 の範囲と p.78 の形式化の注記を照合し、次に p.3 で三つの主張に現れる量化記号を確認したい。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&読み取る問い&本巻\\\midrule pp.3–5 第1節&標準の上界から何が従うか&序章、第1、2章\\pp.18–19 第6節&非標準の幅でも通用するか&第3、4章\\pp.59–76 付録A–E&二つの誤差を何に使うか&第4章\\pp.21–38 第8–12節&同じテンソルで何を数えるか&第5章\\pp.39–58 第13–18節&どの条件を素数より先に固定するか&第6章\\\bottomrule\end{tabular}\end{center}
+\paragraph{引用された算術テンソル幾何}
+原典は p.78 で \atgref{文献 [T] の第III部} を圧縮の背景とし、文献 [D] の対角化を付録で組み直している。高さの議論には [C]、Witt 多項式と行列の議論には [A]、[V] も関わる。通常の自然数を対象とする先行研究と、非標準模型内への移行の主張を区別する必要がある。
+\paragraph{公開資料で確かめること}
+第7章のリンクは \leanpath{README.md}{投稿者の資料の2026年12月17日の版} に固定した。五つの上界への帰着は第18節とは異なる道筋で、五つの上界の証明はそこに含まれない。本巻では第1章の有限探索、第3章の幅一の計算、第6章の丸めの見積もり、第7章の割り当て表を補った。
+\notice{読後の問い}{すべての標準の指数ごとに、一つずつ証明が見つかったとする。この情報をどのように強めれば、非標準の指数を含む一つの全称文の証明が得られるだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
