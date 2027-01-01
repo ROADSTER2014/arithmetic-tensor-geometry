@@ -1,0 +1,867 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第96巻　算術テンソル幾何とp進指数体の判定問題　v01},pdfsubject={収束円板の上で解の存在を証明する},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第96巻\quad 算術テンソル幾何とp進指数体の判定問題}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.02298v2}{#1}}
+\newcommand{\pschref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.02298v2}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\ep}{\exp_p}
+\newcommand{\el}{\log_p}
+\newcommand{\DK}{\mathcal D_K}
+\newcommand{\Dp}{\mathcal D_p}
+\newcommand{\EE}{E_p}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\EC}{\mathbb Z_{p,\mathrm{EC}}}
+\newcommand{\Lin}{L_0}
+\newcommand{\NN}{N_{\mathrm{var}}}
+\newcommand{\NE}{N_{\mathrm{exp}}}
+\newcommand{\sch}{\operatorname{trdeg}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\mar}[1]{\href{https://arxiv.org/pdf/1408.0610v2}{#1}}
+\newcommand{\mearlier}[1]{\href{https://arxiv.org/pdf/1408.0900v1}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,96};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第96巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){p進指数体の判定問題};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){収束円板の上で解の存在を証明する};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \y/\j in {24/1,8/4,-8/22,-24/76}{
+\draw[white,opacity=.5](-38,\y)--(6,\y);
+\foreach \x in {-38,-16,6}{\draw[white,opacity=.8](\x,\y)circle(2.8);}
+\node[white]at(38,\y){$x\equiv \j$};}
+\draw[sea,line width=1.2pt](-16,24)--(-16,8)--(6,-8)--(6,-24);
+\foreach \x/\y in {-16/24,-16/8,6/-8,6/-24}{\fill[sun](\x,\y)circle(2.65mm);}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle E_3(x)=\exp_3(3x),\qquad E_3(x)=x$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $1,4,22,76$。表紙の数は、三進指数関数から作る方程式を一桁ずつ解くと現れる。有限個の桁を調べたところで、方程式を本当に満たす数があると判断してよいのはなぜだろうか。
+
+一つの方程式に対する問いを、量記号の入った文にも広げてみよう。原典は素数と文を一緒に受け取って真偽を答える一つの手続きを主張する。解のありかを示す証拠を、有限個の多項式と合同式で書けることが鍵になる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Dave Goel, \orig{\textit{One Algorithm Decides p-Adic Exponential Fields Across All Primes}}（Hexagon 2612.02298v2）。\sourcepageref{公開第2版} の本文は2026年12月14日付。原典第3節の定理1を扱う。執筆に AI を大幅に利用したという申告がある。p.1 の脚注は形式化で仮定された箇所を列挙している。
+\section*{前提と範囲}
+\bookref{13-p進数論}{第13巻}の $p$ 進付値と指数関数、体の拡大、ヤコビ行列、局所環を使う。モデル理論の変換と $p$ 進シャヌエルの定理を入力とする。一般の判定器を実装したものではない。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左から新しい三進数字が零、一、二の位置。橙の点を上から読むと一、一、二、二であり、$1+3+2\cdot9+2\cdot27=76$ を得る。法は上から三、九、二十七、八十一。}
+\chapterfree{本当に解があることをどう伝えるか}\label{map}
+\noindent 近似点から出発して証拠を確かめる向きと、真の文にいつか証拠が見つかると示す向きを区別しよう。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　三進数の不動点}\\一つの文を選び、真偽を決める意味を定める};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　二つの収束域}\\指数と対数のグラフを整数環の上に書く};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　拡大体の座標}\\共役を同時に扱う\\二種類の基底};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　引数の独立性}\\一次関係を消して\\超越次数を数える};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　特異な方程式}\\元の解を通る正則な方程式を別に探す};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　局所環の次元}\\分母を払った\\恒等式を得る};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　有限桁の検査}\\ヘンゼルの補題と\\解の一意性を使う};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　判定が止まる理由}\\肯定と否定の両側で有限の証拠を探す};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 表紙の数を追うなら序章、第5章末、第6章へ。算術テンソル幾何が必要な箇所には第3章の最後から第5章へ進む。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　三進数の不動点}\label{zero}
+\Cl{原典 pp.4–5 の記号、p.9 定理1。最初に扱う文は本巻で用意した。付値は $v_p(p)=1$ と規格化する。}
+\section{何度も関数に入れる}\label{fixed}
+$E_3(x)=\exp_3(3x)=\sum_{n\ge0}(3x)^n/n!$ は $x\in\Z_3$ 全体で定義できる。$v_3(0)=+\infty$ とし、指数の収束域での等長性を使えば
+\[v_3(E_3(x)-E_3(y))=1+v_3(x-y).\]
+実際 $E_3(y)$ は単元なので割ってから $E_3(x-y)-1$ を考えればよい。入力の一の位が一致すれば、出力は下から少なくとも二桁が一致する。
+\begin{prop}[不動点の存在と一意性]
+$\Z_3$ に $E_3(a)=a$ を満たす $a$ がただ一つある。
+\end{prop}
+\begin{proof}
+$x_0=1,\ x_{i+1}=E_3(x_i)$ とする。$E_3(1)\equiv4\bmod9$ だから初めの差の付値は一。以後差の付値が一ずつ増え、完備性で極限 $a$ が存在する。連続性で不動点である。異なる二つの不動点があれば、その差の有限な付値が一を足しても変わらないことになり矛盾する。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1.92cm,y=1cm]
+\foreach \x/\v/\m in {0/1/3,1/4/9,2/22/27,3/76/81,4/157/243,5/643/729}{\node[blk](a\x)at(\x,0){$\v$};\node[below]at(\x,-.47){$\m$};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5}{\draw[go](a\i)--(a\j);}
+\end{tikzpicture}
+\captionof{figure}{上は不動点の最小非負剰余、下は法。左の剰余を $E_3$ に代入し、右の法で計算すると次の剰余になる。}
+\end{panel}
+\section{一階の文にする}\label{sentence}
+整数環で次の式を読む。変数は整数環の元を走り、量記号 $\exists$ は少なくとも一つ存在する、という意味である。
+\[\Phi:\quad\exists x\,\big((E_3(x)-x)^2=0\ \land\ x(x-1)\ne0\big).\]
+$\Z_3$ は整域なので二乗が零なら元も零。$a\equiv4\bmod9$ だから零でも一でもない。従って文は真である。わざわざ二乗した理由は、解の所で左辺の導関数も零になる例を作るためである。
+\section{入力として許すもの}\label{scope}
+\begin{theorem}[原典が主張する定理1の範囲]
+有限拡大 $K/\Qp$ ごとに、体の演算と定数 $0,1$、収束円板上の指数、$1+\mm_K$ 上の対数を持つ構造の一階理論は判定可能である。特に $K=\Qp$ の場合と、整数環に $\EE$ を加えた場合には素数 $p$ も入力とする一つのアルゴリズムがある。
+\end{theorem}
+一階の文とは、演算と関係から等式などを作り、否定、論理結合、元を動かす量記号を使って自由変数をすべて閉じた式である。係数として任意の $p$ 進数を無限桁で与える問題はここには含まない。
+\notice{一様性}{入力 $(p,\varphi)$ ごとに有限時間で真か偽かが返るという意味である。どの素数と文にも同じ計算時間で済むことや、一つの文がすべての素数で真かを一度に答えることとは区別する。}
+\exercises
+\begin{exercise}
+$76$ の次の桁を図から読め。
+\end{exercise}
+\begin{proof}[解答]
+$157-76=81$ なので $3^4$ の位が一である。
+\end{proof}
+\begin{exercise}
+$\Phi$ の中の不等式を $x=1$ に替えた文の真偽を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+偽。$E_3(1)\equiv4\bmod9$ なので一は不動点でない。
+\end{proof}
+\begin{exercise}
+$x,y$ が法二十七で一致すると、出力はどの法で一致するか。
+\end{exercise}
+\begin{proof}[解答]
+少なくとも法八十一で一致する。
+\end{proof}
+\chapter{指数と対数を同じ言語で書く}\label{c1}
+\Cl{原典 pp.5–7 補題2.1。指数級数と対数級数では、それぞれの入力を許してよい範囲が異なる。}
+\section{境界の等号を外す}\label{disk}
+$\Cp$ は $\Qp$ の代数閉包の完備化とする。$K/\Qp$ はその中の有限拡大、$\OO_K=\{v_p\ge0\},\ \mm_K=\{v_p>0\}$。指数級数の第 $n$ 項について、$s_p(n)$ を $n$ の $p$ 進表示の各桁の和として
+\[v_p(z^n/n!)=n\left(v_p(z)-\frac1{p-1}\right)+\frac{s_p(n)}{p-1}.\]
+$n=p^i$ では桁の和は一である。従って $v_p(z)=1/(p-1)$ では項が零に近づかない。収束域は
+\[\Dp=\{z\in\Cp:v_p(z)>1/(p-1)\},\qquad \DK=K\cap\Dp.\]
+$\Qp$ 上では付値が整数なので $p$ が奇数なら $p\Zp$、二なら $4\Z_2$ になる。そこで
+\[c_p=\begin{cases}p&p>2,\\4&p=2,\end{cases}\qquad \EE(x)=\ep(c_p x)\qquad (x\in\OO_K).\]
+\begin{panel}
+\begin{tikzpicture}[x=2cm,y=1cm]
+\foreach \y/\b/\a/\p in {1/.5/1/3,0/1/2/2}{
+\draw[ax](-.27,\y)--(4.3,\y);
+\draw[tealbook,line width=1.7pt](\b,\y)--(4,\y);
+\draw[coral,fill=white,thick](\b,\y)circle(2.5pt);
+\foreach \i in {\a,...,4}{\fill[ink](\i,\y)circle(2.25pt);}
+\node[left]at(-.3,\y){$p=\p$};}
+\foreach \i in {0,1,2,3,4}{\node[below]at(\i,-.16){$\i$};}
+\node[right]at(4.3,0){$v_p$};
+\end{tikzpicture}
+\captionof{figure}{青は $\Cp$ で許される側。境界の白丸を含めない。黒い点は $\Qp$ で実際に取れる有限の付値の一部。}
+\end{panel}
+\section{根の候補を一つにする条件}\label{graph}
+$\ep$ は $\DK$ と $1+\DK$ の等長な群同型で、逆が対数である。等長性は $z$ より高次の各項が $z$ より大きな付値を持つことと加法公式から従う。加法群にねじれがないので $1+\DK$ にも非自明な有限位数の元はない。
+\begin{prop}[拡大体でも全収束域へ戻せる]
+$z\in\DK$ で
+\[w=\ep(z)\quad\Longleftrightarrow\quad w\in1+\DK,\quad w^{c_p}=\EE(z).\]
+\end{prop}
+\begin{proof}
+右辺なら $w/\ep(z)$ は $c_p$ 乗して一になる。指定した群の中では一しかない。逆向きは指数の加法公式でよい。
+\end{proof}
+$\DK$ 自身も $z^{p-1}\in p\mm_K$ と書ける。さらに分岐指数 $e$ のとき、素数 $\ell>\max(e,p)$ を選べば
+\[x\in\OO_K\quad\Longleftrightarrow\quad\exists y\ (y^\ell=1+px^\ell).\]
+整元なら一の近くでヘンゼルの補題を使える。整元でなければ整数値の付値 $v_K=e v_p$ で右辺の付値は $e+\ell v_K(x)<0$ となり $\ell$ の倍数でない。最大イデアルは非単元を取れば定義できる。
+\section{対数に余分な根があるとき}\label{logarithm}
+対数は $1+\mm_K$ 全体で収束する。例えば $-1\in1+2\Z_2$ は $1+4\Z_2$ に入らず、$\log_2(-1)=0$ となる。対数を全域で指数の逆だとしてはいけない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1){$u\in1+\mm_K$};\node[blk](b)at(6.8,1){$u^{p^m}\in1+\DK$};
+\node[alt](c)at(0,-1){$v$};\node[alt](d)at(6.8,-1){$p^m v\in\DK$};
+\draw[go](a)--node[above]{$p^m$ 乗}(b);\draw[go](c)--node[below]{$p^m$ 倍}(d);
+\draw[go](a)--node[left]{$\el$}(c);\draw[go](d)--node[right]{$\ep$}(b);
+\end{tikzpicture}
+\captionof{figure}{左の対数のグラフを右の指数のグラフと二つの水平な操作で表す。上の矢印が単射である必要はない。}
+\end{panel}
+$y\in\mm_K$ なら $v_p((1+y)^p-1)\ge\min(1+v_p(y),p v_p(y))$。$v_p(y)\ge1/e$ から始めて、境界以下では少なくとも $p$ 倍される。従って $p^m/e>1/(p-1)$ となる $m$ を取れば全 $u\in1+\mm_K$ に対して
+\[v=\el(u)\iff p^m v\in\DK\ \land\ \ep(p^m v)=u^{p^m}.\]
+逆向きでは対数を取り、標数零の体で $p^m$ を割る。本巻ではグラフと定義域を組で指定し、全域関数の記法が要るときは域外で零とする。
+\clearpage
+\exercises
+\begin{exercise}
+$p=2$ で $\exp_2(2)$ が収束しない理由を桁の和で説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+$n=2^i$ の項の付値が常に一だから。
+\end{proof}
+\begin{exercise}
+$p=3,e=4$ とする。$v_K(z)$ はいくつから指数を使えるか。
+\end{exercise}
+\begin{proof}[解答]
+$v_K(z)>4/2=2$ なので三から。
+\end{proof}
+\begin{exercise}
+$1+2\Z_2$ で四乗の等式だけでは根が一意でない例を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$1,-1$ はどちらも四乗が一。後者は $1+4\Z_2$ に入らない。
+\end{proof}
+\begin{exercise}
+$p=3,e=4$ で対数を移す $m$ の一例を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+$m=1$ とすれば $3/4>1/2$ でよい。
+\end{proof}
+\chapter{有限拡大を整数環の座標で扱う}\label{c2}
+\Cl{原典 pp.7–8 補題2.2と注意2.3、p.10 定理1の証明の前半。局所体と数体の二種類の基底が現れる。}
+\section{必要な拡大を一つの段に入れる}\label{tower}
+有限拡大 $K/\Qp$ の次数が $n$ 以下なら、あらかじめ用意した有限ガロア拡大 $K_n$ の中で扱いたい。原典の補題2.2では整数係数のモニック多項式を二種類用意する。
+\begin{center}\small\begin{tabular}{cll}\toprule 記号&果たす役割&選ぶための検査\\\midrule $Q_n$&局所分解体 $K_n$ を作る&指定した次数の既約式に根がある\\$H_n$&整基底の元 $\beta_n$ を選ぶ&既約性、分解と判別式\\\bottomrule\end{tabular}\end{center}
+次数が有界の局所拡大は有限個で、十分近い代数的な生成元を選べることを使う。前段の多項式で割り切れる候補を列挙し、各次数のモニック既約式に根があるという条件を純粋な $\Qp$ の一階理論で検査する。分解体は正規なので一根を含めば他の根も含む。原典はここで指数を含まない判定法を用いる。
+$H_n$ は $K_n$ で分解し、根 $\beta_n$ に対して $\OO_{K_n}=\Zp[\beta_n]$。整生成元の最小多項式を近似し、判別式の付値で指数が一であることを検査する。存在と探索が止まることは補題2.2から用いる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$\Qp$};\node[blk](b)at(4.2,0){$K_1$};\node[blk](c)at(8.4,0){$K_n$};
+\node[alt](d)at(0,1.65){$\Q$};\node[alt](e)at(4.2,1.65){$F_1$};\node[alt](f)at(8.4,1.65){$F_n$};
+\draw[go](a)--(b);\draw[go](b)--node[above]{$\cdots$}(c);\draw[go](d)--(e);\draw[go](e)--node[above]{$\cdots$}(f);
+\draw[go](d)--(a);\draw[go](e)--(b);\draw[go](f)--(c);
+\end{tikzpicture}
+\captionof{figure}{横は包含、縦は指定した素点での完備化への写像。上は有理数上有限次、下は $\Qp$ 上有限次である。}
+\end{panel}
+\section{二種類の次数を混同しない}\label{basis}
+以下で使う最上段を $N$ とする。$F_N$ は $Q_N$ と $H_1,\ldots,H_N$ の $\Q$ 上の分解体である。素点を指定して $\Qp F_N=K_N$ とする。$G_N=\Gal(K_N/\Qp)$ は $F_N$ の対応する分解群で、$\Lin=F_N\cap\Qp=F_N^{G_N}$ とおく。
+\[\begin{array}{lll}
+d=[K_N:\Qp],&e_b=\beta_N^{b-1}\ (1\le b\le d),&\OO_{K_N}=\bigoplus_b\Zp e_b,\\
+D=[F_N:\Q],&w_1,\ldots,w_D,&\OO_{F_N}=\bigoplus_\ell\Z w_\ell.
+\end{array}\]
+上の基底は未知数を $d$ 個の $\Zp$ 座標にする。下の基底では $\sigma\in G_N$ に対して $\sigma(w_\ell)=\sum_a e_{\sigma,\ell,a}w_a$ の係数が整数になる。局所基底で同じことをすると係数は一般には有理数ですらない。
+\notice{原典 p.8 の稠密性}{数体の整数環 $\OO_{F_N}$ は $\OO_{K_N}$ で稠密である。その頁の補題2.2の証明末尾にある $K_N$ 全体で稠密という記述は、負の付値の点に近づけないので修正が要る。正規基底の生成元を $p$ のべきで整元にしてから、行列式が非零という開条件を使えば十分である。}
+\section{指数を座標ごとに定義する}\label{coordinates}
+原典で用いる Mariaule の拡大言語は $\Zp$ の演算に $\EE$、べきの述語と座標関数 $c_{i,j,n}$ を加える。座標関数は
+\[\EE(x\beta_n^j)=\sum_{i=0}^{d_n-1} c_{i,j,n}(x)\beta_n^i,\qquad d_n=[K_n:\Qp].\]
+従って $\EE(\sum_j x_j\beta_N^j)$ は右辺を $j$ について掛ければ得られる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\OO_K$ の元\\$d_K$ 個の座標};\node[alt,text width=31mm](b)at(4.6,0){$\OO_{K_N}$ に入れる\\$d$ 個の座標};\node[blk,text width=31mm](c)at(9.2,0){座標関数を評価\\積を取る};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$d_K=[K:\Qp]$。基底変換で $K$ を含む段に移り、そこに用意した指数の記号を使う。}
+\end{panel}
+$K$ の元は $u/v$、$u\in\OO_K,\ v\in\Zp\setminus\{0\}$ で表せる。原典は $\OO_K$ の基底を $F_N$ の整元から選ぶ。基底間の変換係数や積の構造定数は代数的な $\Zp$ の元で、最小多項式と一根を指定する合同条件で記述できる。これが拡大体の文を $\EC$ で読む方法である。
+\clearpage
+\exercises
+\begin{exercise}
+$u/v$ と $u'/v'$ の等しさを環の式で書け。
+\end{exercise}
+\begin{proof}[解答]
+分母が零でないという条件の下で $uv'=u'v$。
+\end{proof}
+\begin{exercise}
+$d=2,\ \beta_N^2=b$ のとき座標の積を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(r,s)(t,u)=(rt+bsu,ru+st)$。
+\end{proof}
+\begin{exercise}
+$x\in\OO_{K_N}$ と $p^{-1}$ の差の付値はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+二つの付値が異なるので小さい方の $-1$。従って整元で近似できない。
+\end{proof}
+\begin{exercise}
+正規基底の生成元を $p^a$ 倍してよいのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+すべての共役が同じ非零スカラー倍を受けるだけで、一次独立性が保たれる。
+\end{proof}
+\chapter{独立な引数だけを残す}\label{c3}
+\Cl{原典 pp.10–12、第3節の存在文の処理。モデル理論からの変換は第7章で述べ、ここでは存在文が一つ与えられたとする。}
+\section{合成をほどく}\label{nested}
+$\EE(\EE(x))=x$ を書く代わりに、$y=\EE(x),\ \EE(y)=x$ を満たす $y$ があると書く。同様にして指数と座標関数の引数を変数だけにする。論理式を有限個の選択肢に分けると、一つの候補は
+\[\exists x\in\Zp^m\ \exists z\in\Zp^r\quad \bigwedge_\ell F_{P_\ell}(x,z)=0\ \land\ \bigwedge_j F_{R_j}(x,z)\ne0.\]
+$x$ は指数関数に入る変数、$z$ は代数的な演算だけに使う変数。添字の多項式に関数を代入したものを $F$ で表す。
+$Y_{i,\ell}(x_i)=\EE(x_iw_\ell)$ を用意しよう。$\beta_n^j$ の各共役は整数環の基底 $w_a$ の整数結合だから、対応する指数値は $Y_{i,a}$ のローラン単項式である。座標関数を取り出すには、共役ごとに第2章の展開式を並べる。共役が相異なるためヴァンデルモンド行列は可逆。これで全条件を $F_N$ 係数の式に直し、分母や負の指数を払える。指数値は単元なので余分な零を生じない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$x_i\beta_n^j$\\共役も取る};\node[alt,text width=31mm](b)at(4.6,0){$\sum_a m_a x_iw_a$\\$m_a\in\Z$};\node[blk,text width=31mm](c)at(9.2,0){$\prod_a Y_{i,a}^{m_a}$\\指数の加法公式};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左と中央は指数の引数。右だけが関数値である。整数係数を得るために数体の基底を用いた。}
+\end{panel}
+\section{線形関係の選び方を列挙する}\label{branches}
+ある解で $x_i$ 間に $\Lin$ 上の一次関係があったとする。係数で付値が最小のものを選び、その係数で割って
+\[x_{j_0}=-\sum_{i\ne j_0}\mu_i x_i,\qquad\mu_i\in\Lin\cap\Zp\]
+と書く。これなら新しい変数が整元である限り、消した変数も整元である。$m_0>0$ を選び $m_0\mu_i w_\ell=\sum_a c_{i,\ell,a}w_a$、$c_{i,\ell,a}\in\Z$ とする。
+\[Y_{j_0,\ell}^{m_0}\prod_{\substack{i\ne j_0\\a}} Y_{i,a}^{c_{i,\ell,a}}=1.\]
+左の最初の因子の底を新変数 $1+c_p\sum_{b=1}^d z_{\ell,b}e_b$ として表す。群 $1+\mathcal D_{K_N}$にはねじれがないから、$m_0$ が $p$ の倍数でも解釈は一意である。
+\begin{example}[一つ減らすとき]
+$p=3,\ x_2=x_1/2$ なら $\EE(x_2)^2=\EE(x_1)$。逆に $y\in1+3\Z_3$ の条件を課した上で $y^2=E_3(x_1)$ としてよい。もう一つの平方根は $-1$ と合同なので入らない。
+\end{example}
+関係を一つも仮定しない枝も残す。すべての関係の有限列を並べて探索する。真の文なら、解における $\Lin$ 上の引数の階数の最小値 $k$ があり、ある枝は $k$ 変数まで消去を進められる。その枝のどの解でも残った $k$ 個は独立である。さらに関係があれば元の最小値が小さくなってしまう。
+\notice{探索の要点}{その枝がどれかを探す前に判定する必要はない。独立性は証拠の存在を示すために使い、実際に候補が正しいかどうかは第6章の有限検査で調べる。}
+\section{超越次数の下限}\label{lowerbound}
+この枝の解を $(a,b)$ とし $a=(a_1,\ldots,a_k)$ を残った引数とする。$F_N/\Lin$ がガロアで $F_N\cap\Qp=\Lin$ だから
+\[\Qp\otimes_{\Lin}F_N\simeq K_N.\]
+実際 $\Qp F_N=K_N$ で、分解群の位数から $[F_N:\Lin]=[K_N:\Qp]$。右辺への積写像は全射で次元が同じである。ゆえに $a_i$ は $K_N$ 内で $F_N$ 上も一次独立である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {1,2}{\foreach \j in {1,2,3}{\node[blk](a\i\j)at(2.65*\j,-1.14*\i){$c_p a_{\i} w_{\j}$};}}
+\node[right]at(9,-1.7){$kD=6$};
+\end{tikzpicture}
+\captionof{figure}{$k=2,D=3$ の模式図。各行は数体の基底に固定の $c_pa_i$ を掛けたもの。行をまたぐ関係もないことを示す。}
+\end{panel}
+$c_p a_i w_\ell$ の有理係数の一次関係を行ごとにまとめれば、まず $a_i$ の係数が零となり、次に $w_\ell$ の有理係数が零となる。この $kD$ 個はすべて $\Dp$ に属する。そこで \pschref{原典が引用する $p$ 進シャヌエルの定理A} を使う。
+\[\sch_{F_N} F_N\big(a,b,(Y_{i,\ell}(a_i))_{i,\ell}\big)\ge kD.\]
+実際に定理が数えるのは引数と指数値を合わせた体である。$F_N/\Q$ は代数拡大だから係数を広げても次数は変わらない。$k=0$ ならこの下限は自明である。
+\clearpage
+\exercises
+\begin{exercise}
+$p=3$ で $x_1+3x_2=0$ のどちらを消すと整性が自動か。
+\end{exercise}
+\begin{proof}[解答]
+$x_1=-3x_2$ とする。$x_2=-x_1/3$ では任意の $x_1$ に対しては保証されない。
+\end{proof}
+\begin{exercise}
+$\EE(-x)$ が新たな指数変数を要しないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+$\EE(x)^{-1}$ なのでローラン単項式である。
+\end{proof}
+\begin{exercise}
+$k=3,D=4$ のとき定理Aの下限はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+十二。局所拡大の次数 $d$ と取り違えない。
+\end{proof}
+\begin{exercise}
+$k=1,D=1$ の場合、下限一は指数値だけが超越的という意味か。
+\end{exercise}
+\begin{proof}[解答]
+引数と指数値を合わせた下限である。例えば非零の代数的な引数なら指数値が超越的と従う。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{特異な零点を別の式で捉える}\label{c4}
+\Cl{原典 pp.8–9 補題2.4(1)、p.12 の最大階数の選択。補題の孤立点の場合と、解を動かせる場合の違いを確かめる。}
+\section{もとの微分が消えるとき}\label{rank}
+序章の $P=(Y-X)^2$ に $Y=E_3(x)$ を代入する。不動点では
+\[F_P'(x)=2(E_3(x)-x)(3E_3(x)-1)=0.\]
+一方 $Q=Y-X$ なら $F_Q'(x)=3E_3(x)-1\equiv-1\bmod3$。同じ零点を通る式に替えるだけで微分が非零になった。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$(Y-X)^2=0$\\微分も零};\node[alt,text width=31mm](b)at(4.6,0){$Y-X=0$\\微分は単元};\node[blk,text width=31mm](c)at(9.2,0){一意な根\\ヘンゼルの補題};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左と中央は指数関数を代入した後の零点集合が同じ。一般には集合全体が一致する必要はない。}
+\end{panel}
+一般の解を $u^*=(a,b)$、指数の引数と補助変数を合わせた個数を $n=k+r'$ とする。係数を $F_N$ に取り、$u,Y_{i,\ell},Y_{i,\ell}^{-1}$ で書ける解析関数を使う。
+\[\frac{\partial Y_{i,\ell}}{\partial x_i}=c_pw_\ell Y_{i,\ell}.\]
+従ってこの環は偏微分で閉じている。$\Qp$ 値のものに限っても同じ。各式の $K_N$ の座標は共役の $F_N$ 線形結合で取り出せるので、この部分環の式で零点条件を調べられる。
+\section{接方向の微分を環に戻す}\label{tangent}
+$u^*$ で零になるこの部分環の関数から、微分が一次独立なものを最大本数 $r$ だけ取る。これを $H_1,\ldots,H_r$ と書く。$r<n$ とし、変数を入れ替えて
+\[J=\left(\frac{\partial H_i}{\partial u_j}\right)_{i,j\le r},\qquad M=\det J,\qquad M(u^*)\ne0\]
+とする。陰関数定理で $H=0$ は近くで $u_{\le r}=\varphi(u_{>r})$ というグラフになる。$r=0$ では $M=1$、全変数が自由である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](0,0)--(5.3,0)node[right]{$u_2$};\draw[ax](0,0)--(0,3.3)node[above]{$u_1$};
+\draw[tealbook,thick,domain=.2:4.8,samples=50]plot(\x,{.6+.103*\x*\x});
+\draw[coral,thick,->](2, .909)--(4.2,2.2686);
+\fill[ink](3,1.527)circle(2.4pt);\node[above left]at(3,1.527){$u^*$};
+\node[blk]at(8.2,2.2){青 $H_1=0$\\$u_1=\varphi(u_2)$};
+\node[alt]at(8.2,.84){橙　接方向};
+\end{tikzpicture}
+\captionof{figure}{二変数の形式的な座標図。実数上の曲線の形を借りて、自由変数と解いた変数を示した。$p$ 進位相の連結性を表す図ではない。}
+\end{panel}
+$t>r$ に対して $D_t$ を
+\[D_t=M\partial_t-\sum_{i,s\le r}(\adj J)_{i,s}(\partial_t H_s)\partial_i\]
+とする。$\adj J$ は余因子行列の転置。$H(\varphi(u'),u')=0$ を微分して $J^{-1}=(\adj J)/M$ を使うと、グラフ上で
+\[(D_t F)(\varphi(u'),u')=M(\varphi(u'),u')\,\partial_t(F(\varphi(u'),u')).\]
+$M$ 倍してあるので、$D_t F$ はもとの関数環に残る。
+\section{自由な座標が残ったら}\label{maximum}
+$F(u^*)=0$ なら、最大性から $\dd F(u^*)$ は $\dd H_i(u^*)$ の線形結合。接方向で消えるので $(D_t F)(u^*)=0$。同じことは $D_t F$ にも使える。従って $D_t$ を何回どの順に施しても零になる。
+グラフ上の式に戻すと、$m$ 階の微分には $M^m$ が掛かり他は低階の微分を含む。帰納法と $M(u^*)\ne0$ で全階の微分が消える。標数零で解析的なので、そのグラフ上の近傍で $F$ は恒等的に零である。
+\paragraph{孤立解の場合}
+元の有限個の等式すべてに適用すれば、$n-r>0$ だと近くに無限に解ができる。従って孤立しているなら $r=n$。
+\paragraph{孤立を仮定しない場合}
+原典 p.12 では同じ枝の解と式の組を動かして階数を最大に選ぶ。不等式は近傍を狭めて保てる。自由座標を十分近い通常の整数 $c_t$ に固定し、グラフ上で新たな点を取る。そこでも $M\ne0$ であり、$H_i$ に $u_t-c_t$ を加えれば階数は $n$。最大性に矛盾する。これが孤立性を仮定した補題の証明を再利用する段階である。
+\clearpage
+\exercises
+\begin{exercise}
+$H=u_1-u_2^2$ で $D_2$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$M=1$ で $D_2=\partial_2+2u_2\partial_1$。
+\end{proof}
+\begin{exercise}
+この $D_2$ を $u_1u_2$ に作用させグラフに制限せよ。
+\end{exercise}
+\begin{proof}[解答]
+$u_1+2u_2^2=3u_2^2$。制限後の $u_2^3$ の微分に一致。
+\end{proof}
+\begin{exercise}
+非零の条件が近くでも保たれるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+連続写像による開集合 $\Qp\setminus\{0\}$ の逆像は開である。拡大体の値でも同様。
+\end{proof}
+\begin{exercise}
+全微分の消滅から恒等的に零とする際、解析性はどこで使うか。
+\end{exercise}
+\begin{proof}[解答]
+近傍で関数がテイラー級数に一致するところ。標数零なので階乗で割れる。
+\end{proof}
+\chapter{局所環から有限個の恒等式へ}\label{c5}
+\Cl{原典 pp.8–9 補題2.4(2)と p.12。超越次数の下限と微分の階数は、同じ数を反対側から挟む。}
+\section{評価点で消える多項式}\label{ideal}
+解析変数をまとめて $U=(X,Z)$ と書き、個数を $n=k+r'\ge1$ とする。指数値はひとまず別の不定元 $Y$、個数を $s=kD$ とする。第4章で選んだ解 $u^*$ とその指数値 $Y^*$ で評価する。
+\[A=F_N[U,Y],\qquad I=\ker(A\to K_N,\ H\mapsto H(u^*,Y^*)).\]
+像が整域なので $I$ は素イデアル。全体の変数の数は $n+s$、評価して得た体は $\kappa=\Frac(A/I)$。多項式環の次元公式と第3章より
+\[\htp I=n+s-\sch_{F_N}\kappa\le n.\]
+指数値が偶然すべて代数的になっていないかを個別に調べる必要はない。引数と合わせた下限がちょうど $s$ であればよい。
+\begin{panel}
+\begin{tikzpicture}[x=.85cm,y=1cm]
+\draw[fill=mist,draw=tealbook](0,.4)rectangle(4.8,1.25);
+\draw[fill=sand,draw=coral](4.8,.4)rectangle(11.2,1.25);
+\node at(2.4,.825){変数 $n$ 個};\node at(8,.825){指数値 $s$ 個};
+\draw[tealbook,thick,<->](0,-.2)--(4.8,-.2);\draw[coral,thick,<->](4.8,-.2)--(11.2,-.2);
+\node[below]at(2.4,-.2){高さは高々 $n$};\node[below]at(8,-.2){超越次数は少なくとも $s$};
+\end{tikzpicture}
+\captionof{figure}{上段は不定元の内訳、下段は次元に対する制限。指数値だけで超越次数 $s$ が得られるとは言っていない。}
+\end{panel}
+\section{二つのヤコビ行列}\label{jacobians}
+第4章の $n$ 本の関数を $F_{Q_i}$ と書く。負の指数を払う際、零点で非零の関数倍をしても行の微分はその値の定数倍にしか変わらないから、$Q_i\in A$ としてよい。連鎖律は
+\[J_{\mathrm{an}}=(Q_U\ \ Q_Y)\begin{pmatrix}I_n\\Y'(u^*)\end{pmatrix}.\]
+左が可逆なので $n\times(n+s)$ の右の第一行列も行階数 $n$ である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){解析的微分\\$n$ 行が独立};\node[alt,text width=31mm](b)at(4.6,0){多項式の微分\\$n$ 行が独立};\node[blk,text width=31mm](c)at(9.2,0){$\mm/\mm^2$\\$n$ 個の独立な類};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左から中央は行列の積。中央から右は、二次以上の項を微分して評価すると零になることを使う。}
+\end{panel}
+$A_I$ で $\mm=I A_I$ とする。$Q_i$ の類に $\kappa$ 上の関係があれば、係数を $A_I$ に持ち上げて $\sum a_iQ_i\in\mm^2$。分母は評価点で零にならない。微分して評価すると $\sum a_i(u^*,Y^*)\dd Q_i=0$。従って係数の剰余類はすべて零である。
+多項式環の素イデアルでの局所化は正則局所環だから
+\[n\le\dim_\kappa\mm/\mm^2=\dim A_I=\htp I\le n.\]
+左右で等号になる。中山の補題を $\mm/(Q_1,\ldots,Q_n)$ に使えば $\mm=(Q_1,\ldots,Q_n)A_I$ となる。
+\section{分母を払う}\label{certificate}
+元の等式 $P_\ell$ は $I$ にあるので、局所環で $Q_j$ の結合になる。有限個の分母を掛け合わせて
+\[R\notin I,\qquad R P_\ell=\sum_{j=1}^n T_{\ell j} Q_j\quad\text{in }A.\]
+これは関数値の近似ではなく多項式の恒等式である。候補の係数を与えられれば有限回の演算で確認できる。さらに $F_R\ne0$ のところでだけ $F_Q=0$ から元の等式を取り戻せる。
+\begin{example}[不動点の証拠]
+序章の $P=(Y-X)^2$ に対し、ここでは余分な零点を持つ式をあえて選ぶ。
+\[Q=(X+1)(Y-X),\qquad R=X+1,\qquad T=Y-X.\]
+$RP=TQ$ は恒等式。一方、$x=-1$ では $F_Q=0$ でも $E_3(-1)\equiv1\bmod3$ より $F_P\ne0$ である。$R$ の非零検査がこの誤判定を防ぐ。
+\end{example}
+実際の不動点 $a$ は一と法三で合同だから $a+1$ は単元である。さらに $3a\ne0$ と $\exp_3(3a)=a$ に定理Aを使うと $a$ は超越的。従って $I=(Y-X)$ である。任意の $H(X,Y)$ を $Y-X$ で割った余り $H(X,X)$ は、$a$ で消えるなら零多項式だからである。
+\clearpage
+\exercises
+\begin{exercise}
+$k=2,r'=1,D=4$ なら $n+s$ と高さはいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$n=3,\ s=8$ なので十一と三。
+\end{proof}
+\begin{exercise}
+$F_Q(x)=(x+1)(E_3(x)-x)$ の不動点での微分は何か。
+\end{exercise}
+\begin{proof}[解答]
+$(a+1)(3a-1)$。両因子とも単元。
+\end{proof}
+\begin{exercise}
+$R\notin I$ は $R$ が定数ということか。
+\end{exercise}
+\begin{proof}[解答]
+評価点で非零というだけである。$X+1$ が例になる。
+\end{proof}
+\begin{exercise}
+$Y-X$ の代わりにその二乗だけで $I$ を生成できるか。
+\end{exercise}
+\begin{proof}[解答]
+できない。二乗は $\mm^2$ に入るので $\mm/\mm^2$ で零である。
+\end{proof}
+\chapter{有限桁の証拠を検査する}\label{c6}
+\Cl{原典 pp.12–13 の三検査。近似から解の存在、非零条件、解がもとの体にあることを順に確かめる。}
+\section{行列式と残差を比べる}\label{hensel}
+係数を数体の整数環に取り、すべての $Y$ は非負のべきに直す。$F_Q$ は $\OO_{K_N}$ の上の整係数の収束べき級数である。整数の近似点 $\tilde u$、正整数 $t,M$ を選ぶ。ベクトルの付値は成分の付値の最小値とする。
+\[h=v_p(\det J_{F_Q}(\tilde u)),\qquad \rho=h+t.\]
+原典が検査する条件は
+\[h<M,\qquad M>2h+t,\qquad v_p(F_Q(\tilde u))>2h+t.\]
+最初の条件で $h$ が法 $p^M$ で読める。最後の条件は残差が法 $p^M$ で消えていても確認できる。多変数のヘンゼルの補題により、$v_p(u-\tilde u)\ge\rho$ に零点がただ一つあり、実際の補正は $\rho$ より大きな付値を持つ。
+\begin{panel}
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\draw[ax](0,0)--(9.6,0)node[right]{$v_p$};
+\foreach \x/\t in {1/h,3/{h+t},4/{2h+t},8/M}{\draw[slate](\x,.14)--(\x,-.14);\node[below]at(\x,-.2){$\t$};}
+\draw[coral,line width=1.8pt](0,.53)--(3,.53);\draw[fill=white,coral](3,.53)circle(2.5pt);
+\draw[tealbook,line width=1.8pt,->](4,.53)--(9,.53);\draw[fill=white,tealbook](4,.53)circle(2.5pt);
+\node[above]at(1.5,.63){非零条件の値};\node[above]at(6.6,.63){方程式の残差};
+\end{tikzpicture}
+\captionof{figure}{$h=1,t=2,M=8$ の例。左の橙は零に近すぎてはいけない値、右の青は十分小さくしたい値の付値である。}
+\end{panel}
+整係数なら一次近似を解く際、余因子行列には分母がなく、行列式による損失は $h$ 以下。補正の付値は $2h+t-h=h+t$ を越える。二次以上の誤差の付値は補正の付値の二倍以上になる。これが反復を始められる余裕である。
+\section{非零条件とガロア降下}\label{descend}
+$F_R,F_{R_j}$ の付値が $\tilde u$ で $\rho$ より小さいか調べる。整係数の級数はリプシッツ定数一である。従って球の中で値の変化の付値は $\rho$ 以上であり、零になることはない。
+持ち上げた根は今のところ $\OO_{K_N}$ の元である。$G_N$ の元 $\sigma$ で係数を移し、$Y_{i,\ell}$ を $\prod_aY_{i,a}^{e_{\sigma,\ell,a}}$ で置換したものを $Q_m^\sigma$ とする。最初に求めた $\Zp$ 上の解ではこの共役式も消えるので、第5章の分母を共通にして
+\[RY^{\beta_{\sigma,m}}Q_m^\sigma=\sum_j U_{\sigma,m,j}Q_j\]
+も証拠に加えられる。$Y^\beta$ は負の指数を払うために入れた。見つかった根でも $F_R$ と $Y$ は非零だから全共役式が零。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){根 $u$\\$F_{Q^\sigma}(u)=0$};\node[alt,text width=31mm](b)at(4.6,0){$\sigma^{-1}u$ も根\\同じ球に入る};\node[blk,text width=31mm](c)at(9.2,0){一意性\\$\sigma^{-1}u=u$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{近似点を通常の整数で選んでいるので、どの共役を取っても球の中心と付値は変わらない。}
+\end{panel}
+実際 $\sigma^{-1}(F_{Q^\sigma}(u))=F_Q(\sigma^{-1}u)$ である。すべての $\sigma$ が固定するので根は $\Zp$ の座標を持つ。最後に $RP_\ell$ の式から元の等式が戻る。
+\section{表紙の七十六を使う}\label{actual}
+第5章の $Q,R$ と $R_1=X(X-1)$ を選ぶ。$p=3,\tilde u=76,\ M=5,\ t=3$ とする。$E_3(76)\equiv157\bmod243$ だから
+\[F_Q(76)\equiv77(157-76)\equiv162\pmod{243}.\]
+$162=2\cdot3^4$、また $F_Q'(76)\equiv77(-1)\equiv1\bmod3$。よって $h=0,\ \rho=3$ となる。
+\begin{center}\small\begin{tabular}{lcc}\toprule 検査対象&付値&必要な条件\\\midrule 残差 $F_Q$&4&$4>3$\\分母 $R$&0&$0<3$\\非零条件 $R_1$&1&$1<3$\\\bottomrule\end{tabular}\end{center}
+すべて通り、ここでは拡大体を使わないので降下は自明。元の文 $\Phi$ の解を有限のデータで確認できた。
+\notice{有限計算で足りる理由}{$v_p(c_p)-1/(p-1)\ge1/2$ なので $\EE(x)$ の第 $n$ 項の付値は整元上 $n/2$ 以上。法 $p^M$ では $n<2M$ の項まで計算すればよい。階乗中の $p$ の因子は先に約分する。}
+\clearpage
+\exercises
+\begin{exercise}
+$h=2,t=1$ なら最低どの $M$ が必要か。
+\end{exercise}
+\begin{proof}[解答]
+$M>5$ なので六。
+\end{proof}
+\begin{exercise}
+$h=0,t=3$ で非零条件の値の付値が三なら判定できるか。
+\end{exercise}
+\begin{proof}[解答]
+この検査ではできない。条件は三未満である。
+\end{proof}
+\begin{exercise}
+$R_1(76)$ の付値を直接求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$76$ は単元で $75=3\cdot25$ だから一。
+\end{proof}
+\begin{exercise}
+近似点が整数であることはガロア降下のどこに使ったか。
+\end{exercise}
+\begin{proof}[解答]
+共役な根も元の根と同じ中心の球に入ることに使った。
+\end{proof}
+\chapter{真偽を判定する二つの探索}\label{c7}
+\Cl{原典 pp.9–13 定理1の証明。証拠が見つかると真だと分かる仕組みを、偽のときにも答える手続きに組み込む。}
+\section{存在文に変換する段階}\label{existential}
+ここまでに扱ったのは「等式と非零条件を満たす元がある」という形だった。例えば「どの $x$ に対しても $y$ がある」には $\forall x\,\exists y$ が付き、そのままでは同じ方法に入らない。
+\begin{theorem}[原典が用いるモデル理論の入力]
+座標関数とべきの述語を含む $\EC$ の言語で、任意の文から同値な存在文を計算できるとする。原典は \mar{Mariaule の2017年版、定理9.5} の実効的な強いモデル完全性を用い、その構成を素数 $p$ について一様に適用する。
+\end{theorem}
+ここで使う帰結は存在文への変換だけである。量記号を全部なくす必要はない。べきの述語 $P_m(f)$ は $f=u^m$ を満たす $u$ があることとする。否定の側は $f\ne0$ を要求して
+\[f=p^a u_r u^m,\qquad 0\le a<m\]
+と書ける有限個の条件に分ける。$u_r$ は $\Zp^\times/(\Zp^\times)^m$ の代表で、$a=0$ で代表が自明な類のときを除く。$1+p^{2v_p(m)+1}\Zp$ の各元は $X^m$ の一の近くでヘンゼルの補題を使って $m$ 乗と分かるので、単元の代表は有限計算で選べる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){もとの文\\量記号は任意};\node[alt,text width=31mm](b)at(4.6,0){同値な存在文\\座標関数を許す};\node[blk,text width=31mm](c)at(9.2,0){有限個の選択肢\\等式と非零条件};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一番左の矢印がモデル理論からの入力。右端で第3章の形になり、初めて整数点と精度を探し始める。}
+\end{panel}
+\begin{example}[三進数の平方]
+法三の非零平方は一だけ。逆に法三で一となる単元は、一を初期値とするヘンゼルの補題によって平方である。従って非零で平方にならない整元は $2u^2,3u^2,6u^2$ の三つの形で尽くされる。付値の偶奇と単元部分の剰余がそれぞれ二通りある。
+\end{example}
+\clearpage
+\section{打ち切り精度も列挙する}\label{interleave}
+ある存在文について、枝、検査する多項式の組、近似整数点、$t$、精度 $M$ を自然数で符号化する。各段階で符号の長さがその段階までの候補を調べ、有限の検査を通過したら真と答える。誤った候補で $\det J=0$ かもしれない。非零の桁が出るまでそこだけ精度を上げ続けては次の候補へ進めない。
+\begin{panel}
+\begin{tikzpicture}[x=1.4cm,y=.87cm]
+\foreach \i in {1,...,5}{\node[above]at(\i,0){$M=\i$};\node[left]at(.35,-\i){候補 $\i$};}
+\foreach \i in {1,...,5}{\foreach \j in {1,...,5}{
+\pgfmathtruncatemacro{\s}{\i+\j}
+\ifnum\s<7 \fill[tealbook](\i,-\j)circle(2.6pt);\else\fill[rulegray](\i,-\j)circle(2pt);\fi}}
+\draw[coral,thick](.82,-5.18)--(5.18,-.82);
+\node[blk,text width=25mm]at(7.12,-2.5){番号と精度の\\和が六以下};
+\end{tikzpicture}
+\captionof{figure}{候補番号と精度を二軸に取った場合の進め方。青の検査はいずれも有限で終わる。橙線を外へ動かすと、どの一組にもいつか到達する。}
+\end{panel}
+\paragraph{正しさ}
+検査を通ると第6章で $\Zp$ 上の本物の解が得られ、分母と補助変数の条件を戻せば元の文が真である。変数のない枝では定数の等式と非零条件を直接調べる。
+\paragraph{真ならいつか見つかること}
+第3章で最小階数の枝を選び、第4章で必要な本数の非特異な式を得る。第5章から元の式と共役式への恒等式を取る。真の解で $h$ は有限、必要な非零条件の付値もすべて有限である。先に $h+t$ がこれらの付値を越えるよう $t$ を決める。次に整数点を解に十分近く選べば、行列式と非零条件の付値を保ったまま、残差の付値は $2h+t$ を越える。最後に有限の $M$ が選べる。従っていつか検査を通る。
+\section{否定も同時に走らせる}\label{both}
+$\varphi$ と $\neg\varphi$ をそれぞれ存在文へ変換する。変換結果を $\psi_+,\psi_-$ とする。一方が偽ならその探索は答えを返さないかもしれないが、他方は必ず真である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$(p,\varphi)$};
+\node[alt](b)at(3.1,1){$\psi_+$};\node[alt](c)at(3.1,-1){$\psi_-$};
+\node[blk](d)at(6.5,1){証拠の探索};\node[blk](e)at(6.5,-1){証拠の探索};
+\node[alt](f)at(9.65,1){真};\node[alt](g)at(9.65,-1){偽};
+\draw[go](a)--(b);\draw[go](a)--(c);\draw[go](b)--(d);\draw[go](c)--(e);\draw[go](d)--(f);\draw[go](e)--(g);
+\end{tikzpicture}
+\captionof{figure}{二行を交互に一段ずつ進める。出力は元の文の真偽であり、右端まで到達するのは一方だけ。}
+\end{panel}
+原典はこのように判定を結論する。素数を入力として扱えるという箇所には、体の塔の構成だけでなく、存在文への変換も $p$ から計算できるという p.10 の議論が要る。固定した各 $p$ の判定法があるだけでは一様性は従わない。
+\notice{三進数の例が示した範囲}{表紙の計算で試したのは、選んだ一つの存在文の肯定側である。モデル理論による一般の文の変換は使っていない。有限検査の具体例と一般定理の検証範囲を分けておこう。}
+\exercises
+\begin{exercise}
+$\Z_3$ で $18$ は三つのどの形か。
+\end{exercise}
+\begin{proof}[解答]
+$2\cdot3^2$ なので $2u^2$ の形。
+\end{proof}
+\begin{exercise}
+先に肯定側が終わるまで待つと何が起こるか。
+\end{exercise}
+\begin{proof}[解答]
+元の文が偽なら肯定の証拠は存在しない。否定側が開始できない。
+\end{proof}
+\begin{exercise}
+原典で $t$ を大きくする利点と負担を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+非零条件の付値を $h+t$ より小さくしやすい。一方で残差に必要な精度も高くなる。
+\end{proof}
+\begin{exercise}
+定理Aの証明を候補を調べるたびに呼び出す必要はあるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。定理Aは真なら恒等式を含む証拠を選べることの論証に使った。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{収束域と拡大体}
+\begin{indexsheet}
+\indexrow{fixed}{valuation}{付値}{5 §1.1}
+\indexrow{sentence}{first-order theory}{一階理論}{9 T1}
+\indexrow{scope}{input prime}{入力される素数}{4 §1}
+\indexrow{scope}{finite extension}{有限拡大}{9 T1}
+\indexrow{disk}{Legendre’s identity}{階乗の付値の公式}{5 §1.1}
+\indexrow{disk}{valuation ring}{付値環}{5 §1.1}
+\indexrow{disk}{maximal ideal}{極大イデアル}{5 §1.1}
+\indexrow{graph}{torsion-free}{ねじれのない群}{6 L2.1}
+\indexrow{graph}{isometric group isomorphism}{等長な群同型}{6 L2.1}
+\indexrow{logarithm}{ramification index}{分岐指数}{6 L2.1}
+\indexrow{tower}{Krasner tower}{次数ごとに選ぶ拡大体の塔}{7 L2.2}
+\indexrow{tower}{splitting field}{分解体}{7 L2.2}
+\indexrow{tower}{discriminant}{判別式}{7 L2.2}
+\indexrow{basis}{normal basis generator}{正規基底の生成元}{7 L2.2}
+\indexrow{basis}{decomposition group}{分解群}{8 L2.2}
+\end{indexsheet}
+\clearpage
+\section*{座標とヤコビ行列}
+\begin{indexsheet}
+\indexrow{coordinates}{integral basis}{整基底}{10 §3}
+\indexrow{coordinates}{coordinate functions}{座標関数}{10 §3}
+\indexrow{coordinates}{isolating Hensel congruence}{一根を特定する合同式}{10 §3}
+\indexrow{nested}{Laurent monomial}{負の指数を許す単項式}{11 §3}
+\indexrow{nested}{Vandermonde matrices}{ヴァンデルモンド行列}{11 §3}
+\indexrow{branches}{uniformizer}{素元}{11 §3}
+\indexrow{branches}{algebraic variables}{代数演算で使う変数}{11 §3}
+\indexrow{lowerbound}{natural irrationalities}{合成体への係数拡大の定理}{12 §3}
+\indexrow{lowerbound}{Schanuel theorem}{シャヌエルの定理}{5 §1.1}
+\indexrow{rank}{nonsingular zero}{非特異零点}{12 §3}
+\indexrow{tangent}{analytic graph}{解析的なグラフ}{12 §3}
+\indexrow{tangent}{adjugate}{余因子行列の転置}{9 L2.4}
+\indexrow{maximum}{isolated zero}{孤立零点}{9 L2.4}
+\indexrow{maximum}{Jacobian rank}{ヤコビ行列の階数}{12 §3}
+\indexrow{maximum}{free coordinates}{自由に選べる座標}{12 §3}
+\end{indexsheet}
+\clearpage
+\section*{局所環と有限検査}
+\begin{indexsheet}
+\indexrow{ideal}{prime evaluation ideal}{代入で消える素イデアル}{8 L2.4}
+\indexrow{ideal}{regular local ring}{正則局所環}{9 L2.4}
+\indexrow{jacobians}{algebraic Jacobian matrix}{多項式のヤコビ行列}{9 L2.4}
+\indexrow{jacobians}{Nakayama’s lemma}{中山の補題}{9 L2.4}
+\indexrow{certificate}{common denominator}{共通の分母}{9 L2.4}
+\indexrow{certificate}{polynomial identities}{多項式の恒等式}{12 §3}
+\indexrow{hensel}{Analytic Hensel lifting}{解析関数の根の持ち上げ}{13 §3}
+\indexrow{hensel}{unique zero}{球内のただ一つの零点}{13 §3}
+\indexrow{descend}{Galois descent}{ガロア降下}{13 §3}
+\indexrow{actual}{precision}{計算の精度}{13 §3}
+\indexrow{existential}{model-completeness}{モデル完全性}{10 §3}
+\indexrow{existential}{disjunctive normal form}{選言標準形}{10 §3}
+\indexrow{interleave}{Dovetail}{探索を交互に進めること}{12 §3}
+\indexrow{both}{semi-algorithm}{半判定手続き}{13 §3}
+\indexrow{both}{uniformly computable}{一様に計算可能}{9 T1}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Dave Goel, \orig{\textit{One Algorithm Decides p-Adic Exponential Fields Across All Primes}}（Hexagon 2612.02298v2）。
+
+\paragraph{判定問題の境界}
+\orig{Dave Goel の第2版} の定理1は素数を一つ与えたときの判定を扱う。「すべての素数で」「十分大きいすべての素数で」という条件は同じ原稿の定理5で別に扱われる。$\Cp$ の定理2や形式ローラン級数体への移行も本巻には含めなかった。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&確認する内容&本巻\\\midrule pp.5–7 第1.1節、補題2.1&指数と対数の定義域&序章、第1章\\pp.7–8 補題2.2、注意2.3&整基底と共役&第2章\\pp.10–12 定理1の証明&平坦化と最小階数&第3章\\pp.8–9、12 補題2.4&グラフと局所環&第4、5章\\pp.12–13 三検査と停止性&持ち上げ、非零、降下&第6、7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{二つの引用}
+\pschref{OpenAI の原稿、p.1 定理A} は $\Cp$ の開円板内で使う。\mar{Mariaule の原稿第2版} では p.37 で $p=2$ の尺度を四とし、p.42 の定理9.5で拡大言語の結果を述べる。素数についての一様性は Goel が p.10 で塔の計算、収束の余裕、有限の検査に分けて論じる箇所に依存する。本巻では変換の構成を再検証していない。
+\paragraph{検算と留保}
+$E_3$ の近似に有理数の有限和を用い、法 $3^j$、$1\le j\le6$ ですべての剰余を調べた。各段に不動点の剰余は一つで、序章の六個と一致した。原典 p.1 の脚注と p.33 の申告に照らし、定理1の全手続きが形式化済みとは扱わない。第2章の稠密性の補足は本巻による。
+\notice{読後の問い}{$E_2(x)=\exp_2(4x)$ の不動点を法六十四で求めよ。$Q=(X+1)(Y-X)$ を使うと、三進の例と違って行列式の付値はいくつになるか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
