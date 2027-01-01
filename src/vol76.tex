@@ -1,0 +1,1018 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第76巻　算術テンソル幾何とMDS符号を作る費用　v01},pdfsubject={辺ごとに使える次元を分岐の間で変えたらどうなるか},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第76巻\quad 算術テンソル幾何とMDS符号を作る費用}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.04691v1}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.04691v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\FF}{\mathbb F_q}
+\newcommand{\fixc}{c_{\mathrm{fix}}}
+\newcommand{\Pm}{\mathcal P_m}
+\newcommand{\Lg}{\log_2}
+\newcommand{\Fib}{\mathcal B}
+\newcommand{\rms}{\operatorname{rms}}
+\newcommand{\srcAT}[1]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,76};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第76巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){MDS符号を作る費用};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){辺ごとに使える次元を分岐の間で変えたらどうなるか};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \k/\tag in {-1/12,0/13,1/14}{
+\begin{scope}[shift={(\k*45,0)}]
+\foreach \a/\b/\n in {-15/15/1,15/15/2,15/-15/3,-15/-15/4}{\coordinate(p\n)at(\a,\b);}
+\foreach \a/\b in {1/2,1/3,1/4,2/3,2/4,3/4}{\draw[white,opacity=.24](p\a)--(p\b);}
+\ifnum\k=-1 \draw[sea,line width=1.3pt](p1)--(p2)(p3)--(p4);\fi
+\ifnum\k=0 \draw[sun,line width=1.3pt](p1)--(p3)(p2)--(p4);\fi
+\ifnum\k=1 \draw[sea,line width=1.3pt](p1)--(p4)(p2)--(p3);\fi
+\foreach \j in {1,2,3,4}{\fill[white](p\j)circle(1.4mm);}
+\node[white]at(0,-24){$\tag$};
+\end{scope}}
+\foreach \k/\tag in {-1/{a},-.33333/{b},.33333/{a+b},1/{a+2b}}{
+\node[sea]at(\k*46,32){$\tag$};}
+\draw[white,opacity=.55](-60,-33)--(60,-33);
+\node[sun]at(0,-39){$\mathbf F_3$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \fixc=m-1,\qquad W_m\le c\le\sqrt{\binom m2}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 四人に一文字ずつ手渡したい。誰と誰の文字を集めても、初めの二文字が復元できるようにする。三種類の文字を使えるなら、初めの二文字を $a,b$ として $a,b,a+b,a+2b$ を順に配り、計算を三で割った余りで行えばよい。
+
+問題は、この九通りの組を同じ振幅で重ねたテンソルを、二人ずつが共有する記号から作ることである。誰と誰が何文字分を共有するか。いくつかの作り方を足してよいとき、共有の仕方を毎回変えてよいか。たった一つの条件の違いが、人数を増やすにつれ一定の割合の差を生む。
+
+一方の答えには、全員を二等分する切り方を一つ探せばよい。他方には、方向に応じて読む場所が変わる格子と、正規分布の大きい方の半分を足す計算が現れる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Zhonghan Wang, \orig{\textit{Coherent sums of pairwise resources for half-rate linear MDS tensors}}（Hexagon 2612.04691v1）。本文は2026年12月17日付 v1.0.0、\sourcepageref{掲載}は同月20日。全7頁。定理1・2を第2節の外部結果の下で読む。掲載時の申告では本文は主に AI 生成で、寄稿者が全体を理解し導出を確認した。形式化の範囲は巻末で区別する。
+\section*{前提と範囲}
+有限体、行列の階数、確率変数の初歩を仮定する。\bookref{43-二経路のメモリー検索}{第43巻}の二経路と異なり、すべての辺を選べる。\bookref{75-事後選択回路の忠実度}{第75巻}の射影平均を符号用に作り替える。スペクトル比較と境界に関する結果は引用する。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{明るい線は四人を二組にする三通りの配線。数字は第一の人とその相手。下界を試す例であり、この三項で目標ができるとは限らない。}
+\chapterfree{二つの資源モデルを比較する}\label{map}
+\noindent 固定した辺の次元を使う場合は第1章で答えが出る。可変の場合は第2章から第5章で下界、第6章で上界を求める。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　四人の符号}\\どの二文字も自由に選べることを行列で確かめる};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　同じ切断の費用}\\一つの切断が全部の分岐に通用する理由を調べる};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　正単体}\\辺を同じ長さに置き\\大きい方の半分を読む};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　箱と双対符号}\\方向順に値を決めて\\境界で数える};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　小さな誤差}\\多数の箱のうち補正を必要とする個数を制限する};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　有限の忠実度}\\直交射影で\\誤差の条件に戻す};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　可変の上界}\\中心を一つ選び\\辺の出現回数でまとめる};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　二段階の極限}\\コピーを増やした後で人数を増やし、両側を一致させる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 序章の四人の符号を第3章の箱に置き、第5章の忠実度と第7章の数値に戻ろう。途中で使う極限を区別するには、固定する量を紙の左端に書いておくとよい。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　どの半分を読んでもよい符号}\label{zero}
+\Cl{原典 pp.1–2、7。四人の符号の射影、双対、テンソルの係数を計算する。}
+\section{九枚のカード}\label{word}
+三元体 $\F_3=\{0,1,2\}$ 上で $a,b$ を独立に選び、
+\[z=(a,b,a+b,a+2b)\]
+とする。九通りを縦に書く代わりに、$a$ ごとに一行にまとめよう。各欄で左の二桁が $(a,b)$、右の二桁が残りである。
+\begin{center}\small\begin{tabular}{cccc}\toprule &$b=0$&$b=1$&$b=2$\\\midrule $a=0$&$00\,00$&$01\,12$&$02\,21$\\$a=1$&$10\,11$&$11\,20$&$12\,02$\\$a=2$&$20\,22$&$21\,01$&$22\,10$\\\bottomrule\end{tabular}\end{center}
+右二桁は九通りすべて現れる。実際、$c=a+b,d=a+2b$ から $b=d-c$、$a=2c-d$ を得る。ほかの二桁を指定した場合も、生成行列
+\[G=\begin{pmatrix}1&0&1&1\\0&1&1&2\end{pmatrix}\]
+のどの二列も比例しないので同じ結論が従う。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \i/\l in {0/a,1/b,2/{a+b},3/{a+2b}}{\node[blk,minimum width=20mm](p\i)at(3*\i,0){$\l$};}
+\draw[go](p2.north)--++(0,.65)-|(p0.north);
+\draw[go](p3.south)--++(0,-.65)-|(p1.south);
+\node[above]at(3,1.05){二文字を連立して戻す};
+\end{tikzpicture}
+\captionof{figure}{右の二文字を入力とする復元。二本の矢印はそれぞれの出力先を示し、各出力には両方の入力を使う。}
+\end{panel}
+\section{一般の偶数長に移す}\label{mds}
+$q$ を素数冪、$m=2r\ge2$ とし、$\FF^m$ の $r$ 次元部分空間 $C$ を考える。任意の $r$ 座標への射影 $C\to\FF^r$ が全単射のとき、本巻で扱う符号化率 $1/2$ の線形 MDS 符号である。MDS は最小距離がシングルトン上界に達することを指す。
+
+零でない符号語の零成分は高々 $r-1$ 個。もし $r$ 個あればそこから零語が復元されてしまう。逆に $r-1$ 成分を零に指定しても少なくとも一次元の自由度が残るので、最小の非零成分数は $m-r+1$ である。
+\begin{example}[長さを増やす]
+$q\ge m$ とし、相異なる $m$ 点で次数 $r$ 未満の多項式を評価する。どの $r$ 点の値からも補間できるので条件を満たす。四人の例が示すように $q\ge m$ はこの構成の十分条件である。
+\end{example}
+\section{一つの語を一つの成分にする}\label{tensor}
+$\C^q$ に記号で添字付けた正規直交基底 $e_a$ を取り、
+\[Y=\sum_{z\in C}e_{z_1}\otimes\cdots\otimes e_{z_m}\]
+とする。有限体で計算するのは添字であり、係数の和と内積は複素数で計算する。$Y$ はちょうど $q^r$ 成分が一で、それ以外は零。$\norm Y_F^2=q^r$ である。
+
+$n$ 個の独立なコピーを持ってきて、同じ人の持つ $n$ 本を束ねる。各人の記号は $\FF^n$ の元になり、複素空間の次元は $D=q^n$ になる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一人一記号\\$q$ 通り};\node[alt,text width=31mm](b)at(4.6,0){同じ人の脚を\\$n$ 本まとめる};\node[blk,text width=31mm](c)at(9.2,0){局所次元 $D$\\全体に $D^r$ 語};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{束ねた後も、どの $r$ 人のデータからでも全体が決まる。}
+\end{panel}
+$n$ 回分の符号語の和を一度に取るため、$Y^{\otimes n}$ には異なる語を選ぶ項もある。各人に同じ記号を $n$ 回繰り返すだけの操作とは区別する。
+\exercises
+\begin{exercise}
+三番目と四番目の文字が $0,2$ なら最初の二文字は何か。
+\end{exercise}
+\begin{proof}[解答]
+$b=2-0=2$、$a=2\cdot0-2=1$。語は $1202$。
+\end{proof}
+\begin{exercise}
+四人の例で $GG^{\mathsf T}$ を計算し、行空間とその直交補を比べよ。
+\end{exercise}
+\begin{proof}[解答]
+対角成分は三と六、非対角成分は三で、すべて法三で零。行空間は直交補に含まれ、両方二次元だから一致する。
+\end{proof}
+\begin{exercise}
+四人の例を二コピー用意したとき、一人の次元と非零成分数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+一人の次元は $3^2=9$、非零成分は $9^2=81$ 個。係数はすべて一である。
+\end{proof}
+\chapter{辺の太さを変えない場合}\label{c1}
+\Cl{原典 pp.1–2。固定した次元での定理1の証明。ここでは外部のスペクトル比較を使わない。}
+\section{最も高い分岐を数える}\label{cost}
+二人 $i,j$ の間に次元 $d_{ij}$ の辺を置くとは、二人が持つ複素空間に $\sum_{a=1}^{d_{ij}}e_a\otimes e_a$ を用意することとする。辺を置かない場合の次元を一と約束する。各辺で独立にこれを準備し、一人ごとに、手元の脚を束ねた空間から $\C^D$ への線形写像を一つ施す。この全体で一分岐である。
+
+各分岐の出力を $X_u$ とし、振幅の段階で $X=\sum_{u=1}^L X_u$ とする。係数は一人の線形写像に吸収してよい。以後 $\log=\log_2$ とし、費用と忠実度を
+\[B=\max_{1\le u\le L}\sum_{i<j}\log d_{ij}^{(u)},\qquad F(X,T)=\frac{\abs{\pair X T}^2}{\norm X_F^2\norm T_F^2}\]
+で測る。内積は複素エルミート内積、両テンソルは非零である。線形写像のノルム、物理的な成功確率、古典通信の制約は課さない。
+\begin{definition}[固定と可変]
+$0<F_0\le1$ を固定する。$n$ コピーで $F(X_n,Y^{\otimes n})\ge F_0$、$\log L_n=o(n)$ となる列について、
+\[c(C,F_0)=\inf\limsup_{n\to\infty}\frac{B_n}{n\log q}.\]
+さらに各 $n$ で全分岐に同じ $d_{ij}$ を要求した下限を $\fixc(C,F_0)$ とする。固定の場合も局所写像は分岐ごとに変えられる。
+\end{definition}
+\section{列空間に入る目標の割合}\label{balanced}
+$m$ 人を $r$ 人ずつの左右に分ける。左の語を行、右の語を列にして目標を並べれば、各行には一が一個、各列にも一が一個である。左右のどちらの指定からも全体が一意に決まるからである。目標行列 $T$ は次数 $M=D^r$ の置換行列となる。
+\begin{lemma}[平坦な特異値]
+この並べ方で行列 $X$ の階数が $R$ 以下なら $F(X,T)\le R/M$。
+\end{lemma}
+\begin{proof}
+$P$ を $X$ の列空間への直交射影とする。$PX=X$ なので $\pair X T=\pair X{PT}$。一方、
+\[\norm{PT}_F^2=\Tr(T^\dagger PT)=\Tr P\le R,\qquad\norm T_F^2=M.\]
+内積にコーシー・シュワルツの不等式を用いて結論を得る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \k in {0,1}{
+\begin{scope}[shift={(\k*6,0)}]
+\ifnum\k=1\fill[mist](0,1.2)rectangle(3.6,2.4);\fi
+\draw[step=.4,slate!50](0,0)grid(3.6,3.6);
+\foreach \i/\j in {0/0,1/5,2/7,3/4,4/6,5/2,6/8,7/1,8/3}{
+\ifnum\k=0 \fill[tealbook](.4*\j+.2,3.4-.4*\i)circle(.12);
+\else\ifnum\i>2\ifnum\i<6\fill[coral](.4*\j+.2,3.4-.4*\i)circle(.12);\fi\fi\fi}
+\end{scope}}
+\draw[go](4,1.8)--(5.6,1.8)node[midway,above]{$P$};
+\end{tikzpicture}
+\captionof{figure}{四人の例を左二人と右二人で分ける。九行のうち中央三行への射影で残る二乗ノルムの割合は $3/9$。}
+\end{panel}
+分岐 $u$ に対して、左右をまたぐ辺だけの対数次元の和を $b_u(S)$ とする。ここで $S$ は左側の集合である。横切る各辺の階数は $d_{ij}^{(u)}$、片側に収まる辺は階数一。局所線形写像を施しても階数は増えない。したがって
+\[\rk X\le\sum_u 2^{b_u(S)}.\]
+\section{すべての分岐に安い切断}\label{star}
+$r$ 人の集合 $S$ を一様に取る。一辺の一端が左で他端が右である確率は、左右を入れ替えた場合も数えて
+\[\alpha=2\frac r m\frac r{m-1}=\frac{m}{2(m-1)}.\]
+固定のとき $b_u(S)$ は $u$ によらず、期待値は $\alpha B$。よって一つの $S$ で全分岐を $\alpha B$ 以下に抑えられる。補題より
+\[F\le\frac{L2^{\alpha B}}{D^r},\qquad B\ge\frac{r n\log q-\log(L/F)}{\alpha}.\]
+正の下限 $F_0$ と分岐数の条件から $\log(L/F)/(n\log q)\to0$ であり、固定費用は $r/\alpha=m-1$ 以上である。
+\begin{prop}[星形の実現]
+局所次元 $D$ の任意の $m$ 者テンソルが、次元 $D$ の辺 $m-1$ 本、一分岐で正確に作れる。
+\end{prop}
+\begin{proof}
+第一の人と残りの各人を辺で結ぶ。外側の人は自分の記号をそのまま出す。中央で $(a_2,\ldots,a_m)$ の基底を $\sum_{a_1}T_{a_1,\ldots,a_m}e_{a_1}$ に送ると、すべての成分が指定どおりになる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[alt](c)at(0,0){中央\\$a_1$};
+\foreach \j/\tag in {1/2,2/3,3/4}{\node[blk](n\j)at(4,2.5-1.25*\j){$a_\tag$};\draw[tealbook,thick](c)--(n\j)node[midway,above]{$D$};}
+\node[align=left]at(8,0){三本の記号を読む\\費用 $3\log D$};
+\end{tikzpicture}
+\captionof{figure}{四人の星形。中央で係数を読み出すため、外側同士を結ぶ必要がない。}
+\end{panel}
+従って $\fixc=m-1$。一方、表紙の三配線に一本あたり同じ正の費用を置けば、どの二等分にも、二本とも横切る分岐がある。各分岐には横断費用零の切断があるのに、それらは共通でない。このため可変の場合には別の下界を探す。
+\exercises
+\begin{exercise}
+$m=4$、$n=1$、$q=3$ で、ある二等分の行列の階数が四以下なら忠実度の上限はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+目標は九次の置換行列。従って $4/9$ 以下である。
+\end{proof}
+\begin{exercise}
+$m=6$ で一辺が横切る確率を直接数えよ。
+\end{exercise}
+\begin{proof}[解答]
+左三人の選び方は二十通り。指定した二人から一人、残り四人から二人を選ぶのは十二通り。確率は $3/5$。
+\end{proof}
+\begin{exercise}
+可変のとき $\E_S\max_u b_u(S)\le\alpha B$ が一般に偽であることを表紙で確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+各辺の費用一なら $B=2$。左辺は毎回二で、右辺は $4/3$。順序を入れ替えられない。
+\end{proof}
+\begin{exercise}
+$L_n=2^{\floor{\sqrt n}}$ と $L_n=2^{\floor{n/100}}$ のどちらが分岐数の条件を満たすか。
+\end{exercise}
+\begin{proof}[解答]
+前者のみ。対数を $n$ で割ると前者は零、後者は $1/100$ に近づく。
+\end{proof}
+\chapter{正単体で全辺を同じに測る}\label{c2}
+\Cl{原典 pp.2–3 第2節。文献 [1] の命題3.1・3.3、定理3.4・4.2・5.8、補題7.1・8.2の使い分けを整理する。}
+\section{二点間の記号の費用}\label{placed}
+地点ごとに線形写像を掛けて $V$ から $U$ を得られるとき $U\preceq V$ と書く。通常のスペクトル点 $\varphi$ はこの関係で単調で、全地点での直和に対して加法的、積に対して乗法的、全員が共有する $d$ 記号には値 $d$ を付ける。正の尺度 $a$ で $H=a\log\varphi$ とすれば、積の費用を足すことができる。
+
+配置された系では、二点が一ビットを共有する費用が二点の距離を定める。同じ位置を占める脚は束ねる。次元 $d$ の辺の費用は距離の $\log d$ 倍。全点集合 $S$ で一ビットを共有する費用を $\delta(S)$ とする。木の辺ごとにビットを置き、各頂点で一致しない項を消せば、全員で同じビットだけが残る。したがって $\delta(S)$ は $S$ を結ぶどの木の長さ以下でもある。
+\begin{lemma}[和の費用]
+同じ出力空間を持つ $L$ 項について
+\[H\left(\sum_{u=1}^L X_u\right)\le\max_u H(X_u)+\delta(S)\log L.\]
+\end{lemma}
+\begin{proof}
+各地点に $L$ ブロックを用意して同じ番号のブロックにだけ $X_u$ を置く。番号を局所的に忘れて足せば左の和となる。直和では $\varphi$ が加法的だから最大値の $L$ 倍以下。尺度は全地点共有ビットの値である。全点が重なる場合の非零の評価は零となる。
+\end{proof}
+\begin{example}[等距離の条件]
+正三角形の三頂点間を辺で結ぶときはどの辺にも同じ重みを掛けられる。四点で同じことをするには平面の正方形は不適当である。対角線だけが長くなってしまう。
+\end{example}
+\section{正規分布で向きを選ぶ}\label{gaussian}
+標準基底を $e_i$ とし、$x_i=e_i/\sqrt2\in\R^m$、$S=\{x_i\}_{i=1}^m$ と置く。すべての二点間距離が一である。平面に限る必要はない。文献 [1] 定理4.2によると、ユークリッド空間全体で定義された通常の系では
+\[\delta(S)=\sqrt{2\pi}\,\E\max_{x\in S}G\cdot x=\sqrt\pi\,\E G_{(1)}=:\Delta_m.\]
+ここで $G_i$ は独立な実標準正規変数で $G_{(1)}\ge\cdots\ge G_{(m)}$ と並べた。この配置での通常の評価の上限を $\Pm$ とする。分岐の配線はどの辺も単位長なので、
+\[\Pm(X)\le B+\Delta_m\log L.\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.82cm,font=\small]
+\draw[ax](-.7,0)--(9.3,0);
+\foreach \a/\b/\c/\k in {0/1.2/tealbook/1,2/-.5/coral/2,4/2.2/tealbook/3,6/-1.45/coral/4}{\draw[\c,line width=4pt](\a,0)--(\a,\b);\node[below]at(\a,-1.65){$G_{\k}$};}
+\draw[dashed,slate](-.6,.6)--(6.6,.6);
+\node[blk]at(8.3,1.6){$G_3+G_1$};
+\node[alt]at(8.3,-1.25){$G_2+G_4$};
+\end{tikzpicture}
+\captionof{figure}{一つの方向で見た四点の射影を $\sqrt2$ 倍した例。大きい二つを入力側に取る。符号で選ぶと常に二個になるとは限らない。}
+\end{panel}
+符号では $r$ 個の脚が決まれば他が定まる。そこで単なる最大の代わりに $r$ 個を選んだ和の最大を考える。
+\[W_m=\sqrt{2\pi}\,\E\max_{\#I=r}\sum_{i\in I}G\cdot x_i=\sqrt\pi\,\E\sum_{i=1}^rG_{(i)}.\]
+$m=2$ なら $\max(G_1,G_2)=(G_1+G_2+\abs{G_1-G_2})/2$。差が分散二の正規変数なので $W_2=\Delta_2=1$。$m>2$ では $W_m$ と $\Delta_m$ を同じ役割に使わない。
+\section{方向を変えても使える評価}\label{uniform}
+目標 $Y$ のスペクトル値だけを知っても、内積が零から離れた近似 $Z$ に同じ下界を課すことはできない。局所写像の極限で階数が飛ぶことを思い出そう。ここから二章を使って、近似にも耐える比較を行う。
+\begin{definition}[一様な上界]
+置いた点を、どの二点間距離も増やさずに完備な通常のスペクトル空間へ写したすべての場合について、費用が $M$ 以下となるとき、一様な上界 $M$ を持つという。
+\end{definition}
+ユークリッド空間上での上限 $\Pm$ と一様な上界とは、評価に使う空間の範囲が異なる。次の結果を引用する。
+\begin{theorem}[検査用の配線]
+$a=\Pm(Z)$ とし $\eta>0$ を取る。有限個の地点を追加した有限集合 $U\supseteq S$ と、二値の配線の積 $P$ があり、
+\[Z\otimes P\text{ は一様な上界 }\ a+\eta+w_P\ \text{を持つ。}\]
+ここで $w_P$ は追加した配線の総延長。これは文献 [1] p.27 補題8.2である。
+\end{theorem}
+検査用の辺が縮めば、その分だけ右辺に余裕ができる。逆にほとんど長さを保つ写像ばかりが評価を妨げるなら、細かい点集合へ検査を増やし、極限で元の空間全体の評価と比較するのが引用した補題の発想である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){配置を固定\\$\Pm(Z)=a$};\node[alt,text width=31mm](b)at(4.6,0){二値の辺で検査\\総延長 $w_P$};\node[blk,text width=31mm](c)at(9.2,0){一様な上界\\$a+\eta+w_P$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{後で境界からも同じ配線長が現れる。検査に使った費用を最後に消すためである。}
+\end{panel}
+残りの入力も明記する。一様な上界は、同じ位置の脚を縮約するネットワークについて各部の上界を足して使える。次元 $u$ の脚を距離 $d$ だけ運べば増分は高々 $d\log u$。配置を $1/R$ 倍にすると、一様な上界も $1/R$ 倍にできる。これらは文献 [1] 第3節と p.22 の比較に従う。第3章で用いる境界の補題には、さらに同文献の定理5.8が与える合同条件用の空間の存在が必要になる。
+\exercises
+\begin{exercise}
+四人を $e_i/\sqrt2$ に置いたとき、中心 $\bar x=\sum_i x_i/4$ から一頂点までの距離を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+二乗は $(9+1+1+1)/32=3/8$。距離は $\sqrt{3/8}$。
+\end{proof}
+\begin{exercise}
+$G=(2,1,4,3)$ とした一標本で、$W_4$ と $\Delta_4$ の期待値の中身を $\sqrt\pi$ を除いて答えよ。
+\end{exercise}
+\begin{proof}[解答]
+それぞれ $4+3=7$ と $4$。正成分を全部足すと $10$ になり別の量である。
+\end{proof}
+\begin{exercise}
+$B=8,L=8$ のとき、辺の費用に加わる上界の項は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\Delta_m\log 8=3\Delta_m$。よって $\Pm(X)\le8+3\Delta_m$。
+\end{proof}
+\begin{exercise}
+一辺一の正単体の頂点で $\Delta_m\le m-1$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+一頂点を中心とした星形は $m-1$ 本の単位辺でできる。一致条件で共有ビットが得られるため、木による上界が使える。
+\end{proof}
+\chapter{箱の中の符号と境界で読める語}\label{c3}
+\Cl{原典 pp.3–4 補題3の前半。方向ごとに入力を選び、同じ境界テンソルを読めることを示す。}
+\section{検査側にも半分からの復元を用意する}\label{dual}
+符号の複数コピーを束ねたテンソルを $T$、一人の文字の種類を $Q$ とする。検査用配線 $P$ を添えた $T\otimes P$ を基本のブロックとする。$T$ とそれぞれの二値配線を別々の成分と呼ぼう。各成分の長さを $2h$、文字の種類を $u$ とすれば、符号部分で $(h,u)=(r,Q)$、二値配線で $(h,u)=(1,2)$ である。
+\begin{lemma}[双対の射影]
+長さ $2h$、次元 $h$ の線形 MDS 符号の双対も、どの $h$ 成分への射影も全単射である。
+\end{lemma}
+\begin{proof}
+双対語 $v$ がある $h$ 座標で消えるとする。残りの座標に任意の $h$ 文字を指定した元の符号語 $z$ が取れる。内積 $\sum_i v_i z_i=0$ は任意の指定に対して成立するので $v$ の残りの成分も零となる。射影は単射であり、双対の次元も $h$ なので全射である。
+\end{proof}
+束ねた場合はコピーごとの双対を積にすればよい。二値の配線は $\{00,11\}$ で、自身が双対となる。ここでの直交条件は有限体上の双線形な関係であり、テンソルの複素内積とは場所が違う。
+\section{格子の隣接と計算順序}\label{box}
+$U$ を第2章の検査点を含む集合、$s=\#U$ とする。超立方体の格子点
+\[o\in\Fib_R=\{0,\ldots,R-1\}^{s}\]
+にブロックを一個ずつ置く。$x\in U$ に対応する $\Z^s$ の基底を $f_x$ とし、$\pi f_x=x$ で線形写像を定める。ブロックの $x$ という接続口は $y=o+f_x$ に伸び、その位置は $\pi(y)/R$ である。
+
+成分ごとに、その成分のいずれかの接続口の行き先となる $y$ に双対符号を一個置く。$y$ の検査で、$y-f_x$ が箱内ならそこのブロックと結び、箱外なら外部に残す。空間内の像がたまたま重なっても格子点は識別する。
+\begin{panel}
+\begin{tikzpicture}[x=1.78cm,y=1.26cm,font=\small]
+\foreach \a in {0,1}{\foreach \b in {0,1}{
+\draw[tealbook,thick](\a,\b)--(\a+1.18,\b+.26);
+\draw[tealbook,thick](\a,\b)--(\a+.18,\b+1.26);
+\fill[ink](\a,\b)circle(2.5pt);}}
+\foreach \a/\b in {1/0,2/0,0/1,1/1,2/1,0/2,1/2}{
+\filldraw[fill=sand,draw=coral](\a+.125,\b+.195)rectangle(\a+.235,\b+.325);}
+\foreach \a/\b in {1/0,2/0,2/1}{\draw[coral,dashed](\a+.18,\b+.195)--++(.21,-.42);}
+\foreach \a/\b in {0/1,0/2,1/2}{\draw[coral,dashed](\a+.125,\b+.26)--++(-.4,.17);}
+\node[blk]at(4,1.72){黒丸　ブロック\\四角　検査};
+\node[alt]at(4,.54){実線　内部\\破線　外部};
+\end{tikzpicture}
+\captionof{figure}{二方向、$R=2$。黒丸と四角を少しずらした。検査は七個で、十四の口のうち八つを結び、六つが外に残る。}
+\end{panel}
+一つの成分に注目する。方向 $g$ を取り、$g\cdot x$ が大きい方の $h$ 個を高位、残りを低位とする。同順位を作る超平面は除く。ブロックでは高位を入力とし、検査では低位を入力とする。内部の各辺では文字の置換として平行移動を許し、各文字に符号 $\pm1$ を掛けてもよい。置換と符号の選択は全方向に共通に固定する。
+\begin{prop}[一つの境界、複数の読み順]
+外部の低位の口に任意の文字列を与えると、内部全体と残りの外部の文字列は一意に決まる。得られる境界テンソルの係数は $0,\pm1$ に限る。
+\end{prop}
+\begin{proof}
+格子点 $v$ に対して $\lambda(v)=\sum_{x\ {\rm 低位}}v_x$ とおく。$\lambda$ の小さい順に処理し、同値なら検査を先に行う。検査 $y$ の低位入力は外部か、$\lambda$ が一小さいブロックから届く。これで高位の出力をすべて決める。ブロック $o$ の高位入力は、$\lambda$ が等しい $o+f_x$ の検査から既に届いている。そこで残りの低位出力を決める。
+
+各段階で必要な平行移動は逆向きにもたどれる。二つの復元性により内部の和にはただ一項しか残らず、重みは符号の積である。成分ごとにこの順で進めればよい。
+\end{proof}
+\section{外に残る入力の総量}\label{flux}
+一成分の検査個数を $M$ とする。$2h$ 個の箱 $\Fib_R+f_x$ の和集合を数えるので、$M-R^s=O(R^{s-1})$。第一の箱とずれるのは二つの座標だけで、新たに加わる点は各箱につき高々 $2R^{s-1}$ 個である。各 $x$ につき $R^s$ 個の口を使ったから $M-R^s$ 個が外部となる。
+\begin{example}[四人の小さな箱]
+$s=4,R=2$、検査用の追加配線なしとする。$y$ の全成分が $0,1$ の場合は原点以外の十五個。一座標が二のとき、その座標を四通り、残りを八通りに選ぶ。従って $M=15+32=47$。内部は $4\cdot16=64$ 本、外部は $4(47-16)=124$ 本、入力はその半分の $62$ 本となる。
+\end{example}
+同じ箱を $t=R^3$ 個並べ、$N=tR^{s-1}$、ブロック総数 $V=tR^s=RN$ とする。入力のビット数、すなわち次元の対数の和は
+\[A=t\sum_{\rm 成分} h(M-R^s)\log u=O(N).\]
+全外部のビット数は $2A$。一方向で入力の各位置と $g$ の内積にビット数を掛けて足す。一箱、一成分の和は、全検査から使った低位の口を差し引いて
+\[\frac{\log u}{R}\left(h\sum_y\pi(y)\cdot g-\sum_o\sum_{x\ {\rm 低位}}(\pi(o)+x)\cdot g\right).\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){全検査の低位\\$h M$ 本};\node[alt,text width=31mm](b)at(4.6,0){内部を引く\\$hR^s$ 本};\node[blk,text width=31mm](c)at(9.2,0){入力に残る\\$h(M-R^s)$ 本};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{本数だけでなく、対応する位置の射影にも同じ引き算を行う。}
+\end{panel}
+上の和を方向について積分したものを境界の流束と呼ぶ。測度 $\sigma$ は一次正同次の関数 $f$ に対して $\int f(g)\dd\sigma(g)=\sqrt{2\pi}\,\E f(G)$ となるよう球面上で規格化する。中心に関する項は線形なので積分すると零。全接続口の射影の和も線形なので、低位を引くことは積分後には高位を足すことと等しい。
+
+符号の高位から $W_m$、各二値配線からその長さが現れる。最後に $tR^s/R=N$ を掛けるから、全体の流束はちょうど
+\[N(W_m\log Q+w_P).\]
+\clearpage
+\exercises
+\begin{exercise}
+二方向の図で、低位の座標が第一座標なら $\lambda(1,1)$ と $\lambda(2,1)$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+それぞれ一と二。低位の方向へ進めば一だけ増す。
+\end{proof}
+\begin{exercise}
+$R=2$ の四人の例で検査とブロックに各二本の独立な方程式がある。式の総数と入力を除いた変数の数を比べよ。
+\end{exercise}
+\begin{proof}[解答]
+式は $2(47+16)=126$。変数は $64+124-62=126$。同数だけでは可逆性は従わず、復元順序がそれを保証する。
+\end{proof}
+\begin{exercise}
+二点 $x,y$ に対応する検査用配線の流束への寄与を一ブロック、縮小前で計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$\max(g\cdot x,g\cdot y)$ を積分する。線形項は消え、$\abs{g\cdot(x-y)}/2$ の積分は $\norm{x-y}_2$ となる。
+\end{proof}
+\begin{exercise}
+平行移動と符号を方向ごとに選び直せない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+一つの境界テンソルの台が、各方向でそれぞれ一意に読める必要がある。係数や台の異なるテンソルを方向ごとに調べてもその条件が出ない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{小さな誤差から境界の評価へ}\label{c4}
+\Cl{原典 pp.3–5 補題3。文献 [1] p.23 補題7.1のうち成分ごとの絶対誤差を使う。}
+\section{展開の何項まで残すか}\label{correction}
+一つの符号ブロック $T$ を $Z$ で近似し、$\norm{T-Z}_F\le\eps\norm T_F$ とする。$0<\eps<1/3$ であり
+\[\log(1+3\eps)<\ell<1\]
+を一つ固定する。本章中 $T,Z,Q,\eps,\ell$ はすべて固定である。目標は次の評価である。
+\begin{lemma}[原典の補題3]
+$a=\Pm(Z)$ とすると
+\[W_m\log Q\le a+\ell(m-1)\log Q+(m-1).\]
+\end{lemma}
+$Z$ の非零成分を一つ取り出せるため $a\ge0$。$Z$ に対する検査用配線 $P$ を第2章から取り、前章の $V$ 個のブロックの符号部分をすべて
+\[T=Z+E,\qquad E=T-Z\]
+で展開する。$E$ を選んだ場所を補正と呼ぶ。補正数 $j$ が $\ell V$ 以下の項を残し、他を捨てる。
+
+一項が小さくても項数が非常に多い。さらに縮約には内側の記号を足す操作がある。ここで前章の自由度を使う。内部辺ごとに一様な平行移動と、移動前の各文字に対する独立な一様符号を選ぶ。これを異なる項でも同じに保つ。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[blk](a)at(0,0){検査側\\記号 $i$};
+\node[alt](b)at(4.2,0){符号 $\sigma_i$\\移動 $i+\tau$};
+\node[blk](c)at(8.4,0){ブロック側\\記号 $i+\tau$};
+\draw[go](a)--(b);\draw[go](b)--(c);
+\node[below=2mm,align=center]at(b.south){$\E(\sigma_i\sigma_j)=\ind_{i=j}$};
+\end{tikzpicture}
+\captionof{figure}{左から右への式で配線を指定する。逆向きに読むときも平行移動は可逆である。}
+\end{panel}
+\section{縮約の二乗平均}\label{second}
+\begin{prop}[一項の大きさ]
+一つの補正位置の選び方について、各ブロックと各検査のテンソルを $B_v$、各内部辺の次元を $D_e$、縮約結果を $R_*$ とする。検査用の配線も含めて
+\[\E\norm{R_*}_F^2=\frac{\prod_v\norm{B_v}_F^2}{\prod_e D_e}.\]
+\end{prop}
+\begin{proof}
+一つの外部文字列を固定して、縮約の値とその複素共役の積を展開する。検査側の内部文字列が二項で異なれば、どこかの辺で相異なる符号が一回ずつ現れ、期待値は零になる。一致すれば符号の積は一である。
+
+次に検査側の文字を固定したまま平行移動を平均する。ブロック側ではすべての内部文字が独立一様となり、ブロックの係数の絶対値の二乗の和を全内部次元の積で割ったものが現れる。残った検査側の内部と外部の全記号を足すと、検査のノルムの二乗の積を得る。
+\end{proof}
+\begin{example}[一辺の四通り]
+検査側の二係数を $(2,3)$、ブロック側を $(1,4)$ とする。全体の符号を除けば同じ順と逆順にそれぞれ相対符号二通りがある。縮約の値を二乗して平均すると
+\[\frac{14^2+(-10)^2+11^2+5^2}{4}=\frac{13\cdot17}{2}.\]
+符号を外して順序だけを替えると $(14^2+11^2)/2$ になり、一致しない。
+\end{example}
+理想の一成分では各ブロックも検査もノルムの二乗が $u^h$。内部辺は一箱あたり $2hR^s$ 本ある。したがって上の商は
+\[\prod_{\rm 成分}u^{th(R^s+M-2R^s)}=2^A.\]
+$Z$ と $E$ のノルムの比は、それぞれ元の $T$ に対して $1+\eps$ 以下と $\eps$ 以下である。確率変数の二乗平均平方根で三角不等式を使うと、捨てた部分 $R_{\rm tail}$ について
+\[\begin{aligned}
+\bigl(\E\norm{R_{\rm tail}}_F^2\bigr)^{1/2}
+&\le 2^{A/2}\sum_{j>\ell V}\binom Vj(1+\eps)^{V-j}\eps^j\\
+&\le 2^{A/2-\ell V}(1+3\eps)^V.
+\end{aligned}\]
+最後は捨てる各項に一より大きい $2^{j-\ell V}$ を掛け、二項展開した。$A=O(N)$、$V=RN$ だから指数は $O(N)-(\ell-\log(1+3\eps))RN$。従ってどの固定 $c>0$ に対しても、十分大きな $R$ では $2^{-cN}$ 以下である。ある一つの配線の選択でこの上界が実現し、各成分の絶対誤差も同じ値以下になる。
+\section{残した項を配置ごとにまとめる}\label{mesh}
+\begin{theorem}[境界の流束による下界]
+文献 [1] の補題7.1の絶対誤差の場合を用いる。固定有限の端点集合と、有限個の原点を通る超平面で分けた方向領域を考える。外部脚のビット総数を $O(N)$ とする。各領域で指定した入力への台の射影が全単射となる非零の $0,\pm1$ テンソルに、各成分で $2^{-\omega(N)}$ 以内に近づくテンソルの一様な上界は、流束から $o(N)$ を引いた値以上である。
+\end{theorem}
+増大する格子の境界にそのままこの定理を適用することはできない。端点集合が固定されていないからである。先に補正の数え方を整え、最後に粗い網へ移す。
+\begin{proof}[補題の証明の続き]
+格子点 $o$ ごとに、$t$ 個のうち $j_o$ 個を補正する。その個数だけを先に固定する。$j=\sum_o j_o\le\ell V$。一つのブロックの上界は、縮小前には通常項で $a+\eta+w_P$、補正項で $(m-1)\log Q+w_P$。後者は星形で $E$ を作ればよい。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){同じ中心で\\個数 $j_o$ を固定};\node[alt,text width=31mm](b)at(4.6,0){選び方を和にする\\$\binom{t}{j_o}\le2^t$};\node[blk,text width=31mm](c)at(9.2,0){全中心の個数表\\$(t+1)^{R^s}$ 通り};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中心内の選び方と中心間の個数表では、和を取る際に使う木の大きさが違う。}
+\end{panel}
+同じ中心で補正位置の和を取るとき、共通の検査用配線を外に出す。$H$ の積への加法性から、配線を戻しても各項を抑えるときだけその費用が掛かる。従って和に必要な木は符号の $m$ 点を結べばよく、長さは $(m-1)/R$ 以下。全中心での和の追加費用は $tR^s(m-1)/R$ 以下となる。検査は一地点で行うので評価は零。合計を $N$ で割ると
+\[\frac{(V-j)(a+\eta)+j(m-1)\log Q+Vw_P+V(m-1)}{RN}\]
+以下であり、$a\ge0$ により $a+\eta+w_P+\ell(m-1)\log Q+(m-1)$ で抑えられる。
+
+全外部点は固定有界領域に入る。各点を距離 $\rho$ 以内の固定の有限な網に移し、脚と入力の指定はそのままにする。上界の増分は $2\rho A$ 以下、流束の変化は高々 $\rho A\,\sigma(\mathbb S^{m-1})$。網の木の長さは $\rho$ を固定すれば一定である。全個数表の和の追加費用は
+\[O_\rho(R^s\log(t+1))=o(N)\]
+となる。実際、$N=R^{s+2}$ である。外部の理想テンソルは前章の順序で一意に読める。捨てた部分の誤差も先ほどの条件を満たす。
+
+境界の定理を使い、$N$ で割って $R\to\infty$ とすれば
+\[W_m\log Q+w_P\le a+\eta+w_P+\ell(m-1)\log Q+(m-1)+O(\rho).\]
+$\rho\downarrow0$、次に $\eta\downarrow0$ として共通の $w_P$ を消す。これで主張が得られた。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}
+$\eps=1/12$ とすると $\ell=1/2$ を選べるか。
+\end{exercise}
+\begin{proof}[解答]
+$1+3\eps=5/4$ で、$(5/4)^2<2$ だから $\log(5/4)<1/2$。選べる。
+\end{proof}
+\begin{exercise}
+各補正位置の選び方の誤差が互いに独立であることは必要か。
+\end{exercise}
+\begin{proof}[解答]
+不要である。符号と移動の独立性は一項の二乗平均に使い、項をまとめるときは三角不等式で抑えた。
+\end{proof}
+\begin{exercise}
+$t=R$ と置き換えたら個数表の費用はこの議論で消えるか。
+\end{exercise}
+\begin{proof}[解答]
+$N=R^s$ となり、費用の上界を割っても $O_\rho(\log(R+1))$。この上界からは消えると言えない。
+\end{proof}
+\begin{exercise}
+$\rho$ を先に零へ近づけると何が問題か。
+\end{exercise}
+\begin{proof}[解答]
+網の木の長さを固定定数として扱えない。有限端点という境界の定理の仮定も確認できなくなる。
+\end{proof}
+\chapter{正の重なりでも支払う費用}\label{c5}
+\Cl{原典 pp.5–6 第4節、p.2 定理2。双対符号による射影と、近似ブロックを大きくする極限を扱う。}
+\section{双対語で符号の外を消す}\label{character}
+$n$ を固定し $T_0=Y^{\otimes n}$ とする。台は $C^n$ である。$q$ の標数を $p_0$ とし、加法指標を
+\[\chi(a)=\exp\left(\frac{2\pi i}{p_0}\Tr_{\FF/\F_{p_0}}(a)\right)\]
+と定める。指数の中ではトレースの値を整数で代表させる。代表を変えても指数関数は変わらない。
+
+双対語 $v\in(C^\perp)^n$ を一様に取り、全記号列 $z$ の係数に $\chi(\sum_{i,j}v_{ij}z_{ij})$ を掛ける。$i$ は人、$j$ はコピーの番号である。指標は和を積に移すから、人ごとの対角ユニタリ写像だけで実行できる。
+\begin{lemma}[指標の平均]
+この操作を平均すると、$z\in C^n$ の係数は残り、ほかは消える。
+\end{lemma}
+\begin{proof}
+台の上では双対との対が常に零。台の外ならあるコピーで双対語との対が零でない。これを $a$ とする。有限体のトレースは全射なので $\Tr(\lambda a)\ne0$ となる $\lambda\in\FF$ がある。実際、拡大次数を $f$ とするとトレース多項式 $t+t^{p_0}+\cdots+t^{p_0^{f-1}}$ は次数が $q$ 未満の非零多項式で、全元で零にはならない。
+
+従って平均に使う双対語を一つの固定双対語だけ平行移動すると、平均値は変わらない一方、一ではない指標値が掛かる。よって平均値は零である。
+\end{proof}
+続いて $C^n$ の元で一様に平行移動する。残った係数がすべての符号語で同じ値、すなわち元の係数の符号語上の平均になる。二つの操作を合わせた期待値は
+\[Z\longmapsto\frac{\pair{T_0}Z}{\norm{T_0}_F^2}\,T_0.\]
+\begin{example}[三元の場合]
+四人の例の台に入らない $z=(1,0,0,0)$ を取る。双対の中で $v=(a,b,a+b,a+2b)$ と動かせる。対は $a$ なので、$\omega=e^{2\pi i/3}$ として平均は $(1+\omega+\omega^2)/3=0$ である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){全 $q^{mn}$ 成分\\局所的な位相};\node[alt,text width=31mm](b)at(4.6,0){符号上だけ残す\\$q^{rn}$ 成分};\node[blk,text width=31mm](c)at(9.2,0){一様な移動\\一つの直線};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{台に制限する第一段階だけでは、係数をそろえることはできない。}
+\end{panel}
+\section{もう一度コピーを取る理由}\label{overlap}
+$F=F(X,T_0)>0$ とする。$b$ を補助の整数として $X^{\otimes b}$ をスカラー倍し、$T_0^{\otimes b}$ の直線への射影をちょうど $T_0^{\otimes b}$ に合わせる。元の絶対余弦が $\sqrt F$ なので、調整後のノルムは目標の $F^{-b/2}$ 倍である。
+
+各コピーで独立に前節の操作を行い、さらにこの試行を $K$ 回独立に繰り返して平均を $Z$ とする。試行はすべて同じノルムを持ち、期待値は目標である。異なる試行の中心化後の内積は期待値が零だから
+\[\E\frac{\norm{Z-T_0^{\otimes b}}_F^2}{\norm{T_0^{\otimes b}}_F^2}=\frac{F^{-b}-1}{K}.\]
+$K=\ceil{\eps^{-2}F^{-b}}$ とすれば、相対誤差が $\eps$ 以下の実現を取れる。各試行は局所可逆写像と零でない定数倍なので $\Pm$ は不変。和の費用を使って
+\[\Pm(Z)\le b\Pm(X)+\Delta_m\log K.\]
+元の分岐数 $L$ と、試行回数 $K$ は別である。後者は証明中でだけ使い、$b$ に対して指数的に大きくてもよい。
+
+前章の補題で $Q=q^{nb}$ として、両辺を $b$ で割ると
+\[W_m n\log q\le \Pm(X)+\Delta_m\frac{\log K}{b}+\ell(m-1)n\log q+\frac{m-1}{b}.\]
+$\eps,\ell$ を固定すれば、$\log K/b\to\log(1/F)$。まず $b\to\infty$ とし、次に例えば $\ell=2\log(1+3\eps)$ として十分小さい $\eps$ から零に近づける。これで
+\[W_m n\log q\le\Pm(X)+\Delta_m\log(1/F)\]
+が出る。第75巻の共有ラベルについての相関定理に相当する式を、この特別な符号で作り直したことになる。
+\section{分岐の数と忠実度を一つの式に入れる}\label{finite}
+\begin{theorem}[有限コピーの不等式]
+原典第2節の入力の下で、可変な辺の次元を許しても
+\[B+\Delta_m\log(L/F)\ \ge\ W_m n\log q.\]
+\end{theorem}
+\begin{proof}
+第2章で得た $\Pm(X)\le B+\Delta_m\log L$ を代入し、二つの対数をまとめる。
+\end{proof}
+$B\le W_m n\log q-\delta n$ としよう。式を移項して $F\le L2^{-\delta n/\Delta_m}$。固定した $m$ で $\log L=o(n)$ なら右辺は零へ向かう。従って $F_0$ を正に固定した問題で $c(C,F_0)\ge W_m$ が従う。
+\begin{example}[四人で二文字分だけ使う]
+$q=3$、$B=2n\log3$、$L=n^2$ とする。第7章の値 $W_4\simeq2.35096$、$\Delta_4\simeq1.82452$ を使うと次のようになる。表の右端は丸める前の値からの概算である。
+\begin{center}\small\begin{tabular}{rrr}\toprule $n$&$L$&$L\,2^{-(W_4-2)n\log3/\Delta_4}$\\\midrule 16&256&$8.706$\\40&1600&$0.3412$\\64&4096&$0.005478$\\100&10000&$0.000006641$\\\bottomrule\end{tabular}\end{center}
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=.095cm,y=.14cm,font=\small]
+\draw[ax](0,0)--(107,0)node[right]{$n$};
+\draw[ax](0,-4)--(0,21)node[above]{$-\log F$};
+\draw[tealbook,thick]plot[domain=8:100,samples=80](\x,{.30487867726*\x-2*ln(\x)/ln(2)});
+\foreach \x in {40,64,100}{\draw[slate](\x,0)--(\x,-.6)node[below]{$\x$};}
+\foreach \y in {5,10,15}{\draw[slate!40](0,\y)--(102,\y);\node[left]at(0,\y){$\y$};}
+\fill[coral](64,7.512)circle(2pt);
+\end{tikzpicture}
+\captionof{figure}{実線は不等式が要求する $-\log F$ の下界。負の部分では $F\le1$ の方が強い。橙は $n=64$。}
+\end{panel}
+\clearpage
+\exercises
+\begin{exercise}
+四人の例で $z=(1,1,2,0)$ に指標の平均を施すとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$a=b=1$ の符号語なので、すべての指標値が一で係数は変わらない。
+\end{proof}
+\begin{exercise}
+台の上の一個の基底ベクトルに、二つの平均を施した結果を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+最初の平均でそのまま残り、次の平均で台全体を一度ずつ巡るため $q^{-rn}T_0$ となる。
+\end{proof}
+\begin{exercise}
+$F=1$ なら $K$ による追加費用はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$K=\ceil{\eps^{-2}}$ は $b$ によらないので、$b$ で割った費用は零へ向かう。実際には両者が比例しており平均も不要である。
+\end{proof}
+\begin{exercise}
+$\log L=\sqrt n$ とする。$\delta n/\Delta_m$ のうち少なくとも半分が残る $n$ の条件を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\sqrt n\le\delta n/(2\Delta_m)$、すなわち $n\ge(2\Delta_m/\delta)^2$ である。
+\end{proof}
+\chapter{中心から配って上界を作る}\label{c6}
+\Cl{原典 p.6 第5節。文献 [1] pp.8–9 のスペクトル比較と距離空間の拡張を用いる。}
+\section{平均二乗距離の最小点}\label{center}
+可変の場合に使える構成を探す。$p=\binom m2$ とおこう。第2章の正単体を離れ、任意の通常のスペクトル点 $\varphi$ で $H=\log\varphi$ とする。端点を $y_1,\ldots,y_m$、直径を $d_*$ と書く。全員の共有ビットの評価が一なので、木による評価から $1\le(m-1)d_*$。従って $d_*>0$。
+
+文献 [1] 命題3.3と定理3.4により、完備な測地的スペクトル空間に拡張でき、距離の二乗に次の不等式が成り立つ。$a,b$ を結ぶ線分上の割合 $t$ の点を $z_t$ とすると
+\[d(z_t,y)^2\le(1-t)d(a,y)^2+t d(b,y)^2-t(1-t)d(a,b)^2.\]
+これは CAT(0) 空間の比較不等式である。最後の負の項を残すことで、中心から配る損失を抑えられる。
+\begin{lemma}[中心の二乗距離]
+$f(z)=m^{-1}\sum_i d(z,y_i)^2$ は最小点 $z_*$ を持ち、
+\[f(y)\ge f(z_*)+d(z_*,y)^2\]
+がすべての $y$ で成り立つ。
+\end{lemma}
+\begin{proof}
+$f$ の下限を $a_*$ とし、最小化列を取る。列の二点 $u,v$ の中点に不等式を使って平均すれば
+\[\tfrac14 d(u,v)^2\le\tfrac12(f(u)+f(v))-a_*.\]
+列はコーシー列となる。完備性と連続性から最小点が存在する。次に $z_*$ から $y$ への割合 $t$ の点で下から $f(z_*)$、上から比較不等式を使う。引いて $t>0$ で割れば $f(y)-f(z_*)\ge(1-t)d(z_*,y)^2$。$t\downarrow0$ としてよい。
+\end{proof}
+$y=y_i$ で足すと、左辺は $(2/m)\sum_{i<j}d(y_i,y_j)^2$、右辺は $2\sum_i d(z_*,y_i)^2$。よって
+\[m\sum_i d(z_*,y_i)^2\le\sum_{i<j}d(y_i,y_j)^2\le p d_*^2.\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \a/\n in {35/1,145/2,215/3,325/4}{\coordinate(p\n)at(\a:1.75);\draw[tealbook,thick](0,0)--(p\n);\node at(\a:2.14){$y_\n$};\fill[ink](p\n)circle(2pt);}
+\draw[coral,dashed](p1)--(p3);\draw[coral,dashed](p2)--(p4);
+\fill[coral](0,0)circle(2pt)node[above]{$z_*$};
+\node[blk]at(5.3,.65){中央で作る\\費用 $0$};
+\node[alt]at(5.3,-.85){各脚を運ぶ\\$\sum_i d(z_*,y_i)\log q$};
+\end{tikzpicture}
+\captionof{figure}{中心から各添字を運ぶ操作の模式図。実際の中心は平均二乗距離を最小にする点として選ぶ。}
+\end{panel}
+全脚を同じ位置に置くと、非零の $Y$ の評価は零。そこから距離に応じて各脚を運び、コーシー・シュワルツの不等式を使えば
+\[H(Y)\le\log q\sum_i d(z_*,y_i)\le\sqrt p\,d_*\log q.\]
+中心はスペクトル点ごとに異なってよい。
+\section{直和の中で一番長い辺を使う}\label{compare}
+正整数 $k$ を固定する。$b_k=\floor{k\sqrt p\log q}+1$ とし、一つの辺にだけ次元 $2^{b_k}$ を置いた $p$ 通りを全地点で直和して $U$ とする。直和の評価は各項以上で、ある一項は直径を実現する。従ってどの通常のスペクトル点でも
+\[H(U)\ge b_k d_*>kH(Y).\]
+この厳密な不等号を確保するために、整数に丸める際に一を加えた。
+\begin{theorem}[スペクトル比較]
+文献 [1] 命題3.1によると、非零の二対象 $A,B$ に対してすべての通常の点で $\varphi(A)<\varphi(B)$ なら、ある固定整数 $K$ があり、すべての正整数 $t$ について $A^{\otimes t}\preceq\bigoplus_{j=1}^K B^{\otimes t}$。
+\end{theorem}
+従って $K_k$ を $t$ によらず取って
+\[Y^{\otimes kt}\preceq\bigoplus_{j=1}^{K_k}U^{\otimes t}.\]
+右側をそのまま展開すると $K_kp^t$ 項になる。この数をそのまま許す分岐数にしてはいけない。
+\section{順番を捨て、回数を残す}\label{types}
+一つの項には長さ $t$ の辺の列が付く。同じ辺を使った回数の組 $(n_e)_e$ が等しければ、局所的に順序をそろえた後のテンソルは等しい。各辺に $2^{b_kn_e}$ の次元を与えた積で、費用は $b_kt$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \i/\v in {0/{AAB},1/{ABA},2/{BAA}}{\node[blk](a\i)at(0,-1.1*\i){$\v$};}
+\node[alt](b)at(4,-1.1){$n_A=2$\\$n_B=1$};
+\node[blk](c)at(8.2,-1.1){同じ積一つ\\三値の共通記号};
+\foreach \i in {0,1,2}{\draw[go](a\i)--(b);}
+\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二種類の辺だけを使った三語をまとめた。語の区別は全員に渡す一個の記号で保つ。}
+\end{panel}
+同じテンソル $R$ の $M$ 個の直和は、$R$ と全員の $M$ 値の共有ラベルとの積に等しい。星形でこのラベルを供給すれば費用は $(m-1)\log M$。$M\le K_kp^t$ だから、一つの回数の組につき
+\[b_kt+(m-1)(\log K_k+t\log p)\]
+以下で実現できる。直和から目標への各局所写像をこの組のブロックに制限すれば、一つの分岐になる。異なる組からの出力は足せばよく、組の間で共通ラベルを供給する必要はない。
+
+回数の組は高々 $(t+1)^p$ 通り。$n$ コピーには $t=\ceil{n/k}$ として余分のコピーを一つの非零基底成分で縮約する。$k$ を固定して $n\to\infty$ とすれば、$\log L=O(\log n)$ であり
+\[c(C,F_0)\le\frac{b_k+(m-1)\log p}{k\log q}.\]
+$K_k$ は $k$ とともに増えても最初の極限の中では固定である。最後に $k\to\infty$ とすれば上界 $\sqrt p$ を得る。目標は正確に作れており $F_0=1$ でも使える。
+\clearpage
+\exercises
+\begin{exercise}
+$m=2$ のとき、中心から二点への距離の和の上界を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$p=1$ なので $d_*$。線分の中点を使えばちょうど $d_*$ である。
+\end{proof}
+\begin{exercise}
+$b_k=\ceil{k\sqrt p\log q}$ では常に同じ議論ができるか。
+\end{exercise}
+\begin{proof}[解答]
+丸める値が整数なら厳密な不等式が保証できない。例えば $m=q=2$ で起こる。
+\end{proof}
+\begin{exercise}
+$m=4,t=3$ のとき、辺の列の数と出現回数の組の数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+辺は六種類。列は $6^3=216$、回数は六個の非負整数の総和が三となる場合で $\binom83=56$ 通り。
+\end{proof}
+\begin{exercise}
+構成のどこで可変であることを使ったか。
+\end{exercise}
+\begin{proof}[解答]
+回数の組が変わると $2^{b_kn_e}$ が辺ごとに変わる。これらを一つの共通の次元に拡大した場合には最大費用の計算が変わる。
+\end{proof}
+\chapter{先にコピー、次に人数を増やす}\label{c7}
+\Cl{原典 pp.2、6–7。定理1の結論と数値表。四人の積分の閉じた表示は本巻で補う。}
+\section{何が等号で何が区間か}\label{statement}
+\begin{theorem}[固定費用と可変費用]
+$m=2r$、$C$ を次元 $r$ の線形 MDS 符号とする。$0<F_0\le1$ を固定する。原典第2節の外部結果の下で
+\[\fixc(C,F_0)=m-1,\qquad W_m\le c(C,F_0)\le\sqrt{\frac{m(m-1)}2}.\]
+任意のこのような符号の列に沿って、偶数 $m\to\infty$ のとき $c/\fixc\to1/\sqrt2$ となる。体は $m$ とともに変わってよい。
+\end{theorem}
+固定費用は第1章、可変費用の下界は第5章、上界は第6章で得た。$m=2$ なら $W_2=\sqrt{\binom22}=1$。四人に移ると既に二つの評価は離れる。
+\begin{panel}
+\begin{tikzpicture}[x=16cm,y=1.35cm,font=\small]
+\draw[ax](.54,0)--(1.1,0);
+\foreach \x/\y in {.60/0.60,.70/0.70,.80/0.80,.90/0.90,1/1.00}{\draw[slate](\x,0)--(\x,-.13)node[below]{$\y$};}
+\draw[tealbook,very thick](.783653,.65)--(.816497,.65);
+\draw[tealbook,thick](.783653,.47)--(.783653,.83)(.816497,.47)--(.816497,.83);
+\draw[dashed,slate](.707107,0)--(.707107,1.23)node[above left]{$1/\sqrt2$};
+\fill[coral](1,.65)circle(2pt)node[above]{固定};
+\node[tealbook,fill=white,inner sep=1pt]at(.8,1.16){可変（四人）};
+\end{tikzpicture}
+\captionof{figure}{固定を一とした比。青緑の線分は四人の比が入る区間で、破線は人数を増やした極限である。}
+\end{panel}
+$s$ や $N$ のような格子の規模、相関を増幅する $b$、上界のまとまり $k$ は、いずれも問題そのものの入力ではない。どの段階でそれらを動かしたかを振り返る。
+\begin{center}\small\begin{tabular}{lll}\toprule 計算&固定する量&動かす量\\\midrule 補正と境界&ブロックと検査の配置&$R\to\infty$、次に網と余裕\\射影の平均&$m,n,X,F$&$b\to\infty$、次に誤差\\一人一文字当たりの費用&$m,q,C,F_0$&$n\to\infty$\\上界の整数化&同じ符号&各列を比較した後で $k\to\infty$\\費用比&忠実度の正の下限&偶数 $m\to\infty$\\\bottomrule\end{tabular}\end{center}
+\clearpage
+\section{正成分の和で挟む}\label{half}
+$J$ を正の $G_i$ の個数とする。ほとんど確実に同順位はない。$J=r$ なら正の成分の和 $P_+=\sum_i\pos{G_i}$ は、大きい方の半分の和 $S_r=\sum_{i=1}^r G_{(i)}$ に一致する。
+
+$J>r$ なら正成分のうち小さい方の $J-r$ 個が $S_r$ に入らない。$J<r$ なら $S_r$ には負成分が $r-J$ 個入る。従って
+\[0\le P_+-S_r\le\abs{J-r}^{1/2}\left(\sum_i G_i^2\right)^{1/2}.\]
+期待値を取ってコーシー・シュワルツの不等式を使う。$J$ は成功確率 $1/2$ の二項分布であるから $\E\abs{J-r}\le\sqrt{m/4}$。よって差の期待値は $(m/4)^{1/4}\sqrt m$ 以下となる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){実際の正成分\\個数 $J$};\node[alt,text width=31mm](b)at(4.6,0){足し引きする個数\\$\abs{J-r}$};\node[blk,text width=31mm](c)at(9.2,0){和のずれの期待値\\$O(m^{3/4})$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{大きい順に並べる手間を、正成分の数のずれで抑える。人数で割るとこの誤差は消える。}
+\end{panel}
+標準正規密度を $\phi(x)=(2\pi)^{-1/2}e^{-x^2/2}$ とすれば $\phi'(x)=-x\phi(x)$。従って
+\[\E\pos{G_i}=\int_0^\infty x\phi(x)\dd x=\phi(0)=\frac1{\sqrt{2\pi}}.\]
+以上より $W_m=\sqrt\pi\,\E S_r=m/\sqrt2+O(m^{3/4})$。他方で
+\[\frac{\sqrt{\binom m2}}{m-1}=\sqrt{\frac{m}{2(m-1)}}.\]
+両端を $m-1$ で規格化した極限が一致するので、定理の最後の結論が得られる。
+\section{四人ではいくらか}\label{median}
+標準正規分布関数を $\Phi$ と書く。一人を取り除いた $m-1=2r-1$ 人の中央値を $Z$ とする。取り除いた人の値 $G_i$ が上位 $r$ 人に入る条件は $G_i>Z$。独立性から
+\[W_m=m\sqrt\pi\,\E\int_Z^\infty x\phi(x)\dd x=m\sqrt\pi\,\E\phi(Z).\]
+中央値が $z$ 付近にあるには、ほかに $r-1$ 人ずつが左右に分かれればよい。従って密度は
+\[\frac{(2r-1)!}{((r-1)!)^2}\Phi(z)^{r-1}(1-\Phi(z))^{r-1}\phi(z).\]
+この積分から得た比を表に示す。各欄は小数第六位までの近似である。
+\begin{center}\small\begin{tabular}{rrr}\toprule $m$&$W_m/(m-1)$&$\sqrt{\binom m2}/(m-1)$\\\midrule 4&0.783653&0.816497\\8&0.734597&0.755929\\16&0.718605&0.730297\\128&0.708322&0.709885\\512&0.707405&0.707798\\\bottomrule\end{tabular}\end{center}
+\begin{prop}[四人の閉じた表示]
+\[W_4=3-\frac6\pi\arcsin\frac13,\qquad\Delta_4=\frac{6-W_4}2.\]
+\end{prop}
+\begin{proof}
+$Z'$ を分散 $1/2$ の中心正規変数とする。$\phi(z)^2$ はその密度の $1/(2\sqrt\pi)$ 倍なので、中央値の式から $W_4=12\,\E[\Phi(Z')(1-\Phi(Z'))]$。独立な標準正規変数 $U,V$ を $Z'$ と独立に取ると、$\E[\Phi(Z')^2]$ は $Z'-U,Z'-V$ がともに非負となる確率である。
+
+両者の分散は $3/2$、共分散は $1/2$ なので相関は $1/3$。標準化した二変数は平面の標準正規ベクトルを内積 $1/3$ の二単位ベクトルへ射影して得られる。両射影が非負の扇形の角度は $\pi-\arccos(1/3)$。従って
+\[\E\Phi(Z')^2=\frac14+\frac1{2\pi}\arcsin\frac13.\]
+$\E\Phi(Z')=1/2$ と合わせて第一式を得る。最大値の密度 $4\phi\Phi^3$ を用い、$x\phi=-\phi'$ で部分積分すると $\Delta_4=12\sqrt\pi\int\phi^2\Phi^2=6\E\Phi(Z')^2$。第二式が従う。
+\end{proof}
+四人なら固定費用は三で、可変費用は約 $2.351$ と $\sqrt6$ の間にある。原典はこの区間の一点を最適値と決定していない。
+\clearpage
+\exercises
+\begin{exercise}
+$m=4$ で $G=(3,1,-2,-5)$ のとき $P_+-S_r$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$J=2$ なので両方とも四で、差は零。
+\end{proof}
+\begin{exercise}
+三つの標準正規変数の中央値の密度を積分して一になることを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$t=\Phi(z)$ と置けば $6\int_0^1 t(1-t)\dd t=1$。
+\end{proof}
+\begin{exercise}
+固定費用に対する節約の割合の極限は何か。
+\end{exercise}
+\begin{proof}[解答]
+比の極限を一から引いて $1-1/\sqrt2\simeq0.2929$。四人の節約率を言うものではない。
+\end{proof}
+\begin{exercise}
+$m$ と $n$ を同時に増やすとき、第6章の議論でまず点検すべき項を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$\log L\le p\log(t+1)$ で $p=\binom m2$ も増える。さらに比較の定数 $K_k$ の $m$ 依存も調べる必要がある。固定した $m$ の証明だけでは一様性は出ない。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{符号と配線}
+\begin{indexsheet}
+\indexrow{word}{self-dual}{四人の例の直交補}{7 §6}
+\indexrow{mds}{projection}{半分の座標への射影}{1 §1}
+\indexrow{mds}{bijective}{語が一つに決まる条件}{1 §1}
+\indexrow{mds}{interpolation}{多項式で作る例}{2 §1}
+\indexrow{tensor}{code tensor}{台から振幅を作る}{1 要旨}
+\indexrow{tensor}{local dimension}{一人の空間の次元}{1 §1}
+\indexrow{cost}{amplitudes}{振幅として足す分岐}{1 §1}
+\indexrow{cost}{infimum}{列を選んだ上での下限}{1 §1}
+\indexrow{cost}{subexponentially}{準指数的な分岐数}{1 要旨}
+\indexrow{balanced}{balanced cut}{人数が等しい二分割}{2 §1}
+\indexrow{balanced}{permutation matrix}{左右一意な行列}{2 §1}
+\indexrow{balanced}{column space}{射影で取り出せる成分}{2 §1}
+\indexrow{star}{crossing}{切断を横切る辺}{2 §1}
+\indexrow{star}{star}{中央で係数を指定する}{2 §1}
+\indexrow{star}{cheap cut}{分岐ごとに違う切断}{2 §1}
+\end{indexsheet}
+\clearpage
+\section*{格子と境界}
+\begin{indexsheet}
+\indexrow{placed}{spectral point}{直和と積の評価}{2 §2}
+\indexrow{gaussian}{ordinary flat}{全空間にわたる評価}{3 §2}
+\indexrow{gaussian}{Gaussian vector}{射影の方向を動かす}{3 §2}
+\indexrow{uniform}{nonexpansive}{距離を増やさない写像}{3 §2}
+\indexrow{uniform}{wire testing}{検査用の辺}{3 §2}
+\indexrow{dual}{dual code}{検査で使う双対符号}{3 L3}
+\indexrow{dual}{surjectivity}{任意の半分を指定する}{3 L3}
+\indexrow{box}{incident}{接続口が届く格子点}{4 L3}
+\indexrow{box}{unique completion}{方向順で埋める計算}{4 L3}
+\indexrow{flux}{external legs}{外に残る脚の本数}{4 L3}
+\indexrow{flux}{replicas}{箱を重ねる個数}{4 L3}
+\indexrow{correction}{corrections}{誤差に取り替えた項}{4 L3}
+\indexrow{second}{cross expectation}{異なる内部記号の寄与}{4 L3}
+\indexrow{second}{root mean square}{縮約の二乗平均平方根}{5 L3}
+\indexrow{mesh}{finite mesh}{端点の位置を固定}{5 L3}
+\end{indexsheet}
+\clearpage
+\section*{忠実度と極限}
+\begin{indexsheet}
+\indexrow{character}{additive character}{台の外で消える位相}{5 T2}
+\indexrow{character}{field trace}{素体へのトレース}{5 T2}
+\indexrow{character}{uniform translation}{残った係数の平均}{5 T2}
+\indexrow{overlap}{independent samples}{射影を近似する標本}{6 T2}
+\indexrow{overlap}{relative error}{標本数の決め方}{6 T2}
+\indexrow{finite}{deficit}{不足分と忠実度}{2 T2}
+\indexrow{center}{diameter}{一番長い辺}{6 §5}
+\indexrow{center}{minimizing sequence}{平均二乗距離の中心}{6 §5}
+\indexrow{center}{strong convexity}{中心からの二乗距離}{6 §5}
+\indexrow{compare}{alternatives}{辺を一つずつ選ぶ直和}{6 §5}
+\indexrow{types}{edge multiplicities}{辺を使う回数で分類}{6 §5}
+\indexrow{types}{surplus copies}{余ったコピーの縮約}{6 §5}
+\indexrow{statement}{copy limit}{人数より先に取る極限}{2 T1}
+\indexrow{half}{positive parts}{上位半分の和との違い}{6 §5}
+\indexrow{median}{median}{四人の積分に使う値}{7 §6}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Zhonghan Wang, \orig{\textit{Coherent sums of pairwise resources for half-rate linear MDS tensors}}（Hexagon 2612.04691v1）。
+
+\paragraph{短い証明のどこで時間をかけるか}
+\orig{原典} p.2 の固定した場合だけを先に読む。p.4 では検査側とブロック側で逆の半分を入力にする。p.5 で補正の場所を集計するとき、検査用の配線を共通因子として外す順序が重要である。p.6 で上界を読むときも、どの直和までを一つの分岐の内部で作るかに注目したい。
+\paragraph{比較に使った外部の入力}
+文献 [1] は OpenAI, \atgref{\textit{Arithmetic tensor geometry}}（2026年12月11日版）。原典が指定した\srcAT{版のソース}と同じ時点の PDF を照合した。
+\begin{center}\small\begin{tabular}{lll}\toprule 文献 [1] の頁&箇所&役割\\\midrule 8–9&命題3.1・3.3、定理3.4&正確な構成と中心\\10、16&定理4.2・5.8&幅と合同条件の比較\\22–23&一様な上界、補題7.1&端点を読める近似の流束\\27&補題8.2&検査用の配線\\31–32&定理8.3&射影平均の手本\\\bottomrule\end{tabular}\end{center}
+\paragraph{検算と形式化の範囲}
+本巻では四人の箱で内部六十四変数と入力以外の外部六十二変数を取り、平行移動を入れない場合に各方向順で百二十六本の式の階数を法三で調べた。二十四通りとも全階数である。数値表は中央値の密度を積分し直した。
+
+原典 p.7 が述べる Lean 補足の範囲は、読み順、離散的な流束の計算、条件付きの評価などで、主要二定理の全体には及ばない。\sourcepageref{掲載時の注記}では、掲載ページからリンクされた別の補足は四人の三つの切断に関する後続の研究とされている。
+\notice{読後の問い}{全員を同じ辺の次元にそろえる要求と、分岐間だけで各辺の次元をそろえる要求を比べよう。第1章の下界と星形の上界はどちらの条件にまで通用するだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
