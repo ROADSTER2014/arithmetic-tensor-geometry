@@ -1,0 +1,855 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第122巻　算術テンソル幾何と五つの階乗と平方数　v01},pdfsubject={同じ整数を加えたときの複比と高さ},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第122巻\quad 算術テンソル幾何と五つの階乗と平方数}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.04249v1}{#1}}
+\newcommand{\vojref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.04249v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\ulasref}[1]{\href{https://doi.org/10.1017/S0004972712000512}{#1}}
+\newcommand{\sfk}{\operatorname{sf}}
+\newcommand{\dlogg}{\mathrm{d}\log}
+\newcommand{\bdry}{\mathcal B}
+\newcommand{\vh}{\vartheta}
+\newcommand{\fac}[1]{#1!}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,122};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第122巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){五つの階乗と平方数};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){同じ整数を加えたときの複比と高さ};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \y/\n/\m in {20/4/23,0/5/25,-20/6/35}{
+\draw[white!50!ink](-37,\y)--(37,\y);
+\fill[sea](-37,\y)circle(1.65);
+\node[white,left]at(-40,\y){\Large$\n!$};
+\draw[->,>=Stealth,sun,line width=.9pt](-32,\y)--(32,\y);
+\node[white,above] at(0,\y){$+505$};
+\fill[sun](37,\y)circle(1.65);
+\node[white,right]at(40,\y){\Large$\m^2$};}
+\draw[sea!55!ink](-37,18)--(-37,2)(-37,-2)--(-37,-18);
+\draw[sun!55!ink](37,18)--(37,2)(37,-2)--(37,-18);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle n!+A=m^2,\qquad 5-2>\frac52$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $505$ を加えると $4!,5!,6!$ は順に $23^2,25^2,35^2$ になる。どうしてこの数を見つけられたのだろう。さらに同じ整数を使って、平方数を四つ、五つと作れるだろうか。
+
+本巻は五つという数の由来を追う。四つの階乗の比を調べる段階では複比が、五つの平方を同時に使う段階では射影直線の標準因子の次数が効く。五つ目の式が加わると高さの係数に半分の差が生まれる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Qiyuan Ma, \orig{\textit{Finiteness of integer shifts taking five factorials to squares}}（Hexagon 2612.04249v1）。\sourcepageref{2026年12月19日公開の第1版}、全13ページ、CC BY 4.0。p.12 に証明方針、導出、本文の生成に Codex を使用し、新しい証明は形式検証も独立査読も経ていないとの記載がある。定理1と補題はこの版の主張として紹介する。
+\section*{前提と範囲}
+\bookref{18-Brocard–Ramanujan予想}{第18巻}の $A=1$ と \bookref{8-Vojta予想}{第8巻}の高さを参照。三解の構成には \ulasref{Ulas の2012年論文} pp.379–380 を用いる。探索範囲を指定した表と合同式による絞り込みは本巻の計算である。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{三つの矢印は同じ整数を加える操作を表す。左右は大きさに比例した目盛りではない。右の平方数の差は左の階乗の差と等しい。}
+\chapterfree{三つを作ることから五つを制限するまで}\label{map}
+\noindent 最初は二つの平方の差を因数分解する。後半は四つの階乗を互いに近づけ、五つの標的の高さを小さくする。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　三つの平方}\\$505$ を構成し\\十一を法に調べる};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　一つの解}\\高さと根基\\添字の比較};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　動く標的}\\どの素数を数え\\どの係数が残るか};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　素数の選択}\\階乗の付値と\\例外集合の回避};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　複比の下界}\\一点のブローアップ\\約分の大きさ};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　複比の上界}\\二重被覆と\\二つのテンソル};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　四つの添字}\\尺度を戻し\\最初の解を含める};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　五つの平方}\\分母の高さと\\半分の差};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 定理の中心だけを先に見るなら、第4章と第5章の最終式を並べてから第6章へ進もう。両章で同じ複比と同じ尺度を使っていることを確認する。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　三つの平方数を作る}\label{zero}
+\Cl{原典 p.1 定理1。構成は Ulas の定理2.3と注意2.4でパラメータを一にしたもの。正の平方数だけを数える。}
+\section{根の差を二にする}\label{three}
+整数 $A$ に対して正整数 $n$ のうち $n!+A=m^2$ となる正整数 $m$ があるものの数を $N(A)$ とする。$a<b$ の二か所で根を $M-1,M+1$ にしたければ、差は $4M=b!-a!$。そこで
+\[M=\frac{b!-a!}{4},\qquad A=(M-1)^2-a!\]
+と置く。さらに $(b+1)!$ では根を $M+2b+1$ にできるか。二番目からの増分を比べると
+\[\begin{aligned} (b+1)!-b!&=b\cdot b!,\\(M+2b+1)^2-(M+1)^2&=4b(M+b+1).\end{aligned}\]
+両辺が一致する条件は $a!=4(b+1)$。$a\ge4$ に対して $b=a!/4-1$ とすれば $b>a$ で $M$ は整数になる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$a=4,\ b=5$\\$M=24$};\node[alt,text width=31mm](b)at(4.6,0){$A=23^2-24$\\$=505$};\node[blk,text width=31mm](c)at(9.2,0){三つの正根\\$23,\ 25,\ 35$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{はじめの差は $4M=96$、次は $b\cdot b!=600$。第三の根は $M+2b+1$ である。}
+\end{panel}
+$a=5$ では $b=29$ となり $A$ はすでに六十一桁になる。$a$ を増やすと $M$ は少なくとも $a\cdot a!/4$ なので $A\to\infty$。この構成だけで三つ以上の解を持つ $A$ は無限に得られる。
+
+\clearpage
+\section{二通りの意味で調べ終える}\label{exact}
+$505\equiv10\bmod11$ で、十一を法とする平方剰余は零を含めて $0,1,3,4,5,9$。$n\ge11$ では $n!+505\equiv10$ なので平方にならない。残りを $m_n=\floor{\sqrt{n!+505}}$、差を $n!+505-m_n^2$ として調べる。
+\begin{center}\small\begin{tabular}{rrrrrrrrrrr}\toprule $n$&1&2&3&4&5&6&7&8&9&10\\\midrule $m_n$&22&22&22&23&25&35&74&202&602&1905\\差&22&23&27&0&0&0&69&21&981&280\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=.78cm,y=.7cm]
+\draw[ax](.5,0)--(14.1,0)node[right]{$n$};
+\fill[sand](10.65,.15)rectangle(13.96,1.35);
+\foreach \n in {1,...,13}{\draw[slate](\n,.1)--(\n,-.1)node[below]{\small$\n$};}
+\foreach \n in {4,5,6}{\fill[tealbook](\n,0)circle(3pt);}
+\node at(12.3,.75){\small 法 $11$ で除外};
+\end{tikzpicture}
+\captionof{figure}{三点を直接確認し、十一以降をまとめて除いたので $N(505)=3$ が従う。}
+\end{panel}
+これと別に $\abs A\le10^6,\ 1\le n\le400$ の箱で調べた。各 $n$ で $n!-10^6\le m^2\le n!+10^6$ にある正根候補を整数平方根で列挙し、$m^2-n!$ ごとにまとめる。箱の中で三回現れたのは
+\[1,\quad505,\quad2529,\quad11664,\quad29905,\quad172201,\quad399249\]
+の七つで、四回以上はなかった。この箱だけでは $n=401$ 以降に制限はない。
+\section{五つに対する主張}\label{main}
+\begin{theorem}[原典の定理1]
+$N(A)\ge5$ を満たす整数 $A$ は有限個である。
+\end{theorem}
+三解の構成と合わせると $3\le\limsup_{\abs A\to\infty}N(A)\le4$。四つの存在はこの論法では決まらない。有限個とされる例外の一覧も与えられていない。
+\exercises
+\begin{exercise}
+$a=4$ で最初の根を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$M=(120-24)/4=24$ なので根は $23$、$23^2-24=505$。
+\end{proof}
+\begin{exercise}
+$\abs A\le10^6$ のときの正根の上限は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\floor{\sqrt{n!+10^6}}$。
+\end{proof}
+\begin{exercise}
+$11\,664$ に同じ非平方剰余の検査を使えるか。
+\end{exercise}
+\begin{proof}[解答]
+$11\,664=108^2$ であり、どの素数を法としても平方になるので使えない。
+\end{proof}
+\chapter{一つの平方から添字の大きさを比べる}\label{c1}
+\Cl{原典 pp.2–3 式(2.1)、補題3、p.11 第6.2節。対数は自然対数。$A$ は負でもよい。}
+\section{既約分母と分子に分ける}\label{height}
+有理数 $z=u/v$ は $\gcd(u,v)=1,\ v>0$ とし、$h(z)=\log\max(\abs u,v)$ と書く。非零整数 $t$ に対し
+\[\rad(t)=\prod_{p\mid t}p,\qquad \sfk(t)=\prod_{v_p(t)\ {\rm odd}}p,\qquad \vh(x)=\sum_{p\le x}\log p .\]
+$72=2^3\cdot3^2$ で根基は $6$、奇数回現れる素数の積は $2$。前者は切断して数える素数、後者は平方を取り去った後に残る数である。
+\begin{panel}
+\begin{tikzpicture}[x=1.05cm,y=.7cm]
+\foreach \i/\h in {0/3,1/2}{\foreach \j in {1,...,\h}{\draw[draw=tealbook,fill=mist](\i-.38,\j-.44)rectangle(\i+.38,\j+.44);}}
+\node at(0,0){$2$};\node at(1,0){$3$};
+\draw[go](1.7,1.45)--(3,1.45);
+\node[blk]at(4.35,1.45){$\rad=2\cdot3$};
+\node[alt]at(8,1.45){$\sfk=2$};
+\draw[go](1.7,2.1)..controls(3,3.7)and(8,3.7)..(8,2.1);
+\end{tikzpicture}
+\captionof{figure}{箱の個数は付値。根基は空でない列を一つずつ、$\sfk$ は奇数個の列だけを使う。}
+\end{panel}
+原典で使う \vojref{定理 A} の範囲を先に記す。$\Q$ 上の滑らかで幾何学的に整な射影多様体 $X$、$\dim X\le5$、被約単純正規交差因子 $\bdry$、豊富な直線束 $H$ について、正の有理数 $\eps$ ごとに真の閉集合の外の有理点で
+\[h_{K_X+\bdry}(P)\le N^{(1)}_{\bdry}(P)+\eps h_H(P)+O_\eps(1).\]
+数えるのは境界と交わる素数の $\log p$ を一度ずつ。基礎体も点の体も $\Q$ なので判別式の項は零である。
+\section{三点を除く直線}\label{single}
+$n!+A=m^2$、$A\ne0$ とする。$G=\gcd(A,n!)$ とおき
+\[z=A/n!=u/v,\qquad u=A/G,\quad v=n!/G,\quad u+v=m^2/G>0 .\]
+境界を $0,-1,\infty$ とした射影直線では対数標準束の次数が $-2+3=1$。例外のうち境界外にあるのは有限個の点で、定数に吸収できる。$\eps=1/4$ として
+\[\tfrac34 h(z)\le\log\rad\bigl(uv(u+v)\bigr)+O(1).\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$p\le n$\\$\vh(n)$};\node[alt,text width=31mm](b)at(4.6,0){$p>n,\ p\mid u$\\$\log\rad(A)$};\node[blk,text width=31mm](c)at(9.2,0){$p>n,\ p\mid u+v$\\$\frac12\log(u+v)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右辺に現れる素数を三つに分けた。$v$ は $n!$ の約数なので $p>n$ への寄与がない。}
+\end{panel}
+最後の群では $p\nmid G$ だから $u+v$ に現れる付値は偶数。従って $\log(u+v)\le h(z)+\log2$ と $\vh(n)\ll n$ を使うと
+\[h(A/n!)\ll 1+n+\log\rad(A).\]
+左辺に $3/4-1/2=1/4$ が残るのが補題3の要点である。
+\section{二番目は最大と同じ程度}\label{big}
+五解を $a<b<c<d<e$ とする。$A=0$ では $n\ge2$ で $(n/2,n]$ 内に一度だけ現れる素数があるので不可。$A\ne0$ のとき
+\[(m_b-m_a)(m_b+m_a)=b!-a!\]
+より $m_b<b!$、従って $\abs A\le(b!)^2$。また $e!=A/(A/e!)$ の高さは右辺の二つの高さの和以下だから
+\[\log(e!)\le\log\abs A+h(A/e!)\ll e+\log\abs A\ll e+b\log b .\]
+$e\to\infty$ なら $\log(e!)\sim e\log e$ なので $b\gg e$。よって後ろ四つには、最小の添字が最大の一定割合以上という共通の条件を課せる。
+\clearpage
+\exercises
+\begin{exercise}
+$A=505,\ n=5$ で $(u,v,u+v)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$G=5$ で $(101,24,125)$。$125$ は平方ではないが、五を超す素数は現れない。
+\end{proof}
+\begin{exercise}
+$\sfk(12!)$ に $11$ は現れるか。
+\end{exercise}
+\begin{proof}[解答]
+$v_{11}(12!)=1$ なので現れる。
+\end{proof}
+\begin{exercise}
+$u+v$ と $v$ の最大公約数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\gcd(u+v,v)=\gcd(u,v)=1$。
+\end{proof}
+\begin{exercise}
+$m_b<b!$ に $m_a>0$ をどこで使ったか。
+\end{exercise}
+\begin{proof}[解答]
+和 $m_b+m_a$ が $m_b$ より大きく、正整数の差を掛けた積はその和以上である。
+\end{proof}
+
+\chapter{動く標的の係数を数える}\label{c2}
+\Cl{原典 pp.3–4 補題4。整数の標的が動いても、高さ不等式そのものは固定した空間で使う。}
+\section{無限遠点を入れるか}\label{moving}
+$B\to\infty$ を大きさの尺度とし、$h(z)\asymp B$、$z=u/v$ は既約とする。相異なる整数 $r_1,\ldots,r_s$ を $1\le s\le5,\ h(r_i)=o(B)$ の範囲で動かす。標的を $-r_i$ とし、これに無限遠点を加えるとき $\delta=1$、加えないとき $\delta=0$ と書く。
+\begin{lemma}[原典の補題4]
+$q=s+\delta\ge3$、$u+vr_i\ne0$ のとき
+\[(q-2)h(z)\le\log\rad\left(v^\delta\prod_{i=1}^s(u+vr_i)\right)+o(B).\]
+\end{lemma}
+素数 $p$ で $[u:v]$ が $[-r_i:1]$ に重なる条件は $u+vr_i\equiv0\pmod p$。$[1:0]$ なら $v\equiv0\pmod p$ である。標的を一つ追加するたびに左辺の係数は一つ増えるが、右辺にも調べるべき素数が増える。
+\begin{panel}
+\begin{tikzpicture}[x=1.02cm,y=.65cm]
+\foreach \x/\name in {0/{-5},1/{-4},2/{-3},3/{-2},4/{-1}}{\fill[tealbook](\x,0)circle(2.1pt);\node[below]at(\x,-.08){$\name$};}
+\draw[slate](-.5,0)--(4.85,0);
+\draw[slate,dashed](4.85,0)--(6.3,0);
+\draw[coral,thick](6.5,0)circle(2.7pt)node[below=3pt]{$\infty$};
+\node[blk]at(9,0){$p\mid v$};
+\draw[go](7.03,0)--(7.97,0);
+\end{tikzpicture}
+\captionof{figure}{五つの有限点に加え、白抜きの点を指定すれば $v$ の素因子も数える。五平方の最後の比較では白抜きの点を選ばない。}
+\end{panel}
+\section{例外集合を固定する}\label{family}
+$z$ を $z+r_1$ に、$r_i$ を $r_i-r_1$ に替える。各 $u+vr_i$ は不変で、$h(z)$ は $o(B)$ しか変化しない。以後 $r_1=0$。もし不等式が $B$ の一定割合だけ破れるなら、その列から標的の組が閉包 $W$ 上で一般になる部分列を取る。一般とは、どの固定した真の閉集合にも有限回しか入らないことをいう。
+\begin{prop}[$z$ を加えても一般である]
+組 $(r,z)$ は $W\times\PP^1$ 上で一般である。
+\end{prop}
+\begin{proof}
+反対なら $z$ を変数とする非零の多項式関係が無限回成り立つ。係数は $W$ の座標の多項式とできる。一般性によって少なくとも一係数は十分先で零にならず、どの係数の高さも $o(B)$。分母を払って有理根定理を使えば $h(z)=o(B)$ となり仮定と矛盾する。
+\end{proof}
+$W$ の滑らかな開集合で標的が相異なるように取り、標的の切断を除いた全空間を滑らかにコンパクト化する。$r_1$ が固定だから次元は高々 $(s-1)+1=s\le5$。開集合を定める固定多項式の値は高さ $o(B)$ なので、余分な素数もその範囲に収まる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){反例の列\\差が $\gg B$};\node[alt,text width=31mm](b)at(4.6,0){閉包 $W$\\標的が一般};\node[blk,text width=31mm](c)at(9.2,0){$W\times\PP^1$\\点も一般};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$\eps$ を先に固定して例外集合を避け、$B$ で割って上極限を取る。最後に $\eps$ を零へ送る。}
+\end{panel}
+\section{なぜ二を引くのか}\label{basis}
+有限点に $\ell_i=U+r_iV$、無限遠点には $\ell_q=V$ を割り当てる。基底の超越変数の対数微分の外積を $\theta$ とすると、$\omega_j=\theta\wedge\dlogg(\ell_j/\ell_1)$、$2\le j\le q$ は対数標準束の切断を与える。共通分母を払った射影座標は
+\[c_j\prod_{i\ne1,j}\ell_i,\quad c_j=r_1-r_j\ \text{（有限点）},\quad c_q=-1\ \text{（無限遠点）}.\]
+二つの因子を除いたので次数は $q-2$。標的 $2,\ldots,q$ で順に評価すると対角成分だけが非零で、これらは同次式の基底となる。基底変換と逆行列の高さは $o(B)$。従って評価ベクトルは $[u^{q-2}:u^{q-3}v:\cdots:v^{q-2}]$ と高さが $o(B)$ しか違わない。これで式(2.1)の左側に $(q-2)h(z)$ を確保する。
+\exercises
+\begin{exercise}
+$z=3/5,\ r=2$ で有限標的に重なる素数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$3+5\cdot2=13$ より $13$。
+\end{proof}
+\begin{exercise}
+同じ点が無限遠点に重なる素数は何か。
+\end{exercise}
+\begin{proof}[解答]
+既約分母の素因子 $5$。
+\end{proof}
+\begin{exercise}
+$q=4$ で基底は何本か。
+\end{exercise}
+\begin{proof}[解答]
+二次の二変数同次式は $U^2,UV,V^2$ の三次元である。
+\end{proof}
+\begin{exercise}
+有理根定理で分子と分母は何を割るか。
+\end{exercise}
+\begin{proof}[解答]
+零根を除き、共通の変数の冪を除いた整数係数式で分子は定数項、分母は最高次係数を割る。
+\end{proof}
+\chapter{階乗の付値で例外集合を避ける}\label{c3}
+\Cl{原典 pp.4–8 補題5–7、系8、補題9。ここだけは階乗の添字を先に決め、素数の方を動かす。}
+\section{同時に剰余を指定する}\label{prime}
+$k$ 個の添字 $n_1<\cdots<n_k$ がすべて $x$ と同程度で、隣の差が $x^\delta$ 以上とする。$\delta>0$ と整数 $Q\ge2$ は固定する。補題7によると、部分列と固定した $\beta>0$ があり、$X=x^\beta$ とすると
+\[\bigl(v_p(n_1!),\ldots,v_p(n_k!)\bigr)\bmod Q,\qquad X<p\le2X\]
+の各剰余ベクトルについて、素数のうちそれを与えるものの割合の下極限が正となる。全て等しい割合になるという主張までは要らない。
+
+Legendre の公式 $v_p(n!)=\sum_{j\ge1}\floor{n/p^j}$ において各項を $Q$ で見れば、$y=n/(Qp^j)$ の小数部分に対する $\floor{Q\{y\}}$ で決まる。各 $j$ を一層と考える。
+\begin{center}\small\begin{tabular}{rrrr}\toprule $p$&$v_p(\fac{10})$&$v_p(\fac{20})$&二を法とした組\\\midrule 2&8&18&$(0,0)$\\3&4&8&$(0,0)$\\5&2&4&$(0,0)$\\7&1&2&$(1,0)$\\11&0&1&$(0,1)$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$n_i/(Qp^j)$\\層ごとの点};\node[alt,text width=31mm](b)at(4.6,0){$\floor{Q\{y\}}$\\区間の番号};\node[blk,text width=31mm](c)at(9.2,0){層を足す\\付値の剰余};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{表は公式の計算例。少ない素数の表に全ての組が現れることは仮定していない。}
+\end{panel}
+\section{関係のある座標をどう動かすか}\label{torus}
+固定した $h\in\Z^k$ ごとに $\alpha(h)=\lim\log(1+\abs{h\cdot n})/\log x$ が存在する部分列を取る。$\alpha(h+h')\le\max(\alpha(h),\alpha(h'))$ で、零でない整数倍で変わらない。各閾値以下の部分群は飽和しているから、真に増えれば階数が増える。値は有限通りである。
+
+$\beta$ は正の整数倍がどの値にも重ならず、初めの $k(Q-1)$ 倍が最小の正値より小さくなるよう選ぶ。$j$ 層目の極限は $\alpha(h)<j\beta$ の指標が自明になる部分トーラスである。他の指標は、補題6の
+\[\sum_{X<p\le2X}\exp(2\pi i f(p))\ll X^{1-\eta},\qquad f(t)=\sum_{j=1}^J a_j t^{-j}\]
+により平均が零に近づく。ここで $J=\floor{1/\beta}$、$a_j=h_j\cdot n/Q$、$\max_j\abs{a_j}X^{-j}$ が固定した二つの正の冪 $X^{\delta'},X^C$ の間にある場合を使う。原典は高階導関数の評価、Vaughan の恒等式、二重和の差の評価でこの節約を得る。従って層を合わせた極限は各部分トーラスの Haar 確率測度の積である。
+\begin{panel}
+\begin{tikzpicture}[x=3.15cm,y=2.8cm]
+\draw[slate](0,0)rectangle(1,1);
+\draw[slate,dashed](.5,0)--(.5,1)(0,.5)--(1,.5);
+\draw[go](0,0)--(.5,1);\draw[go](.5,0)--(1,1);
+\fill[coral](.25,.5)circle(2.6pt);\fill[coral](.5,0)circle(2.6pt);
+\node[below]at(.25,0){$\frac14$};\node[below]at(.5,-.05){$\frac12$};
+\node[blk,align=left]at(2.27,.5){$t=\frac14:\ (0,0)\to(0,1)$\\$t=\frac12:\ (0,1)\to(1,0)$};
+\end{tikzpicture}
+\captionof{figure}{$Q=2$、方向 $(1,2)$ の模型。上端を出ると下端に戻る。二つの変化 $(0,1),(1,1)$ は二を法として独立である。}
+\end{panel}
+初めの層に共通の接空間に $0<w_1<\cdots<w_k$ の整数ベクトルがある。実際、指数零の関係に垂直な空間への射影で $n$ は $x^{o(1)}$ しか動かず、間隔が保たれる。有理近似して分母を払えばよい。直線 $tw$ が $1/(Qw_i)$ を通ると第 $i$ 成分が一つ増え、それより前の成分は動かない。変化の行列は対角が一の三角行列。各成分に $Q-1$ 層ずつ割り振ればどの剰余にもできる。壁の両側に正測度の領域があることが正の割合を保証する。
+\clearpage
+\section{最小付値を一つにする}\label{valuation}
+最小の添字を $n_0$ と書き直し、$T_i=n_i!/n_0!$、$Y=M^2/n_0!$ とする。$M$ は動いてよい非零整数。原典の系8は単項式の集合が固定で、零でない係数の対数高さが $x^{o(1)}$ 以下の多項式が無限回消えることを排除する。
+
+実際、項 $c_{u,h}T^uY^h$ の $h$ の差より大きい二の冪 $Q_0$ を選び、異なる $u$ を内積で分ける整数ベクトル $w$ を取る。十分大きい $Q_0$ の倍数 $Q$ を法に
+\[v_p(n_0!)\equiv1,\qquad v_p(n_i!)\equiv1+Q_0w_i\]
+を実現する。候補素数の対数の和は $\gg x^\beta$、係数の分子・分母を割る素数の寄与は $x^{o(1)}$。従って係数の付値が全て零になる素数を選べる。$v_p(Y)$ は奇数なので、まず $Q_0$ で $h$ が分かれ、次に $Q$ で $u$ が分かれる。最小付値の項が唯一なら和は消えない。
+\exercises
+\begin{exercise}
+$v_2(10!)$ の内訳は何か。
+\end{exercise}
+\begin{proof}[解答]
+$5+2+1=8$。
+\end{proof}
+\begin{exercise}
+$Q_0$ に二の冪を選ぶ利点は何か。
+\end{exercise}
+\begin{proof}[解答]
+奇数なら必ず $Q_0$ を法として可逆である。
+\end{proof}
+\begin{exercise}
+$v_p(T)=4,\ v_p(Y)=3$ のとき $1+T+Y^2$ は零か。
+\end{exercise}
+\begin{proof}[解答]
+付値 $0,4,6$ の最小は一つだけなので零でない。
+\end{proof}
+\begin{exercise}
+座標間に関係があるとき、各層で全空間上の一様分布を仮定してよいか。
+\end{exercise}
+\begin{proof}[解答]
+自明になる指標が残るので、対応する部分トーラスを使う。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{複比の分母に残る高さ}\label{c4}
+\Cl{原典 pp.8–9 式(5.1)–(5.5)。$n_1<n_2<n_3<n_4=x$ は同じ $A$ の四解で、$n_1\ge\rho x$、$\rho>0$ は固定する。}
+\section{三つの量の最大を取る}\label{scale}
+$F=n_1!$、$R_i=n_i!/F$、$z=A/F$ とし、$(R_1,R_2,R_3,R_4)=(1,r,rs,rst)$ と置く。三つの連続する階乗比はどれも無限大に向かう。調べる量は
+\[L=\log R_4,\qquad B=\max\{x,L,h(z)\}.\]
+まず $\log\rad(R_4)=o(B)$ を確かめる。$B/x\to\infty$ なら素因子は全て $x$ 以下なので $\vh(x)=O(x)$ で足りる。$B=O(x)$ の場合、$k=x-n_1$ とすると $k\log n_1\le L$ だから $k=O(x/\log x)$。このとき
+\[R_4=\binom{x}{k}k!,\qquad \log\rad(R_4)\le k\log(\mathrm e x/k)+O(k)=o(x).\]
+最後は $t=k/x\to0$ で $t\log(1/t)\to0$ を使った。どちらにも収まらない列でも、反例があればさらに部分列を取っていずれかにできる。
+\begin{panel}
+\begin{tikzpicture}[x=.92cm,y=.8cm]
+\draw[ax](-.4,0)--(11,0);
+\foreach \x/\m in {0/1,3/2,6.3/3,10/4}{\fill[tealbook](\x,0)circle(2pt);\node[below]at(\x,0){$R_\m$};}
+\foreach \a/\b/\s in {0/3/r,3/6.3/s,6.3/10/t}{\draw[<->,>=Stealth,coral](\a,.6)--node[above]{$\log \s$}(\b,.6);}
+\draw[<->,>=Stealth,tealbook](0,-1.2)--node[below]{$L$}(10,-1.2);
+\end{tikzpicture}
+\captionof{figure}{横軸は対数。隣の距離はそれぞれの比の対数で、端から端までが $L$ となる。}
+\end{panel}
+\section{一点の上に最大公約数を見る}\label{blow}
+四添字から $i<j<k$ を選び $U=j!/i!,\ V=k!/j!$ と置く。
+\begin{prop}[原典の式(5.3)]
+$\log\gcd(U-1,V-1)=o(B)$。
+\end{prop}
+\begin{proof}
+もし左辺が $\gg B$ なら $\log U,\log V$ もこの大きさ以上。従って $j-i,k-j\gg x/\log x$ となり、第3章の系8を $U,UV$ に適用できる。$U,V$ への単項式変換は可逆なので点は二次元トーラスで一般になる。
+
+$\PP^1\times\PP^1$ で四つの座標境界を足すと標準因子と打ち消し合う。境界上にない $(1,1)$ をブローアップした曲面 $X$ では、境界の狭義変換を $\bdry$、例外因子を $E$ として $K_X+\bdry\sim E$。$p$ での $E$ との接触の次数は
+\[\min\{v_p(U-1),v_p(V-1)\}.\]
+なぜなら中心のイデアルを局所環 $\Z_p$ に引き戻すと二つの元が生成し、その小さい方の付値がイデアルの付値だからである。無限素点での局所高さは下に有界。切断計数は $\log\rad(UV)+O(1)\le\log\rad(R_4)+O(1)$。高さ $O(B)$ の点に式(2.1)を使えば $\log\gcd(U-1,V-1)\le h_E+O(1)\le o(B)$ となる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$(U-1,V-1)$\\中心のイデアル};\node[alt,text width=31mm](b)at(4.6,0){各 $p$ の最小付値\\局所的な接触};\node[blk,text width=31mm](c)at(9.2,0){$h_E$\\最大公約数を制限};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{例外因子 $E$ は高さを測る因子である。高さ不等式を適用できない例外集合とは区別する。}
+\end{panel}
+\section{四通りの約分を見積もる}\label{lower}
+四点の複比を次の順で取る。
+\[\lambda=\frac{(R_3-R_1)(R_4-R_2)}{(R_4-R_1)(R_3-R_2)}=\frac{(rs-1)(st-1)}{(rst-1)(s-1)} .\]
+分子の二因子と分母の二因子を一つずつ組み合わせる。表の各欄はその最大公約数である。
+\begin{center}\small\begin{tabular}{lcc}\toprule &$rst-1$&$s-1$\\\midrule $rs-1$&$\gcd(rs-1,t-1)$&$\gcd(r-1,s-1)$\\$st-1$&$\gcd(st-1,r-1)$&$\gcd(t-1,s-1)$\\\bottomrule\end{tabular}\end{center}
+例えば $rst-1=t(rs-1)+t-1$。他も同様である。分子と分母の最大公約数は表の四数の積を割る。このことは各素数で $\min(\sum_i a_i,\sum_j b_j)\le\sum_{i,j}\min(a_i,b_j)$ と書けばよい。従って約分で失う対数は $o(B)$ であり、残る分母から
+\[h(\lambda)\ge L+\log s-o(B)\]
+を得る。例えば $(n_1,n_2,n_3,n_4)=(10,11,12,13)$ なら $\lambda=20305/18865=4061/3773$。これは約分だけの例で、四解の存在は仮定しない。
+\exercises
+\begin{exercise}
+数値例の $r,s,t$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$11,12,13$。分子は $131\cdot155$。
+\end{proof}
+\begin{exercise}
+数値例で共通因子五は表のどこから来るか。
+\end{exercise}
+\begin{proof}[解答]
+$\gcd(st-1,r-1)=\gcd(155,10)=5$。
+\end{proof}
+\begin{exercise}
+分子と分母の差を積で書け。
+\end{exercise}
+\begin{proof}[解答]
+展開して $s(rt-r-t+1)=s(r-1)(t-1)$。
+\end{proof}
+\begin{exercise}
+$\log(rst-1)$ はなぜ $L+o(1)$ か。
+\end{exercise}
+\begin{proof}[解答]
+差は $\log(1-1/(rst))$ で零に近づく。
+\end{proof}
+\chapter{二重被覆の上で複比を抑える}\label{c5}
+\Cl{原典 pp.8–10 補題9、10。$L\gg B$ となる反例の列があると仮定し、前章と逆向きの不等式を得る。}
+\section{基底とその上の点を確かめる}\label{generic}
+$(R_2,R_3,R_4)$ がその閉包 $W\subset\bG_m^3$ 上で一般になるよう部分列を取る。$z$ を追加しても $W\times\PP^1$ 上で一般であることが必要である。今度は $h(R_4)=L$ が $B$ に比べて小さくないので第2章の有理根定理は使えない。
+
+各 $\log(n_{i+1}-n_i)/\log x$ が極限を持つようにする。正の極限を持つ間隔の右端と最初の添字を選ぶ。$L\gg B\ge x$ なので正の極限は少なくとも一つある。選ばれなかった添字までの短い部分は $x^{o(1)}$ 個の因子の積で、対数高さも $x^{o(1)}$ にとどまる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){大きい間隔\\右端を残す};\node[alt,text width=31mm](b)at(4.6,0){短い部分\\係数に吸収};\node[blk,text width=31mm](c)at(9.2,0){$Y=1+z=m_1^2/F$\\系8を適用};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{基底の多項式を選んだ階乗比で書き直す。$Y$ は平方を含むので付値の偶奇が使える。}
+\end{panel}
+$z$ の多項式関係が無限回起これば、$Y=1+z$ の式に替えて上の整理をする。$W$ 上の一般性から係数はすべては消えない。単項式の集合を部分列で固定すれば系8に反する。
+\section{四つの分岐点と無限遠の二点}\label{cover}
+二つのチャートを用いて被覆を作る。
+\[y^2=\prod_{i=1}^4(z+R_i),\qquad (y/z^2)^2=\prod_{i=1}^4(1+R_i/z).\]
+$z+R_i=m_i^2/F$ なので $y=m_1m_2m_3m_4/F^2$ で有理点へ持ち上がる。一般ファイバーでは右辺に四つの単根があり平方ではない。各チャートで階数二の有限自由な被覆となり、点の一般性は持ち上げても保たれる。
+\begin{panel}
+\begin{tikzpicture}[x=1.08cm,y=.9cm]
+\draw[slate](-.6,-1.1)--(8.8,-1.1);
+\foreach \i/\n in {0/4,2/3,4/2,6/1}{
+\fill[ink](\i,-1.1)circle(2pt)node[below]{$-R_\n$};
+\draw[slate,dashed](\i,-.98)--(\i,.28);\fill[coral](\i,.38)circle(2.5pt);}
+\foreach \i in {0,2,4}{\draw[tealbook](\i,.38)..controls(\i+.65,1.38)and(\i+1.35,1.38)..(\i+2,.38);\draw[tealbook](\i,.38)..controls(\i+.65,-.51)and(\i+1.35,-.51)..(\i+2,.38);}
+\draw[tealbook](6,.38)--(8,.99)(6,.38)--(8,-.23);
+\foreach \y/\n in {.99/{+1},-.23/{-1}}{\fill[tealbook](8,\y)circle(2pt)node[right]{$\n$};}
+\node[below]at(8,-1.1){$\infty$};
+\end{tikzpicture}
+\captionof{figure}{被覆の枚数を表す模式図。四つの橙点では一枚に重なる。無限遠では $y/z^2=\pm1$ の二点とも内部に残す。}
+\end{panel}
+特異点を解消し、$W$ 上固有な開部分を保って滑らかにコンパクト化する。内部の解消で生じた因子を境界に移さない。$p\nmid R_4$ なら各 $R_i$ は単数で、固定した有限個の素数を除き、固有性から持上げも内部に還元される。$p$ が $z$ の分母を割る場合にも成り立つ。従って
+\[N^{(1)}_{\bdry}(P)\le\log\rad(R_4)+O(1)=o(B).\]
+\section{二つの切断の比を取る}\label{tensor}
+$W$ の超越基底を座標から取り、対数微分の外積を $\theta$ とする。次の形式に注目する。
+\[\eta_{ij}=\theta\wedge\dlogg\frac{z+R_i}{z+R_j}=\frac{R_j-R_i}{(z+R_i)(z+R_j)}\theta\wedge dz .\]
+添字を重複なく使った $\eta_{ij}\otimes\eta_{kl}$ は $2(K_X+\bdry)$ の大域切断になる。境界では各形式の極は高々一位。開部分の垂直因子では局所方程式 $t=0$ に沿って $\theta=dt\wedge\alpha+t\beta$ と書けるので $\theta\wedge dt/t$ に極が残らない。無限遠では比は単数である。
+
+分岐点 $z=-R_i$ では $z+R_i$ の位数は二。$\eta_{ij}$ は単純極を持ち得るが、もう一方の $\eta_{kl}$ では分母が単数で、$\theta\wedge dz=\theta\wedge d(z+R_i)$ が一位以上消える。テンソル積で極を相殺できる。
+\[\frac{\eta_{13}\otimes\eta_{24}}{\eta_{14}\otimes\eta_{23}}=\lambda,\qquad h(\lambda)\le2h_{K_X+\bdry}(P)+O(1)\le o(B).\]
+最後は次元 $\dim W+1\le4$、豊富な高さ $O(B)$ の点に式(2.1)を適用した。前章の下界と合わせると $L\gg B$ は不可能で、$L=o(B)$ となる。
+\clearpage
+\exercises
+\begin{exercise}
+なぜ $y$ の分母に $F^2$ があるか。
+\end{exercise}
+\begin{proof}[解答]
+四つの因子で分母が $F^4$ になり、その平方根だから。
+\end{proof}
+\begin{exercise}
+無限遠の二点を除くと何が心配か。
+\end{exercise}
+\begin{proof}[解答]
+$p\mid v$ からの境界計数を $\log\rad(R_4)$ だけで抑えられなくなる。
+\end{proof}
+\begin{exercise}
+$\eta_{13}$ の係数の分子は何か。
+\end{exercise}
+\begin{proof}[解答]
+$R_3-R_1$。二つの逆数の差を取る。
+\end{proof}
+\begin{exercise}
+$\eta_{13}\wedge\eta_{24}$ でよいか。
+\end{exercise}
+\begin{proof}[解答]
+両方が最高次形式なので外積は零になる。線束の二乗にはテンソル積を使う。
+\end{proof}
+
+\chapter{四つを近づけてから最初の解を加える}\label{c6}
+\Cl{原典 p.2 命題2、pp.11–12 第6.1–6.2節。$L=o(B)$ の $B$ を最大の添字 $x$ に替えるため、もう一度高さを調べる。}
+\section{尺度が大きすぎる場合}\label{back}
+$B/x\to\infty$ の部分列があると仮定する。$B=\max\{x,L,h(z)\}$ で $L=o(B)$ だから、十分先で $h(z)=B$。各 $R_i$ の高さは $o(B)$ である。$G=\gcd(F,A)$、$z=u/v$ とし
+\[v=F/G,\qquad u+vR_i=m_i^2/G.\]
+第2章で三つの有限点 $-R_1,-R_2,-R_3$ と無限遠点を選ぶ。$p>x$ では $p\nmid vG$ で、各 $u+vR_i$ の付値は偶数だから
+\[\begin{aligned}2B&\le\log\rad\left(v\prod_{i=1}^3(u+vR_i)\right)+o(B)\\&\le\vh(x)+\tfrac12\sum_{i=1}^3\log(u+vR_i)+o(B)\le\tfrac32B+o(B).\end{aligned}\]
+ここで $\vh(x)=O(x)=o(B)$、$\log(u+vR_i)\le B+L+\log2$ である。矛盾により $B=O_\rho(x)$。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){複比の比較\\$L=o(B)$};\node[alt,text width=31mm](b)at(4.6,0){仮に $x=o(B)$\\$2B\le\frac32 B+o(B)$};\node[blk,text width=31mm](c)at(9.2,0){尺度を復元\\$B=O_\rho(x)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{無限遠点を含めるのは、ここでは分母の素因子を全部数えても $o(B)$ で済むからである。}
+\end{panel}
+\section{後ろ四つに適用する}\label{twice}
+\begin{prop}[原典の命題2]
+四つの解の添字 $n_1<n_2<n_3<x=n_4$ が $n_1\ge\rho x$ を満たせば
+\[\log(x!/n_1!)=o(x),\qquad h(A/n_1!)=O_\rho(x).\]
+\end{prop}
+これが $L=o(B)$ と直前の議論から得た結論である。第1章の $a<b<c<d<e$ に戻れば $b\gg e$、従って $b,c,d,e$ で命題を適用できる。
+\[\log(e!/b!)=o(e),\qquad h(A/b!)=O(e).\]
+次に $A$ の素因子を $b$ 以下とそれより大きいものに分ける。後者は $b!$ で約分されないので $A/b!$ の既約分子に現れる。これで $\log\rad(A)\le\vh(b)+h(A/b!)=O(e)$。第1章の補題3を今度は $a$ に使い、$h(A/a!)=O(e)$ を得る。
+\begin{panel}
+\begin{tikzpicture}[x=.93cm,y=.9cm]
+\draw[ax](-.6,0)--(10.7,0);
+\foreach \x/\n in {0/a,4.1/b,6/c,8/d,9.6/e}{\fill[ink](\x,0)circle(2pt);\node[above]at(\x,0){$\n$};}
+\foreach \x in {4.1,6,8,9.6}{\fill[tealbook](\x,1.18)circle(2.8pt);}
+\foreach \x in {0,4.1,6,9.6}{\fill[coral](\x,-.83)circle(2.8pt);}
+\node[tealbook,anchor=west]at(-.35,1.18){一回目};
+\node[coral,anchor=west]at(.53,-.83){二回目};
+\end{tikzpicture}
+\captionof{figure}{最初は $a$ を外す。二回目は $d$ を外し、最大の $e$ は保つ。横の距離は模式的に描いた。}
+\end{panel}
+\section{前の添字を含める}\label{narrow}
+$A\ne0$ なので二つの比を割って
+\[\log(b!/a!)=h\left(\frac{A/a!}{A/b!}\right)\le h(A/a!)+h(A/b!)=O(e).\]
+従って $\log(e!/a!)=O(e)$。もし $a\le e/2$ なら、最後の $\floor{e/2}$ 個の因子だけで $\floor{e/2}\log(e/2)$ に達し矛盾する。よって $a>e/2$ とできる。ここで初めて $a,b,c,e$ に同じ命題を使える。
+\[a\sim e,\qquad \log(e!/a!)=o(a),\qquad h(A/a!)=O(a).\]
+実際 $(e-a)\log(a+1)\le\log(e!/a!)$ なので $e-a=o(e/\log e)$ となる。途中にある $d$ を含めた五点すべての比が小さくなった。
+\exercises
+\begin{exercise}
+$B/x$ が有界でないとき、なぜ $B/x\to\infty$ としてよいか。
+\end{exercise}
+\begin{proof}[解答]
+比が順に $1,2,3,\ldots$ を超える部分列を取れる。
+\end{proof}
+\begin{exercise}
+第2章の $\delta$ を今回はいくつにしたか。
+\end{exercise}
+\begin{proof}[解答]
+分母 $v$ を含めるので $\delta=1$。
+\end{proof}
+\begin{exercise}
+$b$ より大きい $A$ の素因子だけを $h(A/b!)$ で抑えた理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+小さな素数は約分で既約分子から消え得る。
+\end{proof}
+\begin{exercise}
+二度目に $a,b,d,e$ を選んでもよいか。
+\end{exercise}
+\begin{proof}[解答]
+最小と最大が同じで四解を保つのでよい。
+\end{proof}
+\chapter{五つ目が生む半分の差}\label{c7}
+\Cl{原典 p.12 第6.3節とその直後。ここから $F=a!$、$R_i=n_i!/F$ とし、$n_1=a,\ n_5=e$。$s$ は共通の平方因子を取り除いた後の整数を表す。}
+\section{共通の平方因子を取り去る}\label{common}
+$G=\gcd(A,F)=g^2s$ とし $s$ は平方因子を持たない正整数とする。$z=A/F=u/v$ を既約に書く。$G\mid m_i^2$ なので各素数で指数を半分に切り上げて $gs\mid m_i$。従って
+\[u+vR_i=s q_i^2,\qquad q_i=m_i/(gs)\in\Z_{>0}.\]
+$R_1=1$ から $s\mid u+v$ で $\gcd(s,v)=1$。二式の差で $s\mid v(R_2-1)$ となり、特に
+\[\log s\le\log(R_2-1)\le L=\log(e!/a!)=o(a).\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$G=g^2s$\\$gs\mid m_i$};\node[alt,text width=31mm](b)at(4.6,0){$u+vR_i=sq_i^2$\\五本の等式};\node[blk,text width=31mm](c)at(9.2,0){$s\mid R_2-1$\\共通部分は小さい};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$G$ で一度割った後に残るのは、五本に共通な平方因子を持たない部分 $s$ である。}
+\end{panel}
+例えば序章の $A=505$ で三つの解に対して計算すれば $F=24,\ G=1,\ v=24,\ (R_i)=(1,5,30)$ である。$505+24R_i$ は順に $23^2,25^2,35^2$。五本を必要とするのは最後の係数の比較である。
+\section{分母は小さくなりすぎない}\label{denominator}
+$F=g^2sv$ と $\gcd(s,v)=1$ から $\sfk(F)=s\,\sfk(v)$。区間 $(a/2,a]$ の素数は $a!$ に一回だけ現れるため
+\[h(z)\ge\log v\ge\log\sfk(F)-\log s\ge\vh(a)-\vh(a/2)-o(a)=a/2+o(a).\]
+最後に素数定理を使った。第6章の上界と合わせて $h(z)\asymp a$ となる。これがないと後の $o(a)$ が係数の差を覆い隠すおそれがある。
+\section{無限遠点を外す}\label{last}
+今度は $B=a$ とし五つの有限標的だけを指定する。$R_i$ は相異なる整数で、どれも高さは $o(a)$。第2章の補題により
+\[\begin{aligned}3h(z)&\le\log\rad\left(\prod_{i=1}^5(u+vR_i)\right)+o(a)\\&\le\log s+\sum_{i=1}^5\log q_i+o(a)\le\tfrac52h(z)+o(a).\end{aligned}\]
+平方数の素因子はその根に現れるので二行目の評価ができる。また $2\log q_i\le\log(u+vR_i)\le h(z)+L+\log2$。従って $\frac12 h(z)\le o(a)$ となり直前の下界に反する。
+\begin{panel}
+\begin{tikzpicture}[x=2.05cm,y=.7cm]
+\foreach \y/\l/\r/\n in {0/2/2/4,2/3/2.5/5}{
+\node[left]at(-.08,\y+.42){$\n$ 点};
+\fill[tealbook](0,\y+.53)rectangle(\l,\y+1);
+\fill[coral](0,\y-.13)rectangle(\r,\y+.34);
+\node[right] at(\l,\y+.76){$\l$};\node[right]at(\r,\y+.1){$\r$};}
+\node[anchor=west,tealbook] at(3.6,2.7){$q-2$};
+\node[anchor=west,coral]at(3.6,2.02){$q/2$};
+\end{tikzpicture}
+\captionof{figure}{青緑は標的の数から二を引いた係数、橙は平方の根から来る係数。四点では等しく、五点では差がつく。}
+\end{panel}
+従って五解の最大添字は有界である。各固定した $a<b$ で $b!-a!$ の正の因数分解は有限通り。根の和と差から根が決まり、$A=m_a^2-a!$ も決まる。これで $A$ の有限性まで届く。
+\notice{四点で残る問題}{無限遠点を加えると左辺は増えるが、今の尺度では $\log\rad(v)$ が小さい保証はない。四点で同じ矛盾を得るには別の評価が必要になる。}
+\clearpage
+\exercises
+\begin{exercise}
+$G=12$ のとき $g,s,gs$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$g=2,\ s=3,\ gs=6$。
+\end{proof}
+\begin{exercise}
+$\gcd(s,v)=1$ の証明を素数で述べよ。
+\end{exercise}
+\begin{proof}[解答]
+両方を割る素数は $u+v$ と $v$ を割り、$u$ も割るので既約性に反する。
+\end{proof}
+\begin{exercise}
+有限標的が四つなら係数の差はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$(4-2)-4/2=0$。
+\end{proof}
+\begin{exercise}
+$b!-a!=uv$ が根の差と和による分解なら小さい根は何か。
+\end{exercise}
+\begin{proof}[解答]
+$u<v$ とすると $(v-u)/2$。両因子が同じ偶奇なら整数である。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{平方数と高さ}
+\begin{indexsheet}
+\indexrow{three}{integer shifts}{整数による移動}{1 標題}
+\indexrow{three}{positive root}{正の根}{1 序論}
+\indexrow{exact}{at least three solutions}{少なくとも三解}{1 序論}
+\indexrow{main}{numerical cutoff}{数値的な打切り点}{1 概要}
+\indexrow{main}{four solutions}{四つの解}{1 概要}
+\indexrow{height}{coprime integers}{互いに素な整数}{2 第2節}
+\indexrow{height}{truncated height inequality}{切断型高さ不等式}{2 式(2.1)}
+\indexrow{single}{radical of the shift}{加える整数の根基}{3 §2.2}
+\indexrow{big}{comparable in size}{同程度の大きさの}{2 証明の構成}
+\indexrow{moving}{rational targets}{有理数の標的}{3 §2.3}
+\indexrow{moving}{moving targets}{動く標的}{1 概要}
+\indexrow{family}{rational root test}{有理根の判定}{4 補題4}
+\indexrow{family}{marked sections}{指定した切断}{4 補題4}
+\indexrow{basis}{coefficient matrix}{係数行列}{4 補題4}
+\indexrow{basis}{Veronese vector}{ヴェロネーゼベクトル}{4 補題4}
+\end{indexsheet}
+\clearpage
+\section*{素数と付値}
+\begin{indexsheet}
+\indexrow{prime}{prime exponential sum}{素数上の指数和}{4 第3節}
+\indexrow{prime}{joint valuations}{複数の付値の組}{6 第4節}
+\indexrow{prime}{floor function}{床関数}{6 第4節}
+\indexrow{prime}{residue vector}{剰余ベクトル}{6 第4節}
+\indexrow{torus}{diagonal extraction}{対角線論法による抽出}{6 補題7}
+\indexrow{torus}{limiting distribution}{極限分布}{7 補題7}
+\indexrow{torus}{coordinate projections}{座標への射影}{7 補題7}
+\indexrow{torus}{Legendre’s formula}{ルジャンドルの公式}{7 補題7}
+\indexrow{torus}{positive product measure}{正の積測度}{7 補題7}
+\indexrow{valuation}{monomial support}{現れる単項式の集合}{7 系8}
+\indexrow{valuation}{odd}{奇数の}{8 系8}
+\indexrow{scale}{factorial ratios}{階乗の比}{8 第5節}
+\indexrow{generic}{genericity}{一般性}{8 §5.1}
+\indexrow{generic}{large gaps}{大きな間隔}{8 補題9}
+\indexrow{generic}{base variables}{基底の変数}{9 補題9}
+\end{indexsheet}
+\clearpage
+\section*{複比と五番目の平方}
+\begin{indexsheet}
+\indexrow{blow}{exceptional divisor}{例外因子}{9 §5.2}
+\indexrow{blow}{local contact}{局所的な接触}{9 §5.2}
+\indexrow{lower}{cross-ratio}{複比}{8 第5節}
+\indexrow{lower}{reduced denominator}{既約分母}{9 式(5.5)}
+\indexrow{cover}{proper double cover}{固有な二重被覆}{9 §5.3}
+\indexrow{cover}{rational lift}{有理点への持上げ}{10 補題10}
+\indexrow{cover}{smooth locus}{滑らかな部分}{10 補題10}
+\indexrow{tensor}{vertical divisors}{垂直因子}{10 補題10}
+\indexrow{tensor}{horizontal divisors}{水平因子}{10 補題10}
+\indexrow{tensor}{simple pole}{一位の極}{10 補題10}
+\indexrow{back}{infinity}{無限遠点}{11 §6.1}
+\indexrow{twice}{smallest index}{最小の添字}{11 §6.2}
+\indexrow{narrow}{positive factorization}{正の因数分解}{11 §6.2}
+\indexrow{denominator}{prime number theorem}{素数定理}{12 §6.3}
+\indexrow{last}{five finite targets}{有限の五標的}{12 §6.3}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Qiyuan Ma, \orig{\textit{Finiteness of integer shifts taking five factorials to squares}}（Hexagon 2612.04249v1）。
+
+\paragraph{原典を開く順序}
+\orig{Ma の第1版} p.12 で係数を先に見てから、p.11 に戻ってどの時点で分母を数えられたのか確かめよう。四つの添字については二種類の幾何が同じ複比に現れる。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&内容&本巻\\\midrule pp.1–2&定理1と命題2&序章、第6章\\pp.2–3&式(2.1)、補題3&第1章\\pp.3–4&動く標的の補題4&第2章\\pp.4–8&補題5–7、系8&第3章\\pp.8–9&補題9、中心のイデアル&第4–5章\\pp.9–10&被覆、対数微分の積&第5章\\pp.11–12&添字を絞る二段階&第6章\\p.12&最後の平方の比較&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{先行研究でどこまで分かるか}
+\ulasref{M. Ulas, Bull. Aust. Math. Soc. 86 (2012), 377–388} の表1、定理2.3、注意2.4、問2.6を参照した。序章の正の七例は表1とも一致する。本巻の計算では負の $A$ も含めて指定した範囲を調べ、$n\le13$ では二つの階乗の差の全因数対からも照合した。
+\paragraph{引用と計算を分ける}
+\vojref{定理 A} は有理点の場合の数学的主張を用いた。第3章の素数上の指数和の詳しい評価は原典 pp.5–6 に譲る。全ての $A$ について探索したという結論は数値表からは出ない。
+\notice{次に確かめる式}{原典の式(5.5)と補題10を並べ、両方に現れる $B$ の定義に戻る。$B$ が $h(z)$ で決まる可能性を取り除いて初めて命題2になる。}
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
