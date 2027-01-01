@@ -1,0 +1,957 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第81巻　算術テンソル幾何と分母列の新しい素因子　v01},pdfsubject={分母の初出を符号とトレースで数える},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第81巻\quad 算術テンソル幾何と分母列の新しい素因子}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Sref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{#1}}
+\newcommand{\Pref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf}{#1}}
+\newcommand{\Rref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.02656v1}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\vojref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.02656v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+
+\newcommand{\BB}{\mathfrak B}
+\newcommand{\FF}{\mathfrak F}
+\newcommand{\mA}{\mathfrak a}
+\newcommand{\mD}{\mathfrak D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\aaV}{\mathbf a}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\hh}{\widehat h}
+\newcommand{\frn}[1]{\norm{#1}_{\rm F}}
+\newcommand{\chr}{\chi}
+\newcommand{\esref}[1]{\href{https://arxiv.org/abs/math/0404129}{#1}}
+\newcommand{\behref}[1]{\href{https://doi.org/10.1073/pnas.32.12.331}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,81};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第81巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){分母列の新しい素因子};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){分母の初出を符号とトレースで数える};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \i/\a/\l in {0/1/1,1/5/2,2/19/3,3/{5\cdot383}/4,4/{29\cdot211\cdot2069}/5}{
+\node[white,anchor=east] at(-36,32-16*\i){$\l$};
+\draw[white,opacity=.24](-33,32-16*\i)--(-20,32-16*\i);
+\node[sea,anchor=west] at(-19,32-16*\i){$\a$};}
+\draw[white,opacity=.42](-27,35)--(-27,-35);
+\foreach \i in {0,...,4}{\fill[white](-27,32-16*\i)circle(.95mm);}
+\draw[sun,line width=.9pt](-16.5,16)circle(2.4mm);
+\draw[sun,line width=.9pt](-16.5,-16)circle(2.4mm);
+\draw[sun,->,>=Stealth](-14.1,16)to[out=0,in=45](-14.8,-14.3);
+\draw[sea,thick](25,13)--(45,13)--(35,30)--cycle;
+\foreach \i/\j in {25/13,45/13,35/30}{\fill[sun](\i,\j)circle(1.5mm);}
+\node[white]at(35,6){$\Delta=3/2$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \min_{\mathbf a}\mathcal L_{\mathfrak q}(\mathbf a)=\Delta\ \#\{i:\mathfrak F_{n_i}\ne(1)\}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 分母に五が現れた。次に五が現れても、新しい素因子には数えない。ところが記録の一部分だけを抜き出すと、その五が初めてのものに見えることがある。どの項の分母を調べるにしても、初出の判定には列の初めからの情報が要る。
+
+本巻は、初めて現れた素因子のうち指数が一のものに着目する。そのような素因子を少なくとも一つ持つ項の個数を、符号の種類、体のトレース、平面上の配線の長さで順に表していく。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Yaroslav, \orig{\textit{New primes in translated elliptic sequences}}（Hexagon 2612.02656v1）。\sourcepageref{2026年12月16日掲載}。全15頁のうち、定理6と式 (22) を中心に読む。主に AI による生成で、人による確認・理解はないとの申告がある。原典が使う予想・比較は仮定として掲げる。定理1は別の仮定に立つ結果として紹介する。
+\section*{前提と範囲}
+\bookref{80-p進アーベル対数の超越次数}{第80巻}の楕円曲線を続けて使う。楕円曲線の加法、イデアルの付値、有限アーベル群の指標、体のトレースを用いる。$\log$ は自然対数、ビット数には $\log_2$ を使う。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左の段は本巻の例で二と三の因子を除いた分母の平方根。橙の輪は同じ五の再出を結ぶ。右は一辺一の正三角形で、配線費用の単位は半周長 $3/2$ である。}
+\chapterfree{新しい素因子から配線の長さへ}\label{map}
+\noindent 残さなければならない因子を先に決め、残した生成元に対して費用を測る。最後に生成元の選び方まで含めて最小にする。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　分母を作る}\\一度現れた $5$ と、初めて現れた $383$を区別する};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　残す因子}\\どこまで消してよいかをイデアルの整除で定める};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　符号を取り出す}\\平方類の独立性と\\検査素点の範囲};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　対数とトレース}\\使う行だけを選び\\符号の和を計算する};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　二種類の近似}\\有限素点と複素側で同じ多項式に課す精度を整理する};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　対角への変換}\\符号の直交性で\\下界を導く};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　多角形を閉じる}\\桁の二乗和を固定し\\上界を構成する};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　最小費用と項数}\\最後の添字の付値を読み、消しても残る方向を数える};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 数え方を先に知りたいときは、第1章の二項の例から第7章へ進む。下界と上界に必要な入力の違いを調べるときは第4章を挟む。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　何を分母と呼ぶか}\label{zero}
+\Cl{原典 pp.1–2 第1節と式 (1)。有理数体上の具体例は本巻で計算した。}
+\section{楕円曲線の原点と付値}\label{depth}
+数体 $K$、楕円曲線 $E/K$、無限位数の点 $P\in E(K)$ と点 $Q\in E(K)$ を取り、
+\[Z_n=[n]P+Q\ne O\qquad(n\ge1)\]
+とする。$O$ は群の零点である。二の上の素点を含む有限集合 $S$ を定め、$S$ の外で良い還元を持つ有限素点の集合を $G$ とする。
+\begin{definition}[分母の平方根]
+$\pp\in G$ で局所最小な方程式を使い、整数値の付値 $v_\pp$ に対し
+\[b_\pp(R)=\tfrac12\max\{0,-v_\pp(x(R))\},\qquad \BB_n=\prod_{\pp\in G}\pp^{b_\pp(Z_n)}\]
+と置く。$v_\pp(0)=+\infty$ とする。
+\end{definition}
+$O$ の局所座標 $t=-x/y$ では $x=t^{-2}$ に単元を掛けた形になる。従って $\bar R=O$ のとき $b_\pp(R)=v_\pp(t)>0$、それ以外では零。局所最小方程式同士で座標を取り替えてもこの深さは変わらない。すべての素点で同時に最小になる一つの方程式を探す必要はない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){原点へ還元\\$\bar R=O$};\node[alt,text width=31mm](b)at(4.6,0){$t$ の付値 $b>0$\\$x$ の付値 $-2b$};\node[blk,text width=31mm](c)at(9.2,0){$\BB_n$ の指数 $b$\\$b=1$ を検査};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{分母の平方根での指数一は、$x$ の分母での指数二に相当する。}
+\end{panel}
+\section{五が戻ってくる}\label{multiples}
+$K=\Q,\ E:y^2=x^3-2,\ P=(3,5),\ Q=O$ とする。第80巻で $P$ の無限位数を確認した。まず $S=\{2,3\}$。有理数上のイデアルを正の生成元で書く。倍加の傾きは $27/10$ なので
+\[x(2P)=(27/10)^2-6=129/100,\qquad y(2P)=-383/1000 .\]
+分母百の平方根十から二を外せば $\BB_2=5$。同じ計算を続け、$x(nP)$ を既約分数にしたときの分母の平方根を $D_n$ とする。
+\begin{center}\small\begin{tabular}{rrrl}\toprule $n$&$D_n$&$\BB_n$&新しく指数一の素数\\\midrule $1$&$1$&$1$&なし\\$2$&$10$&$5$&$5$\\$3$&$171$&$19$&$19$\\$4$&$7660$&$5\cdot383$&$383$\\$5$&$12660211$&$29\cdot211\cdot2069$&$29,211,2069$\\\bottomrule\end{tabular}\end{center}
+$\BB_4$ に含まれる五は二項目の再出である。五項目では三つが一度に現れたが、数える添字は一つである。
+\begin{panel}
+\begin{tikzpicture}[x=2.24cm,y=1cm,font=\small]
+\draw[ax](.35,0)--(5.56,0)node[right]{$n$};
+\foreach \i in {1,...,5}{\fill[ink](\i,0)circle(1.5pt);\node[below]at(\i,0){$\i$};}
+\foreach \i/\x in {2/5,3/19,4/383,5/{29,211,2069}}{\node[blk]at(\i,.8){$\x$};}
+\draw[->,>=Stealth,coral,thick](2,1.2)to[bend left=42]node[above]{五が再出}(4,1.2);
+\end{tikzpicture}
+\captionof{figure}{枠は新しい素数だけを載せている。第四項に五は含まれるが、その枠には書かない。}
+\end{panel}
+\section{最初に原点へ来るとき}\label{first}
+一般に $\bar Z_n=O$ とし、$m=\ord(\bar P)$ とする。同じ素点で $\bar Z_j=O$ であることは $(n-j)\bar P=O$ と同値。従って過去の正の添字に一度も現れていない条件は $n\le m$ である。$n=m$ では一つ前は零番目なので、新しいものと認める。
+\[\FF_n=\prod_{\substack{\pp\in G,\ b_\pp(Z_n)=1\\b_\pp(Z_j)=0\ (1\le j<n)}}\pp .\]
+$\FF_n\ne(1)$ となる項を数える。たとえば上の第七項では $\BB_7$ に $7^2$ が含まれ、七は初出でも $\FF_7$ には入らない。ほかに $769,1049,1487809$ が指数一で初出なので、第七項自体は一項として数えられる。
+\clearpage
+\exercises
+\begin{exercise}
+$v_\pp(x(Z_n))=-4$ で初出なら $\pp$ は $\FF_n$ に入るか。
+\end{exercise}
+\begin{proof}[解答]
+$b_\pp=2$ なので入らない。$\BB_n$ には指数二で入る。
+\end{proof}
+\begin{exercise}
+$\bar Q=7\bar P$、$\bar P$ の位数が十九なら、最初の二回の正の添字は何か。
+\end{exercise}
+\begin{proof}[解答]
+$n+7$ が十九の倍数になるので $12,31$。原典 p.1 図1の例である。
+\end{proof}
+\begin{exercise}
+第三項で $D_3=171$ なら、$x$ の分母と $\BB_3$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+分母は $171^2=29241$。$171=3^2\cdot19$ より $\BB_3=19$。
+\end{proof}
+\chapter{残さなければならない因子}\label{c1}
+\Cl{原典 p.9 第5.1節の式 (16) と p.11 定理6。分母列の第三項、第四項を取り出す。}
+\section{調べる添字を先に選ぶ}\label{block}
+以後、$1\le n_1<\cdots<n_s$ を固定する。連続した区間である必要はない。原典のブロックという語は、このように選ばれた有限個の添字の組を指す。添字の集合を決めた後で、各項の分母を
+\[\BB_{n_i}=\mathfrak b_i\mA_i\]
+と分ける。捨てるのは $\mathfrak b_i$ であり、残すのは $\mA_i$ である。
+\begin{definition}[許される削除]
+$\mathfrak b_i$ の各素因子 $\pp$ に対して、次の少なくとも一方を要求する。
+\begin{enumerate}[leftmargin=2em]
+\item ある $1\le j<n_i$ で $\pp\mid\BB_j$ である。
+\item $\pp^2\mid\BB_{n_i}$ である。
+\end{enumerate}
+第一条件の $j$ は選んだ添字の中に限らない。
+\end{definition}
+\begin{prop}[整除で表した条件]
+許される $\mA_i$ はちょうど $\FF_{n_i}\mid\mA_i\mid\BB_{n_i}$ を満たす整イデアルである。
+\end{prop}
+\begin{proof}
+素因子ごとに見る。初出で指数が一なら削除条件のどちらにも該当しないので、すべて残す必要がある。それ以外の素因子は、条件が元の $\BB$ について述べられているため、今の指数の範囲で好きなだけ消してよい。素イデアル分解の一意性で従う。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[blk](a)at(0,0){$\pp$};
+\node[alt](b)at(3,1){$\pp\qq$};\node[alt](c)at(3,-1){$\pp\mathfrak l$};
+\node[blk](d)at(6,0){$\pp\qq\mathfrak l$};
+\draw[go](a)--(b);\draw[go](a)--(c);\draw[go](b)--(d);\draw[go](c)--(d);
+\node[left]at(-.45,0){$\FF$};\node[right]at(6.95,0){$\BB$};
+\end{tikzpicture}
+\captionof{figure}{すべて指数一で $\qq,\mathfrak l$ だけが既出の場合。矢印は残す因子を一つ増やす向きである。}
+\end{panel}
+\section{なぜイデアル類の代表が出るか}\label{generators}
+平方剰余記号や対数に入れるには数体の元が必要だが、$\mA_i$ が単項イデアルとは限らない。そこで各イデアル類に一つずつ整イデアル代表を決める。単位類では $(1)$ を取る。類群が有限なので、代表の台と $\Q$ 上の分岐素点を $S$ に加えることができる。ここで決めた $S$ の外で、初めから $\BB,\FF$ を考え直す。
+\[[\mathfrak c_i]=[\mA_i]^{-1},\qquad (a_i)=\mA_i\mathfrak c_i,\qquad a_i=1\quad\text{if }\mA_i=(1).\]
+$\mathfrak c_i$ は上で選んだ代表である。$S$ の外なら
+\[v_\pp(a_i)=v_\pp(\mA_i).\]
+つまり補助因子の導入後も初出の素点で見る付値は変わらない。一般には生成元に単数を掛ける選択があり、この選択も費用の最小化に含める。
+\begin{example}[二項だけを見る]
+序章と同じ $E,P$ を使い、今度は最初から $S=\{2,3,383\}$、$(n_1,n_2)=(3,4)$ とする。
+\begin{center}\small\begin{tabular}{cccc}\toprule $n$&$\BB_n$&$\FF_n$&選んだ項か\\\midrule $1$&$1$&$1$&いいえ\\$2$&$5$&$5$&いいえ\\$3$&$19$&$19$&はい\\$4$&$5$&$1$&はい\\\bottomrule\end{tabular}\end{center}
+第四項で $383$ は対象外。五は対象内だが第二項に現れている。従って削除可能である。正の生成元で考えると $\aaV=(19,5)$ または $(19,1)$。選んだ二項だけを眺めて五を初出と思うと、後者の選択を見落とす。
+\end{example}
+\section{平方類を数える}\label{rank}
+$K$ の一の冪根全体の群を $\mu(K)$ とする。以下は乗法を加法と読む二元体上のベクトル空間である。
+\[W=K^\times/(\mu(K)K^{\times2}),\qquad r=\dim_{\F_2}\Span\{[a_1],\ldots,[a_s]\}\ \text{in }W.\]
+どの元の二乗も零類になる。二つの類の関係は、元の積が一の冪根と平方の積になるかどうかで調べる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$(19,5)$\\二つを残す};\node[alt,text width=31mm](b)at(4.6,0){$19$ と $5$ の付値\\別々に奇数};\node[blk,text width=31mm](c)at(9.2,0){独立な平方類\\$r=2$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{有理数体の例では符号は一の冪根に含める。五を消せば $r=1$ となる。}
+\end{panel}
+原典の定理6は、定められた仮定の下で、$\aaV$ を固定した一回あたりの最小漸近費用を $r\Delta$ とする。$\Delta$ は配線を置く多角形の半周長である。さらに削除と生成元まで動かすと、最小の $r$ は $\FF_{n_i}\ne(1)$ となる添字の個数に一致する。次の二章で、平方類の次元がどのようにテンソルの形に現れるかを調べる。
+\exercises
+\begin{exercise}
+ある新しい素点で $v_\pp(\BB_n)=3$ とする。残せる指数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$0,1,2,3$ のすべてである。条件は削除した後の指数で判定しない。
+\end{proof}
+\begin{exercise}
+$S=\{2,3\}$ のまま第三項と第四項を選ぶと、第四項で何を必ず残すか。
+\end{exercise}
+\begin{proof}[解答]
+初出の $383$ を残す。$\mA_2$ は $(383)$ または $(5\cdot383)$ となる。
+\end{proof}
+\begin{exercise}
+$\Q$ で $-5,20,25$ の類の張る空間の次元はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$-5$ と $20$ はともに $5$ の類で、$25$ は零類。従って一である。
+\end{proof}
+\begin{exercise}
+付値の偶奇だけで一般の数体の平方類を決定できるか。
+\end{exercise}
+\begin{proof}[解答]
+一般にはできない。例えばすべての有限素点で付値零の単数も、一の冪根を除いて平方とは限らない。
+\end{proof}
+\chapter{小さい素点で符号をすべて読む}\label{c2}
+\Cl{原典 pp.9–10 第5.1節、補題5と式 (17)。有限位数ヘッケ指標の拡張リーマン予想を仮定する。}
+\section{分母に含まれる素点と検査する素点}\label{window}
+$\mD_E$ を最小判別式イデアルとし、$\Nm$ を絶対ノルムとする。添字と削除を固定し、次の量を置く。
+\[L=1+s+\log\Nm\left(\mD_E\prod_{i=1}^s\BB_{n_i}\right),\qquad X=C_{K,S}4^s L^2.\]
+$S$ とこの積の台を避ける剰余次数一の素イデアル $\qq$ を使う。従って $p=\Nm\qq$ は奇素数である。$S$ は分岐素点も含むため完備化は $K_\qq=\Qp$。各生成元はここで単元なので、二次剰余記号
+\[\sigma_i(\qq)=\left(\frac{a_i}{\qq}\right)\in\{1,-1\}\]
+は零にならない。$\xi$ を $\mu(K)$ の生成元とする。
+\begin{definition}[観測する符号の集合]
+\[\Gamma(\aaV)=\left\{\big(\sigma_i(\qq)\big)_{i=1}^s:\qq\text{ は検査素点},\quad X/2<\Nm\qq<X,\quad \left(\frac{\xi}{\qq}\right)=1\right\}.\]
+同じ符号が何回出ても一つと数える。
+\end{definition}
+$\Q$ なら $\xi=-1$。例えば $-5$ と $5$ は $W$ で同じ類だが、$p=7$ では符号が異なる。$-1$ の符号が一の場所に限ればこの違いは消える。局所対数で消える一の冪根を、剰余記号の側でも消すためである。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ax](0,0)--(10.7,0)node[right]{$\Nm\qq$};
+\draw[tealbook,ultra thick](4.5,.08)--(9,.08);
+\foreach \x in {4.5,9}{\draw[fill=white,tealbook](\x,.08)circle(2pt);}
+\node[below]at(4.5,-.1){$X/2$};\node[below]at(9,-.1){$X$};
+\foreach \x in {4.9,6.3,7.2,8.3}{\fill[tealbook](\x,.08)circle(2pt);}
+\foreach \x in {5.6,7.66}{\draw[coral,thick](\x-.1,-.05)--(\x+.1,.21)(\x-.1,.21)--(\x+.1,-.05);}
+\node at(6.75,.76){符号を調べる範囲};
+\end{tikzpicture}
+\captionof{figure}{横軸はノルム。点は使う素点、斜めの交差印は除外する素点を模式的に描いた。この範囲は新素因子自体の大きさの制限ではない。}
+\end{panel}
+\section{基底での符号が他の符号を決める}\label{independent}
+添字集合 $I$ を $[a_i]$ の基底が得られるよう選ぶ。$\abs I=r$。任意の $a_j$ は
+\[a_j=\xi^{e_j} b_j^2\prod_{i\in I}a_i^{u_{ij}},\qquad b_j\in K^\times,\quad u_{ij}\in\{0,1\}\]
+と書ける。検査素点で $b_j$ も単元である。よって $\xi$ の符号を一にすれば、$\sigma_j=\prod_{i\in I}\sigma_i^{u_{ij}}$。
+\begin{example}[二つの独立な類]
+第1章の $(19,5)$ で、次の四素数はすべて $p\equiv1\bmod4$ を満たす。
+\begin{center}\small\begin{tabular}{ccccc}\toprule $p$&$13$&$17$&$29$&$61$\\\midrule $(19/p)$&$-1$&$1$&$-1$&$1$\\$(5/p)$&$-1$&$-1$&$1$&$1$\\\bottomrule\end{tabular}\end{center}
+例えば $p=13$ で非零平方は $1,3,4,9,10,12$。$19$ の剰余六も五も入っていない。四素数は符号の読み方を示すために選んだもので、一つの区間 $(X/2,X)$ の中で全符号を検出した計算ではない。
+\end{example}
+$\xi$ を含めた $r+1$ 個は $K^\times/K^{\times2}$ 上で独立になる。実際、$\xi$ が平方なら平方根も一の冪根で、その位数は偶数 $\abs{\mu(K)}$ の二倍となり矛盾する。ほかの元を含む関係は $W$ に落とすと基底の独立性に反する。
+\section{全符号が一つの区間に出る理由}\label{explicit}
+\begin{lemma}[原典の補題5]
+指定の拡張リーマン予想の下で $C_{K,S}$ を十分大きく取ると、$I$ への射影は $\Gamma(\aaV)$ を $\{1,-1\}^I$ に同型に写す。特に $\abs{\Gamma(\aaV)}=2^r$。
+\end{lemma}
+\begin{proof}
+$\xi$ を添字零に置き、$\{0\}\cup I$ の部分集合 $J_0$ ごとに、対応する元の積の平方根を添加したときの二次指標 $\chr_{J_0}$ を使う。空集合にだけ自明指標を置く。独立性により空でない部分集合に自明指標はない。
+
+指標の有限導手のノルムの対数は $O_{K,S}(L)$。局所で平方因子を取り除き、二次の整環の判別式で抑えると、導手の指数は $2v(2)+1$ 以下で、$S$ と分母の台の外では零になる。このため生成元に大きな単数を掛けても、導手の上界にはその無限素点での大きさは入らない。
+
+非負の滑らかな関数 $w$ を $(1/2,1)$ 内に台を持ち積分一となるよう取る。原典の式 (17) は
+\[\sum_\qq\chr_{J_0}(\qq)\log\Nm\qq\ w(\Nm\qq/X)=\ind_{J_0=\varnothing}X+O_{K,S,w}(\sqrt X L).\]
+ここではまだ $\xi$ の符号を指定しない。明示公式で自明指標の極が主項を生み、非自明零点 $\rho$ の寄与は $X^\rho$ とメリン変換の積の和になる。実部 $1/2$ の仮定と変換の急減少、単位区間での零点数の評価を使うのが根号の出所である。素イデアル冪と剰余次数二以上を外す費用は $O_K(\sqrt X)$、除外した素点は $O_{K,S}(L)$。この明示公式の部分を原典から引用する。
+
+欲しい符号を $\epsilon_j$ とし、指示関数を展開する。
+\[\prod_{j\in\{0\}\cup I}\frac{1+\epsilon_j\chr_{\{j\}}(\qq)}2=2^{-r-1}\sum_{J_0}\left(\prod_{j\in J_0}\epsilon_j\right)\chr_{J_0}(\qq).\]
+右辺の係数の絶対値の総和は一。したがって上の重みを付けて足すと $X/2^{r+1}+O(\sqrt X L)$。主項と誤差の基準量の比は
+\[\frac{\sqrt X}{2^{r+1}L}=\sqrt{C_{K,S}}\,2^{s-r-1}\ge\sqrt{C_{K,S}}/2.\]
+十分大きな定数で和は正になり、どの符号にも素点がある。$\epsilon_0=1$ に限れば、前節の積の規則から結論を得る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){独立な $r+1$ 個\\根の符号も含む};\node[alt,text width=31mm](b)at(4.6,0){全配置の主項\\$X/2^{r+1}$};\node[blk,text width=31mm](c)at(9.2,0){根の符号を一へ\\$2^r$ 通り残る};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左と中央ではまだ一の冪根に対する条件を課していない。}
+\end{panel}
+\exercises
+\begin{exercise}
+$(a_1,a_2,a_3)=(5,19,95)$ の第三の符号を最初の二つから復元せよ。
+\end{exercise}
+\begin{proof}[解答]
+$95=5\cdot19$ より $\sigma_3=\sigma_1\sigma_2$。選べる独立な符号は二つである。
+\end{proof}
+\begin{exercise}
+$\Q$ で $p=7$ のとき $5,-5$ の符号はどう違うか。
+\end{exercise}
+\begin{proof}[解答]
+非零平方は $1,2,4$。前者は $-1$、後者は $1$ となる。
+\end{proof}
+\begin{exercise}
+$r=0$ のとき上の展開は何を検査するか。
+\end{exercise}
+\begin{proof}[解答]
+$\xi$ の一符号だけを検査する。それを一にすれば残る全成分も一である。
+\end{proof}
+\begin{exercise}
+$s=r$ の場合、$X$ を $4^s$ 倍する理由を説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+主項を誤差の基準量で割ると $\sqrt X/2^{s+1}L$ となる。$2^s$ を打ち消すには $X$ 側で $4^s$ が要る。
+\end{proof}
+\chapter{対数の座標と体のトレース}\label{c3}
+\Cl{原典 pp.10–11 第5.2、5.3節、式 (18)、(19)。複素と $p$ 進のシャヌエル型の仮定を別々に用いる。}
+\section{独立な平方類から対数へ}\label{logs}
+第2章の $I$ は、乗法群を一の冪根で割った群でも乗法的に独立である。仮に $\prod_{i\in I}a_i^{m_i}\in\mu(K)$ という非自明な関係があれば、指数の最大公約数に含まれる二の冪で割る。積の冪が一の冪根なら積も一の冪根なので、関係は保たれる。今度は奇数の指数があり、平方類の独立性に反する。
+
+$I$ を必要なら拡大して、すべての $a_i$ が $(K^\times/\mu(K))\otimes_\Z\Q$ で張る空間の基底の添字 $I'$ を取る。$h=\abs{I'}$ とし、$a_i$ の座標から有理係数線形形式 $\lambda_i(z)$ を作る。$i\in I'$ なら $\lambda_i(z)=z_i$。
+\begin{example}[二つの次元はどちらも必要]
+$(a_1,a_2)=(5,9)$ とすると、$9$ は平方で符号は一に固定されるが、$5$ と $9$ は乗法的に独立である。よって $r=1,h=2$。これに対して $(5,25)$ なら $r=h=1$ で $\lambda_2(z)=2z_1$。前者は二変数、後者は一変数で扱う。
+\end{example}
+一つの検査素点 $\qq$ を固定し、対応する埋込みで
+\[\theta_j=\log_p a_j\quad(j\in I'),\qquad \log_p a_i=\lambda_i(\theta)\]
+と置く。$\log_p$ は単元上の通常の $p$ 進対数で一の冪根を零に送る。奇素数 $p$ では $(p-1)\theta_j\in p\Zp$ 上で指数が収束し、値は $a_j^{p-1}$ となる。整数係数の一次関係を指数化すれば、基底の乗法的独立性から全係数が零となる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\Q$ 上一次独立\\$(p-1)\theta_j$};\node[alt,text width=31mm](b)at(4.6,0){指数は代数的\\$a_j^{p-1}$};\node[blk,text width=31mm](c)at(9.2,0){仮定により\\$\theta_j$ は代数的独立};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{指数の値とその引数を合わせた超越次数に関する下界を使う。指数の値が代数的なので、引数の側に独立性が残る。}
+\end{panel}
+ここで \Pref{$p$ 進シャヌエル予想に関する原稿} の主張を仮定して、指数の引数と値を合わせた超越次数が $h$ 以上となることを使った。同様に、基底の元に複素対数の値を一つずつ選べば、\Sref{複素シャヌエル予想に関する原稿} の主張の下でその $h$ 個は代数的に独立である。二つの体の数を混ぜた主張はしない。複素対数で基底外の値を有理線形結合と同一視するには、枝と一の冪根に注意が必要である。
+\section{符号の列をテンソルにする}\label{moment}
+$k\ge3,\ N=2^r$ とする。行に $u\in\{0,1\}^s$、列に $\sigma\in\Gamma(\aaV)$ を置き、
+\[M(z)_{u,\sigma}=\prod_{i=1}^s(\sigma_i\lambda_i(z))^{u_i},\qquad\TT_{\aaV}(z)=\sum_{\sigma}M(z)_{\cdot,\sigma}^{\otimes k}\]
+とする。指数零の因子は、線形形式が恒等的に零でも一とする。$\TT_{\aaV}$ をモーメントテンソルという。
+\begin{example}[二つの符号のうち一つを消す]
+$(19,5)$ の行は二桁の二進数の昇順にする。列は $(+,+)$、$(+,-)$、$(-,+)$、$(-,-)$ の順である。$(19,1)$ へ移ると $\lambda_2=0$。この二通りで行列はそれぞれ
+\[\begin{pmatrix}1&1&1&1\\ z_2&-z_2&z_2&-z_2\\ z_1&z_1&-z_1&-z_1\\ z_1z_2&-z_1z_2&-z_1z_2&z_1z_2\end{pmatrix},\qquad\begin{pmatrix}1&1\\0&0\\z_1&-z_1\\0&0\end{pmatrix}.\]
+右で $I=\{1\}$ の外に一を持たない行を選ぶと、第一行と第三行だけになる。
+\end{example}
+一般にも $I$ の外で $u_i=0$ の行に制限する射影を $\pi_I$ とし、$M_I=\pi_I M$ と書く。残るのは $N$ 行で、第2章から列も $N$ 本。$z_I^u=\prod_{i\in I}z_i^{u_i}$ と書けば $(M_I)_{u,\sigma}=z_I^u\sigma_I^u$ である。
+\begin{panel}
+\begin{tikzpicture}[x=.64cm,y=.55cm,font=\small]
+\foreach \i/\la in {0/00,1/01,2/10,3/11}{
+\node[left]at(0,3.5-\i){$\la$};
+\foreach \j in {0,1}{\draw[slate](\j,3-\i)rectangle++(1,1);}}
+\foreach \i in {1,3}{\fill[tealbook!22](0,\i)rectangle++(2,1);}
+\draw[slate](0,0)grid(2,4);
+\draw[go](2.7,2)--node[above]{$\pi_I$}(5,2);
+\node at(7.5,2){$\begin{pmatrix}1&1\\z_1&-z_1\end{pmatrix}$};
+\end{tikzpicture}
+\captionof{figure}{$(19,1)$ の選択で青い行だけを残す。一般に基底外の行は零とは限らない。}
+\end{panel}
+\section{平方根を添加した体の跡}\label{field}
+$z_i$ を代数的に独立とし、$F=\overline\Q(z_i^2:i\in I)$、$E'=F(z_i:i\in I)$ とする。各元は二次式の根だから $[E':F]\le2^r$。一方、独立な変数の符号をそれぞれ反転しても関係は生まれず、$F$ 上の自己同型が $2^r$ 個ある。従って次数はちょうど $N$、各指数が零か一の単項式 $z_I^u$ が基底になる。
+\begin{prop}[トレースの成分]
+$k$ 個の行ラベル $u_1,\ldots,u_k$ を取り $v=u_1+\cdots+u_k$ とする。すべての脚で $\pi_I$ を施すと、成分は
+\[\Tr_{E'/F}\big(z_I^{u_1}\cdots z_I^{u_k}\big)=\begin{cases}N z_I^v&\text{全成分が偶数のとき},\\0&\text{それ以外}.\end{cases}\]
+\end{prop}
+\begin{proof}
+トレースは $F$ 上の埋込みすべてでの値の和である。奇数の成分があれば、そこでだけ符号を反転した二つの項が打ち消し合う。全成分が偶数なら各項は等しい。これはモーメントテンソルの定義そのものである。
+\end{proof}
+素点の符号はこの和のラベルを供給する。フロベニウスが超越的な対数の値に直接作用して符号を替えると主張したわけではない。$r=s$ なら全体がこのトレースとなるが、一般には選んだ行についての解釈である。
+\exercises
+\begin{exercise}
+$(a_1,a_2,a_3)=(5,19,95)$ のとき $\lambda_3$ を書け。
+\end{exercise}
+\begin{proof}[解答]
+$5,19$ を基底にすると $\lambda_3=z_1+z_2$。
+\end{proof}
+\begin{exercise}
+$r=2,k=3$ で行が $10,01,11$ のとき成分はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+和は $(2,2)$ なので $4z_1^2z_2^2$。
+\end{proof}
+\begin{exercise}
+同じ例で $10,10,10$ の成分を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+和の第一成分が三で奇数なので零。
+\end{proof}
+\begin{exercise}
+$(a_1,a_2)=(19,1)$ の右の行列で、選んだ二行の行列式を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$-2z_1$。$z_1\ne0$ なら二列の区別が付く。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{配線で近似する費用を定める}\label{c4}
+\Cl{原典 p.11 式 (20)–(22)。長さ、係数の大きさ、二種類の誤差の条件は別々に課す。}
+\section{多角形に置いた共有添字}\label{wire}
+平面の凸 $k$ 角形の頂点集合を $\mathcal X$ とし、周長の半分を $\Delta$ とする。原典では $k\ge3,\ 1\le\Delta\le3$ と固定する。二つの異なる頂点を結ぶ辺 $e$ に自然数 $m_e$ を選び、
+\[D_e(m_e)=\sum_{j=1}^{m_e}e_j\otimes e_j\]
+を置く。これは同じ添字を両端が使えるという意味である。各頂点では入ってくるすべての因子をまとめて一つの線形写像に渡す。二点は多角形の隣り合う頂点でなくてもよい。
+\begin{definition}[配線の長さ]
+使った二点間の距離を $\abs e$ として、長さは $\sum_e\abs e\log_2 m_e$ と定める。頂点で作用する線形写像を変えても配線部分が同じなら長さは変わらない。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \d in {0,6}{\begin{scope}[shift={(\d,0)}]
+\coordinate(a)at(0,0);\coordinate(b)at(3,0);\coordinate(c)at(1.5,2.598);
+\draw[slate,dashed](a)--(b)--(c)--cycle;
+\end{scope}}
+\draw[thick,tealbook](0,0)--node[below]{$2$}(3,0)--node[right]{$2$}(1.5,2.598);
+\draw[thick,coral](6,0)--node[below]{$2$}(9,0)--node[right]{$2$}(7.5,2.598)--node[left]{$2$}cycle;
+\foreach \x in {0,6}{\foreach \i/\j in {0/0,3/0,1.5/2.598}{\fill[ink](\x+\i,\j)circle(2pt);}}
+\end{tikzpicture}
+\captionof{figure}{図の辺長を一とし、数字は次元と読む。実線の費用は左で二、右で三である。}
+\end{panel}
+左の配線で二つの共有添字を同じ値に制限すると、三点に同じ一ビットを配れる。中央の頂点で $e_i\otimes e_j$ を $i=j$ なら $e_i$、そうでなければ零に写せばよい。これは長さ二の構成である。多数のビットをまとめると一ビットあたりを $3/2$ に近づけられるのが第6章である。
+\section{二重に離した精度}\label{accuracy}
+$J$ はテンソル積を何回取るかを表し、対応する頂点の $J$ 個の脚は一群にまとめる。分母列の添字や項数 $s$ ではない。$J$ を増やす前に、列のブロック、生成元、二つの基底、検査素点を固定する。三つのビット数を置く。
+\[P_J=2^J,\qquad Q_J=2^{J+\ceil{\sqrt J}},\qquad R_J=2^{J+2\ceil{\sqrt J}}.\]
+\begin{center}\small\begin{tabular}{rccc}\toprule $J$&次数の上限 $P_J$&有限素点 $Q_J$&複素側 $R_J$\\\midrule $4$&$16$&$64$&$256$\\$9$&$512$&$4096$&$32768$\\$16$&$65536$&$1048576$&$16777216$\\\bottomrule\end{tabular}\end{center}
+前者二つの比も後者二つの比も $2^{\ceil{\sqrt J}}$。任意の固定した $D>0$ に対し $\sqrt J-D\log_2 J\to\infty$ なので、どちらの比も $J^D$ より速く増える。
+\begin{definition}[許される近似列]
+$\TT_{\aaV}^{\otimes J}$ と同じ型の有理係数ローラン多項式テンソル $V_J(z)$ を選ぶ。ある固定定数 $C$ の下で次の三条件を同時に満たす。$J$ は無限に大きくなる部分列でもよい。
+\begin{enumerate}[leftmargin=2em]
+\item 各指数ベクトルの絶対値の和は $P_J$ 以下。係数全体 $c$ について
+\[\log_2\max(1,\max_i\abs{c_i})+\log_2\op{lcm}_i\op{den}(c_i)\le Q_J J^C.\]
+\item 固定した $\qq$ での対数値 $\theta$ において、成分の最大ノルムで
+\[\norm{V_J(\theta)-\TT_{\aaV}(\theta)^{\otimes J}}_p\le2^{-Q_J}.\]
+\item $\mathcal D=\{z:\abs{z_i-1}\le1/2,\ i\in I'\}$ の体積の半分以上の可測集合で、$V_J(z)$ は長さ $L_J$ 以下の配線によってフロベニウス誤差 $2^{-R_J}$ 以下で近似できる。局所写像の各成分 $b$ は $\log_2\max(1,\abs b)\le2^{J^C}$ を満たす。
+\end{enumerate}
+\end{definition}
+$\op{den}$ は既約分母である。複素側の配線と写像は $z$ に応じて選んでよいが、$V_J$ は両方で同じでなければならない。$h=0$ の場合、複素側は質量一の一点とする。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一つの有理式族\\次数と係数に制限};\node[alt,text width=31mm](b)at(4.6,0){$\theta$ で対象を近似\\$Q_J$ ビット};\node[blk,text width=31mm](c)at(9.2,0){複素側で配線化\\$R_J$ ビット};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{真ん中では $V_J$ とモーメントを比較し、右では $V_J$ と配線の出力を比較する。}
+\end{panel}
+\section{最小化を二段に分ける}\label{theorem}
+固定した $\aaV$ で、まず許される列について
+\[\LL_\qq(\aaV)=\inf\liminf_{J\to\infty} L_J/J\]
+とする。何も削除しない選び方での値と、許されるものをすべて消した値は異なり得る。
+\begin{theorem}[原典の定理6]
+第2章の拡張リーマン予想、第3章の二つのシャヌエル型の仮定と、次章の有限素点を通す比較を仮定する。このとき
+\[\LL_\qq(\aaV)=\Delta\log_2\abs{\Gamma(\aaV)}=r\Delta.\]
+任意の許される列と固定した任意の $A>0$ について、十分大きな採用された $J$ では $L_J>r\Delta J-J^{-A}$。また長さ $r\Delta J+O(\sqrt J)$ の厳密な構成がある。
+\end{theorem}
+第二段階は $\aaV$ に関する最小化である。これには第1章の選択の自由度がすべて入る。$J$ が十分大きいという条件を、すべてのブロックや係数の選択に共通の条件と考えないようにする。
+\exercises
+\begin{exercise}
+単位正方形の対角線一本に次元八の線を置くと長さはいくつか。
+\end{exercise}
+\begin{proof}[解答]
+対角線長は $\sqrt2$ なので $3\sqrt2$。
+\end{proof}
+\begin{exercise}
+係数 $(1/2,1/3,5/6)$ の大きさを定義に従って求めよ。
+\end{exercise}
+\begin{proof}[解答]
+最大絶対値は一以下で、分母の最小公倍数が六。従って $\log_2 6$。
+\end{proof}
+\begin{exercise}
+$Q_J/P_J$ を $J^{10}$ に替えるとどの条件が失われるか。
+\end{exercise}
+\begin{proof}[解答]
+すべての固定した $D$ に対して $J^D$ より速く増える条件。$D=11$ で既に失敗する。
+\end{proof}
+\begin{exercise}
+複素対数を一組だけ選んで、その点で配線が作れればよいか。
+\end{exercise}
+\begin{proof}[解答]
+一般には足りない。変数がある場合には指定した多重円板の少なくとも半分での近似を要求する。
+\end{proof}
+\chapter{有限素点の比較で下界を得る}\label{c5}
+\Cl{原典 pp.12–13 第6.1、6.2節。文献 [AT] 定理1.1と16.7の使い方を追う。}
+\section{列を一本ずつ取り出す}\label{diagonal}
+$D(m)=\sum_{j=1}^m e_j^{\otimes k}$ と書く。第3章では $M$ の選んだ $N$ 行を使って体のトレースを読んだ。今度はその行を使って、各列を標準基底ベクトルに写したい。
+\begin{lemma}[符号行列の左逆]
+$z_i\ne0$ として
+\[(M_I^{-1})_{\sigma_I,u}=N^{-1}\sigma_I^u z_I^{-u},\qquad U(z)=M_I(z)^{-1}\pi_I\]
+と置けば、$U(z)M(z)=I_N$。
+\end{lemma}
+\begin{proof}
+$(\sigma_I,\tau_I)$ 成分は
+\[\frac1N\sum_{u\in\{0,1\}^I}(\sigma_I\tau_I)^u=\frac1N\prod_{i\in I}(1+\sigma_i\tau_i).\]
+どこか一つでも違えば零になり、すべて同じなら $2^r/N=1$ となる。第2章から $I$ 上の符号で元の列が決まる。
+\end{proof}
+\begin{example}[一方向だけ残した場合]
+$\aaV=(19,1)$ では
+\[U(z)=\frac12\begin{pmatrix}1&0&z_1^{-1}&0\\1&0&-z_1^{-1}&0\end{pmatrix}.\]
+これを掛けると二列はそれぞれ $e_1,e_2$ へ移る。各頂点でこの操作をすれば $\TT_{\aaV}$ が $D(2)$ になる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){各頂点で\\$U(z)^{\otimes J}$};\node[alt,text width=31mm](b)at(4.6,0){選んだ列を復元\\$D(N)^{\otimes J}$};\node[blk,text width=31mm](c)at(9.2,0){添字を束ね直す\\$X_J=D(2^{rJ})$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左逆の成分は定数倍の単項式なので、変換に必要な次数と分母を直接数えられる。}
+\end{panel}
+\section{どの比較を仮定するか}\label{transfer}
+$r>0$ とする。\atgref{OpenAI, \textit{Arithmetic tensor geometry}} の定理1.1（pp.2–3）から使うのは、平面のスペクトル量 $\mathcal P$ が頂点ごとの線形写像で増えないことと、二つの値
+\[\mathcal P(D(m))=\Delta\log_2 m,\qquad \mathcal P\left(\bigotimes_e D_e(m_e)\right)=\sum_e\abs e\log_2 m_e\]
+である。従って $X_J$ の値は $w_J=rJ\Delta$。この時点ではまだ近似列 $V_J$ の下界を得ていない。
+\notice{原典第6.1節で仮定する比較}{次数 $P'$ と有限素点での精度 $Q'$ について、$P',Q'/P'$ がどの固定冪よりも速く増え、$\log_2 Q'$ は $J$ の多項式で抑えられるとする。次の二条件を同時に満たす、次数 $P'$ 以下、係数の大きさ $Q'J^{O(1)}$ 以下の有理係数多項式テンソル族は、無限に大きな $J$ に沿って存在しない。}
+\begin{enumerate}[leftmargin=2em]
+\item 座標 $z_i y_i=1$ の上で、代数的に独立な全基底の対数 $\theta$ を用い、$(\theta,\theta^{-1})$ で $X_J$ との誤差が $p$ 進最大ノルムで $2^{-Q'}$ 以下。
+\item 任意の固定した $D>0$ に対して、十分大きな $J$ では $\mathcal D$ の半分以上で、$Q'J^D$ ビットの精度で近似できる。その近似を与える多項式による表示は、パラメータの全代入でスペクトル量が $w_J-g_J$ 以下であることを保証する。$J^{-O(1)}\le g_J=o(1)$ とし、表示の複雑さの上界は $D$ に依存させない。
+\end{enumerate}
+これは [AT] 定理16.7（pp.82–83）を使うために原典が掲げた特殊化である。二つの数体を $\Q$、有限素点を一つ、代数的な目標を $X_J$ 自身に取る。$y_i$ は負の指数を処理するための補助変数なので $z_i$ を与えれば一意である。
+
+複素側の表示の条件をもう少し見る。頂点の局所写像の各成分を変数にすれば、出力成分は各頂点から一因子ずつ取る整数係数多項式である。全次数は高々 $k$、各成分の係数の絶対値の和は高々 $\prod_e m_e$。固定した有限個の頂点間の最小距離を $\delta_*>0$ とすると
+\[\log_2\prod_e m_e\le L_J/\delta_* .\]
+従って $L_J=O(J)$ なら係数和の対数は $O(J)$ で済む。どの複素数を代入しても同じ配線を使うため、スペクトル量には同じ上限が効く。選ぶパラメータの対数的大きさも $2^{J^{O(1)}}$ の範囲でなければならない。
+\clearpage
+\section{逆変換で失うのは何ビットか}\label{cost}
+\begin{proof}[下界の証明]
+ある $A>0$ と無限に大きくなる部分列で $L_J\le r\Delta J-J^{-A}$ と仮定する。各頂点で $U(z)^{\otimes J}$ を $V_J$ に掛け、変換後を $F_J$ とする。目標には同じ変換を掛けると $X_J$ になる。
+
+各頂点で非零の行列成分は $\pm N^{-J}$ と、指数の絶対値の和が $rJ$ 以下の単項式との積。全頂点で $P'=P_J+krJ$ とすればよい。一つの出力係数は高々 $N^{kJ}$ 個の旧係数を $\pm N^{-kJ}$ 倍した和で、最大絶対値は増えず、共通分母は高々 $N^{kJ}$ 倍。従って追加は高々 $krJ$ ビット。$y_i$ に替えれば全次数 $P'$ 以下の多項式になる。
+\begin{center}\small\begin{tabular}{lll}\toprule 対象&変換前&変換後の見積り\\\midrule 次数&$P_J$&$P_J+krJ$ 以下\\係数の大きさ&$Q_JJ^C$ 以下&増分 $krJ$ 以下\\有限素点の精度&$Q_J$&$Q_J-\ceil{cJ}$ 以上\\複素側の精度&$R_J$&$R_J-O(J)$ 以上\\\bottomrule\end{tabular}\end{center}
+有限素点では $c=k\log_2\max(1,\norm{U(\theta)}_p)$ と取れる。和の項数が損失に入らないのは超距離不等式による。$Q'=Q_J-\ceil{cJ}$ とする。複素側では $\abs{z_i}\ge1/2$ により $U(z)$ の作用素ノルムは一様有界。したがって誤差への倍率は $2^{O(J)}$ 以下である。局所写像に後から合成するので、辺の数も次元も変えず、成分の対数的大きさに加わる量も $O(J)$。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){有限素点\\$Q'=Q_J-O(J)$};\node[alt,text width=31mm](b)at(4.6,0){両比が超多項式\\$Q'/P',R_J/Q'$};\node[blk,text width=31mm](c)at(9.2,0){複素側\\任意の $Q'J^D$ ビット};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$D$ を固定してから十分大きい $J$ を取る。複素側の多項式表示の上界は $D$ と独立である。}
+\end{panel}
+これで $g_J=J^{-A}$ として前節の二条件がそろい矛盾する。従って定理6の厳密な下界が従う。$r=0$ のときは長さの非負性から $L_J>-J^{-A}$ である。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}
+$r=2$ で一つの符号だけが違う二列の積和を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+積表示の一因子が $1-1=0$ なので零になる。
+\end{proof}
+\begin{exercise}
+$r=2,k=3,J=4$ なら変換で増える指数の絶対値の和は高々いくらか。
+\end{exercise}
+\begin{proof}[解答]
+$krJ=24$。全頂点で同じ変数を使うため加える。
+\end{proof}
+\begin{exercise}
+$\abs{z_i-1}\le1/2$ の代わりに $\abs{z_i}\le1$ を使うと何が問題か。
+\end{exercise}
+\begin{proof}[解答]
+零の近くで $z_i^{-1}$ の一様な上界がなく、逆変換の見積りが使えない。
+\end{proof}
+\begin{exercise}
+有限素点の精度が $Q_J-100J$ になっても $P'$ との比は十分か。
+\end{exercise}
+\begin{proof}[解答]
+$Q_J$ は指数的に増えるから $100J/Q_J\to0$。$P'/P_J\to1$ でもあり、比の増加の条件が残る。
+\end{proof}
+\chapter{多角形を閉じて上界を作る}\label{c6}
+\Cl{原典 pp.13–14 第6.3節と図2。十六通りの辺ラベルから三十二通りを作る例を補う。}
+\section{三角形で二つの情報を共有する}\label{cycle}
+一辺あたり $M$ 通りの添字しかない三角形で、三頂点すべてが同じ $(x,t)$ を読めるようにしたい。辺の添字を $x_0,x_1,x_2\in\Z/M\Z$ とし、各頂点は接する二辺だけを見て判定する。整数の集合 $A$ を取り、三つの条件
+\[x_1-x_0=t_1,\qquad x_2-x_1=t_2,\qquad x_2-x_0=2t_3,\qquad t_i\in A\]
+を法 $M$ で課す。全条件が通ると $t_1+t_2=2t_3$ となる。これから $t_1=t_2=t_3$ が従うように $A$ を作ればよい。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\coordinate(a)at(0,0);\coordinate(b)at(4,0);\coordinate(c)at(2,3.46);
+\draw[tealbook,thick](c)--node[left]{$x_0$}(a)--node[below]{$x_1$}(b)--node[right]{$x_2$}(c);
+\foreach \v in {a,b,c}{\fill[ink](\v)circle(2pt);}
+\node[left]at(a){$t_1$};\node[right]at(b){$t_2$};\node[above]at(c){$2t_3$};
+\node[alt,align=center]at(8,1.6){$x_0=x$\\$x_1=x+t$\\$x_2=x+2t$};
+\draw[go](4.35,1.6)--(6.6,1.6);
+\end{tikzpicture}
+\captionof{figure}{線上が辺のラベル、隅が差の条件。三つの判定を同時に通過したラベルだけが右の形にそろう。}
+\end{panel}
+\begin{example}[$M=16$ での全判定]
+$A=\{1,4\}$ とする。二数の和は $2,5,8$ のいずれかで、二倍の候補は $2,8$。五は使えず、同じ二数を足す場合だけが残る。$x_0=14,t=4$ なら辺は $(14,2,6)$。第一の頂点は $2-14\equiv4$ を読み、第二は $6-2=4$ を読み、最後は $6-14\equiv8$ を見て $t=4$ と知る。十六を法として二で自由に割れるわけではなく、候補の二倍が互いに異なる点を使う。
+\end{example}
+$x_0$ が十六通り、$t$ が二通りで合計三十二通り。各頂点で、条件に合わない基底ベクトルを零に、合うものを $e_{(x_0,t)}$ に送る。こうして全頂点で同じラベルの $D(32)$ を得る。単位正三角形で長さは $3\log_2 16=12$。これは仕組みの例であり、五ビットに対する最適構成とは言っていない。
+\section{繰上がりのない桁を球面に置く}\label{sphere}
+一般の $k$ では最初の $k-1$ 頂点で $x_i-x_{i-1}=t_i$、最後で $x_{k-1}-x_0=(k-1)t_k$ を要求する。整数 $M$ を大きくし、
+\[d_0=\floor{\sqrt{\log_2 M}},\qquad b=\floor{M^{1/d_0}},\qquad 0\le u_j\le\floor{(b-1)/(k-1)}\]
+と置く。整数 $t$ は $d_0$ 桁の基数 $b$ の表示 $t=\sum_{j=0}^{d_0-1}u_j b^j$ で作る。同じ $\sum u_j^2$ の値を持つものを集め、最も大きな組を $A$ とする。\behref{Behrend の構成} に基づく選択である。
+\begin{panel}
+\begin{tikzpicture}[x=1.1cm,y=1.1cm,font=\small]
+\draw[ax](-.25,0)--(3,0)node[right]{$u_0$};\draw[ax](0,-.25)--(0,2.85)node[above]{$u_1$};
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\fill[slate!50](\i,\j)circle(1.6pt);}}
+\draw[tealbook,thick](2,0)arc[start angle=0,end angle=90,radius=2];
+\draw[coral,dashed](2,0)--(0,2);\fill[coral](1,1)circle(2pt);
+\fill[tealbook](0,2)circle(2.3pt);\fill[tealbook](2,0)circle(2.3pt);
+\node[right,align=left]at(3.8,1.3){$(2,0),(0,2)$ は長さ二\\平均 $(1,1)$ は長さ $\sqrt2$};
+\end{tikzpicture}
+\captionof{figure}{球面の異なる点の平均は内側に入る。図では説明用に二点を選び、桁ベクトルで描いた。}
+\end{panel}
+閉じた条件 $t_1+\cdots+t_{k-1}=(k-1)t_k$ で各桁は両辺とも $b-1$ 以下。両辺は $b^{d_0}\le M$ より小さく、整数の等号になり、各桁でも等しい。桁ベクトルを $u^{(i)}$ とすると、$u^{(k)}$ は前の $k-1$ 個の平均である。従って
+\[\sum_{i<k}\norm{u^{(i)}-u^{(k)}}^2=\sum_{i<k}\norm{u^{(i)}}^2-(k-1)\norm{u^{(k)}}^2=0.\]
+これで全一致が分かる。逆に $x_i=x_0+it$ なら必ず通る。最終頂点でも、$(k-1)t$ の整数値が $M$ 未満だから $t$ が一意である。
+\section{長さを一回あたりに直す}\label{size}
+各桁の選び方は少なくとも $b/(k-1)$ 通りで、二乗和の値は $1+d_0 b^2$ 通り以下。最も大きな組を選んだので
+\[\abs A\ge\frac{(b/(k-1))^{d_0}}{1+d_0 b^2}\ge M\,2^{-O_k(\sqrt{\log_2 M})}.\]
+第二の評価では $b\ge M^{1/d_0}/2$ と $\log_2 b=O(\sqrt{\log_2 M})$ を使う。$M\abs A$ 通りから $2^{rJ}$ 通りを選ぶために、$r>0$ なら
+\[\log_2 M=rJ/2+C'\sqrt J+O(1)\]
+とし、$C'$ を十分大きく取る。実際、$\log_2(M\abs A)$ は $2\log_2 M$ から $O_k(\sqrt{\log_2 M})$ を引いた値以上になる。
+
+全頂点が同じラベルを取り出せるので、使わないラベルを零に送って $D(2^{rJ})$ を得る。各辺に置いた次元は $M$、周長は $2\Delta$ だから長さは
+\[2\Delta\log_2 M=r\Delta J+O(\sqrt J).\]
+最後に各頂点で第3章の行列 $M(z)^{\otimes J}$ を掛ける。ここで $M(z)$ は辺の次元 $M$ とは別物である。結果は厳密に $\TT_{\aaV}^{\otimes J}$ となる。
+
+一回の成分は固定された有理係数多項式なので、次数は全体で $ksJ$ 以下、共通分母と係数の絶対値の対数は $O(J)$。多重円板では局所写像の正の対数的大きさも $O(J)$。この多項式そのものを $V_J$ に取れる。両誤差は零である。$r=0$ なら列は一本なので配線は要らない。
+\exercises
+\begin{exercise}
+$M=16,A=\{1,4\}$ で $x_0=15,t=1$ の辺の値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(15,0,1)$。最後の差は $1-15\equiv2$ である。
+\end{proof}
+\begin{exercise}
+同じ $M$ で $A=\{1,9\}$ とすると最後の頂点で何が失われるか。
+\end{exercise}
+\begin{proof}[解答]
+二倍はどちらも法十六で二。最後の二辺から $t$ が分からない。
+\end{proof}
+\begin{exercise}
+$k=4$ で基数七のとき許される最大の桁を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\floor{6/3}=2$。三つ足しても六以下である。
+\end{proof}
+\begin{exercise}
+$O(\sqrt J)$ の項は極限の費用でどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$J$ で割ると $O(J^{-1/2})$ となり零に向かう。
+\end{proof}
+\chapter{消しても残る符号と成功した項の個数}\label{c7}
+\Cl{原典 p.14 第6.4節と系7、pp.2–3 定理1と系2。式 (22) の最小化の後で高さの仮定を加える。}
+\section{最後の添字の付値を選ぶ}\label{minimum}
+固定した $\aaV$ について、第5章の下界と第6章の構成から $\LL_\qq(\aaV)=r\Delta$ を得た。そこで $\FF_{n_i}\ne(1)$ となる添字を $J_+$ に集める。
+\begin{theorem}[原典の式 (22)]
+定理6の仮定の下で、固定したブロックと検査素点について
+\[\min_{\aaV}\LL_\qq(\aaV)=\Delta\cdot\#J_+ .\]
+左は許されるすべての削除と生成元についての最小値である。
+\end{theorem}
+\begin{proof}
+$i\in J_+$ ごとに $\FF_{n_i}$ の一つの素因子 $\pp_i$ を選ぶ。$\pp_i$ では $a_i$ の付値はちょうど一で、$j<i$ に対して $a_j$ の付値は零である。$\mathfrak c_j$ は $S$ の外に付値を持たない。
+\[\big(v_{\pp_i}(a_j)\bmod 2\big)_{i,j\in J_+}=\begin{pmatrix}1&*&\cdots&*\\0&1&\cdots&*\\\vdots&\ddots&\ddots&\vdots\\0&\cdots&0&1\end{pmatrix}.\]
+実際、空でない部分集合を選んで対応する元を掛け、その最大添字を $i$ とすると、積の $\pp_i$ での付値は一である。一の冪根と平方の積なら必ず偶数なので関係はない。従って任意の選択に対し $r\ge\#J_+$。
+
+逆に $\mA_i=\FF_{n_i}$ と取れば $i\notin J_+$ で $a_i=1$。従って $r\le\#J_+$。下界に達する選択を一つ作れたので、下限にとどまらず最小値を得た。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){残す義務のある\\初出の素点};\node[alt,text width=31mm](b)at(4.6,0){付値一の対角\\それより前は零};\node[blk,text width=31mm](c)at(9.2,0){平方類の最小次元\\$\#J_+$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一項に新しい素点が複数あっても、下界にはそのうち一つを選べばよい。}
+\end{panel}
+\section{二つのブロックでの答え}\label{answer}
+第1章に戻り、単位正三角形を選ぶ。$S=\{2,3,383\}$ で第三、第四項を調べた。第4章の定理の下で
+\begin{center}\small\begin{tabular}{llccc}\toprule 残し方&$\aaV$&$r$&$\#\Gamma$&$\LL_\qq$\\\midrule 五を残す&$(19,5)$&$2$&$4$&$3$\\五を消す&$(19,1)$&$1$&$2$&$3/2$\\\bottomrule\end{tabular}\end{center}
+最小費用を半周長 $3/2$ で割れば一。これは二項のうち第三項だけが条件を満たすことを表す。ところが同じ $S$ で第二、第三項ならば、どちらも必ず残す因子を持つので最小費用は三になる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\y in {0/2,5.8/3}{
+\begin{scope}[shift={(\x,0)}]
+\draw[tealbook,thick](0,0)--(3,0)--(1.5,2.598)--cycle;
+\node at(1.5,1){\ifnum\y=2 $3$\else $3/2$\fi};
+\node at(1.5,-.48){\ifnum\y=2 第二、第三項\else 第三、第四項\fi};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{三角形の中は一回あたりの最小費用である。どちらも二項を選ぶ。第四項の五は第二項を選んでいなくても古い。}
+\end{panel}
+$S=\{2,3\}$ に戻すと $\FF_4=(383)$ である。今度は $(19,383)$ が残り、第三、第四項の費用も三になる。したがって何を良い素点として数えたかは、最小化の前に決めなければならない。
+\section{いつからすべての項で成功するか}\label{asymptotic}
+ここまで初出の素因子が現れる頻度は仮定しなかった。原典第1節の定理1は別の問いに答える。数体の次数を $d_K$ とし、$\hh$ を標準高さ、$H=\hh(P)$、$h_n=\hh(Z_n)$ と置く。
+\notice{原典の定理1のうち必要な部分}{原典第2節の次数を制限した切断型ヴォイタ不等式を仮定する。$B\ge0$ を固定し $\hh(Q)\le BH$ とする。このとき一様に $f_n=d_K^{-1}\log\Nm\FF_n=(c_n+o_{K,S,B}(1))h_n$、十分大きな $n$ で $1/\zeta(2)\le c_n\le1$ とするのが定理1である。}
+ここでの切断とは、境界に接触した素点を重複度にかかわらず一度だけ数えることを指す。原典 p.3 式 (4) では滑らかな射影多様体上の単純正規交差因子について、対数的標準高さを、切断した計数項、根判別式の対数、豊富な高さの微小倍と有界項で抑える。この仮定から定理1への第2–4節の高さの議論は本巻では引用する。
+
+$P,Q$ がねじれを除いて整数上独立なら原典の係数は一である。逆に $Q=O$ の場合は
+\[c_n=\prod_{\ell\mid n}(1-\ell^{-2})\]
+である。ここで $\ell$ は有理素数。例えば $n=6$ なら $(3/4)(8/9)=2/3$。この数は対数的な重みの主項の係数であり、第六項に何個の新しい素数があるかを述べてはいない。
+
+高さのノルムの三角不等式から $\sqrt{h_n}\ge(n-\sqrt B)\sqrt H$ である。$H>0$ で誤差が一様に小さくなれば、ある $n_0(K,S,B)$ 以降は $f_n>0$。ここで初めて式 (22) と合わせると、全添字が $n_0$ 以上なら最小費用は $s\Delta$ となる。実際、すべての選択で $r\ge s$ だから $r=s$。符号は全配置を取り、テンソル全体がトレースとなる。これが原典の系7の中心である。
+
+最後に高さの制限を外せない理由を確かめる。無限位数の点 $R$ と $N\ge2$ に対し、$P=2R,\ Q=-(2N-1)R$ とすれば $Z_{N-1}=-R,\ Z_N=R$ である。二点は $x$ 座標が等しい。従って好きなだけ遅い $N$ に失敗を置ける。このとき $\hh(Q)/\hh(P)=(2N-1)^2/4$ が増大している。
+\exercises
+\begin{exercise}
+$J_+$ が空のとき最小費用はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+全部を消せば全生成元が一、符号は一列だけになる。最小費用は零。
+\end{proof}
+\begin{exercise}
+付値を並べた行列で、対角より右側の成分がすべて一でも結論は変わるか。
+\end{exercise}
+\begin{proof}[解答]
+変わらない。上三角で対角は一だから二元体上で可逆である。
+\end{proof}
+\begin{exercise}
+$Q=O,n=12$ の係数が $n=6$ と同じなのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+積は異なる素因子だけを用い、どちらも二と三である。実際の $f_n$ が同じという意味ではない。
+\end{proof}
+\begin{exercise}
+$\hh(Q)\le BH$ としたとき、$n_0$ と $J$ の近似のしきい値はどちらを先に決めるか。
+\end{exercise}
+\begin{proof}[解答]
+$n_0$ はブロックを選ぶ前に決められる。近似の $J$ のしきい値はブロック、素点、近似列などを固定した後である。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{初出と検査素点}
+\begin{indexsheet}
+\indexrow{depth}{square-root denominator}{分母の平方根}{2 §1.1}
+\indexrow{depth}{local parameter}{原点の周りの座標}{2 §1.1}
+\indexrow{multiples}{locally minimal}{各素点で方程式を選ぶ}{2 §1.1}
+\indexrow{first}{successful}{新しく一度だけ現れる}{2 §1.1}
+\indexrow{first}{primitive-divisor}{先行する分母すべてと比較}{2 §1.1}
+\indexrow{asymptotic}{relative height}{二点の高さの比}{1 要旨}
+\indexrow{block}{discarded ideal}{消すことのできた部分}{9 §5.1}
+\indexrow{generators}{ideal class}{生成元を得るための補正}{9 §5.1}
+\indexrow{rank}{roots of unity}{平方類でさらに割る部分}{9 §5.1}
+\indexrow{window}{test prime}{符号を検査する素点}{9 §5.1}
+\indexrow{window}{residue characteristic}{剰余体の標数}{9 §5.1}
+\indexrow{independent}{Recovery of signs}{すべての符号を実現する}{9 L5}
+\indexrow{independent}{quadratic Hecke}{平方根を添加する二次指標}{9 L5}
+\indexrow{explicit}{finite conductor}{指標の分岐を制御する量}{9 L5}
+\indexrow{explicit}{explicit formula}{零点からの誤差を抑える}{10 式17}
+\end{indexsheet}
+\clearpage
+\section*{対数とトレース}
+\begin{indexsheet}
+\indexrow{logs}{multiplicatively independent}{積の関係を排除する}{10 §5.2}
+\indexrow{logs}{torsion-free quotient}{ねじれを捨てて割る}{10 §5.2}
+\indexrow{logs}{convergence disk}{指数を取れる範囲}{10 §5.2}
+\indexrow{logs}{joint independence}{複数の完備化を混ぜない}{10 §5.2}
+\indexrow{moment}{moment tensor}{符号の積を全列で足す}{10 §5.3}
+\indexrow{moment}{exponent zero}{変数が零の場合も一}{10 §5.3}
+\indexrow{field}{squarefree monomials}{平方因子を含まない単項式}{11 式19}
+\indexrow{field}{Frobenius signs}{埋込みを区別する標識}{11 §5.3}
+\indexrow{field}{cubic trace}{三因子の積の跡}{11 §5.3}
+\indexrow{wire}{half-perimeter}{多角形の半周長}{11 §5.3}
+\indexrow{wire}{incident factors}{同じ頂点につながる因子}{11 §5.3}
+\indexrow{accuracy}{admissible sequence}{二種類の近似を課す列}{11 式20}
+\indexrow{accuracy}{Laurent polynomial}{負のべきも許す多項式}{11 式20}
+\indexrow{theorem}{Block criterion}{費用から個数を取り出す}{11 T6}
+\indexrow{theorem}{allowed deletions}{除去の範囲を動かす}{11 式22}
+\end{indexsheet}
+\clearpage
+\section*{下界、構成、最小化}
+\begin{indexsheet}
+\indexrow{diagonal}{row projection}{基底の添字に絞る}{12 §6.2}
+\indexrow{diagonal}{Orthogonality}{異なる列の積和は零}{12 §6.2}
+\indexrow{transfer}{transfer theorem}{有限素点での比較}{12 §6.1}
+\indexrow{transfer}{polynomial certificates}{変数にした局所写像}{12 §6.1}
+\indexrow{transfer}{spectral bound}{すべての特殊化での上限}{12 §6.1}
+\indexrow{cost}{common denominator}{全係数の分母を同時に払う}{13 §6.2}
+\indexrow{cost}{ultrametric inequality}{有限側の誤差を抑える}{13 §6.2}
+\indexrow{cost}{precision ratios}{精度と規模の二つの比}{13 §6.2}
+\indexrow{cycle}{closing vertex}{最後の頂点で平均を取る}{13 構成2}
+\indexrow{sphere}{digit range}{繰上がりを避ける桁の幅}{13 構成2}
+\indexrow{sphere}{Strict convexity}{平均で等号を得る条件}{13 構成2}
+\indexrow{size}{surviving assignment}{残る辺ラベルの組}{14 §6.3}
+\indexrow{minimum}{odd valuation}{平方では消せない指数}{14 §6.4}
+\indexrow{answer}{minimum asymptotic cost}{一回あたりの最小費用}{14 系7}
+\indexrow{asymptotic}{arithmetic cutoff}{ブロックによらない下限}{14 系7}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Yaroslav, \orig{\textit{New primes in translated elliptic sequences}}（Hexagon 2612.02656v1）。
+
+\paragraph{二つの問いに分けて読む}
+発端は \esref{Everest と Shparlinski の2004年のプレプリント}（2005年刊）。原典の \orig{Yaroslav, \textit{New primes in translated elliptic sequences}} は、列の末尾についての定理1と、途中で失敗している項も含めて数える定理6を別々に述べる。後者の論証に前者は必要ない。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&調べる内容&本巻\\\midrule pp.1–2&良い素点と成功の定義&序章、第7章\\pp.3–8&一様な高さ比較と重複の評価&第7章で結論を使用\\pp.9–10&因子の選択、指標、対数&第1–3章\\pp.10–12&跡、近似、比較の適用範囲&第3–5章\\pp.12–14&逆写像と多角形、最小化、系7&第5–7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{どの入力を使ったか}
+定理1の入力は \vojref{[Voj] 有界次数での切り詰めた高さ不等式}。本巻は原典第2–4節の証明を前提に、係数の特殊化と高さ制限の働きを調べた。定理6には \Rref{[ERH] デデキントゼータ関数} と有限位数のヘッケ $L$ 関数の零点に関する仮定、\Sref{[Sch] 複素} と \Pref{同 $p$ 進} の仮定、\atgref{[AT] 算術テンソル幾何} の有限素点での移送がある。リンク先はいずれも2026年12月11日公開の資料で、[AT] の表紙は12月9日付である。
+\notice{読後の問い}{本巻の例で $383$ を再び検査対象の分母に戻すと、どの行の付値が増えるか。新たに必要になる符号と、正三角形での一回あたりの最小費用を求めよう。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
