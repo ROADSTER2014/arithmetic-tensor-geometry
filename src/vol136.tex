@@ -1,0 +1,842 @@
+% !TeX program = xelatex
+% 2027-01-02 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第136巻　算術テンソル幾何と弱いManin予想　v01},pdfsubject={有理点の集中と開集合の選び方},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第136巻\quad 算術テンソル幾何と弱いManin予想}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.02325v1}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.02325v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\gvoiref}[1]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\ltref}[1]{\href{https://arxiv.org/pdf/1702.08508}{#1}}
+\newcommand{\aaF}{a}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bxx}{\mathbf x}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\che}{\check H}
+\newcommand{\ffr}{\mathrm F}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,136};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第136巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){弱いManin予想};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){有理点の集中と開集合の選び方};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \i in {1,...,12}{
+\foreach \j in {1,...,12}{
+\pgfmathtruncatemacro{\prodij}{\i*\j}
+\ifnum\prodij<13
+\ifnum\prodij=12\fill[sun]({8.6*\i-56},{4.45*\j-30})circle(1.95);
+\else\fill[sea]({8.6*\i-56},{4.45*\j-30})circle(1.55);\fi
+\else\fill[white!30!ink]({8.6*\i-56},{4.45*\j-30})circle(.64);\fi}}
+\foreach \i in {1,3,6,12}{
+\node[white,below,font=\small]at({8.6*\i-56},-27){$\i$};
+\node[white,left,font=\small]at(-51,{4.45*\i-30}){$\i$};}
+\node[white,fill=ink,inner sep=2mm]at(17,9){$ij\le12$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \#\{(x,y)\in(\PP^1\times\PP^1)(\Q):H(x)^2H(y)^2\le144\}=1984$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+高さの上限を百四十四にすると、二つの射影直線の積では千九百八十四点が残る。表紙の格子点を数えると三十五しかない。違いは、一つの高さを持つ点が何通りもあることから生じる。
+
+弱い Manin 予想は、この個数の増え方にどんな冪の上界が付くかを問う。対数因子と、例外曲線に集まる点の影響を分け、原典の証明で多数の点を一つの点として扱う理由を見ていく。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Kevin Barreto・Liam Price, \orig{\textit{Concentration of rational points, Hypothesis $K$, and the weak Manin conjecture}}（Hexagon 2612.02325v1）。\sourcepageref{Barreto と Price の2026年12月15日付第1版}、全21ページ。主に AI による原稿で、人が確認し理解した部分は一部との申告がある。ここでは原典の定理1.5に絞る。
+\section*{前提と範囲}
+\bookref{8-Vojta予想}{第8巻}の背景にある \gvoiref{OpenAI の未査読稿} の定理 A から、有理点・空の境界の場合を仮定する。高さは数体に関して相対的に規格化する。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{横は第一の点の高さ $i$、縦は第二の点の高さ $j$。青緑は積が十二未満、橙はちょうど十二。点の大きさは有理点の個数を表していない。}
+\chapterfree{点の集まり方から高さの指数を読む}\label{map}
+\noindent 第1章で求めたい上界を述べ、第2章で点が集中する部分多様体に帰着する。第3–5章はその帰着を支える命題3.2の証明、第6–7章は開集合と指数の選び方を扱う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　二つの高さ}\\互いに素な対\\対数因子};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　どの冪か}\\擬有効性\\Fujita 不変量};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　点の集中}\\命題3.2とその帰結\\閾値を超える場所};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　最小の次元}\\点から族を作る\\単項式と合同条件};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　超平面}\\重い剰余類を除く\\張る空間を残す};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　入射条件}\\吹き上げの係数\\二つの高さの差};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　誤差の指数}\\豊富な場合から\\大きくネフな場合へ};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　例外曲線}\\反標準次数が一\\一つの点の吹き上げ};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 同じ原稿の仮説 K は整数点を扱う別の応用である。射影的な場合の証明で誤差係数を小さく選ぶ箇所に注意する。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　高さの組は35、有理点は1984}\label{zero}
+\Cl{原典 pp.1–3 と第7節に関する本巻の例。$H$ は $\PP^1(\Q)$ の通常の乗法的高さとする。}
+\section{射影直線を一段ずつ数える}\label{primitive}
+有理点 $[a:b]$ の代表を互いに素な整数で選び、$(a,b)$ と $(-a,-b)$ を同一視する。$H([a:b])=\max(\abs a,\abs b)$。高さがちょうど $n$ である個数を $w(n)$ と置く。
+\begin{prop}
+$\varphi$ をオイラー関数とすれば $w(n)=4\varphi(n)$。
+\end{prop}
+\begin{proof}
+$n\ge2$ なら正方形の四辺のそれぞれに、もう一方の座標の正負を含めて $2\varphi(n)$ 個ずつある。角は互いに素でない。全体を二で割る。$n=1$ は $[1:0],[0:1],[1:1],[1:-1]$ の四点である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.56cm,y=.51cm]
+\draw[slate](-3,-3)rectangle(3,3);
+\draw[ax](-3.8,0)--(3.82,0);\draw[ax](0,-3.8)--(0,3.8);
+\foreach \i in {-2,-1,1,2}{\foreach \j in {-3,3}{
+\fill[tealbook](\i,\j)circle(2.7pt);\fill[tealbook](\j,\i)circle(2.7pt);}}
+\draw[coral,thick,dashed](-3,-2)--(3,2);
+\fill[coral](-3,-2)circle(3pt);\fill[coral](3,2)circle(3pt);
+\node[blk]at(11,1.34){整数対は十六個};
+\node[alt]at(11,-1.34){射影点は八個};
+\end{tikzpicture}
+\captionof{figure}{高さ三の外周。点線で結んだ二点は同じ射影点である。辺の中央と四つの頂点は除いてある。}
+\end{panel}
+\section{二つの点を組にする}\label{pairs}
+$X=\PP^1\times\PP^1$ で $-K_X=\OO(2,2)$ に対し $H_{-K_X}(x,y)=H(x)^2H(y)^2$ とする。$M=\floor{\sqrt T}$ とすれば
+\[N(T)=\sum_{\substack{i,j\ge1\\ij\le M}}w(i)w(j)=16\sum_{i=1}^M\varphi(i)\sum_{j\le M/i}\varphi(j).\]
+$M=12$ の格子には $\sum_{i\le12}\floor{12/i}=35$ 組がある。例えば $(i,j)=(3,4)$ は $8\cdot8=64$ 点、$(1,1)$ は $4\cdot4=16$ 点を与える。
+\begin{center}\small\begin{tabular}{rrrr}\toprule $M$&$T=M^2$&$N(T)$&$N(T)/T$\\\midrule 5&25&320&12.80\\10&100&1344&13.44\\12&144&1984&13.78\\20&400&5952&14.88\\40&1600&26816&16.76\\80&6400&118720&18.55\\\bottomrule\end{tabular}\end{center}
+最後の列は小数第二位まで丸めた。高さは両座標で上下対称だが、組には順序があるので入れ替えた二点を割り引いてはいない。
+\section{上界の余分な対数}\label{harmonic}
+$\varphi(i)\le i$ かつ $\sum_{j\le u}\varphi(j)\le u^2$ が $u\ge1$ で成立する。これだけで
+\[N(T)\le16M^2\sum_{i\le M}\frac1i\le16T(1+\log M)\ll_\eps T^{1+\eps}\]
+が得られる。最後の不等式は任意の固定した $\eps>0$ で使える。$\eps$ を零に置いてよいという意味ではない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){乗法的高さ\\$ij\le M$};\node[alt,text width=31mm](b)at(4.6,0){内側の和\\$O((M/i)^2)$};\node[blk,text width=31mm](c)at(9.2,0){調和級数\\$O(T\log T)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一方の高さを決めてから他方を数える。最後の対数は弱い形の上界では $T^\eps$ に含められる。}
+\end{panel}
+\exercises
+\begin{exercise}
+$w(6)$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$\varphi(6)=2$ なので八。
+\end{proof}
+\begin{exercise}
+$T=4$ の三つの高さの組を挙げ、点を数えよ。
+\end{exercise}
+\begin{proof}[解答]
+$(1,1),(1,2),(2,1)$ は各十六点。計四十八点。
+\end{proof}
+\begin{exercise}
+$T=145$ で点数は増えるか。
+\end{exercise}
+\begin{proof}[解答]
+増えない。$\floor{\sqrt{145}}=12$。
+\end{proof}
+
+\chapter{Fujita不変量が指定する指数}\label{c1}
+\Cl{原典 p.1 式(V)、p.3 定理1.5、pp.18–19 第7節。高さの上限 $T$ は乗法的高さに対して使う。}
+\section{擬有効錐に入る時刻}\label{threshold}
+滑らかな射影多様体 $X$ の数値的因子類の実ベクトル空間で、有効因子が生成する錐の閉包を擬有効錐という。内部の類を大きいと呼ぶ。全ての曲線との交点数が非負のときネフという。
+\begin{definition}[Fujita 不変量]
+$L$ を大きくネフな有理因子とする。
+\[a(X,L)=\inf\{t\in\R:K_X+tL\text{ が擬有効}\}.\]
+特異な正次元部分多様体 $Y$ では解消上の標準因子と $L$ の引き戻しで計算する。引き戻しが大きくなければ $+\infty$ とする。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[mist](0,0)rectangle(5.4,2.66);
+\draw[ax](-2.6,0)--(5.83,0);\draw[ax](0,-1.61)--(0,3.05);
+\draw[tealbook,very thick,->](-2,-1.3)--(4,2.6);
+\fill[coral](0,0)circle(3pt);\node[below right]at(0,0){$t=1$};
+\node[above left]at(-2,-1.3){$K_X$};
+\node[blk]at(7.74,1.78){擬有効錐};
+\draw[go](6.54,1.78)--(5.02,1.78);
+\end{tikzpicture}
+\captionof{figure}{序章の積で二本の射影からの引き戻しを基底にした。$K_X=(-2,-2)$、$L=(2,2)$ なので直線は $t=1$ で錐に入る。縦と横の目盛りは異なる。}
+\end{panel}
+\section{指数は高さの選び方と対になる}\label{examples}
+$\PP^s$ の超平面を $H$ とすれば $K=-(s+1)H$。$L=mH$ なら $a=(s+1)/m$ となる。一方、標準的な高さの選択で $H_{mH}=H_H^m$。高さを冪にすると数える指数は逆にその分だけ小さくなる。
+\begin{center}\small\begin{tabular}{lll}\toprule $X$&$L$&$a(X,L)$\\\midrule $\PP^1$&$\OO(1)$&2\\$\PP^1$&$\OO(2)$&1\\$\PP^2$&$\OO(3)$&1\\$\PP^1\times\PP^1$&$\OO(a,b)$、$a,b>0$&$\max(2/a,2/b)$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$H_{mH}\le T$};\node[alt,text width=31mm](b)at(4.6,0){$H_H\le T^{1/m}$};\node[blk,text width=31mm](c)at(9.2,0){個数の冪\\$(s+1)/m$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{高さの規格化が定数倍違っても上界の定数が変わるだけである。冪が違うと指数も変わる。}
+\end{panel}
+\section{先に開集合を選ぶ}\label{weak}
+数体 $F$ 上で $h_{L,F}$ を相対対数高さ、$H_{L,F}=\exp h_{L,F}$ とする。相対対数高さは絶対対数高さの $[F:\Q]$ 倍である。原典は、滑らかで射影的かつ幾何学的に整な $W/F$、大きな直線束 $B$ と正の有理数 $\eta$ ごとに、真閉集合の外の $w\in W(F)$ に対して
+\[\text{(V)}\qquad h_{K_W,F}(w)\le\eta h_{B,F}(w)+O_{W,B,\eta}(1)\]
+を仮定する。境界は空で点の体を $F$ とするため、切断項は零で判別式項は定数である。
+\begin{theorem}[原典の定理1.5]
+(V) を仮定する。$X/F$ は滑らかで射影的かつ幾何学的に整で、代数閉包上で一般の点を有理曲線が通るとする。$L$ は大きくネフな有理因子。このとき空でない開部分 $U\subset X$ を一つ選んで、全ての $\eps>0,\ T\ge2$ に対し
+\[\#\{x\in U(F):H_{L,F}(x)\le T\}\ll_{\eps,X,L,H_{L,F}}T^{a(X,L)+\eps}.\]
+\end{theorem}
+$n$ 次元の Fano 多様体では $-K_X$ が豊富で、これを取れば $a=1$。主項の定数、対数の指数、下界は定理には含まれない。
+\clearpage
+\exercises
+\begin{exercise}
+$\PP^3$ で $\OO(2)$ を選ぶと指数は。
+\end{exercise}
+\begin{proof}[解答]
+$4/2=2$。
+\end{proof}
+\begin{exercise}
+積で $\OO(3,5)$ の場合は。
+\end{exercise}
+\begin{proof}[解答]
+両成分が非負になるには $t\ge2/3$ が必要十分。
+\end{proof}
+\begin{exercise}
+$[F:\Q]=2$ で相対高さと絶対高さの乗法的関係を書け。
+\end{exercise}
+\begin{proof}[解答]
+同じ規格化の選択で相対高さは絶対高さの二乗。
+\end{proof}
+\begin{exercise}
+(V) の例外集合と定理の $U$ で、誤差係数への依存はどう違うか。
+\end{exercise}
+\begin{proof}[解答]
+(V) の例外は $\eta$ に依存してよい。定理1.5の $U$ は全ての $\eps$ に共通である。
+\end{proof}
+
+\chapter{多くの点を含む部分多様体を探す}\label{c2}
+\Cl{原典 pp.5–8 第2–3節、定理3.1と命題3.2。以下は射影的な場合に限り、$F$ 有理点を全て数える。}
+\section{閾値の正の部分}\label{level}
+$Y\subset\PP^s$ を幾何学的に整な正次元の閉部分多様体、$H$ を超平面類とする。本巻では
+\[\alpha(Y)=\max\{0,a(Y,H)\}\]
+と書く。原典の境界付きの定義で境界を空にした場合である。$Y$ が曲線なら正規化の種数を $g$、埋め込みの次数を $e$ として
+\[\alpha(Y)=\max\{0,(2-2g)/e\}.\]
+この式はある $t$ で次数 $2g-2+te$ が非負になるかを調べたもの。特に射影直線を次数 $e$ で埋め込むと閾値は $2/e$ になる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\h/\a in {1/3/2,2/1.5/1,3/1/.666,4/.75/.5,5/.6/.4,6/.5/.333}{
+\fill[tealbook!75]({1.7*\i-.44},0)rectangle({1.7*\i+.44},\h);
+\node[above]at(1.7*\i,\h){$2/\i$};\node[below]at(1.7*\i,0){$\i$};}
+\draw[ax](.6,0)--(11,0)node[right]{$e$};
+\draw[dashed,coral](.8,1.5)--(10.85,1.5);
+\end{tikzpicture}
+\captionof{figure}{有理曲線での閾値。次数三以上では一より小さい。後で豊富な有理因子の倍数を取るため、一未満の指数にも対応できる必要がある。}
+\end{panel}
+\section{集中を検出する命題}\label{witness}
+\begin{prop}[原典の命題3.2の射影版]
+(V) の下で $D\ge1$、$\gamma>0$ を固定する。ある $C\ge2$ があり、次数 $D$ 以下の閉集合 $V\subset\PP^s_F$ と $P\ge C$ について、高さ $H_F\le P$ の点集合 $A\subset V(F)$ が $\#A\ge P^\gamma$ を満たせば、幾何学的に整な正次元の $F$ 部分多様体 $Y\subset V$ が存在して
+\[\deg Y\le C,\quad\#(A\cap Y_{\sm}(F))\ge\frac{\#A}{C},\quad\alpha(Y)>\frac{\log\#A}{\log P}-\gamma.\]
+\end{prop}
+$C$ は $F,s,D,\gamma$ による。$V$ の方程式の係数が変わっても使えることが重要である。$Y$ 自身はそのときの点集合に応じて選んでよい。
+\begin{example}[指数の読み方]
+$\#A\ge P^{5/4}$ で $\gamma=1/8$ とすると $\alpha(Y)>9/8$。$Y$ が曲線なら直線でなければならない。ただし命題は最初から $Y$ が曲線だとは言っていない。
+\end{example}
+\section{個数の上界を逆向きに読む}\label{excluded}
+空でない開集合 $U\subset V$ に出会う全ての幾何学的に整な正次元部分多様体で $\alpha(Y)\le b$ とする。$b\ge0$ とし、$U(F)$ にある高さ $P$ 以下の点を集める。もし $\#A\ge P^{b+\eps}$ なら命題に $\gamma=\eps$ を用いて、$\alpha(Y)>b$ で $A$ と交わる $Y$ が得られる。これは仮定に反する。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$P^{b+\eps}$ 以上\\点があると仮定};\node[alt,text width=31mm](b)at(4.6,0){閾値 $>b$\\点を含む $Y$};\node[blk,text width=31mm](c)at(9.2,0){$U$ の条件と矛盾\\個数を抑える};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{大きな $P$ に命題を使う。残る有界範囲は固定された射影空間のノースコットの定理で一括して扱う。}
+\end{panel}
+本巻では最終的に第6章の結果で $U$ を決める。原典の定理3.1には、次数が有界な部分多様体だけを調べて元の閉集合をいくつかの開部分で覆う主張もある。こちらでは補題2.5の閉集合と次元による帰納が必要になる。
+\exercises
+\begin{exercise}
+種数一で $e=3$ の閾値は。
+\end{exercise}
+\begin{proof}[解答]
+零。標準因子の次数が既に零。
+\end{proof}
+\begin{exercise}
+種数二で $e=5$ なら $a$ と $\alpha$ は同じか。
+\end{exercise}
+\begin{proof}[解答]
+$a=-2/5$、$\alpha=0$ で違う。
+\end{proof}
+\begin{exercise}
+$\gamma=\eps$ で最後に厳密な矛盾が出る理由は。
+\end{exercise}
+\begin{proof}[解答]
+命題の閾値の不等号が厳密な $>$ だから。
+\end{proof}
+\begin{exercise}
+$\#A<C$ のとき正の割合を含むという条件から何が言えるか。
+\end{exercise}
+\begin{proof}[解答]
+$\#A>0$ なら $\#A/C>0$。整数である交点数は少なくとも一になる。
+\end{proof}
+
+\chapter{最小の次元と二つの次数}\label{c3}
+\Cl{原典 pp.9–10 式(4.1)–(4.4)、補題4.1。第2節の構成可能性を使う。}
+\section{小さな次数の真閉集合を避ける}\label{diff}
+命題3.2に対し $C$ をいくら大きくしても反例があると仮定し、$C$ を増やしながら反例列を作る。$P\to\infty$。幾何学的既約成分は高々 $D$ 個なので、そのうち一つは $\#A/D$ 個以上の点を含む。
+部分列を許し、次数が一定の $D_1$ 以下で、$A$ の固定した正の割合を含む幾何学的に整な $Y_P\subset V$ の次元の最小値を $r$ とする。$A_P=A\cap Y_P$、$N=\#A_P\gg P^\gamma$ だから $r\ge1$。任意の固定した $D'$ について
+\[\max_{\substack{W\subsetneq Y_P\text{ 閉}\\\deg W\le D'}}\#(A_P\cap W)=o(N).\]
+実際、もし比が零に行かなければ、部分列上で $W$ の一つの成分がやはり固定割合を受け持つ。これでは $r$ が最小にならない。特異点集合の次数も有界なので、ほとんど全ての点が滑らかな点である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){最多の成分\\割合 $\ge1/D$};\node[alt,text width=31mm](b)at(4.6,0){最小次元 $r$\\割合 $\ge\kappa$};\node[blk,text width=31mm](c)at(9.2,0){真閉集合\\割合 $o(1)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{次数の上限と正の割合は、部分列を取った後も固定して使う。$W$ の方程式は変わってよい。}
+\end{panel}
+\section{点を使って族のパラメータを測る}\label{plucker}
+次数 $D_1$ のベロネーゼ埋め込み $\nu$ で $Y_P$ の像が張る空間を $\Lambda_P$ とする。有界次数の方程式による集合論的な定義から $\nu^{-1}(\Lambda_P)=Y_P$。$\nu(A_P)$ が同じ空間を張らなければ、ある超平面の逆像が $Y_P$ 上で次数 $D_1^2$ 以下の真閉集合を切り出し、全ての点を含んでしまう。従って $\Lambda_P$ も $Y_P$ も $F$ 上定義される。
+$e=\dim\Lambda_P$ を固定すれば、グラスマン多様体の対応点 $t_P$ は $e+1$ 本の行から作る最大小行列式で表せる。各行の高さは高々 $P^{D_1}$。プリュッカー埋め込みの超平面類を $A_0$ として
+\[h_{A_0}(t_P)\le(e+1)D_1\log P+O(1).\]
+補題2.4の有限個の層から一つを取り、閾値 $\alpha(Y_P)=a$ を一定にする。命題の初めの二条件は固定した定数で成立するので、最後の不等式が失敗し、$N\gg P^{a+\gamma}$ となる。
+\section{合同を取る前の体で張る}\label{span}
+無限個の項を含む最小次元の閉部分多様体 $T$ をパラメータ空間に取る。これで $t_P$ は任意の固定した真閉集合をやがて避ける。原典の族 $\cY\to T$ は幾何学的一般ファイバーでも閾値 $a$ を持つ。アフィン座標を取り、射が滑らかな開部分 $\Omega$ に限る。残した $A_P$ の大きさは $(1-o(1))N$ である。
+\begin{lemma}[原典の補題4.1]
+$a<\lambda<\mu<a+\gamma$ を固定する。任意の固定した $D_2\ge1$ に対し、大きな $P$ でノルム $P^\lambda\le q\le P^\mu$ の素イデアルと剰余体上の一つの超平面を選べる。$\Omega$ 内に還元され、その超平面と横断的に交わるファイバー上の点に移る $x\in A_P$ のベクトル
+\[v(x)=(x^I)_{\abs I\le D_2}\]
+は $Y_P$ のアフィン部分全体から得られるのと同じ空間を $F$ 上で張る。
+\end{lemma}
+\begin{panel}
+\begin{tikzpicture}[x=.8cm,y=1cm]
+\foreach \i in {1,6,11}{
+\fill[tealbook](\i,1.65)circle(3pt)node[above]{$\i$};
+\draw[go](\i,1.49)--(6,0);}
+\fill[coral](6,0)circle(3pt)node[below]{$1\bmod 5$};
+\node[anchor=west]at(11.8,1.65){$\Q$};\node[anchor=west]at(11.8,0){$\mathbb F_5$};
+\end{tikzpicture}
+\captionof{figure}{直線上で $D_2=2$ とすると、三行 $(1,x,x^2)$ の行列式は $5\cdot10\cdot5=250$。還元後は同じ点でも、元の三行は独立である。}
+\end{panel}
+\clearpage
+\exercises
+\begin{exercise}
+$r=0$ の整な幾何学的成分ではなぜ足りないか。
+\end{exercise}
+\begin{proof}[解答]
+代数閉包上で一点しか含めず、$N$ が大きくならない。
+\end{proof}
+\begin{exercise}
+$D_1=2,\ e=3$ でパラメータの高さの係数は。
+\end{exercise}
+\begin{proof}[解答]
+$4\cdot2=8$。
+\end{proof}
+\begin{exercise}
+$D_1,D_2$ の役割を区別せよ。
+\end{exercise}
+\begin{proof}[解答]
+前者は $Y_P$ の次数の上限、後者は消滅を試す多項式の次数の上限。
+\end{proof}
+\begin{exercise}
+図の三つの点だけで三次式の消滅も判定できるか。
+\end{exercise}
+\begin{proof}[解答]
+できない。$(X-1)(X-6)(X-11)$ が反例。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{重い剰余類と横断的な超平面}\label{c4}
+\Cl{原典 pp.10–12、補題4.1の証明。$N$ を開部分に残した点の個数として書き直す。}
+\section{曲線であれば一つの剰余類でよい}\label{weight}
+第3章の範囲の素イデアル $\mf p$ に対して $q=\#k(\mf p)$、重み $w_{\mf p}=(\log q)/q$ を使う。有限個の悪い素点は外しておく。素イデアル定理から重みの総和は $(\mu-\lambda+o(1))\log P$。ある一点が開部分内に還元できないのは、座標がその場所で整でないか、開部分を指定する非零の値が零になる場合である。いずれも高さが対数で $O(\log P)$ なので、該当する $\mf p$ は各点につき $O(1)$ 個。これらの点数の重み付き総和は $o(N)$ である。
+$r=1$ なら少なくとも半分の点がよく還元される一つの $\mf p$ を選ぶ。次数有界の曲線には剰余体上で $O(q)$ 点しかない。一つの剰余類に $\gg N/q$ 個が集まり、$N/q\gg P^{a+\gamma-\mu}\to\infty$。横断的な超平面はその還元点を通り、接線を含まないように取る。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){曲線上の\\$O(q)$ 剰余類};\node[alt,text width=31mm](b)at(4.6,0){一つの類に\\$>D_1D_2$ 点};\node[blk,text width=31mm](c)at(9.2,0){ベズーの定理\\消滅を判定};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{曲線を含まない次数 $D_2$ 以下の超曲面との交点は多くて $D_1D_2$ 個。元の点の個数を使っている。}
+\end{panel}
+\section{二つの座標と行列式}\label{heavy}
+$r\ge2$ では一点への集中を逆に防ぐ。$h$ を $v$ の成分数、$L_0>4h^2$ とし、同じ還元を持つよい点の類で大きさが $N/(L_0q)$ を超えるものを重いと呼ぶ。その合計点数を $B_{\mf p}$ とする。
+代数的に独立な二座標を選び、次数 $n$ 以下の単項式 $h_n=\binom{n+2}2$ 個を、無作為に重複なく抽出した $h_n$ 点で評価する。行が先の行に従属するのは、先の行から定まる次数 $n$ 以下の非零多項式が消えるときに限る。第3章から、固定した $n$ に対し行列式は確率 $1-o(1)$ で非零。
+既に出たよい剰余類に再び当たる回数を $c_{\mf p}$、$S=\sum c_{\mf p}\log q$ とする。後の行から同じ類の最初の行を引けば $\mf p$ で割り切れる。非零行列式に積公式を用いると $S\le h_nn\log P+O_n(1)$。行列式が零でも、異なる二点の非零な座標差の高さから $S=O_n(\log P)$ である。
+\[\binom{h_n}2\frac{\sum w_{\mf p}B_{\mf p}}{4L_0N}\le\mathbb E S\le(h_nn+o(1))\log P.\]
+左辺は、第 $i$ 点が重い類に入ればそれ以前に同じ類に当たる確率が $1-(1-1/(2L_0q))^{i-1}\ge(i-1)/(4L_0q)$ 以上となることによる。従って $\sum w_{\mf p}B_{\mf p}/(N\log P)$ の上極限は $16L_0/(n+3)$ 以下。ここで初めて $n$ を増やすと零になる。
+\section{方向の偏りをなくしてから抽出する}\label{iso}
+ある $\mf p$ で重い類と悪い点を除いた $A'$ の大きさが $N/2$ 以上になる。単項式空間の次元を $h'$ とし、複素数上で基底を変えた単位ベクトルを $u_x=gv(x)/\norm{gv(x)}$ とすると
+\[\sum_{x\in A'}u_xu_x^*=\frac{\#A'}{h'}I\]
+となるようにできる。実際 $\abs{\det g}=1$ で $\sum\log\norm{gv(x)}$ を最小化する。最大特異値 $\rho\to\infty$ のとき最大方向の極限に直交するベクトルは第3章により $\#A'/h'$ 未満で、各項の損失は高々 $(h'-1)\log\rho+O(1)$。他は $\log\rho-O(1)$ 以上なので最小値は達成される。トレース零のエルミート行列に沿って微分すれば上式を得る。
+\begin{panel}
+\begin{tikzpicture}[x=.85cm,y=.78cm]
+\foreach \a in {0,45,90,135,180,225,270,315}{
+\draw[->,tealbook,thick](0,0)--({2.52*cos(\a)},{.78*sin(\a)});
+\draw[->,tealbook,thick](9,0)--({1.76*cos(\a)+9},{1.76*sin(\a)});}
+\draw[go](3.35,0)--(6.38,0)node[midway,above]{$g$};
+\end{tikzpicture}
+\captionof{figure}{楕円を円に変える二次元の例。右では単位ベクトルの外積八個の和は $4I$。一般には変換後の長さを一点ずつ一にそろえる。}
+\end{panel}
+ランダムなアフィン一次式が還元点で零になる項だけを足して $\Sigma$、さらに接空間全体で零となる項を除いて $\Sigma'$ とする。異なる還元点での値は二つずつ独立。従って $a_0=\#A'/(qh')$ とすれば $\mathbb E\Sigma=a_0I$、フロベニウスノルムの分散は各類の大きさの二乗和を $q$ で割った値以下、すなわち $N^2/(L_0q^2)$ 以下になる。接空間での消滅には $r+1$ 本の条件が要るので
+\[\mathbb E\norm{\Sigma'-a_0I}_{\rm op}\le\frac N{q\sqrt{L_0}}+\frac N{q^{r+1}}<\frac{N}{2qh}\le a_0.\]
+よってある選択で $\Sigma'$ は正定値。その項が全空間を張る。階数は体の拡大で変わらないので補題が従う。
+\clearpage
+\exercises
+\begin{exercise}
+$q\le P^\mu$ で $\mu<a+\gamma$ とする目的は。
+\end{exercise}
+\begin{proof}[解答]
+$N/q$ が一様に無限大へ向かうようにするため。
+\end{proof}
+\begin{exercise}
+$n=2$ のとき行列の列を列挙せよ。
+\end{exercise}
+\begin{proof}[解答]
+$1,X,Y,X^2,XY,Y^2$ の六列。
+\end{proof}
+\begin{exercise}
+$4h_nn/\binom{h_n}2$ を簡単にせよ。
+\end{exercise}
+\begin{proof}[解答]
+$8n/(h_n-1)=16/(n+3)$。
+\end{proof}
+\begin{exercise}
+張らなければ $\Sigma'$ が正定値でない理由は。
+\end{exercise}
+\begin{proof}[解答]
+張る部分空間の直交補空間の非零ベクトルが核に入る。
+\end{proof}
+
+\chapter{超平面への入射条件を吹き上げる}\label{c5}
+\Cl{原典 pp.12–15 第5節。式(5.1)の下界を作るため、どの係数が $m$ に比例するかを追う。$h$ は $F$ 相対高さ。}
+\section{底の高さを一度だけ払う}\label{fibre}
+有理数 $a<c<\lambda$、$0<\eta<\lambda-c$ を取る。関数体 $F(T)$ 上の一般ファイバーの解消 $R$ では $K_R+cH$ は大きく、適当な整数 $\ell$ で $\ell(K_R+cH)$ に非零切断がある。
+族の $m$ 重ファイバー積の主成分を解消して $f:R_m\to T$ とし、各成分から超平面類 $H_i$ を引き戻す。一般ファイバー上では切断を外積し、二つの解消を支配する解消を経て移せる。ここから原典は Popa と Schnell の大域生成定理を使い、$n=\dim T$ として
+\[\ell\left(K_{R_m}+c\sum_iH_i+(n+1)f^*A_0\right)\]
+の非零大域切断を得る。具体的には $\ell c\sum_i H_i$ の一般の元を $\ell$ で割って境界にし、底から一回分の $A_0$ を加えた束の直像をさらに $\ell n A_0$ でねじる。直像の一般茎が零でないので大域切断が得られる。$n=0$ のときは一般ファイバーの議論で足りる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一般ファイバー\\切断を $m$ 個掛ける};\node[alt,text width=31mm](b)at(4.6,0){直像をねじる\\底の係数 $n+1$};\node[blk,text width=31mm](c)at(9.2,0){零点を避ける\\高さに下界};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{各 $H_i$ の寄与は $m$ 回。$h_{A_0}(t_P)$ の係数は $m$ によらない。}
+\end{panel}
+零因子を避ける $y=(t_P,x^{(1)},\ldots,x^{(m)})$ に対し有効因子の高さは下に有界。第3章の評価を用いると
+\[h_{K_{R_m}}(y)\ge-mc\log P-O(\log P)-O_m(1).\]
+\section{余次元から得る係数}\label{incidence}
+超平面 $\Lambda$ を変数として双対射影空間を掛ける。各点でファイバーの接空間全体を $\Lambda$ が含まない開部分を取る。そこで $x^{(i)}\in\Lambda$ を全て課すと、$i$ 番目の点を動かした微分は第 $i$ 条件にだけ非零にできる。従って中心は滑らかで余次元 $m$。閉包を吹き上げ、この開部分を変えずに解消する。
+\[\pi:W\to R_m\times\check{\PP}^s,\quad K_W=\pi^*(K_{R_m}-(s+1)\che)+(m-1)E+G.\]
+$\che$ は双対側の超平面類、$E$ は開部分での例外因子の閉包、$G$ はそこに掛からない有効因子である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-1.3,0)--(2,0)node[right]{$z_1$};
+\draw[ax](0,-.65)--(0,2)node[above]{$z_2$};
+\fill[coral](0,0)circle(3pt);\fill[tealbook](1.2,1.68)circle(2.6pt);
+\draw[go](1.1,1.58)--(.12,.15);
+\draw[ax](6.3,0)--(9.6,0)node[right]{$u$};
+\draw[coral,line width=1.4pt](7.6,-.65)--(7.6,2.1)node[above]{$E$};
+\draw[go](8.75,1.4)--(7.72,1.4);\fill[tealbook](8.8,1.4)circle(2.6pt);
+\fill[coral](7.6,1.4)circle(3pt);
+\draw[go](5.79,.86)--(2.77,.86)node[midway,above]{$(u,v)\mapsto(u,uv)$};
+\end{tikzpicture}
+\captionof{figure}{$m=2$ の局所座標。左で両座標が同じ素点で消えると右では例外因子に移る。図は第一座標の付値が第二以下の場合。微分の行列式 $u$ から係数一が見える。}
+\end{panel}
+標数零で中心を避け、よい素点で入射が全て成立すれば、上の点 $w$ は還元後に $E$ に乗る。例外因子の局所方程式の付値が一以上になるので、他の場所の下界を合わせて $h_E(w)\ge\log q-O_m(1)$ となる。
+\section{最後に素イデアルを決める}\label{prime}
+$B=\pi^*(f^*A_0+\sum H_i+\che)$ は積への写像が像に双有理なので大きい。(V) を使って例外集合 $Z_m$ を固定する。中心、$\pi(Z_m)$、切断の零点、横断性の失敗を避けるのに、一つの多項式 $\Phi$ の非消滅を要求すれば十分である。これは族の上で恒等的には消えず、従って大きな $P$ で $t_P$ に制限しても恒等的には消えない。
+ここで $\deg\Phi$ 以上の $D_2$ で補題4.1を使う。有理素数 $p$ の上の $\mf p$ が選ばれたら、超平面の係数を整基底で各成分が $0,\ldots,p-1$ となる $\beta_j$ に持ち上げ、
+\[\Lambda_j\in\{\beta_j+pk:0\le k\le D_2\}\]
+を試す。各係数についての補間と、各点についての単項式空間の生成から、全組で $\Phi=0$ とはなり得ない。選んだ超平面には $h_F(\Lambda)\le[F:\Q]\mu\log P+O_m(1)$ が成り立つ。
+\[h_{K_W}(w)-\eta h_B(w)\ge\bigl(m(\lambda-c-\eta)-C_0\bigr)\log P-O_m(1).\]
+右辺の正の寄与は $(m-1)\lambda$、負の寄与のうち $m$ 倍されるのは $c,\eta$ の二つ。$C_0$ は $m$ によらない。まず $m$ を十分大きく固定し、次に $P$ を増やす。(V) の上界 $O_m(1)$ と矛盾し、命題3.2が示された。
+\clearpage
+\exercises
+\begin{exercise}
+$m=4$ のとき例外因子の係数は。
+\end{exercise}
+\begin{proof}[解答]
+$4-1=3$。
+\end{proof}
+\begin{exercise}
+なぜ $\Phi$ を決めるまで $D_2$ を待つか。
+\end{exercise}
+\begin{proof}[解答]
+例外集合が $m$ などに依存し、それを避けるのに必要な次数が先には分からないため。
+\end{proof}
+\begin{exercise}
+$p$ の代わりに $1$ を足してよいか。
+\end{exercise}
+\begin{proof}[解答]
+一般に還元が変わり、横断的な入射を失う。
+\end{proof}
+\begin{exercise}
+$\lambda-c=1/8,\eta=1/16,C_0=3$ ならどの $m$ から係数が正か。
+\end{exercise}
+\begin{proof}[解答]
+$m/16>3$ なので $49$ から。
+\end{proof}
+
+\chapter{全ての誤差指数に共通の開集合}\label{c6}
+\Cl{原典 pp.18–19 系7.1と定理1.5の証明。ここからは第1章の $X,L$ に戻り、$a$ は $a(X,L)$ を表す。}
+\section{豊富な有理因子の場合}\label{multiple}
+$A$ が豊富な有理因子で、開部分 $U$ に出会う幾何学的に整な正次元の $Y$ 全てが $a(Y,A)\le b$ を満たすとする。ただし $b\ge0$ とする。$mA$ を非常に豊富なカルティエ因子にすれば
+\[\alpha(Y,mA)=\max(0,a(Y,A)/m)\le b/m,\quad H_{mA,F}\asymp H_{A,F}^m.\]
+従って第2章で誤差を $\eps/m$ としたものを使い、$\#\{x\in U(F):H_{A,F}(x)\le T\}\ll T^{b+\eps}$ を得る。ここでの $m$ は第5章のファイバー積の回数とは無関係である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$H_{A,F}\le T$};\node[alt,text width=31mm](b)at(4.6,0){埋め込みで\\高さ $\ll T^m$};\node[blk,text width=31mm](c)at(9.2,0){冪は $(b+\eps)/m$\\元に戻して $b+\eps$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{因子と閾値の双方を変える。例えば $m=3$ のとき高さだけを三乗すれば指数を三倍に見積もってしまう。}
+\end{panel}
+\section{取り除く場所を二種類に分ける}\label{closed}
+一般の点を有理曲線が通るという仮定から、原典が使う BDPP の結果により $K_X$ は擬有効でなく $a>0$。さらに \ltref{Lehmann と Tanimoto の定理3.3} によれば、代数閉包上で $a(Y,L)>a$ となる部分多様体の合併は真閉集合 $X'$ に含まれる。合併の閉包はガロア不変なので、$F$ 上でこの $X'$ を取れる。
+大きさから $L\sim_\Q A+E$ と分解する。$A$ は豊富、$E$ は有効である。
+\[U=X\setminus(X'\cup\suppo E).\]
+ここで $U$ に出会う $Y$ 上では $L$ が大きく、$a(Y,L)\le a$。また $U(F)$ 上では $h_E$ が下に有界なので $h_A\le h_L+O(1)$ が成り立つ。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\filldraw[mist,draw=tealbook,rounded corners=4mm](0,0)rectangle(9.8,2.8);
+\filldraw[fill=sand,draw=coral](3.33,1.4)ellipse(2.12 and 1);
+\filldraw[fill=white,fill opacity=.67,draw=slate](6.48,1.4)ellipse(2.12 and 1);
+\node at(2.76,1.4){$X'$};\node at(6.97,1.4){$\suppo E$};
+\node at(.65,2.23){$U$};
+\end{tikzpicture}
+\captionof{figure}{左では閾値が大きくなり得る。右では高さの比較を保証していない。取り除く二集合が同じである必要はない。}
+\end{panel}
+\section{微小な豊富因子を加える}\label{perturb}
+$L$ がネフなので $L+\delta A$ は任意の正の有理数 $\delta$ で豊富。$Y$ の解消に引き戻すと、擬有効な $K_{\wt Y}+aL$ に $a\delta A$ を足しても擬有効だから、$a(Y,L+\delta A)\le a$ のままである。また
+\[H_{L+\delta A,F}\ll_\delta H_{L,F}^{1+\delta}\quad\text{on }U(F).\]
+第1節で $b=a$、誤差を $\delta$ として、点数は $\ll_\delta T^{(1+\delta)(a+\delta)}$。残るのは
+\[(1+\delta)(a+\delta)-a=\delta(a+1+\delta)\le\eps\]
+だけである。$0<\delta\le\min(1,\eps/(a+2))$ とすれば終わる。分解と $X'$ はこの選択に関与していない。
+\begin{example}[冪の余裕]
+$a=3/2,\ \eps=1/10$ なら $\delta=1/35$ で指数は $1926/1225$。目標の $8/5=1960/1225$ に収まる。
+\end{example}
+\exercises
+\begin{exercise}
+$b=2,m=4,\eps=1/5$ なら埋め込みでの指数は。
+\end{exercise}
+\begin{proof}[解答]
+$(2+1/5)/4=11/20$。
+\end{proof}
+\begin{exercise}
+$A$ の高さを $L$ の高さで上から抑える向きを確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$h_L=h_A+h_E+O(1)$ に $h_E\ge-O(1)$ を使う。
+\end{proof}
+\begin{exercise}
+ネフ性を豊富性に結び付けたのはどこか。
+\end{exercise}
+\begin{proof}[解答]
+$L+\delta A$ が豊富であるとしたところ。
+\end{proof}
+\begin{exercise}
+$a=1,\eps=1/10,\delta=1/30$ の最終指数は。
+\end{exercise}
+\begin{proof}[解答]
+$(31/30)^2=961/900<11/10$。
+\end{proof}
+
+\chapter{反標準次数が一の曲線を外す}\label{c7}
+\Cl{原典 p.19 系7.2。平面の一点を吹き上げた例と、そこにある有理点の下界は本巻の補足。}
+\section{どの曲線が危険か}\label{dp}
+$\Q$ 上の滑らかで幾何学的に整な del Pezzo 曲面で $L=-K_X$ とする。$a(X,L)=1$ である。幾何学的に整な曲線 $C$ の反標準次数 $e=L\cdot C$ と正規化の種数 $g$ を用いると
+\[a(C,L)>1\quad\Longleftrightarrow\quad 2-2g>e\quad\Longleftrightarrow\quad g=0,\ e=1.\]
+従ってこのような幾何学的な曲線を全て取り除けばよい。第6章の真閉集合に含まれるので有限本である。残部は空でない開集合で、系7.1により (V) の下で点数は $O_{X,\eps}(T^{1+\eps})$ になる。
+\begin{center}\small\begin{tabular}{lccc}\toprule 種数&反標準次数&閾値&一を超えるか\\\midrule 零&一&$2$&はい\\零&二&$1$&いいえ\\零&三&$2/3$&いいえ\\一&一&$0$&いいえ\\\bottomrule\end{tabular}\end{center}
+\section{自己交点を計算する}\label{adj}
+$e=1$ とする。ホッジ指数定理と随伴公式を使うと
+\[C^2\le 1/K_X^2,\qquad 2p_a(C)-2=C^2-1.\]
+$K_X^2\ge2$ なら整数 $C^2$ は零以下。算術種数 $p_a(C)$ は非負なので、右の式から $C^2=-1,\ p_a(C)=0$ だけが残る。従って滑らかな有理曲線である。逆に $(-1)$ 曲線なら随伴公式から $e=1$ となる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$e=1$\\$K_X^2\ge2$};\node[alt,text width=31mm](b)at(4.6,0){$-1\le C^2\le0$\\奇数に限る};\node[blk,text width=31mm](c)at(9.2,0){$C^2=-1$\\$p_a(C)=0$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$K_X^2=1$ では上限が一になり、$C^2=1$ も許す。原典は反標準系の特異な有理曲線も外す。}
+\end{panel}
+\section{平面の一点を吹き上げる}\label{blow}
+$\PP^2$ の一つの有理点を吹き上げ、直線の引き戻しを $H$、例外曲線を $E$ とする。$H^2=1,\ H\cdot E=0,\ E^2=-1$。$-K_X=3H-E$ の二乗は八。$E$ との交点数は一、それ以外の曲線では平面での次数 $d$ と中心での重複度 $m\le d$ により $3d-m\ge2d$。従って中井・モイシェゾンの判定法から $-K_X$ は豊富で、外す曲線は $E$ 一本である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[tealbook,very thick](-1.55,0)--(1.55,0);
+\foreach \i in {-1,0,1}{\draw[slate](\i,1.65)--(\i,-1.55);}
+\foreach \i in {-1,0,1}{\fill[tealbook](\i,0)circle(2.5pt);}\node[above left]at(-1.16,.01){$E$};
+\draw[go](2,0)--(5.2,0)node[midway,above]{吹き下ろし};
+\foreach \i in {-1,0,1}{\draw[slate]({7.4+\i*1.3},1.65)--({7.4-\i*1.3},-1.65);}
+\fill[coral](7.4,0)circle(3pt)node[right]{$p$};
+\end{tikzpicture}
+\captionof{figure}{右の三直線は一点で交わる。左の三本はその狭義変換の模式図。青緑の線は例外曲線を表し、各線の方向を一つの点として記録する。}
+\end{panel}
+$E\simeq\PP^1$ で制限した高さは通常の高さと定数倍の範囲で同じ。正の整数 $u,v\le B$ で共通因子がある対は
+\[\sum_{k=2}^B\floor{B/k}^2\le B^2\sum_{k=2}^\infty k^{-2}<\tfrac34 B^2\]
+以下である。最後は $k=2$ を分けて残りを積分で抑えた。従って互いに素な対は $B^2/4$ 個以上。$B$ を $T$ の適当な定数倍に取ると、$E$ 一本から $\gg T^2$ 点が得られる。この曲線を丸ごと残しては $0<\eps<1$ で上界が成立しない。
+\exercises
+\begin{exercise}
+$p_a=1,\ e=1$ のとき $C^2$ は。
+\end{exercise}
+\begin{proof}[解答]
+$0=C^2-1$ より一。$K_X^2\ge2$ では起きない。
+\end{proof}
+\begin{exercise}
+中心を通る直線の狭義変換の反標準次数は。
+\end{exercise}
+\begin{proof}[解答]
+$3-1=2$。閾値はちょうど一。
+\end{proof}
+\begin{exercise}
+正の互いに素な対をなぜ二で割らないか。
+\end{exercise}
+\begin{proof}[解答]
+両座標が正なら符号の取り方が既に固定される。
+\end{proof}
+\begin{exercise}
+序章と本章で、冪の上界に対して異なる効果を持つものは何か。
+\end{exercise}
+\begin{proof}[解答]
+序章の上界の対数は任意の正の誤差冪に入る。ここでは一本の曲線が二乗の下界を与えるので小さな誤差冪には入らない。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{高さと点の集中}
+\begin{indexsheet}
+\indexrow{primitive}{rational points}{有理点}{1 表題}
+\indexrow{pairs}{bounded height}{有界な高さ}{18 第7節}
+\indexrow{harmonic}{weak Manin conjecture}{弱い Manin 予想}{1 表題}
+\indexrow{threshold}{pseudo-effective}{擬有効}{3 第1節}
+\indexrow{threshold}{Fujita invariant}{Fujita 不変量}{3 第1節}
+\indexrow{examples}{hyperplane class}{超平面類}{19 第7節}
+\indexrow{weak}{empty boundary}{空の境界}{2 第1節}
+\indexrow{weak}{number field}{数体}{2 第1節}
+\indexrow{weak}{geometrically uniruled}{幾何学的に単線織的}{3 定理1.5前}
+\indexrow{weak}{big and nef}{大きくネフ}{3 第1節}
+\indexrow{level}{geometric genus}{幾何種数}{3 第1節}
+\indexrow{level}{projective curve}{射影曲線}{3 第1節}
+\indexrow{witness}{geometrically integral}{幾何学的に整}{8 命題3.2}
+\indexrow{witness}{positive dimension}{正次元}{8 命題3.2}
+\indexrow{excluded}{proper closed subset}{真閉部分集合}{8 第2節}
+\end{indexsheet}
+\clearpage
+\section*{剰余類と選択}
+\begin{indexsheet}
+\indexrow{diff}{subsequence}{部分列}{9 第4節}
+\indexrow{diff}{singular locus}{特異点集合}{9 第4節}
+\indexrow{plucker}{Veronese embedding}{ベロネーゼ埋め込み}{9 第4節}
+\indexrow{plucker}{linear span}{線形包}{9 第4節}
+\indexrow{plucker}{Grassmannian}{グラスマン多様体}{9 第4節}
+\indexrow{plucker}{Plücker coordinates}{プリュッカー座標}{9 式(4.3)}
+\indexrow{span}{geometric generic fibre}{幾何学的一般ファイバー}{10 式(4.4)}
+\indexrow{span}{monomial space}{単項式空間}{10 補題4.1}
+\indexrow{span}{transverse}{横断的}{10 補題4.1}
+\indexrow{weight}{prime ideal theorem}{素イデアル定理}{10 式(4.5)}
+\indexrow{heavy}{heavy class}{重い剰余類}{11 第4節}
+\indexrow{heavy}{algebraically independent}{代数的に独立}{11 第4節}
+\indexrow{heavy}{product formula}{積公式}{11 第4節}
+\indexrow{iso}{singular value}{特異値}{12 第4節}
+\indexrow{iso}{Frobenius norm}{フロベニウスノルム}{12 第4節}
+\end{indexsheet}
+\clearpage
+\section*{入射条件と開集合}
+\begin{indexsheet}
+\indexrow{fibre}{nonzero section}{非零切断}{13 第5節}
+\indexrow{fibre}{generic stalk}{一般茎}{13 第5節}
+\indexrow{fibre}{globally generated}{大域的に生成される}{13 第5節}
+\indexrow{incidence}{dual projective space}{双対射影空間}{14 第5節}
+\indexrow{incidence}{embedded tangent space}{埋め込まれた接空間}{14 第5節}
+\indexrow{incidence}{exceptional divisor}{例外因子}{14 第5節}
+\indexrow{incidence}{local Weil functions}{局所ヴェイユ関数}{14 第5節}
+\indexrow{prime}{integral basis}{整基底}{15 第5節}
+\indexrow{prime}{grid}{格子}{15 第5節}
+\indexrow{multiple}{very ample}{非常に豊富}{19 系7.1の証明}
+\indexrow{closed}{Galois group}{ガロア群}{19 定理1.5の証明}
+\indexrow{perturb}{compare heights}{高さを比較する}{19 定理1.5の証明}
+\indexrow{dp}{anticanonical degree}{反標準次数}{19 系7.2}
+\indexrow{adj}{Hodge index theorem}{ホッジ指数定理}{19 第7節}
+\indexrow{blow}{rational curves}{有理曲線}{19 系7.2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Kevin Barreto・Liam Price, \orig{\textit{Concentration of rational points, Hypothesis $K$, and the weak Manin conjecture}}（Hexagon 2612.02325v1）。
+
+\paragraph{射影版をたどる}
+\orig{Barreto と Price の原稿} はアフィン版と射影版を並行して扱う。射影版では境界を空にし、式(5.1)の $\eta_0$ は正の $\eta$ に等しい。第5章で $m\eta$ が現れたのはこのためである。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典 PDF&内容&本巻\\\midrule pp.1–3&式(V)、定理1.5&序章・第1章\\pp.5–8&閾値、構成可能性、命題3.2&第2–3章\\pp.9–12&式(4.1)–(4.8)、補題4.1&第3–4章\\pp.12–15&ファイバー積と吹き上げ&第5章\\pp.18–19&系7.1、定理1.5の証明&第6章\\p.19&系7.2、次数一の曲線&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{外から用いる二つの結果}
+\gvoiref{OpenAI 原稿の p.2 定理 A} は原典が式(V)の根拠として挙げるもの。\ltref{Lehmann と Tanimoto の p.5 定理3.3} は開集合を選ぶ幾何学的入力である。前者の例外集合を後者の真閉集合と同一視しない。
+\paragraph{数値例の検算}
+序章では $M\le20$ の表の行について原始整数対を直接列挙し、オイラー関数による二重和と照合した。第3章の行列式と第6章の指数を整数・有理数で計算した。
+\notice{二つの例を比べる}{射影直線の積でも平面の一点を吹き上げた曲面でも反標準因子の閾値は一である。最初の例では全面を数えられ、後の例では曲線を外す理由が具体的に分かる。}
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月02日　v01}\par
+
+\end{document}
