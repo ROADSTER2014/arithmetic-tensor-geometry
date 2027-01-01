@@ -1,0 +1,905 @@
+% !TeX program = xelatex
+% 2027-01-02 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第142巻　算術テンソル幾何と四脚テンソルの上側量子汎関数　v01},pdfsubject={七つの切り方と二種類の誤差},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第142巻\quad 算術テンソル幾何と四脚テンソルの上側量子汎関数}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.12174v1}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.12174v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\etcit}[1]{\href{https://arxiv.org/pdf/2612.39031v1}{#1}}
+\newcommand{\vzref}[1]{\href{https://arxiv.org/pdf/2611.34664v1}{#1}}
+\newcommand{\cvzref}[1]{\href{https://arxiv.org/pdf/1709.07851v3}{#1}}
+\newcommand{\etcg}[1]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\pM}{\preceq_M}
+\newcommand{\cutF}{\mathcal B}
+\newcommand{\cNodes}{\mathcal X}
+\newcommand{\mrge}{\operatorname{merge}}
+\newcommand{\fth}{F^\theta}
+\newcommand{\wth}{w_\theta}
+\newcommand{\unitT}[1]{\langle #1\rangle}
+\newcommand{\jirr}{\mathcal I}
+\newcommand{\sgrp}{\mathfrak S}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,142};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第142巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){四脚テンソルの上側量子汎関数};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){七つの切り方と二種類の誤差};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \x/\lab in {-43/A,-14/B,14/C,43/D}{
+\node[white] at(\x,24){$\lab$};}
+\foreach \y in {12,3,-6,-15,-24}{
+\draw[white!24!ink,thin](-51,\y)--(51,\y);}
+\foreach \i in {1,2,3,4,5}{
+\foreach \j in {1,2,3,4}{
+\pgfmathsetmacro{\xx}{(\j-2.5)*28.5}
+\pgfmathsetmacro{\yy}{21-9*\i}
+\ifnum\i=5
+\ifnum\j<3
+\fill[sun](\xx,\yy)circle(2.7);
+\else
+\fill[sea](\xx,\yy)circle(2.7);
+\fi
+\else
+\ifnum\i=\j
+\fill[sun](\xx,\yy)circle(2.7);
+\else
+\fill[sea](\xx,\yy)circle(2.7);
+\fi\fi}}
+\draw[white,rounded corners=2mm](-53,-28.5)rectangle(53,-19.5);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle S\preceq_M T\qquad\Longrightarrow\qquad F^\theta(S)\le F^\theta(T)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+四つの場所を二色に塗る。両方の色を使い、色を一斉に交換したものは同じとみなす。全部で七通りある。表紙の五行にはそのうち五通りしかない。残りの二通りを書き加えると、最後の行との間で何が起こるだろうか。
+
+一行ごとにテンソルを行列に直す。その階数を手掛かりに、誤差を二種類許しても大小関係が保たれる量を調べる。核心は、整数係数の検査を一つ見つけて、誤差の両方を同時に抑えるところにある。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Tokuhiro Eto, \orig{\textit{Modular points in the asymptotic spectrum of rational tensors}}（Hexagon 2612.12174v1）。\sourcepageref{Tokuhiro Eto の第1版}（2026年12月30日）、全39ページ。原典 pp.37–38 は Lean 4 による確認を著者が報告し、AI による導出と執筆を記す。ここではその形式化を入手して再実行していない。
+\section*{前提と範囲}
+主題は原典 p.3 の系 B、p.22 の系7.2と p.30 の証明。第7章までで算術的被覆補題の論証を追う。全てのスペクトル点について同じ結論が出るとは仮定しない。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{列が脚、行が二分割。橙と青緑に分けた二組が行列の行と列の添字になる。白枠の行は二本ずつに分けている。}
+\chapterfree{一つの内部の切り方を許す}\label{map}
+\noindent まずどの脚をまとめるかを決め、二分割の族から数値を作る。第3章で近似の定義を与え、第4–6章で整数係数の検査を組み立てる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　四つの脚}\\七つの二分割\\行列化の階数};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　共通細分}\\脚の併合\\六十三の族};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　上側汎関数}\\ヤング図形\\幾何平均との違い};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　二種類の誤差}\\比較の定義\\被覆補題};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　階数の配分}\\語を振り分ける\\立方体での鳩の巣原理};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　整数の検査}\\一本の脚の条件\\内部での条件};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　検査が残すもの}\\転置した射影\\整数の隔たり};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　一般の冪へ}\\有理数体上の分解\\比較の移行};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 最終章で一般のテンソルを扱う。第1章の数え上げが、最後に四つの脚の全ての非交差族を保証する。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　七つの行列の作り方}\label{zero}
+\Cl{原典 pp.5–7、定義2.1–2.9、例2.5。添字は小さい整数を使う。}
+\section{四方向に添字を持つ表}\label{legs}
+有理数の配列 $t=(t_{abcd})$ を考える。添字 $a,b,c,d$ が動く場所を脚 $A,B,C,D$ と呼び、脚の集合を $V$ とする。各脚に座標空間を対応させれば、配列は四つの空間のテンソル積の元となる。脚の数と各脚の次元を混同しない。
+\begin{definition}
+二分割 $b=\{X,V\setminus X\}$ は両側が非空で、順序を付けない。$X$ 側の添字の組を行、反対側を列に取った行列を $X$ による行列化といい、その階数を $R_X(t)$ または $R_b(t)$ と書く。列空間を $\supp_X(t)$ と書く。
+\end{definition}
+側を交換すると転置になるから階数は同じ。空集合と全体を除く部分集合は十四個、補集合で対にして七個残る。
+\begin{center}\small\begin{tabular}{ll}\toprule 大きさ&二分割\\\midrule 一対三&$A\mid BCD,\ B\mid ACD,\ C\mid ABD,\ D\mid ABC$\\二対二&$AB\mid CD,\ AC\mid BD,\ AD\mid BC$\\\bottomrule\end{tabular}\end{center}
+ここで $AB$ は集合 $\{A,B\}$ の略記とした。以後、片側を指定するだけでも二分割を表せる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$t_{abcd}$};\node[alt,text width=31mm](b)at(4.6,0){行 $(a,b)$\\列 $(c,d)$};\node[blk,text width=31mm](c)at(9.2,0){$R_{AB}(t)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{添字の並べ方を変えた後に通常の行列階数を計算する。和を取って次元を減らす操作は行わない。}
+\end{panel}
+\section{等しい添字を結ぶ例}\label{wires}
+$A,B$ の次元を二、$C,D$ の次元を一とし、
+\[u=e_1\otimes e_1\otimes1\otimes1+e_2\otimes e_2\otimes1\otimes1.\]
+$A$ を切り離せば二次の単位行列になる。$AB$ を同じ側に置けば一列で、列は零でないから階数一である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$A$};\node[blk](b)at(2.1,0){$B$};
+\node[blk]at(4.2,0){$C$};\node[blk]at(6.3,0){$D$};
+\draw[tealbook,thick](a)--(b);\node at(.55,.49){$2$};
+\draw[coral,dashed,very thick](1.05,-.85)--(1.05,.9);
+\draw[slate,dashed,very thick](3.15,-.85)--(3.15,.9);
+\node[below]at(1.05,-.85){$R_A=2$};
+\node[below]at(3.15,-.85){$R_{AB}=1$};
+\end{tikzpicture}
+\captionof{figure}{同じ添字を結ぶ青緑の線を横切るかどうかで階数が決まる。橙は横切り、灰色は横切らない。}
+\end{panel}
+同じ作り方で二本の脚 $i,j$ のみに大きさ $m$ の単位行列を置いたものを $u_{ij}(m)$ と書く。二分割が $i,j$ を分ければ階数 $m$、分けなければ一である。
+\section{各脚で別々に作用する写像}\label{local}
+$S=(\bigotimes_{v\in V}M_v)T$ と書けるとき、$S$ を $T$ の制限といい $S\le_{\Q}T$ と表す。行列化すれば
+\[S_{X\mid X^c}=\Bigl(\bigotimes_{v\in X}M_v\Bigr)T_{X\mid X^c}\Bigl(\bigotimes_{v\notin X}M_v\Bigr)^{\mathsf T}.\]
+従って全ての $R_X$ は増えない。脚ごとに空間を直和して共通ブロックだけを残す直和 $\oplus$ では行列化はブロック対角、脚ごとに積を取る $\otimes$ ではクロネッカー積となる。階数はそれぞれ加法的、乗法的である。
+\exercises
+\begin{exercise}
+一般に $k$ 本の脚に二分割はいくつあるか。
+\end{exercise}
+\begin{proof}[解答]
+$(2^k-2)/2=2^{k-1}-1$ 個。
+\end{proof}
+\begin{exercise}
+$u_{AC}(3)$ の $R_{AB}$ と $R_{AC}$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+前者は二脚を分けるので三、後者は分けないので一。
+\end{proof}
+\begin{exercise}
+直和の行列化には零行や零列もあり得るか。
+\end{exercise}
+\begin{proof}[解答]
+ある。行の側だけでも異なる直和ブロックの添字が混ざれば全て零になり得るが、階数には寄与しない。
+\end{proof}
+
+\chapter{分けられない脚を先にまとめる}\label{c1}
+\Cl{原典 pp.15、17–21、定義5.1、定義6.1と6.3、補題6.8と命題6.9。族の個数は脚を区別して数える。}
+\section{交差は四つの交わりで決まる}\label{cross}
+二分割 $X\mid X^c$ と $Y\mid Y^c$ が交差するとは、$X\cap Y,\ X\cap Y^c,\ X^c\cap Y,\ X^c\cap Y^c$ が全て空でないこととする。どの二つも交差しない族を層状族と呼ぶ。共通の基準脚を含まない側を選ぶと、二集合は一方が他方に含まれるか互いに素になる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,5.25}{
+\begin{scope}[shift={(\x,0)}]
+\draw[tealbook,thick](-1.6,-1.2)rectangle(1.6,1.2);
+\draw[tealbook](-1.6,0)--(1.6,0);\draw[coral](0,-1.2)--(0,1.2);
+\node at(-.8,.6){$A$};\node at(.8,.6){$B$};
+\end{scope}}
+\node at(-.8,-.6){$C$};\node at(.8,-.6){$D$};
+\node at(4.45,-.6){$\varnothing$};\node at(6.05,-.6){$C,D$};
+\node at(0,-1.65){$AB\mid CD,\ AC\mid BD$};
+\node at(5.25,-1.65){$AB\mid CD,\ A\mid BCD$};
+\end{tikzpicture}
+\captionof{figure}{横線と縦線が二分割に対応する。左の四室には全て脚があり、右の左下は空。交差の有無は側の選び方に依存しない。}
+\end{panel}
+一本を切り離す分割は何とも交差しない。二対二はどの二つを選んでも左図と同じである。従って表紙の最後の行と、そこにない二行とは交差する。
+\section{二対二の分割でも内部とは限らない}\label{refinement}
+\begin{definition}
+族 $\cutF$ のどの分割でも別々の側に出ない二脚を同値とする。同値類の分割 $p=p(\cutF)$ が最も粗い共通細分である。一方の側がちょうど一個の同値類になる二分割を除き、残りを内部の分割と呼ぶ。
+\end{definition}
+$A\mid BCD$ を単に $A$ と略す。次の三行で同じ $AB\mid CD$ の位置づけがどう変わるかを比較する。
+\begin{center}\small\begin{tabular}{lll}\toprule 族に入れるもの&同値類&$AB\mid CD$ は内部か\\\midrule $AB\mid CD$&$AB,\ CD$&いいえ\\$AB\mid CD,\ A$&$A,\ B,\ CD$&いいえ\\$AB\mid CD,\ A,\ C$&$A,\ B,\ C,\ D$&はい\\\bottomrule\end{tabular}\end{center}
+各同値類の脚の空間を一緒にテンソル積し、一つの新しい脚にする操作を $\mrge_p$ と書く。各分割は新しい脚の二分割を定める。行列の添字を並べ直すだけなので、その階数を変えない。二行目の $CD$ は合併後の一本である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$A,B,C,D$};\node[alt,text width=31mm](b)at(4.6,0){$C,D$ を併合};\node[blk,text width=31mm](c)at(9.2,0){$A,B,CD$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{表の二行目。行列化で $CD$ を一側に取ることは、併合した後の一本の脚を切ることに等しい。}
+\end{panel}
+\section{六十三通りを数える}\label{families}
+四本を一本ずつ切り離す分割は好きな部分集合を取れる。二対二は無しか三通りのどれか。空族を除いて $2^4(1+3)-1=63$。内部の分割を持つには二対二を一つ選び、両側で一本切りを少なくとも一つずつ選ぶ。$3\cdot3\cdot3=27$ 通りである。
+\begin{center}\small\begin{tabular}{rrrrrr}\toprule 族の大きさ&1&2&3&4&5\\\midrule 内部なし&7&18&10&1&0\\内部一つ&0&0&12&12&3\\\bottomrule\end{tabular}\end{center}
+例えば $AB\mid CD$ を固定し、$A,B$ のどちらか一方、$C,D$ のどちらか一方を選ぶと四通り。二対二の選び方三通りと合わせ、下段の大きさ三の欄は十二になる。
+\begin{example}
+五本では $A,\ C,\ AB\mid CDE,\ CD\mid ABE$ を取る。$E$ を基準脚にした側は $\{A\},\{C\},\{A,B\},\{C,D\}$ で層状である。共通細分は五つの単集合で、後二つが内部になる。四本から五本に移ると、この種の族を別に検討しなければならない。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}
+交差しないことを基準脚で判定できるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+選ばなかった両側の共通部分には基準脚がいる。残り三つのどれかが空であることは、選んだ側が互いに素または包含関係にあることと同値。
+\end{proof}
+\begin{exercise}
+二対二を使わない非空族はいくつあるか。
+\end{exercise}
+\begin{proof}[解答]
+$2^4-1=15$ 個。全て内部なし。
+\end{proof}
+\begin{exercise}
+$AB\mid CD,\ A,\ B$ では内部の分割がない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$C,D$ を分ける分割がなく $CD$ が一個の同値類なので、最初の二対二も一本切りに変わる。
+\end{proof}
+\begin{exercise}
+五本の例から $A$ を外すと何が起こるか。
+\end{exercise}
+\begin{proof}[解答]
+$AB$ が同値類となる。$AB\mid CDE$ は内部でなくなり、$CD\mid ABE$ は両側とも二つ以上の類を含むので内部のままである。
+\end{proof}
+
+\chapter{行列の階数を超えて}\label{c2}
+\Cl{原典 pp.7–8、11–17、定義4.4と5.4、補題4.6、定理5.8。対数は底二とする。}
+\section{幾何平均は直和でどう動くか}\label{mean}
+族 $\cutF$ 上の確率分布 $\theta$ に対し、正の重みを持つ分割だけを積に入れて
+\[\wth(t)=\prod_{b\in\supp\theta}R_b(t)^{\theta(b)},\qquad \wth(0)=0.\]
+階数の性質から制限で増えず、積で掛け算になる。しかし直和で足し算になるとは限らない。表紙の五つに均等に重みを付け、原典の注意5.3で用いる二つの線の太さを変えてみる。$u=u_{AB}(2),\ v=u_{AC}(3)$ とする。
+\begin{center}\small\begin{tabular}{lrrrrrr}\toprule & $A$&$B$&$C$&$D$&$AB$&$\wth^5$\\\midrule $u$&2&2&1&1&1&4\\$v$&3&1&3&1&3&27\\$u\oplus v$&5&3&4&2&4&480\\\bottomrule\end{tabular}\end{center}
+\[\wth(u)+\wth(v)=4^{1/5}+27^{1/5}\simeq3.253,\qquad \wth(u\oplus v)=480^{1/5}\simeq3.438.\]
+この差は後で重要になる。幾何平均をそのまま足し算できるものとして使うと、算術的被覆の論証が成り立たない。
+\begin{panel}
+\begin{tikzpicture}[x=2.48cm,y=.78cm]
+\fill[tealbook](0,1)rectangle(1.3195,1.58);
+\fill[coral](1.3195,1)rectangle(3.2527,1.58);
+\fill[slate](0,-.1)rectangle(3.4375,.48);
+\node[right]at(3.26,1.29){$3.253$};
+\node[right]at(3.44,.19){$3.438$};
+\node[left]at(0,1.29){和};\node[left]at(0,.19){直和};
+\end{tikzpicture}
+\captionof{figure}{上が二つを別々に測って足した値、下が直和してから測った値。目盛りは同じである。}
+\end{panel}
+\section{分割ごとのエントロピーを同時に取る}\label{upper}
+各 $b$ の一側 $X$ の空間を $V_X$ とする。Schur–Weyl 双対性により、対称群 $\sgrp_n$ が $n$ 個の因子を置換する空間には
+\[V_X^{\otimes n}\cong\bigoplus_{\lambda\vdash n}\mathbb S_\lambda(V_X)\otimes[\lambda]\]
+という分解がある。$\lambda=(\lambda_1,\lambda_2,\ldots)$ は和が $n$ の非増加な整数分割、$[\lambda]$ は対応する既約表現である。$P^b_\lambda$ をこの型の成分への射影とする。全脚を同時に置換して不変な空間では両側から定めた射影が一致し、交差しない分割の射影は可換である。\cvzref{Christandl、Vrana、Zuiddam の第3版} の補題3.1–3.2を使う。
+\begin{definition}
+確率ベクトル $p$ の Shannon エントロピーを $H(p)=-\sum_{p_i>0}p_i\log_2p_i$ とする。$t\ne0$ の上側量子汎関数は
+\[\log_2\fth(t)=\sup\left\{\sum_b\theta(b)H(\lambda_b/n):\ \prod_b P^b_{\lambda_b}t^{\otimes n}\ne0\right\},\]
+ただし $n\ge1,\ \lambda_b\vdash n$ とし、$\fth(0)=0$ とする。
+\end{definition}
+$b$ ごとに別々に最大値を選んでいない。同じ冪の中で射影を全て通った後に零でないことが必要である。重み零の分割は外してよい。型を全て足すと恒等写像なので、他の射影を通った非零ベクトルを残す型が少なくとも一つある。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$t^{\otimes n}$};\node[alt,text width=31mm](b)at(4.6,0){同時に残る\\型を選ぶ};\node[blk,text width=31mm](c)at(9.2,0){エントロピーの\\重み付き和};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{分割 $b$ の列空間は次元 $R_b(t)$。現れる型の行数はこの次元以下である。}
+\end{panel}
+$s$ 個以下の値を取る分布のエントロピーは $\log_2s$ 以下。従って $\fth(t)\le\wth(t)$ となる。
+\section{どの成分で等号になるか}\label{spectral}
+\begin{definition}
+スペクトル点 $g$ とは、通常の制限に単調で、直和で加法的、積で乗法的、大きさ一の単位テンソルで一となる非負実数値の量である。ここで同時既約とは、各脚の台を全空間とした代表に、ある有限群が各脚で既約に作用し、全脚への同時作用がその代表を固定することをいう。
+\end{definition}
+内部の分割が高々一つなら、併合後に一本切りと高々一つの別の行列化が残る。併合後の幾何平均を $w$ と書く。原典の命題7.3と系7.11から次の三点を使う。
+\begin{center}\small\begin{tabular}{ll}\toprule 性質&内容\\\midrule 一&併合後の上側量子汎関数 $g$ は複素数体上のスペクトル点\\二&全ての複素テンソルで $g\le w$\\三&同時既約な成分で $g=w$\\\bottomrule\end{tabular}\end{center}
+根拠は \vzref{Vrana と Zuiddam の第1版} の定理2.4、命題5.1、定理6.8にある。一本切りに任意のスペクトル点を一つ加えた幾何平均に、同時既約類上で一致するスペクトル点を構成できる。その一つに内部の行列化階数を使う。構成した点は $w$ 以下であり、$w$ 以下の最大のスペクトル点が上側量子汎関数だから、同時既約類上では両者とも $w$ に一致する。以上は引用する複素数体上の結果である。
+\notice{最初の表の読み直し}{二脚だけを結ぶテンソルは同時既約類に属する。従って $\fth(u\oplus v)=\fth(u)+\fth(v)=4^{1/5}+27^{1/5}$。表の大きい方はあくまで幾何平均である。}
+\exercises
+\begin{exercise}
+$\lambda=(2,2),\ n=4$ のエントロピーはいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$(1/2,1/2)$ のエントロピーなので一。
+\end{proof}
+\begin{exercise}
+行列化の階数が一ならその分割から得るエントロピーはいくらか。
+\end{exercise}
+\begin{proof}[解答]
+行数が一以下、従って $(n)$ だけで零。
+\end{proof}
+\begin{exercise}
+$\theta$ を一つの分割に集中させると $w$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+その行列化階数になる。二脚に併合すれば上側量子汎関数も同じ値である。
+\end{proof}
+\begin{exercise}
+$w(u\oplus v)$ の五乗の $480$ を確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+階数は直和で足すから $5\cdot3\cdot4\cdot2\cdot4=480$。
+\end{proof}
+
+\chapter{二種類の誤差を許す比較}\label{c3}
+\Cl{原典 pp.8–10、定義3.1と3.5–3.7、補題3.9、pp.22–24 の定理7.1、系7.2、定理7.6。}
+\section{誤差をどの順番で指定するか}\label{dyadic}
+通常の漸近制限では、$T^{\otimes n}$ を $2^{o(n)}$ 個直和し、各脚の線形写像で $S^{\otimes n}$ を正確に作る。算術的な比較では写像の成分に制限を加え、代わりに二つの誤差を許す。
+\begin{definition}
+分母が二の冪の有理数を二進有理数という。ここでは既約分母と絶対値がともに $2^h$ 以下なら高さ $h$ 以下と呼ぶ。$\Z[1/2]$ で計算する。$2$ 進数体の全ての元を使うわけではない。
+\end{definition}
+$\eps>0$ と整数 $c\ge1$ を任意に指定する。ある整数 $K,N$ が取れて、全ての整数 $n\ge N$ について
+\[S^{\otimes n}=\sum_{\ell=1}^{\mu}\Bigl(\bigotimes_{v\in V}M_{\ell,v}\Bigr)T^{\otimes n}+G_n+L_n\]
+と書け、以下を満たすとき $S\pM T$ と書く。$S,T$ は有理テンソルである。
+\begin{center}\small\begin{tabular}{ll}\toprule 対象&条件\\\midrule コピー数&$0\le\mu\le2^{\eps n}$\\各脚の行列&全成分が高さ $Kn$ 以下の二進有理数\\整除性の誤差&全成分で $G_n(x)\in2^{cn}\Z$\\実数での誤差&全成分で $\abs{L_n(x)}\le2^{-cn}$\\\bottomrule\end{tabular}\end{center}
+$\mu=0$ のとき主項は零。必要な精度 $c$ を決めた後に高さの定数 $K$ が決まる。これが証明の難所になる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\eps,c$};\node[alt,text width=31mm](b)at(4.6,0){$K,N$};\node[blk,text width=31mm](c)at(9.2,0){各 $n$ の行列と\\二つの誤差};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左から順に選ぶ。$K$ が分かった後で $c$ を大きくすると、前に選んだ行列が使える保証はなくなる。}
+\end{panel}
+\clearpage
+\section{保たれる操作}\label{elementary}
+$S\pM T$ から固定した $l$ に対し $S^{\otimes l}\pM T^{\otimes l}$ が従う。$ln$ 乗での式を精度 $c$、コピー数の指数 $\eps/l$ で読み直せばよい。高さの係数は $Kl$ まで許す。
+また整数行列による制限で左辺を小さく、または右辺の供給源を増やしても比較を保つ。左に作用する整数行列のテンソル冪の各行の絶対値和は $C^n$ 以下。実誤差のため初めから $c+\ceil{\log_2\max(C,1)}$ の精度を使う。整除性は整数係数で保たれ、新たな行列の高さも線形に収まる。右辺で先に整数写像を使う場合も主項の行列を合成すればよい。
+最後に脚を併合すると、一つの新しい脚の行列は元の行列のテンソル積になる。高さは定数倍で済み、誤差の数値は添字を並べ直すだけである。
+\section{示すべきことを一つに絞る}\label{modular}
+\begin{theorem}
+$\cutF$ は四本の脚の層状族、$\theta$ はその上の確率分布とする。原典の系 B、系7.2の主張は、有理テンソルについて
+\[S\pM T\quad\Longrightarrow\quad\fth(S)\le\fth(T).\]
+すなわち上側量子汎関数はモジュラーなスペクトル点である。
+\end{theorem}
+非零重みの族で脚を併合する。その後の脚の集合を改めて $V$、一本切りの脚の添字集合を $I$ とする。内部があれば片側を $S_0$ と選び、集合族を $\cNodes=\{\{i\}:i\in I\}\cup\{S_0\}$ と書く。なければ最後の項を除く。各 $X$ の重み $\theta_X$ は正で総和は一。$w(t)=\prod_{X\in\cNodes}R_X(t)^{\theta_X}$、$w(0)=0$ とする。
+\begin{lemma}
+原典の定理7.6を算術的被覆補題と呼ぶ。複素数体上のスペクトル点 $g$ が全てのテンソルで $g\le w$ を満たし、特定の非零整数テンソル $a$ で $g(a)=w(a)$ とする。有理テンソル $a_1,\ldots,a_q$ に対し
+\[a\pM\bigoplus_{j=1}^q a_j\quad\Longrightarrow\quad w(a)\le\sum_{j=1}^q w(a_j).\]
+\end{lemma}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){整数の目標 $a$\\$g(a)=w(a)$};\node[alt,text width=31mm](b)at(4.6,0){誤差を許す\\直和からの比較};\node[blk,text width=31mm](c)at(9.2,0){個別に測った\\$w(a_j)$ の和};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右側に等号条件は不要。直和全体を $w$ で測らず、各項に分けて抑えることが補題の強さである。}
+\end{panel}
+\clearpage
+\exercises
+\begin{exercise}
+$13/8$ の高さは最小の非負整数でいくつか。
+\end{exercise}
+\begin{proof}[解答]
+既約分母が八、絶対値は二未満なので三。
+\end{proof}
+\begin{exercise}
+$M$ の成分の高さが $Kn$ 以下のとき、$2^{Kn}M$ はどのような行列か。
+\end{exercise}
+\begin{proof}[解答]
+整数行列で、各成分の絶対値は $2^{2Kn}$ 以下。分母が二の冪であることを使う。
+\end{proof}
+\begin{exercise}
+$c=2,\ n=3$ で $G_n$ の一成分に $192$ を使えるか。
+\end{exercise}
+\begin{proof}[解答]
+$192=3\cdot64$ なのでこの条件を満たす。絶対値を小さくする条件は $L_n$ に課される。
+\end{proof}
+\begin{exercise}
+一般に $g$ を比較の両辺にすぐに適用できない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+スペクトル点の単調性は通常の制限についてのもの。二つの誤差を加えた式に対しては別の証明を要する。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{階数の不足を分割ごとに集める}\label{c4}
+\Cl{原典 pp.24–26、補題7.7と定理7.6の証明の前半。以下、第6章の終わりまで被覆補題を証明する。}
+\section{直和の冪を語で展開する}\label{words}
+$a$ の脚の次元を $d_v$、$d=\prod_vd_v$、$\kappa=\max(1,\norm a_\infty)$ とする。直和が零なら $2^c>\kappa$ を選ぶ。$a^{\otimes n}=G_n+L_n$ から $L_n$ が整数になり、各成分の絶対値が一未満だから零。$G_n$ の成分も絶対値が $2^{cn}$ 未満の倍数なので零。$a\ne0$ に反する。
+
+以後 $q\ge1$。結論が偽なら $\eta>0$ があって $\sum_jw(a_j)\le2^{-\eta}w(a)$。語 $J=(j_1,\ldots,j_n)\in\{1,\ldots,q\}^n$ と $a_J=a_{j_1}\otimes\cdots\otimes a_{j_n}$ を用いて
+\[\Bigl(\bigoplus_j a_j\Bigr)^{\otimes n}\cong\bigoplus_J a_J.\]
+和は巨大だが、各項でどの切り方の階数が目標に対して最も小さいかを選べる。
+\[\rho_X(J)=\frac{R_X(a_J)}{R_X(a)^n},\qquad X(J)\in\arg\min_{X\in\cNodes}\rho_X(J).\]
+同点のときは固定した順で決める。正の重みの幾何平均は最小値以上なので
+\[\min_X\rho_X(J)\le\prod_X\rho_X(J)^{\theta_X}=\frac{w(a_J)}{w(a)^n}.\]
+\section{不足が指数的に増幅される}\label{assign}
+同じ $X$ に割り当てられた語について足せば
+\[\begin{aligned}\sum_{J:X(J)=X}\frac{R_X(a_J)}{R_X(a)^n}&\le\sum_J\min_Y\rho_Y(J)\\&\le\frac{\sum_Jw(a_J)}{w(a)^n}=\left(\frac{\sum_jw(a_j)}{w(a)}\right)^n\le2^{-\eta n}.\end{aligned}\]
+最後の等号は積に関する乗法性と多項展開だけである。直和についての加法性は使わない。
+\begin{example}
+比の選び方だけを二列の数で試す。二文字の比を $(1/8,1)$ と $(1,1/8)$ とし、重みを半分ずつとする。二文字語では
+\begin{center}\small\begin{tabular}{lrrl}\toprule 語&第一列&第二列&割当先\\\midrule $11$&$1/64$&$1$&第一列\\$12$&$1/8$&$1/8$&第一列\\$21$&$1/8$&$1/8$&第一列\\$22$&$1$&$1/64$&第二列\\\bottomrule\end{tabular}\end{center}
+選ばれた値の和は $18/64$。幾何平均からの上界は $(2/\sqrt8)^2=1/2$。この表は割当規則の算例で、比較の成立を主張する例ではない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){各語の最小比};\node[alt,text width=31mm](b)at(4.6,0){同じ列に集めて\\$2^{-\eta n}$ 以下};\node[blk,text width=31mm](c)at(9.2,0){コピー数を掛けても\\$2^{-\eta n/2}$ 以下};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$\eps=\eta/2$ と決めた理由。次元そのものが小さい必要はなく、目標の対応する階数に比べて小さければよい。}
+\end{panel}
+精度は $2^c\ge2d^2\kappa$ となる整数を選ぶ。$\eps,c$ を固定して比較の定義から $K,N$ を得る。各コピーで主項をさらに語に分け、$x_{\ell,J}=(\bigotimes_v M_{\ell,v})a_J$ と書く。行列は語に対応する列だけを取る。
+\section{多くの短い整数解を探す}\label{cube}
+\begin{lemma}
+$\Q^D$ 上の $M$ 本の線形形式が $\{0,1\}^D$ 上で整数値を取り、その絶対値が $\beta$ 以下とする。共通核に、成分が $-1,0,1$ のベクトルで張られた部分空間 $Y$ があって
+\[\dim Y\ge D-M\log_2(2\beta+1).\]
+\end{lemma}
+\begin{proof}
+値の組は高々 $(2\beta+1)^M$ 通り。ある一つの値を取る点の集合 $F$ は少なくとも $2^D/(2\beta+1)^M$ 個の点を含む。$x_0\in F$ を固定して $F-x_0$ の張る空間を $Y$ とする。差だから共通核に入り、各座標は指定した三値である。$\dim Y=r$ なら $r$ 座標への射影で単射なものがある。固定した座標で $F-x_0$ の値は二通りしかないから $\#F\le2^r$。対数を取ればよい。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.85cm]
+\node[blk](a)at(0,0){$(1,0,0)$};
+\node[blk](b)at(3.45,1){$(0,1,0)$};
+\node[blk](c)at(3.45,-1){$(0,0,1)$};
+\node[alt](d)at(7.65,1){$(-1,1,0)$};
+\node[alt](e)at(7.65,-1){$(-1,0,1)$};
+\draw[go](a)--(b);\draw[go](a)--(c);
+\draw[go](b)--node[above]{$-x_0$}(d);\draw[go](c)--node[above]{$-x_0$}(e);
+\end{tikzpicture}
+\captionof{figure}{$\psi(x)=x_1+x_2+x_3$ が一になる三頂点。左端を固定点にして引くと、右の二本が核を張る。一般の補題の下界には余裕がある。}
+\end{panel}
+\exercises
+\begin{exercise}
+比の二列の例で同点を両方とも第二列に送ると最小値の総和は変わるか。
+\end{exercise}
+\begin{proof}[解答]
+変わらない。割当先ごとの和は変わるが総和は同じである。
+\end{proof}
+\begin{exercise}
+$a\ne0$ なら $R_X(a)^n$ で割れる理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+非零成分はどの行列化でも残るので全ての階数が正である。
+\end{proof}
+\begin{exercise}
+差ベクトルは三値なのに証明の上界が $3^r$ でなく $2^r$ なのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+座標ごとに引く値が固定。零を引けば零か一、一を引けば負一か零で二通りだけである。
+\end{proof}
+\begin{exercise}
+$\beta$ が $2^{an}$ 以下なら一つの形式による余次元の損はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$\log_2(2\beta+1)\le an+\log_2 3$。$a\ge0$ が固定なら $O(n)$。
+\end{proof}
+
+\chapter{葉の条件を満たした空間の中で}\label{c5}
+\Cl{原典 pp.25–27、定理7.6の証明 (a)–(f)。検査ベクトルは標準座標の双対と同一視する。}
+\section{一本の脚から始める}\label{leaf}
+$i\in I$ を一本切りに対応する葉と呼ぶ。$X(J)=\{i\}$ である項を調べる。$M_{\ell,i}$ を通った後の列空間を全て足して
+\[U_i=\sum_{\ell,J:X(J)=\{i\}}M_{\ell,i}\bigl(\supp_i(a_J)\bigr).\]
+この記法で $\ell$ は $1$ から $\mu$ を動く。列空間は $\Q$ 上定義されており、分母を払った整数ベクトルを基底にできる。各 $a_j$ と分割 $X$ について基底を先に固定し、その全成分の絶対値と一の最大を $h$ とする。供給側の脚の次元の上限を $e\ge1$、脚の数を $m$ とする。
+積基底の大きさは最大 $h^n$、項数は $\supp_i(a_J)$ ごとに $R_i(a_J)$ 本。行列の分母を $2^{Kn}$ で払う。$U_i$ を張る整数ベクトルの本数と成分の上限は
+\[M_i\le2^{-\eta n/2}R_i(a)^n,\qquad \norm u_\infty\le e^nh^n2^{2Kn}.\]
+立方体上で $y\mapsto\langle y,u\rangle$ は絶対値 $d_i^ne^nh^n2^{2Kn}$ 以下の整数を取る。第4章の補題で、$Y_i\subset U_i^\perp$ に三値ベクトルの基底を取れ、
+\[\codim Y_i\le \lambda n\,2^{-\eta n/2} R_i(a)^n,\qquad \lambda=2mK+2\log_2d+m\log_2e+\log_2h+2.\]
+$i\notin I$ では全空間と標準基底を使う。$\lambda$ は $K$ に依存するが、$n$ に依存しない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){語の積基底};\node[alt,text width=31mm](b)at(4.6,0){分母を払う\\整数の制約};\node[blk,text width=31mm](c)at(9.2,0){三値ベクトルで\\張る $Y_i$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{制約ベクトルの成分は指数的に大きくてもよい。立方体の議論ではその対数しか余次元の損に現れない。}
+\end{panel}
+\section{内部の分割をどこで処理するか}\label{node}
+内部の分割があるとする。$S_0$ に含まれる脚について既に得た空間の積を取り
+\[Y_*=\bigotimes_{i\in S_0}Y_i,\qquad D_0=\dim Y_*=\prod_{i\in S_0}\dim Y_i.\]
+その積基底を $y_\iota$ とすれば、各成分はやはり三値である。$\Lambda:\Q^{D_0}\to Y_*$ を基底での合成写像とする。係数が零か一なら像は整数ベクトル、最大絶対値は $D_0$ 以下となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate,rounded corners=3pt](-5,-1.91)rectangle(5,1.91);
+\filldraw[tealbook,fill=mist,rounded corners=3pt](-4.4,-1.52)rectangle(4.4,.84);
+\filldraw[coral,fill=sand,rounded corners=3pt](-3.75,-1.2)rectangle(3.75,-.3);
+\node at(0,1.38){$\bigotimes_{i\in S_0}\Q^{d_i^n}$};
+\node at(0,.28){$Y_*=\bigotimes_{i\in S_0}Y_i$};
+\node at(0,-.77){$Y_0\subseteq Y_*\cap U_0^\perp$};
+\end{tikzpicture}
+\captionof{figure}{青緑の中では葉の条件が既に成り立つ。橙へ進むときの余次元は、外枠で測らず青緑で測る。}
+\end{panel}
+$S_0$ に割り当てた語について
+\[U_0=\sum_{\ell,J:X(J)=S_0}\Bigl(\bigotimes_{i\in S_0}M_{\ell,i}\Bigr)\supp_{S_0}(a_J).\]
+分母を $2^{\abs{S_0}Kn}$ で払った生成ベクトルは高々 $M_0= \mu\sum_{X(J)=S_0}R_{S_0}(a_J)$ 本。各成分は $e^{mn}h^n2^{2mKn}$ 以下の絶対値を持つ。制約は $c'\mapsto\langle\Lambda c',u\rangle$ で、零一の係数上で絶対値は
+\[D_0\Bigl(\prod_{i\in S_0}d_i^n\Bigr)e^{mn}h^n2^{2mKn}\le d^{2n}e^{mn}h^n2^{2mKn}.\]
+再び立方体の補題を使うと $Y_0\subseteq Y_*\cap U_0^\perp$ が得られ、
+\[e_0=D_0-\dim Y_0\le M_0\lambda n\le\lambda n\,2^{-\eta n/2}R_{S_0}(a)^n.\]
+係数側の三値ベクトルを $\Lambda$ で移した生成系の各成分の絶対値は $D_0$ 以下。三値である必要はない。最初から外枠で葉の条件を課すと、他の脚の次元の積だけ制約が増え得る。これが順序の理由である。
+\section{主項の全てを消す}\label{vanish}
+$S_0$ 外では各 $Y_v$ の基底ベクトル、内では $Y_0$ の今の生成ベクトルを取り、
+\[\varphi=\Bigl(\bigotimes_{v\notin S_0}y_v\Bigr)\otimes y_0\]
+とする。内部がないときは $S_0=\varnothing,\ D_0=1,\ y_0=1$ と読む。各 $x_{\ell,J}$ の消える理由は次の三つで尽きる。
+\begin{center}\small\begin{tabular}{ll}\toprule 選ばれた $X(J)$&消失する理由\\\midrule 外の葉 $\{i\}$&$y_i$ が $U_i$ を消す\\内の葉 $\{i\}$&$y_0$ の $i$ 因子が $Y_i$ 内にあり $U_i$ を消す\\内部 $S_0$&$y_0\in U_0^\perp$ がまとめて消す\\\bottomrule\end{tabular}\end{center}
+第二行は積基底の各項に適用し線形に延ばす。第三行だけに注目すると、一本切りの条件が残っている理由を見落とす。これで主項 $P_n=\sum_{\ell,J}x_{\ell,J}$ に対して $\varphi(P_n)=0$。しかも
+\[\norm\varphi_1\le\Bigl(\prod_{v\notin S_0}d_v^n\Bigr)D_0\prod_{i\in S_0}d_i^n\le d^{2n}.\]
+これは $K$ を含まない。残りの問題は、全ての $\varphi$ が目標も消してしまわないかである。
+\exercises
+\begin{exercise}
+$d_A=d_B=2,\ S_0=AB,\ n=3$ で $D_0$ の上限は何か。
+\end{exercise}
+\begin{proof}[解答]
+$2^3\cdot2^3=64$。
+\end{proof}
+\begin{exercise}
+積基底の各成分が三値である理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+各成分は元の基底成分を一つずつ選んだ積であり、$0,\pm1$ は積で閉じる。
+\end{proof}
+\begin{exercise}
+$\Lambda$ で三値の係数を写した後に三値を仮定できない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+一つの成分に複数の積基底から寄与が足される。二つの一が加われば二になる。
+\end{proof}
+\begin{exercise}
+$D_0$ が指数的に大きくても余次元の評価が保たれる理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+$D_0$ は制約本数とは別で、値の範囲の対数に入る。$D_0\ge1$ なら $\log_2D_0\le n\log_2d$。$D_0=0$ なら $e_0=0$。
+\end{proof}
+
+\chapter{目標に値を残す検査}\label{c6}
+\Cl{原典 pp.24–25 の補題7.8、pp.27–28 の定理7.6の証明 (g)–(h) と定数の選択順。}
+\section{射影をどちらに掛けるか}\label{projector}
+$x=a^{\otimes n}$ とする。第5章で作った全ての検査が $x$ にも零を返すと仮定する。多重線形性から、最後に選んだ生成系の代わりに各空間の任意のベクトルを入れても同じである。
+各葉で $Y_i^\perp$ への有理射影 $p_i$ を選び、$Q_i=1-p_i,\ W_i=\operatorname{im}Q_i$ とする。他の脚では $p_i=0$ と置く。$Q_i$ の核が $Y_i^\perp$ だから転置の像は $Y_i$ で、$Q_i^\top$ はそこで恒等写像になる。特に $W_i$ と $Y_i$ の対は完全である。実際、$W_i$ 内で $Y_i$ を消す元は同時に $Q_i$ の核に入り、零。次元も等しい。
+\begin{example}
+$Y=\Q e_1$ とし、
+\[p=\begin{pmatrix}0&0\\-1&1\end{pmatrix},\quad Q=\begin{pmatrix}1&0\\1&0\end{pmatrix},\quad Q^\top=\begin{pmatrix}1&1\\0&0\end{pmatrix}.\]
+$W$ は対角線であり、$Y$ は横軸。$Qe_1=(1,1)^\top$ なのに $Q^\top e_1=e_1$ となる。直交射影を選ぶ必要はない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \a in {0,5.7}{
+\draw[->,slate](\a-.5,0)--(\a+3.5,0);
+\draw[->,slate](\a,-.45)--(\a,2.7);}
+\draw[tealbook,thick](-.25,-.25)--(2.35,2.35)node[right]{$W$};
+\draw[coral,thick,->](1.4,0)--node[right]{$Q$}(1.4,1.4);
+\fill(1.4,0)circle(.05);\fill(1.4,1.4)circle(.05);
+\draw[tealbook,thick](5.7,0)--(8.9,0)node[below]{$Y$};
+\draw[coral,thick,->](7.1,1.4)--node[above right]{$Q^\top$}(8.5,0);
+\fill(7.1,1.4)circle(.05);\fill(8.5,0)circle(.05);
+\end{tikzpicture}
+\captionof{figure}{左では横軸上の点を対角線へ、右では対角線上の点を横軸へ送る。右の像は左の出発点の二倍である。}
+\end{panel}
+\section{残りの階数を相対余次元で測る}\label{remainder}
+葉に順序をつける。恒等写像を順に $p_i+Q_i$ に分け、$p_i$ が出るとそこで止めると
+\[x=\sum_{i\in I}t_i+r,\quad t_i=p_i\Bigl(\prod_{j<i}Q_j\Bigr)x,\quad r=\Bigl(\bigotimes_{v\in V}Q_v\Bigr)x.\]
+各作用素は自分の脚だけに作用する。$\gamma_n=\lambda n2^{-\eta n/2}$ と置けば
+\[R_i(t_i)\le\dim Y_i^\perp\le\gamma_n R_i(a)^n.\]
+内部がない場合、$r$ を任意の元と対にすると、転置によって全ての脚の引数が $Y_v$ に入る。仮定より $r=0$ である。
+内部がある場合、外側の脚で $r$ を任意に縮約して得る列 $z$ は $W_*=\bigotimes_{i\in S_0}W_i$ に入る。$y_0\in Y_0$ と対に取ると、外側の転置は引数を $Y_v$ に入れ、内側の転置の積は $y_0$ を固定する。従って $\langle y_0,z\rangle=0$。積の対も完全なので
+\[R_{S_0}(r)\le\dim(W_*\cap Y_0^\perp)=\dim Y_*-\dim Y_0=e_0\le\gamma_nR_{S_0}(a)^n.\]
+ここで初めて $t_{S_0}=r$ と名付ける。どの項も一本ずつの写像から得たので、他の全ての分割 $B$ についても $R_B(t_X)\le R_B(a)^n$ である。
+\notice{内部でまとめて写すとどうなるか}{$A,B,C$ を全て二次元とし、$A,C$ を結ぶ $\sum_{j=1}^2e_j^A\otimes e_j^C$ に $e_1^B$ を添える。$A,B$ の交換は $AB$ 全体では同型なのに、$B$ の階数を一から二に上げてしまう。}
+\section{二つの矛盾を分ける}\label{integer}
+和は直和の制限である。第3章で仮定した $g$ の三性質と、各項で一か所の階数だけは小さいことから
+\[\begin{aligned}0<w(a)^n=g(x)&\le\sum_Xg(t_X)\le\sum_Xw(t_X)\\&\le w(a)^n\sum_X\gamma_n^{\theta_X}.\end{aligned}\]
+全ての $\theta_X$ が正で、項数は固定。$n$ が十分大きいと最後の和は一未満になる。以上で、$x$ に非零値を返す検査 $\varphi$ が少なくとも一つ存在する。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$N_a=\varphi(x)$\\非零整数};\node[alt,text width=31mm](b)at(4.6,0){$\varphi(L_n)$\\絶対値一未満の整数};\node[blk,text width=31mm](c)at(9.2,0){$N_a=\varphi(G_n)$\\$2^{cn}$ の倍数};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{初めの矛盾は階数から、次の矛盾は整数の間隔から出る。}
+\end{panel}
+実際、この検査に対して
+\[0<\abs{N_a}\le d^{2n}\kappa^n<2^{cn},\qquad \abs{\varphi(L_n)}\le d^{2n}2^{-cn}\le2^{-n}.\]
+$\varphi(P_n)=0$ より $\varphi(L_n)=N_a-\varphi(G_n)$ は整数、従って零。すると非零の $N_a$ が $2^{cn}$ の倍数になって矛盾する。これで被覆補題が示された。$\lambda$ の大きさに合わせて変えたのは最後の $n$ の下限だけである。
+\exercises
+\begin{exercise}
+例の射影 $p$ の像はどこか。
+\end{exercise}
+\begin{proof}[解答]
+縦軸 $Y^\perp$。$p^2=p$ も確認できる。
+\end{proof}
+\begin{exercise}
+葉が二つなら和への分解はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$1=p_1+p_2Q_1+Q_2Q_1$ である。添字の違う作用素は可換。
+\end{proof}
+\begin{exercise}
+重み零の項が残ると、最後の階数評価に何が起きるか。
+\end{exercise}
+\begin{proof}[解答]
+正の $\gamma_n$ に対して $\gamma_n^0=1$ となり、和を一未満にできない。
+\end{proof}
+\begin{exercise}
+$\varphi(L_n)$ の整数性は $L_n$ 自身の整数性から出るか。
+\end{exercise}
+\begin{proof}[解答]
+主項の消失と $x,G_n,\varphi$ の整数性から出る。$L_n$ の成分は整数と仮定していない。
+\end{proof}
+
+\chapter{有理数体で冪を分解する}\label{c7}
+\Cl{原典 pp.23–24 の補題7.5、pp.28–30 の定理7.9と系7.11、系7.2の証明。五本と六本の集計は本巻の補足。}
+\section{一つの型に含まれる各コピーを分ける}\label{specht}
+ここから $n$ は新しく固定した指数である。$t\in\bigotimes_v\Q^{d_v}$ の各脚の冪に対して
+\[(\Q^{d_v})^{\otimes n}=\bigoplus_{j=1}^{q_v}U_{v,j}\]
+と対称群 $\sgrp_n$ の既約表現に分ける。標数零の有限群の表現は完全可約。同型なコピーも別々に数える。対応する射影 $p_{v,j}$ は互いに一次独立な同変写像である。各直和因子に制限すればその係数だけが見えるからである。
+同変自己準同型の行列は、長さ $n$ の行の語と列の語の組を同時に並べ替えても成分が変わらない。語の組は $d_v^2$ 文字の語。その軌道は文字の出現回数で決まるから
+\[q_v\le\binom{n+d_v^2-1}{d_v^2-1}\le(n+1)^{d_v^2}.\]
+\begin{example}
+$d_v=2,\ n=3$ のとき自己準同型全体は次元 $64$。同変なものの次元は $4$ 種類の文字の重複組合せで $20$ になる。$20$ は既約直和因子の個数の上限である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){行の語 $112$\\列の語 $121$};\node[alt,text width=31mm](b)at(4.6,0){対の語\\$11,\ 12,\ 21$};\node[blk,text width=31mm](c)at(9.2,0){回数\\$(1,1,1,0)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後の順序は $11,12,21,22$。行だけを並べ替えると回数が変わることがある。}
+\end{panel}
+$a_J=(\bigotimes_v p_{v,j_v})t^{\otimes n}$ は有理数体上の制限で、和が $t^{\otimes n}$ になる。$a_J\ne0$ なら同時置換で不変なので各脚の台は非零の不変部分空間、すなわち $U_{v,j_v}$ 全体。対称群の有理既約表現は複素数体へ移しても既約という事実をここで引用する。よって第2章の同時既約性が得られる。
+\clearpage
+\section{二つの指数を混同しない}\label{transfer}
+併合後に $S\pM T$ とする。$S$ に共通分母を掛けても、整数による制限なので比較は保たれ、$g$ の値も変わらない。従って整数の $S$ としてよい。非零の項だけで
+\[S^{\otimes n}=\sum_{i=1}^{r_n}b_i,\qquad T^{\otimes n}=\sum_{J=1}^{q_n}a_J\]
+と分解する。$m$ 本の脚で $S$ 側の射影の共通分母を $D$ とする。各射影を $D$ 倍することと、右側の直和から各成分を足すことはどちらも整数行列でできる。従って
+\[b'_i=D^m b_i\pM\bigoplus_J a_J .\]
+各 $b'_i$ は非零整数で $g(b'_i)=w(b'_i)=w(b_i)$。ここで第3章の被覆補題を適用する。左側で和を直和から作り、右側の各 $a_J$ が $T^{\otimes n}$ の制限であることも使うと
+\[\begin{aligned}g(S)^n&\le\sum_i g(b_i)=\sum_i w(b_i)\\&\le r_n\sum_J w(a_J)= r_n\sum_J g(a_J)\le r_nq_n g(T)^n.\end{aligned}\]
+$T=0$ なら空の供給に対して非零の $b'_i$ は存在できない。両者が非零なら $r_nq_n$ は一以上で多項式以下。その $n$ 乗根が一へ行くので $g(S)\le g(T)$。
+\notice{分母の成長}{固定した外側の $n$ で被覆補題を使うたびに、補題の中で別の冪をいくらでも大きくする。$D$ の大きさはその準備に影響しても、上の不等式には残らない。}
+\section{四本でちょうど全てになる理由}\label{scope}
+併合の前後で各切り口の二つの空間は同じである。第2章で使った射影も変わらないので、元の $\fth$ は併合写像に $g$ を合成したものに等しい。層状族の正の重みの部分に内部の分割が高々一つなら結論が出る。四本では第1章より自動的にそうなる。
+\begin{center}\small\begin{tabular}{rrrrrr}\toprule 脚数&内部零&内部一&内部二&内部三&総数\\\midrule 3&7&0&0&0&7\\4&36&27&0&0&63\\5&171&390&270&0&831\\6&813&3940&6705&3645&15103\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=9cm,y=.85cm]
+\foreach \v/\a/\b/\l in {0/.05383/.31470/6,1/.20578/.67509/5,2/.57143/1/4,3/1/1/3}{
+\fill[slate](0,\v)rectangle(1,\v+.57);
+\fill[coral](0,\v)rectangle(\b,\v+.57);
+\fill[tealbook](0,\v)rectangle(\a,\v+.57);
+\node[left]at(0,\v+.285){\l 本};}
+\end{tikzpicture}
+\captionof{figure}{各行の総数を一とする。青緑は内部零、橙は一、灰は二以上。灰の部分では、ここでの証明をそのまま適用する条件が欠ける。}
+\end{panel}
+例えば五本で $A,AB,ABC,ABCD$ を一側とする四つの二分割の族では、全ての脚を区別でき、中二つが内部である。どちらの内部にも射影を掛けずに、両方で別々に階数を落とす分解は第6章からは出ない。原典 p.37 は証明に使う等号の失敗と、モジュラー性そのものの失敗とを区別している。四本でも全てのスペクトル点を尽くしたとは結論できず、二種類の漸近比較の一致はこの系からは従わない。
+\exercises
+\begin{exercise}
+文字が四種類で $n=2$ のとき、同時置換の軌道はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+同じ文字二つが四通り、異なる二つが六通りで合計十。
+\end{proof}
+\begin{exercise}
+共通分母 $D$ を掛けた射影が射影でなくなってもよい理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+制限に必要なのは各脚の線形写像。像のテンソルが元と非零定数倍だけ違えば $g,w$ は同じである。
+\end{proof}
+\begin{exercise}
+五本で内部が高々一つの族の数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$171+390=561$。空族を含めず、脚の名前を区別している。
+\end{proof}
+\begin{exercise}
+四本で二対二の分割を二つ入れたものが表にないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+異なる二対二の分割の四つの交わりは全て非空。従って層状族にならない。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{脚と分割}
+\begin{indexsheet}
+\indexrow{legs}{rational tensor}{有理テンソル}{5 定義2.1}
+\indexrow{legs}{bipartition}{二分割}{6 定義2.4}
+\indexrow{legs}{unordered pair}{順序のない対}{6 定義2.4}
+\indexrow{legs}{flattening rank}{行列化の階数}{6 定義2.6}
+\indexrow{legs}{support}{行列化の列空間}{6 定義2.6}
+\indexrow{wires}{wire}{二脚を結ぶテンソル}{14 例4.11}
+\indexrow{local}{restriction}{制限}{5 定義2.2}
+\indexrow{local}{direct sum}{直和}{5 定義2.2の後}
+\indexrow{local}{Kronecker product}{クロネッカー積}{7 補題2.7の証明}
+\indexrow{cross}{intersections}{交わり}{15 定義5.1}
+\indexrow{cross}{nested or disjoint}{入れ子または互いに素}{15 補題5.2}
+\indexrow{refinement}{coarsest common refinement}{最も粗い共通細分}{17 定義6.1}
+\indexrow{refinement}{internal cut}{内部の分割}{18 定義6.3}
+\indexrow{families}{singleton cut}{一本切り}{20 補題6.8}
+\indexrow{families}{Laminar families}{層状族}{20 命題6.9}
+\end{indexsheet}
+\clearpage
+\section*{スペクトル点と比較}
+\begin{indexsheet}
+\indexrow{mean}{weighted geometric mean}{重み付き幾何平均}{16 注意5.3}
+\indexrow{mean}{uniform weight}{一様な重み}{16 注意5.3}
+\indexrow{upper}{upper quantum functional}{上側量子汎関数}{12 定義4.4}
+\indexrow{upper}{Shannon entropy}{シャノンエントロピー}{12 定義4.4}
+\indexrow{upper}{column space}{列空間}{12 補題4.6}
+\indexrow{spectral}{jointly irreducible}{同時既約な}{16 定義5.4}
+\indexrow{spectral}{finite group}{有限群}{16 定義5.4}
+\indexrow{dyadic}{dyadic number}{二進有理数}{9 定義3.5}
+\indexrow{dyadic}{reduced denominator}{既約分母}{9 定義3.5}
+\indexrow{dyadic}{quantifier order}{量化の順序}{9 定義3.6の後}
+\indexrow{modular}{modular spectrum}{モジュラースペクトル}{9 定義3.7}
+\indexrow{modular}{demand}{目標}{24 第7.4節}
+\indexrow{modular}{supplies}{供給側のテンソル}{24 第7.4節}
+\indexrow{modular}{Arithmetic covering lemma}{算術的被覆補題}{24 定理7.6}
+\indexrow{assign}{margin}{矛盾に使う差}{28 定数の依存関係}
+\end{indexsheet}
+\clearpage
+\section*{消失と移行}
+\begin{indexsheet}
+\indexrow{cube}{Pigeonhole on the cube}{立方体での鳩の巣原理}{24 補題7.7}
+\indexrow{leaf}{product basis}{積基底}{26 証明(d)}
+\indexrow{leaf}{integer matrix}{整数行列}{26 証明(c)}
+\indexrow{node}{Test vectors}{検査ベクトル}{26 証明(e)}
+\indexrow{node}{spanning set}{生成系}{27 証明(e)}
+\indexrow{vanish}{leaf conditions}{葉の条件}{27 証明(e)}
+\indexrow{projector}{Transposed projectors}{転置した射影}{24 補題7.8}
+\indexrow{remainder}{non-local map}{複数の脚をまとめた写像}{27 証明(g)}
+\indexrow{integer}{Integrality}{整数性}{28 証明(h)}
+\indexrow{specht}{orbit sums}{軌道和}{23 補題7.5}
+\indexrow{specht}{splitting field}{分解体}{23 補題7.5}
+\indexrow{specht}{Specht modules}{スペヒト加群}{23 補題7.5}
+\indexrow{transfer}{common denominator}{共通分母}{29 定理7.9の証明}
+\indexrow{transfer}{Transfer}{比較の移行}{28 定理7.9}
+\indexrow{scope}{Identification}{同定}{29 系7.11}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Tokuhiro Eto, \orig{\textit{Modular points in the asymptotic spectrum of rational tensors}}（Hexagon 2612.12174v1）。
+
+\paragraph{四本の脚の結論を探す}
+\orig{Eto の第1版} の導入 p.3 では系 B、本文 p.22 では系7.2、証明は p.30 にある。本文の相互参照には見出しと異なる種別も現れるので、見出しの番号を使った。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&内容&本巻\\\midrule pp.5–7、14&行列化と二脚を結ぶ例&序章\\pp.15、17–21&交差と共通細分&第1章\\pp.12、16–17、22&汎関数と同時既約性&第2章\\pp.8–10、22–24&比較と被覆補題&第3章\\pp.24–26&立方体と階数の配分&第4章\\pp.26–27&検査の構成&第5章\\pp.24–25、27–28&転置と整数性&第6章\\pp.23–24、28–30、37&有理分解と結論の範囲&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{用いた先行結果}
+\etcg{算術テンソル幾何の基礎稿} 第5.1節（pp.12–13）と \etcit{Eto の比較に関する原稿} の定義4.1（p.20）、問4.13（p.25）を参照。\bookref{70-比較の基数独立性}{第70巻}は基数の変更、\bookref{71-三階テンソルの漸近制限}{第71巻}は三本の脚で厳密な比較へ戻せる場合を扱う。
+\cvzref{Christandl、Vrana、Zuiddam} の定義3.3（p.18）が射影による定義の出典。\vzref{Vrana、Zuiddam} の定理6.8（p.49）が第2章と第7章をつなぐ。
+\paragraph{表の再現方法}
+最後の脚を含まない非空部分集合に番号を振る。番号の昇順に、既に加えたもの全てと入れ子か互いに素になるものだけを追加する。空でない各段階で、各脚が選んだ集合に属するかを零一の列にする。異なる列だけを残し、零も一も二回以上出る行を数えたものが内部の分割数である。第7章の表はこの手順で全列挙した。
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月02日　v01}\par
+
+\end{document}
