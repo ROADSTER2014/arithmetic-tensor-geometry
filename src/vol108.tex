@@ -1,0 +1,945 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第108巻　算術テンソル幾何とErdősの自己冪方程式　v01},pdfsubject={Ko の解の族と二つの和},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第108巻\quad 算術テンソル幾何と{\hungarianname Erdős}の自己冪方程式}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.12688v1}{#1}}
+\newcommand{\spectralref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.12688v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\erdproblem}[1]{\href{https://www.renyi.hu/~p_erdos/1979-22.pdf}{#1}}
+\newcommand{\juthirty}[1]{\href{https://hexagonmath.org/pdf/2612.05363v1}{#1}}
+\newcommand{\lusrc}[1]{\href{https://hexagonmath.org/src/2612.12688v1}{#1}}
+\newcommand{\denom}{\operatorname{den}}
+\newfontfamily\hungarianname{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,108};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第108巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){{\hungarianname Erdős}の自己冪方程式};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){Ko の解の族と二つの和};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\draw[white!20!ink](-51,-34)grid[step=17mm](51,34);
+\fill[sea!25!ink](-34,28.8) -- (47.6,-33.6) -- plot[domain=.74:.5,samples=91]({340*(\x-.6)},{260*(.25/\x-.38923077)})--cycle;
+\draw[white,densely dashed](-41.82,34.78)--(47.6,-33.6);
+\draw[sea,line width=1.1pt]plot[domain=.481:.74,samples=91]({340*(\x-.6)},{260*(.25/\x-.38923077)});
+\foreach \u/\v in {0.666667/.375,0.571429/.4375,0.533333/.46875,0.516129/.484375,0.5079365/.4921875}{
+\fill[sun]({340*(\u-.6)},{260*(\v-.38923077)}) circle(.79mm);}
+\draw[white,thin](-34.0,28.8)circle(1.2mm);
+\node[white,left]at(-35.1,28.8){$(\tfrac12,\tfrac12)$};
+\node[sun,above right]at(22.4,-3.35){$n=2$};
+\node[sun,above right]at(-9.8,12.55){$n=3$};
+\draw[sea,thin](42,3)--(42,-10.9);
+\node[sea,above]at(42,3){$4XY=1$};
+\draw[white,thin](-23,-14)--(8,-3.32);
+\node[white]at(-23,-18){$X+Y=1$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle x^x y^y=z^z$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $x=y=2$ とすると左辺は十六で、右辺は $2^2$ から $3^3$ へ飛び越える。二つの底を少しずつ変えて試す方法で、最初の一例を見つけるのも簡単ではない。Ko の作った族では一番小さい例でも、三つの底がすべて七桁になる。
+
+巨大な冪を作らずにこの等式を確かめるには、素因数の指数を比べればよい。同じ比較を逆に使い、ほかの解があると仮定したとき、どこまでそれを追い込めるかを考える。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Zhiqin Lu, \orig{\textit{{\hungarianname Erdős}'s Equation $x^x y^y=z^z$, A reduction to a spectral height inequality}}（Hexagon 2612.12688v1）。\sourcepageref{2026年12月30日の第1版}、全22ページ。表題下の注記は独立の検討を要する AI 生成の研究草稿とする。分類は外部の比較定理と有限検査に依存する。
+\section*{前提と範囲}
+整数の素因数分解、合同式、凸性と連分数を用いる。第4章のスペクトル高さの比較には \bookref{14-スペクトル高さ不等式}{第14巻}が役立つ。第5章からはその結論を使って読める。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{$X=x/z,\ Y=y/z$ とした図。橙の五点は Ko の族の $n=2$ から $6$ で、曲線上を白丸へ近づく。非自明な別の解を探す領域は曲線と破線の間である。付近を拡大し縦横の縮尺を変えた。}
+\chapterfree{同じ差で二回測る}\label{map}
+\noindent 非自明な解を最大公約数で割る。三つの底が作る差を調べ、等号を与える解の族と、それ以外の可能性を切り分ける。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　自己冪の積}\\七桁の三つの底で\\等式を確認する};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　原始座標}\\素数ごとの指数を\\行列式で結び付ける};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　等号の場合}\\$4xy=z^2$ から\\Ko の族を復元};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　小さい範囲}\\分母と小さい底の\\二段階の検査};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　約数の評価}\\一つの区間と\\三層の測定};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　二つの和}\\大きい差をもつ\\場合を取り除く};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　有理数の分母}\\端点の近くでも\\上限を付ける};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　最後の検査}\\素数と整数格子で\\候補を調べる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第2章まではスペクトル比較を使わない。第3、5、7章の計算では、本巻で整数から再計算した範囲と、原典の報告を用いる範囲を明示した。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　七桁の解を紙の上で確かめる}\label{zero}
+\Cl{原典 pp.1–2 第1節、\erdproblem{{\hungarianname Erdős} の1979年の問題10}、p.70。$x,y,z$ は正整数で、二つの因子の順番を替え $x\ge y$ とする。}
+\section{巨大な整数を展開しない}\label{first}
+\begin{example}[Ko の最初の例]
+\[x=2^{12}3^6=2\,985\,984,\quad y=2^83^8=1\,679\,616,\quad z=2^{11}3^7=4\,478\,976 .\]
+左辺の二と三の指数はそれぞれ $12x+8y$ と $6x+8y$。これらは $49\,268\,736=11z$ と $31\,352\,832=7z$ なので、等式が成り立つ。
+\end{example}
+三数を $2^83^6=186\,624$ で割れば、比は $16:9:24$ になる。この三数自体は元の方程式を満たさない。共通因子が両辺に違う指数で現れるからである。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){比 $16:9:24$};\node[alt,text width=31mm](b)at(4.6,0){差 $16+9-24=1$};\node[blk,text width=31mm](c)at(9.2,0){共通因子\\$24^{24}/(16^{16}9^9)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{分子は $2^{72}3^{24}$、分母は $2^{64}3^{18}$。一乗だけ残る共通因子が $2^83^6$ に決まる。}
+\end{panel}
+\section{すべての指数を一度に確かめる}\label{family}
+$n\ge2$ に対して $u=2^n,\ v=u-1,\ e=2u(v-n)$ と置き、
+\[G=2^ev^{2v},\qquad (x,y,z)=G(u^2,v^2,2uv)\]
+を考える。$v>n$ だからすべて正整数である。$u^2+v^2-2uv=1$ なので、等式を確かめるには
+\[G=\frac{(2uv)^{2uv}}{(u^2)^{u^2}(v^2)^{v^2}}\]
+が分かればよい。右辺で $v$ の指数は $2uv-2v^2=2v$、二の指数は $2uv(n+1)-2nu^2=2u(v-n)$。$v$ が素数である必要はない。
+\begin{center}\small\begin{tabular}{cccc}\toprule $n$&$u,v$&原始比&$e$\\\midrule 2&$4,3$&$16:9:24$&8\\3&$8,7$&$64:49:112$&64\\4&$16,15$&$256:225:480$&352\\\bottomrule\end{tabular}\end{center}
+\section{問題は尽くしているかどうか}\label{complete}
+$y=1$ ならば $m\mapsto m^m$ の狭義単調性により $z=x$。以下 $y>1$ とする。Ko の族は常に $4xy=z^2$ を満たす。$X=x/z,\ Y=y/z$ に直せば $X=u/(2v),\ Y=v/(2u)$ である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.2,0)--(10,0)node[right]{$X$};
+\foreach \x/\u/\j in {0/{1/2}/{\infty},1.6/{8/15}/4,3.42857/{4/7}/3,8/{2/3}/2}{
+\draw[slate](\x,.1)--(\x,-.1)node[below]{$\u$};\node[above]at(\x,.12){$n=\j$};}
+\draw[go](7.7,.94)--(.15,.94);
+\end{tikzpicture}
+\captionof{figure}{比 $X$ の数直線。$X-1/2=1/(2v)$ だから $n$ が増すと左へ移る。左端は極限であり、そこに属する解を意味しない。}
+\end{panel}
+\begin{theorem}[原典の定理1の主張]
+\spectralref{絶対スペクトル高さ不等式の定理10.2と補題10.3} を外部入力とし、原典の各有限検査が正しければ、正整数解は $x,y$ の交換を除いて $(m,1,m)$ と上の族に尽きる。
+\end{theorem}
+この結論が成り立てば、三数とも奇数の非自明な解は存在しない。本巻では $4xy<z^2$ の場合を例外と呼ぶ。まず等号より大きい側を初等的に排除する。
+\exercises
+\begin{exercise}
+$16^{16}9^9=24^{24}$ が成り立たないことを二の指数で示せ。
+\end{exercise}
+\begin{proof}[解答]
+左辺は $64$、右辺は $72$ である。
+\end{proof}
+\begin{exercise}
+$n=3$ の場合の $z$ を二と七の冪で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$G=2^{64}7^{14}$ であり、$2uv=2^4\cdot7$ なので $z=2^{68}7^{15}$。
+\end{proof}
+\begin{exercise}
+$4xy=z^2$ を満たすとき $z$ は奇数となれるか。
+\end{exercise}
+\begin{proof}[解答]
+左辺が四の倍数だから、$z$ は偶数である。
+\end{proof}
+\chapter{解を二組の素数に分ける}\label{c1}
+\Cl{原典 pp.3–4 第2節、式 (B1)–(B3)。以下、$\log$ は底が二の対数、$\ln$ は自然対数、$\nu_p(p)=1$ とする。}
+\section{共通因子が残す差}\label{primitive}
+$D=\gcd(x,y,z)$ とし、$(x,y,z)=D(A,B,C)$、$\Delta=A+B-C$ と置く。$x^x<z^z<(x+y)^{x+y}$ だから $A<C<A+B$。$D$ 乗根を取って整理すると
+\[D^\Delta=\frac{C^C}{A^AB^B}.\]
+右辺は整数だから $A,B$ の素因数はすべて $C$ を割る。三数の最大公約数は一なので $\gcd(A,B)=1$ である。
+\paragraph{指数の上限}
+関数 $u\log u$ の凸性を使うと
+\[A\log A+B\log B\ge (A+B)\log((A+B)/2)> C\log(C/2).\]
+最後に $C\ge2$ を用いた。従って $\Delta\log D<C$。各素数の寄与は非負で $\log p\ge1$ なので
+\[0\le \Delta\nu_p(D)= C\nu_p(C)-A\nu_p(A)-B\nu_p(B)<C .\]
+もし $\nu_p(C)>\nu_p(AB)$ なら中辺は $C$ 以上となる。従って $C\mid AB$ であり、$C$ の素因数の集合は $AB$ のものと一致する。
+\section{互いに素な二つの組}\label{split}
+$C$ のうち $A$ の素因数に支えられた部分を $d$、残りを $\delta$ として
+\[C=d\delta,\qquad A=ad,\qquad B=b\delta,\qquad \gcd(ad,b\delta)=1 .\]
+ここで $a,b$ は整数で、それぞれの素因数は $d,\delta$ の素因数である。$h=\delta-a$ は正で、
+\[B-\Delta=dh,\qquad A-\Delta=\delta(d-b).\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\v/\k/\l in {0/6.3/{dh}/{B},1.2/9.1/{\delta(d-b)}/{A}}{
+\fill[tealbook!18](0,\y)rectangle(\v,{\y+.66});
+\fill[coral!23](\v,\y)rectangle({\v+1.1},{\y+.66});
+\draw[slate](0,\y)rectangle({\v+1.1},{\y+.66});\draw[slate](\v,\y)--(\v,{\y+.66});
+\node at({\v/2},{\y+.33}){$\k$};\node at({\v+.55},{\y+.33}){$\Delta$};\node[left]at(0,{\y+.33}){$\l$};}
+\end{tikzpicture}
+\captionof{figure}{同じ長さの右端を除く。$A$ の行の残りは $\delta$ で、$B$ の行の残りは $d$ で割り切れる。これは第5章で比較を二回用いる理由である。}
+\end{panel}
+$d,\delta$ と $\Delta$ はそれぞれ互いに素である。例えば $p\mid d,\ p\mid\Delta$ なら $p\mid B$ となる。さらに $\gcd(h,\delta)=1$ なので $\gcd(h,\Delta)=1$。また $\gcd(a,\Delta)=1$ であり、$a,h,\delta=a+h$ のどれかは偶数だから $\Delta$ は奇数である。
+
+$t=a/h=x/(z-x),\ T=\log\delta,\ \rho=\Delta/B$ とすると
+\[d/b=(1+t)(1-\rho),\quad A/B=t(1-\rho),\quad t>1,\quad \delta/2<a<\delta .\]
+\section{二つの素数を一つずつ取る}\label{determinant}
+$p\mid d$ と $q\mid\delta$ に対して $(g,f)=(\nu_p(d),\nu_p(a))$、$(k,\ell)=(\nu_q(b),\nu_q(\delta))$ と書く。$\nu_p(D),\nu_q(D)$ の式は
+\[\Delta\nu_p(D)=d(hg-af),\qquad \Delta\nu_q(D)=\delta((d-b)\ell-bk).\]
+右辺の非負性と $d/b<1+t$、および $dh\equiv b(a+h)\pmod\Delta$ を用いれば
+\[g\ge tf,\quad k<t\ell,\quad \Delta\mid hg-af,\quad\Delta\mid a\ell-hk .\tag{B1}\]
+最後は第二の式に $h$ を掛けて $\delta b$ を消した。特に $d\ge a^t,\ b<\delta^t$。また
+\[h(g\ell-fk)=\ell(hg-af)+f(a\ell-hk)\]
+より $g\ell-fk$ は $\Delta$ の正の倍数である。$f=0$ なら左の行列式は $g\ell>0$ と直接分かる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.15,0)--(5,0)node[right]{$f,\ell$};
+\draw[ax](0,-.15)--(0,3.7)node[above]{$g,k$};
+\draw[slate,dashed](0,0)--(4.7,2.82)node[right]{$\text{傾き }t$};
+\draw[tealbook,thick,->](0,0)--(2.3,3.2)node[above]{$(f,g)$};
+\draw[coral,thick,->](0,0)--(4.4,1.2)node[right]{$(\ell,k)$};
+\end{tikzpicture}
+\captionof{figure}{横に $f,\ell$、縦に $g,k$ を取った模式図。二つの向きが直線の両側に分かれ、平行四辺形の面積 $g\ell-fk$ が下から抑えられる。}
+\end{panel}
+\paragraph{素数の対を足す}
+$\rad m$ を相異なる素因数の積とする。$U=\log\rad d,\ V=\log\rad\delta$ とし、ずれの合計を
+\[E_p=\log d-t\log a,\quad E_q=tT-\log b,\quad H(t)=\log(1+t)+t\log(1+1/t)\]
+と置く。$E_p+E_q=H(t)+\log(1-\rho)<H(t)$ である。行列式に $\log p\log q$ を掛けて足すと
+\[\Delta UV\le T\log d-\log a\log b=T E_p+(\log a)E_q<T H(t).\tag{B2}\]
+さらに $B>hd\ge ha^t,\ B<\delta^{1+t}$ を対数に直せば
+\[(1+t)T-H(t)<\log B<(1+t)T.\tag{B3}\]
+\exercises
+\begin{exercise}
+原始比 $16:9:24$ で $d,\delta,a,b,h$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$d=8,\delta=3,a=2,b=3,h=1$。
+\end{proof}
+\begin{exercise}
+このとき二と三の行列式は何か。
+\end{exercise}
+\begin{proof}[解答]
+$(g,f)=(3,1),\ (k,\ell)=(1,1)$ であり $g\ell-fk=2$。
+\end{proof}
+\begin{exercise}
+$\gcd(h,\Delta)=1$ をさらに詳しく示せ。
+\end{exercise}
+\begin{proof}[解答]
+両方を割る素数は $B=b\delta$ を割る。$b$ の素因数もすべて $\delta$ を割るから $\gcd(h,\delta)=1$ に反する。
+\end{proof}
+\begin{exercise}
+$H'(t)$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+積を微分したときの二項が消え、$\log(1+1/t)$ だけが残る。
+\end{proof}
+\chapter{どの解が曲線に載るか}\label{c2}
+\Cl{原典 p.4 第2節。整数に近い分数を扱うため、先にその分母を三以下に抑える。}
+\section{差と分母の上限}\label{denominator}
+$q\mid\delta$ について $a\ell-hk$ は正の $\Delta$ の倍数である。これに $\log q$ を掛けて足す。$H(1)=2,\ H'(t)<1$ より
+\[\Delta\le\Delta V\le h E_q<hH(t)<h(1+t)=\delta .\]
+ここで $d/a=K$ と置く。$p\mid a$ なら $g\ge tf>f$ なので $K$ は二以上の整数である。$\beta=b/\delta$ の既約分母を $P_0$ とする。
+\begin{lemma}[分母の制限]
+$P_0\le3$ である。
+\end{lemma}
+\begin{proof}
+$k<\ell$ なら $t(\ell-k)\le t\ell-k$ であり、$k\ge\ell$ の素数からは分母に寄与がない。従って
+\[P_0^t\le\delta^t/b< (1+t)(1+1/t)^t=2^{H(t)}<2^{1+t}<4^t.\]
+中央の不等式は $b\delta=B>ha^t$ から得られる。$t$ 乗根を取ればよい。
+\end{proof}
+\section{曲線の上側を排除する}\label{curve}
+$L=a-h>0$ とすると $\delta^2-L^2=4ah$。そこで
+\[4\Delta=(4\beta-K)\delta^2+KL^2,\qquad \frac{4xy}{z^2}=\frac{4\beta}{K}.\]
+$4\beta>K$ として矛盾を導く。$P_0=1,2$ なら $4\beta-K$ は正の整数なので $4(\delta-1)\ge4\Delta>\delta^2$ となり、$(\delta-2)^2\ge0$ に反する。
+\begin{panel}
+\begin{tikzpicture}[x=.79cm,y=1cm]
+\draw[ax](0,0)--(13,0)node[right]{$\delta$};
+\foreach \j in {3,6,9,12}{\draw[slate](\j,.11)--(\j,-.11)node[below]{$\j$};}
+\draw[tealbook,thick](1.101,.42)--(10.899,.42);
+\foreach \j in {3,6,9}{\fill[coral](\j,.42)circle(2.8pt);}
+\node[above]at(6,.57){$\delta^2-12\delta+12<0$};
+\end{tikzpicture}
+\captionof{figure}{分母三の場合。開区間の端は $6\pm2\sqrt6$ で、三の正の倍数を拾うと三候補だけになる。}
+\end{panel}
+$P_0=3$ なら $3\mid\delta$ で $4\beta-K\ge1/3$。図の三候補のうち $\delta=3,9$ では $b$ の素因数は三に限られ、既約分母が三だから $\beta=1/3$。これは $K\ge2$ と両立しない。$\delta=6$ では互いに素な $a$ は五だけ、$L=4$ であり $KL^2\ge32>4(\delta-1)$ となる。以上から $4xy\le z^2$。
+\section{等号から二の冪へ}\label{ko}
+等号なら $4\beta=K$。分母は一か二であり、二なら $\delta$ と $K$ の両方が偶数となって $\gcd(\delta,d)=1$ に反する。一なら $\beta$ は $b$ と $d$ の共通因子であるから一。従って
+\[d=4a,\quad b=\delta,\quad \Delta=L^2,\quad \delta\text{ は奇数}.\]
+$a$ の奇素因数では $g=f$ となり (B1) に反する。そこで $a=2^j,\ j\ge1$ と書く。二のところで $g=j+2,\ f=j$ を代入して
+\[L^2\mid h(j+2)-aj=2h-jL.\]
+よって $L\mid2h$。$L$ は奇数かつ $h$ と互いに素なので $L=1$。このとき $\delta=2a-1$ で
+\[(A,B,C)=(4a^2,\delta^2,4a\delta).\]
+$u=2a,\ v=\delta,\ n=j+1$ とすれば序章の比に一致する。$\Delta=1$ だから共通因子も一意に復元できる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){分母は一\\$d=4a,\ b=\delta$};\node[alt,text width=31mm](b)at(4.6,0){$a=2^j$\\$L=1$};\node[blk,text width=31mm](c)at(9.2,0){$n=j+1$\\序章の解の族へ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{表紙の $n$ は二から始まる。ここで求めた $a$ は序章の $u$ の半分である。}
+\end{panel}
+\exercises
+\begin{exercise}
+$K$ の整数性に $d\ge a^t$ だけで十分か。
+\end{exercise}
+\begin{proof}[解答]
+大小だけでは割り切れるとはいえない。各素因数での不等式 $g\ge tf$ が必要である。
+\end{proof}
+\begin{exercise}
+$\delta=6$ で $a=4$ を除く理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+$a$ と $\delta$ がともに二で割れてしまう。
+\end{proof}
+\begin{exercise}
+$P_0=2$ ならばなぜ $K$ は偶数か。
+\end{exercise}
+\begin{proof}[解答]
+$\beta$ は奇数の半分であり、等号では $K=4\beta$ だからである。
+\end{proof}
+\begin{exercise}
+$a=8$ なら $n,\delta,L$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$j=3$ より $n=4,\delta=15,L=1$。十五は合成数である。
+\end{proof}
+\chapter{どこまでが小さい解か}\label{c3}
+\Cl{原典 pp.4–8 第3、4節、命題2。ここから $4xy<z^2$ と仮定する。原典の二つの下限のうち、$\delta$ に対するものを本巻でも別に計算する。}
+\section{指数の整数部分を外す}\label{wfloor}
+$j=\ceil t-1$、$r=a-jh$ と置く。$0<r\le h$ で、$t$ が整数なら $r=h$ である。$s=r/h$ として
+\[P=\prod_{p^f\parallel a}p^{\ceil{sf}},\qquad Q=\prod_{q^\ell\parallel\delta}q^{1+\floor{(1-s)\ell}} .\]
+(B1) から $P\mid U_0=d/a^j,\ Q\mid V_0=\delta^{j+1}/b$ が従う。第二の指数に一が付くのは $k<t\ell$ が厳密な不等式だからである。
+\[W_0=U_0V_0=PQw,\quad X_0=\frac{\delta^{j+2}}{ha^j P Q},\qquad w=X_0(1-\rho).\]
+$a^jP\ge a^t,\ \delta^{j+1}/Q\le\delta^t$ を代入すると $X_0\le(1+t)(1+1/t)^t<3(1+t)$。また $\rho<\delta/(ha^t)$ より $a\ge12$ のとき
+\[0<X_0-w<3(1+t)^2/a^t\le12/a\le1 .\]
+$t$ に関する単調性は $2/(1+t)<\ln a$ から出る。従って $w=\floor{X_0}$。$a<12$ なら $1\le w\le X_0$ をすべて試す。
+\begin{example}[$a=4,\delta=7$ を入れてみる]
+$h=3,\ j=1,\ r=1,\ P=2,\ Q=7$。従って $X_0=343/168$、$w=1,2$ が候補である。$w=2$ なら $W_0=28,\ V_0=7,\ U_0=4$ で、$343-28\cdot3\cdot4=7=V_0\Delta$。これは等号の解である。
+\end{example}
+\section{本巻での列挙と確認}\label{small}
+$\delta\le3\,000\,000$ を直接調べる。先に除ける組を増やすため、原典の $J(i)=i/\rad i$ と併せて次の整数を用いた。
+\[M_*(i)=\prod_{p^f\parallel i}p^{\floor{(f-1)/2}} .\]
+$W_0<3\delta^2/h$ である。$s\le1/2$ なら $P\ge\rad a,\ Q\ge\delta/M_*(\delta)$、$s>1/2$ なら $P\ge a/M_*(a),\ Q\ge\rad\delta$。$\delta<2a$ より
+\[h<\begin{cases}6J(a)M_*(\delta)&s\le1/2,\\6J(\delta)M_*(a)&s>1/2.\end{cases}\]
+例えば $s>1/2$ では $\ceil{sf}\ge\floor{f/2}+1$ だから $f-\ceil{sf}\le\floor{(f-1)/2}$。これが $M_*$ を使える理由である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一方の $J$ を固定};\node[alt,text width=31mm](b)at(4.6,0){他方を $M_*$ の\\二の冪の幅で分類};\node[blk,text width=31mm](c)at(9.2,0){差 $h$ の上限で\\組を列挙};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$2^k\le M_*<2^{k+1}$ の組では $h<6J\cdot2^{k+1}$ を使って先に近い整数だけを取り出し、最後に本来の不等式で調べる。}
+\end{panel}
+$X_0$ は $j\le3$ なら整数の商で、ほかでは $(\delta/a)^j$ を分母 $2^{56}$ の上下の有理数で囲んで処理した。二乗と乗算のたびに外側へ丸め、可能な床を全部残す。
+\paragraph{べき乗の差を小さい数として読む}
+$V_0$ は $W_0$ のうち $\delta$ の素因数からなる部分である。元の二つの和から
+\[0<\delta^{j+2}-W_0ha^j=V_0\Delta<\delta W_0<3\delta^3<2^{128}.\]
+従って左辺を $2^{128}$ を法として計算した最小非負剰余が、真の解なら差そのものになる。これを $V_0$ で割った値に整数性、奇偶、範囲と互いに素の条件を課す。さらに
+\[4xy<z^2\quad\Longleftrightarrow\quad V_0\Delta<(a-h)^2\delta^j.\]
+実際 $4ab<d\delta$ に $b\delta=B,\ dh=B-\Delta$ を用いると $4ahB<\delta^2(B-\Delta)$ である。
+\begin{center}\small\begin{tabular}{lr}\toprule 本巻での再計算&件数\\\midrule 上の差の上限を通る互いに素な組 $(a,\delta)$&$262\,426\,988$\\さらに $h P Q<3\delta^2$ を通った組&$69\,739\,893$\\検査した正整数 $w$ の延べ数&$59\,945\,832$\\等号を含め (B1) の指数と合同条件も通った組&$20$\\このうち厳密な不等号を満たす組&$0$\\\bottomrule\end{tabular}\end{center}
+二十組はすべて $(a,\delta)=(2^i,2^{i+1}-1),\ 1\le i\le20$。別の解があるなら $\delta>3\,000\,000$、特に $T>21$ である。
+\section{小さい方の原始座標を抑えた場合}\label{size}
+今度は $B\le2^{384}$ と仮定する。(B3) で $t\ge18$ なら $\log B>19\cdot21-H(18)>384$ となるので $1<t<18$。原典はこの区間を幅 $1/2048$ で区切り、各区間で正整数 $u,v$ を選ぶ。
+\[W_{u,v}=(d/b)^v(\delta/a)^u=F_{u,v}(t)(1-\rho)^v,\qquad F_{u,v}(t)=(1+t)^v(1+1/t)^u .\]
+$W_{u,v}=N/Q$ を既約表示とする。ここで $Q$ は本章前半とは別の分母である。$p,q$ での指数は $vg-uf,\ u\ell-vk$。$vt\ge u$ なら負になるのは後者だけで負の大きさは $(vt-u)\ell$ 以下。反対なら前者で同様に評価し、
+\[\log Q\le\abs{vt-u}T .\tag{B4}\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.93cm]
+\draw[ax](0,0)--(8.9,0)node[right]{$t$};
+\draw[tealbook,thick](.5,2.65)--(4.3,0)--(8.1,2.65);
+\draw[slate,dashed](3,0)node[below]{$l$}--(3,.91)--(5.6,.91)--(5.6,0)node[below]{$r$};
+\node[below]at(4.3,0){$u/v$};\node[above]at(4.3,1.24){$\abs{vt-u}T$};
+\end{tikzpicture}
+\captionof{figure}{区間 $[l,r]$ の近くに $u/v$ を選ぶと分母の上界が小さくなる。分子には $F_{u,v}$ の端点と極小値を使う。}
+\end{panel}
+分数が決まれば $F_{u,v}(t)$ の逆像を調べる。$t<u/v$ では $t$ を逆数にして $u,v$ を交換できる。原典 p.7 は増加側の根を有理数で挟み、近似分数との行列式を制限して $a,h$ を復元する。さらに $(d/b)^v=Na^u/(Q\delta^u)$ から既約分数 $d/b$ が戻る。
+\begin{center}\small\begin{tabular}{lrr}\toprule 原典 p.8 の記録&$B\le2^{150}$&$2^{150}<B\le2^{384}$\\\midrule 既約分数&$11\,179$&$18\,111\,270$\\連分数の検査&$11\,179$&$812\,774$\\未解決&0&0\\\bottomrule\end{tabular}\end{center}
+以上の実行記録を用いれば、例外では $B>2^{384}$。さらに $\delta<\sqrt B$ も必要になる。
+\paragraph{$b>\delta$ の確認}
+$1<t\le5/4$ では $4<W_{1,1}=K/\beta<4+(t-1)^2/t$ で、$K-4\beta\ge1/3$。よって $\beta>t/(3(t-1)^2)\ge20/3$。$t>5/4$ では (B3) から $\beta>\delta^{t-1}/(3(1+t))>1$。後者の下界は $t$ に関し増加する。どちらも $B=b\delta>\delta^2$ を与える。
+\clearpage
+\exercises
+\begin{exercise}
+$s=1$ なら $P,Q$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$P=a,\ Q=\rad\delta$。$k<t\ell$ から来る一が残る。
+\end{proof}
+\begin{exercise}
+$M_*(2^5\cdot3^2)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+二の指数は二、三の指数は零で、値は四である。
+\end{proof}
+\begin{exercise}
+上の $a=4$ の例で $w=1$ はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$343-14\cdot3\cdot4=175$ であり、$V_0=7$ で割ると二十五。$\Delta<7$ に反する。
+\end{proof}
+\begin{exercise}
+$vt=u$ で (B4) は何をいうか。
+\end{exercise}
+\begin{proof}[解答]
+$\log Q\le0$ なので $Q=1$。$W_{u,v}$ は整数でなければならない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{一つの約数を選んで高さを測る}\label{c4}
+\Cl{原典 pp.8–13 第5節、定理3、\spectralref{比較の原稿} pp.196–197 定理10.2、補題10.3、\juthirty{Ju の原稿} 第2–5節。ここでは $B,\Delta,d$ は次の条件を満たす正整数でよい。}
+\section{指数が大きい素数ほど小さくなる項}\label{divisor}
+\begin{theorem}[原典の約数評価]
+$B>2^{384},\ 0<\Delta<\sqrt B,\ \gcd(B,\Delta)=1,\ d\mid B-\Delta$ とする。独立に次数を指定できるスペクトル比較を仮定する。$O(m)=(2-m/30)_+$ とし、$(x)_+=\max(x,0)$ と書く。
+\[M(1)=M(2)=0.670,\ M(3)=0.475,\ M(4)=0.310,\ M(g)=1.175/g\quad(g\ge5).\]
+このとき
+\[0.334\log d-0.1\log B\le7.9+\sum_{p\mid d}M(\nu_p(d))\log p+\sum_{p\mid B\Delta}O(\nu_p(B\Delta))\log p .\]
+\end{theorem}
+例えば $p^{10}\parallel d$ は左で $3.34\log p$ を与えるのに対し、右の第一の和では $0.1175\log p$ しか使わない。一方 $g\le2$ では $0.334g\le M(g)$ である。
+\paragraph{比較が必要になる範囲}
+$g_p=\nu_p(d)$ とし、$g_p\ge3$ の素数の寄与を $L=\sum g_p\ln p,\ H_0=\ln B$ と置く。$L\le H_0/5$ なら $0.334L<0.1H_0$ で、残る素数は上の評価で足りる。そこで $L>H_0/5$ とする。
+\section{三十乗根と一つの区間}\label{data}
+$\rho=\Delta/B,\ W^{30}=\rho$ とし、原始三十乗根 $\zeta$ と $W$ を含む有限ガロア拡大 $E/\Q$ を取る。$F=\Q(\zeta+\zeta^{-1})$ は四次である。行列と射影点を
+\[P=\begin{pmatrix}1&\zeta\\1&\zeta^{-1}\end{pmatrix},\qquad R(w)=(w,1)P,\qquad [R(W)]\]
+で定める。$\det P$ は単数である。実際 $\zeta^2$ は位数十五で、十五次の円分多項式の一での値は一である。各無限素点で $\abs{\det P}^{1/2}\|xP^{-1}\|_2$ を用いれば、行列式の寄与は平均で消え、点の高さは
+\[h_*=\frac{H_0}{30}+\frac12\ln(1+\rho^{1/15}).\]
+第一項は有限素点の極から、第二項は $\abs W=\rho^{1/30}$ から出る。
+\begin{panel}
+\begin{tikzpicture}[x=.34cm,y=.64cm]
+\draw[ax](0,0)--(31,0)node[right]{$z$};
+\foreach \n in {1,2,3}{\fill[tealbook!25](3.5,\n)rectangle(26.5,{\n+.68});\draw[tealbook](3.5,\n)rectangle(26.5,{\n+.68});\node at(15,{\n+.34}){第\n 層};}
+\foreach \i/\k in {3.5/{7/2},15/15,26.5/{53/2}}{\draw[slate,dashed](\i,3.9)--(\i,0)node[below]{$\k$};}
+\end{tikzpicture}
+\captionof{figure}{$F$ の恒等埋め込みの上で区間 $I=[7/2,53/2)$ だけ次数三を使う。他の埋め込みの次数は零。測度は $\dd z/z^2$ で全量は $J=2/7-2/53$ となる。}
+\end{panel}
+\paragraph{旗を一か所に集め過ぎない}
+$g_p\ge3$ の場所では $\tau=g_p-\nu_p(30)\ge2$。$W^{30}$ が一に近いことから、主単数の対数と指数を使えば三十乗根 $\omega$ を選んで $y=W/\omega-1\in\Q_p,\ \nu_p(y)\ge\tau$ とできる。旗 $[R(\omega)]$ の高さは $(\ln2)/2$、重みは $(2\tau/30)\ln p$。他では重みを零にする。
+
+旗の総量は $2(L-\ln30)/30$ 以上。一つの旗の量は $W-\omega$ の積公式により $2(H_0/30+\ln2)/30$ 以下である。$H_0>384\ln2$ なら総量はこの上限の二倍より大きく、標点の総量 $3J/4$ も超える。標点はどの正の重みの旗にも一致しない。これがここでの安定性を保証する。
+\section{三層の損失と定数の検算}\label{three}
+$e=[E:\Q],\ n_v=[E_v:\Q_p]/e$ とする。$\mathcal V_v$ は三層のピボットの付値和の積分、$\mathcal C_v$ は異なる測定位置の接触、$\mathcal A_*$ は無限素点の項である。$w_v,\alpha_v$ を重みと旗とすると、原典 pp.9–10 が用いる比較は
+\begin{align*}
+\sum_v n_v(\mathcal V_v-4w_v h(\alpha_v))
+&\le3Jh_*+\frac2e\mathcal A_*+\frac12\sum_v n_v\mathcal C_v\\
+&\quad+\frac{9J}{4}\left(\tfrac12\ln3+\tfrac34\ln5\right).
+\end{align*}
+相対的な係数体の次数四を掛けており、旗の費用にさらに $J$ を掛けると誤る。最後の項は $F$ での相対差積に由来する。
+\paragraph{三層を別々に読む理由}
+原典 p.10 は評価写像 $\theta$ の核の生成元を $\eta$ として、行を $\eta^3$ を法として $(1,[c](1+\eta P_1+\eta^2 P_2))$ と書く。$[c]$ は乗法的な持ち上げ、$d_0=\nu(c)$ である。第一層のピボットは零。第一層を消したときの第二層は $-u=\min(0,d_0+\nu(\theta P_1))$。さらにこれを消すには第二入力の評価に $u$ 以上の付値が必要になる。
+
+その制限は第三層に戻ってくる。原典の係数条件の下で損失の上限を $D_0$ で表すと、第三層は $u-(D_0-d_0)_+$ 以上となり、三つの和は $-(D_0-d_0)_+$ 以上となる。正の重みでは $y$ または $1/y$ の持ち上げに $D_0=2$ が使える。列を逆向きにずらして小さい方の共通付値を取り出し、$\nu(y)\ge\tau$ を使うと、各 $z$ での下界は
+\[3\tau\min(z/30,1-z/30)-(2-\tau\abs{1-z/15})_+ .\]
+\begin{panel}
+\begin{tikzpicture}[x=.34cm,y=1cm]
+\draw[ax](0,0)--(31,0)node[right]{$z$};
+\foreach \i in {5,10,15,20,25}{\draw[slate](\i,.08)--(\i,-.08)node[below]{$\i$};}
+\draw[tealbook,very thick](5,0)--(15,2)--(25,0);
+\draw[coral,thick,dashed](10,0)--(15,2)--(20,0);
+\node[tealbook]at(6,1.46){$\tau=3$};\node[coral]at(24,1.46){$\tau=6$};
+\end{tikzpicture}
+\captionof{figure}{引かれる項のグラフ。頂点の高さは二で一定だが、$\tau$ を倍にすると底辺は半分になる。積分では $z^{-2}$ を忘れない。}
+\end{panel}
+\paragraph{係数が決まるところ}
+$l=7/2,\ r=53/2$ と置く。旗の費用を引き、区間の全量で割った値は $\Theta\tau-\mathcal L(\tau)$ で、
+\[\Theta=\frac{3(\ln(225/(lr))+2-30/r)-4\ln2}{30J},\quad \mathcal L(\tau)=\frac1J\int_I(2-\tau\abs{1-z/15})_+\frac{\dd z}{z^2}.\]
+$\tau\ge3$ では図の三角形が区間に収まる。十五の両側で積分すると $\mathcal L(\tau)=-\tau\ln(1-4/\tau^2)/(15J)$。対数の級数から $\tau\mathcal L(\tau)$ は減少する。本巻でも次の値を区間演算で検算した。
+\begin{center}\small\begin{tabular}{ccccc}\toprule $\Theta$&$\mathcal L(2)$&$\mathcal L(3)$&$\mathcal L(4)$&$5\mathcal L(5)$\\\midrule 0.334675&0.943156&0.474063&0.309362&1.171832\\\bottomrule\end{tabular}\end{center}
+表は小数第六位まで丸めた。二では $I$ の両端で切る。三十を割る素数の補正と、重み零でも生じる費用は原典 pp.11–12 の評価を用いる。$B\Delta$ の素数ではこれが $O(m)$ を生む。
+
+最後に $J\ln2$ で割る。高さから $0.1\log B$ と $0.001$ 未満の項、無限素点から $-4.9701$ 未満、差積から $5.7014$ 未満、接触から $0.2045$ 未満を得る。接触する素数冪は五だけである。三十を割る素数の分を合わせると
+\[0.001-4.9701+5.7014+0.2045+3+\log 15<7.9.\]
+\clearpage
+\exercises
+\begin{exercise}
+$P$ の行列式が零でないことを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$\zeta^{-1}-\zeta$ であり $\zeta^2\ne1$。
+\end{proof}
+\begin{exercise}
+$M(10)$ と $O(60)$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$0.1175$ と零。両者は異なる和に現れる。
+\end{proof}
+\begin{exercise}
+$\tau=4$ で損失が正になる区間はどこか。
+\end{exercise}
+\begin{proof}[解答]
+$\abs{1-z/15}<1/2$、すなわち $7.5<z<22.5$。
+\end{proof}
+\begin{exercise}
+係数 $0.1$ の由来は何か。
+\end{exercise}
+\begin{proof}[解答]
+三層の高さの主項 $3H_0/30$ を $\ln2$ で割ると $0.1\log B$ になる。
+\end{proof}
+\chapter{約数の評価を二つの和に戻す}\label{c5}
+\Cl{原典 pp.13–14 第6節、式 (S)、(C)。ここからは第3章の命題2と第4章の約数評価を仮定する。}
+\section{左右の役割を入れ替える}\label{twice}
+$\gcd(AB,\Delta)=1,\ \Delta<\delta<\sqrt B\le\sqrt A$ である。$B-\Delta=dh$ と $A-\Delta=\delta(d-b)$ に対して次のように置く。
+\begin{center}\small\begin{tabular}{cccc}\toprule 評価の対象&選ぶ約数&$p\mid d$ の費用&$q\mid\delta$ の費用\\\midrule $B$&$d$&$M(g)$&$O(k+\ell)$\\$A$&$\delta$&$O(f+g)$&$M(\ell)$\\\bottomrule\end{tabular}\end{center}
+各行の後ろ二項を素数の対数で重み付けして足したものを $L_1,L_2$ とする。$\Delta$ の素因数では $O(m)\le59/30$ だから、両方で $F_0=7.9+(59/30)\log\Delta$ と取れる。原典の二本の式は
+\begin{align*}
+ (0.234t-0.1)T&\le F_0+0.34+L_1,\\
+ (0.234-0.1t)T&\le F_0+0.1\log t+L_2.\tag{S}
+\end{align*}
+第一式では $B=d\delta/((1+t)(1-\rho))$ を入れると左辺の $\log d$ の係数は $0.334-0.1$ になる。$\log d\ge t(T-\log(1+1/t))$、$t\log(1+1/t)<1/\ln2$ と $\rho<2^{-192}$ を使えば、補正は $0.34$ 未満。第二式では $\log A\le(1+t)T+\log t$ を使えばよい。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$p\mid d$ の指数\\$(g,f)$};\node[alt,text width=31mm](b)at(4.6,0){同じ二つの和に\\二本の不等式};\node[blk,text width=31mm](c)at(9.2,0){$q\mid\delta$ の指数\\$(k,\ell)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{表の二行で同じ素数を追跡する。第1章の行列式により、左右の指数を独立に都合よく選ぶことはできない。}
+\end{panel}
+\section{比と差を同時に抑える}\label{coarse}
+$j=\ceil t-1$ とすると $\rad d\mid d/a^j,\ \rad\delta\mid\delta^{j+1}/b$ であり
+\[U+V\le E_p+E_q+(t-j)\log a+(j+1-t)T<T+H(t).\]
+$L_1\le2(U+V)$ と $\Delta<TH(t)$ を第一式に入れれば
+\[(0.234t-0.1)T<8.24+2\log(H(t)T)+2(T+H(t)).\]
+$t=17,\ T=21$ では逆に左が約 $6.31$ 大きい。これ以上の範囲では差の $T$ 微分は $0.234t-2.1-2/(T\ln2)>0$、$t$ 微分も $H'(t)<0.09$ を使えば正である。従って $t<17$。
+\paragraph{$\Delta$ が大きい場合}
+今度は $U,V\ge1$ から $U+V\le1+UV$。第一式と (B2) で
+\[(0.234t-0.1-2H(t)/\Delta)T<10.25+2\log\Delta .\tag{C}\]
+$\Delta\ge51$ とする。$H(t)/(0.234t-0.1)$ は減少するので (B2) と (C) から
+\[\log 3\le UV<\frac{2(10.25+2\log\Delta)}{0.134\Delta-4}.\]
+両方の素因数の集合は空でなく重ならないから、一方に三以上の素数がある。これが左辺の理由である。右辺は $51$ で約 $15.24$、$301$ で約 $1.47$、その間も以後も減少する。従って $\Delta<301,\ UV<16$。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.29cm]
+\draw[ax](-.2,0)--(10.8,0)node[right]{$\Delta$};
+\draw[ax](0,0)--(0,17.2);
+\draw[tealbook,thick]plot[domain=51:308,samples=100]({(\x-50)/25},{2*(10.25+2*ln(\x)/ln(2))/(.134*\x-4)});
+\draw[coral,thick](0,1.585)--(10.4,1.585)node[right]{$\log3$};
+\foreach \d in {51,101,201,301}{\draw[slate]({(\d-50)/25},0)--++(0,-.34)node[below]{$\d$};}
+\foreach \y in {5,10,15}{\node[left]at(0,\y){$\y$};}
+\end{tikzpicture}
+\captionof{figure}{上界が $UV$ の下界より小さくなれば矛盾する。横軸の左端は五十、縦軸は二を底とした対数の積である。}
+\end{panel}
+さらに $(0.234t-0.1-2H(t)/51)/(1+t)$ は増加し、$t=2$ での値の $384$ 倍は $33$ より大きい。(B3) より $(1+t)T>384$、(C) の右は $28$ 未満だから $t<2$。同じ関数の $t=1$ での値から $(1+t)T<970$。よって
+\[2^{384}<B\le A<2^{1000},\quad \delta>2^{128},\quad d>2^{127}.\]
+\section{二千五百万回の剰余検査}\label{residue}
+$UV<16$ だから $A,B$ の一方を $M_0$ として $r=\rad M_0<16$ と取れる。$r$ は平方因子を持たない。反対の側の根基は $2^{16/\log r}$ 未満であり、$r=2,\ 3,\ r\ge5$ に応じて $P=65536,2048,128$ 未満である。
+
+$M_0-\Delta$ は反対の側の $d$ または $\delta$ で割り切れる。その相異なる素因数は六個以下である。最小の七素数の積は $510510$ だからである。この約数は $2^{127}$ を超えるので、ある $q<P$ に対し $q^{\nu_q(M_0-\Delta)}>2^{21}$。$m$ を $2^{21}$ 以上で最小の $q$ の冪とすると $M_0\bmod m$ が $\Delta$ になる。
+\paragraph{独立の再計算}
+条件を満たす十通りの $r$ について指数を一から順に走らせた。原典同様に $M_0=2^{384}$ も含めた。各 $q\nmid M_0$ について剰余が $51$ 以上 $301$ 未満の奇数の場合だけ、$M_0-\Delta$ を $P$ 未満の素数で割り尽くした。
+\begin{center}\small\begin{tabular}{rrrr}\toprule $r$&整数の個数&剰余検査&範囲と奇偶を通った数\\\midrule 2&616&$4\,029\,256$&7\\3&388&$119\,504$&2\\$5,7,11,13$&830&$24\,900$&0\\6&$268\,446$&$7\,784\,934$&75\\10&$183\,145$&$5\,311\,205$&52\\14&$151\,423$&$4\,391\,267$&56\\15&$115\,502$&$3\,349\,558$&58\\\bottomrule\end{tabular}\end{center}
+合計 $720\,350$ 整数、$25\,010\,624$ 回、$250$ 件で原典 p.14 と一致した。本巻の計算では小さい素数からなる部分の最大値は $3\,636\,139\,246\,275\,567\,137<2^{62}$ で、必要な $2^{127}$ に届かない。従って $\Delta=1,3,\ldots,49$ が残る。
+\exercises
+\begin{exercise}
+$(S)$ のうち $t>2.34$ で左辺が負になるのはどちらか。
+\end{exercise}
+\begin{proof}[解答]
+第二式。左辺が負ならその式だけで $T$ に上限を与えられない。
+\end{proof}
+\begin{exercise}
+$UV<16$ で $U,V$ がともに四以上となり得るか。
+\end{exercise}
+\begin{proof}[解答]
+積が十六以上になるので無理である。
+\end{proof}
+\begin{exercise}
+$r=15$ の $M_0$ はどのような整数か。
+\end{exercise}
+\begin{proof}[解答]
+正の指数 $i,j$ を使い $3^i5^j$。指数の和に上限を付ける代わりに整数の大小を直接調べられる。
+\end{proof}
+\begin{exercise}
+なぜ $M_0\bmod m$ は $\Delta$ と等しいか。
+\end{exercise}
+\begin{proof}[解答]
+合同に加えて $0<\Delta<301<m$ があるため、最小非負剰余に直したときに一致する。
+\end{proof}
+\chapter{元の整数より先に分母を抑える}\label{c6}
+\Cl{原典 pp.14–17 第7節。$1<t<17,\ \Delta=1,3,\ldots,49$ とする。$B$ に上限を付けられない区間があっても探索を続けたい。}
+\section{指数の向きを選ぶ合同条件}\label{direction}
+$\Delta>1$ では $w\equiv a/h\pmod\Delta$ と書く。$a,h,a+h$ はいずれも $\Delta$ と互いに素なので $\gcd(w(w+1),\Delta)=1$。$\Delta=1$ なら $w=0$ とする。正整数 $u,v$ に
+\[u\equiv vw\pmod\Delta\]
+を課す。(B1) から $g\equiv wf,\ k\equiv w\ell\pmod\Delta$。従って $vg-uf,\ u\ell-vk$ は $\Delta$ の倍数となり、有理数
+\[W_{u,v}=(d/b)^v(\delta/a)^u=(n/q_0)^\Delta,\quad \gcd(n,q_0)=1\]
+が得られる。$u,v$ 自体が互いに素である必要はない。
+\begin{example}[$\Delta=5$ のとき]
+$w=0,4$ を使えないので三通りが残る。$w=2$ では $(u,v)=(2,1),(9,2)$ はともに条件を満たす。$(3,2)$ は満たさない。同じ $w$ に対して異なる方向から分母を測れる。
+\end{example}
+整数 $1\le j\le16$ ごとに $[j,j+1]$ を取る。$H$ の単調性と (C) により
+\[\left(0.234j-0.1-\frac{2H(j+1)}{\Delta}\right)\max(21,384/(j+2))>10.25+2\log\Delta\]
+ならばこの区間を除ける。全剰余を数えると $413$ 通りで、区間と合わせ $6608$ 通り。二百五十六ビットの区間演算で全不等式を検算し、$5704$ 通りを除き $904$ 通りを得た。例えば $\Delta=5$ では三つの $w$ それぞれで十六区間のうち五区間を除く。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$25$ 個の奇数\\$\Delta$};\node[alt,text width=31mm](b)at(4.6,0){$413$ 通りの\\$(\Delta,w)$};\node[blk,text width=31mm](c)at(9.2,0){$904$ 通りの\\$(\Delta,w,j)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{各剰余に対して同じ十六区間から始める。ここでの九百四は、さらに細かく分割する前の数である。}
+\end{panel}
+\section{一に近いところを手で解く}\label{endpoint}
+$\Delta=1,\ 1<t<73/72$ とし、$\lambda=t-1,\ Q=\denom W_{1,1}$ と置く。第2章の等号の排除と第3章の式から
+\[4<W_{1,1}<4+\frac{(t-1)^2}{t}<4+\frac1{72\cdot73}.\]
+従って $Q>5256$。他方、$\ell\le72$ の素数 $q\mid\delta$ では $k<t\ell<\ell+1$。これらは分母を作らない。$Y=\sum_{\ell\le72}\ell\log q$ とすれば
+\[\lambda Y\le E_q,\qquad \log Q\le\lambda(T-Y).\]
+\paragraph{第二の評価が働く}
+$p\mid d$ で $O(f+g)>0$ なら $f\le29$ なので $g-tf\ge1-29/72$。従って $O(f+g)\le3.4(g-tf)$。一方 $\ell\ge73$ なら $M(\ell)\le(1.175/73^2)\ell$。これらを (S) の第二式へ入れると
+\[0.132 T\le7.91+3.4 E_p+0.670Y.\]
+$\lambda$ を掛け、両辺から $0.132\lambda Y$ を引く。$3.4/72<0.538$ に注意すれば
+\[0.132\log Q\le 7.91/72+0.538 H(73/72)<1.32.\]
+右辺の一つ前の値は約 $1.19330$。よって $Q<2^{10}=1024$ となり矛盾する。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.2,0)--(10.9,0)node[right]{$Q$};
+\draw[tealbook,ultra thick](0,.47)--(1.7067,.47);
+\draw[coral,ultra thick](8.76,.47)--(10.6,.47);
+\foreach \i/\j in {1.7067/1024,8.76/5256}{\draw[slate](\i,.06)--(\i,-.07)node[below]{$\j$};\draw[fill=white](\i,.47)circle(2.4pt);}
+\node[above]at(1.5,.72){二本目の評価から};\node[above]at(9,.72){四との差から};
+\end{tikzpicture}
+\captionof{figure}{同じ分母に対する二つの範囲が離れている。$T$ そのものが大きくても $\lambda$ を掛けることで必要な上界が得られる。}
+\end{panel}
+\section{小区間ごとに何を証明するか}\label{certificate}
+$L<t<R$ とする。$(1+R)\max(\denom L,\denom R)\le3\cdot10^6$ なら、$t=a/h$ の既約分母 $h=\delta/(1+t)$ は両端の分母より大きい。端点での取りこぼしはない。
+
+原典は $32\le K_1\le72$ を取り、$f\le K_1$ では $Lf$ より大きく $wf$ と合同な最小の $g_0$、$\ell\le K_1$ では $R\ell$ より小さく $w\ell$ と合同な最大の $k_0$ を取る。$g_0\ge Rf,\ k_0\le L\ell$ を確認できる分割を使うので、$g\ge g_0,\ k\le k_0$。大きい指数の寄与は第4章の $M$ の減少を使って抑える。
+\paragraph{五つの不等式を足す}
+同じ指数の組に属する素数の対数和に $\lambda$ を掛けた量を $x_i$ とし、$Z=\lambda T$ とする。通常は $\lambda=1$、端点を使うときはそこまでの距離とする。$p$ 側の $\sum f x_i\le Z$、$q$ 側の $\sum\ell x_i\le Z$、ずれの総量と (S) の二本を合わせて五つである。分母の評価は
+\[\Delta\log q_0=\sum_{p\mid d}(uf-vg)_+\log p+\sum_{q\mid\delta}(vk-u\ell)_+\log q.\]
+五式を非負の係数で足し、右辺の各素数の係数に上界を作る。複数の方向をまとめる場合には、正の重み $c_i$ を使い、例えば $\sum c_i\log q_i\le\sum c_i b_i$ を保証する。このとき少なくとも一つの方向で $\log q_i\le b_i$ である。どれかは分からないため、そのすべてを残す。
+\begin{center}\small\begin{tabular}{lr}\toprule 原典 pp.16–17 の分割&件数\\\midrule 小区間&$24\,604$\\$T$ の上限で除いたもの&$21\,133$\\残る小区間&$3471$\\残る方向を別々にした行&$4111$\\\bottomrule\end{tabular}\end{center}
+原典 p.21 によれば、最後のうち二百二十六行には初期の $T$ の上限がない。ここで欲しいのは分母の上限である。
+\exercises
+\begin{exercise}
+$\Delta=9$ なら使える $w$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+三を法として一のものなので $1,4,7$。
+\end{proof}
+\begin{exercise}
+$u=9,v=2$ は $\Delta=5,w=2$ の条件を満たすか。
+\end{exercise}
+\begin{proof}[解答]
+$9-2\cdot2=5$ なので満たす。
+\end{proof}
+\begin{exercise}
+$Q>5256$ を整数性だけから導け。
+\end{exercise}
+\begin{proof}[解答]
+$W_{1,1}=N/Q$ とすると $N-4Q$ は一以上。一方 $N-4Q<Q/5256$ である。
+\end{proof}
+\begin{exercise}
+二方向の対数の和が十以下なら両方が五以下か。
+\end{exercise}
+\begin{proof}[解答]
+保証されるのは少なくとも一方が五以下ということだけである。例えば $2,8$ は和が十である。
+\end{proof}
+\chapter{有理数から最後の候補を調べる}\label{c7}
+\Cl{原典 pp.17–21 第8–10節。$W_{u,v}=(n/q_0)^\Delta=N/Q$ と書き、$n,q_0$ と $N,Q$ を取り違えないようにする。}
+\section{極小点の両側を残す}\label{rational}
+$F=F_{u,v}$ に対して $(\ln F)'(t)=(vt-u)/(t(1+t))$。従って最小値は $s=u/v$ にある。区間 $[L,R]$ で両端と区間内の極小値を調べればよい。$t=i/j$ での値には次の床を使う。
+\[\floor{2^{96}F(i/j)^{1/\Delta}}=\floor{\sqrt[\Delta]{\floor{\frac{2^{96\Delta}(i+j)^{u+v}}{i^u j^v}}}} .\]
+根の内側で床を取ってよいのは、任意の非負整数の $\Delta$ 乗が整数になるからである。原典の行では $v\le500$、端での根の上界が $2^{62}$ 未満であり、補正 $(1-\rho)^{v/\Delta}$ による変化は $2^{62}v\rho<2^{-96}$。床の最小から一を引き最大に一を足して、分母が許された有理数を列挙する。
+\begin{panel}
+\begin{tikzpicture}[x=1.17cm,y=1.05cm]
+\draw[ax](.22,0)--(6.8,0)node[right]{$t$};
+\draw[tealbook,thick]plot[domain=.95:6.35,samples=85]({\x},{.62*((1+\x)*(1+1/\x)^2-6.3)});
+\draw[coral](.45,1.054)--(6.4,1.054)node[right]{$8$};
+\foreach \i/\j in {1/1,2/2,4.236068/{2+\sqrt5}}{\draw[slate,dashed](\i,0)node[below]{$\j$}--(\i,{.62*((1+\i)*(1+1/\i)^2-6.3)});}
+\end{tikzpicture}
+\captionof{figure}{$F_{2,1}$ と高さ八の交点を例に取る。縦は $6.3$ から上を示した。$(1+t)^3-8t^2=(t-1)(t^2-4t-1)$ なので正の交点は二つ。これは関数の例であり、例外の存在を示さない。}
+\end{panel}
+最小点の左側は $F_{u,v}(t)=F_{v,u}(1/t)$ で右側に移す。右側の根 $\xi$ を囲んで $t$ の範囲を狭める。例えば $t>s$ で $vt-u\ge m_0>0$ と分かれば、各 $p\mid a$ について $vg-uf\ge m_0 f$。よって $\log N\ge m_0\log a>m_0(T-1)$ で、新たに $T<1+(\log N)/m_0$ を得る。
+\section{二つ目の方向と一つの素数}\label{second}
+別の方向 $(a_1,b_1)$ を取る。今度は $W'$ 自体が有理数であればよい。(B4) からその分母が $2^k$ 以下と分かり、囲い込みから $\abs{2^r W'-c}\le E$ と分かるなら、必要条件は
+\[1\le j'\le2^k,\qquad \abs{j'c-i'2^r}\le2^k E\]
+となる。各 $j'$ に対して $i'$ の整数個数を床の差で計算することも、ユークリッドの互除法で小さな剰余があるか調べることもできる。原典 p.19 にはこの二通りが記載されている。
+\begin{example}[大きな素数一つで矛盾する行]
+$\Delta=1,\ T\le285,\ (u,v)=(21,19)$ で
+\[W_{21,19}=1\,045\,866\,961\,699=7\cdot149\,409\,565\,957.\]
+後者を $p$ と置く。平方根までの試し割りで素数と確認でき、$p>2^{37}$。指数が一なので、$p\mid d$ なら $19g-21f=1$ から $f\equiv9\pmod{19}$。$p\mid\delta$ なら $21\ell-19k=1$ から $\ell\equiv10\pmod{19}$。いずれでも $\delta\ge p^9>2^{333}$ だから $T$ の上限に反する。
+\end{example}
+\section{整数からの距離を剰余に直す}\label{grid}
+原典第9節は、最後の連分数検査に残った $6430$ 分岐を別の方法で調べている。ここではそのうち全約数を試す二つを再計算する。$\Delta=1,\ 1<s<t<2$ で、$F_{u,v}(\xi)=N/Q$ の増加側の根を $s<\xi<t$ とする。
+\[S=2^{96},\quad z_0=\floor{S\xi},\quad m=vz_0-uS.\]
+有理数で関数値を比較し、二分法でこの床を求める。下の二例で $2v\cdot3\cdot4S<2^{16}m$ を確認した。対数微分を $\xi$ から $t$ まで積分し、$-\ln(1-1/B)<2/B$ を用いれば
+\[0<t-\xi<2^{16}/B<1/S,\qquad m/S<vt-u<(m+2v)/S .\]
+従って $p\mid a$ の指数から $a\mid K_0$ が従う。ただし
+\[K_0=\prod_{p^e\parallel N}p^{\floor{eS/m}}.\]
+$a/t=h$ は整数で、$a/B<1/\sqrt B<2^{-192}$。ゆえに $\operatorname{dist}(a/\xi,\Z)<2^{-176}$ が必要である。
+\paragraph{実際の下限}
+$D_0=2^{200}K_0,\ c=\floor{D_0/\xi}$ と置く。$s<D_0/(c+1)$ を確認し、
+\[G(j)=Q(D_0+j)^{u+v}-ND_0^u j^v,\quad G(c)\ge0>G(c+1)\]
+を整数で調べる。これで $c$ が確定する。$d_0=K_0/a$ の全候補について $M_0=2^{200}d_0,\ r=c\bmod M_0$ を取れば
+\[\operatorname{dist}(a/\xi,\Z)\ge\min(r,M_0-r-1)/M_0.\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.4,0)--(10,0);
+\draw[slate](0,.11)--(0,-.11)node[below]{0};
+\draw[slate](9,.11)--(9,-.11)node[below]{$M_0$};
+\draw[coral,line width=3pt](3.1,0)--(4.3,0);
+\draw[slate](3.1,0)--(3.1,-.1)node[below]{$r$};
+\draw[slate](4.3,0)--(4.3,-.1)node[below]{$r+1$};
+\draw[tealbook,<->](0,.53)--(3.1,.53)node[midway,above]{$r$};
+\draw[tealbook,<->](4.3,.53)--(9,.53)node[midway,above]{$M_0-r-1$};
+\end{tikzpicture}
+\captionof{figure}{幅一の囲い込みと両端との距離。右側を一だけ短くするのは、真の値が床から一に近い量だけずれる可能性があるためである。}
+\end{panel}
+\begin{center}\small\begin{tabular}{cccrr}\toprule $(u,v)$&$N/Q$&$K_0$&約数の数&距離の下限\\\midrule $(4,3)$&$4051/34$&$4051^{173}$&174&$2^{-10}$\\$(7,4)$&$13533/10$&$(3\cdot13\cdot347)^{119}$&$1\,728\,000$&$2^{-22}$\\\bottomrule\end{tabular}\end{center}
+本巻の検算では $\floor{\min(r,M_0-r-1)/d_0}$ の最小値は順に $2^{190},2^{178}$ 以上であった。二行とも必要な上限と矛盾する。原典で残る $6428$ 分岐は約数をすべて走査する必要がなく、別の大きさの評価を使って一つずつ調べている。
+\notice{定理1へ戻る}{原典は $4111$ 行から重複を含む $152\,612\,491$ の既約分数を検査し、未解決の分岐がないと報告する。これを含む諸計算と第4章の比較を受け入れれば、厳密な不等号の場合は消え、序章の分類に至る。}
+\exercises
+\begin{exercise}
+$F_{2,1}$ の最小値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$t=2$ で $3(3/2)^2=27/4$。
+\end{proof}
+\begin{exercise}
+$19g-21f=1$ から $f$ の剰余を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$-2f\equiv1\pmod{19}$ であり $f\equiv9$。
+\end{proof}
+\begin{exercise}
+二行目の約数の数を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+互いに異なる三素数の指数がすべて $119$ だから $120^3=1\,728\,000$。
+\end{proof}
+\begin{exercise}
+$r=0$ の場合にこの距離検査で除けるか。
+\end{exercise}
+\begin{proof}[解答]
+下限は零となる。この情報だけでは除けない。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{自己冪と原始比}
+\begin{indexsheet}
+\indexrow{first}{explicit solutions}{明示された解}{1 §1}
+\indexrow{family}{Ko’s family}{Ko の解の族}{1 §1}
+\indexrow{complete}{question of completeness}{尽くしているかという問い}{2 §1}
+\indexrow{complete}{nontrivial solutions}{非自明な解}{2 §1}
+\indexrow{complete}{interchange}{入れ替え}{2 定理1}
+\indexrow{complete}{proposed classification}{分類案}{1 要旨}
+\indexrow{primitive}{primitive coordinates}{原始座標}{3 §2}
+\indexrow{primitive}{Convexity}{凸性}{3 §2}
+\indexrow{split}{support}{素因数の集合}{3 §2}
+\indexrow{split}{lowest terms}{既約表示}{3 §2}
+\indexrow{determinant}{ordinary valuation}{通常の付値}{3 概略}
+\indexrow{determinant}{distinct prime divisors}{相異なる素因数}{3 概略}
+\indexrow{determinant}{determinants}{行列式}{4 式B2}
+\indexrow{denominator}{reduced denominator}{既約分母}{4 §2}
+\indexrow{curve}{equality case}{等号の場合}{4 §2}
+\end{indexsheet}
+\clearpage
+\section*{分母と高さ}
+\begin{indexsheet}
+\indexrow{ko}{odd prime}{奇素数}{4 §2}
+\indexrow{wfloor}{small denominators}{小さい分母}{4 §3}
+\indexrow{small}{binary exponentiation}{二進法による冪乗}{5 §3}
+\indexrow{small}{rounding outward}{外向きの丸め}{5 §3}
+\indexrow{small}{least nonnegative residue}{最小非負剰余}{5 §3}
+\indexrow{size}{continued fractions}{連分数}{7 §4}
+\indexrow{size}{Reduced fractions}{既約分数}{8 §4}
+\indexrow{divisor}{chosen divisor}{指定した約数}{8 定理3}
+\indexrow{divisor}{independent orders}{独立に選べる次数}{8 §5}
+\indexrow{data}{stability}{安定性}{9 §5}
+\indexrow{data}{complex conjugation}{複素共役}{9 §5}
+\indexrow{data}{mark mass}{標点の総量}{9 §5}
+\indexrow{three}{Three layers}{三層}{10 §5}
+\indexrow{three}{first pivot}{第一ピボット}{10 §5}
+\indexrow{three}{Global costs}{大域的な費用}{12 §5}
+\end{indexsheet}
+\clearpage
+\section*{二つの評価と検査}
+\begin{indexsheet}
+\indexrow{twice}{divisor estimate}{約数の評価}{13 §6}
+\indexrow{coarse}{coarse bounds}{大まかな上界}{13 §6}
+\indexrow{coarse}{Large values of the gap}{差の大きい場合}{13 §6.1}
+\indexrow{residue}{trial division}{試し割り}{14 §6.1}
+\indexrow{residue}{residue tests}{剰余の検査}{14 §6.1}
+\indexrow{direction}{rational directions}{有理数の方向}{14 §7}
+\indexrow{endpoint}{hand calculation}{手計算}{15 §7}
+\indexrow{certificate}{integer arithmetic}{整数演算}{16 §7}
+\indexrow{certificate}{admissible residues}{許される剰余}{16 §7}
+\indexrow{certificate}{endpoint scaling}{端点からの距離による倍率}{16 §7}
+\indexrow{rational}{first rational}{第一の有理数}{17 §8}
+\indexrow{second}{second rational}{第二の有理数}{18 §8}
+\indexrow{second}{local obstruction}{局所的な障害}{19 §8}
+\indexrow{grid}{last branches}{最後の分岐}{20 §9}
+\indexrow{grid}{independent review}{独立の検討}{21 §10}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Zhiqin Lu, \orig{\textit{{\hungarianname Erdős}'s Equation $x^x y^y=z^z$, A reduction to a spectral height inequality}}（Hexagon 2612.12688v1）。
+
+\paragraph{原典と既刊への案内}
+\erdproblem{1979年の {\hungarianname Erdős} の記事} p.70、問題10に、Ko が全解を見つけたのかもしれないという記述がある。原典第1節はそれ以前の問題と解の構成も紹介している。\bookref{17-指数型ディオファントス方程式}{第17巻}と \bookref{45-Pillaiの方程式}{第45巻}では指数と底を別の変数として扱った。本巻では底を変えるとその指数も変わる。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&主要な計算&本巻\\\midrule pp.1–2 定理1&解の族と分類の主張&序章\\pp.3–4 式B1–B3&行列式と等号&第1、2章\\pp.4–8 命題2&分母と大きさ&第3章\\pp.8–13 定理3&比較の規格と費用&第4章\\pp.13–14 式S、C&二つの和への適用&第5章\\pp.14–17 第7節&有理数による被覆&第6章\\pp.17–21 第8–10節&分数の排除と再検査&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{計算の照合範囲}
+第1版 p.21 の検証資料は \texttt{Ko\_Verification.zip} という名である。本巻の執筆時に取得した \lusrc{公開ソース} の中身は \texttt{Erdos.tex} 一つで、この検証資料は含まれていなかった。そこで本文の式から、次の計算を別に行った。
+\begin{itemize}
+\item $\delta\le3\cdot10^6$ の候補の列挙、$\Delta\ge51$ の剰余検査。
+\item 高さの評価での定数、剰余ごとの単位区間の最初の除外。
+\item 第7章の素数による障害と、二つの行における全約数の距離検査。
+\end{itemize}
+\notice{結論の読み方}{$B\le2^{384}$ の全検査、小区間の証明書、全行の分数と分岐の検査は原典の報告を使った。外部の比較定理とその適用も合わせ、本巻を分類の独立な証明とは位置づけない。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
