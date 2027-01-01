@@ -1,0 +1,965 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第85巻　算術テンソル幾何と曲面上の共通の森　v01},pdfsubject={一組の辺から二つの左逆行列を作る},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第85巻\quad 算術テンソル幾何と曲面上の共通の森}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.06018v1}{#1}}
+\newcommand{\adelicref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.06018v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\rest}[1]{\succeq_{#1}}
+\newcommand{\ddg}{\Delta}
+\newcommand{\ppf}{P_{p,\tau}}
+\newcommand{\Lg}{\log_2}
+\newcommand{\Mi}{\mathcal I}
+\newcommand{\spanp}{\operatorname{span}}
+\newcommand{\Edg}{\mathcal E}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Lcm}{\operatorname{lcm}}
+\newcommand{\drawbipy}{
+\coordinate(p1)at(-2,0);\coordinate(p2)at(2,0);\coordinate(p3)at(.48,.78);
+\coordinate(p4)at(0,2.45);\coordinate(p5)at(0,-2.05);
+\foreach \i/\j in {1/2,2/3,3/1,1/4,2/4,3/4,1/5,2/5}{\draw[slate!65](p\i)--(p\j);}
+\draw[slate!65,dashed](p3)--(p5);
+}
+\newcommand{\drawprism}{
+\coordinate(d1)at(0,2.45);\coordinate(d2)at(-2.26,-1.8);\coordinate(d3)at(2.26,-1.8);
+\coordinate(d4)at(0,.98);\coordinate(d5)at(-1.04,-1.08);\coordinate(d6)at(1.04,-1.08);
+\foreach \i/\j in {1/2,1/3,2/3,4/5,5/6,6/4,1/4,2/5,3/6}{\draw[slate!65](d\i)--(d\j);}
+}
+\newcommand{\revealbp}{\foreach \i in {1,...,5}{\node[fill=white,draw=tealbook,circle,inner sep=2pt,font=\small] at(p\i){$\i$};}}
+\newcommand{\revealdp}{\foreach \i/\a in {1/U_1,2/U_2,3/U_3,4/L_1,5/L_2,6/L_3}{\node[fill=white,draw=tealbook,circle,inner sep=.7pt,font=\small]at(d\i){$\a$};}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,85};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第85巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){曲面上の共通の森};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){一組の辺から二つの左逆行列を作る};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\coordinate(p1)at(-59,0);\coordinate(p2)at(-7,0);\coordinate(p3)at(-26,10);
+\coordinate(p4)at(-33,30);\coordinate(p5)at(-33,-30);
+\coordinate(d1)at(33,30);\coordinate(d2)at(5,-24);\coordinate(d3)at(61,-24);
+\coordinate(d4)at(33,13);\coordinate(d5)at(19,-15);\coordinate(d6)at(47,-15);
+\fill[sea,opacity=.14](p1)--(p4)--(p2)--(p5)--cycle;
+\fill[sea,opacity=.14](d1)--(d2)--(d3)--cycle;
+\foreach \i/\j in {1/2,2/3,3/1,1/4,2/4,3/4,1/5,2/5}{\draw[white!70](p\i)--(p\j);}
+\draw[sea,dashed](p3)--(p5);
+\foreach \i/\j in {1/2,1/3,2/3,4/5,5/6,6/4,1/4,2/5,3/6}{\draw[white!70](d\i)--(d\j);}
+\foreach \i/\j in {1/2,2/3,1/4,1/5}{\draw[sun,line width=1.1mm](p\i)--(p\j);}
+\foreach \i/\j in {1/4,2/3,3/6,6/5}{\draw[sun,line width=1.1mm](d\i)--(d\j);}
+\foreach \i in {1,...,5}{\fill[sea](p\i) circle(1.65mm);}
+\foreach \i in {1,...,6}{\fill[sea](d\i) circle(1.65mm);}
+\node[white]at(-33,-36){$G$};\node[white]at(33,-36){$G^*$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle P_{p,\tau}(\mathcal T_w)\ \ge\ \max_{q_b>0}\bigl\{\tfrac32\log_2 q_b-\tau b\log_2 p\bigr\}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 三角形を貼ってできた曲面で、辺を何本か選ぶ。辺の端をたどって一周できたら失敗とする。さらに、選んだ辺を横切って隣の三角形に移る道でも一周できてはいけない。二つの条件を同時に満たす辺を、何本まで選べるだろうか。
+
+辺に整数を書き込むと、素数ごとに使える辺を変えられる。二で一回割る用意をしたとき、二回割る用意をしたとき、それぞれ何本選べるか。この列が、ある三階テンソルに施せる$p$ 進整数係数の操作で取り出せる対角の大きさを決める。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Latchezar Tomov, \orig{\textit{Arithmetic tensor geometry and algebraic topology}}（Hexagon 2612.06018v1）。\sourcepageref{2026年12月22日公開の初版}。表紙の著者表記は Latchezar P. Tomov。原典の定理6.2と付録N.3を中心に読む。三角両錐の九辺の重み、計算、図は本巻のために作った。原稿は人と AI が作成し、全体を人が確認し理解したとの申告がある。
+\section*{前提と範囲}
+行列の階数、行列式の展開、合同式を用いる。\bookref{42-グラフテンソルの二つの分割}{第42巻}のグラフに沿った分割とは、どの添字を残しておくかに注目して読み比べられる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左の五頂点のグラフの橙の辺は一本の木を作る。同じ四辺で接する三角形を右で結ぶと二成分の森になる。青緑の点は左では頂点、右では三角形である。}
+\chapterfree{一つの辺に二つの列が対応する}\label{map}
+\noindent 前半では対角を取り出す具体的な操作と、その限界を与える小行列式を調べる。後半では係数に付く素数の個数と選べる辺の数を同時に使う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　曲面から二枚の図へ}\\三角両錐の頂点と面に名前を付ける};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　旗の符号}\\辺を足して消す前に、二つの向きの積を記録する};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　共通の森}\\葉を使った逆行列と\\行列式による上界};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　付値のしきい値}\\法 $p^h$ での抽出と\\持ち上げの精度};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　九辺での検算}\\具体的な行列を掛け、和と最大値の違いを見る};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　局所評価}\\対角から得る下界の\\交点を計算する};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　辺を消す}\\全域木が二つの図で\\どう見えるかを追う};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　整数に戻す}\\四面体で、すべての素数に共通する選択を調べる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第5章で表紙の不等式が得られる。第6章は辺を使えなくする操作を、第7章は整数上での制限を扱い、二つの方向から選択の自由度を確かめる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　三角両錐を二通りに歩く}\label{zero}
+\Cl{原典 pp.12–14 第4、5節の設定を用いる。本巻では三角両錐を一つの計算例として各章で使う。}
+\section{面を頂点に読み替える}\label{bipyramid}
+三角形 $123$ の上と下に頂点 $4,5$ を置き、二つの三角錐の側面だけを貼り合わせる。底面 $123$ は内部に隠れ、曲面の面には数えない。頂点は五つ、辺は九本、三角形は六枚である。
+上の三枚を $U_i$、下の三枚を $L_i$ と書く。添字 $i$ は赤道の三頂点のうちその面に入っていないものを示す。たとえば $U_2$ は $4,3,1$ からできる。$G$ は曲面の辺と頂点をそのまま取ったグラフで、$G^*$ は各面を一点に替え、辺を共有する二面を結んだ双対グラフである。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[xshift=-3.2cm]\drawbipy\revealbp\node at(0,-2.77){$G$};\end{scope}
+\begin{scope}[xshift=3.2cm]\drawprism\revealdp\node at(0,-2.77){$G^*$};\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左の破線は裏を通る辺。辺 $12$ では $U_3,L_3$ が接するので、右図の右下の二点を結ぶ。図の交差点に新しい頂点はない。}
+\end{panel}
+\begin{definition}[共通の森]
+閉路を含まないグラフを森と呼ぶ。連結な森は木である。辺集合 $I$ が $G$ で森をなし、それに対応する双対辺の集合 $I^*$ も $G^*$ で森をなすとき、$I$ を共通の森と呼ぶ。孤立点も残す。
+\end{definition}
+\section{九本の対応を表にする}\label{dictionary}
+双対グラフの外側には上の三面、内側には下の三面を置いた。頂点 $4$ に集まる三本は外側の三角形に移る。辺 $12$ などは外と内をつなぐ。
+\begin{center}\small\begin{tabular}{cccccc}\toprule 辺&双対辺&辺&双対辺&辺&双対辺\\\midrule $12$&$U_3L_3$&$14$&$U_2U_3$&$15$&$L_2L_3$\\$13$&$U_2L_2$&$24$&$U_1U_3$&$25$&$L_1L_3$\\$23$&$U_1L_1$&$34$&$U_1U_2$&$35$&$L_1L_2$\\\bottomrule\end{tabular}\end{center}
+\begin{example}[片方で成功しても]
+$I=\{12,13,14,15\}$ は中心 $1$ の星である。全頂点がつながり閉路はない。対応する四本を右の図で追うと $U_3,L_3,L_2,U_2,U_3$ と戻る。これでは共通の森にならない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=.85cm,y=.85cm]
+\begin{scope}[xshift=-3.2cm]\drawbipy
+\foreach \i in {2,3,4,5}{\draw[tealbook,line width=2pt](p1)--(p\i);}\revealbp\end{scope}
+\begin{scope}[xshift=3.2cm]\drawprism
+\draw[coral,line width=2pt](d3)--(d6)--(d5)--(d2)--cycle;\revealdp\end{scope}
+\end{tikzpicture}
+\captionof{figure}{青緑は $G$ の星、橙は $G^*$ の四角形。同じ四本が片方の図でだけ閉路になる。}
+\end{panel}
+\section{一本を交換する}\label{swap}
+$13$ を外し、$23$ を加えて
+\[I_0=(12,23,14,15)\]
+の順に並べ直す。$G$ では $1$ から $2$ を経て $3$ へ行け、$4,5$ も $1$ につながる。双対側で $U_2L_2$ が消え、代わりに $U_1L_1$ が入る。残る二成分は
+\[U_2-U_3-L_3-L_2,\qquad U_1-L_1\]
+という道である。表紙はこの選択を描いた。
+五頂点の森は一本加えるたびに成分数が一減るから、辺数は高々四である。従って $I_0$ は最大。双対側では六頂点のうち四本を使って二成分が残る。両側で同時に全域木になることは要求していない。
+\clearpage
+\exercises
+\begin{exercise}
+辺 $24$ で接する上の二面を頂点番号で書け。
+\end{exercise}
+\begin{proof}[解答]
+$U_1=\{2,3,4\}$ と $U_3=\{1,2,4\}$ である。
+\end{proof}
+\begin{exercise}
+赤道三辺の集合はどちらで閉路を作るか。
+\end{exercise}
+\begin{proof}[解答]
+$G$ で三角形になる。双対では三本とも独立した辺で閉路はない。
+\end{proof}
+\begin{exercise}
+$I_0$ の $12$ を $13$ に替えてもよいか。
+\end{exercise}
+\begin{proof}[解答]
+よい。元の図では $1$ から $3$ 経由で $2$ に行ける。双対では $U_3-U_2-L_2-L_3$ と $U_1-L_1$ が残る。
+\end{proof}
+\chapter{辺を足す前に止める}\label{c1}
+\Cl{原典 p.7 第1.1節、pp.12–13 第4節。向きの選び方を三角両錐の六面について明示する。}
+\section{一つの三角形の境界}\label{boundary}
+頂点、辺、面の集合を $V,E,F$ とする。閉じた連結曲面を有限個の三角形で単体分割し、各辺に向きを付ける。三角形に付ける向きは、隣り合う二面が共有する辺を互いに逆に歩くようにする。これができる向き付け可能な曲面を考える。
+辺 $ij$ は小さい番号 $i$ から大きい番号 $j$ を向くと決める。向きを含めて角括弧を用い、$[j,i]=-[i,j]$ とする。自由アーベル群の間の境界写像は
+\[\partial_1[i,j]=\ee_j-\ee_i,\qquad \partial_2[i,j,k]=[j,k]-[i,k]+[i,j]\]
+である。右の三辺にさらに $\partial_1$ を作用させると各頂点の寄与が一回ずつ正負で現れ、和は零になる。
+\begin{example}[赤道の辺を挟む向き]
+三角両錐の面の向きは次のように取れる。例えば上では $[4,1,2]$ の境界に $[1,2]$ が、下では $[5,2,1]$ の境界に $-[1,2]$ が現れる。
+\begin{center}\small\begin{tabular}{cccc}\toprule &$i=1$&$i=2$&$i=3$\\\midrule $U_i$&$[4,2,3]$&$[4,3,1]$&$[4,1,2]$\\$L_i$&$[5,3,2]$&$[5,1,3]$&$[5,2,1]$\\\bottomrule\end{tabular}\end{center}
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[mist](-2,0)--(0,1.65)--(2,0)--cycle;
+\fill[sand](-2,0)--(0,-1.65)--(2,0)--cycle;
+\draw[slate](-2,0)node[left]{$1$}--(0,1.65)node[above]{$4$}--(2,0)node[right]{$2$}--(0,-1.65)node[below]{$5$}--cycle;
+\draw[go](-1.9,.07)--(1.9,.07);\draw[->,>=Stealth,coral,thick](1.9,-.07)--(-1.9,-.07);
+\node at(0,.68){$U_3$};\node at(0,-.68){$L_3$};
+\node[align=left] at(4.02,.65){$B_{U_3,12}=+1$};\node at(4.02,-.65){$B_{L_3,12}=-1$};
+\end{tikzpicture}
+\captionof{figure}{各面の向きに沿って共有辺を歩く。同じ辺に二方向の矢印を少しずらして描いた。}
+\end{panel}
+\section{二本の列と中間の添字}\label{flag}
+行列 $A=\partial_1$、$B=\partial_2^{\,t}$ の列はどちらも辺で番号付けされる。列 $a_e$ には始点に $-1$、終点に $+1$ がある。列 $b_e$ には同じ辺を逆向きに歩く面に $-1$、順向きに歩く面に $+1$ がある。従って $B$ も双対グラフで辺の向きを決めた接続行列である。
+\begin{definition}[旗テンソル]
+頂点 $i$、辺 $e$、面 $t$ の組で $i\in e\subset t$ を満たすものを旗と呼ぶ。整数 $w_e$ を辺ごとに与え
+\[\TT_w=\sum_{e\in E}w_e\,a_e\otimes\ee_e\otimes b_e,\qquad (\TT_w)_{iet}=w_e A_{ie}B_{te}\]
+と置く。$\ee_e$ は中間の軸にある単位ベクトルである。
+\end{definition}
+$w_e=1$ の場合、旗でだけ係数が $\pm1$ となる。一枚の面で旗は六通り。一本の辺では二つの面と二つの端点で四通りである。三角両錐なら $6\cdot6=4\cdot9=36$ 個となる。辺の向きを入れ替えると二本の列がともに符号を変え、積の値は変わらない。
+\paragraph{一枚の切片を読む}
+$e=12$ に固定すると $a_{12}=\ee_2-\ee_1$、$b_{12}=\ee_{U_3}-\ee_{L_3}$。非零になり得る行と列に限ると、行が $1,2$、列が $U_3,L_3$ の順で
+\[w_{12}a_{12}b_{12}^{\,t}\big|_{\{1,2\}\times\{U_3,L_3\}}=w_{12}\begin{pmatrix}-1&1\\1&-1\end{pmatrix}.\]
+中間の軸をすべて足すと $A\diag(w)B^t$ になる。重み一では $\partial_1\partial_2=0$。重みが任意なら、面 $U_3$ の頂点 $1$ で $w_{14}-w_{12}$ が残る。これが各角で零なら一枚の面の三辺は同じ重みであり、隣の面へ移ると曲面全体で一定と分かる。
+\section{三つの軸に別々の写像を掛ける}\label{maps}
+単位元のある非零可換環 $D$ で考える。$U=(P\otimes C\otimes R)T$ と表せるとき $T\rest D U$ と書く。ここで使うのは $D$ の成分を持つ三つの行列である。中間の軸に一行の行列を掛ければ、切片の線形結合を一枚だけ取り出せる。
+\begin{definition}[取り出せる対角の最大サイズ]
+\[\ddg_d=\sum_{j=1}^d\ee_j\otimes\ee_j\otimes\ee_j,\qquad Q_D(T)=\max\{d:T\rest D\ddg_d\}.\]
+$d=0$ の空の対角も許す。$Q_D$ は subrank と呼ばれる。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){中央の出力 $j$\\$C$ の第 $j$ 行};\node[alt,text width=31mm](b)at(4.6,0){行列を合成\\$\sum_e C_{je}w_e a_e b_e^t$};\node[blk,text width=31mm](c)at(9.2,0){外側を作用\\$P(\ \cdot\ )R^t$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後の行列が $\ee_j\ee_j^t$ になれば、これを $j=1,\ldots,d$ で重ねて対角になる。}
+\end{panel}
+すべての $j$ で同じ $P,R$ を使う。一つの切片ごとに外側の写像を替えてよいなら、別々の成功を一つのテンソルに重ねられる保証がない。
+\exercises
+\begin{exercise}
+$U_1$ における辺 $24$ の符号を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$[4,2,3]$ では $4$ から $2$ へ進む。所定の向きと逆で $-1$。
+\end{proof}
+\begin{exercise}
+$B$ の第 $14$ 列を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$U_2$ は $1$ から $4$、$U_3$ はその逆なので $\ee_{U_2}-\ee_{U_3}$。
+\end{proof}
+\begin{exercise}
+頂点について足すと、重みが一定でない場合には何が残るか。
+\end{exercise}
+\begin{proof}[解答]
+すべての $a_e$ の成分和は零である。重みにかかわらず零になる。
+\end{proof}
+\begin{exercise}
+$\ddg_d$ の中間の軸をすべて足すと何になるか。
+\end{exercise}
+\begin{proof}[解答]
+$\sum_j\ee_j\ee_j^t=I_d$。次章ではこの和の階数を使う。
+\end{proof}
+\chapter{どの列を同時に残せるか}\label{c2}
+\Cl{原典 p.13 補題4.1、p.52 付録M.1。行列式からの上界と、交換の道を使う最小最大公式の説明は本巻の補足。}
+\section{葉を一枚ずつ取り去る}\label{leaf}
+グラフの各辺を向き付け、始点で $-1$、終点で $+1$ を持つ列を並べる。これを接続行列という。$I$ を辺集合とし、対応する列だけを残す。
+\begin{lemma}[森と整数の左逆]
+$I$ が森なら、残した行列は整数成分の左逆行列を持つ。逆に、$I$ が閉路を含むと、どんな体に移しても列は従属する。
+\end{lemma}
+\begin{proof}
+森の各成分で根を一つ選び、その行を消す。木の辺数は頂点数より一少ないので正方行列が残る。孤立点は行を残さない。根でない葉を一つ選ぶと、その行の非零成分は一つで $\pm1$。この行で展開し、対応する辺と葉を取り去る。空の行列式を一とすれば、帰納的に行列式は $\pm1$ となる。行を選ぶ行列の左からこの正方行列の逆を掛ければよい。
+閉路では一周する向きと合う列を足し、逆の列を引く。各頂点で和が消える。標数二でも係数はすべて非零である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\n in {0/3,4/2,8/1}{
+\begin{scope}[xshift=\x cm]
+\foreach \j in {1,...,\n}{\draw[go](\j-1,0)--(\j-.12,0);}
+\foreach \j in {0,...,\n}{\fill[tealbook](\j,0)circle(2.2pt);}
+\draw[coral,thick](\n,0)circle(4pt);\node[below]at(0,-.14){根};\node[above]at(\n,.14){葉};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{左から右へ葉を取り去る。根の行は最初に消し、橙の輪の行を使って展開する。}
+\end{panel}
+従って $I$ が共通の森なら、二枚の行列 $A_I,B_I$ の左逆を同時に使える。根は両側で自由に決めてよい。
+\section{足した行列に一つの小行列式を探す}\label{det}
+体 $k$ 上で非零の重みを持つ辺を $S$ とする。
+\begin{theorem}[二つの独立性]
+$Q_k(\TT_w)$ は $S$ に含まれる共通の森の最大辺数に等しい。
+\end{theorem}
+\begin{proof}
+大きさ $d$ の共通の森を $(e_1,\dots,e_d)$ と並べる。中間で $\ee_{e_j}\mapsto w_{e_j}^{-1}\ee_j$ とし、それ以外を零にする。両外側で $A_I,B_I$ の左逆を掛ければ、各項は一つの対角成分になる。
+逆に、どんな写像を使ったか分からないまま $\ddg_d$ が得られたとする。中間の出力を足す。$C$ の第 $e$ 列の和を $c_e$ とすると
+\[I_d=(PA_S)\diag(c_e w_e)_{e\in S}(RB_S)^t.\]
+両辺の行列式を取り、Cauchy–Binet の公式を適用する。
+\[1=\sum_{\substack{I\subseteq S\\ \#I=d}}\det(PA_I)\det(RB_I)\prod_{e\in I}c_e w_e .\]
+右辺に零でない項が少なくとも一つある。その $I$ の両方の列が独立であり、補題により共通の森である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){未知の三写像\\対角が得られた};\node[alt,text width=31mm](b)at(4.6,0){出力の中央を足す\\$I_d$};\node[blk,text width=31mm](c)at(9.2,0){行列式を展開\\同じ $I$ が二度};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{片側で独立な $I$ と他方で独立な $J$ を別々に選ぶと右辺の一項にはならない。}
+\end{panel}
+\section{交換の道が尽きるところ}\label{minmax}
+辺数が大きいと全探索は難しい。原典が使う Edmonds の定理のうち、ここで要る列の独立性の場合を示そう。$r_A(J)=\rk A_J$、$r_B(J)=\rk B_J$ と書く。共通の森の最大辺数を $q(S)$ とする。
+\[q(S)=\min_{J\subseteq S}\{r_A(J)+r_B(S\setminus J)\}.\]
+任意の共通の森 $I$ を $J$ の中と外に分けると右辺は上界となる。逆向きには最大の $I$ を一つ取る。$y\in S\setminus I$ について、$I+y$ が $A$ で独立なら出発点、$B$ で独立なら到着点とする。$x\in I$ との交換を次の向きで描く。
+\begin{center}\small\begin{tabular}{cl}\toprule 矢印&条件\\\midrule $x\to y$&$I-x+y$ が $A$ で独立\\$y\to x$&$I-x+y$ が $B$ で独立\\\bottomrule\end{tabular}\end{center}
+出発点から到着点へ道があるとし、最短のものを $y_0,x_1,y_1,\dots,x_k,y_k$ とする。$k=0$ なら $y_0$ を足せてしまう。$k>0$ なら $A$ について $y_i$ の列（$i>0$）は $I$ の張る空間にある。さもないと、そこから出発して道を短くできる。
+$I$ による一意な展開で $x_i$ の係数は非零である。もし $j<i$ で $x_j$ の係数も非零なら $x_j\to y_i$ で近道ができる。よって $x_1,\dots,x_k$ の行と $y_1,\dots,y_k$ の列の係数行列は対角が非零の三角行列。$I$ からこれらの $x$ を抜き、これらの $y$ を入れても独立で、さらに $y_0$ を足せる。$B$ では逆順に同じ議論をして最後に $y_k$ を足せる。共通の独立集合が一本大きくなり、矛盾する。
+従って出発点から到達できる集合 $Z$ に到着点はない。$Z$ の外の $y$ は $A$ で $I\setminus Z$ の列の結合である。到達済みの $x$ が非零係数で入れば $y$ へ到達できるからである。同様に $Z$ の中の $y$ は $B$ で $I\cap Z$ の列の結合である。$J=S\setminus Z$ と取れば
+\[r_A(J)+r_B(Z)=\#(I\setminus Z)+\#(I\cap Z)=\# I.\]
+この分割一つを提示すれば、最大性の証明になる。
+\exercises
+\begin{exercise}
+六頂点二成分の森で根の行を消すと行列は何次か。
+\end{exercise}
+\begin{proof}[解答]
+$6-2=4$ 次。二成分が同じ大きさである必要はない。
+\end{proof}
+\begin{exercise}
+体上で $c_e=0$ の辺が、行列式の非零項で使われることはあるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。積に $c_e$ が掛かるためである。写像 $C$ の第 $e$ 列自体は非零でもよい。
+\end{proof}
+\begin{exercise}
+$S=\{12,13,14,15\}$ の最大数を分割で証明せよ。
+\end{exercise}
+\begin{proof}[解答]
+$J=\varnothing$。双対の四角形は階数三である。任意の三本を残せば共通の森となる。
+\end{proof}
+\begin{exercise}
+$A$ で $y$ の列が $I$ の張る空間にあるとき、$x\to y$ の条件を展開係数で述べよ。
+\end{exercise}
+\begin{proof}[解答]
+$x$ の係数が非零であること。$x$ を除いた列の張る空間に $y$ が入らない条件である。
+\end{proof}
+\chapter{対角全体に掛ける素数のべき}\label{c3}
+\Cl{原典 p.18 定理6.2、p.55 付録N.2。有限環の写像を持ち上げたときに一桁の余裕が要ることを確かめる。}
+\section{分母を払える辺だけを残す}\label{threshold}
+素数 $p$ を固定する。零でない有理数 $x=p^a u/v$ で $u,v$ が $p$ と互いに素なら、$v_p(x)=a$、$\abs x_p=p^{-a}$ とする。$v_p(0)=+\infty$ と置く。$p$ 進整数環 $\Zp$ では付値が非負の数が使え、付値が零なら逆数も使える。
+\begin{example}[二で割れない部分を先に消す]
+$w_e=12$ の項を係数四にそろえるとき、$4/12=1/3$ を掛ける。これは $\Z_2$ で使える。法 $32$ では逆元 $11$ が $3\cdot11\equiv1$ を満たし、$12\cdot11\equiv4$ となる。一方、係数二にするには付値が負の $1/6$ を掛ける必要がある。
+\end{example}
+\begin{definition}[しきい値と最大辺数]
+整数 $b\ge0$ に対し
+\[S_b=\{e\in E:v_p(w_e)\le b\},\qquad q_b=q(S_b)\]
+と置く。$w_e=0$ の辺は有限の段階では入らない。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\w/\v in {0/5/0,1/14/1,2/12/2,3/40/3,4/0/{\infty}}{
+\node[blk,minimum width=15mm]at(2.25*\i,1.25){$\w$};
+\node at(2.25*\i,.35){$\v$};}
+\draw[coral,very thick](-.86,0)rectangle(5.35,1.84);
+\node[left]at(-.94,1.25){$w_e$};\node[left]at(-.94,.35){$v_2$};
+\end{tikzpicture}
+\captionof{figure}{$p=2$、$b=2$ で使える三本を橙で囲んだ。ここからさらに二つの森の条件を課す。}
+\end{panel}
+\section{同じ倍率にそろえる}\label{lower}
+\begin{theorem}[局所的に取り出せる最大の対角]
+次の各環で $\TT_w\rest D p^b\ddg_d$ を可能にする最大の $d$ は $q_b$ である。
+\[D=\Zp,\qquad D=\Z/p^h\Z\quad(h>b).\]
+\end{theorem}
+まず $d=q_b>0$ の共通の森を選ぶ。選ばれた辺を $e_j$ として
+\[C\ee_{e_j}=\frac{p^b}{w_{e_j}}\ee_j,\qquad C\ee_f=0\quad(f\notin I).\]
+分数の付値は $b-v_p(w_{e_j})\ge0$ である。第2章の外側の左逆は整数成分なので $\Zp$ で使える。こうして $p^b\ddg_d$ が得られる。成分を法 $p^h$ に移せば有限環での主張も従う。$q_b=0$ なら空の対角を取る。
+\begin{remark}[分数の読み方]
+有限環で $p$ の倍数の逆を取ってはいない。整数の段階で $w_{e_j}=p^{a_j}u_j$ と書いてから、$p^{b-a_j}$ と単元 $u_j$ の逆元を掛ける。したがって $a_j>0$ でも手順は有効である。
+\end{remark}
+\section{先に切り捨ててから階数を取る}\label{lift}
+次に任意の三写像で取り出せた場合を考える。有限環なら各行列の各成分を $\Zp$ に持ち上げる。等式まで正確に持ち上がる必要はない。出力の中間を足して
+\[M=\sum_e c_e w_e(Pa_e)(Rb_e)^t=p^b I_d+p^h D'\]
+と書ける。ここで $D'$ は $\Zp$ 上の行列である。もとから $\Zp$ での等式なら $D'=0$ とする。
+$e\notin S_b$ の項の全成分は $p^{b+1}$ の倍数である。その和を取り去ると、$h\ge b+1$ より
+\[M_b=\sum_{e\in S_b}c_e w_e(Pa_e)(Rb_e)^t=p^b(I_d+pC')\]
+を得る。$\det(I_d+pC')\equiv1\pmod p$ なので、この右辺の $\Qp$ 上の階数は $d$ である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){有限環で等式\\法 $p^h$};\node[alt,text width=31mm](b)at(4.6,0){大きい付値を除く\\法 $p^{b+1}$};\node[blk,text width=31mm](c)at(9.2,0){$p^b$ をくくる\\法 $p$ で単位行列};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{法を弱めても最後に一桁は残る。割り算は持ち上げた行列の各成分に行う。}
+\end{panel}
+第2章の行列式の議論を $\Qp$ 上で $M_b$ に適用する。非零の行列式を与える大きさ $d$ の集合 $I\subseteq S_b$ が存在する。どちらの列も独立だから $d\le q_b$ となる。これで上界が証明された。
+\begin{example}[法が一桁足りないとき]
+$h=b=2$、$p=3$ なら $p^b\ddg_d$ は法九で零である。どんな $d$ でも零写像で作れてしまい、森の大きさを測れない。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}
+$p=3$、$w_e=12$ で $b=1$ のとき、法九で係数を三にする倍率を一つ求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1/4$ を使えばよい。$4\cdot7\equiv1$ なので七倍すれば $84\equiv3$。
+\end{proof}
+\begin{exercise}
+$q_0=0$ でも $q_1>0$ となる例を作れ。
+\end{exercise}
+\begin{proof}[解答]
+すべての重みが $p$ のとき、最初は使用可能な辺がなく、次に全辺が入る。
+\end{proof}
+\begin{exercise}
+$p^b(I_d+pC')$ の行列式の付値はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+単元の行列式に $p^{bd}$ が掛かるので $bd$。
+\end{proof}
+\begin{exercise}
+$b>0$ で最初から出力を法 $p$ に移すと何を失うか。
+\end{exercise}
+\begin{proof}[解答]
+目標が零になる。$p^b$ をくくった後の単位行列を読み取れない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{九辺の重みを使った検算}\label{c4}
+\Cl{原典 pp.16、18 定理6.1、6.2、pp.54–55 付録N.1–N.2の曲面の場合を、独自の重みで調べる。}
+\section{選択をやり直す段階}\label{steps}
+序章の三角両錐に次の重みを与える。$p=2$ で調べるので、下段に付値も併記する。
+\begin{center}\small\begin{tabular}{cccccccccc}\toprule $e$&$12$&$13$&$23$&$14$&$15$&$24$&$25$&$34$&$35$\\\midrule $w_e$&1&2&2&4&16&32&32&32&32\\$v_2(w_e)$&0&1&1&2&4&5&5&5&5\\\bottomrule\end{tabular}\end{center}
+$b=1$ では赤道の三本が入る。全部は使えないがどの二本でもよい。$b=2$ で $14$ が使える。頂点 $5$ にはまだ到達できず、三本が上限。$b=3$ で変化はなく、$b=4$ では表紙の四本を選べる。
+\begin{center}\small\begin{tabular}{clcc}\toprule $b$&新しく入る辺&$q_b$&最大の組の個数\\\midrule 0&$12$&1&1\\1&$13,23$&2&3\\2&$14$&3&3\\3&なし&3&3\\4&$15$&4&2\\5&$24,25,34,35$&4&66\\\bottomrule\end{tabular}\end{center}
+右端は各候補集合で両グラフの成分数を数えた値である。辺の本数がそれぞれ「頂点数から成分数を引いた数」と一致すれば両側とも森である。
+\begin{panel}
+\begin{tikzpicture}[x=1.55cm,y=.63cm]
+\draw[ax](0,0)--(6.43,0)node[right]{$b$};
+\draw[ax](0,0)--(0,4.98)node[above]{$q_b$};
+\foreach \i in {1,2,3,4}{\draw[slate!30](0,\i)node[left,slate]{$\i$}--(6,\i);}
+\foreach \x/\y in {0/1,1/2,2/3,3/3,4/4,5/4}{
+\node[below]at(\x,0){$\x$};\draw[tealbook,thick](\x,\y)--(\x+1,\y);\fill[coral](\x,\y)circle(2.2pt);}
+\end{tikzpicture}
+\captionof{figure}{橙の点が整数での値である。四本を取れる最初の段階は $b=4$。}
+\end{panel}
+もし $b=2$ で $12,13,14$ を選び、そのまま $15$ を追加すると、序章の星に戻る。$b=4$ では $13$ を $23$ に替える必要がある。$q_b$ の単調性から、前に選んだ最大集合を必ず延長できるとはいえない。
+\section{三つの写像を実際に作る}\label{computation}
+$I_0=(12,23,14,15)$ とする。$A$ は頂点 $1$ の行を消して $2,3,4,5$ の順に、$B$ は二成分の根 $L_1,L_3$ を消して $U_3,U_1,U_2,L_2$ の順に読む。対応する行選択を $D_A,D_B$ とする。
+\[D_A A_{I_0}=\begin{pmatrix}1&-1&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},\qquad D_B B_{I_0}=\begin{pmatrix}1&0&-1&0\\0&1&0&0\\0&0&1&0\\0&0&0&-1\end{pmatrix}.\]
+$P=(D_A A_{I_0})^{-1}D_A$ の計算は、選んだ第二行を第一行に足せば終わる。$R=(D_B B_{I_0})^{-1}D_B$ では第三行を第一行に足し、第四行を反転する。従って
+\begin{align*}
+ Pz&=(z_2+z_3,z_3,z_4,z_5)^t,\\
+ Ry&=(y_{U_3}+y_{U_2},y_{U_1},y_{U_2},-y_{L_2})^t .
+\end{align*}
+例えば $a_{23}=\ee_3-\ee_2$ を入れると $Pa_{23}=\ee_2$。$b_{23}=\ee_{U_1}-\ee_{L_1}$ を入れると $Rb_{23}=\ee_2$。この番号二は $I_0$ の二番目を指す。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){重みの列\\$(1,2,4,16)$};\node[alt,text width=31mm](b)at(4.6,0){中間で掛ける\\$(16,8,4,1)$};\node[blk,text width=31mm](c)at(9.2,0){各積は同じ\\$(16,16,16,16)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中間では $I_0$ の順に成分を取り、それ以外は消す。同じ番号を両外側で取り出せる。}
+\end{panel}
+中間の写像を $Cz=(16z_{12},8z_{23},4z_{14},z_{15})^t$ とすれば
+\[(P\otimes C\otimes R)\TT_w=16\ddg_4.\]
+この等式は整数上ですでに成り立つ。出力の $4^3=64$ 成分のうち、非零なのは四つである。法 $32$ に移しても四つ残る。$b=2$ では両外側を先頭三行に制限し、中間を $(4z_{12},2z_{23},z_{14})^t$ に替えれば $4\ddg_3$ が得られる。
+\section{足すと七、最大なら四}\label{content}
+同じ行列から別の整数を定義する。辺ごとに独立な不定元 $x_e$ を導入し、
+\[M(x)=A\diag(w_e x_e)B^t\]
+の全 $d$ 次小行列式を調べる。そこに現れる整数係数の最大公約数を $D_d\ge0$ とする。すべて零なら零である。
+\begin{prop}[曲面での係数の最大公約数]
+$d$ 本の共通の森で非零の重みだけを使うものを $\Mi_d$ とする。空でないとき
+\[v_p(D_d)=\min_{I\in\Mi_d}\sum_{e\in I}v_p(w_e),\qquad \min\{b:q_b\ge d\}=\min_{I\in\Mi_d}\max_{e\in I}v_p(w_e).\]
+\end{prop}
+\begin{proof}
+選んだ行集合を $U$、列集合を $V'$ とする。小行列式を展開すると、単項式 $\prod_{e\in I}x_e$ の係数は
+\[\det A_{U,I}\det B_{V',I}\prod_{e\in I}w_e\]
+である。異なる $I$ は別の単項式を与える。どちらかに閉路があれば係数は零。共通の森なら第2章で選んだ行を両側に使うと、重みの積そのものが符号を除いて現れる。従って最大公約数はこれらの積の最大公約数となる。第二式は $I\subseteq S_b$ を満たす最小の $b$ が $I$ での最大付値であることによる。
+\end{proof}
+\begin{center}\small\begin{tabular}{cccc}\toprule 量&$d=2$&$d=3$&$d=4$\\\midrule 係数の付値の最小値&1&3&7\\必要な倍率の指数&1&2&4\\\bottomrule\end{tabular}\end{center}
+四本の場合、$b=4$ で取れる二組の付値の和は七と八である。$b=5$ の辺を一本使えば、残り三本には少なくとも $0,1,2$ が必要である。確かに $0,1,1$ の三本は赤道の閉路になる。従って新しい辺では七を更新できない。
+\exercises
+\begin{exercise}
+$b=4$ の二組を列挙せよ。
+\end{exercise}
+\begin{proof}[解答]
+$14,15$ の両方が必要。赤道からは $12,23$ または $13,23$ を取る。
+\end{proof}
+\begin{exercise}
+$R b_{15}$ を直接求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$b_{15}=\ee_{L_3}-\ee_{L_2}$ なので $(0,0,0,1)^t$ となる。
+\end{proof}
+\begin{exercise}
+$I_0$ に対応する小行列式で、上の行順のまま $x_{12}x_{23}x_{14}x_{15}$ の係数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+二つの行列式は $1,-1$。係数は $-1\cdot2\cdot4\cdot16=-128$。
+\end{proof}
+\begin{exercise}
+$p=3$ に変更すると $q_0$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+すべての重みが三進単元になり、全辺が使えるので四。
+\end{proof}
+\chapter{局所評価の下界を描く}\label{c5}
+\Cl{原典 p.22 第8.2節、p.55 付録N.3。比較の入力は文献 [30] p.6 定理A.1(2)。本章の対数は底二。}
+\section{縮小写像はどんな行列か}\label{contractions}
+$\Qp^n$ には $\norm x_p=\max_i\abs{x_i}_p$ を入れる。行列 $L$ がすべての $x$ に対して $\norm{Lx}_p\le\norm x_p$ を満たすとき、ここでは縮小写像と呼ぶ。等号も許す。
+\begin{lemma}[成分による判定]
+$L$ が縮小写像であることと全成分が $\Zp$ に入ることは同値である。
+\end{lemma}
+\begin{proof}
+単位ベクトルを入れると各列のノルムが一以下と分かる。逆に全成分が整なら、各行で超距離不等式を使い
+\[\abs{\sum_j L_{ij}x_j}_p\le\max_j\abs{L_{ij}}_p\abs{x_j}_p\le\norm x_p\]
+を得る。全行の最大を取ればよい。
+\end{proof}
+以後、三つの縮小写像による操作を $\rest1$ と書く。任意の $s\in\Qp^\times$ と正整数 $d$ に対し
+\[\TT_w\rest1 s\ddg_d\quad\Longleftrightarrow\quad v_p(s)\ge0\ \text{かつ}\ d\le q_{v_p(s)} .\]
+左辺なら出力は整なので、$s=p^b u$ と書け、$b\ge0$、$u$ は単元。$u^{-1}$ を一つの軸に掛けるのは等長写像である。こうして第3章の定理を適用できる。逆向きには最大の対角から余計な添字を落とし、$u$ を一軸に掛ける。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){係数 $s$ は整\\$s=p^b u$};\node[alt,text width=31mm](b)at(4.6,0){単元を外す\\$p^b\Delta_d$};\node[blk,text width=31mm](c)at(9.2,0){大きさの判定\\$d\le q_b$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{どの矢印も逆向きの構成がある。任意のスカラーを試しても単元の部分に利得はない。}
+\end{panel}
+\section{三点を正三角形に置く}\label{local}
+三軸を一辺一の正三角形の頂点に置く。配置の凸包の半周長は $3/2$ である。この数が対角の係数になる。原典の付録N.3が仮定する対数的な局所汎関数を $\ppf$ とし、零でないテンソルを扱う。
+\begin{center}\small\begin{tabular}{ll}\toprule 性質&数式\\\midrule 縮小写像で増えない&$T\rest1 U\ \Rightarrow\ \ppf(T)\ge\ppf(U)$\\スカラー倍&$\ppf(cT)=\ppf(T)+\tau\Lg\abs c_p$\\対角の値&$\ppf(\ddg_d)=\tfrac32\Lg d$\\\bottomrule\end{tabular}\end{center}
+$\tau>0$ では、\adelicref{『Adelic comparison for tensors and Hodge filtrations』定理A.1(2)} において $\Q(i)$ の $p$ の上の素点を使い、係数を $\Qp$ に制限する。原式の自然対数の値を $\log 2$ で割る。有限素点での直和則が対角の値を与える。$\tau=0$ では上の性質を別に仮定する。
+\begin{theorem}[スカラー倍された一つの対角から得る最良の下界]
+一つ以上の重みが非零なら
+\[\ppf(\TT_w)\ \ge\ L_p(\tau):=\max_{\substack{b\ge0\\q_b>0}}\left(\tfrac32\Lg q_b-\tau b\Lg p\right).\]
+\end{theorem}
+\begin{proof}
+取り出せる対角 $s\ddg_d$ の値は $\tfrac32\Lg d-\tau b\Lg p$ である。$b=v_p(s)$ を固定すれば最大の $d=q_b$ を選べばよい。同じ正の $q_b$ が繰り返し現れるとき最初の $b$ だけ残せばよい。重みが非零の辺一本は両側で森なので候補は空でなく、$q_b$ は整数で有界だから最大値が存在する。
+\end{proof}
+\notice{等号の対象}{右辺は単一のスカラー対角に移してから測った値の最大値である。もとの $\ppf(\TT_w)$ がこの最大値に等しいという上界は得ていない。}
+\section{同じ九辺で最適な指数を替える}\label{envelope}
+第4章で $p=2$ とした例に戻る。最初に出る $b$ だけ残せば
+\[L_2(\tau)=\max\left\{0,\ \tfrac32-\tau,\ \tfrac32\Lg3-2\tau,\ 3-4\tau\right\}.\]
+$\tau$ を零から増やすと最適な対角は四、三、二、一の順に移る。交点は
+\begin{align*}
+ t_{43}&=\tfrac34\Lg(4/3)\simeq0.311278,\quad
+ t_{32}=\tfrac32\Lg(3/2)\simeq0.877444,\\
+ t_{21}&=3/2 .
+\end{align*}
+実際、隣の二本の差の符号がこの順に切り替わる。各区間で隣同士の大小をつなげば、離れた直線を含めて最大と分かる。
+\begin{panel}
+\begin{tikzpicture}[x=5.85cm,y=1.05cm]
+\begin{scope}
+\clip(0,-.32)rectangle(1.84,3.24);
+\foreach \a/\b in {0/0,1.5/1,2.377444/2,3/4}{\draw[slate!55](0,\a)--(1.84,\a-1.84*\b);}
+\end{scope}
+\draw[ax](0,-.35)--(0,3.36)node[above]{$L_2$};
+\draw[ax](0,0)--(1.96,0)node[right]{$\tau$};
+\foreach \y in {1,2,3}{\node[left] at(0,\y){$\y$};}
+\draw[tealbook,very thick](0,3)--(.311278,1.754888)--(.877444,.622556)--(1.5,0)--(1.84,0);
+\foreach \x/\y/\s in {.311278/1.754888/43,.877444/.622556/32,1.5/0/21}{
+\draw[dashed,slate](\x,0)--(\x,\y);\fill[coral](\x,\y)circle(2pt);\node[below,fill=white,inner sep=1pt]at(\x,-.1){$t_{\s}$};}
+\node[tealbook]at(.24,2.78){$d=4$};\node[tealbook]at(.67,1.66){$d=3$};
+\node[tealbook]at(1.24,.74){$d=2$};\node[tealbook]at(1.72,.42){$d=1$};
+\end{tikzpicture}
+\captionof{figure}{灰色が四つの候補。青緑はそれらの最大値で、橙では二つの対角が同じ値を与える。}
+\end{panel}
+$\tau=1/2$ のとき、四本を選ぶと $3-4/2=1$。三本に減らすと $1.37744\ldots$。一段小さい対角を選び、倍率を十六から四へ下げた効果が大きい。
+\exercises
+\begin{exercise}
+$\Q_2$ で $x\mapsto3x$ は縮小写像か。
+\end{exercise}
+\begin{proof}[解答]
+$\abs3_2=1$ なので等長である。逆写像も縮小写像。
+\end{proof}
+\begin{exercise}
+すべての重みが $p$ の倍数なら、必ず $L_p(\tau)\ge0$ といえるか。
+\end{exercise}
+\begin{proof}[解答]
+いえない。最小の $b$ が正なら $\tau$ を十分大きくすると全候補が負になる。
+\end{proof}
+\begin{exercise}
+$p=2,\tau=1$ の例で最適な $d$ と値はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+四候補は $0,1/2,0.37744\ldots,-1$。従って $d=2$、値 $1/2$。
+\end{proof}
+\begin{exercise}
+すべての重みを $p^r$ 倍すると下界はどう変わるか。$r\ge0$ とする。
+\end{exercise}
+\begin{proof}[解答]
+各候補の最初の指数が $r$ 増すので、全体から $\tau r\Lg p$ が引かれる。
+\end{proof}
+\chapter{何本の辺を消すと値が落ちるか}\label{c6}
+\Cl{原典 p.14 定理5.1、pp.52–53 付録M.2。向きをそろえた曲面で証明する。三角両錐の集計を付け加えた。}
+\section{未使用の辺と消した辺}\label{erase}
+全重みを一に戻し、消す辺の集合 $D$ でだけ重みを零にする。残りを $S=E\setminus D$ とする。使える辺での $q(S)$ は、任意の体上でも整数上でも取り出せる最大の対角の大きさである。整数では第2章の左逆を使って下界を得て、有理数に移って上界を得る。
+$G$ の辺連結度 $\lambda$ を、取り去るとグラフが連結でなくなる最少の辺数とする。頂点を二色に分け、異なる色をつなぐ辺を印す。各面に印が零個か二個あるので、印は双対グラフで閉路の集まりになる。双対は単純グラフであり、空でない印は三本以上ある。従って $\lambda\ge3$ である。
+\begin{theorem}[最初に大きさが落ちる消去]
+$v=\#V$ とする。$q(S)<v-1$ を可能にする最小の $\#D$ は $\lambda$ である。この本数では $G$ が切れたときに値が落ちる。四面体のときに限り、$G^*$ だけが切れても落ちる。
+\end{theorem}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){消す前\\$v-1$ 本};\node[alt,text width=31mm](b)at(4.6,0){$\lambda-1$ 本まで\\全域木が残る};\node[blk,text width=31mm](c)at(9.2,0){$\lambda$ 本\\切断を調べる};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中央でいう全域木は双対でも森になるもの。右端では消し方によって結果が分かれる。}
+\end{panel}
+$G$ が切れれば全域木はないので、以下では $\#D\le\lambda$ かつ $G-D$ が連結という場合を調べる。
+\section{成分を色と見て辺を数える}\label{cuts}
+まず四面体以外を扱う。双対での森の最大辺数を $\rho$ と書く。
+\begin{lemma}[三角形が与える厳しい不等式]
+空でない任意の双対辺集合 $U$ に対して $\#U<2\rho(U)$。
+\end{lemma}
+\begin{proof}
+各連結成分を別々に数える。頂点数 $t\ge2$ の成分は階数 $t-1$ を与える。$t=2,3$ では単純性から辺数はそれぞれ一、三以下で $2(t-1)$ 未満である。$t\ge4$ では各面に辺が三本なので、辺数は $3t/2\le2(t-1)$。等号の場合は四頂点の完全グラフである。その全頂点は既に次数三で、双対グラフの連結性より曲面全体が四面からなる。一面の各辺に付く残り三面はその一面と異なる頂点を一つずつ持ち、互いにも辺を共有するのでその頂点は共通である。これは除外した四面体になる。
+\end{proof}
+任意の $J\subseteq S$ に対し、$(V,J)$ の各連結成分を一色ずつで塗り、色数を $c$ とする。$r_A(J)=v-c$。第2章の公式で $q(S)\ge v-1$ を示すには $\rho(S\setminus J)\ge c-1$ で十分。$c=1$ は明らかなので $c>1$ とする。異色間の全辺を $M$ と置く。$U=M\setminus D$ は空でなく $S\setminus J$ に含まれる。
+\paragraph{$\lambda\ge4$ の場合}
+各色とそれ以外との切断には $\lambda$ 本以上が要る。総和は各辺を二度数えるから $2\#M\ge c\lambda$。ゆえに
+\[\#U\ge (c-2)\lambda/2\ge2(c-2).\]
+補題より $\rho(U)>c-2$。整数なので目標に届く。
+\paragraph{$\lambda=3$ の場合}
+各色に零か一を割り当て、端点で値が違う辺を印す。$\F_2^c$ から印のベクトルへの線形写像である。核は一定の割当てだけなので、像の次元は $c-1$。印は $M$ の中にあり、各面で偶数本だから双対の接続行列の核に入る。従って
+\[c-1\le\#M-\rho(M)<\rho(M).\]
+$\rho(M)\ge c$、さらに $\#M\ge2c-1$ である。三本消しても $\#U\ge2c-4$。先ほどと同じ補題を $U$ に適用すればよい。ここでの二元体は辺を数える手段であり、得た森は整数上で使える。
+\section{四面体だけにある例外}\label{exceptional}
+四面体の各面に欠けた頂点の番号を付ける。すると $01$ が接する面は $2$ と $3$ であり、双対は辺を向かい側の辺に替える。三本選ぶと形は星、三角形、四頂点を通る道のいずれか。星と三角形は双対で入れ替わり、道は道に移る。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\kind/\nm in {0/0/星,4.2/1/三角形,8.4/2/道}{
+\begin{scope}[xshift=\x cm]
+\coordinate(a)at(0,2);\coordinate(b)at(2,2);\coordinate(c)at(2,0);\coordinate(d)at(0,0);
+\draw[slate!40,dashed](a)--(b)--(c)--(d)--cycle (a)--(c) (b)--(d);
+\ifcase\kind\draw[coral,very thick](d)--(a)--(b) (a)--(c);\or
+\draw[coral,very thick](b)--(c)--(d)--cycle;\or
+\draw[tealbook,very thick](a)--(b)--(c)--(d);\fi
+\foreach \i in {a,b,c,d}{\fill[ink](\i)circle(2pt);}
+\node at(1,-.5){\nm};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{実線が残した三本で破線は消した辺。左では双対が切れ、中央では元のグラフが切れる。}
+\end{panel}
+二本だけ消すと、消した二本が隣接する場合は $01,02$、離れている場合は $01,23$ としてよい。前者は $0,3,1,2$、後者は $0,2,1,3$ の道を残す。従って三本が最初である。
+\begin{example}[三角両錐での全探索]
+消去集合 $D$ を九辺の全 $512$ 通りで動かした。各 $S$ の部分集合を調べた最大数と第2章の最小値はすべて一致した。最初の五段階の集計を示す。
+\begin{center}\small\begin{tabular}{crrrrr}\toprule 消した本数&0&1&2&3&4\\\midrule $q(S)=4$&1&9&36&82&111\\$q(S)=3$&0&0&0&2&15\\\bottomrule\end{tabular}\end{center}
+三本の消去で落ちるのは、頂点 $4$ を孤立させる三本と、頂点 $5$ を孤立させる三本だけである。
+\end{example}
+\exercises
+\begin{exercise}
+四面体の双対の全辺で補題の不等式が破れることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+六辺で階数三だから $6=2\cdot3$。
+\end{proof}
+\begin{exercise}
+異色間の辺がすべて消されない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+すべて消えると二色以上ある $G-D$ が連結でなくなる。
+\end{proof}
+\begin{exercise}
+四面体で三本消す二十通りのうち、値が落ちるのはいくつか。
+\end{exercise}
+\begin{proof}[解答]
+残りが星の四通りと三角形の四通り、合計八通りである。
+\end{proof}
+\begin{exercise}
+三角両錐で五本消しても $q(S)=4$ となる場合はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+残す四本が共通の森である場合なので第4章の全辺での個数から六十六通り。
+\end{proof}
+\chapter{素数ごとの成功を整数に戻せるか}\label{c7}
+\Cl{原典 pp.18–19 補題7.1、定理7.2、系7.3、p.56 付録O.1–O.2。ここでは一つの四面体を扱う。}
+\section{どの素数にも使える道がある}\label{paths}
+四面体の頂点を $0,1,2,3$ とする。向かい合う辺の組ごとに重みを決める。
+\[w_{01}=w_{23}=2,\qquad w_{02}=w_{13}=3,\qquad w_{03}=w_{12}=5.\]
+このときのテンソルを $W$ と書く。四頂点を通る道の両端の辺は向かい合うので同じ重みを持ち、中の辺は別の重みである。三本で共通の森になるのはこの形に限られる。
+\begin{center}\small\begin{tabular}{cccc}\toprule 道&重みの順&最小公倍数&すべて単元となる素数\\\midrule $0,1,3,2$&$2,3,2$&6&$p\ne2,3$\\$0,1,2,3$&$2,5,2$&10&$p\ne2,5$\\$0,2,1,3$&$3,5,3$&15&$p\ne3,5$\\\bottomrule\end{tabular}\end{center}
+どの素数にも少なくとも一行が使える。従って $q_0=3$、$Q_{\Zp}(W)=3$ である。三点での局所評価はどの素数でも $\ppf(W)\ge\tfrac32\Lg3$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\l in {0/2,1.65/3,3.3/5}{\node[blk,minimum width=11mm](p\l)at(\x,1.4){$p=\l$};}
+\foreach \x/\l in {0/15,1.65/10,3.3/6}{\node[alt,minimum width=11mm](u\l)at(\x,0){$\l$};}
+\draw[go](p2)--(u15);\draw[go](p3)--(u10);\draw[go](p5)--(u6);
+\node[align=left,anchor=west]at(4.55,1.4){固定した素数};
+\node[align=left,anchor=west]at(4.55,0){その素数で単元となる倍率};
+\end{tikzpicture}
+\captionof{figure}{各素数を決めてから別の道を選ぶ。図の三つの倍率の最大公約数は一だが、どの道の倍率も一ではない。}
+\end{panel}
+$s$ が任意の整数 $N>1$ の素因数を走るとする。法 $s^{v_s(N)}$ で得た三つの行列を、同じ形にそろえて各成分ごとに中国剰余定理で合わせる。目標はどの成分環でも $\ddg_3$ なので法 $N$ でも成功する。上界は一つの素因数で還元して得る。
+\section{中間の行を混ぜても残る制約}\label{rigidity}
+整数上でも三本の重みを別々に消す必要があるのだろうか。中間写像は切片を混ぜられるから、表だけで不可能とはいえない。一般の非零整数重みを持つ四面体で調べる。
+$M_e=a_e b_e^t$ は行番号と列番号が向かい合う二組に限られ、行和も列和も零である。従って対角は零。$\sum_e M_e=0$ であり、これ以外の独立な関係はない。実際、和 $\sum c_e M_e=0$ は第1章の重み付き境界が零という条件で、各面の三辺で $c_e$ が一致する。
+\begin{lemma}[階数一の方向]
+$M_e$ の有理線形包の中にある非零の階数一の整数行列は、ある $M_e$ の整数倍である。
+\end{lemma}
+\begin{proof}
+$x y^t$ と書く。対角が零なので $x,y$ の台は交わらない。各成分の和がそれぞれ零だから、両方の台には二点以上必要である。四点をちょうど二点ずつに分け、各組では二つの値が互いに逆符号になる。これは向かい合う組を用いた $M_e$ のスカラー倍であり、$M_e$ に $\pm1$ があるため倍率は整数である。
+\end{proof}
+$W\rest\Z a\ddg_3$、$a\ne0$ と仮定する。両外側の列は成分和零の三次元有理空間にある。出力はこの二軸の行列化でいずれも階数三なので、両外側の写像はこの空間で同型になる。従って中間の一行を作用させた段階で各切片は階数一。補題から $dM_e$ である。外側も整数行列なので $d\mid a$。三つの切片は両側で独立な列を使うから、それらの辺は一本の道を作る。
+\section{一つの行が作れる倍数を求める}\label{integers}
+中間の行を $(x_f)_f$ とすると、唯一の関係から
+\begin{align*}
+ \sum_f x_f w_f M_f=dM_e
+ \quad\Longleftrightarrow\quad
+ &w_f x_f=c\quad(f\ne e),\\[-2pt]
+ &w_e x_e=c+d
+\end{align*}
+となる整数 $c$ がある。従って $c$ は $L_e=\Lcm_{f\ne e}\abs{w_f}$ の倍数であり、$d$ は $w_e x_e-L_e t$ と書ける。Bézout の等式より、これは
+\[h_e=\gcd(\abs{w_e},L_e)\quad\text{が}\quad d\quad\text{を割る}\]
+ことと同値である。逆に道の各辺で $h_e\mid a$ なら、$d=a$ として三行を別々に作り、両外側に整数の左逆を使えば $a\ddg_3$ を得る。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一つの中間行\\$h_e\mid d$};\node[alt,text width=31mm](b)at(4.6,0){三行の独立性\\一本の道};\node[blk,text width=31mm](c)at(9.2,0){同じ目標係数\\各 $h_e\mid a$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左では大きな重みでも別の辺を足して倍率を小さくできる場合がある。}
+\end{panel}
+元の $2,3,5$ の重みでは、反対側にも同じ重みがあるので $h_e=w_e$。結局
+\[W\rest\Z a\ddg_3\quad\Longleftrightarrow\quad 6\mid a\ \text{または}\ 10\mid a\ \text{または}\ 15\mid a.\]
+$a=1$ では失敗する。
+\begin{example}[二つなら整数上でも残る]
+面は $[1,2,3],[0,3,2],[0,1,3],[0,2,1]$ の順とする。外側をいずれも番号 $2,3$ に制限し、その順で一番目、二番目と読み直す。辺 $01,23$ は消える。行列単位を $E_{ij}$ とすると次の切片だけが残る。
+\begin{center}\small\begin{tabular}{cccc}\toprule $02$&$12$&$03$&$13$\\\midrule $3E_{12}$&$-5E_{12}$&$-5E_{21}$&$3E_{21}$\\\bottomrule\end{tabular}\end{center}
+$02$ の二倍と $12$ を足し、$03$ と $13$ の二倍を足す。最後の軸の二座標を交換すれば $\ddg_2$。従って $Q_\Z(W)=2$ である。
+\end{example}
+素数ごとの選択の存在から、整数係数の一組の写像の存在までは導けない。ここで失われたのは、すべての素数にわたる選択の整合性である。
+\exercises
+\begin{exercise}
+$p=7$ で上の三行のどれを使えるか。
+\end{exercise}
+\begin{proof}[解答]
+どれも使える。六つの重みはすべて七進単元である。
+\end{proof}
+\begin{exercise}
+一辺だけを十二、残りを一としたとき、その一辺の $h_e$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$L_e=1$ なので一。実際、ほかの五切片の和を反転すると $M_e$ になる。
+\end{proof}
+\begin{exercise}
+倍率 $a=30$ なら三つの型のどの道が使えるか。
+\end{exercise}
+\begin{proof}[解答]
+$6,10,15$ すべてで割り切れるので三つとも使える。
+\end{proof}
+\begin{exercise}
+法 $N$ ごとに解があれば、同じ整数行列を全 $N$ で使えるか。
+\end{exercise}
+\begin{proof}[解答]
+この例では使えない。もし同じなら出力と $\ddg_3$ の差の成分が全 $N$ で割り切れて零になり、整数上の不可能性に反する。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{二つのグラフと境界}
+\begin{indexsheet}
+\indexrow{bipyramid}{simplicial triangulation}{三角形で単体分割する}{12 §4}
+\indexrow{bipyramid}{closed connected surface}{境界のない連結曲面}{12 §4}
+\indexrow{dictionary}{dual graph}{隣り合う面を結ぶ}{13 §4}
+\indexrow{dictionary}{primal graph}{元の辺と頂点の図}{13 §4.1}
+\indexrow{swap}{common forest}{両側で閉路のない辺の組}{18 T6.2}
+\indexrow{boundary}{coherent orientations}{共有辺で逆向きになる向き}{13 §4}
+\indexrow{flag}{flag tensors}{旗ごとに符号を記録する}{12 §4}
+\indexrow{flag}{opposite signs}{二つの端点の符号}{12 §4}
+\indexrow{flag}{edge midpoints}{重心細分での辺の位置}{12 §4}
+\indexrow{flag}{intermediate index}{足す前に残した辺番号}{13 §4}
+\indexrow{maps}{commutative ring}{写像の係数を取る環}{7 §1.1}
+\indexrow{maps}{a row of ones}{一軸を足す写像}{7 §1.1}
+\indexrow{maps}{restrictions}{三軸の線形写像による変換}{7 §1.1}
+\indexrow{maps}{subrank}{取り出せる最大の対角}{7 §1.1}
+\indexrow{maps}{flattening}{一軸を行とした行列化}{7 §1.1}
+\end{indexsheet}
+\clearpage
+\section*{森と対角の計算}
+\begin{indexsheet}
+\indexrow{leaf}{peeling leaves}{根でない葉の行で展開}{13 §4.1}
+\indexrow{leaf}{dual forest}{面のグラフ上の森}{13 §4.1}
+\indexrow{det}{common independent set}{両方で独立な列の組}{13 L4.1}
+\indexrow{det}{Rank-one slices}{各辺に対応する切片}{13 L4.1}
+\indexrow{minmax}{matroid intersection}{二つの独立性を満たす選択}{7 §1.2}
+\indexrow{threshold}{Clearing a denominator}{素数のべきで分母を払う}{18 §6.2}
+\indexrow{lower}{Local scalar profile}{各倍率での最大サイズ}{18 T6.2}
+\indexrow{lower}{integral left inverses}{整数成分の左逆行列}{18 T6.2}
+\indexrow{lift}{modular case}{法を固定した場合}{18 T6.2}
+\indexrow{lift}{prescribed scalar}{指定した倍率}{55 N.2}
+\indexrow{steps}{integer edge weights}{各辺に書いた整数}{18 §6.2}
+\indexrow{computation}{outer axes}{頂点側と面側}{16 T6.1}
+\indexrow{content}{minor content}{小行列式の全係数の公約数}{16 T6.1}
+\indexrow{content}{distinct monomials}{別の辺集合を区別する項}{16 §6.1}
+\indexrow{content}{maximum valuation}{森の中の付値の最大値}{18 §6.2}
+\end{indexsheet}
+\clearpage
+\section*{局所評価、消去、整数上の制約}
+\begin{indexsheet}
+\indexrow{contractions}{operator norm}{ベクトルの伸びの最大比}{55 N.3}
+\indexrow{contractions}{three contractions}{三つの縮小写像}{55 N.3}
+\indexrow{local}{scaling law}{スカラー倍の寄与}{22 §8.2}
+\indexrow{local}{contraction monotonicity}{縮小写像で増えない性質}{22 §8.2}
+\indexrow{envelope}{best lower bound}{単一の対角で得る最良値}{55 N.3}
+\indexrow{erase}{edge erasures}{切片全体を消す}{14 T5.1}
+\indexrow{cuts}{graphic rank}{最大の森の辺数}{52 M.2}
+\indexrow{cuts}{binary field}{印を足すための二元体}{52 M.2}
+\indexrow{exceptional}{primal star}{元の図で一点に集まる辺}{36 F}
+\indexrow{paths}{opposite edges}{四面体で端点を共有しない辺}{19 §7.1}
+\indexrow{paths}{invertible path}{選んだ重みがすべて単元}{19 §7.1}
+\indexrow{paths}{Chinese remainder theorem}{成分環で決めた写像を合わせる}{19 C7.3}
+\indexrow{rigidity}{complementary pairs}{四点を二組に分けた台}{18 L7.1}
+\indexrow{rigidity}{outer maps}{両外側に作用する行列}{18 T7.2}
+\indexrow{integers}{divisibility conditions}{道の各辺で必要な整除}{56 O.1}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Latchezar Tomov, \orig{\textit{Arithmetic tensor geometry and algebraic topology}}（Hexagon 2612.06018v1）。
+
+\paragraph{一組の辺を二度使うところ}
+\orig{Latchezar P. Tomov の初版} の副題は \textit{How divisibility counts encode a triangulated surface}。本巻は第4節以降の旗テンソルを出発点とした。約数による測定から曲面を得る第1–3節は、逆向きに構成をたどる際の入口になる。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&焦点&本巻\\\midrule pp.7、12–13、52&操作、旗、二つの独立性&序章、第1、2章\\pp.16、18、54–55&小行列式と対角&第3、4章\\pp.22、55&一つの対角からの下界&第5章\\pp.14、36、52–53&辺の消去と双対&第6章\\pp.18–19、56&四面体での整除条件&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{比較を使うのはどこか}
+\adelicref{文献 [30]、2026年12月11日公開版の定理A.1(2)} を使うのは、取り出した対角を局所汎関数の下界に替える段階である。付録N.3の式（N.1）直前と直後を読むと、$\tau=0$ の取り扱いと、なぜほかのスカラーを考えても改善しないかが分かる。原典の定理6.2はこの比較を仮定せずに証明できる。
+\paragraph{検算の範囲}
+原典 p.24 と付録Iは原著者側の形式化の説明である。本巻の例では三角両錐の $512$ 通りと四面体の $64$ 通りの使用可能な辺集合で森の最大数を調べ、分割による最小値と照合した。第4章の行列については一から四までの各サイズで出力の全成分を計算した。これらは有限例の検算である。
+\notice{読後の問い}{辺 $15$ の重みだけを $8$ に替えると $q_3$ は四になる。第5章の三つの交点のうちどれが動くか。$\tau=1/2$ でも三本を選ぶ方が有利だろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
