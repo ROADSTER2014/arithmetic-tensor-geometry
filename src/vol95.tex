@@ -1,0 +1,888 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第95巻　算術テンソル幾何と森田のp進ガンマ値　v01},pdfsubject={分母十二で二つの値が独立になる素数},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第95巻\quad 算術テンソル幾何と森田のp進ガンマ値}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.08832v2}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.08832v2}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\Gp}{\Gamma_p}
+\newcommand{\Gj}[1]{\Gamma_{#1}^{\ast}}
+\newcommand{\gj}[1]{g_{#1}}
+\newcommand{\resN}[1]{\langle #1\rangle}
+\newcommand{\cls}[1]{[#1]}
+\newcommand{\ca}{\overline{\Q}}
+\newcommand{\GGm}{G_A}
+\newcommand{\Mm}{M_{p,N}}
+\newcommand{\mV}{\mathcal V}
+\newcommand{\mB}{\mathcal B}
+\newcommand{\mG}{\mathcal G}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\crys}{\mathrm{crys}}
+\newcommand{\Qt}{\Q^\times}
+\newcommand{\Gamt}[1]{\Gamma_{11}\!\left(#1\right)}
+\newcommand{\latp}{L_{p,N}}
+\newcommand{\oddspace}{\operatorname{Odd}(G)}
+\newcommand{\FFab}[2]{F_{#1,#2}}
+\newcommand{\rrp}[1]{\resN{p#1}}
+\newcommand{\smap}{\varepsilon}
+\newcommand{\sVal}{\mathfrak z}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,95};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第95巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){森田のp進ガンマ値};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){分母十二で二つの値が独立になる素数};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \x/\j in {-31/3,31/4}{
+\begin{scope}[shift={(\x,0)}]
+\draw[white,opacity=.4](0,0)circle(22);
+\foreach \i in {0,...,11}{\draw[white,opacity=.6](90-30*\i:21)--(90-30*\i:23);}
+\foreach \i in {1,5,7,11}{
+\pgfmathtruncatemacro{\r}{mod(\i*\j,12)}
+\ifnum\r<6 \def\col{sea}\else\def\col{sun}\fi
+\fill[\col](90-30*\i:22)circle(1.6mm);
+\node[white]at(90-30*\i:28){$\i$};}
+\node[white]at(0,0){$j=\j$};
+\end{scope}}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle p\equiv11\pmod{12}\qquad\Gamma_p(1/3),\quad\Gamma_p(1/4)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 十一進数で $1/3$ は四、$1/4$ は三と同じ一桁目を持つ。では、その二点での森田のガンマ関数の値はどのように並ぶだろうか。最初の五桁を計算してから、どれほど桁を増やしても直接は決められない問いに移ろう。
+
+二つの値が代数的に独立であるとは、両方を変数にした有理係数の多項式が、零多項式を除いて一つも消えないことである。その主張を二列の行列式まで運ぶ。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Dakota Charles Baker, \orig{\textit{Algebraic independence of André's p-adic periods}}（Hexagon 2612.08832v2）。\sourcepageref{掲載版} の本文は版1.2.2、2026年12月29日付。全765頁中の定理27.4を、定理31.1と第32節冒頭の計算から読む。掲載時の申告は人と AI が併用され、人による理解は一部としている。
+\section*{前提と範囲}
+\bookref{13-p進数論}{第13巻}の $p$ 進数、\bookref{74-Andréのp進周期}{第74巻}の比較点とその座標を使う。結晶コホモロジーの比較と周期に関する定理13.2は入力とする。\bookref{94-有理点でのガンマ値の無理数度}{第94巻}の実ガンマ関数とは関数も値の入る体も異なる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左は $3/12=1/4$、右は $4/12=1/3$。四つの単元 $t$ に対し $tj$ を十二で割った余りが六より小さいとき青、大きいとき橙を置いた。}
+\chapterfree{二つの色分けを行列にする}\label{map}
+\noindent 第1章で結論の計算を済ませる。その計算がどうして多項式の関係を決めるのかが続く四章の課題である。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　十一進数の桁}\\整数で定義した積から分数での値を求める};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　分母十二の二列}\\色の付け方を行列の符号と大きさに直す};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　曲線と係数}\\フロベニウスで\\入れ替わる直線};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　周期の定理}\\係数の間の関係を\\指標の間で読む};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　ガンマ値への帰路}\\加法関係を解き、整数の行列を取り出す};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　二つの係数}\\第1章の結論を\\別の小行列でも得る};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　素数を変える}\\四つの剰余類で\\消える列を調べる};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　整数関係の格子}\\二倍して現れる関係と、十一個からの選び方};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 二数の結論には第1、5章、別の素数にも使うには第4、6章を続けて読もう。第7章は分母十二のまま整数係数まで調べる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　十一進数で二つの値を計算する}\label{zero}
+\Cl{原典 p.61 の定義、p.65 補題9.5、p.286 の記号。数値は本巻で整数積から求める。}
+\section{飛ばす因子}\label{morita}
+素数 $p$ に対し、森田の $p$ 進ガンマ関数 $\Gp:\Zp\to\Zp^\times$ は
+\[\Gp(n)=(-1)^n\prod_{\substack{1\le a<n\\p\nmid a}}a\qquad(n\in\Z_{\ge1})\]
+を連続に延長したものである。$p$ で割り切れる因子を含めず、符号を付ける。$\Gp(0)=1,\ \Gp(1)=-1$ で、
+\[\frac{\Gp(x+1)}{\Gp(x)}=\begin{cases}-x&x\in\Zp^\times,\\-1&x\in p\Zp.\end{cases}\]
+整数上で積の比を取ってから、各剰余類で連続性を使えばよい。
+\begin{panel}
+\begin{tikzpicture}[x=.77cm,y=1cm]
+\foreach \i in {1,...,14}{\draw[rulegray](\i,0)rectangle++(.91,.84);\node at(\i+.455,.42){$\i$};}
+\foreach \i in {1,...,10,12,13,14}{\fill[tealbook](\i+.455,-.22)circle(2pt);}
+\draw[coral,very thick](11,0)--(11.91,.84)(11,.84)--(11.91,0);
+\end{tikzpicture}
+\captionof{figure}{$\Gamma_{11}(15)$ の積。青点の真上の因子を使い、十一だけを除く。最後に $(-1)^{15}$ を掛ける。}
+\end{panel}
+\section{どこまで整数の引数でよいか}\label{precision}
+奇素数 $p$、$a\ge1$ とする。$p^a$ 個の連続する整数のうち $p$ の倍数を除いたものは、法 $p^a$ の単元を一回ずつ走る。互いに逆の元を消すと残るのは $1,-1$。実際 $p^a\mid(x-1)(x+1)$ なら奇素数 $p$ は両因子を同時には割らない。従って積は $-1$ と合同である。
+符号も変わるので $\Gp(n+p^a)\equiv\Gp(n)\bmod p^a$。整数の稠密性により、$x\equiv n\bmod p^a$ なら $\Gp(x)\equiv\Gp(n)\bmod p^a$ となる。これで有限計算の根拠ができた。
+\section{分数を正の整数に置き換える}\label{digits}
+$3n\equiv1$ と $4n\equiv1$ の解を各段で取り、積を法 $11^a$ で評価する。表の値は十進法で書いた最小非負剰余である。
+\begin{center}\small\begin{tabular}{rrrrr}\toprule $a$&$1/3$&$\Gamt{1/3}$&$1/4$&$\Gamt{1/4}$\\\midrule 1&4&6&3&9\\2&81&28&91&31\\3&444&754&333&152\\4&9761&11402&10981&6807\\5&53684&143171&40263&36089\\\bottomrule\end{tabular}\end{center}
+例えば $3\cdot81=243=1+2\cdot121$、$4\cdot91=364=1+3\cdot121$。次の行でも $754=28+6\cdot121$、$152=31+121$ だから、既に決まった桁は変わらない。
+\notice{係数体を固定する}{二数は $\Q_{11}$ 自身に属する。問うのは $\Q$ 上、または $\Cp$ 内の代数的数全体の体 $k=\ca$ 上の独立性である。これら二つの基礎体で超越次数は一致する。}
+\exercises
+\begin{exercise}
+$\Gamt{4}$ と $\Gamt{3}$ を整数で求めよ。
+\end{exercise}
+\begin{proof}[解答]
+それぞれ $1\cdot2\cdot3=6$ と $-1\cdot2=-2$。後者は法十一で九になる。
+\end{proof}
+\begin{exercise}
+$1/3$ と法 $11^3$ で同じ表の数を検算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$3\cdot444=1332=11^3+1$。
+\end{proof}
+\begin{exercise}
+法八で、単元のうち自分が自分の逆元であるものを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+一、三、五、七のすべて。このため第2節の奇素数での議論はそのまま使えない。
+\end{proof}
+\chapter{十二を法とする二つの列}\label{c1}
+\Cl{原典 p.288 定理27.4、p.315 定理31.1の(2)、p.321 第32節冒頭。二種類の行列式が違う数になる理由も確かめよう。}
+\section{引数を列、単元を行にする}\label{matrix}
+$N\ge3$、$p\nmid N$、$G=(\Z/N\Z)^\times$ とする。$\resN x$ は法 $N$ の最小非負剰余である。$1\le j<N$ に対し $\Gj j=\Gp(j/N)$ と書く。添字は引数の分子であって素数ではない。
+\begin{definition}[差を取る行列]
+$G$ の上の関数 $B_j$ と整数行列 $\Mm$ を
+\[B_j(t)=\frac{\resN{tj}}N-\frac12,\qquad \Mm[t,j]=\resN{ptj}-\resN{tj}\]
+で定める。$S$ が関数の引数を $t$ から $pt$ に送る作用なら、行列の第 $j$ 列は $N(S-1)B_j$ である。
+\end{definition}
+$\resN{tj}\ne0$ なので $\resN{-tj}=N-\resN{tj}$。従って $B_j(-t)=-B_j(t)$。特に $p\equiv-1\bmod N$ なら $\Mm[\,\cdot\,,j]=-2N B_j$ となる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$t$ を選ぶ\\単元};\node[alt,text width=31mm](b)at(4.6,0){$tj$ の余り\\中心は $N/2$};\node[blk,text width=31mm](c)at(9.2,0){$ptj$ の余り\\元との差を取る};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中央を $N$ で割り中心を零にすると $B_j$。右で取る差は割る前の整数の差である。}
+\end{panel}
+\section{二つの分数を十二分の形に書く}\label{twocol}
+$1/4=3/12$、$1/3=4/12$ だからこの順で $j=3,4$。$p\equiv11\bmod12$ として $G$ の順を $1,5,7,11$ に固定する。
+\begin{center}\small\begin{tabular}{crrrrrr}\toprule $t$&$\resN{3t}$&$\resN{4t}$&$B_3$&$B_4$&$M_3$&$M_4$\\\midrule 1&3&4&$-1/4$&$-1/6$&6&4\\5&3&8&$-1/4$&$1/6$&6&$-4$\\7&9&4&$1/4$&$-1/6$&$-6$&4\\11&9&8&$1/4$&$1/6$&$-6$&$-4$\\\bottomrule\end{tabular}\end{center}
+ここで $M_j$ は第 $j$ 列。最初の二行だけで
+\[\det\begin{pmatrix}-1/4&-1/6\\-1/4&1/6\end{pmatrix}=-\frac1{12},\qquad\]
+\[\det\begin{pmatrix}6&4\\6&-4\end{pmatrix}=-48=(-24)^2(-1/12).\]
+原典 p.321 の $b_j$ は $B_j$ から $\langle p\rangle$ による平均を引いたものだが、この場合の平均は零。よって第一の行列式が原典の値である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-2.9,0)--(3,0)node[right]{$t=1$};\draw[ax](0,-2.35)--(0,2.65)node[above]{$t=5$};
+\draw[go,very thick](0,0)--(2.16,2.16)node[right]{$M_3$};
+\draw[->,>=Stealth,coral,very thick](0,0)--(1.44,-1.44)node[right]{$M_4$};
+\draw[slate](.2,.2)--(.4,0)--(.2,-.2);
+\node[blk]at(6.1,.6){青 $(6,6)$\\橙 $(4,-4)$};
+\node[alt]at(6.1,-.9){内積 $24-24=0$};
+\end{tikzpicture}
+\captionof{figure}{横軸と縦軸は列の最初の二成分。二方向が直交しており、どちらも零でない。残りの二成分は既に決まっている。}
+\end{panel}
+\section{証明に必要な等号}\label{rankclaim}
+\begin{theorem}[原典の定理31.1の一部]
+任意の $J\subseteq\{1,\ldots,N-1\}$ に対して
+\[\td_k k(\Gj j:j\in J)=\rk_\Q(\Mm[\,\cdot\,,j]:j\in J).\]
+\end{theorem}
+この定理を用いると $J=\{3,4\},\ N=12,\ p\equiv11\bmod12$ で左辺が二となる。代数拡大 $k/\Q$ により超越次数は変わらない。これで定理27.4の結論を得る。
+\notice{何を残したか}{有理行列の階数を計算しただけでは、数の間の加法を含む関係式を排除できない。以後は定理31.1のこの等号のうち、特に下からの評価に注目する。}
+\clearpage
+\exercises
+\begin{exercise}
+$\resN{5\cdot4}$ と $\resN{11\cdot5\cdot4}$ を $N=12$ で求めよ。
+\end{exercise}
+\begin{proof}[解答]
+八と四。従って行 $t=5$ の $M_4$ は $-4$。
+\end{proof}
+\begin{exercise}
+$t=1,11$ だけを選んだ小行列式はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+後者の行は前者の負なので零。
+\end{proof}
+\begin{exercise}
+$B_6$ は $N=12$ のときどんな関数か。
+\end{exercise}
+\begin{proof}[解答]
+全単元は奇数なので $\resN{6t}=6$。従って恒等的に零。
+\end{proof}
+\begin{exercise}
+$N\mid p-1$ なら $\Mm$ の階数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$pt\equiv t$ なので零。定理は各値が代数的であると述べている。
+\end{proof}
+\chapter{フェルマー曲線から取り出す係数}\label{c2}
+\Cl{原典 p.286、p.318 第31.3節、式（31.2）。この章で扱う曲線は標数零と有限体の両方に現れる。}
+\section{代数的な因子を一時的に忘れる}\label{classes}
+$\mV=\Cp^\times/k^\times$ とする。$[x]=[y]$ は $x/y$ が非零代数的数であること。群を加法で書き $[xy]=[x]+[y]$ とする。$\Cp$ では根が取れ、代数的数の根は代数的である。従って任意の正整数倍は全単射で $\mV$ は有理ベクトル空間になる。
+\[\gj j=[\Gj j],\qquad \gj{N-j}=-\gj j.\]
+二式目は森田の反射公式 $\Gp(x)\Gp(1-x)\in\{1,-1\}$ による。具体的に $p=11$ なら $\Gamt{1/3}\Gamt{2/3}=1$、$\Gamt{1/4}\Gamt{3/4}=-1$。符号は序章と同様に法十一で決められる。
+\begin{panel}
+\begin{tikzpicture}[x=.79cm,y=1cm]
+\foreach \j in {1,...,11}{\node at(\j,0){$\j$};}
+\foreach \j in {1,...,5}{\pgfmathtruncatemacro{\k}{12-\j}\draw[tealbook,thick](\j,.32) to[out=70,in=110,looseness=.66](\k,.32);}
+\draw[coral,thick](6,0)circle(.33);\node[below]at(6,-.4){$\gj6=0$};
+\end{tikzpicture}
+\captionof{figure}{各弧の両端で類の和は零。中央は自分自身と組になるので $2\gj6=0$、従って $\gj6=0$ である。}
+\end{panel}
+\section{直線を指定する二つの添字}\label{fermatlabels}
+射影フェルマー曲線 $X_N:x^N+y^N=z^N$ とヤコビ多様体 $A$ を使う。$p\nmid N$ だから偏微分は同時には消えず、良い還元を持つ。$z=1$ の座標で $N$ 乗根の組が $(x,y)\mapsto(\zeta x,\zeta' y)$ と作用する。
+\[I_N=\{(a,b):1\le a,b<N,\ a+b\ne N\}.\]
+原典の基底 $\omega_{a,b}$ はド・ラームコホモロジー $H^1_{\dR}(X_N)$ の元で、引き戻しで $\zeta^a(\zeta')^b$ 倍される。$a+b<N$ のときにちょうど $\Fil^1$ に属する。添字数は $(N-1)(N-2)$、ヤコビ多様体の次元はその半分。$N=12$ なら百十本の直線のうち五十五本がこの条件を満たす。
+\begin{panel}
+\begin{tikzpicture}[x=.40cm,y=.36cm]
+\foreach \a in {1,...,11}{\foreach \b in {1,...,11}{
+\pgfmathtruncatemacro{\s}{\a+\b}
+\ifnum\s<12 \fill[tealbook](\a,\b)circle(1.55pt);\fi
+\ifnum\s>12 \fill[coral](\a,\b)circle(1.55pt);\fi}}
+\draw[ax](0,0)--(12,0)node[right]{$a$};\draw[ax](0,0)--(0,12)node[above]{$b$};
+\draw[slate,dashed](0,12)--(12,0);
+\foreach \a in {4,8}{\draw[ink,thick](\a,\a)circle(.46);}
+\draw[go](7.5,7.5)--(4.5,4.5);
+\node[blk]at(21,8){青 $a+b<12$\\橙 $a+b>12$};
+\node[alt]at(21,3){$(8,8)\to(4,4)$\\$p\equiv-1$};
+\end{tikzpicture}
+\captionof{figure}{破線上の十一点は使わない。丸で囲んだ二点は $p$ 倍で入れ替わる。これは直線の添字の移動で、係数の値はまだ表示していない。}
+\end{panel}
+\section{素数倍で移る添字}\label{frobenius}
+$(a',b')=(\resN{pa},\resN{pb})$ とする。結晶フロベニウスを Berthelot–Ogus の比較で移した線形作用を $F_p$ と書く。原典が引用するフェルマー曲線の係数公式は
+\[F_p\omega_{a,b}=f_{a,b}\omega_{a',b'},\qquad\]
+\[[f_{a,b}]=\gj{\resN{a'+b'}}-\gj{a'}-\gj{b'}.\]
+後の式は代数的な因子を除いた等式である。$a+b$ と $a'+b'$ のどちらを使うかに注意する。
+\begin{example}[$p\equiv11\bmod12$]
+$(8,8)$ は $(4,4)$ に写るので $[f_{8,8}]=\gj8-2\gj4=-3\gj4$。同様に $[f_{9,9}]=\gj6-2\gj3=-2\gj3$。二つの係数と二つの値の関係を第5章で使う。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}
+$[\alpha x^3/y]=3[x]-[y]$ となる $\alpha$ の条件は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\alpha\in k^\times$。
+\end{proof}
+\begin{exercise}
+$(5,7)$ は $I_{12}$ に入るか。
+\end{exercise}
+\begin{proof}[解答]
+和が十二なので入らない。
+\end{proof}
+\begin{exercise}
+$p\equiv11\bmod12$ で $[f_{4,4}]$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(a',b')=(8,8)$ なので $\gj4-2\gj8=3\gj4$。
+\end{proof}
+\begin{exercise}
+$\Gamt{1/4}\Gamt{3/4}$ の符号を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1/4\equiv3,\ 3/4\equiv9\bmod11$。値は九と六に合同で、積は五十四、従って負一。
+\end{proof}
+\chapter{係数の多項式関係を読む}\label{c3}
+\Cl{原典 p.141 定理13.2(c)の末文、pp.318–319 補題31.9と式（31.3）。ここが算術テンソル幾何からの入力を必要とする箇所である。}
+\section{トーラスの指標を関数で表す}\label{torus}
+$A$ の Mumford–Tate 群を $G_A$ とする。$G$ は法 $N$ の単元群だから区別しよう。$N$ 乗根を掛ける自己同型は $A$ の自己準同型を誘導する。これらの作用に可換な $G_A$ は、$k$ に係数を拡大すると、各同時固有直線にスカラーで作用するトーラスの部分トーラスになる。
+\begin{definition}[ホッジ型の表]
+直線 $(a,b)$ 上のスカラーを与える指標を $e_{a,b}$ と書く。指標群は加法記法で使う。$G$ 上で
+\[F_{a,b}(t)=\begin{cases}1&\resN{ta}+\resN{tb}<N,\\0&\resN{ta}+\resN{tb}>N.\end{cases}\]
+等号は $(a,b)\in I_N$ では起こらない。
+\end{definition}
+$F_{a,b}(1)$ は前章の $\Fil^1$ の判定である。$N$ 乗根を $t$ 乗するガロア作用により添字は $(ta,tb)$ に移る。従ってホッジ余指標の共役と $e_{a,b}$ との対は $F_{a,b}(t)$ である。原典の補題31.9ではこれらの共役が余指標空間を張ることを使い、単射
+\[\smap:X^*(G_{A,k})\otimes\Q\hookrightarrow\Q^G,\qquad e_{a,b}\longmapsto F_{a,b}\]
+を得る。直線への作用を $G_A$ に制限した指標が、すべての共役と零の対をなせば自明になるためである。
+\section{双対では矢印が逆向きになる}\label{reading}
+$\pi$ を還元のフロベニウス自己準同型、$c_A$ を共変的な空間の比較とする。$V_{\dR}$ の基底 $v_{a,b}$ は前章の $\omega_{a,b}$ の双対である。作用を戻した $c_A^{-1}\pi c_A$ は $F_p$ の転置なので
+\[f_{a,b}=\text{$c_A^{-1}\pi c_A\,v_{a',b'}$ の $v_{a,b}$ 成分}.\]
+つまり特殊テンソルである $\pi$ を移し、$k$ 上の一次形式で成分を読む。\bookref{74-Andréのp進周期}{第74巻}第1章の「読み取り」の一例である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1.05){$\omega_{a,b}$};\node[blk](b)at(5.1,1.05){$\omega_{a',b'}$};
+\node[alt](c)at(0,-1.05){$v_{a,b}$};\node[alt](d)at(5.1,-1.05){$v_{a',b'}$};
+\draw[go](a)--node[above]{$f_{a,b}$}(b);\draw[go](d)--node[below]{$f_{a,b}$}(c);
+\draw[slate,dashed](a)--node[right]{双対}(c);\draw[slate,dashed](b)--node[right]{双対}(d);
+\node[right]at(6.3,1.05){引き戻し};\node[right]at(6.3,-1.05){転置};
+\end{tikzpicture}
+\captionof{figure}{上段の始点と下段の終点が同じ添字を持つ。ここでの矢印は作用の非零成分を示し、係数を逆数にしてはいない。}
+\end{panel}
+原典の命題15.29が与える基底の取り方で、代数的な基準の作用を $\pi^0$ とする。根の組 $u$ の作用行列を $R_u$ とすれば、還元での交換則から $\pi^0 R_u=R_{u^p}\pi^0$。よって $\pi^0v_{a',b'}$ の行き先は、$pc\equiv a',pd\equiv b'$ を満たす $(c,d)=(a,b)$ の直線に限られる。
+$\pi^0$ は可逆で成分が $k$ にあるので $\pi^0v_{a',b'}=\varphi_{a,b}v_{a,b}$、$\varphi_{a,b}\in k^\times$。$T\in G_A(k)$ で共役すると
+\[T^{-1}\pi^0T v_{a',b'}=\varphi_{a,b}\frac{e_{a',b'}(T)}{e_{a,b}(T)}v_{a,b}.\]
+そこで $\chi_{a,b}=e_{a',b'}-e_{a,b}$ と書く。添字順は転置と共役の両方に依存する。
+\section{数で消える条件と恒等式の条件}\label{relations}
+\begin{theorem}[原典の式（31.3）]
+指標群を $X$、群環 $k[X]$ の基底を $U^\chi$ と書く。係数の族に対する任意の $k$ 係数多項式 $P$ について
+\[P((f_{a,b}))=0\quad\Longleftrightarrow\quad P((\varphi_{a,b}U^{\chi_{a,b}}))=0\quad\text{in } k[X].\]
+\end{theorem}
+\begin{proof}
+原典の定理13.2(c)末文によると、一つの比較点で読み取った有限個の数に対する関係イデアルは、その読み取りの軌道像の閉包のイデアルと等しい。左辺はその一点での条件。前節の共役で成分を計算すれば、トーラス上の正則関数が恒等的に消える条件が右辺になる。$G_A(k)$ はこのトーラスでザリスキ稠密である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一つの比較点\\$P(f)=0$};\node[alt,text width=31mm](b)at(4.6,0){定理13.2(c)\\軌道全体で零};\node[blk,text width=31mm](c)at(9.2,0){群環の等式\\同じ指標を集める};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{逆向きには恒等式を一点で評価すればよい。左から右へ進む際に周期の定理が必要になる。}
+\end{panel}
+\notice{乗法関係を先に読む}{分母を払って式（31.3）を使えば、$\prod f_{a,b}^{m_{a,b}}\in k^\times$ と $\sum m_{a,b}\chi_{a,b}=0$ が同値になる。違う指標は群環で異なる基底元を与える。}
+\exercises
+\begin{exercise}
+$N=12$ の $F_{4,4}(5)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$5\cdot4\equiv8$ で $8+8>12$ より零。
+\end{proof}
+\begin{exercise}
+$F_{a,b}(-t)$ を $F_{a,b}(t)$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+二つの余りの和が $2N$ から元の和を引いた数になるので $1-F_{a,b}(t)$。
+\end{proof}
+\begin{exercise}
+$e_{a',b'}(T)=6,e_{a,b}(T)=3$ のとき共役によって掛かる数はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$6/3=2$。右から掛ける $T$ が始点で作用する。
+\end{proof}
+\begin{exercise}
+$\chi_1=2\chi_2$ に対応する二数を $f_1,f_2$ とする。得られる等式は何か。
+\end{exercise}
+\begin{proof}[解答]
+$f_1=(\varphi_1/\varphi_2^2)f_2^2$。指標だけでは定数の値は決まらない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{すべての分子に戻る方法}\label{c4}
+\Cl{原典 p.319 のガンマ値の類、式（31.4）、定理31.1の(1)、(2)。一般の $N$ で第1章の等号を証明する。}
+\section{途中の項が消える和}\label{chain}
+$\mB$ は $[f_{a,b}]$ が生成する部分群、$\mG$ は $\gj j$ が生成する部分群とする。いずれも $\mV$ の中にある。前章より
+\[\theta:\mB\to X,\qquad [f_{a,b}]\mapsto\chi_{a,b}\]
+は矛盾なく定まり単射である。第2章の係数公式から $\mB\subseteq\mG$。逆方向には整数倍が必要になる。
+\begin{lemma}[分子の加法位数]
+$r=N/\gcd(N,j)$ とする。$r\gj j\in\mB$ である。
+\end{lemma}
+\begin{proof}
+$r=2$ なら反射で $\gj j=0$。$r\ge3$ として、移った後の添字を $(a',b')=(j,\resN{uj})$、$1\le u\le r-2$ とする。$p$ は可逆なので元の対を一つずつ選べる。係数公式の右辺を足すと
+\[\sum_{u=1}^{r-2}(\gj{\resN{(u+1)j}}-\gj j-\gj{\resN{uj}})=\gj{N-j}-\gj j-(r-2)\gj j=-r\gj j.\]
+従って右端の元は $\mB$ に入る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\j in {0/2,1/4,2/6,3/8,4/10}{\node[blk](n\i)at(2.4*\i,0){$\gj{\j}$};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4}{\draw[go](n\i)--node[above]{$-\gj2$}(n\j);}
+\node[alt]at(4.8,-1.14){$\gj{10}-\gj2-4\gj2=-6\gj2$};
+\end{tikzpicture}
+\captionof{figure}{$N=12,\ j=2$ で $r=6$。各項では終点の類から始点の類を引き、さらに $\gj2$ を引く。途中の三点は消える。}
+\end{panel}
+\section{差の式を解く}\label{functions}
+$N\mG\subseteq\mB$ だから、$\theta$ を有理数係数の単射に延ばせる。$\gamma_j=\theta_\Q(\gj j)$ と書き $\smap(\gamma_j)$ を求める。候補を
+\[h_j(t)=\frac{\resN{tj}-\resN{p^{-1}tj}}N\]
+と置く。$p^{-1}$ は法 $N$ で取る。添字が移った後の値から移る前の値を引いている。
+\[F_{a,b}(t)=1+\frac{\resN{t(a+b)}-\resN{ta}-\resN{tb}}N.\]
+これは和が $N$ を越えると分数部分が $-1$ になることから分かる。移動前後で引き算すると
+\[\smap(\chi_{a,b})=F_{a',b'}-F_{a,b}=h_{\resN{a'+b'}}-h_{a'}-h_{b'}.\]
+$\smap(\gamma_j)$ も同じ差の式を満たす。両者の差を $\delta_j$ とすれば、反射で $\delta_{N-j}=-\delta_j$、すべての許される対で $\delta_{\resN{a+b}}=\delta_a+\delta_b$。前節と同じ和を取ると $-r\delta_j=0$ だから $\delta_j=0$。結局
+\[\smap(\gamma_j)=h_j,\qquad Nh_j(pt)=\Mm[t,j].\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\gj j$\\ガンマ値の類};\node[alt,text width=31mm](b)at(4.6,0){$\gamma_j$\\有理係数の指標};\node[blk,text width=31mm](c)at(9.2,0){$h_j$\\単元上の関数};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二つの矢印はともに単射。最後の関数の行を $p$ 倍で並べ替え、$N$ 倍すれば求める列になる。}
+\end{panel}
+\section{超越次数を計算する}\label{equality}
+既に $\prod(\Gj j)^{m_j}\in k^\times$ と $\Mm m=0$ の同値は分かった。さらに第3章の群環への写像は、係数 $f_{a,b}$ の生成する環からの単射であり、分数体にも延びる。$(\Gj j)^N$ は非零代数的数倍を除きこれら係数のローラン単項式で、像の指標は $N\gamma_j$ である。
+指標 $N\gamma_j$、$j\in J$ の中から有理数上の基底となる $s$ 本を選ぶ。その非負整数結合は異なる指数の組に対して必ず異なる。よって対応する $s$ 個の単項式は代数的に独立である。他の指標は整数倍すれば基底の整数結合になるので、その単項式は既に選んだものの生成体上代数的である。
+\[\td_k k(\Gj j:j\in J)=\td_k k((\Gj j)^N:j\in J)=s.\]
+単射 $\smap$ と前節の等式から $s$ は第1章の列階数にほかならない。ここで $N$ 乗を外す際も代数拡大しか生じない。
+\clearpage
+\exercises
+\begin{exercise}
+$N=12,\ j=4$ の $r$ と必要な対の個数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$r=3$、対は一つ。移った後は $(4,4)$。
+\end{proof}
+\begin{exercise}
+$N=12,\ p=5,\ j=4$ の $h_j(5)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$5^{-1}\equiv5$ より $(8-4)/12=1/3$。
+\end{proof}
+\begin{exercise}
+$N=12,\ j=6$ で前節の和が空になるときはどうするか。
+\end{exercise}
+\begin{proof}[解答]
+反射だけで $2\delta_6=0$ が出るので $\delta_6=0$。
+\end{proof}
+\begin{exercise}
+$U^2,U^3$ は群環 $k[U,U^{-1}]$ で異なる基底元である。代数的にも独立か。
+\end{exercise}
+\begin{proof}[解答]
+$(U^2)^3=(U^3)^2$ なので従属。二つの指数は有理数上従属である。
+\end{proof}
+\chapter{二つの係数だけを選び直す}\label{c5}
+\Cl{原典 pp.318–319 式（31.2）、（31.3）を $N=12,\ p\equiv11\bmod12$ に限って使う。二つの対を選んで直接示すのは本巻の補足である。}
+\section{平方と三乗を取り出す}\label{pairs}
+$X=\Gp(1/3)=\Gj4,\ Y=\Gp(1/4)=\Gj3$ と書く。この章では $X$ は数を表す。二つの対はフロベニウスを作用させた後にそれぞれ $(4,4)$ と $(3,3)$ になるように選ぶ。
+\begin{center}\small\begin{tabular}{cccc}\toprule 作用前&作用後&式（31.2）の右辺&反射後\\\midrule $(8,8)$&$(4,4)$&$\gj8-2\gj4$&$-3\gj4$\\$(9,9)$&$(3,3)$&$\gj6-2\gj3$&$-2\gj3$\\\bottomrule\end{tabular}\end{center}
+従ってある $u,v\in k^\times$ に対して
+\[f_{8,8}=uX^{-3},\qquad f_{9,9}=vY^{-2}.\]
+逆に $X,Y$ は $k(f_{8,8},f_{9,9})$ 上それぞれ三次以下、二次以下の方程式を満たす。二つの体は同じ超越次数を持つ。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\a/\b/\n/\t in {0/8/4/3/X,6.5/9/3/2/Y}{
+\node[blk](a\a)at(\x,1){$(\a,\a)$};
+\node[alt](b\a)at(\x+3,1){$(\b,\b)$};
+\node[blk](c\a)at(\x+1.5,-.71){$[f_{\a,\a}]=-\n[\t]$};
+\draw[go](a\a)--(b\a);\draw[go](b\a)--(c\a);}
+\end{tikzpicture}
+\captionof{figure}{左の三乗は反射で $\gj8=-\gj4$ になること、右の二乗は $\gj6=0$ になることから来る。二つの指数は異なる。}
+\end{panel}
+\section{作用の前と後の表を引く}\label{pattern}
+$\smap(\chi_{8,8})=F_{4,4}-F_{8,8}$、$\smap(\chi_{9,9})=F_{3,3}-F_{9,9}$。第3章で用いた零と一の判定をすべて書き出す。
+\begin{center}\small\begin{tabular}{crrrrrr}\toprule $t$&$F_{4,4}$&$F_{8,8}$&差&$F_{3,3}$&$F_{9,9}$&差\\\midrule 1&1&0&1&1&0&1\\5&0&1&$-1$&1&0&1\\7&1&0&1&0&1&$-1$\\11&0&1&$-1$&0&1&$-1$\\\bottomrule\end{tabular}\end{center}
+最初の二行の差の列で $\det\left(\begin{smallmatrix}1&1\\-1&1\end{smallmatrix}\right)=2$。従って二指標は有理数上一次独立である。$P=\sum c_{ij}Z^iW^j$ を $k$ 係数の零でない多項式とすれば、式（31.3）の群環に現れる指標
+\[i\chi_{8,8}+j\chi_{9,9}\]
+は $(i,j)$ が異なる限り重ならない。各項の係数は $c_{ij}$ と零でない代数的数の積。打ち消しは起こらない。
+\begin{panel}
+\begin{tikzpicture}[x=1.1cm,y=.91cm]
+\draw[ax](-.3,0)--(4.1,0)node[right]{$i$};\draw[ax](0,-.3)--(0,3.5)node[above]{$j$};
+\foreach \i/\j in {0/0,1/0,2/1,0/3,3/2}{\fill[tealbook](\i,\j)circle(2.75pt);}
+\draw[go](4.95,1.38)--(6.18,1.38);
+\begin{scope}[shift={(6.7,1.1)},x=.75cm,y=.62cm]
+\draw[ax](-.3,0)--(5.8,0);\draw[ax](0,-1.9)--(0,3.8);
+\foreach \i/\j in {0/0,1/0,2/1,0/3,3/2}{\fill[coral]({\i+\j},{\j-\i})circle(2.75pt);}
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左の指数 $(i,j)$ が右の二成分 $(i+j,-i+j)$ に移る。同じ高さに並んでも、二成分を合わせると五点すべてが異なる。}
+\end{panel}
+\section{定理27.4を言い直す}\label{conclusion}
+\begin{theorem}[二つの森田ガンマ値]
+$p\equiv11\bmod12$ のとき $\td_\Q\Q(\Gp(1/3),\Gp(1/4))=2$。
+\end{theorem}
+\begin{proof}
+前節と式（31.3）により二係数は $k$ 上代数的独立。第1節から $X,Y$ もそうであり、係数体を $\Q$ に制限して結論を得る。
+\end{proof}
+\notice{三つの行列式}{$-1/12$ は中心化した引数、$-48$ はその整数差、二は二つの係数を選んだ指標の表である。最後では順序も $X,Y$ に並べ直している。原典の第32節後半の結晶比較による別証明はここでは使わない。}
+\clearpage
+\exercises
+\begin{exercise}
+右図で $(3,2)$ の像は何か。
+\end{exercise}
+\begin{proof}[解答]
+$(5,-1)$。
+\end{proof}
+\begin{exercise}
+二指標が従属なら、指数の像が衝突することを示せ。
+\end{exercise}
+\begin{proof}[解答]
+分母を払った非零の整数関係を正部分と負部分に分ければ、異なる二つの非負整数の組が同じ像を持つ。
+\end{proof}
+\begin{exercise}
+$\Gp(1/3)$ と $\Gp(3/4)$ の独立性はどうか。
+\end{exercise}
+\begin{proof}[解答]
+後者は $\pm Y^{-1}$ なので二つの生成体は同じであり、独立。
+\end{proof}
+\begin{exercise}
+$k(X,Y)$ の $k(f_{8,8},f_{9,9})$ 上の次数の上界を与えよ。
+\end{exercise}
+\begin{proof}[解答]
+二つを順に添加すれば高々 $3\cdot2=6$。
+\end{proof}
+\chapter{素数が違うとどの列が消えるか}\label{c6}
+\Cl{原典 pp.315–317 定理31.1の(2)～(4)と補題31.5、31.6。分母十二の四つの剰余類の比較は本巻で補った。}
+\section{同じ二列で四通りを調べる}\label{alternatives}
+$N=12$ を固定し $p>3$ とする。$3t\bmod12$ は $t\bmod4$、$4t\bmod12$ は $t\bmod3$ だけで決まる。従って
+\[S B_3=\begin{cases}B_3&p\equiv1\bmod4,\\-B_3&p\equiv3\bmod4,\end{cases}\quad S B_4=\begin{cases}B_4&p\equiv1\bmod3,\\-B_4&p\equiv2\bmod3.\end{cases}\]
+$M_j=12(S-1)B_j$ だから、符号が正なら消える。
+\begin{center}\small\begin{tabular}{ccrrc}\toprule $p\bmod12$&素数の例&$M_3$&$M_4$&二数の超越次数\\\midrule 1&13&0&0&0\\5&5&0&$-24B_4$&1\\7&7&$-24B_3$&0&1\\11&11&$-24B_3$&$-24B_4$&2\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\p in {0/1,3/5,6/7,9/11}{
+\node at(\x,1.17){$p\equiv\p$};
+\draw[rulegray](\x-.96,-.78)rectangle(\x+.96,.78);
+\fill[ink](\x,0)circle(1.8pt);}
+\foreach \x in {6,9}{\draw[go](\x,0)--++(.66,.62);}
+\foreach \x in {3,9}{\draw[->,>=Stealth,coral,very thick](\x,0)--++(.66,-.62);}
+\end{tikzpicture}
+\captionof{figure}{第1章と同じ二軸。青が $1/4$、橙が $1/3$ に対応し、矢印がない列は零である。合同式の法は十二。}
+\end{panel}
+第1章の定理が与えるのは二数を合わせた次元だけではない。一列だけを選べば、例えば $p=5$ では $\Gamma_5(1/4)$ が代数的、$\Gamma_5(1/3)$ が超越的と分かる。
+\section{全列の階数を求める}\label{odds}
+$\oddspace=\{\phi:G\to\Q:\phi(-t)=-\phi(t)\}$ は $d=\varphi(N)/2$ 次元である。$B_j$ 全体がこれを張ることを原典第29節と第31.2節から用いる。複素数に係数拡大しても階数は変わらず、奇指標が基底になる。
+\[S\chi(t)=\chi(p)\chi(t),\qquad \rk\Mm=\#\{\chi:\chi(-1)=-1,\ \chi(p)\ne1\}.\]
+$f=\ord_N(p)$ と書く。$\chi(p)=1$ なら $\chi$ は $G/\langle p\rangle$ の指標である。$-1\in\langle p\rangle$ ならここに奇指標はない。そうでなければ商の位数 $2d/f$ の半分が奇指標になる。よって
+\[\rk\Mm=\begin{cases}d&-1\in\langle p\rangle,\\d-d/f&-1\notin\langle p\rangle.\end{cases}\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){奇指標\\$d$ 個};
+\node[alt](b)at(4,1){$\chi(p)=1$};
+\node[blk](c)at(4,-1){$\chi(p)\ne1$};
+\node[alt](d)at(8.5,1){$S-1$ で零};
+\node[blk](e)at(8.5,-1){像の基底};
+\draw[go](a)--(b);\draw[go](a)--(c);\draw[go](b)--(d);\draw[go](c)--(e);
+\end{tikzpicture}
+\captionof{figure}{原典の補題31.5。固有値を一つ調べるだけで、どの成分が消えるか分かる。$N=12$ では最初の箱の個数が二である。}
+\end{panel}
+\section{分子を単元に限るとき}\label{unitcols}
+$B_j,\ j\in G$ は $B_1$ の平行移動なので、その張る空間に入る指標は $B_1$ のフーリエ係数が非零のものに限る。逆に非零なら指標への射影を平行移動の線形結合で書けるから、その成分を取り出せる。
+原典の補題31.6は奇指標 $\chi$ とそれを誘導する原始指標 $\chi^*$ に対し、$\psi=\overline{\chi^*}$、導手 $f_\chi$ として
+\[\sum_{t\in G}\overline{\chi(t)}B_1(t)=\left(\frac1{f_\chi}\sum_{a=1}^{f_\chi}a\psi(a)\right)\prod_{\ell\mid N,\ \ell\nmid f_\chi}(1-\psi(\ell))\]
+と書く。積は素数にわたる。初めの括弧が零でないことは原典の引用する結果。$\ell$ の倍数を包除で除いて現れる因子は零になることがある。
+\begin{example}[分母二十一]
+法三の奇指標を二十一に持ち上げると、$7\equiv1\bmod3$ なので七の因子が零。$p=5$ は $5\equiv-1\bmod3$ なのでこの指標は $S-1$ では消えない。従って分子を単元に限ると全列の場合より階数が下がる。
+\end{example}
+\clearpage
+\exercises
+\begin{exercise}
+$p=19$ で二数のうち代数的になるのはどちらか。
+\end{exercise}
+\begin{proof}[解答]
+$19\equiv7\bmod12$ だから $1/3$ での値。
+\end{proof}
+\begin{exercise}
+$N=12$ で $p=13$ なら他の九列はどうか。
+\end{exercise}
+\begin{proof}[解答]
+$p\equiv1$ のためすべて零である。
+\end{proof}
+\begin{exercise}
+$N=15,\ p=11$ で全列の階数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$d=4,\ f=2$、$-1$ は生成されないから $4-2=2$。
+\end{proof}
+\begin{exercise}
+$N=12$ で法三の奇指標の欠けた素数に対する因子は何か。
+\end{exercise}
+\begin{proof}[解答]
+素数は二で $1-(-1)=2$。この段階では消えない。
+\end{proof}
+\chapter{十一個の値からどれを選べるか}\label{c7}
+\Cl{原典 pp.315–320 定理31.1の(1)、(5)、(6)。本章は $N=12,\ p\equiv11\bmod12$ に戻り、選び方と格子の指数を本巻で計算する。}
+\section{二列の全組合せ}\label{choose}
+$M_j$ の最初の二成分だけを $C_j$ とする。他の二成分は符号を変えたものなので、この射影で階数は変わらない。反射で $C_{12-j}=-C_j$ だから前半だけ計算すればよい。
+\begin{center}\small\begin{tabular}{crrrrrr}\toprule $j$&1&2&3&4&5&6\\\midrule $t=1$&10&8&6&4&2&0\\$t=5$&2&$-8$&6&$-4$&10&0\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=.42cm,y=.22cm]
+\draw[ax](-11,0)--(12,0)node[right]{$t=1$};\draw[ax](0,-12)--(0,13)node[above]{$t=5$};
+\foreach \x/\y/\j/\k in {10/2/1/11,6/6/3/9,2/10/5/7,8/-8/2/10,4/-4/4/8}{
+\draw[rulegray](-\x,-\y)--(\x,\y);
+\fill[tealbook](\x,\y)circle(2.5pt);\node[right]at(\x,\y){$\j$};
+\fill[coral](-\x,-\y)circle(2.5pt);\node[left]at(-\x,-\y){$\k$};}
+\fill[ink](0,0)circle(2.2pt);\node[above right]at(0,0){$6$};
+\end{tikzpicture}
+\captionof{figure}{数字は分子。青は一から五、橙は負の列。原点以外で異なる直線から一つずつ選ぶことが独立性と同値である。}
+\end{panel}
+十個の非零列を同一直線にあるものごとに分けると
+\[\{1,11\},\quad\{3,9\},\quad\{5,7\},\quad\{2,4,8,10\}.\]
+従って独立な二数の選び方は
+\[\binom{10}2-3\binom22-\binom42=36.\]
+二列が比例するとき、例えば $C_2=2C_4$ から $\Gj2/(\Gj4)^2\in k^\times$ が分かる。比例定数が二だからといって実際の値の比が二になるわけではない。
+\section{多項式関係を二項式で書く}\label{ideal}
+$\latp=\ker(\Mm:\Z^{N-1}\to\Z^G)$ と置く。$m=m^+-m^-$ を成分ごとの正負への分解、$\lambda(m)=\prod_j(\Gj j)^{m_j}$ とする。$m\in\latp$ なら $\lambda(m)\in k^\times$。よって
+\[Y^{m^+}-\lambda(m)Y^{m^-}\]
+は代入 $Y_j=\Gj j$ で消える。原典の(5)はこれらがすべての多項式関係を生成すると述べる。
+\begin{proof}
+$\mG$ は有限生成でねじれがない。整数基底に対応する単項式を $w_1,\ldots,w_s$ とすれば、各 $\Gj j$ は非零代数的数倍を除き $w$ のローラン単項式になる。第4章の等号により $s$ は生成体の超越次数に等しいから $w_i$ は代数的独立である。
+従って多項式の各項を $w$ の指数でまとめると、指数ごとに係数の和が零になる。指数が同じ二項の元の指数差は $\latp$ にある。共通の因子を除いて一方を他方の定数倍に置き換える操作が上の二項式であり、各組を一項に減らせば係数は零となる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$Y_3$ と $Y_4Y_5$};\node[alt,text width=31mm](b)at(4.6,0){$C_3=C_4+C_5$};\node[blk,text width=31mm](c)at(9.2,0){$\Gj3=\lambda\Gj4\Gj5$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{同じ指数を持つ二項。$\lambda=\Gj3/(\Gj4\Gj5)$ の代数性は分かるが、列の計算だけでその値は決まらない。}
+\end{panel}
+\section{二倍した後で見える関係}\label{saturation}
+$e_j$ を標準基底とし $e_0=0$、添字を十二で読む。反射 $R_j=e_j+e_{12-j}$、乗法
+\[D_{j,m}=\sum_{h=0}^{m-1}e_{\resN{j+12h/m}}-e_{\resN{mj}}\qquad(m\mid12,\ m\ge2)\]
+と、$p$ 倍の軌道上の $e_j$ の和を集めた格子を $\Lambda$ とする。原典の(6)は $\latp=(\Lambda\otimes\Q)\cap\Z^{11}$ と述べる。この右辺を飽和という。
+\begin{example}[指数がちょうど二になる例]
+$w=e_3-e_4-e_5$ とする。前節の図から $w\in\latp$。実際
+\[2w=D_{1,2}+D_{2,2}-D_{1,3}-R_5-R_4+R_3\in\Lambda.\]
+一方、$\ell(m)=m_4+m_8\bmod2$ を取ると $\ell(w)=1$。反射と軌道の和は四と八を一緒に含むか両方とも含まない。乗法でも $\ell(D_{j,m})=0$ である。次の表で引き算の前後の偶奇を比べよう。
+\end{example}
+\begin{center}\small\begin{tabular}{cll}\toprule $m$&和の中で四か八を取る回数&$mj$ が四か八になる条件\\\midrule 2&$j$ が偶数かつ三の倍数でなければ一、他は零&同じ条件\\3&四の倍数の $j$ で二、他は零&なし\\4&三の倍数でない $j$ で一、他は零&同じ条件\\6&偶数の $j$ で二、他は零&なし\\12&二&なし\\\bottomrule\end{tabular}\end{center}
+従って $w\notin\Lambda$。さらに反射と一元軌道 $\{6\}$ で後半の基底と $e_6$ を消せば $D_{2,2},D_{1,2}$ から $e_2=2e_4,\ e_1=e_5+2e_4$ が商で成り立つ。残る生成元は $e_4,e_5,w$ で $2w=0$。列 $C_4,C_5$ は独立だから、商から列空間への写像の核は $w$ だけで生成される。これで $[\latp:\Lambda]=2$ と分かる。
+\begin{panel}
+\begin{tikzpicture}[x=.94cm,y=1cm]
+\draw[slate](0,0)--(10,0);
+\foreach \i in {0,...,10}{\fill[coral](\i,0)circle(2.5pt);}
+\foreach \i in {0,2,...,10}{\fill[tealbook](\i,0)circle(3.7pt);}
+\foreach \i/\w in {4/0,5/w,6/{2w}}{\node[below]at(\i,-.17){$\w$};}
+\node[above]at(5,.23){$\Z w$};
+\end{tikzpicture}
+\captionof{figure}{直線 $\Z w$ の上では青が $\Lambda$ に属する偶数倍、橙が飽和後に加わる奇数倍である。}
+\end{panel}
+\exercises
+\begin{exercise}
+十一列からの全五十五組のうち従属するものは何組か。
+\end{exercise}
+\begin{proof}[解答]
+十九組。零列を含む十組、同じ直線上の九組である。
+\end{proof}
+\begin{exercise}
+$C_1$ を $C_3,C_4$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$C_1=C_3+C_4$。
+\end{proof}
+\begin{exercise}
+$m=3$ の表で $j=4$ の和は何か。
+\end{exercise}
+\begin{proof}[解答]
+添字は四、八、零で、$e_4+e_8$。$\ell$ は零となる。
+\end{proof}
+\begin{exercise}
+$w$ に対する定数 $\lambda(w)$ が代数的であることを $2w$ から示せ。
+\end{exercise}
+\begin{proof}[解答]
+$\lambda(w)^2=\lambda(2w)$ が代数的なら、その平方根も代数的である。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{森田の関数と行列}
+\begin{indexsheet}
+\indexrow{morita}{continuous function}{連続関数}{61 §9}
+\indexrow{morita}{product formula}{整数における積の式}{65 L9.5}
+\indexrow{precision}{residue class}{剰余類}{65 L9.5}
+\indexrow{digits}{embeddings}{係数体の埋め込み}{286 第VII部}
+\indexrow{matrix}{integer matrix}{整数を成分とする行列}{315 T31.1}
+\indexrow{matrix}{non-negative residue}{非負剰余}{315 T31.1}
+\indexrow{twocol}{order two}{位数二}{321 §32}
+\indexrow{twocol}{first two rows}{行列の最初の二行}{321 §32}
+\indexrow{twocol}{determinant}{行列式}{321 §32}
+\indexrow{rankclaim}{transcendence degree}{超越次数}{315 T31.1}
+\indexrow{rankclaim}{rank of the columns}{指定した列の階数}{315 T31.1}
+\indexrow{rankclaim}{sublist}{元の族から選んだ部分族}{315 §31}
+\indexrow{classes}{reflection formula}{反射公式}{316 T31.1}
+\indexrow{fermatlabels}{Fermat curve}{フェルマー曲線}{318 §31.3}
+\indexrow{fermatlabels}{joint eigenspaces}{同時固有空間}{318 §31.3}
+\end{indexsheet}
+\clearpage
+\section*{結晶の比較と指標}
+\begin{indexsheet}
+\indexrow{frobenius}{crystalline Frobenius}{結晶フロベニウス}{318 (31.2)}
+\indexrow{frobenius}{Berthelot and Ogus}{結晶とド・ラームの比較}{318 §31.3}
+\indexrow{torus}{subtorus}{部分トーラス}{318 L31.9}
+\indexrow{torus}{cocharacter}{余指標}{318 L31.9}
+\indexrow{torus}{centralizer}{中心化群}{318 L31.9}
+\indexrow{torus}{conjugates}{余指標の共役}{318 L31.9}
+\indexrow{reading}{Frobenius endomorphism}{フロベニウス自己準同型}{318 §31.4}
+\indexrow{reading}{transpose}{転置}{318 §31.4}
+\indexrow{reading}{special tensors}{特殊テンソル}{318 §31.4}
+\indexrow{relations}{comparison point}{比較点}{141 T13.2}
+\indexrow{relations}{finite list}{有限個の読み取りの組}{141 T13.2}
+\indexrow{relations}{dense in the torus}{トーラスで稠密}{319 (31.3)}
+\indexrow{chain}{injective}{単射}{319 §31.4}
+\indexrow{functions}{reflection relation}{反射が与える関係}{319 (31.4)}
+\indexrow{equality}{Laurent monomial}{負の指数を許した単項式}{319 §31.4}
+\end{indexsheet}
+\clearpage
+\section*{独立な部分族と整数関係}
+\begin{indexsheet}
+\indexrow{pairs}{Two CM periods}{複素乗法に由来する二周期}{288 T27.4}
+\indexrow{pattern}{linear independence}{一次独立性}{319 (31.3)}
+\indexrow{conclusion}{algebraically independent}{代数的に独立}{288 T27.3}
+\indexrow{alternatives}{rank two}{階数二}{321 §32}
+\indexrow{odds}{odd characters}{奇指標}{317 L31.5}
+\indexrow{unitcols}{primitive character}{原始指標}{315 T31.1}
+\indexrow{unitcols}{conductor}{導手}{315 T31.1}
+\indexrow{choose}{algebraic monomials}{代数的な値をとる単項式}{315 §31}
+\indexrow{ideal}{prime ideal}{素イデアル}{316 T31.1}
+\indexrow{ideal}{binomials}{二項式}{316 T31.1}
+\indexrow{ideal}{lattice ideal}{格子イデアル}{316 T31.1}
+\indexrow{saturation}{Gauss multiplication formula}{ガウスの乗法公式}{316 T31.1}
+\indexrow{saturation}{length of the orbit}{軌道の長さ}{316 T31.1}
+\indexrow{saturation}{saturation}{格子の飽和}{316 T31.1}
+\indexrow{saturation}{invariant factors}{整数行列の不変因子}{320 §31.5}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Dakota Charles Baker, \orig{\textit{Algebraic independence of André's p-adic periods}}（Hexagon 2612.08832v2）。
+
+\paragraph{同じ原典の二つの読み方}
+\orig{Dakota Charles Baker の第2版} で目標の二数が登場するのは定理27.4である。原典 p.321 の短い証明は定理27.3を使う。本巻は全良素数を扱う定理31.1の証明を取り上げ、そこから同じ行列式と二数の結論を得た。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&照合する点&本巻\\\midrule pp.61、65&整数積、漸化式と反射&序章\\pp.288、321&定理27.4と二列の計算&第1、5章\\pp.141、318–319&定理13.2(c)と式（31.3）&第2、3章\\p.319&式（31.4）と超越次数&第4章\\pp.315–317&指標と素数の条件&第6章\\pp.316、319–320&関係の生成と飽和&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{引用した範囲}
+\bookref{74-Andréのp進周期}{第74巻}が扱う比較定理のうち、読み取りの関係イデアルが軌道のイデアルに一致するという末文を用いた。原典第29節のフロベニウス係数の導出や、第32節後半の別証明、原典の全定理の検証は含めない。
+\paragraph{補った計算}
+第5章で取り出した二つの係数からも同じ独立性が出る。第7章の飽和の例は、整数行列のスミス標準形でも検算した。$(N,p)=(12,11)$ で格子の生成行列は階数九、一でない正の不変因子は二が一個。原典 p.320 の $(21,31),(55,89)$ でもそれぞれ指数二、四を確認した。
+\notice{読後の問い}{$p=5$ に取り替えたとき、第7章で得た三十六組のうち、二つとも超越数でありながら代数的には従属になる組はいくつ残るか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
