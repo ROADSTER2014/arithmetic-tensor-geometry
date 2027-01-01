@@ -1,0 +1,832 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第123巻　算術テンソル幾何とBüchi問題と完全冪　v01},pdfsubject={有限個の例外から連続区間の長さへ},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第123巻\quad 算術テンソル幾何とBüchi問題と完全冪}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.01741v1}{#1}}
+\newcommand{\vojref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.01741v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\ryanref}[1]{\href{https://github.com/jackryan225/buchi-diagonal-quadratics/blob/d2b0a7e36773d148455f2029e2bbf7c5af41b7c1/verify/verify_arithmetic_examples.py}{#1}}
+\newcommand{\evinput}{\mathrm{EV}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\wgt}{\lambda_w}
+\newcommand{\hh}{H^*}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,123};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第123巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){Büchi問題と完全冪};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){有限個の例外から連続区間の長さへ};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\draw[white!40!ink](-58,-20)--(58,-20);
+\draw[white!60!ink,domain=-1:6,samples=61,variable=\t]plot({15*\t-37.5},{3.6*(\t-2.5)^2-17});
+\foreach \n/\m in {0/241,1/209,2/191,3/191,4/209,5/241}{
+\pgfmathsetmacro{\xc}{15*\n-37.5}\pgfmathsetmacro{\yc}{3.6*(\n-2.5)^2-17}
+\draw[sea!45!ink](\xc,-20)--(\xc,\yc);\fill[sea](\xc,\yc)circle(1.45);
+\node[white,above=4pt]at(\xc,\yc){$\nobreak\m$};}
+\foreach \n in {-1,6}{\draw[sun,very thick]({15*\n-37.5},27.1)circle(1.6);}
+\foreach \n in {-1,...,6}{\node[white]at({15*\n-37.5},-26){$\n$};}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle f(T)=\left(T-\frac52\right)^2+\frac{35581}{3600}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 表紙の二次式に $0,1,\ldots,5$ を入れると、六つの値がすべて有理数の平方になる。ところが式を展開して平方完成しても、定数 $35581/3600$ が残る。次の $6$ を入れると、初めて有理数の平方でなくなる。
+
+「ある点で冪になる」と「式全体が冪になる」の間を、連続する入力の個数でつなぐ。例外を有限個にする段階と、その例外が一つも残らない長さを決める段階は別々に考える必要がある。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Jack Ryan, \orig{\textit{Sharp Low-Genus Geometry at Seven Inputs, Effective Büchi Problems, and Diagonal Equations over Subrings of Number Fields}}（Hexagon 2612.01741v1）。\sourcepageref{2026年12月14日公開の第1版}、全22ページ、CC BY 4.0。人と AI による混合執筆で、人による理解は一部との申告。原典 p.2 の区分に従い、本巻の中心である定理3.1と3.2は有効な Vojta 不等式を仮定した主張として扱う。
+\section*{前提と範囲}
+\bookref{8-Vojta予想}{第8巻}の高さ、\bookref{18-Brocard–Ramanujan予想}{第18巻}の平方数、\bookref{57-多項式値の同時ふるい}{第57巻}の付値を参照。原典の低種数曲線の分類と、論理学への応用は位置関係だけを示す。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{曲線の縦軸は $f(T)$ を拡大して上下にずらしたもの。青緑の点の上には正の平方根の分子を記した。共通分母は $60$。左右の白抜きの点では平方根に体の拡大が要る。}
+\chapterfree{有限個の例外をどう使い切るか}\label{map}
+\noindent 長い列から一つずつずれた短い列を取り出す。取り出せる列の数を、先に作っておいた例外のリストと比較する。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　四項と六項}\\差分が二でも\\平方でない二次式};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　補間}\\多項式の復元と\\係数平面の格子};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　標識点}\\射影化と高さ\\有効性の仮定};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　局所計算}\\根と標識点の接触\\分岐と重複度};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　重み}\\判別式の寄与と\\全ての根の比較};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　列挙}\\係数の上界と\\有限な検査};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　連続区間}\\平行移動の数と\\最後の一項};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　数値例}\\体に依存する長さ\\六点と八点};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 平方だけを追うなら、第4章で $k=2$ を先に代入するとよい。第6章では例外の総数を知らなくても、なぜその数が必要になるかを確認できる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　差分が二なら平方になるか}\label{zero}
+\Cl{原典 p.1 序論、p.12 命題4.1、p.21 第7節。初めの一組からの復元と探索範囲を指定した集計は本巻で補った。}
+\section{四つの整数の平方}\label{four}
+整数 $6,23,32,39$ をこの順に二乗する。隣から前を引く前進差分を $\Delta z_i=z_{i+1}-z_i$ とする。
+\begin{center}\small\begin{tabular}{lrrrr}\toprule 添字 $i$&0&1&2&3\\\midrule $x_i$&6&23&32&39\\$z_i=x_i^2$&36&529&1024&1521\\$\Delta z_i$&493&495&497&\\$\Delta^2 z_i$&2&2&&\\\bottomrule\end{tabular}\end{center}
+モニック二次式 $T^2+bT+c$ に $0,1$ を代入して合わせれば $c=36,\ b=492$ だから
+\[f(T)=T^2+492T+36.\]
+$(T+u)^2$ なら $2u=492$ と $u^2=36$ が同時に必要であり、不可能。さらに $f(4)=2020$ は $44^2$ と $45^2$ の間にある。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){平方を四つ\\$36,529,\ldots$};\node[alt,text width=31mm](b)at(4.6,0){二階差分は $2$\\モニック二次式};\node[blk,text width=31mm](c)at(9.2,0){判別式は非零\\平方の式ではない};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二階差分は最高次係数を決める。一次の係数と定数項の関係までは決めない。}
+\end{panel}
+符号には気をつけたい。仮に値がすべて $(i+u)^2$ であっても、根 $x_i$ は各位置で別々に符号を変えてよい。問うているのは平方の列に関する等式である。
+\clearpage
+\section{表紙の列を整数で調べる}\label{six}
+$3600f(i)=900(2i-5)^2+35581$ を表紙の式に使う。次の表は分母を払った結果である。
+\begin{center}\small\begin{tabular}{lrr}\toprule $i$&$3600 f(i)$&$60\sqrt{f(i)}$\\\midrule $0,5$&58\,081&241\\$1,4$&43\,681&209\\$2,3$&36\,481&191\\$-1,6$&79\,681&$\sqrt{79\,681}$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1.26cm,y=.92cm]
+\foreach \i in {0,...,5}{\fill[tealbook](\i,0)circle(2.3pt);\node[below]at(\i,0){$\i$};}
+\foreach \i in {-1,6}{\draw[coral,thick](\i,0)circle(2.5pt);\node[below]at(\i,0){$\i$};}
+\draw[tealbook,thick](0,.4)--(0,.65)--(5,.65)--(5,.4);\node[above]at(2.5,.65){$\Q$};
+\draw[coral,thick](-1,-.77)--(-1,-1.07)--(6,-1.07)--(6,-.77);\node[below]at(2.5,-1.07){$\Q(\sqrt{79\,681})$};
+\end{tikzpicture}
+\captionof{figure}{同じ有理係数の式でも、平方根を取る体を広げれば左右に一項ずつ延びる。}
+\end{panel}
+$282^2=79\,524<79\,681<80\,089=283^2$ だから両端は有理平方でない。体を拡大しても表紙の多項式の二つの根は相異なる。従って多項式そのものは依然として平方でない。
+\section{連続する長さを問う}\label{main}
+\begin{theorem}[原典の定理3.2の一部、EV を仮定]
+整数 $k\ge2,d\ge1$ を与える。$[K:\Q]\le d$ なる数体上で、次数 $k$ 以下の多項式が十分長い連続整数区間で $K$ の $k$ 乗の値を取れば、その多項式は $(a+bT)^k$、$a,b\in K$ と書ける。十分な長さは $k,d$ から計算できる。
+\end{theorem}
+長さは入力の個数であり、隣り合う入力の間の差の個数ではない。整数区間の始点は多項式の平行移動で零にできる。
+\clearpage
+\exercises
+\begin{exercise}
+$4$ 番目の値 $1521$ から次の値を差分で求めよ。
+\end{exercise}
+\begin{proof}[解答]
+次の差は $499$ なので $2020$。
+\end{proof}
+\begin{exercise}
+$3600f(2)$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$900+35581=36481=191^2$。
+\end{proof}
+\begin{exercise}
+表紙の式は数体を広げたら一次式の平方になるか。
+\end{exercise}
+\begin{proof}[解答]
+判別式が $-4\cdot35581/3600\ne0$ なのでならない。
+\end{proof}
+
+\chapter{差分の式を係数の条件に直す}\label{c1}
+\Cl{原典 p.1 式(1.1)、p.8 命題3.1、p.11 定理3.2。係数体は標数零とする。}
+\section{最初の値から一つずつ決まる}\label{diff}
+$\Delta f(T)=f(T+1)-f(T)$ と置けば、$j\ge1$ について $\Delta T^j=jT^{j-1}+\cdots$。$j=0$ では差分は零。従って $\Delta^k f=k!$ は、次数 $k$ 以下の多項式では最高次係数が一であることを意味する。
+\begin{prop}[差分からの復元]
+長さ $N\ge k+1$ の列 $z_0,\ldots,z_{N-1}$ で、定義できる全ての位置で $\Delta^k z_i=k!$ なら、$z_i=f(i)$ となるモニック $k$ 次式がただ一つある。
+\end{prop}
+\begin{proof}
+初めの $k+1$ 項を次数 $k$ 以下で補間する。$\Delta^k f(0)=k!$ なのでモニックである。残りは
+\[\sum_{j=0}^k(-1)^{k-j}\binom kj z_{i+j}=k!\]
+で順に決まる。最後の項の係数は一で、補間式の値もこの漸化式に従う。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$z_i=x_i^k$\\値を並べる};\node[alt,text width=31mm](b)at(4.6,0){$k+1$ 個で補間\\$f(i)=z_i$};\node[blk,text width=31mm](c)at(9.2,0){$\Delta^k z_i=k!$\\後続の値が一致};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$x_i$ そのものを補間する必要はない。先に冪を取り、非線形な条件を係数の条件へ移す。}
+\end{panel}
+\section{二次の場合の係数平面}\label{plane}
+$f(T)=T^2+bT+c$ なら $x_i^2=f(i)$ は、$b,c$ を消すと二階差分が二という方程式になる。平方の式なら $b^2=4c$。そこで判別式の放物線を外れた点を探せばよい。
+\begin{panel}
+\begin{tikzpicture}[x=.84cm,y=.68cm]
+\draw[ax](-3.6,0)--(3.8,0)node[right]{$b$};\draw[ax](0,-.6)--(0,3.25)node[above]{$c$};
+\draw[tealbook,thick,domain=-3.35:3.35]plot(\x,{\x*\x/4});
+\fill[tealbook](2,1)circle(2pt)node[below right]{$(2,1)$};
+\fill[coral](2.05,2.36)circle(2pt)node[left]{$b^2\ne4c$};
+\node[blk]at(7.55,1.4){$(T+u)^2$\\$b=2u,\ c=u^2$};
+\end{tikzpicture}
+\captionof{figure}{青緑の線は平方の式の全体。橙は線の外を示すだけで、平方の値を取る点という条件はまだ課していない。}
+\end{panel}
+原典では、$x_i^2=w^2i^2+bi+c$ を満たす射影曲面 $X_m$ も用いる。$w=1$ のとき放物線上から $x_i=\pm(u+i)$ を得る。符号の選び方で $2^m$ 本の直線が現れる。原典の定理 A は七つの連続入力で幾何種数一以下の整曲線がこの直線に限られるという幾何の主張である。これだけから全ての有理点が直線上にあるとはいえない。
+\section{一つの関係式が分かれば}\label{grid}
+仮に $m\ge3$ 点で検査を通る全ての $(b,c)$ を消す非零多項式 $P$ があり、総次数を $E$ とする。原典の命題3.1は $m(2E+1)$ 連続点で通れば平方だと示す。理由は $a^{-2}f(aT+j)$ も短い検査を通るからである。
+\[a^{2E}P\left(\frac{2j+b}a,\frac{j^2+bj+c}{a^2}\right)=0,\quad 1\le a\le2E+1,\quad 0\le j\le2E .\]
+最大の使用添字は $(2E+1)(m-1)+2E=m(2E+1)-1$。左辺は各変数について次数 $2E$ 以下なので格子全体で零なら恒等的に零。判別式が非零なら、代数閉包上で $(b^2-4c)/a^2$ に任意の非零値を取らせ、その後で一次係数も自由に選べる。$P$ が稠密な開集合で消え矛盾する。
+\notice{方法の違い}{この格子の議論は一つの関係式を使う。第2章以降は指数 $k$ を一般にし、短い検査に残る式の一覧を作る。}
+\clearpage
+\exercises
+\begin{exercise}
+三階差分の係数を左から書け。
+\end{exercise}
+\begin{proof}[解答]
+$-1,3,-3,1$。
+\end{proof}
+\begin{exercise}
+$z_i=i^3+2i$ の三階差分は何か。
+\end{exercise}
+\begin{proof}[解答]
+$3!=6$。一次項は二回で消える。
+\end{proof}
+\begin{exercise}
+$E=1,m=4$ なら格子の個数と最大添字は何か。
+\end{exercise}
+\begin{proof}[解答]
+$3\cdot3=9$ 点、最大添字は $11$。
+\end{proof}
+\begin{exercise}
+変換後の判別式を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$((2j+b)^2-4(j^2+bj+c))/a^2=(b^2-4c)/a^2$。
+\end{proof}
+\chapter{根の高さを測る準備}\label{c2}
+\Cl{原典 pp.7–9 式(3.1)–(3.5)。$k$ は冪の指数、$n$ は二変数同次式の次数。最終的に $n=k$ とする。}
+\section{値を比で記録する}\label{marks}
+$q>n,\ q\ge3$ とし、射影直線上の異なる点 $A_j$ を座標の代表元とともに固定する。$\deg G=n\ge1$ の非零二変数同次式に対し
+\[[G(A_1):\cdots:G(A_q)]=[y_1^k:\cdots:y_q^k],\qquad Y=[y_1:\cdots:y_q].\]
+一つの非零の値で割れば、残りが $k$ 乗になるという条件である。$q>n$ なので評価は単射。値の比が分かれば式の係数も定数倍を除いて復元できる。
+\begin{example}[代表元が効く場合]
+$G(U,V)=U$、$k=2$ なら $[1:1]=[2:2]$ でも評価は $1$ と $2$。一座標だけの倍率が平方でないと有理平方の比が変わり得る。$n=k$ なら代表元の倍率の $k$ 乗が出るので吸収できる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$G$\\次数 $n$};\node[alt,text width=31mm](b)at(4.6,0){固定した $q$ 点\\同時に評価};\node[blk,text width=31mm](c)at(9.2,0){$Y$\\値の比の $k$ 乗根};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{定数倍はまだ残しておく。最後に一点の非零評価を使ってこれを除く。}
+\end{panel}
+$G$ の相異なる根を $\alpha_1,\ldots,\alpha_s$、重複度を $m_i$ とする。以下 $m_i<k$ と仮定する。次数 $k$ なら、この仮定が破れるのは一つの根に重複度が集中した場合だけである。
+\section{有効性の仮定}\label{ev}
+原典が $\evinput$ と呼ぶのは \vojref{OpenAI の定理 A} の有効な切断型不等式である。数体上の滑らかな整射影多様体、被約正規交差因子 $D$、大きな直線束 $A$、モデルや高さの表示、有限の除外集合 $S$、相対次数の上限と正の有理数 $\eps$ を指定する。例外となる真の閉集合と定数 $C$ を計算して、その外で
+\[h_{K_X+D}(P)\le\delta_F+N_{F,S}^{(1)}(D,P)+\eps h_A(P)+C,\qquad \delta_F=\frac{\log\abs{\Disc F}}{[F:\Q]} .\]
+ここで $F$ は基礎体に点の座標比を加えた体。$N^{(1)}$ は $S$ の外で交わる有限素点 $w$ に $\lambda_w=\log\#\kappa(w)/[F:\Q]$ を一度ずつ加える。計算可能とは終了する手順があるという意味である。
+\begin{panel}
+\begin{tikzpicture}[x=1.2cm,y=.9cm]
+\node[blk](q) at(0,0){$\Q$};
+\node[blk](b) at(3.45,0){$B=\Q(Y)$};
+\node[alt](e) at(7.4,0){$E=B(\alpha_i)$};
+\draw[go](q)--node[above]{$\le d$}(b);\draw[go](b)--node[above]{$\le n$}(e);
+\end{tikzpicture}
+\captionof{figure}{体を動かす場合の次数。固定体なら最初から $B=K$ とし、数値係数で $d=1$ を使う。$[K:\Q]$ が一という意味ではない。}
+\end{panel}
+\section{射影直線に適用する}\label{line}
+$D=\sum A_j$、$A=\OO(1)$ とし、標識点でない根 $\alpha_i$ に対して
+\[(q-2-\eps)h(\alpha_i)\le\delta_E+N_{E,S}^{(1)}(D,\alpha_i)+O(1).\]
+例外集合は直線上の有限集合で、計算できるので高さを定数に吸収できる。$\Q(\alpha_i)$ から $E$ へ広げた場合、切断計数が減る分は分岐による判別式の増分以下となる。原典 pp.10–11 はこの式を三つの標識点に関する系1.1だけからも導く。
+
+$v_w$ を一様化元の値が一になる付値とする。二点 $u,v$ の接触を
+\[I_w(u,v)=v_w(\det(u,v))-\min_j v_w(u_j)-\min_j v_w(v_j)\]
+と定める。代表元を単位に正規化すると還元が同じときに正になる。異なる二点なら積公式と無限素点での行列式の評価で $\sum_{w\nmid\infty}\lambda_w I_w(u,v)\le h(u)+h(v)+\log2$ を得る。
+\exercises
+\begin{exercise}
+二次同次式に三点の値があれば係数は決まるか。
+\end{exercise}
+\begin{proof}[解答]
+代表元と値を固定すれば、差が三点で消えるので一意である。
+\end{proof}
+\begin{exercise}
+$Y=[1:\sqrt2]$ の座標比の体は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\Q(\sqrt2)$。
+\end{proof}
+\begin{exercise}
+$[1:1]$ と $[10:1]$ の $3$ 進接触は何か。
+\end{exercise}
+\begin{proof}[解答]
+行列式は $-9$、最小付値はともに零だから $2$。
+\end{proof}
+\begin{exercise}
+$q-2$ の $-2$ はどこから来たか。
+\end{exercise}
+\begin{proof}[解答]
+射影直線の標準因子の次数である。
+\end{proof}
+
+\chapter{一つの素点で接触と分岐を比べる}\label{c3}
+\Cl{原典 pp.9–10 補題3.2。根 $\alpha_i$ はどの標識点とも一致しないとする。標識点の還元が重なる素点、座標の悪い素点、剰余標数が $n$ 以下の素点などは先に除く。}
+\section{重複度で割り切れ方が変わる}\label{multiplicity}
+一つの根 $\alpha_i$ と $E=B(\alpha_i)$ の素点 $w$ を選ぶ。$B$ の下の素点を $v$ とし、分岐指数を $e_w$ とする。根の分解体まで付値を延ばすときは元の尺度を保つ。
+\[t_w=\sum_j I_w(\alpha_i,A_j),\quad J_w=\sum_{j\ne i}I_w(\alpha_i,\alpha_j).\]
+標識点は還元後も相異なるので、$t_w>0$ なら接する標識点は一つ。$J_w$ は他の相異なる根との衝突を数え、重複度は掛けない。重複度を使うのは次の三つの数である。
+\[g_i=\gcd(k,m_i),\qquad L_{m_i}=k/g_i,\qquad a_i=1-g_i/k.\]
+\begin{center}\small\begin{tabular}{rrrr}\toprule $k$&$m_i$&$L_{m_i}$&$a_i$\\\midrule 6&1&6&$5/6$\\6&2&3&$2/3$\\6&3&2&$1/2$\\6&4&3&$2/3$\\6&5&6&$5/6$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$k\mid m_it_w$\\冪の条件};\node[alt,text width=31mm](b)at(4.6,0){$g_i$ で両方を割る\\互いに素};\node[blk,text width=31mm](c)at(9.2,0){$L_{m_i}\mid t_w$\\正なら $t_w\ge L_{m_i}$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{衝突も分岐もなければ、標識点での評価が冪であることから左端が出る。衝突時には別の項で補う。}
+\end{panel}
+\section{同じ重複度の根が負担する分}\label{same}
+$q>n$ だから、還元した根を一つも含まない標識点がある。これを整可逆な座標変換で無限遠に送ると、全ての根を局所的に整とできる。モニックで平方因子を持たない部分を $P(T)=\prod_j(T-\alpha_j)$ とすれば
+\[v_w(P'(\alpha_i))=\sum_{j\ne i}v_w(\alpha_i-\alpha_j)=J_w.\]
+局所最小多項式の微分が生成するイデアルは不同イデアルに含まれるため、$J_w\ge e_w-1$。重複度が $m_i$ と同じ根の部分だけでも、局所共役を全て含むのでこの評価が成り立つ。その和を $J_{=}$、残りを $J_{\ne}$ と書く。どちらも非負整数である。
+
+まず全ての衝突を重み一で数える。$t_w>0$ で $J_w=e_w-1$ の場合だけが問題になる。局所共役も同じ標識点に同じ深さで接するため
+\[e_w-1\ge([E_w:B_v]-1)t_w.\]
+$[E_w:B_v]\ge e_w$ なので等号が必要で、他の軌道の根はこの点に還元されない。標識点での評価を無限遠の評価で割ると、付値は $m_i e_w t_w$。比は $B$ での $k$ 乗だから $ke_w$ で割れ、$L_{m_i}\mid t_w$ が従う。もし $e_w>1$ なら $t_w=1$ が必要で、$L_{m_i}\ge2$ に反する。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.88cm]
+\foreach \x/\s in {0/{\alpha_i},2/{\alpha_j},5.5/{\alpha_l},7.5/{\alpha_h}}{\fill[tealbook](\x,1.45)circle(2pt)node[above]{$\s$};}
+\foreach \x/\m in {0/1,2/1,5.5/5.5,7.5/7.5}{\draw[go](\x,1.35)--(\m,.1);}
+\draw[slate](-1,0)--(8.5,0);
+\fill[coral](1,0)circle(2.4pt)node[below]{標識点の還元};
+\foreach \x in {5.5,7.5}{\fill[ink](\x,0)circle(2pt);}
+\end{tikzpicture}
+\captionof{figure}{二つの異なる根が同じ点に還元されれば、互いの接触が $J_w$ に現れる。局所共役は同じ重複度を持つ。}
+\end{panel}
+\section{係数を一より小さくする}\label{local}
+\begin{lemma}[原典の補題3.2]
+$c_{ij}$ を $m_i=m_j$ なら $1$、それ以外なら $a_i$ とすると
+\[e_w-1+\ind_{t_w>0}\le t_w/L_{m_i}+\sum_{j\ne i}c_{ij}I_w(\alpha_i,\alpha_j).\]
+\end{lemma}
+\begin{proof}
+$t_w=0$ なら $J_{=}$ で足りる。$J_{\ne}=0$ なら直前の重み一の議論を使う。残る場合は $t_w,J_{\ne}\ge1$ なので
+\[t_w/L_{m_i}+a_iJ_{\ne}=(1-a_i)t_w+a_iJ_{\ne}\ge1 .\]
+これを $J_{=}\ge e_w-1$ と合わせればよい。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}
+$k=8,m_i=6$ の $L_{m_i}$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$\gcd(8,6)=2$ なので $4$。
+\end{proof}
+\begin{exercise}
+$m_i<k$ なら $a_i\ge1/2$ となる理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+$g_i$ は $k$ の真の約数で高々 $k/2$。
+\end{proof}
+\begin{exercise}
+$e_w=1$、$J_w=0$、$t_w>0$ なら何がいえるか。
+\end{exercise}
+\begin{proof}[解答]
+$L_{m_i}\mid t_w$ なので接触は少なくとも二。
+\end{proof}
+\begin{exercise}
+$t_w=J_{\ne}=1$ のとき最後の評価はどれだけ余るか。
+\end{exercise}
+\begin{proof}[解答]
+$(1-a_i)+a_i=1$ でちょうど等号。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{重みを決めて全ての根を抑える}\label{c4}
+\Cl{原典 p.8 補題3.1、pp.9–10 定理3.1。以下の高さ評価では EV を仮定する。固定体の場合、数値係数には $d=1$ を使う。}
+\section{評価点の体の判別式}\label{disc}
+動く体では $B=\Q(Y)$ とした。$u=[B:\Q]\le d$ とし一座標を一に正規化する。$Y$ の共役 $u$ 個の上で、各一点を選び出すには他の各点を消す一次式の積を作ればよい。従って $D=u-1$ 次の単項式から埋め込み行列が正則になる $u$ 個を選べる。
+
+座標が生成する分数イデアルを $\mf a$ とする。選んだ単項式の張る格子は $\mf a^D$ に含まれる。行列式の絶対値の二乗に格子の指数と Hadamard の不等式を使えば
+\[\abs{\Disc B}\,\Nm(\mf a)^{2D}\le\abs{\det M}^2\le u^u\prod_\sigma\norm{\sigma Y}_\infty^{2D}.\]
+有限素点からの高さが $-\log\Nm(\mf a)/u$ なので $\delta_B\le2D h(Y)+\log u$。一方、$G$ を一次式の積に分けて各標識点で評価すれば
+\[k h(Y)\le\sum_j m_j h_j+O(1),\qquad h_j=h(\alpha_j).\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$h_j$\\各根の高さ};\node[alt,text width=31mm](b)at(4.6,0){$kh(Y)$\\値の比から来る高さ};\node[blk,text width=31mm](c)at(9.2,0){$\delta_B$\\体を動かす費用};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{固定体では $\delta_K$ が定数になるため $2(d-1)$ の項を零にできる。}
+\end{panel}
+\section{一番高い根をどう選ぶか}\label{weight}
+$S$ の外では分岐は馴分岐で、不同の指数が $e_w-1$。除外した有限個の素数からの相対判別式の寄与は拡大次数の上限で抑える。第3章の左辺を $\lambda_w$ 倍して足せば、$\delta_E-\delta_B$ と標識点の切断計数が同時に現れる。
+\[\begin{aligned}(q a_i-\eps)h_i\le{}&2h_i+\sum_{j\ne i}c_{ij}(h_i+h_j)\\ &+\frac{2(d-1)}k\sum_jm_jh_j+O(1).\end{aligned}\]
+実際、標識点との接触の和を第2章の行列式で抑えると $qh_i/L_{m_i}+O(1)$ であり、これを左に移す。標識点そのものを根に選んだ場合は初めから高さが有界である。
+
+ここで $\hh=\max_j a_jh_j$ を与える $i$ を選ぶ。同じ重複度なら $c_{ij}(h_i+h_j)\le2\hh/a_j$。異なるなら $a_i(h_i+h_j)\le(1+a_i/a_j)\hh\le2\hh/a_j$。従って
+\[(qa_i-\eps)h_i\le2\hh\sum_j\frac{k+(d-1)m_j}{k-g_j}+O(1).\]
+\begin{panel}
+\begin{tikzpicture}[x=.94cm,y=.77cm]
+\foreach \y/\n/\h/\b in {1/1/6/5,0/3/8/4}{
+\node[left]at(-.15,\y){$m=\n$};
+\fill[slate!20](0,\y-.32)rectangle(\h,\y+.32);
+\fill[tealbook](0,\y-.15)rectangle(\b,\y+.15);
+\node[right]at(\h,\y){$\h$};\node[above,tealbook]at(\b-.32,\y+.12){$\b$};}
+\end{tikzpicture}
+\captionof{figure}{$k=6$。灰は仮の高さ $6,8$、青緑は $a_j h_j$ の値 $5,4$。重みを掛けると選ばれる根が入れ替わる。}
+\end{panel}
+\section{最大値を二つの端で取る}\label{convex}
+$p$ を $k$ の最小素因子とする。$g_j$ は $1$ 以上 $k/p$ 以下であり $m_j\ge g_j$ だから
+\[\frac{k+(d-1)m_j}{k-g_j}\le m_j\left(\frac1{g_j}+\frac d{k-g_j}\right)\le m_j\Psi_k(d),\]
+\[\Psi_k(d)=\max\left\{1+\frac d{k-1},\ \frac pk+\frac{pd}{k(p-1)}\right\}.\]
+最後は関数 $1/t+d/(k-t)$ の凸性を使った。和 $\sum_jm_j=n$ と $h_i\le2\hh$ より
+\[\bigl(q-2n\Psi_k(d)-2\eps\bigr)\hh\le O(1).\]
+従って $q>2n\Psi_k(d)$ なら正の余裕より $2\eps$ を小さく取り、全ての高さを有効に抑えられる。
+\clearpage
+\exercises
+\begin{exercise}
+$u=1$ のとき判別式評価はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$D=0$ で $\delta_\Q=0$。
+\end{proof}
+\begin{exercise}
+$k=6,d=1$ の $\Psi$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\max(6/5,2/3)=6/5$。
+\end{proof}
+\begin{exercise}
+$k=6,d=8$ の $\Psi$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\max(13/5,3)=3$。今度はもう一方の端で決まる。
+\end{proof}
+\begin{exercise}
+$q=2n\Psi_k(d)$ のとき同じ結論を出せるか。
+\end{exercise}
+\begin{proof}[解答]
+正の $\eps$ を引くので左の係数を正にできない。この証明は使えない。
+\end{proof}
+
+\chapter{有限な例外の表を作る}\label{c5}
+\Cl{原典 pp.9–11 定理3.1。ここでは「有効に有限」という結論を、有限な候補を列挙して判定する手順に展開する。}
+\section{何を一件と数えるか}\label{effective}
+\begin{theorem}[原典の定理3.1、EV を仮定]
+相異なる $q$ 個の標識点を第2章のように固定し、$q>2n\Psi_k(d)$ とする。評価ベクトルが射影的に $k$ 乗になり、各根の重複度が $k$ 未満である $[G]$ は有効に有限個である。固定数体の場合にはその体上の標識点を許す。次数 $d$ 以下の全ての数体を合わせる場合は有理標識点と有理な代表元を使う。
+\end{theorem}
+一件とは射影類であり、同じ $G$ を非零定数倍しても重複して数えない。固定した指数で根の取り方も有限。一つの係数だけを見てその値が何通りかを数える方法では、この結論には届かない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\alpha_i$\\次数と高さに上限};\node[alt,text width=31mm](b)at(4.6,0){$[G]$\\根と重複度を復元};\node[blk,text width=31mm](c)at(9.2,0){$Y$ の候補\\体を検査};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{各段階で有限個から選ぶ。右の検査で、同じ数体に全ての根号を入れられるか確認する。}
+\end{panel}
+\section{根から候補を列挙する}\label{enumerate}
+第4章の高さの上限を $H_0$ とする。有限根の絶対次数を $b$ とすれば $b\le dn$、固定数体なら $b\le n[K:\Q]$。原始最小多項式の係数の絶対値は
+\[2^b\exp(bH_0)\]
+で上から抑えられる。実際、最高次係数の絶対値と各共役の $\max(1,\abs{\sigma\alpha})$ の積が $\exp(bh(\alpha))$。各基本対称式の項はその積で、項数は $2^b$ 以下で抑えられる。
+
+この範囲の整数係数多項式を並べ、根の候補に無限遠点も加える。重複度の和が $n$、各重複度が $k$ 未満となるよう選び、対応する一次式を掛ける。$G(A_j)\ne0$ を一つ選んで
+\[y_j=1,\qquad y_i^k=G(A_i)/G(A_j)\]
+を満たす全ての組を調べる。比が零のときは $y_i=0$ の一通りである。固定体なら全成分の所属、体を動かすなら全成分が一緒に生成する体の次数を検査する。
+\begin{example}[個々の次数だけでは足りない]
+$k=2$、二つの比が $2,3$ なら $\sqrt2,\sqrt3$ はそれぞれ次数二である。しかし同時に入るには次数四の $\Q(\sqrt2,\sqrt3)$ が必要である。$3$ は $\Q(\sqrt2)$ の平方ではない。実際 $(a+b\sqrt2)^2=3$、$a,b\in\Q$ なら $ab=0$ となり矛盾する。
+\end{example}
+\section{不等号を整数に直す}\label{length}
+$n=k$ として $m_k(d)=\floor{2k\Psi_k(d)}$ と書く。厳密な不等式が必要なので、射影的な検査には $q=m_k(d)+1$ 点を選ぶ。モニックなら無限遠点での値は一であり、有限点は $m_k(d)$ 個でよい。
+\begin{center}\small\begin{tabular}{rrrrrr}\toprule $k\backslash d$&1&2&3&4&5\\\midrule 2&8&12&16&20&24\\3&9&12&15&18&21\\4&10&13&16&20&24\\5&12&15&17&20&22\\6&14&16&19&21&24\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=.82cm,y=.95cm]
+\foreach \n in {0,...,7}{\fill[tealbook](\n,0)circle(2pt);\node[below]at(\n,0){$\n$};}
+\draw[slate,dashed](7.3,0)--(8.3,0);
+\fill[coral](8.8,0)circle(2.6pt)node[below]{$\infty$};
+\draw[tealbook](0,.35)--(0,.62)--(7,.62)--(7,.35);
+\node[above]at(3.5,.62){$m_2(1)=8$};
+\node[above]at(8.8,.4){$1$};
+\end{tikzpicture}
+\captionof{figure}{表の数はモニックな式の例外を有限個にする有限点の個数である。図は $k=2$、固定体。無限遠点を加えて九点になる。}
+\end{panel}
+\exercises
+\begin{exercise}
+$k=2$ の $m_2(d)$ を式にせよ。
+\end{exercise}
+\begin{proof}[解答]
+$\Psi_2(d)=1+d$ なので $4+4d$。
+\end{proof}
+\begin{exercise}
+$k=3,\ d=1$ のとき $q=9$ は使えるか。
+\end{exercise}
+\begin{proof}[解答]
+$2k\Psi=9$ なので $q>9$ が必要である。
+\end{proof}
+\begin{exercise}
+$T^3+1$ を次数三で同次化した無限遠の値は何か。
+\end{exercise}
+\begin{proof}[解答]
+$U^3+V^3$ に $[1:0]$ を入れて一。
+\end{proof}
+\begin{exercise}
+$H_0$ が求まったとき無限遠点を別に列挙する理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+アフィン座標の最小多項式では表せない根だからである。
+\end{proof}
+\chapter{一つずつずらして最後の例外を除く}\label{c6}
+\Cl{原典 p.11 定理3.2。第5章の有限リストを入力とし、以下の数え上げ自体には高さを使わない。}
+\section{短い区間は何個入るか}\label{window}
+$N$ 個の入力 $0,\ldots,N-1$ の値が全て $k$ 乗とする。長さ $m$ の区間の始点は $j=0,\ldots,N-m$。その区間の式を $f_j(T)=f(T+j)$ と書く。
+\begin{panel}
+\begin{tikzpicture}[x=.97cm,y=.68cm]
+\foreach \j in {0,1,2,3}{
+\node[left]at(-.52,-\j){$j=\j$};
+\foreach \i in {0,...,7}{\draw[slate!32](\i-.46,-\j-.42)rectangle(\i+.46,-\j+.42);}
+\foreach \k in {0,...,4}{\fill[tealbook!18](\j+\k-.44,-\j-.4)rectangle(\j+\k+.44,-\j+.4);
+\node at(\j+\k,-\j){$\the\numexpr\j+\k\relax$};}}
+\end{tikzpicture}
+\captionof{figure}{$N=8,m=5$ の模型。長さ五の区間は四個あり、同じ多項式の四つの平行移動が短い検査を通る。}
+\end{panel}
+$f(T)=T^k+cT^{k-1}+\cdots$ なら
+\[f_j(T)=T^k+(c+kj)T^{k-1}+\cdots .\]
+従って $j$ が違えば係数が違う。平行移動して冪になるなら元も逆移動で冪になる。よって非冪の $f$ が長い区間を通れば、全ての $f_j$ が相異なる非冪の例外として第5章のリストに入る。
+\section{一項の差を落とさない}\label{count}
+モニックの場合、$m=m_k(d)$ とし例外の一覧を $\mc F$ とする。$N-m+1\le\#\mc F$ が必要だから、$N=m+\#\mc F$ なら矛盾する。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){長さ $m$\\例外 $r$ 件};\node[alt,text width=31mm](b)at(4.6,0){長さ $m+r-1$\\移動 $r$ 個};\node[blk,text width=31mm](c)at(9.2,0){長さ $m+r$\\移動 $r+1$ 個};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$r\ge1$ の場合を描いた。左の有限性から右の全排除までは $r$ 項増やす。$r=0$ なら初めから長さ $m$ で足りる。}
+\end{panel}
+\begin{theorem}[原典の定理3.2のモニック版、EV を仮定]
+次数 $d$ 以下の数体 $K$ 上で $x_i^k$ の $k$ 階差分が $k!$ なら、計算可能な十分な長さ以上で $x_i^k=(i+u)^k$ となる $u\in K$ がある。
+\end{theorem}
+第1章の補間でモニックな $f$ を作ればここまでの証明が使える。重複度が $k$ の根を持つモニック式は $(T+u)^k$ であり、$T^{k-1}$ の係数を $k$ で割って $u\in K$ を得る。
+\section{最高次係数が分からないとき}\label{leading}
+$f$ の次数が $k$ 以下という情報だけなら $m'=m_k(d)+1$ 個を全て有限点に取る。$G(U,V)=V^kf(U/V)$ とすれば次数が低いときの不足分は無限遠の根に現れる。
+
+非定数で実際の次数を $l$ とし、最高次係数を $A\ne0$ とする。$f(T+j)$ の上二係数は $A,\ B+lAj$。もし二つが射影的に同じなら、最高次係数から倍率は一であり $j$ も同じ。したがって射影的な例外リスト $\mc F'$ にも $m'+\#\mc F'$ の議論が使える。
+
+残る形は $G=\gamma L^k$。一次因子が射影的に一意なので $K$ 上に取れ、$\gamma\in K$。非零の値 $f(i)=x_i^k$ を一つ選べば $\gamma=(x_i/L(i,1))^k$ である。定数多項式は零も含め一点の値で決まる。これで序章の主張が従う。
+\exercises
+\begin{exercise}
+$m=8,\#\mc F=3$ と仮定すると十分な長さは何か。
+\end{exercise}
+\begin{proof}[解答]
+$11$。十項では三個の移動しかできない。
+\end{proof}
+\begin{exercise}
+$T^2+2T+7$ を三だけずらすと一次係数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$2+2\cdot3=8$。
+\end{proof}
+\begin{exercise}
+$T^2+1$ を次数五で同次化すると無限遠の重複度はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$V^3(U^2+V^2)$ なので三である。
+\end{proof}
+\begin{exercise}
+定数多項式に平行移動の個数を使えない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+どの移動でも同じ式なので、リストに別の項目を増やせない。
+\end{proof}
+
+\chapter{連続する入力と選び直せる入力}\label{c7}
+\Cl{原典 pp.12–13 命題4.1、補題4.1、定理4.2。整数の範囲を決めた探索と、入力 $104$ の計算は本巻の例。}
+\section{最初の二つを千まで調べる}\label{small}
+非負整数 $u,v$ をそれぞれ零から千まで動かし、$f(0)=u^2$、$f(1)=v^2$ を満たすモニック二次式を作った。
+\[f(T)=T^2+(v^2-u^2-1)T+u^2.\]
+判別式が零なら除く。あとは $i=2$ から順に、$f(i)$ が負なら止め、非負なら整数平方根を二乗して一致しなくなったところで止める。$1001^2$ 通りをこの規則で調べた。
+\begin{center}\small\begin{tabular}{rrrrr}\toprule $u$&$v$&$\sqrt{f(2)}$&$\sqrt{f(3)}$&$f(4)$\\\midrule 6&23&32&39&2020\\16&87&122&149&29520\\39&32&23&6&$-455$\\39&70&91&108&15049\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$1\,002\,001$ 組\\初めの二根};\node[alt,text width=31mm](b)at(4.6,0){非平方の式で\\四項通る $33$ 組};\node[blk,text width=31mm](c)at(9.2,0){五項通るもの\\この範囲で零組};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{表は三十三組から四組を抜いた。三行目は一行目を逆順にした列で、方向を区別している。}
+\end{panel}
+初めの二根を制限したので、全ての整数列で五項が十分という主張はできない。序章の有理数の例をこの整数の表に入れることもできない。
+\section{二つの例を一度に外す整数}\label{extra}
+$f(T)=T^2+492T+36$、表紙の式を $g(T)$ とする。$f(4)=2020\equiv20\pmod{25}$ は五でちょうど一回割れる。$3600g(6)=79\,681\equiv7\pmod{49}$、$7\nmid3600$ なので $g(6)$ も七の付値は一になる。
+\[t\equiv4\pmod{25},\qquad t\equiv6\pmod{49}.\]
+$t=4+25a$ を代入すれば $25a\equiv2\pmod{49}$。$2\cdot25\equiv1$ より $a\equiv4$。従って $t=104$ を使える。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk](a)at(0,.87){$f(104)=62\,020$\\$v_5=1$};
+\node[blk](b)at(0,-.87){$3600g(104)=37\,123\,681$\\$v_7=1$};
+\node[alt](c)at(6,0){$104+1225\Z$\\両方を除く};
+\draw[go](a)--(c);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二つの合同条件を同時に満たす点では、どちらの式も有理数の平方にならない。この図が扱うのは指定した二式だけである。}
+\end{panel}
+原典の補題4.1は、モニックな非冪の有限リストに対して別々の完全分解素数を選び、根との接触がちょうど一になる合同条件を課す。根の重複度 $m<k$ が評価の付値となる。固定体での冪を妨げるだけでなく、拡大体で冪にするなら分岐指数に $k/\gcd(k,m)$ が必要となる。
+\section{七点と八点を読み分ける}\label{separate}
+原典の命題4.1では、有理数上で六つの連続入力を通るモニック二次の非平方が無限にある。特定の七つの有理入力でも同様という。一方、固定数体の七つの連続入力では、原典の幾何の定理 A と $\evinput$ を使って例外を有限個にする。そこへ補題4.1で選んだ一点を加えるのが定理4.2の八点である。
+\begin{center}\small\begin{tabular}{lll}\toprule 入力の取り方&結論の種類&原典\\\midrule 六つ連続、有理数&無限の例外&命題4.1\\七つ連続、固定体&有効に有限、EV 使用&定理4.2の証明\\その七つと追加一点&全例外を除く、EV 使用&定理4.2\\\bottomrule\end{tabular}\end{center}
+追加点が直後の整数とは限らない。表紙の例では二次体に広げたとき、連続八点でも通る式がある。選び直せる一点と連続する次の一点の違いがここに表れる。
+\clearpage
+\exercises
+\begin{exercise}
+$u=39,v=32$ から $b$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$1024-1521-1=-498$。
+\end{proof}
+\begin{exercise}
+$t=104$ で $f(t)$ の五の付値を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$62020=5\cdot12404$ なので一。
+\end{proof}
+\begin{exercise}
+二つの条件を満たす次の正整数は何か。
+\end{exercise}
+\begin{proof}[解答]
+法の積が $1225$ なので $1329$。
+\end{proof}
+\begin{exercise}
+$k=6,m=4$ で拡大にどんな条件がつくか。
+\end{exercise}
+\begin{proof}[解答]
+$6\mid4e$ より分岐指数 $e$ は三の倍数である。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{差分と係数平面}
+\begin{indexsheet}
+\indexrow{four}{second differences}{二階差分}{1 序論}
+\indexrow{four}{integer sequence}{整数列}{1 序論}
+\indexrow{six}{symmetric sextuple}{対称な六つ組}{12 命題4.1}
+\indexrow{main}{consecutive bounds}{連続区間の長さの上界}{2 第1.2節}
+\indexrow{main}{bounded degree}{有界な次数}{1 概要}
+\indexrow{diff}{interpolation}{補間}{11 定理3.2}
+\indexrow{diff}{recurrence}{漸化式}{11 定理3.2}
+\indexrow{plane}{sign lines}{符号の選択による直線}{1 定理 A}
+\indexrow{plane}{geometric genus}{幾何種数}{1 定理 A}
+\indexrow{grid}{total degree}{総次数}{8 命題3.1}
+\indexrow{grid}{grid}{格子}{8 命題3.1}
+\indexrow{grid}{dense open set}{稠密な開集合}{8 命題3.1}
+\indexrow{marks}{binary form}{二変数同次式}{9 §3.3}
+\indexrow{marks}{rational lifts}{有理な代表元}{9 §3.3}
+\indexrow{marks}{multiplicities}{重複度}{9 §3.3}
+\end{indexsheet}
+\clearpage
+\section*{高さと局所計算}
+\begin{indexsheet}
+\indexrow{ev}{degree bound}{次数の上限}{8 式(3.1)}
+\indexrow{ev}{terminating algorithms}{停止するアルゴリズム}{8 §3.1}
+\indexrow{line}{product formula}{積公式}{9 式(3.4)}
+\indexrow{line}{bad reduction}{悪い還元}{9 §3.3}
+\indexrow{multiplicity}{least prime divisor}{最小素因子}{9 §3.3}
+\indexrow{same}{squarefree part}{重複を除いた部分}{10 補題3.2}
+\indexrow{same}{local minimal polynomial}{局所最小多項式}{10 補題3.2}
+\indexrow{same}{different}{不同イデアル}{10 補題3.2}
+\indexrow{local}{collision}{根の衝突}{10 補題3.2}
+\indexrow{disc}{coordinate ratios}{座標の比}{8 補題3.1}
+\indexrow{disc}{embedding matrix}{埋め込み行列}{8 補題3.1}
+\indexrow{disc}{fractional ideal}{分数イデアル}{8 補題3.1}
+\indexrow{weight}{ramification}{分岐}{10 定理3.1の証明}
+\indexrow{weight}{unit weights}{全て一の重み}{10 定理3.1の証明}
+\indexrow{convex}{convexity}{凸性}{10 定理3.1の証明}
+\end{indexsheet}
+\clearpage
+\section*{有限リストと入力の選択}
+\begin{indexsheet}
+\indexrow{effective}{effectively finite}{有効に有限}{9 定理3.1}
+\indexrow{enumerate}{primitive minimal polynomial}{原始最小多項式}{10 定理3.1の証明}
+\indexrow{enumerate}{Mahler measure}{マーラー測度}{10 定理3.1の証明}
+\indexrow{length}{fixed field}{固定体}{9 定理3.1}
+\indexrow{window}{consecutive windows}{連続する区間}{11 §3.4}
+\indexrow{window}{translates}{平行移動した式}{11 定理3.2}
+\indexrow{count}{monic polynomial}{モニック多項式}{11 定理3.2}
+\indexrow{count}{centre}{中心}{11 定理3.2}
+\indexrow{leading}{leading coefficient}{最高次係数}{11 定理3.2}
+\indexrow{leading}{linear factor}{一次因子}{11 定理3.2}
+\indexrow{small}{differences of squares}{平方の差}{12 §4.1}
+\indexrow{extra}{splitting completely}{完全分解する}{13 補題4.1}
+\indexrow{extra}{Chinese remainder theorem}{中国剰余定理}{13 補題4.1}
+\indexrow{separate}{test set}{検査する点の集合}{13 定理4.2}
+\indexrow{separate}{additional computable integer}{計算できる追加整数}{13 定理4.2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Jack Ryan, \orig{\textit{Sharp Low-Genus Geometry at Seven Inputs, Effective Büchi Problems, and Diagonal Equations over Subrings of Number Fields}}（Hexagon 2612.01741v1）。
+
+\paragraph{原典で区別する三つの結論}
+\orig{Ryan の第1版} p.2 の表では、幾何の定理、有効な長さ、論理学への応用にそれぞれ異なる仮定が付く。本巻の中心は p.11 の連続区間の定理である。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&内容&本巻\\\midrule pp.1–2、8&曲面と命題3.1&序章、第1章\\pp.7–9&式(3.1)–(3.5)&第2章\\pp.9–10&局所的な補題3.2&第3章\\pp.8–10&判別式と重みの選択&第4章\\pp.9–11&定理3.1の列挙&第5章\\p.11&定理3.2&第6章\\pp.12–13&命題4.1、定理4.2&序章、第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{仮定と検算}
+\vojref{有効な切断型不等式} は p.2 定理 A、p.3 系1.1 を参照。原典 p.21 の算術例のうち \ryanref{公開された検算用資料} の一ファイルを実行した。全九部で検査が通った。第2節の幾何の数値証明や EV の手順全体を検証したものではない。
+\paragraph{本巻で追加した計算}
+初めの二根を千まで調べた。さらに $2\le k\le100,\ 1\le d\le80$ で $1\le m<k$ の全重複度を取り、第4章末の二つの不等式を有理数で照合した。第7章の入力 $104$ は二つの式だけを対象に選んだ。
+\notice{一覧の長さと検査の長さ}{数字 $8$ は第5章では有限リストを作るための点数、第7章では別に選ぶ一点を含めた判定点数である。どの対象を数えるかを確認して使おう。}
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
