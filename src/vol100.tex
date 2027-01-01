@@ -1,0 +1,892 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第100巻　算術テンソル幾何とEisenstein級数の零点　v01},pdfsubject={重さ二が消える点に残る五つの数},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第100巻\quad 算術テンソル幾何とEisenstein級数の零点}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.01582v2}{#1}}
+\newcommand{\periodref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.01582v2}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\tht}{\theta}
+\newcommand{\qnome}{e^{2\pi\mathrm i\tau}}
+\newcommand{\Gfive}{\mathcal H}
+\newcommand{\Fstd}{F_{\mathrm{std}}}
+\newcommand{\Ga}{\bG_a}
+\newcommand{\torc}{\mathrm{tor}}
+\newcommand{\mmax}{\mathfrak m}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\schinput}[1]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{#1}}
+\newcommand{\wood}[1]{\href{https://arxiv.org/abs/1312.1930}{#1}}
+\newcommand{\seb}[1]{\href{https://arxiv.org/abs/2610.30025v1}{#1}}
+\newcommand{\fordplot}[2]{
+\begin{scope}
+\clip(-1.166,-.012)rectangle(1.166,1.04);
+\foreach \r in {-1,0,1}{
+\foreach \u/\v in {0/1,1/2,1/3,2/3,1/4,3/4,1/5,2/5,3/5,4/5,1/6,5/6,1/7,2/7,3/7,4/7,5/7,6/7}{
+\pgfmathsetmacro{\radf}{.5/(\v*\v)}
+\draw[#1,opacity=.93,line width=.52pt,fill=#1,fill opacity=.054]({\r+\u/\v},\radf)circle(\radf);
+}
+\foreach \u/\v in {0/.52352170,.5/.13091903,.33332589/.05818192,.66667411/.05818192,.24999517/.03272492,.75000483/.03272492,.19999707/.02094299,.80000293/.02094299,.40000182/.02094645,.59999818/.02094645,.16666481/.01454334,.83333519/.01454334,.14285591/.01068471,.85714409/.01068471,.28571497/.01068711,.71428503/.01068711,.42857297/.01068604,.57142703/.01068604}{
+\pgfmathsetmacro{\rpt}{min(.019,.0029+sqrt(\v)*.029)}
+\fill[#2]({\r+\u},\v)circle(\rpt);
+}}
+\end{scope}
+\draw[#1,thin](-1.166,0)--(1.166,0);
+}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,100};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第100巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){Eisenstein級数の零点};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){重さ二が消える点に残る五つの数};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=55mm,y=55mm]
+\begin{scope}[shift={(0,-.45)}]
+\fordplot{sea}{sun}
+\foreach \x/\s in {-1/{-1},-.5/{-\frac12},0/0,.5/{\frac12},1/1}{\node[white,below=1.3mm]at(\x,0){$\s$};}
+\node[white,above=1.8mm]at(0,.52352){$\rho$};
+\node[white,font=\large]at(0,.805){$E_2(\rho)=0$};
+\end{scope}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \rho,\qquad e^{2\pi\mathrm i\rho},\qquad\pi,\qquad E_4(\rho),\qquad E_6(\rho)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 虚軸の上を少し下がると重さ二のアイゼンシュタイン級数が零になる。その点はおよそ $0.5235217\,\mathrm i$。どれほど正確に位置が分かっても、代数的な数かどうかは小数表示からは分からない。
+
+原典は零点を一つ選ぶたびに、表紙に並べた五数の間には代数的係数の非自明な多項式関係がないと主張する。なぜ五つか。楕円曲線の四つの周期座標に、指数関数から来る平行移動を一つ加えた群を使うからである。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Dave Goel, \orig{\textit{Nesterenko's (2001) Four-of-Five Conjecture Is True, and in Fact Five of Six with $\pi$}}（Hexagon 2612.01582v2）。\sourcepageref{掲載サイトの第2版}、PDF p.1 脚注1の履歴では2026年12月23日の v3。定理1.1から系5.5を導く部分を読む。人と AI の共作で、人による理解の申告欄は「該当部分なし」。脚注2に形式検証の外に置く入力の明記がある。
+\section*{前提と範囲}
+最初は複素関数論、後半は楕円曲線、代数群、二進モノドロミーとフィルトレーションを使う。軌道の扱いは\bookref{6-シャヌエル予想}{第6巻}、\bookref{9-Mumford–Tate予想}{第9巻}も参照。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{青い円は分母七以下の既約分数に接するフォード円、橙はそれぞれの内部の零点の近似位置。円の中心を通る鉛直線からのずれは第1章の数表で確かめる。}
+\chapterfree{一つが零になるとき}\label{map}
+\noindent 先に零点の場所を確かめ、その後で算術的な性質を調べる。第2章と第3章で準備した二つの論点が第7章で合流する。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　虚軸上の零点}\\十項と残りの上界で零点を挟む};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　フォード円}\\上半平面の変換と補正項で零点の位置を決める};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　複素乗法の除外}\\準周期の一つが\\零になる意味};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　六つの数}\\級数と周期を\\同じ体で比べる};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　五次元の群}\\楕円曲線と対数の共通の行列式を読む};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　消滅の次数}\\五変数の多項式を\\四次元で消す};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　平均の上界}\\軌道評価と\\次元の計算を比べる};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　残る五つの数}\\導関数と準周期の比に書き直す};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 定理1.1を前提に零点での帰結を先に知るには、序章、第2章、第7章の順に進む。定理の証明の仕組みは第3章から第6章に置いた。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　虚軸上で零点を挟む}\label{zero}
+\Cl{原典 p.1 の規格と p.14 図3。ここでは実変数の級数と有理数の有限和によって、虚軸上の例を計算する。}
+\section{三つの級数}\label{series}
+$\tau\in\HH=\{z\in\C:\Im z>0\}$、$q=\qnome$ と置く。$0<\abs q<1$ である。$\sigma_s(n)=\sum_{d\mid n,\,d>0}d^s$ を約数の冪和とし、
+\[\begin{aligned}E_2(\tau)&=1-24\sum_{n\ge1}\sigma_1(n)q^n,\\ E_4(\tau)&=1+240\sum_{n\ge1}\sigma_3(n)q^n,\\ E_6(\tau)&=1-504\sum_{n\ge1}\sigma_5(n)q^n.\end{aligned}\]
+たとえば $\sigma_1(4)=1+2+4=7$ なので、$E_2$ の初めは $1-24(q+3q^2+4q^3+7q^4+\cdots)$。各係数の絶対値は多項式で抑えられ、単位円内で項別に微分できる。
+\begin{panel}
+\begin{tikzpicture}[x=.855cm,y=1.65cm]
+\draw[ax](-.28,0)--(12.88,0)node[right]{$q$};\draw[ax](0,-.95)--(0,1.3);
+\draw[tealbook,very thick]plot[smooth]coordinates{(0,1)(1,.878188)(2,.752702)(3,.623467)(4,.490405)(5,.353433)(6,.212468)(7,.067424)(8,-.081790)(9,-.235266)(10,-.39310)(11,-.55539)(12,-.72224)};
+\fill[coral](7.45536,0)circle(2.4pt);\node[above right,coral]at(7.5,.04){$q_0$};
+\foreach \i/\s in {2/.01,4/.02,6/.03,8/.04,10/.05,12/.06}{\draw[slate](\i,0)--(\i,-.07);\ifnum\i>9\node[above]at(\i,.07){$\s$};\else\node[below]at(\i,-.185){$\s$};\fi}
+\node[left]at(0,1){$1$};
+\end{tikzpicture}
+\captionof{figure}{$\tau=\mathrm i y$ のとき $q=e^{-2\pi y}$ は正の実数。横軸に $q$ を取り、$0.005$ 刻みで $E_2$ を計算してつないだ。左端は極限値である。}
+\end{panel}
+$s(q)=1-24\sum\sigma_1(n)q^n$ と書く。実区間 $0<q<1$ で狭義減少し、$s(0)=1$、$s(1/24)<0$。従って唯一の零点 $q_0$ がある。
+\section{十二桁の端点を使う}\label{enclose}
+第十項までを $P_{10}(q)$ とする。$\sigma_1(n)\le n^2$、$(n+1)^2/n^2\le4$ なので $0<q<1/4$ で
+\[0\le P_{10}(q)-s(q)\le\frac{24\cdot11^2 q^{11}}{1-4q}.\]
+$a=0.037276810296,\ b=0.037276810297$ を有限小数のまま有理数として扱う。十項の代入と上の上界から
+\begin{center}\small\begin{tabular}{lll}\toprule 引数&十項の和の評価&残りの絶対値\\\midrule $a$&$P_{10}(a)>1.35\cdot10^{-11}$&$<6.60\cdot10^{-13}$\\$b$&$P_{10}(b)<-1.62\cdot10^{-11}$&$<6.60\cdot10^{-13}$\\\bottomrule\end{tabular}\end{center}
+従って $s(a)>0>s(b)$、すなわち $a<q_0<b$。$y_0=-\log(q_0)/(2\pi)$ と置けば $\rho_0=\mathrm i y_0$ が求める零点で、$y_0=0.5235217000\ldots$ となる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$a<q_0<b$};\node[alt,text width=31mm](b)at(4.6,0){$-\log b<2\pi y_0$\\$2\pi y_0<-\log a$};\node[blk,text width=31mm](c)at(9.2,0){$\rho_0=\mathrm i y_0$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{負の対数を取ると大小が逆転する。計算で確定した区間と、そこから得た近似値を分けて読む。}
+\end{panel}
+\section{零にならない二つの値}\label{sample}
+同じ $q_0$ に対する近似値は
+\[E_4(\rho_0)\simeq13.33214715,\qquad E_6(\rho_0)\simeq-48.42247929.\]
+これらの非零性と代数的独立性の証明は別々の議論を要する。複数の零点を同時に取る場合の独立性も、ここで扱う一つの点における主張の範囲を越える。
+\exercises
+\begin{exercise}
+$\sigma_3(4)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1+8+64=73$。
+\end{proof}
+\begin{exercise}
+$s(1/24)$ が厳密に負である理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+定数項と一次項だけで零となり、二次以降はすべて負である。
+\end{proof}
+\begin{exercise}
+$q_0$ と同じ値の $q$ を与える $\tau$ をすべて求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\rho_0+n$、$n\in\Z$。
+\end{proof}
+\chapter{有理数の上に並ぶ零点}\label{c1}
+\Cl{原典 p.14 図3、同図の文献 [14] と \wood{Wood と Young の論文 [27]}。本章は図の幾何を、小さな円でのルーシェの定理を用いて補う。}
+\section{なぜ正方形の因子だけではないか}\label{transform}
+$\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL_2(\Z)$、$\gamma z=(az+b)/(cz+d)$ とする。重さ二の級数の変換は
+\[E_2(\gamma z)=(cz+d)^2 E_2(z)+\frac{6c}{\pi\mathrm i}(cz+d).\]
+右端の項のため、零点をそのまま移しても一般には零点にならない。たとえば $\Delta(z)=q\prod_{n\ge1}(1-q^n)^{24}$ の対数微分は $2\pi\mathrm i E_2(z)$。重さ十二の変換則 $\Delta(\gamma z)=(cz+d)^{12}\Delta(z)$ を対数微分し、$(\gamma z)'=(cz+d)^{-2}$ を使うと上式になる。
+\begin{example}[虚軸の反転]
+$\gamma z=-1/z$ として、$z=\rho_0=\mathrm i y_0$ を入れると
+\[E_2(\mathrm i/y_0)=6y_0/\pi\simeq0.9998527965.\]
+級数の値は零からほぼ一まで変化した。高さが大きくなると $q$ は小さく、定数項の一が支配的になる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1.3cm,y=1.75cm]
+\foreach \i in {0,1}{
+\begin{scope}[shift={({5*\i},0)}]
+\draw[ax](-1.56,0)--(1.56,0);\draw[ax](0,0)--(0,2.28);
+\ifnum\i=0
+\fill[coral](0,.52352)circle(2.7pt)node[right]{$\mathrm i y_0$};
+\draw[tealbook](0,.5)ellipse(1/1.3*.875 and .5);
+\else
+\draw[tealbook,dashed](-1.35,1)--(1.35,1);
+\fill[tealbook](0,1.91014)circle(2.7pt)node[right]{$\mathrm i/y_0$};\fi
+\end{scope}}
+\draw[go](1.28,1.16)--node[above]{$-1/z$}(3.68,1.16);
+\end{tikzpicture}
+\captionof{figure}{零に接する直径一の円の内部が、右の高さ一より上の領域になる。反転後に現れるのは $E_2$ の補正項である。}
+\end{panel}
+\section{フォード円の内部に移す}\label{ford}
+既約分数 $a/c$ を固定し $c>0$ とする。$ad-bc=1$ となる $b,d$ を選ぶ。$\tau=\gamma z$ と書くと
+\[\tau=\frac ac-\frac1{c^2(z+d/c)},\qquad\]
+\[\Im z=\frac{\Im\tau}{c^2\abs{\tau-a/c}^2}.\]
+従って $\Im z>1$ は中心 $a/c+\mathrm i/(2c^2)$、半径 $1/(2c^2)$ の開円板に移る。これがフォード円の内部である。異なる既約分数の二つの円の内部は交わらない。実際、横方向の距離は少なくとも $1/(cc')$、その二乗は二つの半径の積の四倍以上である。
+$w=z+d/c,\ h=6/\pi$ と置くと、零点の方程式は
+\[w E_2(z)-\mathrm i h=0.\]
+$E_2$ を一で近似すれば $z_*= -d/c+\mathrm i h$ が得られる。戻した点の高さは $\pi/(6c^2)$ で、円の中心よりわずかに高い。
+\begin{panel}
+\begin{tikzpicture}[x=5.5cm,y=5.5cm]
+\draw[ax](-.09,0)--(1.11,0);
+\foreach \j/\c in {0/1,1/1,.5/2,.333333/3,.666667/3,.25/4,.75/4}{
+\pgfmathsetmacro{\radd}{.5/(\c*\c)}
+\begin{scope}\clip(-.04,-.01)rectangle(1.04,.499);
+\draw[tealbook,thick](\j,\radd)circle(\radd);\fill[coral](\j,{1.0472*\radd})circle(.011);\end{scope}}
+\foreach \x/\s in {0/0,.3333/{1/3},.5/{1/2},.6667/{2/3},1/1}{\node[below]at(\x,-.025){$\s$};}
+\node[blk]at(1.66,.38){半径 $1/(2c^2)$};
+\node[alt]at(1.66,.14){近似の高さ $\pi/(6c^2)$};
+\end{tikzpicture}
+\captionof{figure}{分母が二から四までの円。橙は最初の近似であって、必ずしも有理数の真上に零点があるとは限らない。}
+\end{panel}
+\section{一つの円内での個数}\label{rouche}
+$r=e^{-2\pi\Im z}$ とすれば絶対収束により
+\[\abs{E_2(z)-1}\le24\sum_{n\ge1}n^2r^n=\frac{24r(1+r)}{(1-r)^3}.\]
+$\abs{z-z_*}=0.01$ 上で $\Im z>1.89$、従って $r<7\cdot10^{-6}$。上の評価は $0.00017$ 未満であり、$\abs w<1.92$。従って
+\[\abs{w(E_2(z)-1)}<0.01=\abs{w-\mathrm i h}.\]
+ルーシェの定理により小円内の解は重複度込みで一つ。
+逆に $\Im z>1$ の解なら上の評価は $0.047$ 未満だから $\abs w\le h/(1-0.047)$。従って $\abs{w-\mathrm i h}<0.095$、$\Im z>1.81$ となる。同じ評価をもう一度使えば $\abs{E_2-1}<0.00030$ となり、必ず小円内に入る。これで各フォード円の内部での一意性が出た。
+\begin{center}\small\begin{tabular}{lrr}\toprule $a/c$&零点の実部の近似&虚部の近似\\\midrule $0/1$&$0$&$0.5235217000$\\$1/2$&$0.5000000000$&$0.1309190304$\\$1/3$&$0.3333258907$&$0.0581819237$\\$2/5$&$0.4000018205$&$0.0209464513$\\\bottomrule\end{tabular}\end{center}
+\exercises
+\begin{exercise}
+$a/c=1/3$ のとき $b,d$ の一例は何か。
+\end{exercise}
+\begin{proof}[解答]
+$b=0,d=1$。
+\end{proof}
+\begin{exercise}
+$c=3$ の半径と最初の近似の高さを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1/18$ と $\pi/54$。
+\end{proof}
+\begin{exercise}
+反転で $z=\mathrm i$ が動かないことから $E_2(\mathrm i)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$E_2(\mathrm i)=-E_2(\mathrm i)+6/\pi$ より $3/\pi$。
+\end{proof}
+\begin{exercise}
+$\gamma$ の第二列に第一列の整数倍を加えても同じ円を得るのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+同じ高さを保つ整数平行移動を $z$ に施してから元の $\gamma$ を作用させるため。
+\end{proof}
+\chapter{零点は複素乗法を持たない}\label{c2}
+\Cl{原典 pp.6–7 補題3.1、p.16 系5.5(1)。この除外を済ませて初めて非 CM 点の定理が使える。}
+\section{周期と準周期}\label{quasi}
+格子 $\Lambda=\Z\omega_1+\Z\omega_2$ を取り $\Im(\omega_2/\omega_1)>0$ とする。ワイエルシュトラスのゼータ関数は $\zeta'_\Lambda=-\wp_\Lambda$ を満たす。右辺は周期的なので、次の差は $z$ によらない。
+\[\eta_j=\zeta_\Lambda(z+\omega_j)-\zeta_\Lambda(z).\]
+これが準周期である。微分して零になるだけで、差そのものが零になるとは限らない。格子点を内部に一つ含み辺上には持たない基本平行四辺形で、境界に沿って積分しよう。
+\begin{panel}
+\begin{tikzpicture}[x=1.34cm,y=1.3cm]
+\fill[mist](0,0)--(4,0)--(5.15,2.12)--(1.15,2.12)--cycle;
+\draw[go](0,0)--node[below]{$\omega_1$}(4,0);\draw[go](4,0)--node[right]{$\omega_2$}(5.15,2.12);
+\draw[go](5.15,2.12)--node[above]{$-\omega_1$}(1.15,2.12);\draw[go](1.15,2.12)--node[left]{$-\omega_2$}(0,0);
+\fill[coral](2.575,1.06)circle(2.4pt)node[right]{$0$};
+\node[blk]at(7.52,1.63){右辺と左辺\\$+\eta_1\omega_2$};\node[alt]at(7.52,.13){上辺と下辺\\$-\eta_2\omega_1$};
+\end{tikzpicture}
+\captionof{figure}{橙の格子点で留数は一。向かい合う二辺を平行移動して重ねると、定数の差だけが積分に残る。}
+\end{panel}
+留数定理により $\eta_1\omega_2-\eta_2\omega_1=2\pi\mathrm i$。これをルジャンドルの関係という。以後 $\theta=2\pi\mathrm i$ とする。
+\section{最初の準周期が消える}\label{eta}
+$\tau=\omega_2/\omega_1$ とすると、基本格子でのフーリエ展開と格子の拡大則から
+\[\eta_1=\frac{\pi^2}{3\omega_1}E_2(\tau).\]
+零点 $\rho$ ではどの尺度で格子を選んでも $\eta_1=0$、従って $\eta_2=-\theta/\omega_1$。二つの準周期が同時に零になることはない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$E_2(\rho)=0$};\node[alt,text width=31mm](b)at(4.6,0){$\eta_1=0$\\$\eta_2=-\theta/\omega_1$};\node[blk,text width=31mm](c)at(9.2,0){$\omega_1\eta_2=-2\pi\mathrm i$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後の符号は向かい合う二辺の向きで決まる。$\omega_1=1$ の格子では $\eta_2=-2\pi\mathrm i$。}
+\end{panel}
+\section{虚二次点を仮定すると}\label{cm}
+上半平面の点が虚二次数であるとき、その点を CM 点という。対応する楕円曲線には整数倍以外の複素乗法がある。ここで必要な古典的入力は次の二つである。
+\paragraph{代数的なモデルでの関係}
+$\rho$ が CM ならば不変量 $g_2,g_3$ が代数的なモデルを取り、その周期比を $\rho$ とできる。原典が引用する CM の準周期関係によれば
+\[\eta_2=\ol\rho\,\eta_1+\kappa_0\omega_1,\qquad \kappa_0\in\Qa.\]
+この関係に入れる $\omega_1$ は代数的モデルの微分から取った周期である。勝手に一と規格化してはいけない。
+\paragraph{チュドノフスキーの定理}
+このモデルでは $\pi$ と $\omega_1$ は代数的に独立である。ところが零点ならば $\eta_2=\kappa_0\omega_1$ であり
+\[\kappa_0\omega_1^2=-2\pi\mathrm i\]
+が従うので矛盾する。従って $E_2$ の零点はすべて非 CM である。\seb{Sebbar の原稿} と原典 p.16 では非 CM 性を導く経路に違いがある。
+\notice{ここでの到達点}{虚二次数は排除した。たとえば $\mathrm i\sqrt[3]2$ は代数的で非 CM なので、非 CM という結論だけで超越性が出たわけではない。}
+\clearpage
+\exercises
+\begin{exercise}
+準周期 $\eta(\omega_1+\omega_2)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+差を二段階に分けると $\eta_1+\eta_2$。
+\end{proof}
+\begin{exercise}
+零点で $\eta_2$ が非零なのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+$\omega_1\ne0$ で $\omega_1\eta_2=-2\pi\mathrm i$。
+\end{proof}
+\begin{exercise}
+上の矛盾で $\kappa_0=0$ も除けるか。
+\end{exercise}
+\begin{proof}[解答]
+左辺が零となり、右辺が非零なので直ちに除ける。
+\end{proof}
+\begin{exercise}
+$\mathrm i\sqrt[3]2$ が虚二次数でないことを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+純虚の虚二次数なら共役との積は有理数になるが、ここでは $\sqrt[3]4$ である。
+\end{proof}
+\chapter{六つの数を周期で表す}\label{c3}
+\Cl{原典 p.3 定理1.1、pp.6–8 補題3.1と注意3.2。非 CM 点を一つ固定して、代数的な関係をどの座標で数えてもよいかを調べる。}
+\section{数が六つあることと次元が五であること}\label{six}
+\begin{theorem}[原典の定理1.1の一形式]
+$\tau\in\HH$ が非 CM、$q=\qnome$ なら
+\[\td_{\Qa}\Qa(q,\tau,\pi,E_2(\tau),E_4(\tau),E_6(\tau))\ge5.\]
+\end{theorem}
+超越次数とは、体の中で代数的に独立に選べる元の最大個数である。六つの生成元のうち一つが代数的と分かれば、超越次数は高々五。従って定理の下界が成り立つ限り残る五つは独立である。たとえば $\tau=\mathrm i\sqrt[3]2$ では $\tau$ 自身が消費する超越次数は零である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \j/\u in {0/q,1/{\tau},2/{\pi},3/{E_2},4/{E_4},5/{E_6}}{
+\ifnum\j=3\node[alt,minimum width=15mm]at(2.02*\j,0){$\u=0$};\else\node[blk,minimum width=15mm]at(2.02*\j,0){$\u$};\fi}
+\draw[tealbook,thick](-.69,-.68)--(4.72,-.68)(7.38,-.68)--(10.79,-.68);
+\node at(5.05,-1.26){残る五つで超越次数五};
+\end{tikzpicture}
+\captionof{figure}{零点での使い方。一般の非 CM 点で任意の五つが独立だとする主張にはなっていない。}
+\end{panel}
+\section{ルジャンドル族を取る}\label{legendre}
+級数の組からモジュラー不変量
+\[j=1728\frac{E_4^3}{E_4^3-E_6^2}\]
+を作る。分母は $1728\Delta$ で上半平面では零にならない。$j=0,1728$ は CM 点でしか起こらないから、ここでは $E_4,E_6$ も零ではない。
+\[j=256\frac{(\lambda^2-\lambda+1)^3}{\lambda^2(1-\lambda)^2}\]
+となる $\lambda$ を選べば $\lambda$ は $\Q(j)$ 上代数的である。曲線 $Y^2=X(X-1)(X-\lambda)$ に $X=x+(1+\lambda)/3,\ Y=y/2$ を代入して二次項を消すと
+\[y^2=4x^3-g_2 x-g_3,\quad g_2=\tfrac43(\lambda^2-\lambda+1),\]
+\[g_3=\tfrac4{27}(2\lambda-1)(\lambda+1)(\lambda-2).\]
+$g_2^3-27g_3^2=16\lambda^2(1-\lambda)^2$ なので $\lambda\ne0,1$ で滑らかである。
+\paragraph{二行目の負号}
+$\dd x/y$ と $x\dd x/y$ を二本の周期に沿って積分する。後者は $-\dd\zeta_\Lambda$ なので
+\[P=\begin{pmatrix}\omega_1&\omega_2\\-\eta_1&-\eta_2\end{pmatrix},\qquad \det P=\theta.\]
+基底の向きを固定し、$\omega_2/\omega_1=\tau$ とする。$\theta$ を別の変数として付け加える必要はない。
+\section{代数閉包をそろえる}\label{field}
+原典の補題3.1はフーリエ展開と相似変換から
+\[E_2=-12\frac{\omega_1\eta_1}{\theta^2},\qquad\]
+\[E_4=12g_2\left(\frac{\omega_1}{\theta}\right)^4,\qquad E_6=-216g_3\left(\frac{\omega_1}{\theta}\right)^6\]
+を得る。従って $F_1=\Qa(\lambda,q,\omega_1,\omega_2,\eta_1,\eta_2)$ は定理に現れる体 $F_2$ を含む。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$F_2$\\六つの数};\node[alt,text width=31mm](b)at(4.6,0){$j$ と $\lambda$\\$g_2,g_3$};\node[blk,text width=31mm](c)at(9.2,0){$\omega_1^4$ から\\周期、準周期へ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{逆向きには代数方程式を解く。$\lambda$ と四乗根の選択があるので、体が初めから等しいと主張する必要はない。}
+\end{panel}
+$F_2$ から $\lambda$ を得た後、$g_2\ne0$ なので $\omega_1^4=\theta^4 E_4/(12g_2)$ が決まる。$\omega_1$ が分かれば $\omega_2=\tau\omega_1$、$\eta_1$ は $E_2$ の式、$\eta_2$ は行列式から決まる。つまり $F_1/F_2$ は代数拡大で、超越次数は同じである。
+\clearpage
+\exercises
+\begin{exercise}
+$\theta^2$ の値を使って $E_2$ の式を第2章のものに直せ。
+\end{exercise}
+\begin{proof}[解答]
+$\theta^2=-4\pi^2$ なので $E_2=3\omega_1\eta_1/\pi^2$。
+\end{proof}
+\begin{exercise}
+$\lambda=2$ で何が起こるか。
+\end{exercise}
+\begin{proof}[解答]
+$g_3=0,\ j=1728$。非 CM の仮定の外である。
+\end{proof}
+\begin{exercise}
+$g_2^3-27g_3^2$ に $\lambda=2$ を代入するとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$g_2=4$ なので六十四。曲線は滑らかである。
+\end{proof}
+\begin{exercise}
+$\eta_2$ を他の座標で書け。
+\end{exercise}
+\begin{proof}[解答]
+$\eta_2=(\eta_1\omega_2-\theta)/\omega_1$。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{行列式を共有する五次元の群}\label{c4}
+\Cl{原典 pp.5–6 第2節と pp.9–11 補題4.1、命題4.2。まず数体上での議論をし、次に動くパラメーターへ移る。}
+\section{二枚の行列}\label{shared}
+$\bG_m$ で一周する道と一から $q$ へ行く道を取る。後者は $u(t)=\exp(\theta\tau t)$、$0\le t\le1$ とすれば $\int\dd u/u=\theta\tau$。対数の枝はこの値で固定する。相対ホモロジーの比較と楕円曲線の比較を並べると
+\[P=\begin{pmatrix}\omega_1&\omega_2\\-\eta_1&-\eta_2\end{pmatrix},\qquad P_{\torc}=\begin{pmatrix}\theta&\log q\\0&1\end{pmatrix}.\]
+第一の行列式と第二の左上成分は同じテイト対象から来ている。従って二つの群をつなぐ際に倍率を重ねて数えない。
+\[\Gfive=\GL_2\ltimes_{\det}\Ga,\qquad\]
+\[(a,b)(a',b')=(aa',b+(\det a)b').\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$(a,b)$\\次元五};
+\node[blk](b)at(4.65,1.3){$a\in\GL_2$};
+\node[alt](c)at(4.65,-1.3){$\left(\begin{smallmatrix}\det a&b\\0&1\end{smallmatrix}\right)$};
+\node[blk](d)at(9.27,0){$\det a$};
+\draw[go](a)--(b);\draw[go](a)--(c);\draw[go](b)--node[above,sloped]{行列式}(d);\draw[go](c)--node[below,sloped]{倍率}(d);
+\end{tikzpicture}
+\captionof{figure}{上が楕円曲線、下が乗法群の対。次元は $4+2-1=5$。右は共通の一次元である。}
+\end{panel}
+\section{なぜ両射影が全射なら足りるか}\label{onto}
+\begin{lemma}[補題4.1]
+標数零で $\Gfive$ の閉部分群 $G$ が上図の上と下の群にそれぞれ全射なら $G=\Gfive$。
+\end{lemma}
+\begin{proof}
+上への射影の核は加法群の閉部分群だから、零か全部。零なら $G\simeq\GL_2$ であり、$\GL_2$ が下の非可換なアフィン変換群に全射となる。ところが $\GL_2$ の交換子群 $\SL_2$ は完全群で、行き先の交換子群は可換な平行移動群。従って $\SL_2$ は消え、像は可換になって矛盾する。核は加法群全体であり、上への全射性と合わせればよい。
+\end{proof}
+\paragraph{両方のパラメーターが代数的なら}
+$\lambda,q$ ともに代数的と仮定する。セールの開像定理が上への全射性を与える。$0<\abs q<1$ より $q$ は一の冪根でないので、\schinput{クンマー像の補題3.1} が下への全射性を与える。いずれも二進像のザリスキ閉包についての話である。
+補題で次元五となり、\periodref{周期の軌道定理7.3} より比較行列の成分の超越次数は五以上となる。双対で逆転置になっても生成する体は同じ。一方で $\theta=\det P,\ \log q=\theta\omega_2/\omega_1$ だから四成分で足りる。これは矛盾で、両方が代数的な場合は消える。
+\section{少なくとも一方は動く}\label{moving}
+原典は $x=(\lambda,q,\omega_1,\omega_2,-\eta_1,-\eta_2)$ の $\Qa$ 上のザリスキ閉包に滑らかなアフィン開集合 $W$ を選ぶ。$x$ はそこで生成点であり $\dim W=\td_{\Qa}F_1$ である。$\lambda$ が超越的なら $f=\lambda$、そうでなければ $f=q$ とする。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$f$ が超越的な座標};\node[alt,text width=31mm](b)at(4.6,0){$x$ に近づく\\局所グラフ $S_k$};\node[blk,text width=31mm](c)at(9.2,0){$f$ はグラフ上で\\非定数};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{周期に関する外部入力で数体上の多様体 $Z_k$ とその解析的な部分 $S_k$ を得る。二進像は $Z_k$ の算術基本群に対して取る。}
+\end{panel}
+$\lambda$ が動く場合は、$\lambda$ が定数でない曲線に制限し、開集合を小さくして有限エタール被覆を取る。ルジャンドル族のモノドロミーの有限指数部分が得られ、
+\[U_0=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad U_1=\begin{pmatrix}1&0\\-2&1\end{pmatrix}\]
+の正の冪が入る。二つの一パラメーター部分群とリー括弧から $\SL_2$、さらに無限像の円分行列式から $\GL_2$ が出る。$\lambda$ が代数的で固定なら開像定理を使う。
+下への全射性は、$S_k$ が $x$ に近づくのでそこでの $q$ が絶対値一から離れることとクンマー像の補題による。従って十分大きな $k$ で同じ五次元の群が得られる。局所グラフの取り方は第6章で指定する。
+\clearpage
+\exercises
+\begin{exercise}
+$(a,b)$ の逆元を書け。
+\end{exercise}
+\begin{proof}[解答]
+$(a^{-1},-(\det a)^{-1} b)$。
+\end{proof}
+\begin{exercise}
+$U_0^m$ の右上成分は何か。
+\end{exercise}
+\begin{proof}[解答]
+$2m$。異なる整数で相異なる値になる。
+\end{proof}
+\begin{exercise}
+$E_{12},E_{21}$ のリー括弧を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\diag(1,-1)$。二つと合わせて $\mathfrak{sl}_2$ を張る。
+\end{proof}
+\begin{exercise}
+$\lambda$ が代数的で $q$ が超越的ならどちらを $f$ に取るか。
+\end{exercise}
+\begin{proof}[解答]
+$q$。楕円曲線側は固定なのでセールの定理を使う。
+\end{proof}
+\chapter{五変数の多項式を四次元で消す}\label{c5}
+\Cl{原典 pp.8–10 第4.1節、pp.11–13 第4.3節。ここから $\dim W\le4$ を仮定する。比較行列が一致する点の近くで、消滅の次数を測る。}
+\section{一点で一致する二つの表示}\label{discrepancy}
+$W$ 上の六座標を $\lambda,q,W_1,W_2,N_1,N_2$ として
+\[T=\begin{pmatrix}W_1&W_2\\N_1&N_2\end{pmatrix},\quad t=\det T,\quad z=tW_2/W_1\]
+と置く。開集合を小さくして $t,W_1$ を可逆に、$\lambda,q$ が零と一を避けるようにしておく。これが代数的な表示 $\sigma=(T,z)$。実際の解析的な比較は $c(w)=(P(w),\log q(w))$ であり、$x$ の近くで道を固定して定める。群の積を使えば
+\[\Phi(w)=c(w)^{-1}\sigma(w)\]
+\[=\left(P(w)^{-1}T(w),\frac{z(w)-\log q(w)}{\theta}\right).\]
+$\Phi(x)=1_\Gfive$ だが、近くのすべてで一致すると仮定していない。任意の近い点 $p$ に対し $\Phi_p(w)=\Phi(p)^{-1}\Phi(w)$ とすると $\Phi_p(p)=1_\Gfive$ になる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){六座標からの表示\\$\sigma(w)$};\node[alt,text width=31mm](b)at(4.6,0){比較の逆を掛ける\\$c(w)^{-1}\sigma(w)$};\node[blk,text width=31mm](c)at(9.2,0){基点を $p$ に変更\\$\Phi(p)^{-1}\Phi(w)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{真ん中でずれを測り、右で基点の値を単位元に合わせる。$p$ を動かしても定数項の評価が同じになる。}
+\end{panel}
+\section{定数一を含む対称冪}\label{symmetric}
+$\Gfive$ の行列 $a$ の四成分と $b$ は五つの独立な座標である。$\det a\ne0$ は開条件であり多項式の等式を生まない。これに定数を表す文字 $\mathbf 1$ を加えた六次元の空間と、その対称冪を
+\[A_1=H^1(E_\lambda)^{\oplus2}\oplus H^1(\bG_m,\{1,q\}),\qquad\]
+\[A_d=\Sym^d A_1\]
+と書く。二列の成分に楕円曲線の二つのコピーが対応し、$b,\mathbf 1$ に相対群が対応する。
+群の作用は $L_gP(u)=P(g^{-1}u)$。$g=(a',b')$ なら $a$ は $(a')^{-1}a$ に、$b$ は $(\det a')^{-1}(b-b'\mathbf 1)$ に移る。従ってこの六文字の線形結合の範囲に収まる。
+\begin{example}[次数二]
+$\mathbf 1=1$ と置くと、$\mathbf 1^2$ が定数を、$\mathbf 1\,b$ など五個が一次を、残る十五個が二次を与える。和は二十一。たとえば $\det a$ は $a_{11}a_{22}-a_{12}a_{21}$ で表せるため、別の文字を設けない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.99cm]
+\foreach \j/\k/\t in {0/1/定数,1/5/一次,2/15/二次}{
+\node[left]at(-.12,-\j){\t};
+\foreach \i in {1,...,\k}{\fill[tealbook!82]({.61*\i-.6},-\j-.24)rectangle({.61*\i-.06},-\j+.24);}
+\node[right]at({.61*\k+.05},-\j){$\k$};}
+\end{tikzpicture}
+\captionof{figure}{$A_2$ の単項式を一つずつ数えた。一般の $d$ でも五文字の単項式の余った次数を定数の文字で埋める。}
+\end{panel}
+この対応は単射であり、総次数 $d$ 以下の五変数多項式のすべてを与える。従って $N_d=\dim A_d=\binom{d+5}5$。原典の幾何学的な表示から重みは零以上 $2d$ 以下、ホッジ指数は零以上 $d$ 以下である。
+\section{テイラー係数を消す条件}\label{jets}
+$p$ における極大イデアルを $\mmax_p$ とし、$P\circ\Phi_p$ の次数 $j$ 未満の項を取る。この有限部分が $j-1$ 次のジェットである。$1\le j\le n_0$ について
+\[(F'_p)^j=\ker\left(A_{d,\C}\longrightarrow\OO_{W,p}/\mmax_p^j\right).\]
+右の切断された局所環は解析的なものと同じである。$j=1$ は $P(1_\Gfive)=0$ という一条件だけになる。
+\paragraph{余分なコピーを入れる理由}
+これだけでは写像の階数が点により変わりうる。固定したエタール座標の次数 $n_0$ 未満の単項式全体を $\mathcal T$ として $U=A_d\oplus A_d^{\mathcal T}$ を取る。原典は水平切断を代数的な $\sigma$ の座標で評価し、写像を
+\[P\circ\Phi_p+\sum_{\mu\in\mathcal T}\mu\,(P_\mu\circ\Phi_p)\pmod{\mmax_p^j}\]
+に広げる。$P=0$ として $P_\mu$ を定数で選べば任意のジェットが得られる。中心 $p$ の座標を引いた単項式も展開すれば同じ集合で張れるからである。
+ガウス・マニン接続で評価の共変微分を取るため条件は代数的で、全射性から核は部分束をなす。消滅条件を一度微分すると一段下がるので、グリフィス横断性を満たす。最後に最初の直和成分と交わらせれば目的の $(F'_p)^j$ が残る。
+\exercises
+\begin{exercise}
+$\Phi_p(p)$ の加法成分は何か。
+\end{exercise}
+\begin{proof}[解答]
+零。自分自身を逆元と掛けたからである。
+\end{proof}
+\begin{exercise}
+$A_3$ の次元を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\binom83=56$。
+\end{proof}
+\begin{exercise}
+四変数で二次未満の単項式は何個か。
+\end{exercise}
+\begin{proof}[解答]
+一と四変数で五個。
+\end{proof}
+\begin{exercise}
+$P(1_\Gfive)=0$ が独立な一条件である理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+定数一を評価すれば一になるので、評価写像が全射だからである。
+\end{proof}
+\chapter{消滅次数の平均を上下から挟む}\label{c6}
+\Cl{原典 pp.11–13 第4.3節。二進像のザリスキ稠密性を重みの評価と組み合わせる。ただし格子の指数評価には別の外部定理が必要である。}
+\section{先に固定するもの}\label{parameters}
+$h(F'_p)=\sum_{j=1}^{n_0}\dim(F'_p)^j$ と置く。各段に適合した基底を取れば、一つの基底ベクトルが数えられる回数はその消滅次数を $n_0$ で打ち切ったもの。従って $h/N_d$ はその平均である。
+原典は $W,x,f$ を先に固定する。外部入力で決まる $\gamma,\alpha_0\in(0,1)$ に対し
+\[\alpha_0<\alpha<1,\qquad\]
+\[\max\{\gamma,7/10,(1+\alpha)/2\}<\beta_-<\beta_+<1\]
+と選ぶ。平均の上界に入る $\eta_0\in(0,1)$ は $\beta_+$ で定まり、この段階で
+\[C=\frac{3-\eta_0}{\eta_0},\quad L=\floor C+1,\quad d>\frac{L^5}{L-C},\quad n_0=Ld\]
+を固定できる。$d$ は整数。$U$ を決めた後で整数環上に広げるモデルを一度選び、その後に近似の尺度 $k$ を動かす。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$W,x,f$ と指数\\$\eta_0$};\node[alt,text width=31mm](b)at(4.6,0){$L,d,n_0$ と $U$\\モデルを固定};\node[blk,text width=31mm](c)at(9.2,0){$k\to\infty$\\$Z_k,S_k,\Gamma_k$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$C$ を小さくするために後から $d$ を変える議論は使わない。大きくても固定された次元で極限を取る。}
+\end{panel}
+\section{軌道で評価の行を集める}\label{upper}
+原典 pp.5–6 の外部入力により、$S_k$ は任意の固定 $B>0$ に対し $x$ との距離が一様に $o(e^{-Bk})$ となる局所グラフである。$Z_k$ 上の二進モノドロミー像を $\Gamma_k$ とする。第4章の命題で十分先では $\Gamma_k$ が $\Gfive$ にザリスキ稠密になる。
+\paragraph{有理な広がりと整な指数}
+$e_0(P)=P(1_\Gfive)$ と置けば $e_0(L_gP)=P(g^{-1})$。すべての移動した行に消される $P$ は稠密な集合で零、従って零多項式である。このことから二進数体上では双対全体を張る。さらに \periodref{外部原稿 p.35 定理6.1} によって、整格子での指数が $k^{o(1)}$ 以下となる。稠密性だけからこの強い評価を結論していない。
+\paragraph{有限の被覆に移す}
+$r=\rk U$、$\varepsilon r^2<\alpha-\alpha_0$ とし、$m=\floor{\varepsilon\log_2 k}$。法 $2^m$ で基底を記録する被覆の次数は $2^{mr^2}\le k^{\varepsilon r^2}$ 以下。原典は \periodref{同 p.23 補題4.2} により、一つの閉点から必要な共役点の組を得る。高さ $h_{\rm pkt}$ と密度 $\delta$ の条件は
+\[\frac{1+h_{\rm pkt}+\log k}{\delta}\le k^{\alpha_0+\varepsilon r^2}\le k^\alpha.\]
+整軌道の張る格子を $M$、全格子を $\Lambda$ とすると、十分先では指数が $2^{m-1}$ 未満なので $2^m\Lambda\subset2M$。従って選んだ生成元を法 $2^m$ で一致するものに替えても、中山の補題により張る格子は変わらない。
+\paragraph{平均の評価}
+固定した鎖 $0\subset A_d\oplus0\subset U$ と重みの上限 $2d$ を使う。原典は生成点の近くで交わりの階数が一定な領域を選び、そこで旗と鎖の両方に適合する基底と逆行列を有界に取る。$\Phi(x)=1$ と上の近さから、ベッチ座標の旗を代数的な旗で置き換える誤差も $o(e^{-Bk})$。比較のもう一方ではドリーニュ分解を使う。これらが \periodref{同 p.39 命題7.1} を適用する要件で、ある $p_k\in S_k$ に対し
+\[\limsup_{k\to\infty} h(F'_{p_k})/N_d\le \frac{3-\eta_0}{2\eta_0}\,2d=Cd.\]
+\section{どの点でも成立する下界}\label{lower}
+$\dim W\le4$ なら次数 $j$ 未満のジェットの次元は高々 $\binom{j+3}4$。条件の個数を引いて足せば
+\[h(F'_p)\ge LdN_d-\sum_{j=1}^{Ld}\binom{j+3}4=LdN_d-\binom{Ld+4}5.\]
+パスカルの恒等式で和が消える。最後の項を $N_d$ で割ると
+\[\prod_{s=0}^4\frac{Ld+4-s}{d+5-s}\le L^5.\]
+従ってすべての点で $h(F'_p)/N_d\ge Ld-L^5>Cd$。正の差は $k$ によらないから上の極限と矛盾する。これで $\dim W\ge5$、従って第3章の定理が導かれる。
+\begin{panel}
+\begin{tikzpicture}[x=1.9cm,y=.49cm]
+\draw[ax](-.18,0)--(5.32,0)node[right]{$d$};\draw[ax](-.15,-2.12)--(-.15,3.45);
+\draw[tealbook,very thick](0,-2)--(5,3);
+\draw[coral,very thick](0,0)--(5,0);
+\foreach \i/\z in {0/1022,2/1024,3/1025,5/1027}{\draw[slate](\i,-.21)--(\i,.21);\node[below]at(\i,-2.22){$\z$};}
+\fill[ink](3,1)circle(2.4pt)node[above left]{差が一};
+\end{tikzpicture}
+\captionof{figure}{$C=3,L=4$ とした計算例。縦軸は粗い下界から上界を引いた差 $d-1024$。橙が零で、実際の外部定理の定数を三とするものではない。}
+\end{panel}
+\exercises
+\begin{exercise}
+$C=3$ なら $d=1024$ で十分か。
+\end{exercise}
+\begin{proof}[解答]
+粗い評価では等号にとどまる。$1025$ なら差が一になる。
+\end{proof}
+\begin{exercise}
+このとき $d=1025$ の $n_0$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$4\cdot1025=4100$。
+\end{proof}
+\begin{exercise}
+$2^m\Lambda\subset2M$ であることの根拠を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+商の位数が $2^{m-1}$ 以下の二冪なので $2^{m-1}\Lambda\subseteq M$。
+\end{proof}
+\begin{exercise}
+局所次元が五の場合、同じ引き算の誤差項の次数はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+和が $\binom{Ld+5}6$ となり、$N_d$ で割っても $d$ の一次が残る。
+\end{proof}
+\chapter{残る五数と導関数}\label{c7}
+\Cl{原典 pp.16–17 系5.5、pp.6–7 補題3.1。虚軸上の数値を見直し、準周期の比に関する帰結を基底変換で確かめる。}
+\section{任意の零点を一つ選ぶ}\label{zeros}
+\begin{corollary}[系5.5の中心部分]
+原典の外部入力のもと、$E_2(\rho)=0,\ \rho\in\HH$ ならば
+\[\rho,\quad e^{\theta\rho},\quad\pi,\quad E_4(\rho),\quad E_6(\rho)\]
+は $\Qa$ 上代数的独立である。特に $\rho$ は超越数である。
+\end{corollary}
+\begin{proof}
+第2章より $\rho$ は非 CM。第3章の定理の六数のうち $E_2$ が零だから、これを除いた五数でも超越次数は五以上である。五個しかないので等号が成立し、関係式は存在しない。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){零点なら非 CM\\準周期を使う};\node[alt,text width=31mm](b)at(4.6,0){六数で五以上\\第3–6章};\node[blk,text width=31mm](c)at(9.2,0){重さ二を除く\\五数が独立};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左の条件を示さずに中央の定理を適用すると、定理の仮定が一つ抜ける。}
+\end{panel}
+一方で相異なる二つの零点を何の条件も付けずに独立とはいえない。$\rho_0$ と $\rho_0+1$ は両方とも零点で、差は一である。
+\section{二階導関数を消去する}\label{derivatives}
+$D=q\,\mathrm d/\mathrm d q=\theta^{-1}\mathrm d/\mathrm d\tau$ と書く。ラマヌジャンの微分公式のうち二つは
+\[DE_4=(E_2E_4-E_6)/3,\qquad DE_6=(E_2E_6-E_4^2)/2.\]
+$j$ を対数微分すると $Dj=-jE_6/E_4$。もう一度微分して整理すると
+\[D^2j=\tfrac16 E_2 Dj+\tfrac12j E_4+\tfrac23 (Dj)^2/j.\]
+$1-1728/j=E_6^2/E_4^3$ を使えば逆に
+\[E_4=\frac{(Dj)^2}{j(j-1728)},\qquad E_6=-\frac{Dj}{j}E_4.\]
+これを二階の式に入れ、零点で $E_2=0$ として $\theta^2$ を掛けると
+\[\boxed{j''(\rho)=\frac{7j(\rho)-6912}{6j(\rho)(j(\rho)-1728)}j'(\rho)^2}.\]
+$\theta$ の因子は両辺で相殺される。$\pi$ があれば $E_4,E_6$ と $j,j'$ は互いに有理式で得られるので、系の最後の二数を $j(\rho),j'(\rho)$ に置き換えてもよい。
+\begin{center}\small\begin{tabular}{lrl}\toprule 虚軸上の例&近似&方向\\\midrule $j(\rho_0)$&$163787.7932$&実数\\$j'(\rho_0)/\mathrm i$&$3737733.4181$&実数\\$j''(\rho_0)$&$-99968228.9192$&実数\\\bottomrule\end{tabular}\end{center}
+この例で大きな $j$ が現れる理由は $E_4^3$ と $E_6^2$ が近いことである。反転した高さ $1/y_0$ で $j$ の展開を使うと小さな $q$ で計算できる。
+\section{準周期の比から零点へ戻す}\label{ratio}
+$[\eta_1:\eta_2]\in\PP^1(\Q)$ とする。両方が零ではないので、互いに素な整数 $c,d$ を取り $d\eta_1+c\eta_2=0$ とできる。$ad-bc=1$ となる $a,b$ を選び、
+\[\omega'_1=d\omega_1+c\omega_2,\qquad\omega'_2=b\omega_1+a\omega_2\]
+に変える。新しい第一準周期は零、従って $E_2((a\tau+b)/(c\tau+d))=0$。分数線形変換もその逆も有理係数なので $\tau$ は超越的である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.98cm]
+\node[blk](a)at(0,.93){$[\eta_1:\eta_2]=[2:3]$};
+\node[alt](b)at(0,-1.04){$3\eta_1-2\eta_2=0$};
+\node[blk](c)at(6.7,.93){$\left(\begin{smallmatrix}1&-1\\-2&3\end{smallmatrix}\right)$};
+\node[alt](d)at(6.7,-1.04){$\rho=(\tau-1)/(3-2\tau)$};
+\draw[go](a)--(b);\draw[go](b)--(d);\draw[go](c)--(d);
+\end{tikzpicture}
+\captionof{figure}{比が二対三の場合に使える一つの行列。下の行の係数が準周期を消し、上の行が行列式を一にする。}
+\end{panel}
+\clearpage
+\exercises
+\begin{exercise}
+$E_2$ の零点が単純であることを微分公式で示せ。
+\end{exercise}
+\begin{proof}[解答]
+$DE_2=(E_2^2-E_4)/12$ であり、非 CM 点で $E_4\ne0$ だから導関数が消えない。
+\end{proof}
+\begin{exercise}
+$j''$ まで同時に加えた六数は独立か。
+\end{exercise}
+\begin{proof}[解答]
+独立でない。枠内の式の分母を払えば関係式が得られる。
+\end{proof}
+\begin{exercise}
+図の変換を $\tau$ について解け。
+\end{exercise}
+\begin{proof}[解答]
+$\tau=(3\rho+1)/(2\rho+1)$。
+\end{proof}
+\begin{exercise}
+$\eta_2=0$ のときに第一準周期を消す簡単な変換を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$(\omega'_1,\omega'_2)=(\omega_2,-\omega_1)$、従って $\tau'=-1/\tau$。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{級数と格子}
+\begin{indexsheet}
+\indexrow{series}{normalized Eisenstein series}{規格化したアイゼンシュタイン級数}{1 §1}
+\indexrow{series}{upper half-plane}{上半平面}{1 §1}
+\indexrow{enclose}{highest}{最も高い}{14 図3}
+\indexrow{sample}{algebraically independent}{代数的に独立な}{1 §1}
+\indexrow{transform}{inversion}{反転}{14 図3}
+\indexrow{ford}{Ford circles}{フォード円}{14 図3}
+\indexrow{rouche}{unique zero}{ただ一つの零点}{14 図3}
+\indexrow{quasi}{quasi-periods}{準周期}{6 §3}
+\indexrow{quasi}{Legendre’s relation}{ルジャンドルの関係}{6 §3}
+\indexrow{eta}{normalized lattice}{規格化した格子}{7 L3.1}
+\indexrow{cm}{complex multiplication}{複素乗法}{1 §1}
+\indexrow{cm}{imaginary quadratic}{虚二次の}{16 C5.5}
+\indexrow{six}{transcendence degree}{超越次数}{3 T1.1}
+\indexrow{legendre}{Legendre parameter}{ルジャンドルのパラメーター}{6 §3}
+\indexrow{field}{algebraic closures}{代数閉包}{7 L3.1}
+\end{indexsheet}
+\clearpage
+\section*{群と作用}
+\begin{indexsheet}
+\indexrow{legendre}{discriminant}{判別式}{6 §3}
+\indexrow{legendre}{invariant differential}{不変微分}{6 §3}
+\indexrow{shared}{relative homology}{相対ホモロジー}{6 §2}
+\indexrow{shared}{local analytic branch}{局所的な解析的分枝}{9 §4.1}
+\indexrow{onto}{surjection criterion}{全射性の判定}{10 L4.1}
+\indexrow{onto}{derived subgroup}{交換子群}{10 L4.1}
+\indexrow{onto}{open image theorem}{開像定理}{10 §4.2}
+\indexrow{moving}{geometrically integral}{幾何学的に整な}{11 §4.2}
+\indexrow{moving}{finite index}{有限指数}{11 P4.2}
+\indexrow{moving}{root of unity}{一の冪根}{11 P4.2}
+\indexrow{moving}{cyclotomic determinant}{円分指標による行列式}{11 P4.2}
+\indexrow{discrepancy}{smooth affine locus}{滑らかなアフィン部分}{8 §4.1}
+\indexrow{discrepancy}{discrepancy map}{比較のずれを与える写像}{9 §4.1}
+\indexrow{symmetric}{left translation}{左平行移動}{9 §4.1}
+\indexrow{symmetric}{Hodge indices}{ホッジ指数}{10 §4.1}
+\end{indexsheet}
+\clearpage
+\section*{ジェットと零点での値}
+\begin{indexsheet}
+\indexrow{jets}{jet filtration}{ジェットによるフィルトレーション}{12 §4.3}
+\indexrow{jets}{horizontal section}{水平切断}{12 §4.3}
+\indexrow{jets}{Gauss–Manin}{ガウス・マニン接続}{12 §4.3}
+\indexrow{jets}{Griffiths transversality}{グリフィス横断性}{12 §4.3}
+\indexrow{parameters}{quantifier order}{量化の順序}{11 §4.3}
+\indexrow{upper}{fine sheet}{微細な局所グラフ}{5 §2}
+\indexrow{upper}{coarse sheet}{粗い局所グラフ}{5 §2}
+\indexrow{upper}{saturated lattices}{飽和格子}{5 §2}
+\indexrow{upper}{subpower index}{任意の正の冪より小さい指数}{13 §4.3}
+\indexrow{upper}{mean order bound}{平均消滅次数の上界}{5 §2}
+\indexrow{lower}{hockey-stick identity}{二項係数の和の公式}{13 §4.3}
+\indexrow{zeros}{non-CM}{複素乗法を持たない}{16 C5.5}
+\indexrow{derivatives}{Ramanujan’s differential identities}{ラマヌジャンの微分公式}{7 L3.1}
+\indexrow{ratio}{rational projective relation}{有理な射影比}{16 C5.5}
+\indexrow{ratio}{fractional linear transformations}{分数線形変換}{17 C5.5}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Dave Goel, \orig{\textit{Nesterenko's (2001) Four-of-Five Conjecture Is True, and in Fact Five of Six with $\pi$}}（Hexagon 2612.01582v2）。
+
+\paragraph{数値と超越性}
+\orig{Dave Goel の原稿} は p.3 の定理1.1で非 CM 点一つを扱い、p.16 の系5.5で零点を扱う。位置を描いた p.14 の図3から独立性が分かるわけではない。序章の有理端点と第1章の円の評価は、位置関係を読み解く本巻の補足である。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&照合箇所&本巻\\\midrule pp.1、14 図3&級数の規約と零点の位置&序章、第1章\\pp.6–7 補題3.1&準周期、比較行列と体&第2、3章\\pp.9–11 補題4.1、命題4.2&二射影と二進像&第4章\\pp.11–13 第4.3節&固定する量とジェットの次元&第5、6章\\pp.16–17 系5.5&非 CM 性と五数の独立性&第2、7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{入力の範囲}
+原典 pp.5–6 が引用する \periodref{周期とモノドロミーの原稿} では p.35 の定理6.1が整軌道、p.39 の命題7.1が平均、p.41 の定理7.3が数体上の一点を扱う。\schinput{指数関数を扱う原稿 p.10 補題3.1} から必要なのは一つの単元のクンマー像である。同原稿のシャヌエル予想全体を仮定する手順ではない。
+\paragraph{検算と留保}
+第7章では級数を用いた数値微分と二階導関数の表示を照合した。第6章では $L=4,d=1025$ のとき $N_d=9\,567\,143\,155\,206$、粗い平均の下界は $3076$ である。原典 p.1 脚注2は四十八項目のうち二十三項目と仮定を伴う二十五項目を区別しており、外部の評価を含む全証明の形式検証を意味しない。
+\notice{読後の問い}{序章の $q_0$ の区間をもう一桁狭くするには、十項のままでも端点での符号を確定できるか。必要なら打ち切る位置を一つ進めてみよう。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
