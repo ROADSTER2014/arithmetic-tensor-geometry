@@ -1,0 +1,931 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第113巻　算術テンソル幾何とGoormaghtigh予想　v01},pdfsubject={二つの基数で全桁が一になる数},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第113巻\quad 算術テンソル幾何とGoormaghtigh予想}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.03209v1}{#1}}
+\newcommand{\spectralref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.03209v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\hotta}[1]{\href{https://hexagonmath.org/pdf/2612.02415v1}{#1}}
+\newcommand{\auxrep}[1]{\href{https://github.com/robertkohahimn/goormaghtigh-powerful-repunits/tree/80d9611cc6b2c78e6be63f628c9c5d0f7900e861/paper/anc}{#1}}
+\newcommand{\leanrep}[1]{\href{https://github.com/robertkohahimn/goormaghtigh-powerful-repunits/blob/80d9611cc6b2c78e6be63f628c9c5d0f7900e861/lean/GoormaghtighPowerfulRepunits.lean\#L618-L634}{#1}}
+\newcommand{\RRs}{R^*}
+\newcommand{\ccn}{C_0^{(C_6)}}
+\newcommand{\hexw}{\omega}
+\newcommand{\sinf}{s(\infty)}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,113};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第113巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){Goormaghtigh予想};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){二つの基数で全桁が一になる数};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \a in {0,60,...,300}{
+\draw[white!41!ink](\a:23)--({\a+60}:23);
+\draw[white!25!ink](0,0)--(\a:23);}
+\draw[sea,very thick](0:23)--(120:23)--(240:23)--cycle;
+\draw[sun,very thick](60:23)--(180:23)--(300:23)--cycle;
+\foreach \a in {0,120,240}{\fill[sea](\a:23)circle(1.15mm);\fill[sun]({\a+60}:23)circle(1.15mm);}
+\node[fill=ink,text=white]at(0,0){$31$};
+\foreach \i in {0,1,2}{\draw[sea,rounded corners=1pt](-56+7*\i,-4)rectangle++(6,8);\node[sea]at(-53+7*\i,0){$1$};}
+\foreach \i in {0,1,...,4}{\draw[sun,rounded corners=1pt](30+6*\i,-4)rectangle++(5,8);\node[sun]at(32.5+6*\i,0){$1$};}
+\node[sea]at(-46,-10){$5$};\node[sun]at(44.5,-10){$2$};
+\draw[white,->](-33,0)--(-26,0);\draw[white,->](28.5,0)--(24.7,0);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle 31=1+5+5^2=1+2+2^2+2^3+2^4$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 三十一を五進法で書くと $111$。二進法では $11111$ になる。では二進法で一が十三個続く数を、やはり一が三個だけの表示に書き直せるだろうか。
+
+この二つの例を出発点に、大きい方の基数で何桁まで一が続きうるかを調べる。高さ不等式で小さい方の基数を押さえ、最後に整数の根を一度だけ取る。大きい方の基数を一つずつ試す必要はない。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Minh Khoa Pham, \orig{\textit{Spectral Height Bounds for Goormaghtigh's Conjecture and Powerful Repunits}}（Hexagon 2612.03209v1）。Minh Khoa Pham、\sourcepageref{Hexagon 第1版}、2026年12月17日掲載、全14ページ。主題は p.2 定理1.1(a)(b)。著者は人と生成 AI が執筆し、人が全体の内容を理解したと申告している。
+\section*{前提と範囲}
+等比数列、素因数分解、微積分を使う。第2章以降は射影直線と高さを用いる。\bookref{17-指数型ディオファントス方程式}{第17巻}の完全冪の問題、\bookref{50-二つの冪の和と差}{第50巻}の高さの議論も参照。原典と同じく可変次数のスペクトル高さ不等式を仮定する。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左右は三十一の二つの表示。小さい数字は基数。中央は証明で用いる六乗根で、青は三乗が一の点、橙は三乗が負の一の点。基数の色と点の色には算術上の対応はない。}
+\chapterfree{二つの基数を一つずつ決める}\label{map}
+\noindent $x>y$ とする。等式を満たすと仮定して $y$ を上から抑えたあと、桁数と $y$ から $x$ を復元する。原典のどこで幾何が働くかは第2、3章で見る。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　二つの表示}\\三十一と八千百九十一\\原典の定理の範囲};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　一つの候補}\\分母を払い\\整数根を取る};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　六つの点}\\六次の被覆と\\二種類の高さ};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　次数の切替え}\\積分の折れ目と\\最適な重み};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　共通の素因子}\\約分で何を失い\\何を取り戻すか};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　基数の上界}\\二つの境界点から\\有限の範囲へ};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　整数での検査}\\四十万余りの候補\\等号を試す};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　二進法の境界}\\二を初めから入れ\\中間の指数も調べる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 計算に関心があれば、第1章のあと第6章の例を試してよい。そこで使う範囲がどのように保証されるかは第2章から第5章で説明する。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　一だけで書ける二通りの表示}\label{zero}
+\Cl{原典 pp.1–2、式(1)、定理1.1。以下は正の基数と正の桁数に限る。$x,y,m,n$ は整数で、$x>y\ge2,\ n>m\ge3$ とする。}
+\section{一を何個並べるか}\label{repunit}
+\begin{definition}[レピュニット]
+基数 $b\ge2$ で一を $k$ 個並べた整数を $N_k(b)$ と書く。式にすれば
+\[N_k(b)=1+b+\cdots+b^{k-1}=\frac{b^k-1}{b-1}.\]
+\end{definition}
+$N_m(x)=N_n(y)$ を考える。各変数について増加するから、大きい基数では桁数が少ない。$N_2(x)=x+1$ を許すと、どの $N_n(y)$ に対しても $x=N_n(y)-1$ を選べてしまう。三桁から始める理由である。
+\begin{panel}
+\begin{tikzpicture}[x=.28cm,y=.60cm]
+\fill[tealbook!55](0,1)rectangle(25,2);\fill[tealbook!32](25,1)rectangle(30,2);\fill[tealbook](30,1)rectangle(31,2);
+\fill[coral!55](0,-1)rectangle(16,0);\fill[coral!32](16,-1)rectangle(24,0);\fill[coral!55](24,-1)rectangle(28,0);\fill[coral!32](28,-1)rectangle(30,0);\fill[coral](30,-1)rectangle(31,0);
+\foreach \x/\lab in {12.5/25,27.5/5,30.5/1}{\node[above]at(\x,2){$\lab$};}
+\foreach \x/\lab in {8/16,20/8,26/4,29/2,30.5/1}{\node[below,inner sep=.5pt,font=\footnotesize]at(\x,-1){$\lab$};}
+\draw[slate,dashed](31,-1)--(31,2);\node[right]at(31,.5){$31$};
+\end{tikzpicture}
+\captionof{figure}{それぞれの桁が表す量。上は五進法、下は二進法。最大の桁だけで二十五と十六の違いがある。}
+\end{panel}
+\section{二進法の十三桁}\label{known}
+$N_{13}(2)=8191$ とする。三桁にするなら $x^2+x+1=8191$ が必要である。平方完成すると
+\[(2x+1)^2=4\cdot8191-3=32761=181^2 .\]
+従って $x=90$。同じ計算で三十一からは $2x+1=11$ を得る。
+\begin{center}\small\begin{tabular}{rrrrr}\toprule $N$&$x$&$y$&$m$&$n$\\\midrule 31&5&2&3&5\\8191&90&2&3&13\\\bottomrule\end{tabular}\end{center}
+この表で尽きるというのが原典冒頭の Goormaghtigh 予想である。二行目の $n=13$ に注意しよう。次の定理の十三は $m$ に対する制約である。
+\section{どの範囲が消えるか}\label{scope}
+\begin{theorem}[原典の定理1.1の範囲]
+\spectralref{可変次数のスペクトル高さ不等式}（2026年12月14日版、定理3.3）を仮定する。$n>m\ge13$ の全域、および $y=2$ で $n>m\ge9$ の範囲に解はない。さらに $m=12,\ n\ge16$ にも解はない。
+\end{theorem}
+\begin{panel}
+\begin{tikzpicture}[x=.44cm,y=.25cm]
+\fill[mist](9,10)--(9,23)--(13,23)--(13,14)--cycle;
+\fill[tealbook!43](13,14)--(13,23)--(22,23)--cycle;
+\draw[ax](2,3)--(24,3)node[right]{$m$};\draw[ax](2,3)--(2,25)node[above]{$n$};
+\draw[slate](2,3)--(22,23)node[right]{$n=m+1$};
+\draw[coral,ultra thick](12,16)--(12,23);
+\foreach \x in {3,9,12,13,20}{\node[below,font=\footnotesize]at(\x,3){$\x$};}
+\foreach \y in {5,13,16,23}{\node[left]at(2,\y){$\y$};}
+\foreach \y in {5,13}{\fill[ink](3,\y)circle(2pt);}
+\end{tikzpicture}
+\captionof{figure}{整数格子で読む。濃い青は全基数、淡い青は二進法に対する主張、橙は追加範囲。黒点が既知の二例。着色域は上方に続く。}
+\end{panel}
+\exercises
+\begin{exercise}
+$N_4(3)$ を十進法で求め、二桁の表示も作れ。
+\end{exercise}
+\begin{proof}[解答]
+$1+3+9+27=40=1+39$ なので三十九進法の $11$ でもある。
+\end{proof}
+\begin{exercise}
+八千百九十一を五進法で三桁の一だけで書けるか。
+\end{exercise}
+\begin{proof}[解答]
+五進法なら三桁の一だけの表示は三十一である。三桁で書きたい場合の基数は九十に一意に決まる。
+\end{proof}
+\begin{exercise}
+$(m,n)=(11,17)$ について、この定理から何が言えるか。
+\end{exercise}
+\begin{proof}[解答]
+$y=2$ なら解はない。直前に述べた三範囲だけでは、すべての $y$ で解がないとは言えない。
+\end{proof}
+\chapter{大きい方の基数を復元する}\label{c1}
+\Cl{原典 pp.5–6、補題3.1。等式から整数三つの差を作る。この段階ではまだスペクトル不等式を使わない。}
+\section{二つの約分}\label{clearing}
+$N_m(x)=N_n(y)$ の分母を払うと $(x-1)y^n-(y-1)x^m=x-y$ となる。第一の約分は $g=\gcd(x-1,y-1)$ による。
+\[B=\frac{x-1}{g}y^n,\qquad A=\frac{y-1}{g}x^m,\qquad C=\frac{x-y}g,\qquad B-A=C .\]
+第二の約分は $d=\gcd(A,B)$ による。$d\mid C$ だから $B'=B/d,\ A'=A/d,\ C'=C/d$ はどの二つも互いに素な正整数である。
+\begin{lemma}[共通因子の正体]
+$d=\gcd(x^m,y^n)$ である。従って $gd\mid x-y$。
+\end{lemma}
+\begin{proof}
+$(x-1)/g$ と $(y-1)/g$ は互いに素で、前者は $x$ と、後者は $y$ とも互いに素である。従って $A,B$ のどちらにも現れる素因子は $x,y$ の両方を割る。このような素数の付値を取れば等号も分かる。
+\end{proof}
+\begin{center}\small\begin{tabular}{rrrrrrr}\toprule $N$&$g$&$B$&$A$&$C$&$d$&$(B',A',C')$\\\midrule 31&1&128&125&3&1&$(128,125,3)$\\8191&1&729088&729000&88&8&$(91136,91125,11)$\\\bottomrule\end{tabular}\end{center}
+第二行では $90^3$ と $2^{13}$ の両方が八で割れる。$x,y$ は互いに素と仮定できない。なお、この二行はあとの大きな指数の定理には入らない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$x-1,\ y-1$\\$g$ を除く};\node[alt,text width=31mm](b)at(4.6,0){$B-A=C$\\$d$ を除く};\node[blk,text width=31mm](c)at(9.2,0){$B'-A'=C'$\\互いに素};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最初の約分は係数、次の約分は冪の共通因子を取り除く。}
+\end{panel}
+\section{隣り合う二つの冪}\label{floorroot}
+\begin{prop}[整数根の一意性]
+$m\ge3$ とする。$m,n,y$ を固定したとき、解があるなら
+\[x=\floor{N_n(y)^{1/(m-1)}} .\]
+\end{prop}
+\begin{proof}
+$N_m(x)>x^{m-1}$ は明らかである。他方、二項展開から
+\[(x+1)^{m-1}-N_m(x)=\sum_{j=0}^{m-2}\left(\binom{m-1}j-1\right)x^j>0 .\]
+係数はすべて非負で、$j=1$ は $m-2>0$。従って $N_n(y)$ が $N_m(x)$ に等しければ、その $(m-1)$ 乗根は $x$ と $x+1$ の間にある。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.19cm,y=.70cm]
+\draw[ax](23,0)--(39,0);
+\draw[ax](23,2)--(39,2);
+\foreach \x/\lab in {25/5^2,36/6^2}{
+\draw[slate](\x,-.15)--(\x,2.15)node[above]{$\lab$};}
+\fill[tealbook](31,2)circle(2pt)node[above]{$31$};
+\fill[coral](31,0)circle(2pt)node[below]{$31$};
+\fill[coral](33,0)circle(2pt)node[right,yshift=-9pt]{$33$};
+\node[right]at(41,2){$31=N_3(5)$};
+\node[right]at(41,0){$33\ne N_3(5)$};
+\end{tikzpicture}
+\captionof{figure}{整数平方根が五であることは必要条件である。三十三も同じ区間に入るが、代入の検査を通らない。}
+\end{panel}
+\begin{example}[桁数が一つ違うとき]
+$m=13,\ n=14,\ y=2$ なら $N_n(y)=16383$。$2^{12}=4096<16383<531441=3^{12}$ より唯一の候補は $x=2$ で、$x>y$ を満たさない。
+\end{example}
+\section{比の上下を同時に押さえる}\label{quotient}
+$N_n(y)<y^n/(y-1)$ だから $x^{m-1}<N_n(y)$ と合わせると
+\[\log x<\frac{n-1}{m-1}\log y+\frac1{m-1}\log\frac{y}{y-1}.\]
+これは後で $x$ を消去するのに使う。もう一つ、$A'/C'$ は約分の前後で変わらず
+\[\frac{A'}{C'}=\frac{(y-1)+(x-1)(y^n-1)}{x-y}>y^n-1\ge2^n-1 .\]
+右辺には $x$ が現れない。第2章では、この大きさによって六つの点がすべて非有理点と分かる。
+\clearpage
+\exercises
+\begin{exercise}
+$8191$ の例で $d=8$ を $x,y$ の付値から求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\ord_2(90^3)=3,\ \ord_2(2^{13})=13$。二以外の共通素因子はないので $d=2^3$。
+\end{proof}
+\begin{exercise}
+もし $x,y$ が共通の素因子 $q$ をもつなら、$x-y$ の大きさにどんな制約があるか。
+\end{exercise}
+\begin{proof}[解答]
+$q^m\mid d$ だから $x-y\ge gq^m$。特に $x-y<2^m$ なら二つの基数は互いに素である。
+\end{proof}
+\begin{exercise}
+$N_n(y)$ がちょうど $(m-1)$ 乗なら解はあるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。隣り合う二つの $(m-1)$ 乗の間に真に入らなければならない。
+\end{proof}
+\begin{exercise}
+$A'/C'$ の下界を $N=31$ で試せ。
+\end{exercise}
+\begin{proof}[解答]
+$A'/C'=125/3$ であり $y^n-1=31$ より大きい。
+\end{proof}
+\chapter{六次の被覆を選ぶ理由}\label{c2}
+\Cl{原典 pp.3–4 第2.1節、p.6 第3.1節。\hotta{Hotta 第1版} pp.3–4 第3節、pp.9–11 第8節も参照。原典の $C_6$ は Hotta の表で C7 と呼ぶ写像である。}
+\section{測るのはどの整数か}\label{fiber}
+$B'-A'=C'$ から有理数 $B'/C'$ を作り、写像 $U\mapsto1-U^6$ でその逆像を取る。
+\[1-U^6=B'/C',\qquad U^6=-A'/C'.\]
+$B'$ を割る素数では $U^6$ が一に近づく。従って $y$ の素因子での大きな付値が、一の六乗根への接近として現れる。どの根に近いかは場所による。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\lab/\cl in {0/0/tealbook,4/1/coral,8/\infty/coral}{
+\node[blk](a\x)at(\x,0){$\lab$};
+\draw[->,slate](\x,1.6)--(\x,.43);}
+\foreach \j in {0,60,...,300}{\fill[tealbook](\j:.7)++(0,2.45)circle(2pt);}
+\node[alt]at(4,2.45){$U=0$\\指数六};\node[alt]at(8,2.45){$U=\infty$\\指数六};
+\node[below]at(0,-.37){$B'$};\node[below]at(4,-.37){$A'$};\node[below]at(8,-.37){$C'$};
+\end{tikzpicture}
+\captionof{figure}{上から下へ $1-U^6$ を取る。零の上には単純な点が六つ。一と無限遠の上には重なった点が一つずつある。最下段は接近に対応する整数。}
+\end{panel}
+$s$ を有理素数の付値とすると、$s(B')>0$ なら $s(C')=0$。$s(A')>0$ なら $s(B'/C'-1)=s(A')$ である。分岐する二か所では六で割るため、浅い接近に対して後に補正が生じる。
+\section{非有理点と有理な方向}\label{marks}
+$\omega^2+\omega+1=0$、$\Im\omega>0$ とし、射影座標を
+\[P_U=[1-U:\omega-\omega^2U]\]
+と取る。これは行列式が $\omega-\omega^2$ の一次分数変換であり、一対一である。複素共役を取ると $\ol{P_U}=P_{1/\ol U}$。もし $P_U$ が有理点なら $U=1/\ol U$、従って $|U|=1$。しかし第1章で $|U|^6=A'/C'>2^n-1$ を示した。
+\notice{仮定を使う箇所}{\spectralref{原典が引用する定理3.3}（p.18）は、測る点がすべて非有理点なら、有限個の非負の重みを任意に選べる形を与える。根が有理数でないことだけでは、この座標についての確認を代替できない。}
+一方、一の六乗根を代入した点は有理点である。
+\begin{center}\small\begin{tabular}{clll}\toprule $U$&$1$&$\omega$&$\omega^2$\\\midrule $P_U$&$[0:1]$&$[1:-1]$&$[1:0]$\\$P_{-U}$&$[2:-1]$&$[1:1]$&$[1:-2]$\\\bottomrule\end{tabular}\end{center}
+行 $(a,b)$ の実ノルムの二乗を $2(a^2+ab+b^2)/\sqrt3$ とする。表の各行を互いに素な整数で表したので、有限素点での高さの寄与は零。第一群の高さは $S_0$、第二群は $S_1$ である。
+\[S_0=\tfrac12\log(2/\sqrt3),\qquad S_1=\tfrac12\log(2\sqrt3).\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \a/\lab/\cl in {0/{0:1}/tealbook,60/{1:-2}/coral,120/{1:-1}/tealbook,180/{2:-1}/coral,240/{1:0}/tealbook,300/{1:1}/coral}{
+\draw[slate!55](0,0)--(\a:1.65);
+\fill[\cl](\a:1.65)circle(2pt);\node[\cl]at(\a:2.64){$[\lab]$};}
+\node[blk]at(5.7,.78){$a^2+ab+b^2=1$};
+\node[alt]at(5.7,-.78){$a^2+ab+b^2=3$};
+\end{tikzpicture}
+\captionof{figure}{六乗根を偏角順に並べ、変換後の座標を添えた。青の三点と橙の三点で、重みに応じて引かれる高さが違う。}
+\end{panel}
+\section{六個の高さを一括して足す}\label{arch}
+多項式 $C'U^6+A'$ は原始であり、すべての根が単位円の外にある。対数 Mahler 測度は
+\[\log C'+\sum_{U}\log|U|=\log C'+\log(A'/C')=\log A'.\]
+従って大きな対数は一度で済む。上の行にエルミート形式を用いたノルムの二乗は $\sqrt3(1+|U|^2)$。原典の少し緩い評価に合わせ、$\log A'$ の代わりに $\log B'$ を使うと
+\[\log B'\le\log A'+\log(1+(2^n-1)^{-1}).\]
+六点にわたる残りは、$6(\log3)/4$ のほかに
+\[\tfrac12\sum_U\log(1+|U|^{-2})=3\log(1+(C'/A')^{1/3}).\]
+$p=3$ の上では二座標の共通部分があり、有限素点側で別に数える。こうして六方向の局所的な近さと、一回分の $\log A'$ を比較できる。
+\exercises
+\begin{exercise}
+なぜ $C'U^6+A'$ に重根がないか。
+\end{exercise}
+\begin{proof}[解答]
+導関数は $6C'U^5$ であり、零になりうる $U=0$ は $A'>0$ により根でない。
+\end{proof}
+\begin{exercise}
+$U=-\omega^2$ の行を直接求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(1+\omega^2,\omega+\omega^4)=(-\omega,2\omega)$ だから $[1:-2]$ である。
+\end{proof}
+\begin{exercise}
+$S_1-S_0$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\frac12\log3$。$a^2+ab+b^2$ が三倍になるためである。
+\end{proof}
+\begin{exercise}
+$P_U$ の共役の式を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$P_{1/\ol U}$ の両成分に $-\ol U$ を掛けると $[1-\ol U:\omega^2-\omega\ol U]$ となる。
+\end{proof}
+\chapter{六方向の重みを式で求める}\label{c3}
+\Cl{原典 pp.3–4、7。積分は \hotta{Hotta} p.11 第8.3節。原典の計算資料では導関数の二分法を用いる。ここでは主に使う一組の区間に対し、停留点を式で求める。}
+\section{どこで二次の情報を使うか}\label{order}
+$1<a<b<L$ とし、$[1,L)$ で次数一、ただし中央の $[a,b)$ だけ次数二とする。次数二の区間では座標の近さに加え、微分に対する下界も使う。積分の測度は $du/u^2$ である。
+\[\RRs=1-\frac1L+\frac1a-\frac1b,\qquad \lambda=\frac{1/a-1/b}{\RRs}.\]
+\begin{panel}
+\begin{tikzpicture}[x=2.35cm,y=.85cm]
+\fill[mist](1,0)rectangle(4.5,1);\fill[tealbook!40](1.8,1)rectangle(3.8,2);
+\draw[tealbook,thick](1,1)--(1.8,1)--(1.8,2)--(3.8,2)--(3.8,1)--(4.5,1);
+\draw[ax](.83,0)--(4.79,0)node[right]{$u$};
+\foreach \x/\lab in {1/1,1.8/{a=1.8},3.8/{b=3.8},4.5/{L=4.5}}{\draw[slate](\x,0)--(\x,-.1)node[below]{$\lab$};}
+\node at(2.8,1.5){追加の一段};\node at(2.8,.5){基礎の一段};
+\end{tikzpicture}
+\captionof{figure}{$\RRs$ は重みを付けた総面積、$\lambda$ はそのうち追加の一段の割合。図の横幅だけで比を計算しない。}
+\end{panel}
+原典の主な選択は $(L,a,b)=(9/2,9/5,19/5)$。このとき
+\[1-1/L=7/9,\quad 1/a-1/b=50/171,\quad \RRs=61/57,\quad \lambda=50/183 .\]
+\section{二つの折れ目と一つの重み}\label{gain}
+$p\ge5$ の単純な点で、接近の深さを一、微分の下界を $1-\delta$ に規格化する。ここでは $\delta=1/n$、極限は $\delta=0$。$S$ は $S_0$ か $S_1$、$w$ は非負の変数である。
+\[I_1(z)=\min(z/2,1-z/2),\qquad I_2(z)=\min(z,1-\delta,2-z).\]
+次数を $o(u)$ とすると、測定から得られる量は
+\[g_S(w)=\frac1{\RRs}\left(\int_1^L I_{o(u)}(wu)\frac{du}{u^2}-Sw\right).\]
+一次関数の最小値は凹関数だから $g_S$ も凹である。まず
+\[a<e_-=(1-\delta)/w\le e_+=(1+\delta)/w<b\]
+と仮定する。これなら外の二区間では $I_1$ がそれぞれ単調増加と単調減少、中央だけが三部分に分かれる。
+\begin{panel}
+\begin{tikzpicture}[x=4.6cm,y=2.3cm]
+\draw[ax](0,0)--(2.2,0)node[right]{$z$};
+\draw[ax](0,0)--(0,1.22);
+\draw[coral,thick](0,0)--(1,.5)--(2,0);
+\draw[tealbook,very thick](0,0)--(.8,.8)--(1.2,.8)--(2,0);
+\draw[slate,dashed](.8,.8)--(.8,0)node[below]{$1-\delta$};
+\draw[slate,dashed](1.2,.8)--(1.2,0)node[below]{$1+\delta$};
+\node[tealbook,above]at(1,.8){$I_2$};\node[coral,right]at(1.04,.22){$I_1$};
+\node[below]at(2,0){$2$};
+\end{tikzpicture}
+\captionof{figure}{橙の山は次数一。青では上部が切れる。折れ目を見やすくするため $\delta=1/5$ で描いた。実際の主計算は $\delta\le1/10$ で行う。}
+\end{panel}
+積分を $w$ で微分する。折れ目で左右の値は一致するので、動く端点からの寄与は打ち消し合う。左から順に
+\[\RRs\,g'_S(w)=\tfrac12\log a+\log(e_-/a)-\log(b/e_+)-\tfrac12\log(L/b)-S .\]
+平らな部分は微分に寄与しない。右辺を零にして整理する。
+\section{二分法を使わない形}\label{optimum}
+\begin{prop}[本巻での計算]
+主な選択で $n\ge10$ なら、$S=S_0,S_1$ のどちらでも最大化する重みと値は
+\[w_S=(abL)^{-1/4}e^{-S/2}\sqrt{1-\delta^2},\qquad g_S^*=\frac{2w_S-1/b-1/L}{\RRs}.\]
+\end{prop}
+\begin{proof}
+微分の式を零にすると $w^2=(1-\delta^2)e^{-S}/\sqrt{abL}$ を得る。$v_S=(abL)^{-1/4}e^{-S/2}$ と置く。折れ目が区間に入る条件を平方して解けば
+\[\delta<\frac{1-a^2v_S^2}{1+a^2v_S^2},\qquad \delta<\frac{b^2v_S^2-1}{b^2v_S^2+1}.\]
+前者の厳しい方は $S_0$ で $0.29578$ より大きく、後者は $S_1$ で $0.16611$ より大きい。よって仮定は満たされる。凹性から最大である。
+
+値を得るには積分から $w$ 倍の導関数を引く。各一次式の定数部分だけが残るので、$\RRs(g_S-wg'_S)$ は
+\[(1-\delta)(1/e_- -1/e_+)+2(1/e_+-1/b)+(1/b-1/L)\]
+である。$w=w_S$ を代入して主張を得る。
+\end{proof}
+六方向すべてでの係数は $s(n)=3(g_{S_0}^*+g_{S_1}^*)$。$n$ が増せば大きくなり、上限は $\delta=0$ で求まる。
+\begin{center}\small\begin{tabular}{lrrr}\toprule $n=14$&最適な $w_S$&$g_S^*$&方向の数\\\midrule 短い側&0.408512&0.309897&3\\長い側&0.310402&0.126544&3\\\bottomrule\end{tabular}\end{center}
+表は丸めてある。丸める前の値を用いると $s(14)=1.3093206784\ldots,\ \sinf=1.3196424166\ldots$ を得る。
+\exercises
+\begin{exercise}
+$\RRs$ を次数関数の積分から求めよ。
+\end{exercise}
+\begin{proof}[解答]
+全区間の $\int_1^Ldu/u^2$ に中央の $\int_a^bdu/u^2$ を一度加える。それぞれ $1-1/L,\ 1/a-1/b$ である。
+\end{proof}
+\begin{exercise}
+なぜ平らな部分があると微分の下界が重要になるか。
+\end{exercise}
+\begin{proof}[解答]
+高さ $1-\delta$ が下がると $I_2$ の値が下がる。$\delta$ の変化量に対する積分の変化量は、規格化後には高々 $\lambda$ 倍である。
+\end{proof}
+\begin{exercise}
+$w_{S_1}/w_{S_0}$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\exp(-(S_1-S_0)/2)=3^{-1/4}$。$n$ には依存しない。
+\end{proof}
+\begin{exercise}
+$s(n)$ と極限の差はどのくらいか。
+\end{exercise}
+\begin{proof}[解答]
+$\sinf-s(n)=6(v_{S_0}+v_{S_1})(1-\sqrt{1-n^{-2}})/\RRs$。根号を含む差を有理化すると $n^{-2}$ と同じ程度である。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{共通の素因子で何が変わるか}\label{c4}
+\Cl{原典 p.4 式(3)、pp.6–7 補題3.2。$m\ge9,\ n>m$ とし、主な区間の組を使う。付値は $v_p(p)=1$ に規格化する。以下の局所の量に $\log p$ を掛けて足す。}
+\section{まず五以上の素数を調べる}\label{good}
+$k=v_p(B')>0$ なら六つの単純な点で接近の深さは $k$、微分の下界は $k-1$ である。第3章で $n$ を固定して重みを $k$ 倍すると、規格化前に必要とする微分の下界は $k(1-1/n)$。実際の値が足りなくてもその差は高々 $(1-k/n)_+$。従って六点の合計として
+\[s(n)k-6\lambda(1-k/n)_+\]
+が使える。重みを零にすれば零も下界になる。特に $k\ge n$ なら補正は要らない。
+\begin{panel}
+\begin{tikzpicture}[x=.52cm,y=.40cm]
+\draw[ax](0,0)--(16,0)node[right]{$k$};\draw[ax](0,0)--(0,4.9);
+\draw[coral,very thick](0,4)--(14,0)--(15.3,0);
+\draw[slate,dashed](7,0)node[below]{$7$}--(7,2)--(0,2)node[left]{$3\lambda$};
+\node[left]at(0,4){$6\lambda$};\node[below]at(14,0){$14$};
+\node[tealbook]at(11.1,3.4){$n=14$};
+\end{tikzpicture}
+\captionof{figure}{橙の線は微分の下界の不足による補正だけを示す。$k=0$ は直線の切片を表し、実際の適用は $k\ge1$ である。}
+\end{panel}
+他方 $p\mid A'$ または $p\mid C'$ では分岐指数が六。付値を $k$ として、重み零で損失は $\lambda(6-k)_+$ 以下である。局所の根は深さ $k/6$、一つ当たりの不足は $(1-k/6)_+$、根が六個である。以上は \hotta{Hotta} p.11 式(8.4)、(8.5)の評価を使った。
+\section{約分をしない場所}\label{separate}
+$p\ge5,\ p\nmid d$ とする。$p\mid y$ なら $k\ge n v_p(y)$、従って $s(n)n v_p(y)$ を確保できる。$p\mid x$ なら $v_p(A')\ge m>6$ であり、分岐の損失は出ない。残るものは次の通りである。
+\begin{center}\small\begin{tabular}{ll}\toprule 由来&見積もり\\\midrule $(x-1)/g$ だけで $B'$ に入る&単純な六点に重み零でよい\\$(y-1)/g$ から $A'$ に入る&高々 $5\lambda v_p((y-1)/g)$ の損失\\$C'$ を割る&高々 $5\lambda v_p(C')$ の損失\\\bottomrule\end{tabular}\end{center}
+二と三では一律の費用 $12\lambda,9\lambda$ を原典に従って確保する。$p\mid y$ のときにも $k\ge n$ である。二では接近が $k-1$、三では $k-3/2$ になり、後者には二座標の共通分の総和 $3/2$ が加わる。必要な比較は
+\[\sinf+6\lambda/10<12\lambda,\qquad \tfrac32\sinf+3\lambda-\tfrac32<9\lambda.\]
+右辺から左辺を引くと順に $1.7951$、$1.1598$ より大きい。局所計算の参照先は Hotta の p.13 の表と p.15 第9.7節である。
+\section{両方の基数を割るとき}\label{common}
+$p\mid d$ とする。$p\nmid(x-1)(y-1)$ だから $h=v_p(d)=\min(mv_p(x),nv_p(y))\ge m$。約分は右辺の $\log A'+5\lambda\log C'$ を約分前より $(1+5\lambda)h\log p$ だけ減らす。一方 $B'$ からも同じ素因子が消える。右辺だけを小さくしてはならない。
+\begin{panel}
+\begin{tikzpicture}[x=.53cm,y=.55cm]
+\foreach \j/\k/\lab in {2/9/A,0/14/B}{
+\fill[coral!65](0,\j)rectangle(9,\j+.7);\fill[tealbook!70](9,\j)rectangle(\k,\j+.7);
+\node[left]at(0,\j+.35){$\lab$};\node[right]at(\k,\j+.35){$\k$};}
+\draw[slate,dashed](9,-.4)--(9,3.15);
+\node[below]at(4.5,-.25){$h=9$};\node[below]at(11.5,-.25){$r=5$};
+\end{tikzpicture}
+\captionof{figure}{付値だけをモデル化した図。橙の九段は両方から消える。青の五段を測るときの補正は、約分前の十四段の補正とは違う。}
+\end{panel}
+\paragraph{$h=nv_p(y)$ のとき}
+$B'$ には素因子が残らない。失う量は $\sinf h$ と、$A'$ を割る場合の高々 $5\lambda$。$p\mid C'$ なら既に $5\lambda\log C'$ に入っている。$m=13$ なら $h\ge n\ge14$ なので差し引き
+\[(1+5\lambda-\sinf)14-5\lambda>13.28 .\]
+\paragraph{$h=mv_p(x)<nv_p(y)$ のとき}
+$r=nv_p(y)-h$ と書く。$B'$ にだけ $r$ 段残る。原典の補題3.2では、二と三の基本費用を別に確保した上で、失う量を $\sinf h$ に表の右欄を足したもので抑えている。
+\begin{center}\small\begin{tabular}{ll}\toprule 場合&追加で失いうる量\\\midrule $p\ge5$&$6\lambda$\\$p=2,3,\ r=1,2$&$2\sinf$\\$p=2,\ r\ge3$&$\sinf+6\lambda$\\$p=3,\ r\ge3$&$3\sinf/2+6\lambda-3/2$\\\bottomrule\end{tabular}\end{center}
+例えば $p=2,\ r\ge3$ なら一段分と六点の補正を足す。表の最大値を $D$ とすると
+\[9(1+5\lambda-\sinf)-D>6.45 .\]
+従って $m\ge9$ の全域で約分の効果が損失を補う。$h=13$ なら同じ差は $10.64$ より大きい。
+\exercises
+\begin{exercise}
+$n=14,\ k=7$ で六点の補正はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$6\lambda(1-7/14)=3\lambda=50/61$。
+\end{proof}
+\begin{exercise}
+$v_p(A')=5$ のときと六のときの損失の上界を比べよ。$p\ge5$ とする。
+\end{exercise}
+\begin{proof}[解答]
+順に $\lambda$、零である。六に達すると各枝での深さが一に達する。
+\end{proof}
+\begin{exercise}
+$p\mid d$ が $(x-1)/g$ を割らない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+$p\mid x$ だから $p\nmid x-1$。その約数も割らない。
+\end{proof}
+\begin{exercise}
+$m=13$ で最初の場合の計算に十三でなく十四を使えたのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+消えた付値は $nv_p(y)$ の全体であり、$n>m=13$、$v_p(y)\ge1$ だからである。
+\end{proof}
+\chapter{小さい方の基数を上から抑える}\label{c5}
+\Cl{原典 p.7 式(7)、(8)と定理1.1(a)の証明。定数 $\Phi$ の和は Hotta 第1版 p.11 末尾。ここでも区間は $(4.5,1.8,3.8)$ の組を使う。}
+\section{逆数の軸で定数を計算する}\label{phi}
+$u$ の逆数を取ると $du/u^2$ の積分は向きを逆にして通常の長さで測れる。三つの区間と次数を $(l,h,z)$ で表し、
+\[\mathcal I=\{(1/L,1/b,1),(1/b,1/a,2),(1/a,1,1)\}\]
+と置く。$F(t)=t\log t,\ F(0)=0,\ \Gamma=\gamma_{\rm E}+\log(2\pi)$ とする。$2\RRs\Phi$ の評価に使う四つの量を次で定める。$I,J$ はそれぞれ $(l,h,z),(l',h',z')$ を表す。
+\[
+\begin{aligned}
+ D&=\tfrac12\sum_I z^2[F(h)-F(l)-F(h-l)-(h-l)\Gamma],\\
+ M&=-\tfrac12\sum_{h\le l'}zz'[F(h'-l)-F(l'-l)-F(h'-h)+F(l'-h)],\\
+ P&=\tfrac14\sum_{I,J}zz'[F(h+h')-F(h+l')-F(l+h')+F(l+l')],\\
+ T&=\sum_{I,J}zz'\sum_{p^j\le L,\ j\ge1}(\log p)\,|[l,h]\cap [l'/p^j,h'/p^j]|.
+\end{aligned}
+\]
+最後の絶対値は長さ。$M$ は左から右の組だけ、$P,T$ は対角も含めて九組ずつである。$p$ は素数なので最後の和を取る冪は $2,3,4$。
+\begin{panel}
+\begin{tikzpicture}[x=9cm,y=.55cm]
+\fill[tealbook!50](.26316,2)rectangle(.55556,2.67);
+\fill[coral!45](.27778,1)rectangle(.5,1.67);
+\fill[tealbook](.27778,0)rectangle(.5,.67);
+\foreach \x in {.27778,.5}{\draw[slate,dashed](\x,-.13)--(\x,2.8);}
+\node[left]at(.20,2.33){$I$};\node[left]at(.20,1.33){$J/2$};\node[left]at(.20,.33){共通部};
+\node[right]at(.58,2.33){$[5/19,5/9]$};
+\node[right]at(.58,1.33){$[5/18,1/2]$};
+\node[right]at(.58,.33){$2/9$};
+\end{tikzpicture}
+\captionof{figure}{$I$ を中央、$J$ を右端の区間としたときの $T$ の一項。共通部の長さに次数の積二と $\log2$ を掛ける。}
+\end{panel}
+\begin{center}\small\begin{tabular}{rrrr}\toprule $D$&$M$&$P$&$T$\\\midrule $-0.82947742$&$-0.63720531$&$0.27894341$&$0.62376695$\\\bottomrule\end{tabular}\end{center}
+$\Phi=(D+M+P+T)/(2\RRs)=-0.2634952882\ldots$。丸めた四項は検算用で、候補数の決定には丸める前の値を使う。
+\section{対数を一種類にする}\label{master}
+第2章の無限素点の評価と第4章の局所の和を合わせる。$E_n=1/(2^n-1)$ とおく。
+\[
+\begin{aligned}
+ C_n&=6(\tfrac14\log3+\Phi)+12\lambda\log2+9\lambda\log3\\
+    &\quad+3\log(1+E_n^{1/3})+\log(1+E_n).
+\end{aligned}
+\]
+これは原典の $\ccn(n)$。$\log A=m\log x+\log((y-1)/g)$、$C<x$ を使うと、式(7)は
+\[s(n)n\log y\le(m+5\lambda)\log x+(1+5\lambda)\log(y-1)+C_n .\]
+$\log x$ の上界を代入し、$\log(y-1)=\log y-\log(y/(y-1))$ とする。右辺で $\log(y/(y-1))$ に掛かる係数は
+\[\frac{m+5\lambda}{m-1}-(1+5\lambda)=\frac{1-5\lambda(m-2)}{m-1}<0 .\]
+そこで負の項を落とせる。こうして
+\[\mu(m,n)\log y<C_n,\quad \mu(m,n)=(s(n)-1)n-(1+5\lambda)\frac{n-1}{m-1}-5\lambda\]
+となる。$\mu>0$ なら $y$ に上界がつく。さらに $C_n/\mu<\log2$ なら $y\ge2$ に反する。
+\section{二つの境界点で無限範囲を除く}\label{corners}
+$m\ge13,\ n>m$ とする。$n$ を固定すれば $\mu$ は $m$ について増加する。$m$ を固定したときの $\mu(m,n+1)-\mu(m,n)$ は
+\[s(14)-1-\frac{1+5\lambda}{12}>0.11214\]
+以上である。これは $s(n+1)\ge s(n)\ge s(14)$ による。$C_n$ は正で減少する。
+\begin{center}\small\begin{tabular}{rrrrrr}\toprule $m$&$n$&$C_n$&$\mu$&$C_n/\mu$&$\exp(C_n/\mu)$\\\midrule 13&14&5.156981&0.401072&12.857981&383839.952\\33&35&5.041989&7.249622&0.695483&2.00468\\34&35&5.041989&7.325804&0.688251&1.99023\\13&70&5.041066&7.374792&0.683554&1.98090\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=.29cm,y=.073cm]
+\fill[mist](13,14)--(13,70)--(34,70)--(34,35)--cycle;
+\fill[tealbook!42](13,70)rectangle(43,86);
+\fill[coral!40](34,35)--(34,70)--(43,70)--(43,44)--cycle;
+\draw[ax](11,8)--(46,8)node[right]{$m$};\draw[ax](11,8)--(11,92)node[above]{$n$};
+\draw[slate](13,14)--(43,44);
+\fill[tealbook](13,70)circle(2pt);\fill[coral](34,35)circle(2pt);
+\foreach \x in {13,34,43}{\node[below]at(\x,8){$\x$};}
+\foreach \y in {14,35,70}{\node[left]at(11,\y){$\y$};}
+\node at(22,52){有限検査};\node at(27,78){$n\ge70$};
+\node[right]at(43,54){$m\ge34$};
+\end{tikzpicture}
+\captionof{figure}{点 $(13,70)$ と $(34,35)$ から右上へは $y<2$。薄い部分に残った格子点だけで $y$ の範囲を調べる。}
+\end{panel}
+\exercises
+\begin{exercise}
+$p^j=4$ の項に掛かる対数は $\log4$ か。
+\end{exercise}
+\begin{proof}[解答]
+$\log2$ である。和の重みは素数の対数で、冪の対数ではない。
+\end{proof}
+\begin{exercise}
+図の共通部から生じる $T$ の項を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\cdot1\cdot(2/9)\log2=(4/9)\log2$。
+\end{proof}
+\begin{exercise}
+$\mu(13,14)$ の符号が後でなぜ重要か。
+\end{exercise}
+\begin{proof}[解答]
+そこが考えている範囲の最小値である。正なら他のすべての格子点でも正で、割るときに向きが変わらない。
+\end{proof}
+\begin{exercise}
+$(33,35)$ と $(34,35)$ を丸め過ぎると何を見落とすか。
+\end{exercise}
+\begin{proof}[解答]
+どちらも $\exp(C_n/\mu)$ を整数へ四捨五入すれば二になる。前者は二を許し、後者は許さない。
+\end{proof}
+\chapter{四十万余りの候補を検査する}\label{c6}
+\Cl{原典 pp.7–8、表1。$\mu>0$ の場合の $Y(m,n)=\lfloor\exp(C_n/\mu(m,n))\rfloor$ を使う。本章の計数は式から別に作り、\auxrep{著者の公開表} と突き合わせた。}
+\section{残った三つ組を数える}\label{enumerate}
+$13\le m\le33,\ m<n\le69$ を順に動かす。$Y<2$ なら候補はない。$Y\ge2$ なら $2,\ldots,Y$ の $Y-1$ 個である。$\exp(C_n/\mu)$ がちょうど整数でもそれを含める方が検査範囲として安全である。
+\begin{center}\small\begin{tabular}{rrrrrr}\toprule $m$&$Y(m,m+1)$&個数&$m$&$Y(m,m+1)$&個数\\\midrule 13&383839&402537&20&6&41\\14&978&1714&21&5&33\\15&110&351&22&4&27\\16&35&166&23&3&21\\17&17&101&24&3&18\\18&11&71&25&3&14\\19&8&54&26–33&2&53\\\bottomrule\end{tabular}\end{center}
+右下は八つの行の合計。本巻の計算では $Y\ge2$ を与える $(m,n)$ は四百二十八組である。三つ組の総数は $402537+2664=405201$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=.39cm,y=.7cm]
+\foreach \i/\a in {0/5.584,1/4.181,2/3.344,3/2.789,4/2.393,5/2.097,6/1.863,7/1.681,8/1.531,9/1.398,10/1.301,11/1.204,12/1.114}{
+\fill[tealbook!72](\i*1.7,0)rectangle(\i*1.7+1,\a);
+\node[below,font=\scriptsize]at(\i*1.7+.5,0){\pgfmathparse{int(\i+14)}\pgfmathresult};}
+\draw[ax](-.3,0)--(22.5,0)node[right]{$n$};
+\foreach \i in {1,2,3,4,5}{\node[left]at(-.26,\i){$10^{\i}$};\draw[slate!45,dotted](-.2,\i)--(21.6,\i);}
+\end{tikzpicture}
+\captionof{figure}{$m=13$ での $Y(13,n)$ の初めの部分。縦は常用対数目盛り。最初の二本だけで $383838+15177=399015$ 個を占める。}
+\end{panel}
+\clearpage
+\section{整数だけで床を取る}\label{exactroot}
+$T=N_n(y)$ を整数で求める。$k=m-1$ とする。$\ell^k\le T<r^k$ となる両端を作り、中点を切り捨てた整数 $z$ について $z^k$ と $T$ を比べる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\ell=0,\ r=1$\\右端を倍増};\node[alt,text width=31mm](b)at(4.6,0){$z=\floor{(\ell+r)/2}$\\$z^k$ と比較};\node[blk,text width=31mm](c)at(9.2,0){$r=\ell+1$\\候補は $\ell$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右端の倍増は $r^k>T$ となった時点で終える。以後は半分ずつ範囲を狭める。}
+\end{panel}
+\begin{example}[十進法の近似値に頼らない]
+$m=13,\ n=14,\ y=383839$ では、$T=(383839^{14}-1)/383838$。両端の比較で
+\[1120714^{12}\le T<1120715^{12}\]
+を得る。これで $x$ の候補は $1120714$。しかし $N_{13}(1120714)$ は $T$ と一致しない。最後の比較は $(x-1)T=x^m-1$ という整数の等式でよい。
+\end{example}
+\paragraph{追試の手順}
+次は表を与えた後の検査である。$\mathtt{iroot}(T,k)$ は上の整数根を返すものとする。各行の上限を一個多く取っても、解の見落としにはつながらない。
+\begin{verbatim}
+for m in range(13, 34):
+    for n in range(m + 1, 70):
+        for y in range(2, Y(m, n) + 1):
+            T = (y**n - 1) // (y - 1)
+            x = iroot(T, m - 1)
+            assert x**(m-1) <= T < (x+1)**(m-1)
+            assert x <= y or (x-1)*T != x**m - 1
+\end{verbatim}
+\section{何を独立に確認できるか}\label{checks}
+本巻では第3章の重みを使い、定数項は誤差を含む区間で計算した。上限を整数に下ろすときは両側で同じ整数に確定することを確認した。公開表の四百二十八組と各上限はすべて一致した。
+
+整数根を計算すると、$405201$ 個中 $253$ 個では候補が $x\le y$ であった。他の $404948$ 個でも元の等号は一つも成立しなかった。比較のため同じ検査を $(3,5,2),(3,13,2)$ に施すと、確かに $5,90$ が復元され等号が成立した。
+\notice{形式化の範囲}{\leanrep{公開された Lean の定理} には、上限、二方向の打切り、有限部分での不一致が仮定として入る。そこで形式化されたのは、それらを受けて全範囲を覆う推論である。数値の正しさは個別に確認する必要がある。}
+\exercises
+\begin{exercise}
+$Y=2$ の行は何個の候補を与えるか。
+\end{exercise}
+\begin{proof}[解答]
+一個である。下端は $y=2$ であり、$y=1$ を含めない。
+\end{proof}
+\begin{exercise}
+整数根の二分法で $z^k=T$ なら、どちらの端を $z$ にしてよいか。
+\end{exercise}
+\begin{proof}[解答]
+左端を $z$ にすれば不変条件が保たれる。ちょうど冪ならその場で返してもよい。
+\end{proof}
+\begin{exercise}
+$m=13,n=14,y=3$ で $x$ と $T-N_m(x)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$3^{12}<N_{14}(3)<4^{12}$ だから $x=3$。差は $3^{13}=1594323$ である。
+\end{proof}
+\begin{exercise}
+$x=1$ のまま $(x-1)T=x^m-1$ だけを検査すると何が起こるか。
+\end{exercise}
+\begin{proof}[解答]
+両辺が必ず零になる。$x>y\ge2$ を前もって課す必要がある。
+\end{proof}
+\chapter{二進法では何桁から消えるか}\label{c7}
+\Cl{原典 pp.7–8、定理1.1(b)(c)、表2。$m=9,10,11,12$ を扱う。はじめに $y=2$ に限り、その後は一般の $y$ に戻す。}
+\section{負の項を捨てる前に戻る}\label{binary}
+$y=2$ なら $g=1,\ \log(y-1)=0$。また $x^{m-1}<2^n-1$ から $\log x<n(\log2)/(m-1)$。第5章の式(7)に直接入れると、解があれば
+\[D_m(n)=\left(s(n)-\frac{m+5\lambda}{m-1}\right)n\log2-C_n<0 .\]
+式(8)で $y=2$ と置くときには、すでに $\log(y/(y-1))$ の負の項を捨てている。ここではその分も残せる。
+\begin{center}\small\begin{tabular}{rrrrr}\toprule $m$&$n_0$&$D_m(n_0-1)$&$D_m(n_0)$&残る組数\\\midrule 9&305&$-0.014307$&$0.002258$&295\\10&129&$-0.017859$&$0.021556$&118\\11&88&$-0.050115$&$0.007620$&76\\12&70&$-0.061486$&$0.011266$&57\\\bottomrule\end{tabular}\end{center}
+$n=n_0$ で正なら括弧内が正。$s(n)$ が増加し $C_n$ が減るので、それ以降の全域が除かれる。各行で $m<n<n_0$ の組だけを試せばよい。
+\begin{panel}
+\begin{tikzpicture}[x=.026cm,y=.64cm]
+\foreach \y/\m/\n in {3/9/305,2/10/129,1/11/88,0/12/70}{
+\draw[slate!50](0,\y)--(325,\y);
+\draw[very thick,tealbook](\m+1,\y)--(\n-1,\y);
+\draw[fill=white,coral](\n,\y)circle(2pt);
+\node[left]at(0,\y){$m=\m$};\node[right,fill=white]at(\n+3,\y){$\n$};}
+\end{tikzpicture}
+\captionof{figure}{青の区間で整数根を計算する。橙の白丸は解析的に除外できる最初の $n$ を示し、検査に含めない。}
+\end{panel}
+\section{最後の二進法の候補}\label{endpair}
+$m=9,\ n=304$ としよう。$304=8\cdot38$ だから
+\[N_{304}(2)=2^{304}-1=(2^{38})^8-1 .\]
+八乗根の床は $x=2^{38}-1=274877906943$。この大きさでも、長い整数を展開する必要はない。$X=x+1$ とすれば
+\[X^8-N_9(x)=\sum_{j=1}^7\left(\binom8j-1\right)x^j\ge7x>1 .\]
+従って $N_9(x)<X^8-1$ である。
+\begin{corollary}[八の倍数に限らない補足]
+$m\ge3$ かつ $m-1\mid n$ のとき、二進法の解はない。
+\end{corollary}
+\begin{proof}
+$X=2^{n/(m-1)}$ とする。$X^{m-1}-1$ の $(m-1)$ 乗根の床は $x=X-1$。$x>2$ を満たさなければ終わり。満たせば同じ二項展開で $X^{m-1}-N_m(x)\ge(m-2)x>1$。
+\end{proof}
+本巻ではこの除外も含め、四行の全 $546$ 組を整数で照合した。$x>2$ に反する組は順に $3,4,4,5$。どの組にも解はなかった。第6章と合わせて原典の定理1.1(b)が得られる。
+\section{基数を固定しない中間の範囲}\label{intermediate}
+原典の計算資料では六組の区間を比較する。著者の公開表のうち、一般の基数を検査できる大きさにした $558$ 行は、第3章の一組だけでも上限が同じとなる。第5章の式(8)を使い、第6章の方法で以下を検査した。
+\begin{center}\small\begin{tabular}{rrrrr}\toprule $m$&検査開始の $n$&最初の $Y$&$y<2$ となる $n$&検査個数\\\midrule 9&61&1589608&350&2829197\\10&27&1560509&148&1828716\\11&19&2850740&102&3008109\\12&16&417007&81&446184\\\bottomrule\end{tabular}\end{center}
+四行で $8112206$ 個、等号を満たすものは零であった。各行の右端より先に追加検査が必要ないのは、$\mu$ が正の範囲では増加を続けるためである。実際
+\[\mu(m,n)=\left(s(n)-1-\frac{1+5\lambda}{m-1}\right)n+\frac{1-5\lambda(m-2)}{m-1} .\]
+定数項は負なので、$\mu>0$ なら括弧内は正である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$m=12$\\$13\le n\le15$};\node[alt,text width=31mm](b)at(4.6,0){$16\le n\le80$\\整数根で照合};\node[blk,text width=31mm](c)at(9.2,0){$81\le n$\\$y<2$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{型を $m=12$ に固定したときの区分。中央と右が定理1.1(c)の除外範囲。左も $y=2$ の場合は既に除外した。}
+\end{panel}
+\notice{どこまでが原典か}{最終行は原典が定理1.1(c)で明示した検査。上三行の全候補の代入は本巻で行った補足である。表より小さい $n$ にこれを延ばしたり、$m=4,\ldots,8$ に適用したりはできない。必要な不等式と探索の範囲を改めて調べる必要がある。}
+\exercises
+\begin{exercise}
+$m=9$ の残りが $295$ 組であることを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$10\le n\le304$ なので $304-10+1=295$。
+\end{proof}
+\begin{exercise}
+$m=3$ の二進法で、補足から何が分かるか。
+\end{exercise}
+\begin{proof}[解答]
+$m-1=2$ なので偶数の $n$ は除外される。既知の $5,13$ はどちらも奇数。
+\end{proof}
+\begin{exercise}
+$m=12,\ n=16$ での検査個数はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$Y=417007$ なので $417006$ 個である。これは $16\le n\le80$ の全検査の約 $93.5\%$ を占める。
+\end{proof}
+\begin{exercise}
+$m=9,\ n=60$ は最後の表のどこに入るか。
+\end{exercise}
+\begin{proof}[解答]
+一般基数では表の検査範囲より手前にある。$y=2$ なら最初の表の $295$ 組に含まれる。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{二つの表示と候補}
+\begin{indexsheet}
+\indexrow{repunit}{repunit}{一だけの表示}{1 要旨}
+\indexrow{known}{repunit representations}{レピュニット表示}{1 序論}
+\indexrow{known}{integer solutions}{整数解}{1 序論}
+\indexrow{known}{exponential Diophantine equation}{指数型方程式}{1 要旨}
+\indexrow{scope}{conditional on}{仮定の下で}{2 第1.1節前}
+\indexrow{scope}{high-exponent}{高い指数の}{2 定理1.1}
+\indexrow{scope}{binary base}{二進法の基数}{2 定理1.1}
+\indexrow{scope}{intermediate exponents}{中間の指数}{2 定理1.1}
+\indexrow{clearing}{clearing denominators}{分母を払うこと}{5 第3節}
+\indexrow{clearing}{coprime ternary equation}{互いに素な三項の式}{5 第3節}
+\indexrow{floorroot}{unique integer candidate}{唯一の整数候補}{3 §1.2}
+\indexrow{floorroot}{algebraic reduction}{代数的な帰着}{6 補題3.1}
+\indexrow{floorroot}{unique integer root}{唯一の整数根}{6 補題3.1}
+\indexrow{floorroot}{binomial theorem}{二項定理}{6 補題3.1}
+\indexrow{quotient}{root sum}{根についての和}{6 §3.1}
+\end{indexsheet}
+\clearpage
+\section*{六次の被覆と積分}
+\begin{indexsheet}
+\indexrow{fiber}{genus}{種数}{4 §2.1}
+\indexrow{fiber}{simple points}{単純な点}{4 §2.1}
+\indexrow{fiber}{ramification lists}{分岐指数の一覧}{4 §2.1}
+\indexrow{marks}{rational targets}{有理な標的}{4 §2.1}
+\indexrow{marks}{short lines}{短い側の直線}{4 §2.1}
+\indexrow{marks}{long lines}{長い側の直線}{4 §2.1}
+\indexrow{marks}{nonrational}{非有理な}{6 §3.1}
+\indexrow{arch}{archimedean}{無限素点での}{6 §3.1}
+\indexrow{order}{rational flags}{有理な旗}{3 §2.1}
+\indexrow{order}{step function}{階段関数}{3 §2.1}
+\indexrow{order}{reciprocal frequency}{周波数の逆数}{3 §2.1}
+\indexrow{gain}{contact}{接近の深さ}{4 §2.1}
+\indexrow{gain}{flag weight}{旗の重み}{4 §2.1}
+\indexrow{optimum}{finite limit}{有限の極限}{4 §2.1}
+\indexrow{optimum}{nondecreasing}{広義単調増加}{4 §2.1}
+\end{indexsheet}
+\clearpage
+\section*{局所の評価と有限検査}
+\begin{indexsheet}
+\indexrow{good}{good prime}{良い素数}{4 §2.1}
+\indexrow{good}{zero weight}{零の重み}{4 式(3)の後}
+\indexrow{good}{ramification index}{分岐指数}{4 式(3)の後}
+\indexrow{separate}{local contributions}{局所的な寄与}{6 §3.1}
+\indexrow{common}{common-prime safety}{共通素因子の処理}{6 補題3.2}
+\indexrow{common}{net savings}{差引き減少分}{6 補題3.2}
+\indexrow{phi}{reflection sign}{反射項の符号}{3 §2.1}
+\indexrow{master}{coefficient}{係数}{7 式(7)の後}
+\indexrow{corners}{boundary corners}{境界の二点}{7 §3.2}
+\indexrow{enumerate}{triples}{三つ組}{7 定理1.1(a)}
+\indexrow{exactroot}{arbitrary-precision}{任意精度の}{7 定理1.1(a)}
+\indexrow{checks}{formalization}{形式化}{3 §1.3}
+\indexrow{binary}{binary specialization}{二進法への特殊化}{7 §3.2}
+\indexrow{endpair}{binary pairs}{二進法の場合の組}{8 定理1.1(b)}
+\indexrow{intermediate}{effective}{有効な}{8 表2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Minh Khoa Pham, \orig{\textit{Spectral Height Bounds for Goormaghtigh's Conjecture and Powerful Repunits}}（Hexagon 2612.03209v1）。
+
+\paragraph{定理から計算へ}
+原典の定理1.1を中心に読んだ。定理1.2は $m=3$ に十二次の別の写像を使う。定理1.3は二つの表示を比べる代わりに、一つのレピュニットの各素因子が二回以上現れるかを扱う。それぞれの仮定は p.2 で確認できる。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典の箇所&主題&本巻\\\midrule pp.1–2 式(1)、定理1.1&条件と二つの例&序章\\pp.5–6 補題3.1&分母と整数根&第1章\\pp.3–4 式(3)&六方向の測定&第2、3章\\pp.6–7 補題3.2&共通素因子&第4章\\p.7 式(7)、(8)&基数の上界&第5章\\pp.7–8 表1、2&有限検査の範囲&第6、7章\\p.13 第6節&形式化の仮定&第6章\\\bottomrule\end{tabular}\end{center}
+\paragraph{参照先の節番号}
+原典 p.4 では Hotta の第2節や第4節を指すが、\hotta{Hexagon 2612.02415v1} では座標と方向は p.4、積分と定数は p.11、二と三の評価は pp.13、15 の第9節で確認できる。高さ不等式の出発点は \spectralref{2026年12月14日版} p.12 補題2.4、p.18 定理3.3である。
+\paragraph{公開資料との照合}
+\auxrep{著者の資料} は版 \texttt{80d9611} に固定した。論文の組版原稿は第1版と同一。第3章の式で別に再計算した一般範囲と中間の指数の計九百八十六行を公開表と照合し、一致を確認した。
+\notice{仮定と検算}{本巻で再計算したのは定理1.1にかかわる範囲である。引用したスペクトル不等式は原典通り仮定として置き、形式化の再実行はしていない。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
