@@ -1,0 +1,958 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第86巻　算術テンソル幾何と射影順序と状態準備の費用　v01},pdfsubject={ベル対を買う前に何を知ればよいか},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第86巻\quad 算術テンソル幾何と射影順序と状態準備の費用}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.05474v1}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.05474v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\lp}{\log_2}
+\newcommand{\Gh}{\mathsf{GHZ}}
+\newcommand{\Co}{\mathcal C}
+\newcommand{\Ord}{\mathscr O}
+\newcommand{\Ors}{\mathcal U}
+\newcommand{\MST}{\mathrm{MST}}
+\newcommand{\BC}{\mathsf C}
+\newcommand{\prj}{\operatorname{pr}}
+\newcommand{\bbt}{\boldsymbol\theta}
+\newcommand{\comp}{\mathsf c}
+\newcommand{\supps}{\operatorname{supp}}
+\newcommand{\suco}{\mathcal K}
+\newcommand{\ordset}{\mathcal O}
+\newcommand{\kit}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ndsq}{\foreach \x/\y/\k/\a in {0/0/A/below,2/0/B/below,2/2/C/above,0/2/D/above}{\fill[ink](\x,\y)circle(2pt) node[\a]{$\k$};}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,86};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第86巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){射影順序と状態準備の費用};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){ベル対を買う前に何を知ればよいか};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\coordinate(A)at(-24,-6);\coordinate(B)at(12,-18);\coordinate(C)at(24,18);\coordinate(D)at(-12,30);
+\fill[sea,opacity=.12](A)--(B)--(C)--(D)--cycle;
+\draw[white,opacity=.8](A)--(B)--(C)--(D)--cycle;
+\draw[sun,line width=1mm](A)--(D)--(B)--(C);
+\draw[white,->,>=Stealth](-49,-30)--(49,-30)node[right]{$y$};
+\foreach \p/\x/\a in {A/-24/left,D/-12/above,B/12/right,C/24/right}{
+\draw[dashed,sea](\p)--(\x,-30);
+\fill[sea](\p)circle(1.6mm)node[\a=1.8mm,white]{$\p$};
+\fill[sun](\x,-30)circle(1.35mm)node[below=1.5mm,white]{$\p$};}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle C_1=\mathsf C_x,\qquad C_k\ge H_x,\qquad C_{\#\mathcal O}=H_x$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 四つの研究室に同じ量子状態を一つずつ配るのと、四つで一つの量子状態を共有させるのとでは、必要な通信が違う。後者の準備に使うベル対を、二つの研究室の影の距離で買うとしよう。光の向きが分かるのは購入の後だが、その前に短い知らせを受け取れる。
+
+知らせは何種類あれば十分だろうか。距離を細かく伝えなくても、研究室を影の順に並べれば最小費用に届く。逆に、順序を知らせるだけの種類数が本当に必要となる量子状態もある。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Jiankun Su, \orig{\textit{Beyond Bipartite Cuts: The Geometry of Multipartite Entanglement Costs}}（Hexagon 2612.05474v1）。\sourcepageref{2026年12月21日公開の初版}。主に人が執筆し、全体を人が確認し理解したとの申告がある。定理5を中心に、三角形で二種類、正方形で二、三種類を許す場合の費用を本巻で計算する。
+\section*{前提と範囲}
+行列の特異値、確率と期待値を使う。\bookref{75-事後選択回路の忠実度}{第75巻}の忠実度、\bookref{79-途中観測と二経路の幅}{第79巻}の途中観測との違いは、結果を知る前に通信資源の購入を済ませる点にある。対数は底二を用いる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{青緑が正方形の四頂点、下の橙の点がその射影である。横座標の増す順に結ぶと、橙の道は $A,D,B,C$ と対角線を横切る。向きを逆にしても買う辺は同じでよい。}
+\chapterfree{価格が決まる順序を追う}\label{map}
+\noindent 一つの切断での必要量を積み上げ、全方向の平均を計算する。次に、いつ何を購入できるかを指定して、その平均に達する方法と必要な情報量を調べる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　準備と購入}\\ベル対を配る時点、情報が公開される時点を区別する};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　符号の状態}\\部分群の剰余類を数え、切断での階数を知る};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　ガウス切断}\\しきい値の積分を\\方向の平均に直す};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　直線上の購入}\\順に圧縮して転送し\\逆向きには階数で抑える};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　分割下界}\\複数の組にまたがるベル対をまとめて数える};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　全域木の候補}\\最安の木と\\通知の種類数};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　三角形の費用}\\買わない辺を\\二候補から選ぶ};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　正方形の四順序}\\全域木を分類し、通知が二、三種類のときも解く};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第2章で算術テンソル幾何の公式を使い、第3–5章で費用との一致条件を調べる。第6、7章の数値は全域木の公式から計算し直せる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　購入してから方向が分かる}\label{zero}
+\Cl{原典 pp.1–2 の費用の規約、pp.9–10 第4節。ここでは三点の小さな例から始める。}
+\section{一対と一つの共有状態}\label{setup}
+研究室 $A,B$ の間にベル対を一つ用意するとは、二つの量子ビットを
+\[\Phi_2=\frac{\ket{0}_A\ket{0}_B+\ket{1}_A\ket{1}_B}{\sqrt2}\]
+という状態で共有することである。$\ket{0},\ket{1}$ は正規直交基底である。三つの研究室にまたがる目標の例として
+\[\Gh_3=\frac{\ket{000}+\ket{111}}{\sqrt2}\]
+を取る。ここで $\ket{abc}$ は各室の $\ket a,\ket b,\ket c$ のテンソル積で、二項は重ね合わせである。公平なコインの結果を全員に知らせて得られる確率混合とは異なる。
+\begin{example}[二対で作る]
+$B$ が手元で三量子ビットの目標を作り、両端の量子ビットを一つずつ $A,C$ にテレポートする。$AB,BC$ にそれぞれ一対が要る。三角形のどの頂点を出発点にしてもよい。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\p in {0/A,1/B,2/C}{
+\begin{scope}[xshift=4.2*\i cm]
+\coordinate(A)at(0,0);\coordinate(B)at(1.25,2.165);\coordinate(C)at(2.5,0);
+\draw[slate!55,dashed](A)--(B)--(C)--cycle;
+\ifcase\i\draw[tealbook,line width=2pt](B)--(A)--(C);\or
+\draw[tealbook,line width=2pt](A)--(B)--(C);\or
+\draw[tealbook,line width=2pt](A)--(C)--(B);\fi
+\foreach \k/\d in {A/below,B/above,C/below}{\fill[ink](\k)circle(2.1pt)node[\d]{$\k$};}
+\fill[coral](\p)circle(3pt);
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{橙が準備を始める研究室で、実線一本につきベル対一つ。破線の一辺を買わずに済む。}
+\end{panel}
+\section{お金と情報の順番}\label{timing}
+各室の位置を相異なる点 $x_1,\ldots,x_p$ とする。差ベクトルの張る実空間から単位球面上で一様に方向 $\theta$ を選ぶ。正の定数 $c$ で規格化して $y_i=\theta\cdot x_i/c$ と置く。二室間の一対の価格は $\abs{y_i-y_j}$。$c$ は平均価格が通常の距離になるように第2章で決める。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){方向を一度選ぶ\\通知は $k$ 種類};\node[alt,text width=31mm](b)at(4.6,0){ベル対を購入\\各辺で $m_{ij}$ 個};\node[blk,text width=31mm](c)at(9.2,0){方向を公開\\局所操作と通信};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中央では通知に応じて購入量を決める。右の操作で起こったことに応じた追加購入や返金はない。}
+\end{panel}
+ブロックごとに目標を $n$ 個用意する。方向はこのブロックで一つ。知らせは方向だけを見て送る公開の記号で、最大 $k$ 通りに分けてよい。$\theta$ の選び方以外に共通の乱数を使うなら、方向とは独立にする。局所操作と古典通信（LOCC）は無料で、局所補助系は許す。ほかの共有資源、外部の中継点、事後選択は用いない。
+\section{何を最小にするか}\label{price}
+目標ベクトルを $\ket{\xi}$、その $n$ 個分を $\ket{\xi_n}$ と書く。全出力状態 $\rho$ の忠実度と、購入したベル対の費用は
+\[F_n=\bra{\xi_n}\rho\ket{\xi_n},\qquad W_n=\sum_{i<j}m_{ij}\abs{y_i-y_j}.\]
+$F_n$ はすべての分岐を確率で平均した出力で測る。各辺の $m_{ij}$ は非負整数である。
+\begin{definition}[通知の種類を制限した平均費用]
+$\E F_n\to1$ を満たす方式全体で $\limsup_{n\to\infty}\E W_n/n$ の下限を取り $C_k$ とする。通知方法も $n$ ごとに変えてよい。通常のユークリッド距離で購入する費用を $\BC_x$ と書く。
+\end{definition}
+$k=1$ は事前の情報がないことを表す。二種類なら一ビット送れる。$k$ は記号の個数なので、三種類と三ビットは区別する。
+\exercises
+\begin{exercise}
+四種類の知らせを固定長の二進列で送るのに何ビット要るか。
+\end{exercise}
+\begin{proof}[解答]
+二ビットで四通りを表せる。
+\end{proof}
+\begin{exercise}
+$y_A=0,y_B=3,y_C=1$ のとき、図の三通りの費用を左から求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$3+1=4$、$3+2=5$、$1+2=3$。中央の射影座標を持つ $C$ から送るのが最も安い。
+\end{proof}
+\begin{exercise}
+方向に応じて費用を払うなら、なぜ購入量を決めた後も費用が変わるのか。
+\end{exercise}
+\begin{proof}[解答]
+数量 $m_{ij}$ を固定しても単価 $\abs{y_i-y_j}$ は方向で変わるため。
+\end{proof}
+\chapter{一様な符号状態を切る}\label{c1}
+\Cl{原典 p.9 第4節の冒頭。一般の有限アーベル群で扱い、二進符号の小さい例で確かめる。}
+\section{一語を各室の基底に分ける}\label{state}
+各室 $i$ に有限アーベル群 $A_i$ の元で番号を付けた正規直交基底を用意する。積群の部分群 $C\le\prod_i A_i$ を符号と呼び、次の一様な重ね合わせを作る。
+\[\ket C=\frac1{\sqrt{\abs C}}\sum_{a\in C}\ket{a_1}\otimes\cdots\otimes\ket{a_p}.\]
+例えば全室で $A_i=\Z/2\Z$ とし、全員が同じビットを持つ二語だけを残せば $\Gh_p$ である。全員が零の語しか許さないと積状態になる。
+室の集合を $S$ とその補集合 $S^c$ に分ける。$S$ 側にある語の断片を行、反対側を列とした係数行列に特異値分解を施すと
+\[\ket C=\sum_{j=1}^r\sigma_j\ket{u_j}_S\ket{v_j}_{S^c}\]
+となる。$\sigma_j>0$ で二つのベクトル族はそれぞれ正規直交する。これが Schmidt 分解で、$r$ は Schmidt 階数である。$f(S)=\lp r$ と定める。
+\begin{example}[偶数パリティの三ビット]
+$C=\{000,011,101,110\}$ を一室目で切る。列を $00,01,10,11$ と並べると
+\[M=\frac12\begin{pmatrix}1&0&0&1\\0&1&1&0\end{pmatrix},\qquad MM^*=\frac12 I_2 .\]
+よって非零の特異値は二つとも $1/\sqrt2$ で $f(\{1\})=1$。四語の個数をそのまま階数にすることはできない。
+\end{example}
+\section{長方形のかたまりを数える}\label{cosets}
+$K_S=\{a\in C:a_i=0\ (i\notin S)\}$ とする。$K_S$ は反対側で何も変えずに、こちらだけで変更できる語の集まりである。$K_{S^c}$ との共通部分は零だけである。
+\begin{prop}[切断の階数]
+\[r=\frac{\abs C}{\abs{K_S}\abs{K_{S^c}}}=\frac{\abs{\prj_S C}\abs{\prj_{S^c} C}}{\abs C}.\]
+すべての非零 Schmidt 係数は $1/\sqrt r$ である。
+\end{prop}
+\begin{proof}
+一語 $a$ に $K_S+K_{S^c}$ を加えた剰余類を考える。行は $a$ の行から $K_S$ だけ、列は $a$ の列から $K_{S^c}$ だけ独立に動き、その全組合せが符号語になる。
+二つの剰余類で同じ行が現れれば、対応する二語の差は $K_{S^c}$ に入るから同じ剰余類である。列でも同様。従って行と列を並べ替えると同じ大きさの定数長方形が互いに重ならず並ぶ。各長方形は階数一で、その特異値は $\sqrt{\abs{K_S}\abs{K_{S^c}}/\abs C}$。長方形の個数が最初の式になり、射影の核を数えれば第二式が出る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.48cm,y=.48cm]
+\foreach \x in {0,11}{
+\draw[slate!40](\x,0)grid[xstep=.48cm,ystep=.48cm](\x+8,4);}
+\foreach \a/\b in {0/3,3/3,4/3,7/3,1/2,2/2,5/2,6/2,0/1,3/1,4/1,7/1,1/0,2/0,5/0,6/0}{\fill[tealbook](\a+.1,\b+.1)rectangle(\a+.9,\b+.9);}
+\draw[go](8.3,2)--(10.7,2);
+\foreach \a in {0,...,3}{\foreach \b in {0,1}{\fill[tealbook](11.1+\a,2.1+\b)rectangle(11.9+\a,2.9+\b);\fill[coral](15.1+\a,.1+\b)rectangle(15.9+\a,.9+\b);}}
+\end{tikzpicture}
+\captionof{figure}{二行四列の長方形が二つある例。色は非零成分の位置を示す。行と列の置換で階数は変わらない。}
+\end{panel}
+\section{切断エントロピーと積}\label{flat}
+片側の縮約密度行列の非零固有値は $\sigma_j^2=1/r$ である。従って切断エントロピーは
+\[-\sum_j\sigma_j^2\lp(\sigma_j^2)=-r\frac1r\lp(1/r)=f(S).\]
+符号を平行移動しても各室の基底を並べ替えるだけである。各室で別のユニタリ変換をしても、切断の特異値と準備費用は変わらない。
+独立な二状態を同じ室に置くと、係数行列はテンソル積になり階数は掛け算となる。従って $f$ は足し算となる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){単一の切断\\階数 $r$};\node[alt,text width=31mm](b)at(4.6,0){独立な $n$ 個\\階数 $r^n$};\node[blk,text width=31mm](c)at(9.2,0){対数を取る\\$n f(S)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{ベル対が切断を一本横切ると二倍、両端が同じ側なら一倍となる。}
+\end{panel}
+後で使う二例を表にする。$\one$ は括弧内の条件を満たせば一、それ以外なら零を与える。
+\begin{center}\small\begin{tabular}{ll}\toprule 状態&$f(S)$\\\midrule $i,j$ の間の一対&$\one\{\#(S\cap\{i,j\})=1\}$\\$\Gh_p$&$\one\{\varnothing\ne S\ne\{1,\ldots,p\}\}$\\\bottomrule\end{tabular}\end{center}
+\exercises
+\begin{exercise}
+全語を許す符号の $r$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$K_S+K_{S^c}=C$ なので剰余類は一つ、階数一。
+\end{proof}
+\begin{exercise}
+偶数パリティの例で $K_{\{2,3\}}$ を書け。
+\end{exercise}
+\begin{proof}[解答]
+$\{000,011\}$。第一成分が零の語である。
+\end{proof}
+\begin{exercise}
+三角形の三辺に一対ずつある状態を一頂点で切ると $f$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+ちょうど二対が横切るので二。
+\end{proof}
+\begin{exercise}
+二つの室に同じ三値の文字を一様に共有させたとき、$n$ 個の切断階数はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+一個で三なので $3^n$。対数は $n\lp 3$ である。
+\end{proof}
+\chapter{ガウス切断公式を料金に読み替える}\label{c2}
+\Cl{原典 p.9 式（15）と文献 [11] p.92 定理A.1。射影価格を規格化し、三角形で積分を確かめる。}
+\section{一対の期待額を合わせる}\label{direction}
+位置の差が張る空間の次元を $d$ とし、原点を一点に移して考える。$\theta$ はその単位球面で一様な方向。正規直交座標を選んで
+\[c=\E_\theta\abs{\theta_1},\qquad y_i=\theta\cdot x_i/c\]
+と置く。任意のベクトル $u$ を第一軸に平行にする回転で分布が変わらないため
+\[\E_\theta\abs{\theta\cdot u}=c\norm u_2,\qquad \E_\theta\abs{y_i-y_j}=\norm{x_i-x_j}_2.\]
+\begin{example}[平面と直線]
+平面なら $\theta=(\cos\phi,\sin\phi)$ であり
+\[c=\frac{4}{2\pi}\int_0^{\pi/2}\cos\phi\,d\phi=\frac2\pi .\]
+従って単位長の辺でも方向により零から $\pi/2$ までの価格があり得る。直線なら向きは二通りで $c=1$、どちらの向きでも費用は一定である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](0,0)--(5,0);
+\draw[go](0,0)--(4,2)node[right]{$u$};
+\draw[slate,dashed](4,2)--(4,0);
+\draw[coral,thick,|-|](0,-.35)--(4,-.35)node[midway,below]{$\abs{\theta\cdot u}$};
+\draw[->,>=Stealth,slate](.8,0)arc[start angle=0,end angle=26.565,radius=.8cm];
+\node[blk,text width=33mm] at(8.05,.8){平面での単価\\$\frac\pi2\abs{\theta\cdot u}$};
+\end{tikzpicture}
+\captionof{figure}{ここでは射影軸を水平に置いた。橙の長さを $c$ で割り、通常の辺の長さと平均を合わせる。}
+\end{panel}
+\section{長さを積分する}\label{gaussian}
+$g$ をこの $d$ 次元空間の標準正規ベクトルとする。配置をユークリッド空間全体で動かせる通常のスペクトル系について、\atgref{文献 [11] のガウス切断公式} は、一様な部分群テンソルの値を
+\[H_x(C)=\sqrt{\frac\pi2}\ \E_g\int_{\R} f\bigl(\{i:g\cdot x_i>t\}\bigr)\,dt\]
+と与える。ここでの階数は第1章の剰余類の個数である。正規化のスカラーは切断階数に影響しない。この式が本巻で算術テンソル幾何を使う箇所である。
+$g=R\theta$ と極分解すると $R$ と $\theta$ は独立である。$g_1$ は一次元標準正規変数だから
+\[(\E R)c=\E\abs{g_1}=\sqrt{2/\pi}.\]
+$t=Rc\,z$ と変数変換すると、係数 $\sqrt{\pi/2}\,(\E R)c$ は一になる。従って規格化した射影 $y_i$ だけで
+\[H_x(C)=\E_\theta\int_\R f(\{i:y_i>z\})\,dz\]
+と書ける。$y_{\pi(1)}<\cdots<y_{\pi(p)}$ となるように並べ、$S_j$ を初めの $j$ 室の集合と置く。同じ射影座標になる方向は球面と有限個の真の超平面の和集合との交わりに入り、確率零である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.35,0)--(11,0)node[right]{$y$};
+\foreach \x/\s in {0/A,2/D,8/B,10/C}{\fill[tealbook](\x,0)circle(2.6pt);\node[below]at(\x,0){$\s$};}
+\foreach \x/\y/\s in {0/2/1,2/8/2,8/10/3}{
+\draw[slate,|-|](\x,.77)--(\y,.77)node[midway,above]{$\ell_{\s}$};}
+\draw[coral,thick,dashed](6.4,-.58)--(6.4,1.62)node[above]{$z$};
+\end{tikzpicture}
+\captionof{figure}{$\ell_j=y_{\pi(j+1)}-y_{\pi(j)}$。橙の位置では左の二室と右の二室を分ける。}
+\end{panel}
+各間隔では切断は一定、両端の外では $f=0$。補集合で切っても階数は不変だから、原典の式（15）は
+\[H_\theta=\sum_{j=1}^{p-1}\ell_j f(S_j),\qquad H_x(C)=\E_\theta H_\theta\]
+となる。方向を反転すると間隔の順序が逆になり、各切断が補集合に替わる。値は同じである。
+\section{二つの状態を同じ切断で測る}\label{widths}
+一対だけが $i,j$ にある場合、$f$ は二室を分ける間隔で一、ほかは零である。足すと $H_\theta=\abs{y_i-y_j}$。$\Gh_p$ ならすべての間隔で一なので
+\[H_\theta=\max_i y_i-\min_i y_i.\]
+平面で頂点が凸多角形を成すとき、辺に沿って一周し射影距離を足すと、この幅の二倍である。最小から最大まで両側の境界に沿って単調に進むからである。各辺で期待値を取れば $H_x(\Gh_p)$ は半周長となる。
+\begin{example}[一辺一の正三角形]
+三辺に一対ずつ置いた状態と、$\Gh_3$ 二個を比べる。どの非自明な切断でも $f=2$ で一致する。各方向での $H_\theta$ はどちらも幅の二倍で、平均は三。ここから、事前の知らせなしの費用も同じだろうかという疑問が生じる。
+\end{example}
+\exercises
+\begin{exercise}
+平面で辺と射影軸の角が $60^\circ$、辺長二なら一対の価格はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$2\cos60^\circ/c=\pi/2$。
+\end{proof}
+\begin{exercise}
+切断の階数がすべて一なら $H_\theta$ はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+対数がすべて零なので零。
+\end{proof}
+\begin{exercise}
+$\ell_1=2,\ell_2=6,\ell_3=2$、順に $f(S_j)=3,5,3$ とすると $H_\theta$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$2\cdot3+6\cdot5+2\cdot3=42$。
+\end{proof}
+\begin{exercise}
+$g$ の長さを一に固定して元の係数をそのまま使うと、一対の平均はいくらになるか。
+\end{exercise}
+\begin{proof}[解答]
+$\sqrt{\pi/2}\,c$ に辺長を掛けた値。一般には辺長と一致しない。
+\end{proof}
+\chapter{射影順序を知らせると何ができるか}\label{c3}
+\Cl{原典 p.8 第3.2節の階数の議論、pp.9–10 定理5の前半。$C_k$ の定義では平均忠実度だけを仮定する。}
+\section{一つの切断で払うべき量}\label{prefix}
+$S$ と反対側をつなぐベル対の総数を $m(S)$ と書く。この切断の内側でどんな局所操作を行っても、一つの純粋な分岐に残る Schmidt 階数は $2^{m(S)}$ 以下である。切断を越える対の階数を掛けた数が最初の階数であり、各分岐の行列への左からと右からの作用で階数は増えない。局所的に捨てた系は基底ごとの分岐に細分してよい。
+\begin{lemma}[平らなスペクトルへの忠実度]
+目標の非零 Schmidt 係数がすべて $1/\sqrt r$ で、出力が階数 $R$ 以下の正規化された純粋状態の混合なら $F\le R/r$ である。
+\end{lemma}
+\begin{proof}
+一つの分岐で、片側の Schmidt ベクトルが張る空間への直交射影を $P$ とする。分岐ベクトルには $P\otimes I$ が恒等的に作用する。従って目標との内積の絶対値の二乗は、目標を $P\otimes I$ で射影したノルムの二乗以下である。目標の片側の密度行列は $I/r$ 以下なので、これは $\Tr(P)/r\le R/r$ 以下。分岐の確率で平均すればよい。
+\end{proof}
+目標 $\ket C^{\otimes n}$ では $r=2^{nf(S)}$。$F>0$ なら
+\[m(S)\ge n f(S)+\lp F .\]
+順序の初めの $j$ 室 $S_j$ で同時に使う。どの購入辺も、その両端の間にある間隔だけを一度ずつ横切る。$w_\theta=\max y_i-\min y_i$ と書けば
+\[W_n=\sum_j\ell_j m(S_j)\ge nH_\theta+w_\theta\lp F .\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k/\a in {0/A,2.4/D,6.4/B,9/C}{\fill[ink](\k,0)circle(2pt);\node[below]at(\k,0){$\a$};}
+\draw[slate](0,0)--(9,0);
+\draw[tealbook,very thick](0,.08)--(0,1.6)--(6.4,1.6)--(6.4,.08);
+\draw[coral,very thick](2.4,.08)--(2.4,.8)--(9,.8)--(9,.08);
+\foreach \x/\m in {1.2/1,4.4/2,7.7/1}{\draw[slate,dashed](\x,-.36)--(\x,2.06)node[above]{$\m$};}
+\end{tikzpicture}
+\captionof{figure}{$AB$ と $DC$ に一対ずつある。破線上の数が切断を横切る対の数で、中央の間隔には二回分を払う。}
+\end{panel}
+\section{悪い方向で対数を使わない}\label{mean}
+$\E F_n\to1$ から $\E\lp F_n\to0$ は従わない。例えば確率 $1/n$ で $2^{-n^2}$、残りで一なら平均忠実度は一に近づくが、対数の平均は $-n$ である。
+そこで $G_n=\{F_n\ge1/2\}$ でのみ不等式を用いる。
+\[\Pr(G_n^c)\le2(1-\E F_n),\qquad \frac{\E W_n}n\ge\E[\one_{G_n}H_\theta]-\frac{\sup_\theta w_\theta}n.\]
+配置は固定で室も有限だから $H_\theta,w_\theta$ は有界である。悪い方向の寄与は消える。これで通知の種類数によらず $C_k\ge H_x(C)$ が従う。
+\paragraph{通知が一種類のとき}
+購入を固定すると、第2章より辺ごとの期待額が通常の距離の費用になる。購入後の方向別の手順から平均忠実度以上、または任意にそれに近い手順を一つ取れば、同じ資源から通常の距離で同じ目標を作れる。逆に通常の距離での手順をそのまま使えば平均費用も一致する。
+共通の乱数を使うとき、平均誤差を $\varepsilon$ とする。乱数を固定した条件付き平均誤差が $\sqrt\varepsilon$ より大きいものを捨てると、残る確率は少なくとも $1-\sqrt\varepsilon$。残りから平均費用を $1-\sqrt\varepsilon$ で割った値以下に任意に近いか、それより安いものを一つ取れる。従って極限では $C_1=\BC_x(C)$ である。
+\section{一方向に圧縮して転送する}\label{sequential}
+正の確率で現れる射影順序を、反転を同一視して集めた集合を $\ordset$ とする。順序を知らされると、連続する二室の間だけに
+\[m_{\pi(j),\pi(j+1)}=\ceil{nf(S_j)}\]
+対を買える。反転しても同じ辺を使い、$S_j$ は補集合に替わるだけなので必要な個数は同じである。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){第一室\\全体を準備};\node[alt,text width=31mm](b)at(4.6,0){次の室へ\\残りを圧縮し転送};\node[blk,text width=31mm](c)at(9.2,0){受信した室\\復元して反復};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{既に配った室との重ね合わせを保つため、符号語の測定をせず等長写像を使う。}
+\end{panel}
+最初の室は目標を全部手元で作る。先頭の分を残し、残りの縮約密度行列の像だけを、次の室に送る。像の次元は $2^{nf(S_1)}$ なので、$\ceil{nf(S_1)}$ 個の量子ビットに等長に符号化できる。各量子ビットをテレポートし、受信側で復号する。次の室も自分の分だけを残し、残りを同様に送る。
+\paragraph{重ね合わせを壊さない理由}
+各段で使う圧縮と復元の合成が、残りの側の Schmidt ベクトルすべてに恒等的に作用する。その線形結合も保つので、既に離れた室の状態との相関まで復元できる。
+一回の切上げによる余分な支払いは各辺で間隔一つ分以下。従って $W_n\le nH_\theta+w_\theta$ で $F_n=1$。平均を取り
+\[C_{\#\ordset}=H_x(C)\]
+が得られる。これだけの記号はすべての符号に十分である。必要性は特定の一状態を使って証明する。
+\exercises
+\begin{exercise}
+$n f(S)=7$、$m(S)=5$ なら忠実度はいくら以下か。
+\end{exercise}
+\begin{proof}[解答]
+$F\le2^{5-7}=1/4$。
+\end{proof}
+\begin{exercise}
+$1-\E F_n=0.03$ のとき $F_n<1/2$ の確率の上界はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$0.06$。悪い集合上で $1-F_n>1/2$ だからである。
+\end{proof}
+\begin{exercise}
+Schmidt 階数が五の目標を二個まとめたとき、直線のその辺に買う対はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$\ceil{\lp25}=5$。個別に切り上げれば三対ずつ、合計六対になる。
+\end{proof}
+\begin{exercise}
+全室が一直線上にあるとき $C_1$ は何に等しいか。
+\end{exercise}
+\begin{proof}[解答]
+順序は反転を除いて一種類。従って通常の距離の費用も $H_x(C)$ に一致する。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{多くの組を一度に分ける}\label{c4}
+\Cl{原典 p.7 補題4とその証明。組の個数には $r$ を使い、通知の種類数 $k$ と区別する。}
+\section{二分割をすべて足しても足りない}\label{partition}
+三室で $\Gh_3$ を $n$ 個準備したい。$n$ が偶数なら三角形の各辺に $n/2$ 対買うと、どの一室を切っても $n$ 対ある。第3章の各切断の下界には抵触しないが、総数は $3n/2$。本当にこれで足りるかを調べる。
+室を $r\ge2$ 組にまとめ、組をまたぐベル対の総数を $M_*$ とする。同じ組になった室は一緒に操作してよいと仮定する。これはできることを広げるため、そこで必要な量は元の問題でも下界となる。
+\begin{lemma}[一様な台を持つ目標への分割下界]
+各組で正規直交基底を選び、目標の非零振幅が $J$ 通りの文字列上で絶対値 $1/\sqrt J$ を持つとする。第 $i$ 組に見える文字は $l_i$ 通りで、それぞれ同じ回数現れる。このとき
+\[F^{r-1}\le \frac{2^{M_*}J}{\prod_{i=1}^r l_i}.\]
+\end{lemma}
+\begin{example}[同じ文字を共有する場合]
+$\Gh_p^{\otimes n}$ では、組内に何室あっても同じ $n$ ビットを持つ。$J=l_i=2^n$ なので
+\[M_*\ge(r-1)(n+\lp F)\qquad(F>0).\]
+特に三室を三組に分け、総数が $3n/2$ なら $F\le2^{-n/4}$。各切断だけで見えなかった不足が分かる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){三辺に各 $n/2$};\node[alt,text width=31mm](b)at(4.6,0){各一室の切断\\$n$ 対ある};\node[blk,text width=31mm](c)at(9.2,0){三組での不足\\$n/2$ 対};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右端は忠実度一で必要な数 $2n$ との比較。分割の組数も変えることが効く。}
+\end{panel}
+\section{一つの分岐に二つの確率を付ける}\label{branch}
+補題を証明する。組内の対は一つの組の内部で作れるため、組をまたぐ対だけを入力にする。$N=2^{M_*}$ とする。各対は両端に二次元ずつを持ち、入力全体の次元は $N^2$。一つの組が複数の端を持ってもよい。
+局所操作の記録と捨てた系の基底番号を含めて分岐を $z$ と書けば、作用する行列は $K_z=\bigotimes_i K_{iz}$ で、確率を保存することから $\sum_z K_z^*K_z=I$。組内で初めに用意した固定状態は行列の中に含める。入力のベル対の積を $\ket\Phi$ とし
+\[p_z=\norm{K_z\ket\Phi}^2,\qquad q_z=\frac1{N^2}\Tr(K_z^*K_z)=\frac1{N^2}\prod_i\norm{K_{iz}}_{\rm F}^2\]
+とする。$\norm{\cdot}_{\rm F}$ は全成分の絶対値の二乗和の平方根である。一つ目は実際の入力での確率、二つ目は最大混合状態 $I/N^2$ で試すときの確率。従ってどちらも総和は一となる。
+\paragraph{一つの文字列の振幅}
+目標の台にある文字列 $y$ で $b_y=\abs{\bra y K_z\ket\Phi}$ と置く。ベル対の両端は同じ添字を共有し、正規化が全体で $N^{-1/2}$ なので
+\[b_y\le N^{-1/2}\prod_i\norm{\bra{y_i}K_{iz}}_2 .\]
+この不等式では二つの配列の共通添字をまとめて縮約する。共通添字を $h$ とすれば
+\[\sum_{a,b}\abs{\sum_h U_{ah}V_{hb}}^2\le\sum_{a,b}\left(\sum_h\abs{U_{ah}}^2\right)\left(\sum_h\abs{V_{hb}}^2\right)\]
+となる。右辺は二つの二乗ノルムの積であり、これを順に繰り返せばよい。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){組 $1$};\node[blk](b)at(3.6,0){組 $2$};\node[blk](c)at(1.8,2){組 $3$};
+\draw[tealbook,thick](a)--(b)node[midway,below]{$h$};\draw[slate](a)--(c)node[midway,left]{$a$};\draw[slate](b)--(c)node[midway,right]{$b$};
+\draw[go](4.7,.9)--(6,.9);
+\node[alt](ab)at(8,0){組 $1,2$};\node[blk](d)at(8,2){組 $3$};
+\draw[slate](ab)--(d)node[midway,right]{$(a,b)$};
+\end{tikzpicture}
+\captionof{figure}{二組をまとめた後、残る共通の二つの添字を一組にして縮約する。各辺を一度だけ使う。}
+\end{panel}
+\section{文字列の和から分岐の和へ}\label{holder}
+Hölder の不等式を $r$ 個の因子に用いる。同じ文字が $J/l_i$ 回ずつ現れるので
+\begin{align*}
+ \left(\sum_y b_y^{2/r}\right)^r
+ &\le N^{-1}\prod_i\sum_y\norm{\bra{y_i}K_{iz}}_2^2\\
+ &\le N^{-1}\prod_i\frac J{l_i}\norm{K_{iz}}_{\rm F}^2
+ =N q_z\frac{J^r}{\prod_i l_i}.
+\end{align*}
+分岐を正規化せず、目標との内積の二乗を $u_z$ と書く。三角不等式で $u_z\le(\sum_y b_y)^2/J$。また $\sum_y b_y^2\le p_z$ である。
+$r>2$ なら $b_y$ を $b_y^{2/r}$ と $b_y^2$ の重み付き幾何平均に書ける。重みを $r/(2r-2)$ と $(r-2)/(2r-2)$ にすると、指数の和は一。再び Hölder により
+\[\left(\sum_y b_y\right)^{2r-2}\le\left(\sum_y b_y^{2/r}\right)^r\left(\sum_y b_y^2\right)^{r-2}.\]
+これらを代入し、$D=NJ/\prod_i l_i$ と置くと $u_z^{r-1}\le D q_z p_z^{r-2}$。従って
+\[F=\sum_z u_z\le D^{1/(r-1)}\left(\sum_zq_z\right)^{1/(r-1)}\left(\sum_zp_z\right)^{(r-2)/(r-1)}.\]
+両方の和が一なので補題を得る。$r=2$ では $u_z\le D q_z$ が直接従い、同じ結論になる。
+\exercises
+\begin{exercise}
+四室を三組に分け、$\Gh_4$ を五個、誤差なく作るとき組をまたぐ対は何対以上か。
+\end{exercise}
+\begin{proof}[解答]
+$(3-1)\cdot5=10$ 対。
+\end{proof}
+\begin{exercise}
+二対だけを入力とするとき $N$ と全次元はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$N=4$、両側の端を数えて全次元は十六。
+\end{proof}
+\begin{exercise}
+行列 $K_{iz}$ のすべての行が現れないとき、二行目の不等式はどちらに動くか。
+\end{exercise}
+\begin{proof}[解答]
+使わない行のノルムの二乗も足すと右辺が大きくなるので上界として有効。
+\end{proof}
+\begin{exercise}
+三組で $J=8$、$l_1=l_2=l_3=4$、$M_*=2$ なら何が従うか。
+\end{exercise}
+\begin{proof}[解答]
+$F^2\le4\cdot8/4^3=1/2$ なので $F\le1/\sqrt2$。
+\end{proof}
+\chapter{全域木のリストは何本必要か}\label{c5}
+\Cl{原典 pp.9–10 定理5、特に式（16）。以下は全室にまたがる二値の $\Gh_p$ を扱う。}
+\section{価格のしきい値を動かす}\label{kruskal}
+辺に任意の非負価格 $d_{ij}$ を与える。全頂点を閉路なく連結する辺集合を全域木という。全域木 $T$ 上の価格和の最小値を $\MST(d)$ と書く。$r\ge0$ に対し、価格が $r$ 以下の辺だけを残したグラフの連結成分数を $l(r)$ とする。
+\begin{prop}[木の重みと成分数]
+\[\MST(d)=\int_0^\infty(l(r)-1)\,dr .\]
+\end{prop}
+\begin{proof}
+異なる成分を結ぶには少なくとも $l(r)-1$ 本、価格が $r$ を超える辺が要る。どの木でも価格が $r$ を超える辺の本数を $r$ について積分すればその価格和になる。これが下界を与える。
+価格の安い順に見て、違う成分の端点を結ぶときだけ辺を加える。価格 $r$ 以下をすべて調べた段階で成分数は $l(r)$ である。残りの採用本数は $l(r)-1$ となるので、同じ一つの木がすべてのしきい値で下界を達成する。これが Kruskal の方法である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.83cm,y=.83cm]
+\fill[mist](0,0)rectangle(3,2);\fill[sand](3,0)rectangle(5,1);
+\draw[ax](0,0)--(6.1,0)node[right]{$r$};\draw[ax](0,0)--(0,2.9)node[above]{$l(r)-1$};
+\draw[tealbook,very thick](0,2)--(3,2) (3,1)--(5,1) (5,0)--(5.8,0);
+\foreach \x/\y in {0/2,3/1,5/0}{\fill[coral](\x,\y)circle(2pt);\node[below]at(\x,0){$\x$};}
+\foreach \y in {1,2}{\node[left]at(0,\y){$\y$};}
+\draw[slate](8,0)--(10,2)node[midway,left]{$3$}--(12,0)node[midway,right]{$5$}--cycle;
+\node[below]at(10,0){$7$};\foreach \x/\y in {8/0,10/2,12/0}{\fill[ink](\x,\y)circle(2pt);}
+\end{tikzpicture}
+\captionof{figure}{三つの価格が $3,5,7$ の場合。面積は $2\cdot3+1\cdot2=8$。右の図は価格を辺に記し、辺長には反映していない。}
+\end{panel}
+この分割を第4章の $\Gh_p$ の不等式に使う。異なる成分をまたぐ購入は必ず $r$ より高い。従って $F>0$ なら
+\[\sum_{d_{ij}>r}m_{ij}\ge(l(r)-1)(n+\lp F).\]
+一成分のときも右辺は零。積分して $\sum d_{ij}m_{ij}\ge(n+\lp F)\MST(d)$ となる。購入自体が木の形をしているとは仮定しなかった。
+\section{一つの通知から一本の木へ}\label{list}
+$L_\theta(T)=\sum_{ij\in T}\abs{y_i-y_j}$ と書く。
+\begin{theorem}[二値の共有状態の費用]
+\[C_k(\Gh_p)=\min_{T_1,\ldots,T_k}\E_\theta\min_{1\le a\le k} L_\theta(T_a).\]
+外側では候補を方向を見る前に固定する。内側ではその方向について安い木を知らせる。
+\end{theorem}
+\begin{proof}
+上界には選ばれた木の各辺に目標一個あたり一対を買えばよい。根で $\bigl(\ket0+\ket1\bigr)/\sqrt2$ を作る。各子へは手元の制御ビットから補助ビット $\ket0$ に制御否定を掛けて、その補助ビットをテレポートする。これを木に沿って繰り返すと全員で同じ二項を重ね合わせた状態になる。
+下界には通知 $a$ が出て $F_n\ge1/2$ となる集合 $G_{n,a}$ を使う。まず共通の乱数を固定する。確率が正なら、この集合で購入は同じであり、少なくとも一つの事後手順で $F_n\ge1/2$ を実現できる。辺の価格を条件付き平均
+\[d_{ij}^{(a)}=\E[\abs{y_i-y_j}\mid G_{n,a}]\]
+に設定して先の不等式を使う。価格は手順の可否に影響しないので、平均価格の下でこの一つの手順を使える。条件付き平均費用は $(n-1)\MST(d^{(a)})$ 以上。これを与える木 $T_a$ を選ぶ。空の集合には任意の木を割り当てる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){通知ごとに固定\\購入量};\node[alt,text width=31mm](b)at(4.6,0){良い集合上で\\平均価格};\node[blk,text width=31mm](c)at(9.2,0){各通知に一本\\最小全域木};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{通知の中でも価格は変わる。購入量を固定してから平均するので各辺の条件付き平均を使える。}
+\end{panel}
+$G_n=\bigcup_a G_{n,a}$ とすれば
+\[\E W_n\ge(n-1)\E\!\left[\one_{G_n}\min_a L_\theta(T_a)\right].\]
+有限個の木の長さには共通の上界 $B$ がある。右の期待値は、定理の右辺から $B\Pr(G_n^c)$ を引いた値以上。乱数についても平均すれば、方向と独立であるため定理の右辺は同じで、悪い集合の全確率が零に近づく。$n$ で割って極限を取る。こうして通知方法が毎回変わる場合にも下界が成り立つ。
+\end{proof}
+\section{すべての符号に十分な最小の種類数}\label{necessary}
+異なる座標が並んだ直線では、順番に隣を結んだ道がただ一つの最小全域木である。初めの $j$ 個と残りの間で、最安の辺は $j$ 番目と $j+1$ 番目を結ぶ辺だけである。もし木にその辺がなければ、加えて生じる閉路から同じ切断を横切る高い辺を一つ消すと、費用が下がる。
+従って最安の道の長さは幅である。道を両端のどちらからたどるか以外に順序の自由はない。$\#\ordset$ より短いリストでは、正の確率の順序のどれかに最安の木がない。そのリストの期待額は期待幅を厳密に超える。固定長のリストは有限個しかないから、その最小値にも差が残る。
+\begin{corollary}[原典の定理5]
+すべての一様な符号状態で $C_k=H_x$ とできる最小の $k$ は $\#\ordset$ である。符号ごとに通知の決め方を変えても同じである。
+\end{corollary}
+第3章が十分性、一つの $\Gh_p$ が必要性を示した。非共線の配置では二つの平行でない差ベクトルを取れる。その射影の符号が一致する領域と異なる領域はいずれも開集合を含み、全順序を反転しても一致・不一致は変わらない。従って少なくとも二種類を要する。
+\exercises
+\begin{exercise}
+等しい価格があるとき、木の重みの積分公式は変わるか。
+\end{exercise}
+\begin{proof}[解答]
+変わらない。同額の辺をすべて見た時点で成分数は確定する。
+\end{proof}
+\begin{exercise}
+$\min_T\E L_\theta(T)$ はどんな価格の最小全域木か。
+\end{exercise}
+\begin{proof}[解答]
+各辺の期待価格はユークリッド距離なので通常の距離での最小全域木。
+\end{proof}
+\begin{exercise}
+最小全域木が各方向で一意なのに、最適な候補リストが複数あり得るのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+通知数が不足すると、どの方向で最安を諦めるかに選択がある。対称性で期待額が一致し得る。
+\end{proof}
+\begin{exercise}
+ベル対一つだけを目標とする場合にも $\#\ordset$ 種類が必要か。
+\end{exercise}
+\begin{proof}[解答]
+不要。指定の辺を最初から買えば $H_x$ に達する。系は全符号に通用する最小数を述べている。
+\end{proof}
+\chapter{三角形では買わない辺を知らせる}\label{c6}
+\Cl{原典 p.10 式（16）と正三角形の比較。以下の二種類の価格と直角三角形の計算は本巻の補足。}
+\section{順序の個数を平面で数える}\label{regions}
+平面で射影軸を回す。二点の射影順序が入れ替わるのは、その二点を結ぶ直線と軸が垂直になったときである。反転を同一視するので、軸の角度は長さ $\pi$ の円を一周すればよい。
+\begin{prop}[平面の配置]
+点の差が平面を張るとき、$\#\ordset$ は、二点を通る直線の相異なる方向の個数に等しい。平行な直線は一度だけ数える。
+\end{prop}
+\begin{proof}
+向きのない軸を表す円で、同じ射影が生じる角度をすべて除く。除いた点数だけ開区間ができ、各区間の内部では順序が一定である。異なる区間から方向を一つずつ取る。両者を一方向にたどる弧と残りの弧には、それぞれ少なくとも一つ境界がある。従って順序が入れ替わった対と入れ替わらなかった対がともにある。全体の反転でも一致しない。各開区間の確率は正である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\n in {0/3,6/4}{
+\begin{scope}[xshift=\x cm]
+\draw[slate!40](0,0)circle(1.54cm);
+\foreach \i in {1,...,\n}{
+\pgfmathsetmacro{\a}{180*(\i-1)/\n}
+\draw[tealbook,thick](\a:1.54)--(\a:0);
+\draw[slate!45,dashed](\a+180:1.54)--(0,0);
+\fill[coral](\a:1.54)circle(2.3pt);
+\node at({\a+90/\n}:1.13){$\i$};}
+\draw[coral,thick](0:1.54)arc[start angle=0,end angle=180,radius=1.54cm];
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{左は正三角形、右は正方形の境界角を、初めの角を零に合わせて描いた。半周の両端を同一視する。番号は内部で順序が一定の区間を表す。}
+\end{panel}
+三角形には三方向ある。三つの全域木は、それぞれ買わない一辺を指定すれば決まる。どの辺を除くかで通知の内容を表そう。
+\section{二候補から選ぶ正確な費用}\label{omission}
+周長を $P$ とする。事前情報なしなら、最長辺を除いた二辺を買い $C_1=P-\max_e\abs e$。三種類あれば毎回、射影で最も長い辺を除ける。第2章から $C_3=P/2$ である。
+二種類なら、買わない辺として二本を候補に決める。共通の頂点から出るベクトルを $u,v$ とする。毎回の三辺の価格の和から、この二本の高い方を引けばよい。実数 $a,b$ で
+\[\max(\abs a,\abs b)=\tfrac12(\abs{a+b}+\abs{a-b})\]
+が成り立つ。実際 $\abs a\ge\abs b$ なら $a+b,a-b$ は同符号かどちらかが零で、右辺は $\abs a$ となる。
+$a=\theta\cdot u/c,\ b=\theta\cdot v/c$ と取ると、右辺の平均は二つのベクトル $u+v,u-v$ の長さの平均となる。従って
+\[C_2=P-\tfrac12\max_{u,v}\left(\norm{u+v}_2+\norm{u-v}_2\right).\]
+三つの頂点を一つずつ試せばよい。通知は長い方の候補を指す一ビットである。
+\begin{example}[正三角形]
+一辺一ならどの頂点でも $\norm{u+v}_2=\sqrt3$、$\norm{u-v}_2=1$ である。従って
+\[C_1=2,\qquad C_2=\frac{5-\sqrt3}{2}\simeq1.633975,\qquad C_3=\frac32 .\]
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){通知なし\\$2$};\node[alt,text width=31mm](b)at(4.6,0){二種類\\$\simeq1.633975$};\node[blk,text width=31mm](c)at(9.2,0){三種類\\$1.5$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二値の三室共有状態一つあたりの額。中央の小数は丸めた値である。}
+\end{panel}
+\section{どの候補を先に決めておくか}\label{right}
+$A=(0,0),B=(4,0),C=(0,3)$ とする。周長は十二。$u,v$ を各頂点から出したときの節約額を比較する。
+\begin{center}\small\begin{tabular}{cccc}\toprule 頂点&$\norm{u-v}_2$&$\norm{u+v}_2$&平均節約額\\\midrule $A$&5&5&$5$\\$B$&3&$\sqrt{73}$&$(3+\sqrt{73})/2$\\$C$&4&$\sqrt{52}$&$(4+\sqrt{52})/2$\\\bottomrule\end{tabular}\end{center}
+$B$ では $u=(-4,0),v=(-4,3)$ だから $\norm{u+v}_2=\sqrt{64+9}$。$B$ の節約額が最大である。実際、$\sqrt{73}>1+\sqrt{52}$ は $20>2\sqrt{52}$ に帰着する。従って二候補は $BA,BC$ であり、$AC$ は常に購入する。三つの額は
+\[C_1=7,\qquad C_2=\frac{21-\sqrt{73}}2\simeq6.227998,\qquad C_3=6.\]
+\paragraph{切断で見えない費用に戻る}
+正三角形の三辺のベル対は通知なしでも費用三で買える。$\Gh_3$ 二個を一目標とした場合は通知なしで四である。$n$ 個のそのような目標は $2n$ 個の $\Gh_3$ に等しく、第5章の下界を $2n$ に適用できる。上界は一つの木を選び二倍買えばよい。この二状態は切断の階数だけでなく、非零の Schmidt 係数の列も同一であった。
+\exercises
+\begin{exercise}
+平面に五点あり、どの二組の点を結ぶ直線も平行にならず、三点は一直線上にない。順序は反転を除き何通りか。
+\end{exercise}
+\begin{proof}[解答]
+$\binom52=10$ 通り。
+\end{proof}
+\begin{exercise}
+正三角形で候補二本の射影価格が等しいとき、どちらを知らせるべきか。
+\end{exercise}
+\begin{proof}[解答]
+どちらでも費用は変わらない。ラベルの小さい側などに固定できる。
+\end{proof}
+\begin{exercise}
+直角三角形で $A$ の二本を候補にすると $C_1$ より高くなるか。
+\end{exercise}
+\begin{proof}[解答]
+この決め方では $12-5=7$ で同じ。二種類を最適に使えていない。
+\end{proof}
+\begin{exercise}
+$\Gh_3$ 二個を一目標とした正三角形の $C_2$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$5-\sqrt3$。下界は第5章で $n$ を $2n$ に替え、上界は同じ知らせで同じ木を二倍買う。
+\end{proof}
+\chapter{正方形の四つの順序を使い分ける}\label{c7}
+\Cl{原典 p.10 式（16）から導く本巻の補足。対象は二値の $\Gh_4$ 一個。原典第5節の複合状態とは費用が異なる。}
+\section{四つの方向を一組にする}\label{sectors}
+$A=(0,0),B=(1,0),C=(1,1),D=(0,1)$ とする。辺の方向は水平と垂直の二種類、対角線の方向も二種類なので、$\#\ordset=4$。第5章より $C_1=3$、半周長より $C_4=2$。この間を埋めよう。
+方向 $\theta$ と近い方の座標軸のなす角を $\phi\in[0,\pi/4]$ と置く。まず $c$ で割る前の射影長で計算する。
+\[X=\cos\phi,\qquad m=\sin\phi,\qquad g=X-m.\]
+二組の向かい合う辺の長さは $X,m$、対角線は $g,g+2m$、幅は $X+m$。端点は積分に響かないので $0<\phi<\pi/4$ としてよい。この角に対し、短い辺の組と短い対角線の選択が独立に二通りずつあり、四つの順序に対応する。
+\begin{panel}
+\begin{tikzpicture}[x=.92cm,y=.92cm]
+\foreach \i/\a/\b in {0/0/0,1/0/1,2/1/0,3/1/1}{
+\begin{scope}[xshift=3.23*\i cm]
+\draw[slate!35](0,0)rectangle(2,2);
+\ifnum\a=0\draw[tealbook,very thick](0,0)--(2,0) (0,2)--(2,2);\else
+\draw[tealbook,very thick](0,0)--(0,2) (2,0)--(2,2);\fi
+\ifnum\b=0\draw[coral,very thick](0,0)--(2,2);\else\draw[coral,very thick](0,2)--(2,0);\fi
+\ndsq
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{それぞれの順序で最も安い道。短い向かい合う二辺を青緑、短い対角線を橙で示す。総距離は $2m+g=X+m$。}
+\end{panel}
+$s=1,\dots,4$ がこれら四つの角度領域を表すとする。各領域での規格化前の費用を $B_s(\phi)$ と置くと、向きを反転しても同じなので、期待費用は
+\[\frac1{\pi c}\int_0^{\pi/4}\sum_{s=1}^4 B_s(\phi)\,d\phi=\frac12\int_0^{\pi/4}\sum_{s=1}^4B_s(\phi)\,d\phi.\]
+幅の平均は $2\int_0^{\pi/4}(\cos\phi+\sin\phi)d\phi=2$ である。
+\section{木一本で減らせる超過額}\label{deficits}
+木 $T$ を一つ固定し、四つの領域での費用から幅を引いた額を $e_s(T)$ と書く。角 $\phi$ は共通のままとする。木が二本の向かい合う辺と一本の対角線からなる場合、辺の組が高ければ $2g$ 余計に、対角線が高ければ $2m$ 余計に払う。両方とも高い場合を含めると表の第一行になる。
+\begin{center}\small\begin{tabular}{lcl}\toprule 木の形&本数&四領域での超過額（順不同）\\\midrule 対辺二本と対角線&4&$0,\ 2m,\ 2g,\ 2(m+g)$\\辺だけ三本&4&$m,\ m,\ m+g,\ m+g$\\隣り合う二辺と対角線&4&$g,\ g,\ g+2m,\ g+2m$\\対角線二本と辺&4&すべて $m+g$ 以上\\\bottomrule\end{tabular}\end{center}
+第三行では、隣り合う二辺の和が幅に等しい。閉路を作らない方の対角線だけを加える。第四行では対角線二本で $2X$、残りの辺は少なくとも $m$ なので、超過は $X=m+g$ 以上である。これで全十六本を尽くした。
+\begin{lemma}[四領域の合計での限界]
+$t=\min(m,g)$ とする。どの一本の木でも
+\[\sum_{s=1}^4(2t-e_s(T))_+\le 2t .\]
+\end{lemma}
+\begin{proof}
+第一行では超過零の一か所だけで $2t$。第二、三行では最初の二か所でそれぞれ高々 $t$、残りは $m+g\ge2t$ またはそれ以上。第四行はすべて零である。
+\end{proof}
+$k$ 本のリストで各領域の最小超過を $e_s^*$ とする。正の部分の最大値は和を超えないので
+\[8t-\sum_s e_s^*\le\sum_s(2t-e_s^*)_+\le\sum_{a=1}^k\sum_s(2t-e_s(T_a))_+\le2kt.\]
+従って $\sum_s e_s^*\ge2(4-k)t$。各方向で都合のよい木を使えるとしても、先に用意した候補数が制約になる。
+\section{二本の候補で等号を作る}\label{exact}
+図の左端と右端、すなわち $\{AB,CD,AC\}$ と $\{AD,BC,BD\}$ を選ぶ。短い辺と短い対角線がともに合う領域は二つ。残りの二領域では片方の木が辺の組だけ、もう片方が対角線だけ合う。安い方で超過は $2\min(m,g)=2t$。合計 $4t$ で下界が実現される。
+同じ四本のどの三本を取っても、残り一領域で二つの選択の片方だけを合わせられるから合計 $2t$。四本なら零である。
+\begin{panel}
+\begin{tikzpicture}[x=12cm,y=3.4cm]
+\draw[ax](0,0)--(.88,0)node[right]{$\phi$};\draw[ax](0,0)--(0,1.05);
+\draw[slate,dashed]plot[domain=0:.785398,samples=48](\x,{sin(\x r)});
+\draw[slate,dashed]plot[domain=0:.785398,samples=48](\x,{cos(\x r)-sin(\x r)});
+\fill[mist](0,0)--plot[domain=0:.463648,samples=32](\x,{sin(\x r)})--plot[domain=.463648:.785398,samples=32](\x,{cos(\x r)-sin(\x r)})--cycle;
+\draw[tealbook,very thick]plot[domain=0:.463648,samples=30](\x,{sin(\x r)})--plot[domain=.463648:.785398,samples=26](\x,{cos(\x r)-sin(\x r)});
+\draw[coral,dashed](.463648,0)--(.463648,.447214);\fill[coral](.463648,.447214)circle(2pt);
+\node[below]at(.463648,0){$\phi_0$};\node[below]at(.785398,0){$\pi/4$};
+\node at(.65,.78){$m$};\node at(.25,.92){$g$};
+\end{tikzpicture}
+\captionof{figure}{青緑は $t=\min(m,g)$。角度はラジアンで、面積一つ分が三種類のときに残る平均超過である。}
+\end{panel}
+$\phi_0=\arctan(1/2)$ で二つの曲線が交わる。$\sin\phi_0=1/\sqrt5,\ \cos\phi_0=2/\sqrt5$ なので
+\begin{align*}
+ \int_0^{\pi/4}t\,d\phi
+ &=\int_0^{\phi_0}\sin\phi\,d\phi+\int_{\phi_0}^{\pi/4}(\cos\phi-\sin\phi)\,d\phi\\
+ &=1-\frac2{\sqrt5}+\sqrt2-\frac3{\sqrt5}=1+\sqrt2-\sqrt5 .
+\end{align*}
+四領域の合計を半分にして積分すれば、$k=2,3,4$ で
+\[C_k(\Gh_4)=2+(4-k)(1+\sqrt2-\sqrt5).\]
+\begin{center}\small\begin{tabular}{ccrr}\toprule 通知の種類数&調べる組数&最適費用&概数\\\midrule 1&16&$3$&3.000000\\2&120&$4+2\sqrt2-2\sqrt5$&2.356291\\3&560&$3+\sqrt2-\sqrt5$&2.178146\\4&1820&$2$&2.000000\\\bottomrule\end{tabular}\end{center}
+組数は重複なしの候補リストを順不同で数えた。$k=1$ では木の余分な費用が $2t$ を超える領域があり、同じ式を延長できない。
+\clearpage
+\exercises
+\begin{exercise}
+割合 $m/X=1/3$ のとき、短い辺の組と短い対角線のどちらを外した方が損失は小さいか。
+\end{exercise}
+\begin{proof}[解答]
+対角線を外す損失 $2m$ の方が、辺の組を外す損失 $2g=4m$ より小さい。
+\end{proof}
+\begin{exercise}
+正方形で最適な二本の組をもう一つ書け。
+\end{exercise}
+\begin{proof}[解答]
+$\{AB,CD,BD\}$ と $\{AD,BC,AC\}$。短い辺と対角線の両方の選択が反対になっている。
+\end{proof}
+\begin{exercise}
+四本の候補をすべて買えば費用二が実現するのか。
+\end{exercise}
+\begin{proof}[解答]
+知らせを受けてそのうち最も安い一本だけを買う。四本分を先に買う費用ではない。
+\end{proof}
+\begin{exercise}
+一辺を $a>0$ に変えると費用はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+すべての射影距離が $a$ 倍になる。どの通知数でも費用は $a$ 倍である。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{購入と符号状態}
+\begin{indexsheet}
+\indexrow{setup}{qubit Bell pairs}{二量子ビットの最大もつれ対}{2 Fig.1}
+\indexrow{setup}{pure target}{作りたい純粋状態}{2 §1}
+\indexrow{timing}{public messages}{購入前に全員が受け取る記号}{9 §4}
+\indexrow{timing}{classical communication}{無料で使える古典通信}{2 §1}
+\indexrow{timing}{unused registers}{最後に捨てる系}{2 §1}
+\indexrow{timing}{postselection}{成功分岐だけを採る操作}{2 §1}
+\indexrow{price}{entire target system}{全体を一つとして測る}{2 §1}
+\indexrow{price}{global overlap}{全出力での忠実度}{9 §4}
+\indexrow{state}{finite abelian groups}{各室の文字を与える群}{9 §4}
+\indexrow{state}{local basis}{各室で使う正規直交基底}{9 §4}
+\indexrow{state}{Schmidt rank}{二分割の係数行列の階数}{9 §4}
+\indexrow{cosets}{codewords}{部分群の元}{9 §4}
+\indexrow{cosets}{rectangular block}{剰余類に対応する長方形}{9 §4}
+\indexrow{flat}{cut entropy}{切断でのエントロピー}{9 §4}
+\indexrow{flat}{changes of local bases}{各室の基底を替える操作}{9 §4}
+\end{indexsheet}
+\clearpage
+\section*{ガウス切断と分岐}
+\begin{indexsheet}
+\indexrow{direction}{unit vector}{射影軸を定める向き}{9 §4}
+\indexrow{direction}{orthonormal coordinates}{回転で選べる座標}{9 §4}
+\indexrow{gaussian}{Gaussian cut formula}{しきい値による積分}{9 (15)}
+\indexrow{gaussian}{spectral systems}{公式が働く汎関数の系}{9 (15)}
+\indexrow{gaussian}{radius and direction}{正規ベクトルの極分解}{9 (15)}
+\indexrow{widths}{expected width}{正規化した射影幅の平均}{10 T5}
+\indexrow{prefix}{normalized squared overlap}{正規化後の内積の二乗}{8 §3.2}
+\indexrow{prefix}{successive gaps}{隣接する射影点の間隔}{9 T5}
+\indexrow{mean}{conditional average error}{乱数を固定した後の平均誤差}{9 T5}
+\indexrow{sequential}{remaining subtree}{未配布の側の部分木}{10 T5}
+\indexrow{sequential}{external coherence}{既に配った系との重ね合わせ}{10 T5}
+\indexrow{partition}{crossing Bell pairs}{組をまたぐ共有資源}{7 L4}
+\indexrow{branch}{product Kraus}{分岐での作用素の積構造}{7 L4}
+\indexrow{branch}{fully mixed}{全入力を一様に混合した状態}{7 L4}
+\indexrow{holder}{Hölder}{二つの和を扱う不等式}{7 L4}
+\end{indexsheet}
+\clearpage
+\section*{木の選択と必要な情報}
+\begin{indexsheet}
+\indexrow{kruskal}{components}{安い辺だけの連結成分}{10 (16)}
+\indexrow{kruskal}{Kruskal}{価格順に辺を採る方法}{10 (16)}
+\indexrow{list}{candidate trees}{事前に固定した候補}{10 (16)}
+\indexrow{list}{conditional mean}{通知ごとに計算する平均}{10 (16)}
+\indexrow{list}{bad directions}{忠実度が低い方向}{10 (16)}
+\indexrow{necessary}{smallest alphabet}{全符号に十分な最小記号数}{9 T5}
+\indexrow{necessary}{sorted path}{射影順に結ぶ道}{10 T5}
+\indexrow{necessary}{modulo reversal}{全順序の反転を同一視する}{9 §4}
+\indexrow{regions}{Projection ties}{複数の座標が一致する方向}{9 §4}
+\indexrow{omission}{equilateral triangle}{一辺一の正三角形}{10 §4}
+\indexrow{right}{fixed purchase}{方向によらない購入}{10 §4}
+\indexrow{right}{flat Schmidt spectra}{非零の特異値が一様}{10 §4}
+\indexrow{sectors}{order price}{順序を知ったときの額}{13 Table1}
+\indexrow{deficits}{pointwise minimum}{方向ごとに取る最小値}{10 (16)}
+\indexrow{exact}{binary announcement}{二種類の記号のいずれか}{13 §5.2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Jiankun Su, \orig{\textit{Beyond Bipartite Cuts: The Geometry of Multipartite Entanglement Costs}}（Hexagon 2612.05474v1）。
+
+\paragraph{第4節が問いを変える}
+\orig{Jiankun Su の初版} は第1–3節で、研究室を合併したときのデータと、分かれたままの準備費用の関係を問う。第4節では購入前に使える情報を変数にする。原典第5節にはこの二つの問いがともに現れる。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&取り出した内容&本巻\\\midrule pp.2、7–8&費用と分割による下界&序章、第3、4章\\p.9 式（15）&部分群と射影の平均&第1、2章\\pp.9–10 定理5&十分な通知と必要な通知&第3、5章\\p.10 式（16）&全域木のリスト&第5–7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{切断の公式と物理的な操作}
+\atgref{文献 [11]、2026年12月11日公開版の付録A、p.92 定理A.1} にあるのは部分群テンソルの値の公式である。実際の準備費用には、原典の補題4、定理5にある確率を保つ操作の下界と準備の手順が別途必要である。原典 p.18 第7節にもこの区別がある。
+\paragraph{三角形と正方形の検算}
+第6、7章の計算は二値の共有状態を用いた本巻の補足である。正方形では木の各組について、各領域で費用が交わる角度で分けて積分した。また半周を $16384$ 等分した中点でも直接平均し、三例とも表示した小数の精度で一致した。原典 p.13 の表1は、ひし形に置いた別の二状態の数値である。定理9の対象は二値の共有状態だけに限定した第7章と異なる。
+\notice{読後の問い}{一辺一の正方形の一つの対角線上に研究室をもう一つ、その中点に置く。第6章の数え方で通知の最小種類数は変わるか。一本の木に必要な辺数はどうなるか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
