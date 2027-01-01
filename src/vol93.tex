@@ -1,0 +1,902 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第93巻　算術テンソル幾何と異なる重さのHurwitzゼータ値　v01},pdfsubject={分母十二でたどるChowla–Milnor予想},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第93巻\quad 算術テンソル幾何と異なる重さのHurwitzゼータ値}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://arxiv.org/pdf/2612.44802v1}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://arxiv.org/abs/2612.44802v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\Ua}{U_q}
+\newcommand{\Iq}{\mathcal I_q}
+\newcommand{\Hz}[2]{\zeta\!\left(#1,\frac{#2}{q}\right)}
+\newcommand{\va}[2]{P_{#1}(#2)}
+\newcommand{\vb}[2]{M_{#1}(#2)}
+\newcommand{\vz}[2]{Z_{#1}(#2)}
+\newcommand{\vv}[2]{V_{#1}^{#2}(q)}
+\newcommand{\Bg}{\overline{\Q}(\pi)}
+\newcommand{\kbar}{\overline{\Q}}
+\newcommand{\imat}{\mathrm i}
+\newcommand{\thtw}{2\pi\imat}
+\newcommand{\sgk}{\epsilon_k}
+\newcommand{\fp}{f_\chi}
+\newcommand{\twelveunits}{
+\draw[slate](0,0)circle(1.68);
+\foreach \a in {0,...,11}{\draw[slate](90-30*\a:1.6)--(90-30*\a:1.75);}
+\foreach \a in {1,5,7,11}{\fill[tealbook](90-30*\a:1.68)circle(2.75pt);\node at(90-30*\a:2.18){$\a$};}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,93};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第93巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){異なる重さのHurwitzゼータ値};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){分母十二でたどるChowla–Milnor予想};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\draw[white,opacity=.57,thick](-34,0)circle(23);
+\foreach \a in {0,...,11}{\draw[white,opacity=.7](-34,0)++(90-30*\a:21)--++(90-30*\a:4);}
+\foreach \a in {1,5,7,11}{
+\fill[sea](-34,0)++(90-30*\a:23)circle(1.67mm);
+\node[white]at({-34+29*cos(90-30*\a)},{29*sin(90-30*\a)}){$\a$};}
+\foreach \y in {-19.92,19.92}\draw[sun,line width=1pt](-45.5,\y)--(-22.5,\y);
+\node[white]at(-34,0){$q=12$};
+\foreach \x/\y/\c in {18/14/sea,18/-14/sea,49/14/sun,49/-14/sea}{
+\draw[\c,thick](\x-10,\y-8)rectangle(\x+10,\y+8);
+\draw[\c,very thick](\x-4,\y)--(\x+4,\y);}
+\foreach \x/\y in {18/14,18/-14,49/-14}{\draw[sea,very thick](\x,\y-4)--(\x,\y+4);}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \dim_{\Q}V_k(q)=\varphi(q)\qquad(q\ge3,\ k\ge2)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 分母を十二に固定する。分子が一、五、七、十一の四つのフルヴィッツゼータ値を取り、さらに重さを二、三、四と変えていく。これらの間に定数項を含む有理係数の一次関係はあるだろうか。
+
+値を二つずつ組にすると、片方はディリクレ指標の表に、もう片方は一の根での有理関数に移る。この二つの道がどう合流するかを調べる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Jia Li, \orig{\textit{Dimension and irrationality in Chowla–Milnor spaces}}（arXiv 2612.44802v1）。\sourcepageref{Jia Li の2026年12月28日公開の初版} の付録Aを読む。原典は執筆・検討への AI の利用を記す。表紙の等式を含め、定理A.1の結論は付録の外部入力Aを用いたもので、本論の次元の下界とは証明が異なる。
+\section*{前提と範囲}
+絶対収束級数、円分体のガロア群、有限群の指標を使う。\bookref{92-四種類の特殊値の代数的独立性}{第92巻}の第3章と同じディリクレの値の定理から出発する。\bookref{7-奇数ゼータ値の代数的独立性}{第7巻}で扱う奇数ゼータ値はその一部である。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左の橙線は十二を法として和が零となる二組。右の四つの符号は重さ二で、代表一、五に二つの指標を適用した表である。第一行の指標は導手三、第二行は導手四を持つ。}
+\chapterfree{足す側と引く側を追いかける}\label{map}
+\noindent 序章で和と差の記号を決める。前半は一方を指標に、後半はもう一方を円分体に移してから、同じ関係式に戻す。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　分子を組にする}\\重さが変わると和と差の役割が交替する};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　導手と法}\\原始指標と実際に使う法との違いを補う};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　奇部分の変換}\\指標の行列の逆を\\直交性から作る};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　分母十二の計算}\\重さ二と三の値を\\原始指標に直す};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　偶部分の表示}\\余接の微分を一の根での有理関数にする};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　最大係数の移動}\\最初の一項が残る\\級数を作る};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　重さをまとめる}\\一つの多項式に戻して各重さの係数を消す};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　何が固定されるか}\\分母や係数の許し方で独立性がどう変わるか};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 表紙の左の円と右の行列は第3章で再会する。定数一を加える意味は第6章、分母を変えたときに現れる関係は第7章にある。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　分子を二つずつ組にする}\label{zero}
+\Cl{原典 pp.1–2 式（1.1）、p.24 定理A.1。重さ $k$ は二以上の整数。分子の範囲を先に決める。}
+\section{級数の一列を取り出す}\label{defining}
+$0<x\le1$ に対するフルヴィッツゼータ値を
+\[\zeta(k,x)=\sum_{m=0}^\infty\frac1{(m+x)^k}\]
+とする。$x=1$ ではリーマンゼータ値 $\zeta(k)$ である。$q\ge3$ を固定し、$\Ua=(\Z/q\Z)^\times$ の各元を $1\le a<q$ の整数で表す。
+\[\vz ka=\Hz ka=q^k\sum_{\substack{n\ge1\\n\equiv a\bmod q}}n^{-k}.\]
+分母を固定すると、一つの級数から等間隔で項を拾っていると分かる。$V_k(q)$ はこの $\vz ka$ たちの張る有理ベクトル空間である。
+\begin{panel}
+\begin{tikzpicture}[x=.74cm,y=.93cm]
+\foreach \n in {1,...,14}{\node[font=\small]at(\n,1.52){$\n$};\fill[rulegray](\n,.5)circle(1.5pt);}
+\foreach \n in {1,5,9,13}{\fill[tealbook](\n,.5)circle(3pt);}
+\foreach \n in {3,7,11}{\fill[coral](\n,.5)circle(3pt);}
+\draw[tealbook,thick](1,.71)--(1,1)--(5,1)--(5,.71);
+\draw[coral,thick](3,.3)--(3,.05)--(7,.05)--(7,.3);
+\end{tikzpicture}
+\captionof{figure}{法四で青は一、橙は三と合同な項。灰色は単元ではないため両方から外れる。各点の重みは $n^{-k}$ である。}
+\end{panel}
+\section{重さを変えると符号も変わる}\label{opposite}
+$\Iq=\{a:1\le a<q/2,\ \gcd(a,q)=1\}$ とすれば、$a$ と $q-a$ の組のうち片方だけを代表させられる。$\abs{\Iq}=h=\varphi(q)/2$。$\sgk=(-1)^k$ とおいて、原典の $\zeta^+$ と $\zeta^-$ を次のように略す。
+\[\va ka=\vz ka+\sgk\vz k{q-a},\qquad \vb ka=\vz ka-\sgk\vz k{q-a}.\]
+原典に従って $P$ を偶部分、$M$ を奇部分と呼ぶ。重さそのものが奇数なら $P$ は差で $M$ は和となる。符号だけから和と差を判断しないようにしよう。
+\begin{center}\small\begin{tabular}{crrcc}\toprule $q=4$&$\vz k1$&$\vz k3$&$\va k1$&$\vb k1$\\\midrule $k=2$&17.19733&2.54188&19.73921&14.65545\\$k=3$&64.66387&2.65132&62.01255&67.31519\\\bottomrule\end{tabular}\end{center}
+この変換は可逆で、
+\[2\vz ka=\va ka+\vb ka,\qquad 2\sgk\vz k{q-a}=\va ka-\vb ka.\]
+ここから $\vv k+=\Span_\Q\{\va ka:a\in\Iq\}$ と $\vv k-=\Span_\Q\{\vb ka:a\in\Iq\}$ の和が $V_k(q)$ に等しいことはすぐに分かる。直和かどうかはまだ分からない。
+\section{何個の値が独立か}\label{goal}
+固定した $k,q$ に対し $\dim_\Q V_k(q)=\varphi(q)$ を求めるのが Chowla–Milnor 予想である。付録の定理A.1では、同じ $q$ のまま $k\ge2$ をすべて動かして定数一も加えた族の一次独立性を扱う。任意の一次関係は有限個の項しか含まない。
+\notice{目標の例}{$q=12$ で重さを二と三に絞れば、四個ずつの値に一を加えた九個である。この九個が有理数上一次独立であることと、すべての多項式関係を排除することは異なる。第7章で実際に多項式関係を作る。}
+\exercises
+\begin{exercise}
+$q=12$ で $\Iq$ を書け。
+\end{exercise}
+\begin{proof}[解答]
+$\{1,5\}$。反対側の元は順に十一と七。
+\end{proof}
+\begin{exercise}
+$k=3$ なら $\vz k{q-a}$ は $P,M$ からどう戻るか。
+\end{exercise}
+\begin{proof}[解答]
+$(\vb ka-\va ka)/2$。
+\end{proof}
+\begin{exercise}
+$q=4$ で $Z_k(1)+Z_k(3)$ を $\zeta(k)$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+偶数の項を引いて $4^k(1-2^{-k})\zeta(k)$。
+\end{proof}
+\chapter{指標の導手と実際の分母}\label{c1}
+\Cl{原典 pp.24–25 第A.1、A.2節と式（A.1）。定理を適用する添字が重複しないことを確認する。}
+\section{一つだけ借りる深い主張}\label{input}
+指標 $\psi$ は単元群から $\C^\times$ への準同型で、単元でない整数上では零とする。例外として法一では全整数で一となる。原始とは、その法の真の約数を通じて得られないことをいう。
+\begin{theorem}[原典の外部入力A]
+相異なる三つ組 $(k,f,\psi)$ を有限個任意に取る。$k\ge2$、$f\ge1$、$\psi$ は導手 $f$ の原始指標で
+\[\psi(-1)=(-1)^{k-1}\]
+とする。このとき、対応する $L(k,\psi)=\sum_{n\ge1}\psi(n)n^{-k}$ は $\Bg$ 上代数的に独立である。
+\end{theorem}
+原典が \href{https://arxiv.org/pdf/2612.21001v1}{Xiang の第4.3節、入力4.4} から用いる形である。そこでは1モチーフの実現から生成する圏の周期体を係数にしている。その体が $\kbar$ と $\pi$ を含むので、係数を $\Bg$ に狭めても独立である。本巻ではこの外部入力を証明しない。
+\begin{example}[$q=4$ の一組]
+重さ二のとき必要なのは $\chi(-1)=-1$。法四の奇指標は $\chi_{-4}(1)=1,\chi_{-4}(3)=-1$ だから
+\[\vb21=\vz21-\vz23=16L(2,\chi_{-4})=16\beta(2).\]
+カタラン定数が現れ、導手一での奇数ゼータ値だけではこの段階に届かない。
+\end{example}
+\section{単元群の上で導手を下げる}\label{least}
+$\chi$ を法 $q$ の指標とする。中国剰余定理で各 $p^v\parallel q$ の成分に分け、$U_{p^v}\to U_{p^j}$ を通じてその成分が書ける最小の $j$ を選ぶ。自明な成分では $j=0$。各写像が全射なので降りた指標は一意であり、その積から原始指標 $\chi^*$ を得る。導手は $\fp=\prod p^j$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(4.75,2.2){$U_{12}$};
+\node[alt](b)at(1.4,.85){$U_3$};\node[alt](c)at(8.1,.85){$U_4$};
+\node[blk](d)at(1.4,-.47){$\chi_{-3}$};\node[blk](e)at(8.1,-.47){$\chi_{-4}$};
+\draw[go](a)--(b)node[midway,above left]{法三へ};
+\draw[go](a)--(c)node[midway,above right]{法四へ};
+\draw[go](b)--(d);\draw[go](c)--(e);
+\end{tikzpicture}
+\captionof{figure}{法十二の二つの奇指標。左右の写像を通じて、同じ四つの単元に異なる符号を付ける。}
+\end{panel}
+単元の上で $\chi$ は $\chi^*$ と同じ値を返す。特に偶奇は変わらない。また $q$ を固定したので、$\chi^*$ を指定すれば単元上の値がすべて決まる。従って異なる $\chi$ が同じ原始指標に移ることはない。
+\section{消えた倍数を戻さない}\label{euler}
+法を変えると単元でない整数の集合が変わる。例えば $\chi_{-3}(2)=-1$ でも、法十二に移した後は二には零を返す。従って
+\[L(k,\chi)=L(k,\chi^*)\prod_{\substack{p\mid q\\p\nmid\fp}}\left(1-\frac{\chi^*(p)}{p^k}\right).\]
+\begin{proof}
+$p$ の倍数だけの和は指標の完全乗法性から $\chi^*(p)p^{-k}L(k,\chi^*)$ である。これを除くには括弧の因子を掛ける。二つ以上の素数については包除原理により積になる。既に $\fp$ を割る素数の倍数は元から消えている。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){原始指標の級数\\$L(k,\chi^*)$};\node[alt,text width=31mm](b)at(4.6,0){余分な素数の\\倍数を除く};\node[blk,text width=31mm](c)at(9.2,0){指定された法\\$L(k,\chi)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{各補正因子は代数的で零ではない。$\abs{\chi^*(p)/p^k}<1$ である。}
+\end{panel}
+異なる重さは三つ組の先頭で区別できる。固定した法での指標も区別できた。各変数に非零代数的数を掛ける操作は可逆なので、外部入力Aから、法 $q$ の指標で $\chi(-1)=(-1)^{k-1}$ を満たすすべての $L(k,\chi)$ が重さを越えて $\Bg$ 上代数的に独立になる。
+\clearpage
+\exercises
+\begin{exercise}
+法十二の主指標の導手はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+一。すべての単元上で一を返す。
+\end{proof}
+\begin{exercise}
+$\chi_{-4}$ を法十二に移すと除くべき素数は何か。
+\end{exercise}
+\begin{proof}[解答]
+三だけ。二の倍数は既に零になっている。
+\end{proof}
+\begin{exercise}
+重さ二の場合に三を除く因子を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\chi_{-4}(3)=-1$ より $1+3^{-2}=10/9$。
+\end{proof}
+\begin{exercise}
+$\pi$ を係数体に含めておく理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+偶部分が $\pi^k$ の代数的数倍になる。後でこの全体を一つの係数として扱える。
+\end{proof}
+\chapter{奇部分と指標の正方行列}\label{c2}
+\Cl{原典 pp.24–25 命題A.2の後半、式（A.2）。複素数を値に取る法五の指標で逆行列も計算する。}
+\section{指標はちょうど半数ずつ}\label{half}
+$-1$ は $q\ge3$ の単元群で位数二の元である。すべての指標が $-1$ で一なら、指標が群の元を分離することに反する。この分離は、有限アーベル群を巡回群の積に書き、異なる座標の生成元を位数通りの原始一の根に送れば確認できる。
+従って指標群から $\{1,-1\}$ への $\chi\mapsto\chi(-1)$ は全射。指標群の位数は $\varphi(q)$ なので各符号を取る指標は $h$ 個となる。$\chi(-1)=-\sgk$ を満たす指標の集合を $X_k$ と書く。
+\[A_k=\bigl(\chi(a)\bigr)_{\chi\in X_k,\,a\in\Iq}\]
+は $h$ 次正方行列である。各成分は有限位数だから代数的数である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){指標群\\$2h$ 個};
+\node[alt](b)at(4.2,1){$+1$ が $h$ 個};
+\node[alt](c)at(4.2,-1){$-1$ が $h$ 個};
+\node[blk](d)at(8.97,1){重さが奇数の $M$};
+\node[blk](e)at(8.97,-1){重さが偶数の $M$};
+\draw[go](a)--(b);\draw[go](a)--(c);\draw[go](b)--(d);\draw[go](c)--(e);
+\end{tikzpicture}
+\captionof{figure}{奇部分の名は固定しているが、指標の偶奇は重さと反対になる。重さ三では偶指標を選ぶ。}
+\end{panel}
+\section{反対側の和を省いても直交する}\label{orthogonality}
+絶対収束する級数を単元ごとにまとめて反対の元を組にすると
+\[q^k L(k,\chi)=\sum_{a\in\Ua}\chi(a)\vz ka=\sum_{a\in\Iq}\chi(a)\vb ka\qquad(\chi\in X_k).\]
+ここに $\chi(-1)=-\sgk$ を使った。指標の行どうしを比べると、$\chi,\eta\in X_k$ では $\chi\ol\eta$ が偶指標なので
+\[\sum_{a\in\Iq}\chi(a)\ol{\eta(a)}=\frac12\sum_{a\in\Ua}\chi(a)\ol{\eta(a)}=h\ind_{\chi=\eta}.\]
+最後の等式は $\chi\ol\eta$ が非自明ならその値が一でない元を全項に掛けて示せる。従って共役転置を $A_k^*$ とすれば $A_k A_k^*=hI$。逆変換は
+\[\vb ka=\frac{q^k}{h}\sum_{\chi\in X_k}\ol{\chi(a)}L(k,\chi).\]
+\begin{prop}[原典の命題A.2]
+外部入力Aの下で、同じ $q$ に対しすべての $k\ge2,a\in\Iq$ の $\vb ka$ は同時に $\Bg$ 上代数的に独立である。
+\end{prop}
+\begin{proof}
+任意の有限個の重さを取り、それぞれの重さで $h$ 個の列を全部含める。上の変換を対角ブロックに並べれば全体でも可逆である。従って多項式への代入も逆を持つ。$\vb ka$ たちを変数とする零でない多項式が消えれば第1章で独立な $L$ 値の間に零でない多項式関係ができる。有限の関係はこれですべて排除される。
+\end{proof}
+\section{法五で虚数が必要になる例}\label{complexchi}
+法五の単元は二のべきで並べると $1,2,4,3$。$\chi(2)=\imat$ とすると $\chi(4)=-1$ だから $\chi$ と $\ol\chi$ が奇指標である。$k=2$ では $\Iq=\{1,2\}$ より
+\[A_2=\begin{pmatrix}1&\imat\\1&-\imat\end{pmatrix},\qquad A_2^{-1}=\frac12\begin{pmatrix}1&1\\-\imat&\imat\end{pmatrix}.\]
+\begin{panel}
+\begin{tikzpicture}[x=1.45cm,y=1.02cm]
+\draw[ax](-1.52,0)--(1.56,0);\draw[ax](0,-1.44)--(0,1.46);
+\foreach \x/\y/\a/\t in {1/0/1/right,0/1/2/above,-1/0/4/left,0/-1/3/below}{
+\fill[tealbook](\x,\y)circle(2.5pt)node[\t,fill=white,inner sep=2pt]{$\a$};}
+\draw[coral,thick,->,>=Stealth](.87,.14)arc(9:81:.88);
+\node[blk,align=left]at(4.68,0){数字は法五の単元 $a$\\座標は複素数 $\chi(a)$\\二倍で四分の一回転};
+\end{tikzpicture}
+\captionof{figure}{反対側にある数字の指標値は負になる。例えば二と三が一組。$\ol\chi$ は図を実軸で反転した指標である。}
+\end{panel}
+$\vb21\simeq23.967903,\ \vb22\simeq3.639147$。これから
+\[25L(2,\chi)=\vb21+\imat\vb22,\qquad L(2,\chi)\simeq0.958716+0.145566\imat\]
+を得る。共役な二つの $L$ 値には複素共役という関係があるが、共役を取る操作は多項式の変数には含めていない。
+\clearpage
+\exercises
+\begin{exercise}
+$\chi$ と $\eta$ の偶奇が違っても半分の和は直交するか。
+\end{exercise}
+\begin{proof}[解答]
+一般にはしない。法四で代表一だけなら、二つの指標の積の和は一である。
+\end{proof}
+\begin{exercise}
+法五で $A_2$ の行列式を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$-2\imat$ で零ではない。
+\end{proof}
+\begin{exercise}
+法五で $\vb22$ を $L(2,\chi)$ の虚部で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$25\Im L(2,\chi)$。
+\end{proof}
+\begin{exercise}
+一次独立性の保存だけで命題の証明は足りるか。
+\end{exercise}
+\begin{proof}[解答]
+命題は代数的独立性をいう。可逆な線形変換が多項式環の自己同型を誘導することまで使う。
+\end{proof}
+\chapter{十二を法とする四つの値}\label{c3}
+\Cl{原典 p.25 の合成数の例で重さ二を計算し、本巻では重さ三の二つの指標も求める。以下は $q=12$ とする。}
+\section{十二での指標表を埋める}\label{table}
+単元は $1,5,7,11$。第二、第三の元を掛けると十一になり、どの単元も二乗は一である。指標を決めるには五と七にそれぞれ正負どちらかの一を割り当てる。
+\begin{center}\small\begin{tabular}{lrrrrc}\toprule 法十二での指標&1&5&7&11&導手\\\midrule 主指標 $\chi_0$&1&1&1&1&1\\$\chi_{-3}$ から誘導&1&$-1$&1&$-1$&3\\$\chi_{-4}$ から誘導&1&1&$-1$&$-1$&4\\$\chi_{12}$&1&$-1$&$-1$&1&12\\\bottomrule\end{tabular}\end{center}
+最後の指標は中二行の積。法六に落とすと一と七を区別できず、法四では一と五を区別できない。十二の真の約数はどれも六または四を割るので、$\chi_{12}$ は原始である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(2,0)}]
+\twelveunits
+\foreach \y in {-1.455,1.455}\draw[coral,thick](-.84,\y)--(.84,\y);
+\node at(0,0){$U_{12}$};
+\end{scope}
+\node[blk](a)at(8.12,.98){$1,11$\\$\va k1,\vb k1$};
+\node[alt](b)at(8.12,-.98){$5,7$\\$\va k5,\vb k5$};
+\draw[go](4,1.45)--(a);\draw[go](4,-1.45)--(b);
+\end{tikzpicture}
+\captionof{figure}{目盛の零は上、時計回りに一ずつ進む。上の一組と下の一組で、右半分の一と五を代表に選ぶ。}
+\end{panel}
+\clearpage
+\section{二つの異なる補正}\label{weighttwo}
+重さ二では $\vb2a=\vz2a-\vz2{12-a}$。法三の二次指標は二で負の一、法四の二次指標は三で負の一。法十二での値に直すと
+\[\begin{aligned}\vb21-\vb25&=144(1+2^{-2})L(2,\chi_{-3})=180L(2,\chi_{-3}),\\\vb21+\vb25&=144(1+3^{-2})L(2,\chi_{-4})=160L(2,\chi_{-4}).\end{aligned}\]
+右辺では原始指標そのものを使っている。行列の行は法十二で先ほどの中二行を用い、列を一と五に絞る。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\v/\s/\w in {.83/3/-/180,-.83/4/+/160}{
+\node[blk](a\v)at(.1,\y){$\vb21\ \s\ \vb25$};
+\node[alt](b\v)at(4.75,\y){導手 $\v$};
+\node[blk](c\v)at(9.43,\y){$\w L(2,\chi_{-\v})$};
+\draw[go](a\v)--(b\v);\draw[go](b\v)--(c\v);}
+\end{tikzpicture}
+\captionof{figure}{表紙の符号行列は左の式に対応する。右の二つの係数が異なるので、$144$ を共通に掛けるだけでは戻せない。}
+\end{panel}
+\begin{center}\small\begin{tabular}{crrr}\toprule $a$&$\vz2a$&$\vz2{12-a}$&$\vb2a$\\\midrule 1&145.464962&1.870498&143.594465\\5&6.769120&3.809090&2.960030\\\bottomrule\end{tabular}\end{center}
+左辺は上から約 $140.634434$ と $146.554495$。右辺は $L(2,\chi_{-3})\simeq0.78130241$ と $L(2,\chi_{-4})\simeq0.91596559$ にそれぞれ $180,160$ を掛けて得られる。逆に二式を足して二で割れば
+\[\vb21=90L(2,\chi_{-3})+80L(2,\chi_{-4}).\]
+\section{三では主指標が入る}\label{weightthree}
+$k=3$ では $\vb3a=\vz3a+\vz3{12-a}$ である。選ぶのは指標表の第一行と第四行。主指標はすべての整数から二と三の倍数を除き、第四行では何も除き直す必要はない。
+\[\begin{aligned}\vb31+\vb35&=12^3(1-2^{-3})(1-3^{-3})\zeta(3)=1456\zeta(3),\\\vb31-\vb35&=12^3L(3,\chi_{12})=1728L(3,\chi_{12}).\end{aligned}\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\zeta(3)$\\全整数};\node[alt,text width=31mm](b)at(4.6,0){二の倍数を除く\\$7/8$ 倍};\node[blk,text width=31mm](c)at(9.2,0){三の倍数も除く\\さらに $26/27$ 倍};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左から順に素数の倍数を除く。六の倍数を二重に引かないために補正を掛け合わせる。}
+\end{panel}
+\begin{center}\small\begin{tabular}{crrr}\toprule $a$&$\vz3a$&$\vz3{12-a}$&$\vb3a$\\\midrule 1&1728.969447&1.522555&1730.492002\\5&14.303725&5.399123&19.702849\\\bottomrule\end{tabular}\end{center}
+第2章により、以上の四個の $M$ は一緒に $\Bg$ 上代数的に独立。表の各行の二つの $Z$ を別々に決めるには、もう一方の $P$ も要る。
+\notice{法の役割}{十二に固定すると、原始指標は四種類に戻っても入力に使う分子はずっと一と五である。異なる導手の関数を混ぜてもこの二列の位置は変わらない。}
+\exercises
+\begin{exercise}
+$\chi_{12}(11)$ が正になることを五と七から示せ。
+\end{exercise}
+\begin{proof}[解答]
+$5\cdot7\equiv11$ で負号が二つ掛かる。
+\end{proof}
+\begin{exercise}
+重さ二で $\vb25$ を原始指標の値で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$80L(2,\chi_{-4})-90L(2,\chi_{-3})$。
+\end{proof}
+\begin{exercise}
+重さ三で $\vb35$ を表せ。
+\end{exercise}
+\begin{proof}[解答]
+$728\zeta(3)-864L(3,\chi_{12})$。
+\end{proof}
+\begin{exercise}
+重さ四で法三から来る指標の右辺の係数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$12^4(1+2^{-4})=22032$。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{偶部分を一の根で書く}\label{c4}
+\Cl{原典 pp.25–26 補題A.3の前半。ここから第5章までは外部入力Aを使わない。円分体への所属と一次独立性を二段階に分けて示す。}
+\section{負の整数も使って足す}\label{bilateral}
+序章の $P$ には両側無限級数という形がある。$0<x<1$ とすると
+\[\zeta(k,x)+(-1)^k\zeta(k,1-x)=\sum_{m\in\Z}(m+x)^{-k}.\]
+負の整数を $m=-1-r$ とすれば $m+x=-(r+1-x)$ となり、重さによる符号が現れる。$x=a/q$ なら左辺は $\va ka$ である。
+\begin{panel}
+\begin{tikzpicture}[x=1.47cm,y=1cm]
+\draw[ax](-3.38,0)--(3.37,0);
+\foreach \i in {-3,...,3}{\draw[slate](\i,-.08)--(\i,.08);\node[below]at(\i,-.09){$\i$};}
+\foreach \i in {-3,-2,-1}\fill[coral](\i+.25,0)circle(2.5pt);
+\foreach \i in {0,1,2}\fill[tealbook](\i+.25,0)circle(2.5pt);
+\node[coral]at(-1.77,.87){$-(r+3/4)$};
+\node[tealbook]at(1.33,.87){$r+1/4$};
+\end{tikzpicture}
+\captionof{figure}{$x=1/4$ では負の点は原点から $3/4,7/4,\ldots$、正の点は $1/4,5/4,\ldots$ と並ぶ。奇数乗の逆数なら負の側を引く。}
+\end{panel}
+余接の古典的な部分分数展開を対称な組にして書く。
+\[\pi\cot(\pi x)=\frac1x+\sum_{n\ge1}\left(\frac1{x+n}+\frac1{x-n}\right).\]
+右辺の括弧は $2x/(x^2-n^2)$。整数を避けた有界閉区間上で一様に収束し、各階の微分後も一次以上なら絶対一様収束する。従って $k-1$ 回微分すると
+\[\va ka=\left.\frac{(-1)^{k-1}}{(k-1)!}\left(\frac d{dx}\right)^{k-1}\pi\cot(\pi x)\right|_{x=a/q}.\]
+\section{微分のたびに同じ定数を取り出す}\label{rationalfactors}
+$\tau=\thtw,\ z=e^{\tau x}$ とすれば
+\[\pi\cot(\pi x)=\tau\frac{z+1}{2(z-1)},\qquad \frac d{dx}=\tau z\frac d{dz}.\]
+一番初めの $\tau$ と微分で出る $k-1$ 個の $\tau$ を合わせて $\tau^k$。残りは有理係数有理関数である。
+\[R_k(z)=\frac{(-1)^{k-1}}{(k-1)!}\left(z\frac d{dz}\right)^{k-1}\frac{z+1}{2(z-1)},\qquad \frac{\va ka}{\tau^k}=R_k(\xi^a)\]
+と書ける。ここで $\xi=e^{\tau/q}$。$k$ を一つ増やすには $R_{k+1}=-(z/k)R'_k$ とすればよい。
+\[R_2(z)=\frac z{(z-1)^2},\qquad R_3(z)=\frac{z(z+1)}{2(z-1)^3}.\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){両側の級数\\$\va ka$};\node[alt,text width=31mm](b)at(4.6,0){余接を微分\\$\tau^k$ で割る};\node[blk,text width=31mm](c)at(9.2,0){円分体の元\\$R_k(\xi^a)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$a$ は単元なので $\xi^a\ne1$。有理関数の分母は消えない。}
+\end{panel}
+$\sigma_u(\xi)=\xi^u$ で定まるガロア自己同型は $R_k(\xi^a)$ を $R_k(\xi^{ua})$ へ送る。この操作を行うのは $\tau^k$ を割り終えた後である。特に複素共役は $u=-1$ であり、$\va k{q-a}=\sgk\va ka$ から固有値 $\sgk$ を得る。
+\section{分母十二での偶部分}\label{twelvetrig}
+二回までの微分を実関数のまま行うと
+\[\va2a=\frac{\pi^2}{\sin^2(\pi a/q)},\qquad \va3a=\frac{\pi^3\cot(\pi a/q)}{\sin^2(\pi a/q)}.\]
+$q=12$ とし $w_1=2+\sqrt3,\ w_5=2-\sqrt3$ とおく。$a=1,5$ にはそれぞれ十五度と七十五度が対応する。
+\begin{center}\small\begin{tabular}{cccc}\toprule $a$&$\cot(\pi a/12)$&$\va2a/\pi^2$&$\va3a/\pi^3$\\\midrule 1&$w_1$&$4w_1$&$4w_1^2$\\5&$w_5$&$4w_5$&$4w_5^2$\\\bottomrule\end{tabular}\end{center}
+例えば $\sin^2(\pi/12)=(2-\sqrt3)/4$、その逆数は $4(2+\sqrt3)$ である。重さ二の二つの係数の和は十六、差は $8\sqrt3$。従って二つは $\Q(\sqrt3)$ を有理数上で張る。
+\notice{虚数単位を含める意味}{$\pi^3$ で割った表の係数は実数だが、$\tau^3$ で割ると $\imat w_a^2/2$ になる。実際に $\imat=\xi^3$ で、複素共役を施すと負になる。}
+\clearpage
+\exercises
+\begin{exercise}
+対称和を取らず $\sum_{n\in\Z}1/(n+x)$ を絶対収束級数として扱えるか。
+\end{exercise}
+\begin{proof}[解答]
+調和級数と同じ程度で絶対収束しない。微分前は対にする。
+\end{proof}
+\begin{exercise}
+$R_2(-1)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$-1/4$。$\tau^2$ を掛けると $\pi^2$。
+\end{proof}
+\begin{exercise}
+十二で $u=5$ の自己同型を $\sqrt3=\xi+\xi^{-1}$ に施すとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$\xi^5+\xi^{-5}=-\sqrt3$。二つの $w$ が交換される。
+\end{proof}
+\begin{exercise}
+重さ三の表で二つの係数の和はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$4((2+\sqrt3)^2+(2-\sqrt3)^2)=56$。
+\end{proof}
+\chapter{最大の係数を先頭に運ぶ}\label{c5}
+\Cl{原典 p.26 補題A.3の後半。有理係数を動かさない自己同型を選び、級数の初項と残りを比較する。}
+\section{円分体の中で添字を変える}\label{rotate}
+$\sum_{a\in\Iq}c_a\va ka=0$ が成り立ち、$c_a\in\Q$ はすべて零ではないと仮定する。$\abs{c_b}=\max_a\abs{c_a}>0$ となる代表 $b$ を一つ取る。前章の式で $\tau^k$ を割り、$\sigma_{b^{-1}}$ を適用する。係数は有理数だから変化しない。
+\[\sum_{a\in\Iq}c_aR_k(\xi^{ab^{-1}})=0 .\]
+$\tau^k/q^k$ を掛けて剰余類による和に戻せば
+\[0=\sum_{a\in\Iq}c_a\left(\sum_{\substack{n\ge1\\bn\equiv a\bmod q}}\frac1{n^k}+\sgk\sum_{\substack{n\ge1\\bn\equiv-a\bmod q}}\frac1{n^k}\right).\]
+最初の $n=1$ では $bn=b$ であり、正の側の $a=b$ がちょうど一度現れる。反対側の代表が $\Iq$ に含まれないのはここで重要である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\v/\w in {0/1/5,1/5/1,2/7/11,3/11/7}{
+\node[blk](a\i)at(3.03*\i,1.94){$\v$};
+\node[alt](b\i)at(3.03*\i,0){$\v$};}
+\draw[go](a0)--(b1);\draw[go](a1)--(b0);
+\draw[go](a2)--(b3);\draw[go](a3)--(b2);
+\node[left]at(-.64,1.94){$n$};
+\node[left]at(-.64,0){$5n$};
+\end{tikzpicture}
+\captionof{figure}{$q=12,b=5$ の場合で、$5^{-1}=5$。下の行の五に付く最大係数が、上の行の一から現れる。}
+\end{panel}
+\section{初項の大きさに届かない}\label{tail}
+$bn$ が単元でなければ寄与はない。単元であれば $bn$ は $\pm a$ のどれか一つにだけ対応する。従って $n$ ごとに出てくる係数の絶対値は高々 $\abs{c_b}$。同じ $n$ を代表の個数だけ重複して数える必要はない。
+\[\abs{c_b}\le\abs{c_b}\sum_{n\ge2}\frac1{n^k}\le\abs{c_b}\sum_{n\ge2}\frac1{n^2}<\abs{c_b}\sum_{n\ge2}\frac1{n(n-1)}=\abs{c_b}.\]
+最後の和が一となるのは $1/(n(n-1))=1/(n-1)-1/n$ だからである。これで矛盾した。
+\begin{example}[十二での最初の八項]
+$k=3,b=5$ とする。$n$ が単元になるところだけを順に並べる。
+\begin{center}\small\begin{tabular}{crrrrrrrr}\toprule $n$&1&5&7&11&13&17&19&23\\\midrule $5n\bmod12$&5&1&11&7&5&1&11&7\\係数&$c_5$&$c_1$&$-c_1$&$-c_5$&$c_5$&$c_1$&$-c_1$&$-c_5$\\\bottomrule\end{tabular}\end{center}
+この場合は単元だけの重みを足した余りが $\zeta(3)(1-2^{-3})(1-3^{-3})-1\simeq0.01284$ なので、全整数で抑えるよりさらに小さい。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=7.4cm,y=.86cm]
+\foreach \y/\v/\t/\c in {2/1/{初項}/ink,1/.644934/{全整数 $k=2$}/tealbook,0/.096623/{法十二 $k=2$}/coral,-1/.012844/{法十二 $k=3$}/coral}{
+\node[left]at(-.02,\y){\t};
+\fill[\c](0,\y-.19)rectangle(\v,\y+.19);
+\node[right]at(\v+.01,\y){$\v$};}
+\end{tikzpicture}
+\captionof{figure}{最大係数の絶対値を一とした比較。下三段は $n=2$ 以降の重みの合計で、符号による相殺を使う前の値である。}
+\end{panel}
+\section{どの部分空間の基底になるか}\label{eigenspace}
+$E=\Q(\xi)$ とし、複素共役による固有値一、負の一の空間を $E^+,E^-$ と書く。$z\in E$ なら $(z+\ol z)/2$ と $(z-\ol z)/2$ に一意に分かれる。さらに $q\ge3$ では $\xi-\xi^{-1}\ne0$ で、この元を掛けると $E^+$ と $E^-$ が互いに移る。逆は同じ元で割ることである。従って両空間の次元は $\varphi(q)/2$。
+\begin{lemma}[偶部分の基底]
+$\va ka/\tau^k$、$a\in\Iq$ は $E$ の複素共役に対する固有値 $\sgk$ の部分空間の有理基底である。従って
+\[\dim_\Q\vv k+=h,\qquad \vv k+\subseteq\Bg .\]
+\end{lemma}
+\begin{proof}
+第4章から指定した部分空間に属し、本章の級数比較により有理数上一次独立である。個数はちょうど $h$ である。共通に $\tau^k$ を掛けても一次独立性は変わらない。
+\end{proof}
+\notice{係数の制限}{$\sigma_{b^{-1}}$ を作用させても $c_a$ は動かなかった。代数的数の係数まで許せば、この最大値による比較を同じ形で進めることはできない。}
+\exercises
+\begin{exercise}
+$q=12,b=5,n=7,k=2$ のときの項を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$5\cdot7\equiv-1$、$\sgk=1$ なので $c_1/49$。
+\end{proof}
+\begin{exercise}
+$n$ が $q$ と互いに素でない場合はなぜ消えるか。
+\end{exercise}
+\begin{proof}[解答]
+$b$ を掛けても単元にならず、どの $\pm a$ とも一致しない。
+\end{proof}
+\begin{exercise}
+級数の比較は $k=1$ にも使えるか。
+\end{exercise}
+\begin{proof}[解答]
+絶対値を足すと発散し、初項より小さいという評価がない。
+\end{proof}
+\begin{exercise}
+$q=5$ のとき $E^+,E^-$ の次元はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$\varphi(5)=4$ なので二ずつ。
+\end{proof}
+\chapter{重さを越えて係数を消す}\label{c6}
+\Cl{原典 pp.26–27 定理A.1の証明、注意A.4、系A.5。定数項を含める利点を部分空間から外れる値の個数で見る。}
+\section{重さが違っても一度に扱う}\label{joint}
+\begin{theorem}[一つの分母での同時一次独立性]
+外部入力Aを仮定する。$q\ge3$ を固定したとき、一と、すべての整数 $k\ge2$、すべての $a\in\Ua$ に対する $\vz ka$ は有理数上一次独立である。
+\end{theorem}
+\begin{proof}
+有理係数 $c,c_{k,a}$ による有限の関係式を考える。
+\[c+\sum_k\sum_{a\in\Ua}c_{k,a}\vz ka=0.\]
+両辺を二倍し、一組の二つの係数を
+\[d_{k,a}=c_{k,a}+\sgk c_{k,q-a},\qquad e_{k,a}=c_{k,a}-\sgk c_{k,q-a}\]
+と置いて、序章の逆変換を使う。すると $a\in\Iq$ だけで
+\[2c+\sum_{k,a}d_{k,a}\va ka+\sum_{k,a}e_{k,a}\vb ka=0.\]
+第5章により初めの二項は合わせて $\Bg$ の一元である。第2章の命題により $M$ 全体はこの体上で代数的に独立である。最後の和の変数について一次以下の多項式だから、すべての $e_{k,a}$ と残る定数項が零になる。
+次に $P$ だけになった関係を
+\[2c+\sum_k\tau^k\left(\sum_{a\in\Iq}d_{k,a}R_k(\xi^a)\right)=0\]
+と書く。括弧は代数的数であり、$\tau=2\pi\imat$ は超越数である。従って $\tau$ の相異なるべきに対する係数と $c$ はすべて零。第5章の基底の一次独立性から $d_{k,a}=0$。これと $e_{k,a}=0$ を足し引きすれば元の係数がすべて零になる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){奇部分 $M$\\外部入力A};\node[alt,text width=31mm](b)at(4.6,0){重さごとに分離\\$\tau$ の超越性};\node[blk,text width=31mm](c)at(9.2,0){偶部分 $P$\\円分体の基底};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最初は重さが異なる $M$ を一斉に扱う。最後は重さを一つ固定し有理係数の関係を調べる。}
+\end{panel}
+\section{次元と定数項の効果}\label{directsum}
+$M$ の任意の非零の有理線形結合は $\Bg$ に入らない。もし入ればその値を定数項にして第2章に反するからである。$P$ はすべて $\Bg$ の中にあり、
+\[V_k(q)=\vv k+\oplus\vv k-,\quad \dim_\Q\vv k+=\dim_\Q\vv k-=h,\quad\dim_\Q V_k(q)=2h.\]
+一を含めて示したので、さらに $V_k(q)\cap\Q=\{0\}$ である。実際、和が零でない有理数 $r$ を与えれば定数項を $-r$ にした関係式ができる。
+\begin{example}[重さ二と三を十二で合わせる]
+$h=2$ なので $V_2(12),V_3(12)$ は各四次元。両方の空間が共有する零でない元があれば二通りの表示を引いて関係式ができる。従って和は八次元で、一を加えると九次元である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.83cm]
+\foreach \x/\a/\c in {0/{1}/sand,1.38/{P_2}/mist,3.94/{M_2}/sand,6.52/{P_3}/mist,9.08/{M_3}/sand}{
+\ifdim\x pt<1pt \def\wdth{1.12}\else\def\wdth{2.34}\fi
+\draw[slate,fill=\c](\x,0)rectangle(\x+\wdth,1.2);\node at(\x+.5*\wdth,.6){$\a$};}
+\draw[slate,<->,>=Stealth](1.38,-.34)--(6.28,-.34)node[midway,below]{四次元};
+\draw[slate,<->,>=Stealth](6.52,-.34)--(11.42,-.34)node[midway,below]{四次元};
+\end{tikzpicture}
+\captionof{figure}{最初の箱が定数。ほかの四つの箱はそれぞれ二次元である。この図の係数体は有理数体。}
+\end{panel}
+\section{決めた空間に入らない数}\label{outside}
+原典の記号で $D_k(q)=\dim_\Q(\Q+\vv k-)-1$、$N_k(q)$ は $\vb ka$ のうち無理数となるものの個数である。一と $h$ 個の $M$ が独立なので $D_k(q)=N_k(q)=h$。
+より一般に $1\in U\subseteq\R$ を有理数上 $m$ 次元の部分空間とする。一個の重さについて、$M$ の一覧または元の $Z$ の一覧を考える。どちらも一と合わせて独立だから $U$ に入れるのは高々 $m-1$ 個。従って
+\[\#\{a\in\Iq:\vb ka\notin U\}\ge\max(0,h-m+1),\]
+\[\#\{a\in\Ua:\vz ka\notin U\}\ge\max(0,2h-m+1).\]
+それぞれの一覧で一と合わせて入れられるだけ入れ、その張る空間を必要なら $m$ 次元まで延長すれば等号にできる。同じ $U$ で両方を達成するとは主張していない。
+\notice{一つの重さだけなら}{原典の注意A.4は、定数一を含めない一つの重さの主張に限れば、必要な原始 $L$ 値と $\pi^k$ の $\kbar$ 上一次独立性で足りると述べる。$P$ が $\pi^k$ の代数的数倍だからである。}
+\exercises
+\begin{exercise}
+$k=3$ のとき $e_{k,a}=0$ はどの式か。
+\end{exercise}
+\begin{proof}[解答]
+$c_{3,a}+c_{3,q-a}=0$。
+\end{proof}
+\begin{exercise}
+定数項 $2c$ が $\tau^k$ の項と混じらない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+すべての $k$ が二以上で定数の次数零と異なる。
+\end{proof}
+\begin{exercise}
+$q=12,m=2$ の場合、元の値のうちいくつが必ず $U$ の外にあるか。
+\end{exercise}
+\begin{proof}[解答]
+$4-2+1=3$ 個以上。
+\end{proof}
+\begin{exercise}
+$q=15$ の $D_k(q)$ と $N_k(q)$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$\varphi(15)=8$ なのでどちらも四。
+\end{proof}
+\chapter{分母と係数体を変える}\label{c7}
+\Cl{原典 p.24 定理A.1直後、p.27 第A.5節末尾。分母三と六の関係、係数体を広げた次元、超越次数の計算は本巻の補足である。}
+\section{分母まで動かすと何が起こるか}\label{varying}
+$0<x\le1$ と正整数 $m$ に対して
+\[\sum_{j=0}^{m-1}\zeta\left(k,\frac{x+j}m\right)=m^k\zeta(k,x).\]
+実際、左の級数は $m^k$ を外へ出すと $(mn+j+x)^{-k}$ の和になり、$mn+j$ が非負整数を一度ずつ取る。$x=1/3,m=2$ なら
+\[\zeta(k,1/6)+\zeta(k,2/3)=2^k\zeta(k,1/3).\]
+三つとも分子と分母は互いに素である。異なる分母三、六を許せばこのような有理係数の関係が生じる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](p)at(0,0){$3n+1$};
+\node[alt](a)at(4,.92){$6r+1$};
+\node[alt](b)at(4,-.92){$6r+4$};
+\node[blk](c)at(8.77,.92){$1/6$ の級数};
+\node[blk](d)at(8.77,-.92){$2/3$ の級数};
+\draw[go](p)--(a)node[midway,above left]{$n=2r$};
+\draw[go](p)--(b)node[midway,below left]{$n=2r+1$};
+\draw[go](a)--(c);\draw[go](b)--(d)node[midway,below]{二で約分};
+\end{tikzpicture}
+\captionof{figure}{分配関係を分母の側から見る。下の列の $4/6$ を約分すると法三に戻る。}
+\end{panel}
+なお $q=2$ だけは $-1=1$ なので組が一つの点に縮む。この場合 $\zeta(k,1/2)=(2^k-1)\zeta(k)$ である。重さを越えて定数一も入れるなら、奇数の重さは導手一の外部入力Aを使い、偶数の重さはオイラーの公式 $\zeta(2j)\in\Q^\times\pi^{2j}$ と $\pi$ の超越性で分けられる。
+\section{係数に代数的数を許す}\label{extended}
+$q\ge3$ に戻す。相異なる重さを $r\ge1$ 個取り、各重さで全単元を使う。定数一も加えた同じ集合で係数体を変える。
+\begin{prop}[係数体による次元の違い]
+外部入力Aの下で、この集合の張る空間の次元は $\Q$ 上では $1+2rh$、$\kbar$ 上では $1+r(h+1)$ である。
+\end{prop}
+\begin{proof}
+第一の主張は第6章。$\kbar$ 上では、同じ重さの $\va ka$ はどれも $\pi^k$ の代数的数倍なので、合わせて一次元に収まる。$\va k1\ne0$ は第5章により分かる。相異なる重さの $\pi^k$ と一は $\kbar$ 上一次独立である。さらに $rh$ 個の $M$ は $\Bg$ 上代数的に独立だから、これらのどの項も関係式に使えない。すべて足すと主張になる。
+\end{proof}
+\begin{example}[十二では九から七へ]
+第4章の $w_1w_5=1$ より、例えば $w_5\va21-w_1\va25=0$ である。係数が有理数である必要を外すと偶部分が一つ減る。重さ三でも同様なので、二つの重さを合わせた九次元が七次元になる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=.98cm,y=1cm]
+\foreach \n/\y/\la in {9/2/{\Q},7/1/{\kbar}}{
+\node[left]at(-.3,\y){$\la$};\draw[slate,fill=sand](0,\y-.34)rectangle(1,\y+.34);
+\draw[slate,fill=mist](1,\y-.34)rectangle(\n-4,\y+.34);\draw[slate,fill=tealbook!27](\n-4,\y-.34)rectangle(\n,\y+.34);
+\node at(.5,\y){$1$};\node at({(\n-3)/2},\y){$P$};\node at(\n-2,\y){$M$};\node[right]at(\n+.17,\y){$\n$};}
+\end{tikzpicture}
+\captionof{figure}{左から定数、偶部分、奇部分。係数を広げると各重さの偶部分だけが二次元から一次元になる。}
+\end{panel}
+\section{数の間に残る多項式関係}\label{fieldsize}
+同じ分母十二で $A=\va21+\va25,\ B=\va31+\va35$ とおけば、第4章から
+\[A=16\pi^2,\qquad B=56\pi^3,\qquad 64B^2-49A^3=0.\]
+$A,B$ はそれぞれ重さ二と三の値の有理線形結合である。相異なる変数の組を使うので、最後の式を展開すれば明らかに零でない多項式になる。第6章の一次独立性と両立している。
+一般に $r$ 個の重さの全 $Z$ で $\kbar$ 上生成する体を $E$ とする。変換が可逆なので、$E$ は全 $P$ と全 $M$ でも生成できる。$P$ から少なくとも一つの $\pi^k$ が得られ、$\pi$ は $E$ 上代数的である。よって
+\[E(\pi)=\Bg\bigl(\vb ka:\ k\text{ は選んだ重さ},\ a\in\Iq\bigr).\]
+右辺の超越次数は $\kbar$ 上 $1+rh$。従って $E$ も同じ超越次数を持つ。十二で重さ二、三のときは五である。
+\notice{三つの数字}{九は有理数上での次元、七は $\kbar$ 上での次元、五は生成体の超越次数。どの種類の関係を問うかで答えが変わる。}
+\clearpage
+\exercises
+\begin{exercise}
+$x=2/3,m=2$ の分配関係を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\zeta(k,1/3)+\zeta(k,5/6)=2^k\zeta(k,2/3)$。
+\end{proof}
+\begin{exercise}
+十二の例で $B^2/A^3$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$56^2/16^3=49/64$。
+\end{proof}
+\begin{exercise}
+$q=8$ で重さを三個取ると二つの次元は何か。
+\end{exercise}
+\begin{proof}[解答]
+$h=2,r=3$ なので一を含めて十三と十。
+\end{proof}
+\begin{exercise}
+前問で生成する体の超越次数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$1+3\cdot2=7$。定数を生成元に追加しても体は変わらない。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{分母を固定した値の族}
+\begin{indexsheet}
+\indexrow{defining}{Hurwitz zeta function}{フルヴィッツゼータ関数}{1 §1}
+\indexrow{defining}{unit modulo}{法に対する単元}{1 §1}
+\indexrow{opposite}{opposite units}{和が法の倍数になる二元}{1 §1}
+\indexrow{opposite}{even and odd parts}{符号を付けて作る偶部分と奇部分}{1 §1}
+\indexrow{goal}{Chowla–Milnor conjecture}{チョウラ・ミルナー予想}{1 §1}
+\indexrow{goal}{indexed family}{添字を区別する族}{24 T A.1}
+\indexrow{goal}{joint independence}{複数の重さを通した独立性}{24 T A.1}
+\indexrow{input}{external theorem}{原典が外部から使う定理}{24 §A.1}
+\indexrow{input}{distinct triples}{相異なる三つ組}{24 入力A}
+\indexrow{input}{primitive Dirichlet character}{原始ディリクレ指標}{24 入力A}
+\indexrow{input}{algebraically independent}{代数的に独立}{24 入力A}
+\indexrow{least}{conductor}{指標を与える最小の法}{24 入力A}
+\indexrow{least}{Chinese remainder theorem}{中国剰余定理}{25 P A.2}
+\indexrow{least}{local character}{素数べきごとに取った指標}{25 P A.2}
+\indexrow{euler}{Euler factors}{各素数に付随するオイラー因子}{25 (A.1)}
+\end{indexsheet}
+\clearpage
+\section*{二つの変換}
+\begin{indexsheet}
+\indexrow{euler}{inclusion–exclusion}{倍数を除く包除原理}{25 (A.1)}
+\indexrow{euler}{complete multiplicativity}{完全乗法性}{25 (A.1)}
+\indexrow{half}{character separation}{指標による元の分離}{25 P A.2}
+\indexrow{half}{character group}{指標全体がなす群}{25 P A.2}
+\indexrow{orthogonality}{coefficient matrix}{指標値を並べた係数行列}{25 (A.2)}
+\indexrow{orthogonality}{mutually orthogonal}{互いに直交すること}{25 P A.2}
+\indexrow{complexchi}{linear change of variables}{変数の一次変換}{25 P A.2}
+\indexrow{table}{composite modulus}{合成数を法とする場合}{25 例}
+\indexrow{weighttwo}{quadratic characters}{二次指標}{25 例}
+\indexrow{weighttwo}{Fourier matrix}{フーリエ変換の行列}{25 例}
+\indexrow{weightthree}{principal character}{単元上で一となる主指標}{24 §A.1}
+\indexrow{bilateral}{partial fractions}{余接関数の部分分数展開}{26 L A.3}
+\indexrow{bilateral}{locally uniformly}{局所一様に}{26 L A.3}
+\indexrow{rationalfactors}{rational function}{有理関数}{26 L A.3}
+\indexrow{rotate}{cyclotomic automorphism}{円分体の自己同型}{26 L A.3}
+\end{indexsheet}
+\clearpage
+\section*{一次独立性と次元}
+\begin{indexsheet}
+\indexrow{rotate}{least positive residue}{最小の正の代表元}{26 L A.3}
+\indexrow{tail}{residue classes}{剰余類}{26 L A.3}
+\indexrow{tail}{absolute values of the tail}{残りの項に対する絶対値評価}{26 L A.3}
+\indexrow{eigenspace}{complex conjugation}{複素共役}{25 L A.3}
+\indexrow{eigenspace}{maximal real subfield}{最大実部分体}{26 L A.3}
+\indexrow{eigenspace}{basis assertion}{基底であるという主張}{26 L A.3}
+\indexrow{joint}{rational linear relation}{有理係数の一次関係}{26 §A.4}
+\indexrow{joint}{transcendental}{超越的}{27 §A.4}
+\indexrow{directsum}{weaker input}{一つの重さに十分な弱い仮定}{27 注A.4}
+\indexrow{outside}{counting problem}{部分空間から外れる個数の問題}{27 §A.5}
+\indexrow{outside}{irrationality}{無理性}{27 系A.5}
+\indexrow{varying}{distribution relations}{異なる分母を結ぶ分配関係}{24 T A.1}
+\indexrow{extended}{algebraic multiple}{代数的数倍}{27 注A.4}
+\indexrow{fieldsize}{polynomial ring automorphism}{多項式環の自己同型}{25 P A.2}
+\indexrow{fieldsize}{finite set of weights}{重さの有限集合}{25 P A.2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Jia Li, \orig{\textit{Dimension and irrationality in Chowla–Milnor spaces}}（arXiv 2612.44802v1）。
+
+\paragraph{本文と付録の入口}
+\orig{Jia Li の初版} の本文と付録では、奇部分の次元を調べるための仮定が違う。本文の定理1、2はディリクレの値についての外部入力を使わず、分母を大きくして下界を出す。本巻が読む付録Aは外部入力Aを明示して分母ごとの等式を得る。本文の漸近評価を出発点にした証明ではない。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&確認する内容&本巻\\\midrule pp.1–2、第1節&二種類の部分と次元&序章\\pp.24–25、命題A.2&原始指標と欠けた因子&第1～3章\\pp.25–26、補題A.3&微分と円分体の基底&第4、5章\\pp.26–27、定理A.1の証明&重さ別に係数を消す&第6章\\p.27、系A.5&部分空間と法二の例外&第6、7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{算術テンソル幾何への接続}
+\bookref{92-四種類の特殊値の代数的独立性}{第92巻} の原典の入力4.4が付録Aの出発点である。大きな周期体上の独立性から、本巻で使う $\Bg$ 上の独立性へ係数体を縮めている。この深い部分の証明や形式化の再検証は本巻の範囲外である。原稿末尾 p.27 には証明の展開と点検を含めた AI 利用の記載がある。
+\paragraph{計算の追い方}
+法四、五、十二で級数の値を高精度で求め、指標の表と余接の微分を照合した。とくに法十二の重さ三では $P_3$ は差、$M_3$ は和になる。最後の二つの次元と超越次数の比較は本巻独自の帰結である。
+\notice{読後の問い}{法十二の重さ二と三を選んだとき、$P_2(5)$ と $P_3(5)$ のほうだけを使っても有理係数の多項式関係を作れるか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
