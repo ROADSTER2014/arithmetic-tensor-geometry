@@ -1,0 +1,858 @@
+% !TeX program = xelatex
+% 2027-01-02 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第134巻　算術テンソル幾何と標準束とShafarevich型有限性　v01},pdfsubject={標準束とShafarevich型有限性},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第134巻\quad 算術テンソル幾何と標準束とShafarevich型有限性}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.02366v2}{#1}}
+\newcommand{\vojref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.02366v2}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\avaref}[1]{\href{https://arxiv.org/pdf/1604.04571}{#1}}
+\newcommand{\ccsaref}[1]{\href{https://creativecommons.org/licenses/by-sa/4.0/}{#1}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\dif}{\mathfrak D}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\ch}{\overline}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\KX}{K_{\XX}}
+\newcommand{\hc}{h_{\mathrm{can}}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,134};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第134巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){標準束とShafarevich型有限性};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){標準束とShafarevich型有限性};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\draw[white!52!ink](-53,0)--(56,0);
+\draw[white!52!ink](-12,-29)--(-12,29);
+\draw[sea,very thick](-12,0)circle(22);
+\foreach \x/\y in {10/0,-34/0,-12/22,-12/-22}{\fill[white](\x,\y)circle(2.2);}
+\node[white] at(11,6){$1$};\node[white]at(-38,6){$-1$};
+\node[white] at(-6,23){$i$};\node[white]at(-5,-23){$-i$};
+\fill[sun](32,0)circle(2.8);\node[sun]at(32,6){$2$};
+\draw[sun,thick](34,2)--(44,14);\draw[sun,thick](34,-2)--(44,-14);
+\node[white]at(49,17){$4$};\node[white]at(49,-17){$1/4$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle f(t)=t^2,\qquad g(t)=1/t^2,\qquad \#\{t:f(t)=g(t)\}=4$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+二つの次数二の写像が四点で一致した。それでも同じ写像とは限らない。五点目で一致すればどうだろうか。表紙に描いた小さな補間問題が、数体から超越元を含む体へ有限性を移すときに現れる。
+
+本巻では、標準束が豊富な多様体に対象を絞る。被覆の上で増えた判別式をどう扱うかと、同じ一般ファイバーをもつモデルをいつ区別しなくてよいかを考える。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Dave Goel, \orig{\textit{Shafarevich's Conjecture Holds for Canonically Polarized Varieties, Calabi-Yau Manifolds, and Non-Quadric Complete Intersections}}（Hexagon 2612.02366v2）。Dave Goel の \sourcepageref{Hexagon 第2版}（改訂履歴は2026年12月23日、全37ページ）。人と AI による原稿で、人が確認し理解した部分はないとの申告がある。定理1.1(a)の論証を独自の例で解説する。
+\section*{前提と範囲}
+\bookref{8-Vojta予想}{第8巻}に関係する \vojref{有効な切断型不等式} を入力とする。原典の他のクラスの有限性や形式化を独立に検証したものではない。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{複素平面の単位円上の四つの白点では二つの値が一致する。橙の五点目では四と四分の一に分かれる。無限遠での値も異なる。}
+\chapterfree{方程式を数える前に同型を決める}\label{map}
+\noindent 数体では高さで、超越次数が正のときは補間で、取り得るモジュライ点を有限個にする。さらに体上の同型と底全体での同型を順に調べる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　平面四次曲線}\\標準束の冪と\\ヒルベルト多項式};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　三つの有限性}\\幾何学的な点\\体と環の同型};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　有限被覆}\\粗モジュライ\\点の持ち上げ};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　素点ごとの比較}\\切断した接触\\判別式の増分};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　分岐の寄与}\\トレース双対\\高さの相殺};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　数体上の評価}\\対数一般型\\閉部分の帰納};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　曲線上の補間}\\五点目の役割\\超越次数を下げる};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　モデルに戻る}\\一様な埋め込み\\正規性と降下};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第2–4章で原典の定理3.1を追い、第5章で数体の場合を扱う。第6章の補間は単独でも読める。第7章で残る仮定を確認する。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　一つの曲線に何本の方程式があるか}\label{zero}
+\Cl{原典 p.3 定理1.1(a)、pp.7–8 命題2.1の設定に関する本巻の例。}
+\section{標準束で測る平面曲線}\label{fermat}
+$A=\Z[1/2]$ とし、射影平面内の曲線を
+\[\mathcal C:\ X^4+Y^4+Z^4=0\]
+で定める。偏微分は $4X^3,4Y^3,4Z^3$。二が可逆なので、どの幾何学的ファイバーでも同時には消えない。射影的であり、ヤコビ条件により滑らかである。代数閉体上で二成分あれば平面で交わり特異点ができるため、各ファイバーは連結でもある。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){平面の標準束\\$\OO(-3)$};\node[alt,text width=31mm](b)at(4.6,0){四次の方程式\\$\OO(4)$};\node[blk,text width=31mm](c)at(9.2,0){随伴公式\\$\omega_C=\OO_C(1)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{平面の負の三と曲線の四が加わる。標準束がこの埋め込みを与える。}
+\end{panel}
+幾何学的ファイバーを $C$ と書く。$\deg\omega_C=4=2g-2$ だから種数は三。標準束が豊富であることはこの例では平面への埋め込みから直接分かる。
+\section{切断の数とオイラー標数}\label{polynomial}
+リーマン・ロッホから $h(m)=\chi(C,\omega_C^{\otimes m})=4m-2$ である。平面上の次数 $m$ の多項式から方程式の倍数を引いても、十分大きな $m$ で
+\[\binom{m+2}{2}-\binom{m-2}{2}=4m-2\]
+が得られる。小さな $m$ では高次コホモロジーが消えるかどうかを別に見る。
+\begin{center}\small\begin{tabular}{rrrrrr}\toprule $m$&1&2&3&4&5\\\midrule $\chi$&2&6&10&14&18\\$\dim H^0$&3&6&10&14&18\\$\dim H^1$&1&0&0&0&0\\\bottomrule\end{tabular}\end{center}
+$m=1$ では双対性で $H^1(C,\omega_C)$ の次元は一。$m\ge2$ なら双対な束の次数が負である。この差を無視して $h(1)$ をそのまま埋め込みに使うことはできない。
+\section{座標の変更を数えない}\label{equation}
+各整数 $a$ について $X$ を $X+aY$ に替えれば
+\[(X+aY)^4+Y^4+Z^4=0.\]
+標数零で $X^3Y$ の係数は $4a$ なので、方程式は無限に作れる。だが座標変換の行列式は一で、逆変換も $A$ で書ける。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\a in {1/-2,2/-1,3/0,4/1,5/2}{
+\node[blk](n\i)at({2.25*\i},1.33){$a=\a$};}
+\node[alt](z)at(6.75,-.89){一つの $A$ 同型類};
+\foreach \i in {1,...,5}{\draw[go](n\i)--(z);}
+\end{tikzpicture}
+\captionof{figure}{五つの表示が一つのモデルを与える。定理が数えるのは座標の選択を忘れて得る同型類である。}
+\end{panel}
+\exercises
+\begin{exercise}
+二を可逆にした理由は。
+\end{exercise}
+\begin{proof}[解答]
+標数二で左辺は $(X+Y+Z)^4$ となり、滑らかでない。
+\end{proof}
+\begin{exercise}
+$m=4$ で平面の切断はいくつ減るか。
+\end{exercise}
+\begin{proof}[解答]
+次数四の単項式は十五個で、定義方程式が張る一次元を引いて十四。
+\end{proof}
+\begin{exercise}
+$a=2$ の変換の逆は。
+\end{exercise}
+\begin{proof}[解答]
+$X$ を $X-2Y$ に置き換え、他は固定する。
+\end{proof}
+
+\chapter{有限性を三段階に分ける}\label{c1}
+\Cl{原典 pp.2–3 定理1.1(a)、pp.7–8 命題2.1、pp.15–16 定理5.2。標準束による偏極に限る。}
+\section{何を固定し何を動かすか}\label{statement}
+$A\subset\C$ を $\Z$ 上有限生成な整域とし、$K=\Frac(A)$。正の次数 $n$ の多項式 $h\in\Q[t]$ を固定する。滑らかで固有な射 $f:\XX\to\Spec A$ で幾何学的ファイバーが連結、$\omega_{\XX/A}$ が相対的に豊富であり、
+\[\chi(\XX_{\ch s},\omega_{\XX_{\ch s}}^{\otimes m})=h(m)\]
+を満たすものを扱う。$A$ の元を有限個逆にして得る底は一般には別の底である。
+\begin{theorem}[原典の定理1.1(a)の主張]
+原典の諸入力の下で、このようなモデルから来る一般ファイバー $\XX_K$ は $K$ 同型を除いて有限個である。$A$ が正規ならモデル自身が $A$ 同型を除いて有限個になる。正規性を課さないときも、自己同型群スキームが $A$ 上不分岐であるモデルに限れば後者が成り立つ。
+\end{theorem}
+原典では不分岐性の十分条件として、全ての幾何学的ファイバーで $H^0(\XX_{\ch s},T_{\XX_{\ch s}})=0$ を挙げる。序章の曲線では接束の次数は $-4$、従って大域切断は零である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$A$ 上のモデル\\全てのファイバー};\node[alt,text width=31mm](b)at(4.6,0){一般ファイバー\\$K$ 上の同型};\node[blk,text width=31mm](c)at(9.2,0){幾何学的な点\\$\ch K$ 上の同型};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右へ進むほど同一視できる対象は増える。右の有限性から左へ戻るには各段階で理由が要る。}
+\end{panel}
+\section{粗モジュライ点は何を覚えているか}\label{coarse}
+同型と自己同型をともに記録するモジュライスタックを $\MM$ とする。例えば序章の曲線には $X,Y$ の交換という自己同型がある。粗モジュライ空間 $M$ では、一つの代数閉体上の同型類に一点が対応する。しかしその点から $K$ 上の形が一意に復元されるとは限らない。
+\begin{example}[平方根を選ぶ場合]
+$\Q$ 上の方程式 $z^2=2$ と $z^2=3$ に符号変更の作用を付ける。代数閉包上では定数倍で同一視できる。$\Q$ 上の作用を保つ同型には $3/2$ の平方根が必要で、そのような有理数はない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1.08){$z^2=2$};
+\node[blk](b)at(0,-1.08){$z^2=3$};
+\node[alt](m)at(5.1,0){$\ch\Q$ 上の一つの型};
+\draw[go](a)--(m);\draw[go](b)--(m);
+\node[blk](h)at(9.7,0){粗空間の一点};
+\draw[go](m)--(h);
+\end{tikzpicture}
+\captionof{figure}{二次のトーサーの例。定理の対象の曲線そのものではなく、体を拡大したときに失う区別を取り出した。}
+\end{panel}
+\section{幾何学から数論を経て元の底に戻る}\label{route}
+標数零で固定した $h$ に対し、原典の命題2.1は有限型で分離的な Deligne–Mumford スタックと準射影的な粗モジュライ空間を用意する。以下、Deligne–Mumford を DM と略す。エタール局所的にスキームのチャートがあり、幾何点の安定化群はこの設定で有限である。
+\begin{center}\small\begin{tabular}{ll}\toprule 必要な移行&使う結果\\\midrule スキームから DM スタックへ&原典定理3.1の被覆と分岐\\固定した数体上で粗い点を数える&定理4.4の高さ上界\\超越元を一つ増やす&定理5.2の補間\\個々のモデルを数える&付録 A–B の同型と降下\\\bottomrule\end{tabular}\end{center}
+第2–5章の $K$ は数体とする。第6章で再び一般の有限生成体へ移る。原典の周期写像を用いる別の定理と区別するため、ここでは標準偏極のモジュライに必要な経路だけをたどる。
+\clearpage
+\exercises
+\begin{exercise}
+$\Z[t]$ は定理の底になれるか。
+\end{exercise}
+\begin{proof}[解答]
+なれる。分数体 $\Q(t)$ は数体ではないので第6章も必要。
+\end{proof}
+\begin{exercise}
+種数 $g\ge2$ の滑らかな曲線の $h(m)$ は。
+\end{exercise}
+\begin{proof}[解答]
+$(2g-2)m+1-g$。
+\end{proof}
+\begin{exercise}
+$\ch K$ 上で同型なら $K$ 上での同型が従うか。
+\end{exercise}
+\begin{proof}[解答]
+一般には従わない。平方根の例では同型の係数が $\Q$ に入らない。
+\end{proof}
+\begin{exercise}
+一般ファイバーの有限性には正規性を仮定したか。
+\end{exercise}
+\begin{proof}[解答]
+仮定していない。定理1.1(a)(i)の段階である。
+\end{proof}
+
+\chapter{有限平坦被覆で点を持ち上げる}\label{c2}
+\Cl{原典 pp.9–11 定理3.1と式(1)–(5)。被覆の出典は \avaref{Abramovich と Várilly-Alvarado の命題2.3}。}
+\section{スタック上の高さを粗空間で読む}\label{heightline}
+ここから $\XX$ は一つの多様体の族ではなく、高さを測る滑らかで固有な DM スタックを表す。原典の仮定どおり整な大域商であり、射影的粗空間を $\pi_c:\XX\to X$ とする。素点の有限集合 $S$ は全ての無限素点を含む。$\OO_{K,S}$ 上に滑らかで固有なモデルと、各ファイバーで正規交差をもつ境界 $\DD$ を固定する。
+
+直線束 $\mathcal L$ のある正冪を $\mathcal L^m=\pi_c^*M$ と降ろし、$\ch x=\pi_c(x)$ に対し $h_{\mathcal L}(x)=h_M(\ch x)/m$ とする。安定化群の位数の公倍数を取ることがこの操作を可能にする。さらに共通の冪に移れば、高さは有界な誤差を除いて選択によらない。
+\begin{example}[符号の作用]
+位数二の群が一次元の空間に $v\mapsto-v$ で作用すれば、そのままでは作用は消えない。二乗した束では $v\otimes v$ に符号が二度掛かり、作用は自明になる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\mathcal L$\\安定化群の作用};\node[alt,text width=31mm](b)at(4.6,0){$\mathcal L^m$\\作用が自明};\node[blk,text width=31mm](c)at(9.2,0){粗空間の高さ\\$h_M/m$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{束を引き戻すときの関手性を使う。$m$ で割るのは元の束の高さを得るためである。}
+\end{panel}
+\section{有限被覆と二つの因子}\label{cover}
+原典では滑らかな射影的整スキームからの有限全射 $\pi:Y\to\XX$ を、$D_Y=\pi^*\DD$ が被約正規交差になり、分岐因子 $R$ がその各層と固有に交わるように取る。滑らかな等次元のチャートで平坦性が従う。$D_\pi$ をこの有限平坦射の階数とする。
+\[K_Y+D_Y=\pi^*(\KX+\DD)+R .\]
+これはリーマン・フルヴィッツの公式である。$R$ は微分が退化する因子、$D_Y$ はもともと指定した境界で、両者には違う役目がある。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](y)at(0,1.3){$Y,\ D_Y,\ R$};
+\node[alt](x)at(0,-1.25){$\XX,\ \DD$};
+\node[blk](z)at(5,-1.25){$X$};
+\node[blk](s)at(9.5,1.3){持ち上げた点 $y$};
+\node[alt](t)at(9.5,-1.25){元の点 $x$};
+\draw[go](y)--node[left]{$\pi$}(x);\draw[go](x)--node[above]{$\pi_c$}(z);
+\draw[go](s)--node[right]{$L/F$}(t);
+\draw[go](s)--(y);
+\draw[go](t)--(z);
+\end{tikzpicture}
+\captionof{figure}{上段では $Y$ 上に点を取る。下段右から中央への矢印は粗い像を取る操作である。$Y$ から粗空間への合成も有限である。}
+\end{panel}
+\section{剰余体を選ぶときの次数}\label{lift}
+$H$ を $X$ 上の大きな直線束とし、$B_Y=(\pi_c\pi)^*H$ を取る。$S$ を一度 $S_0$ に広げて被覆と境界を延長する。体の次数が $[F:K]\le r$ に対し、モデルの整点 $x:\Spec\OO_{F,S_F}\to\XX$ を考える。
+
+先に $Y$ 上で次数上限 $D_\pi r$ のスキーム版の不等式を使う。例外集合 $Z_Y$ に $D_Y\cup R$ を加え、$Z=(\pi_c\pi)(Z_Y)$ とする。有限射は閉で、ここでは次元を保つので $Z\subsetneq X$。$\ch x_F\notin Z$ とすれば持ち上げはどれも例外を避ける。
+
+$x$ に沿って被覆を引き戻し、一般ファイバーの閉点を一つ選ぶ。その剰余体を $L$ とすれば $[L:F]\le D_\pi$。有限射の固有性から整数環の上へ延長でき、得た $Y$ 上の点 $y$ は
+\[[K(y):K]\le[L:K]\le D_\pi r\]
+を満たす。$Y$ 上の像だけを覚えた最小の体 $K(y)$ と、引き戻した被覆上で選んだ体 $L$ は一致する必要がない。
+\clearpage
+\exercises
+\begin{exercise}
+$D_\pi=3,r=2$ ならどの次数までの不等式が要るか。
+\end{exercise}
+\begin{proof}[解答]
+六次まで。持ち上げる前の次数上限だけでは不足する。
+\end{proof}
+\begin{exercise}
+$R$ を例外に含める理由は。
+\end{exercise}
+\begin{proof}[解答]
+選んだ一般点で分岐を避け、引き戻した有限代数の一般ファイバーをエタールにする。
+\end{proof}
+\begin{exercise}
+$x$ ごとに例外集合を選んでよいか。
+\end{exercise}
+\begin{proof}[解答]
+その方法では一つの真閉集合に対する帰納ができない。次数上限を先に決める。
+\end{proof}
+\begin{exercise}
+被覆の階数と異なる幾何点の個数は常に等しいか。
+\end{exercise}
+\begin{proof}[解答]
+分岐では重複があり得る。平坦な階数は長さ込みで数える。
+\end{proof}
+
+\chapter{分岐で接触の数は減る}\label{c3}
+\Cl{原典 pp.10–11 式(4)–(7)。$K(y)\subseteq L$ と $F\subseteq L$ の二つの塔を使う。}
+\section{同じ場所で何度当たっても一回}\label{contact}
+数体 $F$ の有限素点 $v$ の重みを $\nu_v=\log\#\kappa(v)/[F:\Q]$ とする。$\DD$ の局所方程式を引き戻したとき $v$ で零になるなら、その位数が一でも十でも $\nu_v$ を一つ加える。
+\[N_S^{(1)}(\DD,x)=\sum_{\substack{v\notin S_F\\x\bmod v\in\DD}}\nu_v,\qquad d(F)=\frac{\log\abs{\operatorname{disc}(F)}}{[F:\Q]}.\]
+$\DD$ の補集合に整点として入るなら $N_S^{(1)}=0$。一般点が補集合に入るだけではそうとは限らない。
+\begin{example}[一点を境界とする]
+射影直線上の $1$ を境界とし、$\Q$ 上の点 $13$ を取る。差 $12=2^2\cdot3$ から、無限素点だけを除くと切断した値は $\log2+\log3$。二も除けば $\log3$ である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一般点 $13\ne1$};\node[alt,text width=31mm](b)at(4.6,0){三で還元\\$13\equiv1$};\node[blk,text width=31mm](c)at(9.2,0){接触の重み\\$\log 3$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{有理点として境界を避けることと、三の上で境界を避けることの差である。}
+\end{panel}
+\section{点の定義体を広げる}\label{upextension}
+$M=K(y)$ と書く。$M$ の場所 $v$ の上にある $L$ の場所 $w$ について、分岐指数を $e_w$、剰余体次数を $f_w$ とする。接触があるとき、重みは上で合計しても
+\[\sum_{w\mid v}\nu_w=\frac{\sum_w f_w}{[L:M]}\nu_v\le\nu_v,\qquad \sum_w e_wf_w=[L:M].\]
+減った分は $\sum_w(e_w-1)f_w\,\nu_v/[L:M]$ である。一方、相対差積イデアル $\dif_{L/M}$ は $\ord_w\dif_{L/M}\ge e_w-1$ を満たす。判別式の塔の公式から
+\[d(L)-d(M)=\frac{1}{[L:\Q]}\sum_w\ord_w(\dif_{L/M})\log\#\kappa(w).\]
+接触しない場所では減少分は零。従って全ての場所を足すと
+\[d(M)+N_{S_0}^{(1)}(D_Y,y_M)\le d(L)+N_{S_0,L}^{(1)}(D_Y,y).\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\a/\b in {1.65/分裂/2,0/惰性/2,-1.65/分岐/1}{
+\node[anchor=e]at(-.25,\y){\a};
+\fill[tealbook](0,\y-.26)rectangle(4,\y+.26);
+\fill[coral](5.4,\y-.26)rectangle({5.4+2*\b},\y+.26);}
+\draw[slate,dashed](7.4,1.32)--(7.4,1.98);
+\draw[slate,dashed](7.4,-1.91)rectangle(9.4,-1.39);
+\node at(2,2.37){下の重み};
+\node at(7.4,2.37){上の合計};
+\node[right]at(9.5,-1.65){不足分};
+\end{tikzpicture}
+\captionof{figure}{二次拡大で一つの接触を追う。分裂は二か所に半分ずつ、惰性は一か所に同量。全分岐のときは半分が失われるが、差積がその不足を補う。}
+\end{panel}
+\section{今度は元の点の体と比べる}\label{downextension}
+$D_Y$ は $\DD$ の引き戻しなので、$v$ が $F$ の場所なら、$S_0$ の外で $x$ が $\DD$ に当たることと $y$ が $D_Y$ に当たることは対応する。このときは接触の和だけを比較する。
+\[N_{S_0,L}^{(1)}(D_Y,y)\le N_{S_0,F}^{(1)}(\DD,x)\le N_S^{(1)}(\DD,x).\]
+第一の不等式は $\sum_{w\mid v}f_w\le[L:F]$、第二は除外する場所を増やすと和が小さくなることによる。残った問題は $d(L)$ を $d(F)$ に戻すことである。
+\notice{二つの体の違い}{$M$ は被覆上の像を定める体、$F$ はもとの対象を定める体。どちらも $L$ の部分体である。二つの間に包含を仮定せず、$L$ を経由した。}
+\clearpage
+\exercises
+\begin{exercise}
+$x=10$、境界が一で三を除かないとき、三の接触は。
+\end{exercise}
+\begin{proof}[解答]
+差は九なので重複度二だが、切断した値は $\log3$。
+\end{proof}
+\begin{exercise}
+$[L:M]=3$ で一つの場所が全分岐すると、残る割合は。
+\end{exercise}
+\begin{proof}[解答]
+$e=3,f=1$ なので三分の一。
+\end{proof}
+\begin{exercise}
+$e=1$ なら差積の下界はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$e-1=0$。接触の重みも失われない。
+\end{proof}
+\begin{exercise}
+判別式と接触の和を大きくしてよい理由は。
+\end{exercise}
+\begin{proof}[解答]
+スキーム版の不等式で右辺にあるから、より大きい量に置き換えても上界を保つ。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{差積を分岐因子の高さで抑える}\label{c4}
+\Cl{原典 p.11 式(7)、pp.20–21 補題 A.1。第3章の差積の下界から、今度は上界へ向きを変える。}
+\section{二次拡大で二つの判別式を見る}\label{quadratic}
+$Y=\PP^1$ からもう一つの射影直線へ $t\mapsto t^2$ で写す。点 $13$ を持ち上げた $y=\sqrt{13}$ の体は $L=\Q(\sqrt{13})$。分岐因子は $R=[0]+[\infty]$。二と無限素点を除き、境界は下で $[1]$、上で $[1]+[-1]$。三では $t^2-13$ が二つの相異なる根をもち、それぞれ重み $\log3/2$ で境界に当たる。
+\[
+\left(\Tr_{L/\Q}(b_i b_j)\right)=
+\begin{cases}
+\begin{pmatrix}2&0\\0&26\end{pmatrix}& b=(1,\sqrt{13}),\\[4pt]
+\begin{pmatrix}2&1\\1&7\end{pmatrix}& b=(1,(1+\sqrt{13})/2).
+\end{cases}
+\]
+第一の行列式は $52$、整数環の基底を使った第二は $13$。二つの整環の指数二が二乗で現れる。従って $d(L)-d(\Q)=\tfrac12\log13$。十三の上で一様化元は $\sqrt{13}$ で、微分の係数 $2t$ は位数一をもつ。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){代数の基底\\判別式 $52$};\node[alt,text width=31mm](b)at(4.6,0){整数環へ広げる\\指数 $2$};\node[blk,text width=31mm](c)at(9.2,0){体の判別式\\$52/2^2=13$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{写像の方程式から計算した判別式と体の判別式を同じと置かない。次の包含はこの違いを許す。}
+\end{panel}
+\section{トレース双対の包含を追う}\label{dual}
+$v\notin S_{0,F}$、$A_v=\OO_{F,v}$ とする。被覆を $x$ に沿って引き戻して得る有限平坦代数を $C$、$L$ での $A_v$ の整閉包を $B$ とする。一般点でエタールなので $C\otimes F=L\times E'$ と分けられ、第一射影 $\rho$ は $C$ を $B$ に送る。
+\[B^\vee=\{z\in L:\Tr_{L/F}(zB)\subset A_v\}.\]
+$C^\vee$ も同様に全成分のトレースで定義する。$z\in B^\vee$、$c\in C$ なら $\Tr((z,0)c)=\Tr_{L/F}(z\rho(c))\in A_v$。従って $(z,0)\in C^\vee$。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1.2){$z\in B^\vee$};
+\node[blk](b)at(5.4,1.2){$(z,0)\in C^\vee$};
+\node[alt](c)at(5.4,-1.25){$\alpha(z,0)\in C$};
+\node[alt](d)at(0,-1.25){$\rho(\alpha)z\in B$};
+\draw[go](a)--node[above]{零を補う}(b);
+\draw[go](b)--node[right]{差積の元を掛ける}(c);
+\draw[go](c)--node[above]{射影}(d);
+\end{tikzpicture}
+\captionof{figure}{右の縦の操作に、局所完全交叉での差積の一致を使う。左下の包含は全ての $z\in B^\vee$ について成立する。}
+\end{panel}
+$C$ は有限平坦な局所完全交叉なので、原典の用いる双対性により $\dif_C=\operatorname{Fitt}_0(\Omega^1_{C/A_v})$ は $\dif_C C^\vee=C$ を満たす。$\alpha\in\dif_C$ で図をたどると
+\[\rho(\alpha)\in(B^\vee)^{-1}=\dif_{B/A_v},\qquad \ord_w(\dif_{L/F})\le\ord_w(y^*\RR).\]
+$\RR$ は分岐因子のモデルである。イデアルが小さい側の付値が大きいのでこの向きになる。
+\section{左辺にも現れる同じ高さ}\label{cancellation}
+$S_0$ の上での差積の寄与は局所的な分岐評価と $[L:F]\le D_\pi$ により、下にある有理素数を $p$ として $\sum_p(1+\log_p D_\pi)\log p$ 以下。外側は直前の付値の和で、有効因子 $R$ に対する近接関数の下界から $h_R(y)+O(1)$ 以下となる。よって
+\[d(L)\le d(F)+h_R(y)+O(1).\]
+一方、第2章の公式から $h_{K_Y+D_Y}(y)=h_{\KX+\DD}(x)+h_R(y)+O(1)$。スキーム版に第3章の比較を代入すると
+\[h_{\KX+\DD}(x)+h_R(y)\le d(F)+h_R(y)+N_S^{(1)}(\DD,x)+\eps h_H(\ch x_F)+C.\]
+両辺から $h_R(y)$ を引く。これが原典の定理3.1である。特に補集合の整点なら数え上げ項は消える。
+\clearpage
+\exercises
+\begin{exercise}
+$(1+\sqrt{13})/2$ の平方のトレースは。
+\end{exercise}
+\begin{proof}[解答]
+$\theta^2=\theta+3$ より $1+6=7$。
+\end{proof}
+\begin{exercise}
+$(\pi^4)\subseteq(\pi^2)$ から付値の大小を読め。
+\end{exercise}
+\begin{proof}[解答]
+左の四が右の二以上である。
+\end{proof}
+\begin{exercise}
+上の和で $D_\pi=2,p=2$ の寄与の上界は。
+\end{exercise}
+\begin{proof}[解答]
+$(1+\log_2 2)\log2=2\log2$。
+\end{proof}
+\begin{exercise}
+判別式項の係数が二なら同じ相殺になるか。
+\end{exercise}
+\begin{proof}[解答]
+右辺に $2h_R$ が現れるので一つ残る。係数一が重要である。
+\end{proof}
+
+\chapter{例外集合の中で帰納する}\label{c5}
+\Cl{原典 pp.12–14 命題4.3と定理4.4、p.15 定理5.1。ここで使うモジュライの幾何学的な入力を最初にまとめる。}
+\section{閉部分ごとに対数標準束を取る}\label{loggeneral}
+数体 $K$ 上で $\MM=\MM^{\rm can}_{h,K}$、粗空間の射影閉包を $\ch M$、その豊富な束を $H$ とする。整な正次元閉部分スタック $\ZZ\subseteq\MM$ ごとに、原典の命題4.3は次の組を与える。
+\[\mu:\widetilde{\ZZ}\setminus\DD\longrightarrow\ZZ,\qquad \ch\mu_c:\widetilde Z\longrightarrow\ch Z.\]
+$\widetilde{\ZZ}$ は滑らかで固有な DM 大域商、$\DD$ は被約正規交差。$\mu$ は固有で表現可能、稠密開集合 $\ZZ^\circ$ 上同型である。粗空間の射 $\ch\mu_c$ は固有双有理であり、$K_{\widetilde{\ZZ}}+\DD$ は大きい。
+
+これが幾何学側の核心である。標準偏極の場合、原典は安定多様体のモジュライで取った閉包を解消し、族の変動が最大であることと対数標準束の大きさを結ぶ。一般点に自己同型が残る場合も含めた議論は原典の定理5.1と付録 A を入力とする。正次元の全閉部分で使えることが次の帰納に必要である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){正次元の $\ZZ$};\node[alt,text width=31mm](b)at(4.6,0){解消し境界を置く\\$\widetilde{\ZZ},\DD$};\node[blk,text width=31mm](c)at(9.2,0){大きい対数標準束\\下からの高さ評価};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{全空間で一度だけ大きさが分かっても、例外集合に同じ証明を適用できるとは限らない。}
+\end{panel}
+\section{同じ高さを上下から挟む}\label{lower}
+$\widetilde H=\ch\mu_c^*(H|_{\ch Z})$ とする。対数標準束の $m$ 乗が粗空間の大きな束 $M_1$ に降りるとし、正整数 $k$ と有効因子 $E_0$ を取って加法記法で $kM_1=\widetilde H+E_0$ とする。大きな束の十分高い冪から固定した束を引いても切断が残ることを使った。$E_0$ の台の外で
+\[h_{K_{\widetilde{\ZZ}}+\DD}(y)\ge\frac1{km}h_{\widetilde H}(\ch y)-C_0 .\]
+$\ZZ^\circ$ に一般点をもつ整点は、除外素点を固定的に増やせば、$\mu$ の固有性と表現可能性から補集合の整点に持ち上がる。第4章の結論を $\eps=1/(2km)$ で適用する。例外の外では
+\[\frac1{km}h_{\widetilde H}-C_0\le h_{K_{\widetilde{\ZZ}}+\DD}\le d(F)+\frac1{2km}h_{\widetilde H}+C_1 .\]
+高さの半分を左に残し $h_{\widetilde H}(\ch y)=h_H(\ch x)+O(1)$ を使う。こうして $h_H(\ch x)/(2km)\le d(F)+C_2$ を得る。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](0,0)--(9.15,0)node[right]{$h_H$};\draw[ax](0,0)--(0,3.82);
+\draw[tealbook,very thick](.5,.2)--(8.6,3.44)node[right]{下界};
+\draw[coral,very thick](0,1.15)--(8.6,2.87)node[right]{上界};
+\draw[dashed,slate](5.75,0)--(5.75,2.3);
+\node[below]at(5.75,0){上限};
+\draw[<->,slate,thick](.25,.48)--(5.53,.48);
+\end{tikzpicture}
+\captionof{figure}{定数を図示しやすく選んだ例。下界の傾きが上界の二倍なので、交点の右では両方を満たす高さは存在しない。}
+\end{panel}
+\section{有限回で全ての点に届く理由}\label{induction}
+$\ZZ$ で残るのは、同型となる開集合の外、例外集合の像、$E_0$ の台の像である。原典は写像の固有性を使ってこれを真閉部分にまとめる。そこで同じ議論を次元の小さい既約成分に適用する。零次元では粗空間の点は既に有限個。有限個の成分で係数の最小値と定数の最大値を取ると
+\[c\,h_H(\ch x)\le d(F)+C,\qquad c>0,\quad [F:K]\le r\]
+が固定した整モデルから来る全ての対象に成立する。
+
+$F=K$ なら右辺は定数なので、ノースコットの定理で粗空間の点は有限個。さらにスタックについての Hermite–Minkowski 型の有限性を使って整対象の同型類を扱う。次数だけを固定して $F$ も動かすと、$d(F)$ が有界とは限らない。
+\clearpage
+\exercises
+\begin{exercise}
+$k=3,m=2$ なら $\eps$ は。
+\end{exercise}
+\begin{proof}[解答]
+$1/12$。高さの係数として同じ $1/12$ が左に残る。
+\end{proof}
+\begin{exercise}
+零次元の閉部分で対数一般型を証明する必要はあるか。
+\end{exercise}
+\begin{proof}[解答]
+有限型の零次元粗空間は幾何点が有限個なので不要である。
+\end{proof}
+\begin{exercise}
+二成分で係数が $1/6,1/10$ なら共通にどちらを取るか。
+\end{exercise}
+\begin{proof}[解答]
+高さを非負にそろえ、小さい $1/10$ を取る。
+\end{proof}
+\begin{exercise}
+$F$ が二次体を走るとき何が残るか。
+\end{exercise}
+\begin{proof}[解答]
+$d(F)=\frac12\log\abs{\operatorname{disc}F}$ が残り、有界とは言えない。
+\end{proof}
+
+\chapter{五点で写像が決まる理由}\label{c6}
+\Cl{原典 pp.15–16 定理5.2、pp.25–26 付録 A。ここから $K$ は有限生成体、$e=\td_{\Q}K$ とする。}
+\section{超越次数を一つ下げる}\label{curve}
+定理5.2では二つの入力がある。第一は各数体上で、整対象の粗い像が有限になること。第二は滑らかな連結アフィン複素曲線 $C$ を一つ固定すると、対象から来る写像
+\[C\longrightarrow M\longrightarrow\PP^N\]
+の滑らかな完備化への延長の次数が、一つの $d$ 以下になることである。$d$ は曲線ごとに違ってよい。第二の入力を標準偏極の族に対して得るための幾何学的な有界性は原典付録 A に譲る。
+
+$e=0$ なら有限生成環 $A$ はある数体の $S$ 整数環に入る。$e>0$ のときは $A$ から超越基底 $t_1,\ldots,t_e$ を取り、$\Q(t_1,\ldots,t_{e-1})$ の $K$ 内での相対代数閉包を $k_0$ とする。$K/k_0$ は一変数の正則関数体。関数体が $K$ の滑らかな曲線から $A$ の有限個の生成元の極を除き、$A\subset k_0[C]$ とできる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\Q(t_1,\ldots,t_e)$\\から有限拡大};\node[alt,text width=31mm](b)at(4.6,0){最後の一変数を\\曲線で表す};\node[blk,text width=31mm](c)at(9.2,0){点に代入する\\超越次数 $\le e-1$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{曲線を対象ごとに変えない。選んだ有限個の点それぞれで帰納法を使う。}
+\end{panel}
+\section{曲線上の補間補題}\label{interpolate}
+\begin{lemma}
+滑らかな連結射影曲線から射影空間への二つの射 $f,g$ の次数がともに $d$ 以下とする。相異なる $2d+1$ 点で一致すれば $f=g$ である。
+\end{lemma}
+\begin{proof}
+$f$ と $g$ の射影座標は別々の直線束の切断である。直接引き算する代わりに、全ての組 $(i,j)$ に対して
+\[f_i g_j-f_j g_i\in H^0(C,f^*\OO(1)\otimes g^*\OO(1))\]
+を取る。右の束の次数は高々 $2d$。非零切断の零因子の次数は束の次数に等しいので、$2d+1$ 点で消える切断は恒等的に零。全ての小行列式が零だから各点で二つの射影座標は比例する。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\p/\q in {0/1/1,1.95/-1/1,3.9/i/-1,5.85/-i/-1}{
+\node at(\x,1.32){$\p$};\node[blk]at(\x,.37){$\q$};\node[blk]at(\x,-.84){$\q$};}
+\node at(8.45,1.32){$2$};
+\node[alt]at(8.45,.37){$4$};\node[alt]at(8.45,-.84){$1/4$};
+\node[left]at(-.67,1.32){$t$};\node[left]at(-.67,.37){$f$};\node[left]at(-.67,-.84){$g$};
+\draw[slate,dashed](7.04,1.61)--(7.04,-1.36);
+\end{tikzpicture}
+\captionof{figure}{表紙の $t^2$ と $t^{-2}$ は $t^4-1=0$ の四点で一致する。第五列がなければ二つの射を区別できない。}
+\end{panel}
+\section{有限個の値から有限個の一般点へ}\label{evaluation}
+$\ch k_0$ 上で $2d+1$ 点を選び、各点 $s$ への代入で $A$ の像 $A_s$ を取る。$A_s$ は有限生成整域で超越次数が一つ以上下がる。そこで起こる粗モジュライ値の候補集合を $T_s$ とする。各々が有限だから
+\[\#\{\text{起こり得る値の列}\}\le\prod_{s}\#T_s<\infty .\]
+$\ch k_0\hookrightarrow\C$ を固定して補間補題を用いる。一つの値の列からは高々一つの写像、従って高々一つの幾何学的一般点しか出ない。この段階で得たのは $\ch K$ 上の有限性である。
+\notice{何に対して一定なのか}{$d$ は一つの曲線に対して取った値で、$A$ を変えても通用する数ではない。帰納法が必要とするのは、与えた $A$ の全対象に対し同じ点で代入できることである。}
+\exercises
+\begin{exercise}
+二つの次数が三と五なら何点あればよいか。
+\end{exercise}
+\begin{proof}[解答]
+和が八なので九点で十分である。
+\end{proof}
+\begin{exercise}
+$t^d$ と $t^{-d}$ は何点で一致するか。
+\end{exercise}
+\begin{proof}[解答]
+複素数上で $t^{2d}=1$ の相異なる $2d$ 点。$d>0$ とした。
+\end{proof}
+\begin{exercise}
+候補が五点で各々二通りなら、写像の個数は高々いくつか。
+\end{exercise}
+\begin{proof}[解答]
+$2^5=32$。全ての組が射から来るとは限らない。
+\end{proof}
+\begin{exercise}
+$A=\Z[t]$ で整数 $s$ に代入した像は。
+\end{exercise}
+\begin{proof}[解答]
+$\Z$ となり、分数体の超越次数は零である。
+\end{proof}
+
+\chapter{底の上での同型に戻る}\label{c7}
+\Cl{原典 pp.16–17 定理5.2と命題5.3、p.25 付録 A、pp.30–31 定理1.1の結論。}
+\section{一様な埋め込みが必要になる場所}\label{embedding}
+固定した標数零のモジュライに対して得た結論を、全ての $A$ モデルに適用する必要がある。個々の対象に合わせて別々に素数を除いては、同じ有限型の整モデルで全てを扱えるとは言えない。
+
+原典の命題5.3は、混標数の離散付値環上の滑らかな偏極族から来る幾何学的特殊ファイバーについて、両方の幾何学的ファイバーで標準束が半豊富などの仮定の下、$h$ だけで決まる $m,N$ を与える。標数が $N$ を割らないなら偏極の $m$ 乗は非常に豊富で高次コホモロジーが消える。標準偏極ではこの束に $\omega^m$ を使う。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$h$ を固定};\node[alt,text width=31mm](b)at(4.6,0){同じ冪を使う\\$h(m)$ 本の切断};\node[blk,text width=31mm](c)at(9.2,0){有限型のパラメータ\\同じ素数を除く};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{混標数での一様性は原典付録 B の入力である。序章の一つの四次曲線の計算だけからは得られない。}
+\end{panel}
+この埋め込みと分離性などの延長を合わせ、原典は $\Z[1/N'(h)]$ 上の一つの有限型分離的 DM スタックを用意する。正規な稠密開部分へさらに制限し、定理5.2で用いるスタック版の Hermite–Minkowski により、一般ファイバーの $K$ 同型類は有限個になる。局所化しても分数体は変わらない。ここまでが定理1.1(a)(i)である。
+\section{正規な環なら同型が延びる}\label{normal}
+二つのモデルの同型を表すスキーム $I=\Isom_A(\XX_1,\XX_2)$ を考える。原典では標準偏極があり、幾何学的ファイバーが線織的でないことを用い、Matsusaka–Mumford の延長定理とアフィン性から $I$ が有限であることを使う。
+\begin{prop}[正規性の使い方]
+正規整域 $A$ と有限 $A$ スキーム $I$ に対し、その $K$ 点は $A$ 上の切断へ一意に延びる。
+\end{prop}
+\begin{proof}
+$I=\Spec C$ と書く。$C\to K$ の像は $A$ 上整である。$A$ は $K$ の中で整閉なので像は $A$ に入る。$A\hookrightarrow K$ が単射であることが一意性を保証する。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1.14){$A=\Z[t^2,t^3]$};
+\node[alt](b)at(6,1.14){$\widetilde A=\Z[t]$};
+\node[blk](k)at(3,-1.16){$K=\Q(t)$};
+\draw[go](a)--node[above]{有限}(b);
+\draw[go](a)--(k);\draw[go](b)--(k);
+\draw[coral,dashed,->](b.south west)to[bend left=21]node[below]{$t\notin A$}(a.south east);
+\end{tikzpicture}
+\captionof{figure}{$t$ は $A$ 上整だが $A$ にはない。$\widetilde A\hookrightarrow K$ は $A$ に値を取らず、上の命題で正規性を外すと議論が止まる。モデルの無限性そのものを示した例ではない。}
+\end{panel}
+\section{正規でない底と不分岐性}\label{descent}
+原典の(iii)では $I$ が有限かつ不分岐である場合を扱う。有限な正規化 $\widetilde A$ 上の候補は既に有限。同じ候補を固定すると、$\widetilde A\otimes_A\widetilde A$ 上で二つの引き戻しの間の同型が降下のデータになる。二つの切断の一致する場所は分離性から閉、不分岐性から開である。従って有限個の連結成分ごとに一点の値を記録すれば十分で、候補は有限個となる。
+
+同じ降下データなら $A$ 上で同型になることも必要である。原典 p.25 は厳密ヘンゼル化 $R$ 上で $I_R$ を有限個の閉部分スキームの非交和に分ける。両引き戻しの一致により、一つの成分を通る。$R\hookrightarrow\widetilde A\otimes_A R$ が単射なので、その閉部分の定義イデアルは零。得た局所切断を貼り合わせることで同型を降ろす。
+\notice{正規化に仮定しないこと}{$\widetilde A$ が $A$ 上平坦とは限らない。最後の単射には $A\hookrightarrow\widetilde A$ と厳密ヘンゼル化の平坦性を使っている。}
+\clearpage
+\exercises
+\begin{exercise}
+正規な場合、一般ファイバーへの制限は同型類の上で何を満たすか。
+\end{exercise}
+\begin{proof}[解答]
+単射。一般ファイバーの同型がモデル上に延びるためである。
+\end{proof}
+\begin{exercise}
+図の $t$ が整であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$T^2-t^2\in A[T]$ はモニックで $t$ を根にもつ。
+\end{proof}
+\begin{exercise}
+$t$ が図の $A$ に入らない理由は。
+\end{exercise}
+\begin{proof}[解答]
+二と三の非負整数結合に一がなく、一次項を作れない。
+\end{proof}
+\begin{exercise}
+不分岐性はどこで降下データの個数を制限するか。
+\end{exercise}
+\begin{proof}[解答]
+対角が開埋め込みになる。二切断の一致する場所が開かつ閉になり、連結成分ごとに値が定まる。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{標準偏極とモジュライ}
+\begin{indexsheet}
+\indexrow{fermat}{canonically polarized varieties}{標準偏極多様体}{3 定理1.1}
+\indexrow{fermat}{geometric fibers}{幾何学的ファイバー}{3 定理1.1}
+\indexrow{polynomial}{Hilbert polynomial}{ヒルベルト多項式}{3 定理1.1}
+\indexrow{equation}{isomorphism classes}{同型類}{3 定理1.1}
+\indexrow{statement}{integral domain}{整域}{3 定理1.1}
+\indexrow{statement}{fraction field}{分数体}{3 定理1.1}
+\indexrow{statement}{relatively ample}{相対的に豊富}{3 定理1.1}
+\indexrow{statement}{generic fibers}{一般ファイバー}{3 定理1.1}
+\indexrow{coarse}{coarse moduli space}{粗モジュライ空間}{7 命題2.1}
+\indexrow{route}{quasi-projective}{準射影的}{7 命題2.1}
+\indexrow{heightline}{geometric stabilizer orders}{幾何学的安定化群の位数}{9 第3節}
+\indexrow{heightline}{Cartier divisor}{カルティエ因子}{9 第3節}
+\indexrow{cover}{finite flat cover}{有限平坦被覆}{10 定理3.1}
+\indexrow{cover}{ramification divisor}{分岐因子}{10 定理3.1}
+\indexrow{lift}{residue field}{剰余体}{11 定理3.1}
+\end{indexsheet}
+\clearpage
+\section*{接触と分岐}
+\begin{indexsheet}
+\indexrow{contact}{truncated counting function}{切断した数え上げ関数}{9 第3節}
+\indexrow{contact}{integral point}{整点}{9 第3節}
+\indexrow{upextension}{transitivity of discriminants}{判別式の推移性}{11 式(5)}
+\indexrow{downextension}{integral complement}{境界を除いた整モデル}{10 定理3.1}
+\indexrow{quadratic}{relative different ideal}{相対差積イデアル}{21 補題 A.1}
+\indexrow{dual}{semilocal integral closure}{半局所的な整閉包}{21 補題 A.1}
+\indexrow{dual}{local complete intersection}{局所完全交叉}{21 補題 A.1}
+\indexrow{dual}{trace-dual module}{トレース双対加群}{21 補題 A.1}
+\indexrow{dual}{product decomposition}{直積分解}{21 補題 A.1}
+\indexrow{cancellation}{wild-ramification}{野生分岐}{21 補題 A.1}
+\indexrow{cancellation}{proximity function}{近接関数}{21 補題 A.1}
+\indexrow{loggeneral}{closed substack}{閉部分スタック}{12 命題4.3}
+\indexrow{loggeneral}{birational}{双有理}{12 命題4.3}
+\indexrow{loggeneral}{log canonical line bundle}{対数標準束}{12 命題4.3}
+\indexrow{lower}{big and nef}{大きくネフ}{14 定理4.4}
+\end{indexsheet}
+\clearpage
+\section*{帰納と降下}
+\begin{indexsheet}
+\indexrow{induction}{Noetherian induction}{ネーター帰納法}{14 定理4.4}
+\indexrow{induction}{coarse height bound}{粗空間での高さ上界}{13 定理4.4}
+\indexrow{curve}{affine complex curve}{アフィン複素曲線}{16 定理5.2}
+\indexrow{curve}{transcendence basis}{超越基底}{16 定理5.2}
+\indexrow{curve}{regular function field}{正則関数体}{16 定理5.2}
+\indexrow{interpolate}{cross-product}{交差積}{16 定理5.2}
+\indexrow{evaluation}{geometric finiteness}{幾何学的有限性}{16 定理5.2}
+\indexrow{embedding}{uniform embeddings}{一様な埋め込み}{17 命題5.3}
+\indexrow{embedding}{very ample}{非常に豊富}{17 命題5.3}
+\indexrow{embedding}{higher cohomology}{高次コホモロジー}{17 命題5.3}
+\indexrow{normal}{generic K-section}{一般点上の切断}{30 付録 B}
+\indexrow{normal}{finite birational}{有限双有理}{30 付録 B}
+\indexrow{descent}{normalization}{正規化}{25 付録 A}
+\indexrow{descent}{descent isomorphism}{降下の同型}{25 付録 A}
+\indexrow{descent}{strict Henselization}{厳密ヘンゼル化}{25 付録 A}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Dave Goel, \orig{\textit{Shafarevich's Conjecture Holds for Canonically Polarized Varieties, Calabi-Yau Manifolds, and Non-Quadric Complete Intersections}}（Hexagon 2612.02366v2）。
+
+\paragraph{原典の結果を区別して読む}
+\orig{Goel の第2版} は表紙に2026年12月13日と記している。ここでは \sourcepageref{版履歴で同月23日に登録された版} を使った。原典の利用条件は \ccsaref{CC BY-SA 4.0}。本巻の平面曲線、二次拡大、補間の例と図は独自に構成した。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典 PDF&主な結果&本巻\\\midrule pp.2–3、7–8&定理1.1(a)、命題2.1&序章・第1章\\pp.9–11&定理3.1、式(1)–(7)&第2–4章\\pp.20–21&補題 A.1 の差積評価&第4章\\pp.12–15&命題4.3、定理4.4と5.1&第5章\\pp.15–16、25–26&定理5.2、曲線の有界性&第6章\\pp.17、26–31&命題5.3、定理1.1の結論&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{被覆と高さの出典}
+\avaref{文献2の命題2.3、3.2} は被覆とスタックへの移行の先行研究。原典の文献49は \vojref{OpenAI の原稿} を挙げる。本巻では定理 A をスキーム版の入力として参照した。高さが有界であることと、同型類を計算して一覧にできることは区別を要する。
+\paragraph{検算と省いた証明}
+序章は次数一から八の切断の個数、第4章は二つの基底のトレース行列、第6章は四点と五点目の値を照合した。モジュライの構成、双曲性、混標数の一様埋め込みなどは原典に依存する。原典の定理1.5の反例は平面三次曲線に関するもので、標準束が豊富な場合の反例とみなすことはできない。
+\notice{関連巻}{\bookref{133-平行移動した点列の原始素因子}{第133巻}では同じ素点を一回だけ数えることで共通素因子を抑えた。本巻の第3章では、分岐のもとで切断した回数が減る分を判別式で補った。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月02日　v01}\par
+
+\end{document}
