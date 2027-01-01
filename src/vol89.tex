@@ -1,0 +1,961 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第89巻　算術テンソル幾何と勾配降下法の順序と復元費用　v01},pdfsubject={短い窓で失われる順序を数える},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第89巻\quad 算術テンソル幾何と勾配降下法の順序と復元費用}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.04787v1}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.04787v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\Deck}{\mathcal D}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\Fib}{\mathcal A}
+\newcommand{\Cex}{C_{\rm ex}}
+\newcommand{\Cro}{C_{\rm rob}}
+\newcommand{\Inf}{\mathsf H}
+\newcommand{\Bin}{\mathsf h_2}
+\newcommand{\myn}[1]{\mathsf{#1}}
+\newcommand{\abcstep}[1]{\mathtt{#1}}
+\newcommand{\gline}[1]{\draw[ax](-.4,0)--(7.95,0);\foreach \i/\h/\c in {#1}{\fill[\c](\i-.27,0)rectangle(\i+.27,\h);\node[below]at(\i,0){$\i$};}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,89};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第89巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){勾配降下法の順序と復元費用};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){短い窓で失われる順序を数える};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \y in {13,-10,-33}{
+\draw[white!65](-61,\y)--(11,\y);
+\foreach \x in {-55,-35,-15,5}\fill[sea](\x-3,\y)rectangle(\x+3,\y+6);
+}
+\foreach \y/\x in {13/-45,-10/-25,-33/-5}{
+\foreach \i in {-45,-25,-5}{\fill[white](\i-3,\y)rectangle(\i+3,\y+10);}
+\fill[sun](\x-3,\y)rectangle(\x+3,\y+17);
+}
+\foreach \y in {13,-10,-33}{\draw[white](13,\y+5)--(32,-5);}
+\draw[white,very thick](32,-5)--(55,-5);
+\fill[sea](32,-5)circle(2mm);\fill[sun](55,-5)circle(2mm);
+\node[above,white]at(32,-2){$y$};\node[above,white]at(55,-2){$g$};
+\draw[white,->,>=Stealth](32,-14)--(55,-14)node[below,midway]{$\ell$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \Cex(\ell)=\log_2\!\sum_y f_y^\ell,\qquad\Cro(\ell)=\Inf(Y)+\ell\,\Inf(X\mid Y)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 勾配降下法を七回行った。どの歩幅を何回使ったかは分かる。二回続けて使った歩幅の組も、順序を区別して数えてある。これで七回の手順を元に戻せるだろうか。
+
+表紙の三列は違う順序を持つが、長さ二までの記録は一致する。同じ観測を与える手順の個数を $f_y$ と書く。これが観測ごとに異なるとき、すべてを正確に表す費用と、二種類の誤差を許したときの費用が分かれる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Xiaoyu Li, \orig{\textit{The Information Cost of Order in Gradient Descent}}（Hexagon 2612.04787v1）。\sourcepageref{2026年12月20日公開の初版}。主に AI が生成し、著者は一部を確認し理解したと記す。第2節、第5節の定理5.1と付録Bを中心に扱う。七文字を隙間で分類する計算は本巻の補足である。
+\section*{前提と範囲}
+勾配、行列の階数、確率の平均と分散を用いる。\bookref{43-二経路のメモリー検索}{第43巻}の二経路と同様、情報が届く位置を固定する。対数は $\log=\log_2$、自然対数を $\ln$ と書く。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{棒の高さは三種類の歩幅の大小を示す。同じ観測 $y$ に三列が集まり、補足 $g$ がどの列だったかを指定する。$\ell$ は補足一ビットの相対価格である。}
+\chapterfree{何を観測して、何を補うか}\label{map}
+\noindent 手順が一つに定まるかを調べた後、補足をどれだけ安く運べるかを三点に置いたテンソルで考える。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　歩幅の順序}\\同じ歩幅を使っても、最後の点が違う例を作る};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　基準の手順}\\動かしてもよい位置を二進展開から割り出す};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　七文字の全順列}\\同じ観測を与える\\手順の数を分類する};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　復元の費用}\\三点の配線で\\同じ大きさの集合を扱う};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　二つの階数}\\一つの項で左右の階数を同時に大きくする};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　二種類の誤差}\\大半の重みを持つ\\部分を選ぶ};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　価格を変える}\\曲線と接線が離れる\\速さを求める};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　窓の長さを変える}\\基準の列、平均、最大の三つを比べる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 表紙の $f_y=3$ の場合を第1章で求める。第2章には $f_y=6$ となる別の観測がある。第6章で二つの費用を計算するには両方が必要になる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　歩幅の順序が残すもの}\label{zero}
+\Cl{原典 p.1 式（1.1）と第1.1節。次の一次元の例は、本巻で順序の効果を見るために選んだ。}
+\section{一歩ごとに勾配を引く}\label{update}
+歩幅の列 $h=(h_1,\ldots,h_n)$ に従って勾配降下法を行う。
+\[x_i=x_{i-1}-h_i\nabla f(x_{i-1}) .\]
+原典では $f$ は微分可能な凸関数で、勾配の Lipschitz 定数が一以下、$x_*$ は最小点、$x_0\ne x_*$ である。評価する値の一つは
+\[\frac{2(f(x_n)-f(x_*))}{\norm{x_0-x_*}^2}\]
+である。$f(x)=x^2/2$ なら各操作は $1-h_i$ 倍になる。途中の数がいくら違っていても、掛ける順序を替えるだけでは最後の点は変わらない。
+\section{曲率を左右で替える}\label{asymmetric}
+\begin{example}[三歩の比較]
+次の関数を $x_0=1$ から最小化する。
+\[f(x)=\begin{cases}x^2/2&x\ge0,\\x^2/4&x<0.\end{cases}\]
+導関数は零でつながり、その傾きは左右で $1/2$ と一。従って上の仮定を満たす。歩幅 $\sqrt2$ を $\abcstep a$、二を $\abcstep b$ と記す。負の位置にいるとき $\abcstep b$ が来れば $x-2(x/2)=0$。正の位置では $x-2x=-x$ である。
+\end{example}
+\begin{center}\small\begin{tabular}{crrrr}\toprule 手順&$x_0$&$x_1$&$x_2$&$x_3$\\\midrule $\abcstep{aba}$&1&$-0.4142$&0&0\\$\abcstep{aab}$&1&$-0.4142$&$-0.1213$&0\\$\abcstep{baa}$&1&$-1$&$-0.2929$&$-0.0858$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=2.35cm,y=1.54cm]
+\draw[ax](-.15,0)--(3.57,0)node[right]{$i$};\draw[ax](0,-1.34)--(0,1.3)node[left]{$x_i$};
+\foreach \y in {-1,1}{\draw[rulegray,dashed](0,\y)node[left,ink]{$\y$}--(3,\y);}
+\foreach \i in {1,2,3}{\node[slate]at(\i,-1.29){$\i$};}
+\draw[tealbook,thick](0,1)--(1,-.4142)--(2,0)--(3,0);
+\draw[slate,densely dashed,thick](0,1)--(1,-.4142)--(2,-.1213)--(3,0);
+\draw[coral,thick](0,1)--(1,-1)--(2,-.2929)--(3,-.0858);
+\foreach \x/\y in {0/1,1/-.4142,2/0,3/0}{\fill[tealbook](\x,\y)circle(2pt);}
+\foreach \x/\y in {1/-1,2/-.2929,3/-.0858}{\fill[coral](\x,\y)circle(2pt);}
+\node[tealbook]at(2.2,.49){$\abcstep{aba}$};\node[coral]at(1.83,-.777){$\abcstep{baa}$};
+\end{tikzpicture}
+\captionof{figure}{三つの折れ線は各歩の位置を結ぶ。灰色の破線は $\abcstep{aab}$ であり、最初の一歩は青緑と重なる。}
+\end{panel}
+$\abcstep{baa}$ の最後の点は $-(1-1/\sqrt2)^2$ であり、評価値は $(1-1/\sqrt2)^4/2$。ほかの二列では零である。これは一つの関数での比較であり、すべての関数での最悪値を求めたものではない。
+\section{記録する窓}\label{deck}
+長さ $b$ までの窓の記録 $\Deck_b(h)$ とは、各 $1\le k\le b$ について連続した $k$ 文字の語が何回現れたかを並べたものである。重なりを許し、開始位置を残さない。
+\begin{center}\small\begin{tabular}{cccc}\toprule 手順&長さ一&長さ二&最後の点が零か\\\midrule $\abcstep{aba}$&$\abcstep{a}:2,\abcstep{b}:1$&$\abcstep{ab},\abcstep{ba}$&はい\\$\abcstep{aab}$&同じ&$\abcstep{aa},\abcstep{ab}$&はい\\$\abcstep{baa}$&同じ&$\abcstep{ba},\abcstep{aa}$&いいえ\\\bottomrule\end{tabular}\end{center}
+この例で長さ二の記録は三列を区別する。表紙の七文字の例では区別できない。長さをどれだけ増やすと何通り残るのかが次章の問いである。
+\clearpage
+\exercises
+\begin{exercise}
+$x_0=-1$ とすると、三列で最後の位置はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+歩幅 $\abcstep a$ の負側での倍率が正だから、$\abcstep b$ まで負の側にいる。三列とも最後は零。
+\end{proof}
+\begin{exercise}
+$f(x)=x^2/2$ で表の三列を使い $x_0=1$ とする。最後の点は何か。
+\end{exercise}
+\begin{proof}[解答]
+$(1-\sqrt2)^2(1-2)=-(\sqrt2-1)^2$。
+\end{proof}
+\begin{exercise}
+$\abcstep{aaaa}$ に $\abcstep{aa}$ は何回含まれるか。
+\end{exercise}
+\begin{proof}[解答]
+一、二、三番目から始まる三回。互いに重なるものを含む。
+\end{proof}
+\chapter{基準の手順で動かせる位置}\label{c1}
+\Cl{原典 pp.1–4 式（1.2）、（2.1）、補題2.1。まず基準の列と同じ観測を与える列に限定する。}
+\section{二進展開に従う歩幅}\label{silver}
+$\rho=1+\sqrt2$ とし、正整数 $i$ を割り切る二の最大の冪を $2^{\nu_2(i)}$ とする。$n=2^K-1$ 個の歩幅を
+\[H_K=(1+\rho^{\nu_2(i)-1})_{1\le i\le n}\]
+と定める。原典が Silver と呼ぶ列である。歩幅 $1+\rho^{j-1}$ を $j=0,1,2,\ldots$ の順に $\abcstep a,\abcstep b,\abcstep c,\ldots$ で表そう。$\abcstep a$ は $1+1/\rho=\sqrt2$、$\abcstep b$ は二である。
+\begin{center}\small\begin{tabular}{ccl}\toprule $K$&長さ&$H_K$\\\midrule 0&0&空列\\1&1&$\abcstep a$\\2&3&$\abcstep{aba}$\\3&7&$\abcstep{abacaba}$\\4&15&$\abcstep{abacabadabacaba}$\\\bottomrule\end{tabular}\end{center}
+中央の位置は $2^{K-1}$。その左右にある $2^{K-1}\pm i$ の二進付値は $1\le i<2^{K-1}$ でともに $\nu_2(i)$。従って前の段の列を二つ置き、中央に新しい一文字を挟めばよい。
+\begin{panel}
+\begin{tikzpicture}[x=1.32cm,y=.72cm]
+\gline{1/1/tealbook,2/2/slate,3/1/tealbook,4/3/coral,5/1/tealbook,6/2/slate,7/1/tealbook}
+\foreach \i/\h/\u in {1/1/a,2/2/b,3/1/a,4/3/c,5/1/a,6/2/b,7/1/a}{\node[above]at(\i,\h){$\abcstep{\u}$};}
+\end{tikzpicture}
+\captionof{figure}{$H_3$。高さは歩幅の順位 $\nu_2(i)+1$。二、四、六番目だけを並べ替えても、隣り合う二文字の出現回数は変わらない。}
+\end{panel}
+\clearpage
+\section{同じ短い列の間に一文字を置く}\label{marker}
+$1\le b\le n$ に対し $r=\ceil{\log b}$、$B=2^r$、$d=K-r$、$M=2^d$ と置く。$P=H_r$ の長さは $B-1$。$B$ の倍数の位置を印と呼び、そこの文字を $c_i$ とすれば
+\[H_K=(P,c_1,P,c_2,\ldots,P,c_{M-1},P),\qquad c_i=1+\rho^{r+\nu_2(i)-1}.\]
+すべての印は $P$ 内のどの歩幅よりも大きい。$\nu_2(i)=j$ の印は $m_j=M/2^{j+1}$ 個ある。
+\begin{example}[長さ十五の窓幅三]
+$K=4,b=3$ なら $B=4$、$P=\abcstep{aba}$、印は $\abcstep c,\abcstep d,\abcstep c$ の三文字である。幅四に広げても隣り合う印を同時に見られない。両端を含むには幅五が必要だからである。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=.76cm,y=1cm]
+\foreach \y in {0,1.22}{
+\foreach \i in {0,4,8,12}{\fill[mist](\i-.4,\y-.34)rectangle(\i+2.4,\y+.34);
+\foreach \j/\t in {0/a,1/b,2/a}{\node at(\i+\j,\y){$\abcstep{\t}$};}}}
+\foreach \x/\y/\t in {3/1.22/c,7/1.22/d,11/1.22/c,3/0/d,7/0/c,11/0/c}{\node[coral]at(\x,\y){$\abcstep{\t}$};}
+\draw[slate,thick,rounded corners=2pt](1.55,.8)rectangle(5.45,1.64);
+\draw[slate,thick,rounded corners=2pt](5.55,-.42)rectangle(9.45,.42);
+\end{tikzpicture}
+\captionof{figure}{青い帯は固定した $P$、朱は印。枠は四文字の窓で、どちらも $\abcstep{acab}$ を読んでいる。}
+\end{panel}
+\section{窓の数から位置を取り戻す}\label{exact}
+\begin{theorem}[基準の列と同じ観測を持つもの]
+$\Fib_b=\{h:\Deck_b(h)=\Deck_b(H_K)\}$ は、印の位置だけでその文字を並べ替えた列の全体である。従って
+\[\abs{\Fib_b}=\frac{(M-1)!}{\prod_{j=0}^{d-1}m_j!},\qquad I_b=\log\abs{\Fib_b}.\]
+\end{theorem}
+\begin{proof}
+長さ $B$ 以下の窓には高々一つの印しか入らない。各印の前後には $B-1$ 文字ずつ同じ $P$ があるので、印を動かしても窓を数えた結果は変わらない。
+逆を $r$ についての帰納法で示す。$b=1$ ではすべての文字が印だから明らか。$r\ge1$ なら $B'=B/2<b$。まず長さ $B'$ までの情報を使い、短い列 $H_{r-1}$ と間隔 $B'$ の印が交互にある形を得る。印は $2M-1$ 個で、最小の文字が $M$ 個、それより大きいものが $M-1$ 個である。
+次に長さ $B'+1$ の窓のうち、両端がこの段の印の文字であるものを取る。間は必ず $H_{r-1}$ だから、隣り合う印の対の数が分かる。$H_{r-1}$ が空でも同じである。基準の列では最小同士も、大きいもの同士も隣り合わないので、候補もそうである。個数から、両端は最小で、最小と大が交互に並ぶしかない。
+各最小の印を左右の $H_{r-1}$ とまとめれば $P$ となる。自由なのは間隔 $B$ の印だけである。$M=1$ なら一つしかない最小の印をまとめて終わる。
+\end{proof}
+\paragraph{表紙の三列}
+$K=3,b=2$ なら $P=\abcstep a$。印の並べ方は三通りである。
+\begin{center}\small\begin{tabular}{cccc}\toprule 手順&印の順&$\abcstep{ab},\abcstep{ba}$ の個数&$\abcstep{ac},\abcstep{ca}$ の個数\\\midrule $\abcstep{ababaca}$&$\abcstep{bbc}$&各二&各一\\$\abcstep{abacaba}$&$\abcstep{bcb}$&各二&各一\\$\abcstep{acababa}$&$\abcstep{cbb}$&各二&各一\\\bottomrule\end{tabular}\end{center}
+$I_b=\log3$ である。三候補を固定長の二進列で区別するには、一回だけなら $\ceil{\log3}=2$ ビットを要する。$m$ 回まとめれば $\ceil{m\log3}/m$ ビットずつでよく、極限は $\log3$ になる。
+\exercises
+\begin{exercise}
+$K=4$ で幅二の印は何個か。値ごとの個数を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+七個。$\abcstep b$ が四、$\abcstep c$ が二、$\abcstep d$ が一で、並べ方は $7!/(4!2!)=105$。
+\end{proof}
+\begin{exercise}
+幅五から八まで $K=4$ の $I_b$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$B=8$、$M=2$ で印は一つ。並べ方は一通りなので零。
+\end{proof}
+\begin{exercise}
+$b>n/2$ のとき $B$ と $M$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$b$ が $(n+1)/2$ に等しければ $B=(n+1)/2,M=2$。それより大きければ $B=n+1,M=1$。両方とも並べ替えの自由はない。
+\end{proof}
+\begin{exercise}
+$K=5,b=4$ で $I_b$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$M=8$ なので $\log105=6.7142\ldots$ ビット。
+\end{proof}
+\chapter{七文字をすべて分類する}\label{c2}
+\Cl{原典 pp.2–3、11 第1.3、5.3節。ここでは $K=3$ の例を、一つの観測から全観測へ広げて独自に計算する。}
+\section{三文字を先に並べる}\label{allwords}
+$\XX_3$ を $\abcstep{abacaba}$ の相異なる並べ替えの集合とする。四個の $\abcstep a$、二個の $\abcstep b$、一個の $\abcstep c$ を使うので、大きさは $7!/(4!2!)=105$。$\Deck_2$ を観測し、同じ観測 $y$ を与える語の集合をファイバー、その大きさを $f_y$ と呼ぶ。
+まず $\abcstep a$ を全部取り除く。残る列 $w$ は $\abcstep{bbc},\abcstep{bcb},\abcstep{cbb}$ のどれかである。四つの隙間に左から $a_0,a_1,a_2,a_3$ 個ずつ $\abcstep a$ を入れれば元の語が得られる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\c in {1.65/b,4.95/b,8.25/c}{\node[alt]at(\x,0){$\abcstep{\c}$};}
+\foreach \x/\n/\j in {0/0/0,3.3/1/3,6.6/2/0,9.9/3/1}{
+\draw[tealbook,thick](\x-1,-.37)--(\x+1,-.37);
+\node[below]at(\x,-.37){$a_{\n}=\j$};}
+\node[tealbook]at(3.3,0){$\abcstep{aaa}$};\node[tealbook]at(9.9,0){$\abcstep a$};
+\node[above]at(4.95,.64){$\abcstep{baaabca}$};
+\end{tikzpicture}
+\captionof{figure}{下線は空でもよい四つの隙間である。どの隙間を埋めたかを左から $0101$ と記す。}
+\end{panel}
+各 $w$ に対して $a_0+\cdots+a_3=4$ の非負解は $\binom73=35$ 通り。正の隙間が $q$ 個なら、埋める隙間を固定した後の分け方は、四文字の間の三か所から $q-1$ か所を選ぶ $\binom3{q-1}$ 通りである。
+\section{何を変えると同じ観測になるか}\label{gap}
+\begin{lemma}[埋まる位置と隣接対]
+$w$ と埋める位置が決まると、正の個数の振り分けによらず観測は一定である。
+\end{lemma}
+\begin{proof}
+$\abcstep{aa}$ の回数は、各正の隙間で一を引いて足すので $4-q$。残る二文字の窓には $\abcstep b$ か $\abcstep c$ が入る。空の内側の隙間なら両側の文字を続けた対が一つ、埋まっていれば左の文字と $\abcstep a$、$\abcstep a$ と右の文字の二つとなる。両端では片方だけを数える。いずれも正の隙間の長さにはよらない。
+\end{proof}
+ただし、異なる $w$ や埋める位置から同じ観測が得られることもある。図の例に隣接対を記入しよう。
+\begin{center}\small\begin{tabular}{ccl}\toprule 列と印&できる語の例&長さ二の語を整列したもの\\\midrule $\abcstep{bbc}:0101$&$\abcstep{baaabca}$&$\abcstep{aa,aa,ab,ba,bc,ca}$\\$\abcstep{bcb}:0011$&$\abcstep{bcaaaba}$&$\abcstep{aa,aa,ab,ba,bc,ca}$\\\bottomrule\end{tabular}\end{center}
+どちらも正の二か所への分け方は三通り。合計六個の語が同じ観測を与える。
+\paragraph{すべての重複を調べる}
+$w=\abcstep{bbc},\abcstep{bcb},\abcstep{cbb}$ を順に $1,2,3$ と略す。$q$ は $\abcstep{aa}$ の個数で決まるので、異なる $q$ を比べる必要はない。それぞれで三つの $w$ と $\binom4q$ 通りの印を取り、上と同じ手順で整列して、二つ以上の組が一致した場合をすべて記す。
+\begin{center}\small\begin{tabular}{cll}\toprule $q$&同じ観測になる組&別の観測での一致\\\midrule 1&なし&\\2&$1{:}0101=2{:}0011$&$2{:}1100=3{:}1010$\\3&$1{:}0111=2{:}0111$&$1{:}1011=3{:}1101$\\&$1{:}1101=2{:}1011$&$2{:}1101=3{:}1011$\\&$2{:}1110=3{:}1110$&\\4&\multicolumn{2}{l}{$1{:}1111=2{:}1111=3{:}1111$}\\\bottomrule\end{tabular}\end{center}
+\section{観測を数えるか入力を数えるか}\label{frequency}
+$q=2$ では $3\binom42=18$ 組のうち四組が二組ずつにまとまる。残り十四組は単独である。$q=3$ では十二組のうち十組が二組ずつにまとまる。正の隙間の長さの割り当てを考慮すると、次の表を得る。
+\begin{center}\small\begin{tabular}{crrrr}\toprule $q$&各組の語数&$f_y=1$ の観測&$f_y=3$ の観測&$f_y=6$ の観測\\\midrule 1&1&12&0&0\\2&3&0&14&2\\3&3&0&2&5\\4&1&0&1&0\\合計&&12&17&7\\\bottomrule\end{tabular}\end{center}
+従って観測は $12+17+7=36$ 種類、入力は $12+51+42=105$ 個である。基準の列の観測は $q=4$ の一つだけで、最大のファイバーではない。
+\begin{panel}
+\begin{tikzpicture}[x=.095cm,y=1cm]
+\foreach \y/\u/\v/\d in {1.2/35/84.5833/観測,0/12/63/入力}{
+\fill[tealbook](0,\y)rectangle(\u,\y+.67);\fill[slate](\u,\y)rectangle(\v,\y+.67);\fill[coral](\v,\y)rectangle(105,\y+.67);
+\node[left]at(-1,\y+.33){\d};}
+\foreach \x/\y/\j in {17.5/1.53/12,59.79/1.53/17,94.8/1.53/7,6/.33/12,37.5/.33/51,84/.33/42}{\node[white,font=\small]at(\x,\y){$\j$};}
+\end{tikzpicture}
+\captionof{figure}{青緑、灰、朱は $f_y=1,3,6$。上段は36観測に占める割合、下段は105入力に占める割合で、数字は個数。入力を一様に選ぶと朱の確率は $42/105$ になる。}
+\end{panel}
+\exercises
+\begin{exercise}
+$q=0$ の行がない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\abcstep a$ が四個あるため、少なくとも一つの隙間を埋める。
+\end{proof}
+\begin{exercise}
+$q=3$ の隙間が決まったとき、三通りの長さの並べ方を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+正の隙間だけを並べて $(2,1,1),(1,2,1),(1,1,2)$。
+\end{proof}
+\begin{exercise}
+$\abcstep{abacaba}$ と同じ観測の中で、$\abcstep c$ がある位置を全部求めよ。
+\end{exercise}
+\begin{proof}[解答]
+二、四、六番目。三文字の印の一つに $\abcstep c$ を置く。
+\end{proof}
+\begin{exercise}
+入力を一様に選んだとき候補数の平均は何か。
+\end{exercise}
+\begin{proof}[解答]
+$(12+51\cdot3+42\cdot6)/105=417/105$。観測を一様に選ぶと $105/36$ になり、異なる。
+\end{proof}
+\chapter{三点での復元費用}\label{c3}
+\Cl{原典 pp.10–11 式（5.1）–（5.4）。一つの観測に対応する複数の入力を、二本の配線から作る。}
+\section{入力を決める二つの出力}\label{lossless}
+有限で空でない集合の全射 $\pi:\XX\to\YY$ を一つ固定する。入力 $X$ は $\XX$ に一様、観測 $Y=\pi(X)$、$f_y=\#\pi^{-1}(y)$ とする。第2章では $\abs\XX=105$、$\abs\YY=36$ である。
+$m$ 回分をまとめて扱う。$\pi^m$ は各座標に $\pi$ を適用する写像である。補足ラベルを $g(x)$ とし、
+\[x\longmapsto(\pi^m(x),g(x))\qquad(x\in\XX^m)\]
+が単射となることを要求する。同じ観測の中だけで区別が付けば、別の観測で同じラベルを使ってよい。各ファイバーで一から順に番号を付けるのが一例である。
+\begin{definition}[三地点のテンソル]
+観測の点を $o=-1$、入力の点を $a=0$、補足の点を $e=\ell>0$ として
+\[T_m(g)=\sum_{x\in\XX^m}\mathbf e_{\pi^m(x)}^{(o)}\otimes\mathbf e_x^{(a)}\otimes\mathbf e_{g(x)}^{(e)} .\]
+各 $\mathbf e$ はその場所の標準基底である。異なる入力は中央で区別されるので、係数の二乗和は $\abs\XX^m$。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate,thick](-.5,0)--(11,0);
+\foreach \x/\n/\u in {0/{o=-1}/観測,3.5/{a=0}/入力,10.5/{e=\ell}/補足}{\fill[tealbook](\x,0)circle(3.3pt)node[above=4pt]{\u}node[below=3pt]{$\n$};}
+\draw[<->,>=Stealth](0,-.98)--(3.5,-.98)node[midway,below]{$1$};
+\draw[<->,>=Stealth](3.5,-.98)--(10.5,-.98)node[midway,below]{$\ell$};
+\end{tikzpicture}
+\captionof{figure}{一ビットを共有する配線の費用は左で一、右で $\ell$。図では $\ell=2$ とした。}
+\end{panel}
+\section{許される作り方}\label{price}
+二点 $v,w$ を結ぶ大きさ $R$ の配線は $\sum_{i=1}^R\mathbf e_i^{(v)}\otimes\mathbf e_i^{(w)}$。その費用は $\abs{v-w}\log R$ である。配線を何本も使えば費用を足す。各地点の実線形写像で、その地点の添字を一緒に変換してよい。
+各項をこのような配線の積の局所像とし、その和を $U_m$ とする。項数 $J_m$ は $\log J_m=o(m)$、どの項の費用も $C_m$ 以下とする。従って和を取るときの評価は項ごとの費用の最大値である。
+\begin{center}\small\begin{tabular}{ll}\toprule 実現の種類&満たす条件\\\midrule 厳密&$T_m(g)=U_m$\\誤差付き&$T_m(g)=U_m+2^{z_m}B_m+E_m$\\\bottomrule\end{tabular}\end{center}
+誤差付きでは整数 $s_m\ge0,z_m\ge1$ があり
+\[2^{s_m}U_m,\ B_m\ \text{は整数係数},\quad s_m/z_m\to0,\quad \norm{E_m}_F^2=o(\abs\XX^m).\]
+$\norm{\cdot}_F^2$ は係数の二乗和。どちらでも符号そのものは全入力で単射である。誤差を許すのはテンソルの表示である。
+二つの費用 $\Cex(\ell),\Cro(\ell)$ は、それぞれの条件を満たす符号と表示の列について $\limsup_{m\to\infty} C_m/m$ の下限を取ったもの。まず $\pi$ を固定して $m$ を増やす。
+\section{同じ候補数をまとめる}\label{block}
+観測列 $y=(y_1,\ldots,y_m)$ ごとに $F=\prod_i f_{y_i}$ 個の入力がある。同じ $F$ を与える観測列を一つのブロックと呼び、その列数を $N_F$ とする。$F$ は各観測の出現回数で決まるので、空でないブロックの数は高々 $(m+1)^{\abs\YY}$ である。
+\begin{prop}[二本の配線による実現]
+各ブロックは一項で
+\[L_F=\log N_F+\ell\log F\]
+の費用で厳密に実現できる。ラベルは各ファイバーで $1,\ldots,F$ とする。
+\end{prop}
+\begin{proof}
+左に大きさ $N_F$、右に大きさ $F$ の配線を張る。中央は両方の添字 $(y,i)$ を受け取る。これを $y$ の第 $i$ 候補の基底ベクトルへ送る。左右ではそれぞれの出力だけを読めばよい。すべてのブロックを足すと目的のテンソルが得られる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \r/\y in {0/1,1/2}{\node[blk]at(0,-1.15*\r){$y_{\y}$};}
+\foreach \c in {1,2,3}{
+\node[alt]at(2.05*\c,1.17){$\c$};
+\foreach \r/\y in {0/1,1/2}{
+\draw[rulegray](.5,-1.15*\r)--(2.05*\c,-1.15*\r);
+\draw[rulegray](2.05*\c,.8)--(2.05*\c,-1.15*\r);}}
+\foreach \c in {1,2,3}{\foreach \r/\y in {0/1,1/2}{\node[fill=white]at(2.05*\c,-1.15*\r){$x_{\y\c}$};}}
+\node[blk]at(9.45,-.02){$N_F=2,\ F=3$\\$1+\ell\log3$};
+\end{tikzpicture}
+\captionof{figure}{行が観測、列が補足。中央の入力点だけで二つの添字を組にし、六個の候補を決める。}
+\end{panel}
+\begin{example}[第2章の観測を二回使う]
+$f_y$ が $1,3,6$ の観測は $12,17,7$ 個。例えば $F=18$ の観測列は $(3,6)$ と $(6,3)$ に対応し、$2\cdot17\cdot7=238$ 本である。
+\begin{center}\small\begin{tabular}{crrrrrr}\toprule $F$&1&3&6&9&18&36\\\midrule $N_F$&144&408&168&289&238&49\\$N_FF$&144&1224&1008&2601&4284&1764\\\bottomrule\end{tabular}\end{center}
+和は一行目が $36^2$、二行目が $105^2$ となる。
+\end{example}
+\exercises
+\begin{exercise}
+$\ell=2,N_F=8,F=4$ の費用は何か。
+\end{exercise}
+\begin{proof}[解答]
+$3+2\cdot2=7$。
+\end{proof}
+\begin{exercise}
+$F=6$ の $N_F$ が $168$ になる理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+候補数の順は $(1,6)$ と $(6,1)$。従って $2\cdot12\cdot7=168$。
+\end{proof}
+\begin{exercise}
+観測と補足の二地点を直接結ぶ配線は一ビット当たりいくらか。
+\end{exercise}
+\begin{proof}[解答]
+両地点の距離が $1+\ell$ なので同じ値の費用になる。
+\end{proof}
+\begin{exercise}
+どの観測も候補一つなら右の配線は必要か。
+\end{exercise}
+\begin{proof}[解答]
+大きさ一でよく、費用は零。補足はすべて同じラベルにできる。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{同じ項で左右の階数を保つ}\label{c4}
+\Cl{原典 pp.15–16 付録B、補題B.1。整数の小行列式で一つの階数を守り、そこから左右二つの階数を取り出す。}
+\section{ラベルを色に置き換える}\label{colour}
+$m$ とともに変わってよいブロックを一つ選ぶ。観測数は $N=N_F$、入力数は $NF$。補足の付け方は任意でよい。第3章の表示をこのブロックに射影したとき、二乗誤差が $o(NF)$ だとする。
+\paragraph{なぜ色が要るのか}
+各観測は $F$ 個の異なる補足を使う。観測ごとに別々のラベルを用意すれば、補足点の次元は $NF$ にもなる。後で左右の次元の上限を $N$ と $F$ にそろえるため、ラベルの重複の仕方を問わず $F$ 色に圧縮する。
+各ラベルを独立に $F$ 色のどれかに一様に塗る。同じラベルはどこでも同じ色にする。一つの観測で現れる色の個数の平均は
+\[F\left(1-(1-1/F)^F\right)\ge F(1-e^{-1})\ge F/2.\]
+各色が一度以上現れる確率を足した。従って異なる観測と色の組が $P\ge NF/2$ 個あるような彩色 $\gamma$ を選べる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\n in {0/1,-1.15/2}{\node[left]at(-.65,\y){$y_\n$};}
+\foreach \x/\y/\u/\c in {0/0/a/tealbook,1.65/0/b/coral,3.3/0/c/tealbook,0/-1.15/b/coral,1.65/-1.15/c/tealbook,3.3/-1.15/d/slate}{\fill[\c](\x,\y)circle(.38cm);\node[white]at(\x,\y){$u_{\u}$};}
+\draw[go](4.22,-.57)--(5.74,-.57);
+\foreach \x/\y/\c/\u in {6.58/0/tealbook/1,7.95/0/coral/2,6.58/-1.15/tealbook/1,7.95/-1.15/coral/2,9.32/-1.15/slate/3}{\fill[\c](\x,\y)circle(.34cm);\node[white]at(\x,\y){$\u$};}
+\end{tikzpicture}
+\captionof{figure}{$N=2,F=3$。上段の $u_a,u_c$ は同じ色になる。異なる組は上で二つ、下で三つ残り、$P=5$ である。}
+\end{panel}
+\section{誤差を増やさず一つずつ選ぶ}\label{signs}
+そのまま色ごとに足すと、同じ符号の誤差が集まるかもしれない。ラベルごとに独立な一様符号 $\sigma_u\in\{-1,1\}$ を選び、補足点で
+\[\mathbf e_u\mapsto \sigma_u\mathbf e_{\gamma(u)}\]
+を施す。固定した入力、観測、色の誤差を考えると、同じ色の異なるラベル $u,v$ に対し $\E\sigma_u\sigma_v=0$。従って
+\[\E\left(\sum_{u:\gamma(u)=c}\sigma_u a_u\right)^2=\sum_{u:\gamma(u)=c}a_u^2.\]
+全位置で足せば二乗誤差を増やさない符号が存在する。入力点は $x$ を知っているので $\sigma_{g(x)}$ をもう一度掛ける。これで目標に付いた符号は消え、誤差の二乗和は変わらない。これらの写像はすべて整数行列である。
+\paragraph{小行列の選び方}
+行を入力、列を観測と色の組に取る。各行には目標の一が一個だけある。現れる $P$ 個の組に対し一行ずつ代表を選び、対応する列と並べる。小行列上の式は
+\[I_P=Z+2^z B+E,\qquad 2^sZ,B\ \text{は整数行列},\qquad \norm E_F^2=o(P).\]
+ここで $s=s_m,z=z_m$。小行列を抜き出すのは階数の評価のためで、二つの出力点を一つの装置として使う操作は要求していない。
+\section{整数性で階数の損失を抑える}\label{minor}
+$k=\rank(I_P-E)$ と $r=\rank Z$ を区別する。$I_P-E$ の核では $E$ が恒等写像なので、核の正規直交基底を全体のものに延ばして
+\[P-k\le\norm E_F^2=o(P).\]
+$k$ は大きいが、求めたいのは配線から来た $Z$ の階数である。
+\begin{lemma}[二種類の誤差を越える階数]
+上の条件と $s/z\to0$、$z\ge1$ のもとで $r\ge P-o(P)$。
+\end{lemma}
+\begin{proof}
+$r\ge k$ ならよい。$r<k$ のとき $I_P-E=Z+2^zB$ の零でない $k$ 次小行列式を一つ選ぶ。各列を二つに分けて展開すると、$Z$ から $r$ 列より多く取った項は零である。$Z$ から $i\le r$ 列取った項は
+\[2^{z(k-i)-si}\quad\text{の整数倍}\]
+である。この指数は $i$ が増えると小さくなる。従って和も $2^{z(k-r)-sr}$ の整数倍であり、零ではないので絶対値はこれ以上である。指数が負でも同じ議論が使える。
+他方、Hadamard の不等式を列に適用し、長さの二乗の相乗平均を相加平均で抑えると
+\[2^{z(k-r)-sr}\le\left(\frac{\norm{I_P-E}_F}{\sqrt k}\right)^k\le\left(\frac{\sqrt P+o(\sqrt P)}{\sqrt k}\right)^k=2^{o(P)} .\]
+よって $k-r\le(s/z)r+o(P)/z=o(P)$ となる。
+\end{proof}
+\begin{example}[指数を読む]
+$k=9,r=7,z=10,s=1$ なら下界は $2^{20-7}=8192$。一方で $\norm{I_P-E}_F\le4$ なら上界は $(4/3)^9<14$ なのでこの組は生じない。
+\end{example}
+\section{一つの項で二つの切断を見る}\label{simultaneous}
+$Z$ は $J_m=2^{o(m)}$ 個の項の和の小行列である。階数は和について劣加法的だから、変換後の項のうち一つは入力点で平坦化した階数 $r_a$ が
+\[r_a\ge(P-o(P))/J_m\ge NF\,2^{-o(m)}\]
+を満たす。この項全体で観測点と補足点の階数を $r_o,r_e$ とすると
+\[r_a\le r_o r_e,\qquad r_o\le N,\qquad r_e\le F .\]
+最初の不等式は外側の支持空間をそれぞれ $r_o,r_e$ 次元に制限できるためである。ゆえに同じ項で $r_o\ge N2^{-o(m)}$、$r_e\ge F2^{-o(m)}$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate](0,0)--(10,0);
+\foreach \x/\n in {0/o,3.5/a,10/e}{\fill[ink](\x,0)circle(2.5pt)node[below]{$\n$};}
+\draw[tealbook,thick](0,0)to[bend left=57](3.5,0);
+\draw[coral,thick](3.5,0)to[bend left=30](10,0);
+\draw[ink,thick](0,0)to[bend left=45](10,0);
+\draw[slate,dashed](1.75,-.6)--(1.75,1.97)node[above]{$\log r_o$};
+\draw[slate,dashed](6.75,-.6)--(6.75,2.37)node[above]{$\log r_e$};
+\end{tikzpicture}
+\captionof{figure}{高さに意味はない。外側を直接結ぶ配線は両方の切断に現れ、長さ $1+\ell$ がちょうど左右に配分される。}
+\end{panel}
+切断を横切る配線の添字を固定すると両側は分離する。従って配線の大きさの積がその切断での階数を上から抑える。対数を取り左右の長さを掛けて足すと
+\[C_m\ge\log r_o+\ell\log r_e\ge \log N+\ell\log F-o(m).\]
+別々の項から階数を一つずつ取るだけでは、二費用を加えて一項の下界にすることはできない。
+\clearpage
+\exercises
+\begin{exercise}
+$F=2$ のとき一観測に現れる色数の平均を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+二色が異なれば二、同じなら一。確率は半々で平均 $3/2$。
+\end{proof}
+\begin{exercise}
+ラベルに応じた符号を入力点で打ち消せるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+補足 $g(x)$ は入力の関数であり、入力点の各基底に必要な符号が既に決まる。
+\end{proof}
+\begin{exercise}
+$r_o=3,r_e=4$ なら $r_a$ は最大いくつか。
+\end{exercise}
+\begin{proof}[解答]
+$3\cdot4=12$ 以下。十二個の組を別の入力に対応させれば達する。
+\end{proof}
+\begin{exercise}
+$\norm E_F^2\le0.01P$ のとき $k$ の下限はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+少なくとも $0.99P$。この見積もりだけから $Z$ の階数はまだ決まらない。
+\end{proof}
+\chapter{全部を作るときと大半を作るとき}\label{c5}
+\Cl{原典 pp.10–11 定理5.1の証明。ブロックの大きさと重みを区別する。}
+\section{厳密な表示の最大費用}\label{maximum}
+第3章の構成では、すべてのブロックを足しても項数は高々 $J=(m+1)^{\abs\YY}$。$\log J/m\to0$ なので一ブロック一項が使える。厳密な表示ならどのブロックでも第4章の下界が使え、特に $L_F$ が最大のものを取れる。
+\[\max_F L_F\ \le\ \log\sum_F 2^{L_F}\ \le\ \max_F L_F+\log J .\]
+従って $m$ で割った極限は中央の和で計算してよい。積を展開すれば
+\[\sum_F N_F F^\ell=\sum_{y\in\YY^m}\prod_{i=1}^m f_{y_i}^{\ell}=\left(\sum_{y\in\YY} f_y^{\ell}\right)^m .\]
+この結果をまとめる。
+\begin{theorem}[厳密な費用]
+$\Cex(\ell)=\log\sum_{y\in\YY}f_y^\ell$。各ファイバーで順に番号を付ける符号でこの値に達する。
+\end{theorem}
+\begin{example}[$K=3,b=2,\ell=2$ の場合]
+$12+17\cdot3^2+7\cdot6^2=417$ なので $\Cex(2)=\log417$。二回分の表では $F=18$ で $N_F F^2=238\cdot324=77112$ が最大である。六つ全部の和が $417^2=173889$ になる。
+\end{example}
+ここで $m$ を固定した最大費用は、この構成での値である。下界は $o(m)$ の差を許すので、固定長での最適値まで求めたわけではない。
+\section{目標の二乗和を分ける}\label{mass}
+$U=\abs\XX$ とし、ブロックの重みを $w_F=N_FF/U^m$ と書く。目標に含まれる一のうち、そのブロックに属する割合である。$s=\ell-1$ と置けば
+\[\frac{L_F}m=\log U+s\,\frac{\log F}m+\frac{\log w_F}m .\]
+最後の項は負にもなり、大きな費用のブロックが入力の大半を占めるとは限らない。
+\begin{panel}
+\begin{tikzpicture}[x=1.47cm,y=3.5cm]
+\draw[ax](0,0)--(6.6,0)node[right]{$F$};\draw[ax](0,0)--(0,.66);
+\foreach \n in {.2,.4,.6}{\draw[rulegray,dashed](0,\n)node[left,ink]{$\n$}--(6.47,\n);}
+\foreach \i/\j/\w/\r in {1/1/144/0.000828,2/3/1224/0.021117,3/6/1008/0.034781,4/9/2601/0.134620,5/18/4284/0.443455,6/36/1764/0.365198}{
+\fill[tealbook](\i-.3,0)rectangle(\i-.02,{\w/11025});\fill[coral](\i+.02,0)rectangle(\i+.3,\r);\node[below]at(\i,0){$\j$};}
+\end{tikzpicture}
+\captionof{figure}{二回分での重み $w_F$ が青緑、費用の和 $\sum_F2^{L_F}$ への寄与率が朱。$F=36$ では入力の16パーセントが和の約37パーセントを占める。}
+\end{panel}
+一つの入力で $V=\log f_Y$ と置く。$Y=y$ は確率 $f_y/U$ で起きる。独立な $m$ 個の入力に対し、$\log F$ は独立な $V$ の $m$ 個の和であり、その分布が $w_F$ である。
+\section{誤差に回せる部分}\label{typical}
+$\mu=\E V$、$\sigma^2=\E(V-\mu)^2$ とする。次の両方を満たすブロックを残す。
+\[\abs{\log F-m\mu}\le m^{3/4},\qquad w_F\ge2^{-\sqrt m}.\]
+最初に外れる確率は Chebyshev の不等式で $m\sigma^2/m^{3/2}$ 以下。後の条件に外れる確率は $J\,2^{-\sqrt m}$ 以下である。どちらも零に収束する。一方、残したどのブロックでも
+\[\abs{L_F/m-(\log U+s\mu)}\le\abs s\,m^{-1/4}+m^{-1/2}.\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){重み $1-o(1)$\\のブロック};\node[alt,text width=31mm](b)at(4.6,0){費用は一様に\\$\log U+s\mu$ へ};\node[blk,text width=31mm](c)at(9.2,0){作らない部分は\\二乗誤差に含める};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{第一条件は $\log F/m$ を、第二条件は $\log w_F/m$ を制御する。それぞれ違う役割がある。}
+\end{panel}
+\paragraph{上からの評価}
+残したブロックだけを正確に作る。外れたものを $E_m$ に入れれば $\norm{E_m}_F^2=o(U^m)$。整数の表示なので $B_m=0,s_m=0,z_m=1$ としてよい。符号 $g$ は外した入力にも付けておく。
+\paragraph{下からの評価}
+任意の誤差付き表示で、ブロックごとに入力と観測を射影した誤差を $E_{m,F}$ とする。入力の側で互いに直交するため
+\[\sum_{F\text{ を残す}} w_F\frac{\norm{E_{m,F}}_F^2}{N_F F}\le \frac{\norm{E_m}_F^2}{U^m}\longrightarrow0.\]
+残した重みの和は一に近づく。そこで左辺の比が最小となる残したブロックを取れば、比は零に近づく。そのブロックに第4章を使えば下界も一致する。
+\begin{theorem}[誤差付きの費用]
+$\Cro(\ell)=\log U+(\ell-1)\mu=\Inf(Y)+\ell\Inf(X\mid Y)$。
+\end{theorem}
+最後の等号は Shannon エントロピーの定義から分かる。条件付きの $X$ は $f_y$ 個の元に一様だから $\Inf(X\mid Y)=\E\log f_Y=\mu$。さらに
+\[\Inf(Y)=-\sum_y\frac{f_y}{U}\log\frac{f_y}{U}=\log U-\mu .\]
+\exercises
+\begin{exercise}
+$m=2$ の例の $F=9$ での $N_F F^2$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$289\cdot81=23409$。
+\end{proof}
+\begin{exercise}
+上界の構成で $g$ を外れたブロックにも定義する理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+すべての入力で単射という条件を守るためである。作らないのはテンソル表示の一部である。
+\end{proof}
+\begin{exercise}
+$m^{3/4}$ を $m^\alpha$ に替える。ここでの証明に足りる範囲を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$m/m^{2\alpha}\to0$ と $m^\alpha/m\to0$ が要るので $1/2<\alpha<1$。
+\end{proof}
+\begin{exercise}
+$\ell=1$ では候補数による費用差はあるか。
+\end{exercise}
+\begin{proof}[解答]
+$\sum_y f_y=U$ より二つとも $\log U$。
+\end{proof}
+\chapter{補足の価格を動かす}\label{c6}
+\Cl{原典 p.11 第5.2、5.3節。接線の公式を二階微分まで調べ、七文字で具体化する。}
+\section{観測に付ける重みを変える}\label{tilt}
+$p_y=f_y/U$、$v_y=\log f_y$。$\ell$ で動くもう一つの重み
+\[q_y(\ell)=\frac{f_y^\ell}{\sum_z f_z^\ell}\]
+を導入する。$q_y(1)=p_y$ である。$q_y$ を用いると厳密な費用の傾きは
+\[\Cex'(\ell)=\sum_y q_y(\ell)v_y,\qquad \Cro'(\ell)=\sum_y p_yv_y .\]
+実際、$f_y^\ell$ を微分して出る $\ln f_y$ を、外の二進対数の微分で現れる $\ln2$ で割る。従って $\ell=1$ で二つの傾きは一致する。
+\paragraph{二階微分}
+$q_y'(\ell)=(\ln2)q_y(\ell)(v_y-\sum_zq_z(\ell)v_z)$ から
+\[\Cex''(\ell)=(\ln2)\left\{\sum_y q_y(\ell)v_y^2-\left(\sum_y q_y(\ell)v_y\right)^2\right\}.\]
+括弧内は分散である。全ファイバーが同じ大きさなら零、異なる大きさが二つでもあれば常に正。したがって後者の場合は $\ell=1$ の両側で $\Cex(\ell)>\Cro(\ell)$ である。
+\paragraph{費用差を表す別の式}
+$q_y$ の対数を代入するだけで、次の恒等式が得られる。
+\[\sum_y p_y\log\frac{p_y}{q_y(\ell)}=\Cex(\ell)-\Cro(\ell).\]
+左辺は $p$ から $q(\ell)$ への相対エントロピーである。観測の重みを価格に応じて選び直すことが、どれだけ元の重みから離れるかを測っている。
+\section{七文字での曲線と直線}\label{tangent}
+$K=3,b=2$ では第2章の表から
+\begin{align*}
+ \Cex(\ell)&=\log(12+17\cdot3^\ell+7\cdot6^\ell),\\
+ \Cro(\ell)&=\log105+(\ell-1)\frac{51\log3+42\log6}{105}.
+\end{align*}
+\begin{panel}
+\begin{tikzpicture}[x=2.35cm,y=.59cm]
+\foreach \j in {0,2,4,6,8}{\draw[rulegray,dashed](0,\j)node[left,ink]{$\the\numexpr\j+4\relax$}--(4,\j);}
+\draw[ax](0,0)--(4.48,0)node[right]{$\ell$};\draw[ax](0,0)--(0,10.37)node[left]{費用};
+\foreach \j in {1,...,4}{\draw[slate](\j,.12)--(\j,-.12)node[below]{$\j$};}
+\draw[coral,thick](0,.91042)--(4,8.12572);
+\draw[tealbook,very thick]plot[smooth]coordinates{(0,1.169925) (0.25,1.502358) (0.5,1.872614) (0.75,2.277747) (1,2.714246) (1.25,3.178449) (1.5,3.666850) (1.75,4.176266) (2,4.703904) (2.25,5.247359) (2.5,5.804575) (2.75,6.373786) (3,6.953469) (3.25,7.542300) (3.5,8.139116) (3.75,8.742896) (4,9.352733)};
+\draw[slate,densely dashed](1,0)--(1,2.71425);
+\fill[ink](1,2.71425)circle(2.4pt);
+\node[tealbook]at(2.87,8.77){$\Cex$};
+\node[coral]at(3.32,5.44){$\Cro$};
+\draw[slate,->,>=Stealth](.57,5.05)node[above,ink]{$\log105$}--(.98,2.86);
+\end{tikzpicture}
+\captionof{figure}{青緑は厳密な費用、朱は誤差付きの費用。縦軸は四から始まる。価格零は右極限で補った。黒点で値と傾きがそろう。}
+\end{panel}
+\begin{center}\small\begin{tabular}{crrr}\toprule $\ell$&$\Cex$&$\Cro$&差\\\midrule $1/2$&5.87261&5.81233&0.06028\\1&6.71425&6.71425&0\\2&8.70390&8.51807&0.18583\\3&10.95347&10.32189&0.63158\\4&13.35273&12.12572&1.22701\\\bottomrule\end{tabular}\end{center}
+各数は丸める前の値から計算した。分散は約 $0.63920$ なので、$s=\ell-1$ が小さいとき差は $(\ln2)\cdot0.63920\,s^2/2$ 程度、すなわち係数は約 $0.22153$ である。
+\section{観測を一つに固定すると}\label{fixed}
+観測 $y$ があらかじめ分かっているとする。そのファイバーに一様な入力だけを扱うなら、全射の値域は一元である。従って $\Inf(Y)=0$、$\Inf(X\mid Y)=\log f_y$ となる。
+\[C_y(\ell)=\ell\log f_y .\]
+さらに空でない部分集合 $A\subseteq\pi^{-1}(y)$ に入っていると分かれば、必要な費用は $\ell\log\# A$。節約分は
+\[\ell\log\frac{f_y}{\#A}=-\ell\log\Pr(X\in A\mid Y=y).\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\n in {0/{ababaca},1/{abacaba},2/{acababa}}{\node[blk,minimum width=27mm]at(3.8*\i,0){$\abcstep{\n}$};}
+\draw[coral,thick,rounded corners=3pt](2.22,-.57)rectangle(9.19,.57);
+\node at(5.7,1.05){$\abcstep c$ は第四または第六の位置};
+\end{tikzpicture}
+\captionof{figure}{基準の観測について $\abcstep c$ が第二の位置にないと分かった。三候補から二候補に減り、節約は $\ell\log(3/2)$。}
+\end{panel}
+\exercises
+\begin{exercise}
+$\ell=2$ で六候補の観測全体に付く $q$ の重みを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$7\cdot36/417=252/417$。元の $42/105$ より大きい。
+\end{proof}
+\begin{exercise}
+$\ell\downarrow0$ で厳密な費用と誤差付きの費用は何に近づくか。
+\end{exercise}
+\begin{proof}[解答]
+$\log\abs\YY$ と $\Inf(Y)$。七文字では $\log36$ と約 $4.91042$。
+\end{proof}
+\begin{exercise}
+$f_y=F$ が一定なら厳密な費用は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\log\abs\YY+\ell\log F$。誤差付きとすべての価格で等しい。
+\end{proof}
+\begin{exercise}
+$\ell\to\infty$ の $\Cex(\ell)/\ell$ は何に近づくか。
+\end{exercise}
+\begin{proof}[解答]
+$f_*=\max_y f_y$ として $f_*^\ell\le\sum f_y^\ell\le\abs\YY f_*^\ell$ で挟むと $\log f_*$。
+\end{proof}
+\chapter{窓が長いほど安くなるか}\label{c7}
+\Cl{原典 pp.3、12–14 定理1.2、第6節。まず有限の例で単調性を調べ、次に原典の漸近評価を使う。}
+\section{候補が減っても費用が増える場合}\label{refine}
+$b$ を一つ増やすと、長い窓の記録から短い窓の記録が得られる。従って一つのファイバーが大きさ $a_1,\ldots,a_j$ の部分に分かれることはあっても、異なるもの同士が合併することはない。
+\begin{prop}[観測を細かくしたときの価格]
+$\ell>1$ ならどちらの費用も増えず、$0<\ell<1$ ならどちらも減らない。少なくとも一つのファイバーが本当に分かれれば、それぞれ狭義の変化が起きる。
+\end{prop}
+\begin{proof}
+厳密な費用の和では $a=\sum a_i$ として $a^\ell$ が $\sum a_i^\ell$ に替わる。$\ell>1$ なら $(a_i/a)^\ell\le a_i/a$、$\ell<1$ なら逆向きの不等式を使う。誤差付きの費用では、分割された入力上で $\log f_Y$ が小さくなる。第5章の式の係数 $\ell-1$ が符号を決める。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){候補六個\\$6^\ell$};
+\node[alt](b)at(3.35,.81){候補四個\\$4^\ell$};\node[alt](c)at(3.35,-.81){候補二個\\$2^\ell$};
+\draw[go](a)--(b);\draw[go](a)--(c);
+\node[blk](f)at(8.22,0){$\ell=2:\quad36\ \to\ 20$\\[3pt]$\ell=1/2:\quad\sqrt6\ \to\ 2+\sqrt2$};
+\draw[go](b)--(f);\draw[go](c)--(f);
+\end{tikzpicture}
+\captionof{figure}{分割の一例。観測自体を伝える費用があるため、補足のほうが安い場合には、詳しく観測するほど高くつく。}
+\end{panel}
+\section{十五文字を全部並べて確かめる}\label{fifteen}
+$K=4$ の $H_4$ は四種類の文字を $8,4,2,1$ 個ずつ使う。異なる $15!/(8!4!2!)=675675$ 列を一回ずつ作り、窓幅二、三、四で分類した。次表の「基準」は $\Deck_b(H_4)$ の候補数であり、「最大」は全観測の中の最大候補数である。
+\begin{center}\small\begin{tabular}{crrrrr}\toprule $b$&観測数&基準&最大&候補一個の観測数&$\Inf(X\mid Y)$\\\midrule 2&2260&105&6300&60&9.38725\\3&144866&3&48&33950&2.69974\\4&583166&3&6&502516&0.28993\\\bottomrule\end{tabular}\end{center}
+\paragraph{再現する方法}
+まだ残っている種類を一つ選び、その個数を一減らして次の文字に進む。同じ種類の文字は区別しない。完成するたび各長さの窓を整列し、同じ記録が出る回数を一増やす。幅四なら $f_y=1,2,3,4,5,6$ の順に
+\[502516,\quad72295,\quad5269,\quad2876,\quad2,\quad208\]
+個であった。例えばこの六個に $1,2,\ldots,6$ を順に掛けて足せば入力数に戻る。
+\begin{center}\small\begin{tabular}{crrrr}\toprule &\multicolumn{2}{c}{$\ell=1/2$}&\multicolumn{2}{c}{$\ell=2$}\\$b$&厳密&誤差付き&厳密&誤差付き\\\midrule 2&14.91414&14.67234&29.43390&28.75322\\3&18.13035&18.01610&22.44786&22.06571\\4&19.24225&19.22100&19.76777&19.65590\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=2.41cm,y=.195cm]
+\foreach \y in {15,20,25,30}{\draw[rulegray](0,\y)node[left,ink]{$\y$}--(3.14,\y);}
+\draw[ax](0,10)--(3.5,10)node[right]{$b$};\draw[ax](0,10)--(0,33);
+\foreach \i/\t in {.45/2,1.53/3,2.61/4}{\node[below]at(\i,10){$\t$};}
+\draw[coral,thick](.45,29.4339)--(1.53,22.44786)--(2.61,19.76777);
+\draw[tealbook,thick](.45,14.91414)--(1.53,18.13035)--(2.61,19.24225);
+\foreach \x/\y/\z in {.45/29.4339/14.91414,1.53/22.44786/18.13035,2.61/19.76777/19.24225}{\fill[coral](\x,\y)circle(2.1pt);\fill[tealbook](\x,\z)circle(2.1pt);}
+\node[coral]at(2.02,27.6){$\ell=2$};\node[tealbook]at(2.08,14.12){$\ell=1/2$};
+\end{tikzpicture}
+\captionof{figure}{厳密な費用の二系列。基準の列の候補数が変わらない幅三と四でも、全体の費用は変わる。}
+\end{panel}
+\section{窓幅が対数程度のとき}\label{transition}
+最後に $K$ を増やして $n=2^K-1\to\infty$ とする。各 $n$ で第5章の費用を既に求めたものとする。$L=\log n$、$t$ を固定した実数とし、
+\[b=L/2+t\sqrt L+o(\sqrt L).\]
+原典の第6節はこの範囲で、全順列に一様な $X$ と $Y=\Deck_b(X)$ について以下を与える。$\Phi$ は標準正規分布関数である。
+\begin{center}\small\begin{tabular}{ll}\toprule 量&原典の評価\\\midrule 入力数と観測数&$\log\abs{\XX_K}/n,\ \log\abs{\Deck_b(\XX_K)}/n\to2$\\最大の候補数&$\max_y\log f_y/n\to2$\\平均の不足情報&$\Inf(X\mid Y)/n\to2\Phi(-2t)$\\\bottomrule\end{tabular}\end{center}
+三つ目は第6.1節の前後の文字列の出現数に関する評価を使う。原典第6.2節では一文字の情報量の平均が二、分散も二に近づく。長さ $b-1$ で集めると、基準 $L$ と平均の差は $-2t\sqrt L+o(\sqrt L)$、標準偏差は $\sqrt L$ 程度となる。これが $-2t$ の由来である。本巻ではこの表を引用し、その後の不等式を確かめる。
+\paragraph{二つの極限}
+$\ell\ge1$ の場合は
+\[(\max_y f_y)^\ell\le\sum_y f_y^\ell\le\abs{\XX_K}^\ell .\]
+$0<\ell<1$ の場合は観測数と入力数で和を挟める。対数を取り $n$ で割ると第5章から
+\[\frac{\Cex(\ell)}n\to2\max\{1,\ell\},\qquad \frac{\Cro(\ell)}n\to2+2(\ell-1)\Phi(-2t).\]
+\begin{panel}
+\begin{tikzpicture}[x=3.86cm,y=1.04cm]
+\draw[ax](0,0)--(2.56,0)node[right]{$\ell$};\draw[ax](0,0)--(0,4.69)node[above]{$C/n$};
+\foreach \i in {1,2}{\draw[slate](\i,0)node[below]{$\i$}--(\i,-.07);}
+\foreach \j in {2,4}{\draw[rulegray,dashed](0,\j)node[left,ink]{$\j$}--(2,\j);}
+\draw[tealbook,very thick](0,2)--(1,2)--(2,4)node[right]{$\mathrm{ex}$};
+\draw[coral,thick](0,1)--(2,3)node[right]{$t=0$};
+\draw[coral,dashed](0,.31731)--(2,3.68269)node[below right=-1pt,font=\small]{$t=-1/2$};
+\draw[coral,dashed](0,1.68269)--(2,2.31731)node[right,font=\small]{$t=1/2$};
+\fill[ink](1,2)circle(2.4pt);
+\end{tikzpicture}
+\captionof{figure}{青緑の厳密な費用の極限には角がある。朱の直線の傾きは窓の長さで変わるが、どれも $(1,2)$ を通る。}
+\end{panel}
+基準の列だけなら第1章の多項係数から $I_b=O(n/\log n)$ である。実際 $\log((M-1)!/\prod m_j!)$ は、各印に長さ $j+1$ の符号 $1^j0$ を割り当てて $\sum_j m_j(j+1)\le2M$ と抑えられる。ゆえに $I_b/n\to0$。全体の平均や最大と区別する必要がある。
+\clearpage
+\exercises
+\begin{exercise}
+$b$ を伸ばしたときに $\ell=1$ で二つの費用はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+どちらも $\log\abs{\XX_K}$ のままである。
+\end{proof}
+\begin{exercise}
+$K=4,b=4$ の候補六個の観測に含まれる入力はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$208\cdot6=1248$ 個である。
+\end{proof}
+\begin{exercise}
+$t=0,\ell=2$ で二つの正規化された極限はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$\Phi(0)=1/2$ なので厳密は四、誤差付きは三。
+\end{proof}
+\begin{exercise}
+基準の列に対する符号の長さの見積もりに使う無限和を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\sum_{j\ge0}(j+1)2^{-j-1}=2$。等比級数を微分して得られる。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{手順と観測}
+\begin{indexsheet}
+\indexrow{update}{gradient descent}{勾配を引いて進む反復}{1 §1}
+\indexrow{update}{Lipschitz gradient}{差が距離で抑えられる勾配}{1 (1.1)}
+\indexrow{update}{convex quadratic}{凸な二次式}{1 §1}
+\indexrow{asymmetric}{final error}{最終点で測る誤差}{1 §1}
+\indexrow{deck}{contiguous window}{隣り合う一続きの部分列}{1 §1}
+\indexrow{deck}{starting positions}{記録に残らない開始位置}{1 §1}
+\indexrow{silver}{Silver schedule}{二進付値で定める手順}{1 §1.1}
+\indexrow{marker}{markers}{並べ替えられる印}{3 (2.1)}
+\indexrow{marker}{level}{印の歩幅の段階}{3 (2.1)}
+\indexrow{exact}{exact fibre}{一つの観測を与える列の全体}{3 L2.1}
+\indexrow{exact}{ordered adjacent marker pairs}{隣接する二つの印の順序対}{4 L2.1}
+\indexrow{allwords}{distinct permutations}{重複を除いた並べ替え}{2 §1.2}
+\indexrow{gap}{one-letter histogram}{一文字ずつの個数表}{2 §1.2}
+\indexrow{frequency}{fibre sizes}{観測ごとの入力候補数}{10 §5.1}
+\indexrow{frequency}{uniform}{すべての入力を同確率に取る}{10 §5.1}
+\end{indexsheet}
+\clearpage
+\section*{三地点と切断の下界}
+\begin{indexsheet}
+\indexrow{lossless}{surjection}{観測への全射}{10 §5.1}
+\indexrow{lossless}{correction map}{補足ラベルを付ける写像}{10 §5.1}
+\indexrow{lossless}{injective}{組が入力を一意に決める}{10 §5.1}
+\indexrow{lossless}{three-site tensor}{入力と二出力の記録}{10 (5.1)}
+\indexrow{price}{wire length}{情報の単価を決める距離}{10 §5.1}
+\indexrow{price}{real linear maps}{各地点に許される線形写像}{10 §5.1}
+\indexrow{price}{modular and Euclidean errors}{合同と二乗和の誤差}{10 (5.2)}
+\indexrow{block}{product fibre size}{複数回分の候補数の積}{11 T5.1}
+\indexrow{colour}{correction labels}{入力を区別する補足}{16 LB.1}
+\indexrow{colour}{distinct colours}{現れる異なる色}{16 LB.1}
+\indexrow{signs}{independent uniform signs}{符号を個別に等確率で選ぶ}{16 LB.1}
+\indexrow{signs}{identity minor}{単位行列になる小行列}{16 LB.1}
+\indexrow{minor}{Hadamard}{行列式を列の長さで抑える}{16 LB.1}
+\indexrow{simultaneous}{outer flattenings}{両端の点での行列化}{16 LB.1}
+\indexrow{simultaneous}{crossing wire dimensions}{切断をまたぐ配線の次元}{16 LB.1}
+\end{indexsheet}
+\clearpage
+\section*{二つの費用と極限}
+\begin{indexsheet}
+\indexrow{maximum}{exact realization}{すべての成分が一致する表示}{10 §5.1}
+\indexrow{maximum}{block cost}{一群の観測を扱う費用}{11 T5.1}
+\indexrow{mass}{squared-norm fraction}{目標の二乗和に占める割合}{11 (5.5)}
+\indexrow{typical}{Chebyshev}{分散による確率の評価}{11 T5.1}
+\indexrow{typical}{retained blocks}{表示に残すブロック}{11 T5.1}
+\indexrow{typical}{orthogonally}{異なる入力で直交して分ける}{11 T5.1}
+\indexrow{tilt}{exponential moments}{候補数の冪の平均に関わる量}{10 §5.2}
+\indexrow{tangent}{unit price}{観測と補足が同じ価格}{11 (5.6)}
+\indexrow{tangent}{convex exact curve}{厳密な費用のグラフ}{11 (5.6)}
+\indexrow{fixed}{single-fibre conditioning}{一つの観測に入力を限定する}{11 §5.3}
+\indexrow{fixed}{observation variation}{異なる観測の間の変動}{11 §5.3}
+\indexrow{refine}{relative price}{補足一ビットの相対価格}{10 §5}
+\indexrow{fifteen}{largest fibre}{候補数が最も多い観測}{13 §6.3}
+\indexrow{transition}{Gaussian window}{正規分布が現れる幅の範囲}{13 §6.2}
+\indexrow{transition}{central limit theorem}{多数の和を正規分布へ移す}{13 §6.2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Xiaoyu Li, \orig{\textit{The Information Cost of Order in Gradient Descent}}（Hexagon 2612.04787v1）。
+
+\paragraph{基準の列を固定するところから}
+\orig{Xiaoyu Li の初版} は歩幅を動かすことによる最終誤差と、順序を取り戻す費用の両方を扱う。第3、4節は最悪値や平均誤差に関する解析で、本巻の序章の一関数での例からそれらの評価は出ない。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&読む箇所&本巻\\\midrule pp.1–4 補題2.1&同じ窓を持つ列&序章、第1章\\p.10 式（5.2）&単射の条件と表示の誤差&第3章\\pp.15–16 補題B.1&左右の階数を同じ項で測る&第4章\\pp.10–11 定理5.1&最大費用と重み付きの平均&第5、6章\\pp.12–14 第6節&全順列での対数幅の極限&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{端の一文字を数える}
+原典 p.3 の式（2.1）の後には $b>n/2$ なら印がないとある。定義から $b=(n+1)/2$ のときは $B=b$、$M=2$ で、中央に一つ残る。印がないのは $b>(n+1)/2$ のときである。どちらでも候補は一個で、補題2.1の個数には影響しない。
+\paragraph{算術テンソル幾何が使われる箇所}
+原典付録Bは \atgref{文献 [OAI]、2026年12月11日公開版} の階数の議論と文献 [L3] の彩色を使う。第2章の隙間による分類と全列挙の結果は一致した。第7章の十五文字の列挙でも各幅で観測の度数に候補数を掛けた和が入力数に戻ることを確認した。
+\notice{読後の問い}{窓の個数に加えて最初の二文字だけを順に教えてもらう。第2章の三候補はどれだけ残るか。すべての観測で一斉に候補数が半分になるだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
