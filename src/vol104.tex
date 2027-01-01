@@ -1,0 +1,857 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第104巻　算術テンソル幾何とツイスト結び目の体積　v01},pdfsubject={根の入れ替えから、体積を分ける標準表現へ},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第104巻\quad 算術テンソル幾何とツイスト結び目の体積}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\Zref}[1]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{#1}}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.01978v1}{#1}}
+\newcommand{\periodref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.01978v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\rily}{R_d}
+\newcommand{\ee}{\epsilon}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\Pq}{\mathcal P}
+\newcommand{\Gadd}{\bG_a}
+\newcommand{\GalQ}{\operatorname{Gal}}
+\newcommand{\lepalmer}[1]{\href{https://arxiv.org/abs/2009.04637}{#1}}
+\newcommand{\uclaref}[1]{\href{https://www.math.ucla.edu/~pak/papers/twist_knot_volumes_v2.pdf}{#1}}
+\newcommand{\kripap}[1]{\href{https://hexagonmath.org/pdf/2612.01585v1}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,104};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第104巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){ツイスト結び目の体積};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){根の入れ替えから、体積を分ける標準表現へ};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \j in {-2,-1,1,2}{\draw[sea!21!ink](-43,{14*\j})--(43,{14*\j});}
+\foreach \j in {-2,-1,1,2}{\draw[sea!21!ink]({19*\j},-28)--({19*\j},28);}
+\draw[white!53!ink,->,>=Stealth](-49,0)--(49,0)node[right]{$\Re$};
+\draw[white!53!ink,->,>=Stealth](0,-32)--(0,32)node[above]{$\Im$};
+\foreach \i/\j in {.210574/.193131,.135970/.636538,.082642/1.079074,.045615/1.46125,.020163/1.753919,.005037/1.937474}{
+\draw[sea,thin,opacity=.44]({190*\i},{14*\j})--({190*\i},{-14*\j});
+\foreach \s in {1,-1}{\fill[sea]({190*\i},{\s*14*\j})circle(.95mm);}}
+\foreach \i/\j in {.16477/.379074,.105575/.803187,.065165/1.199335,.036166/1.534445,.01601/1.788214,.004/1.946315}{
+\draw[sun,thin,opacity=.48]({-190*\i},{14*\j})--({-190*\i},{-14*\j});
+\foreach \s in {1,-1}{\draw[sun,thick]({-190*\i},{\s*14*\j})circle(.91mm);}}
+\draw[sun,thick](-41.159,0)circle(.91mm);
+\node[sun,font=\large]at(-52,23){$R_{13}$};
+\node[sea,font=\large]at(52,23){$R_{12}$};
+\foreach \i in {-2,-1,1,2}{\node[below,white!75!ink]at({19*\i},-29){$\i/10$};}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \operatorname{Gal}(\widetilde k_d/\mathbb Q)=S_d,\qquad\dim A_d=d-1$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 一本の結び目にねじりを加えていくと、補空間の双曲体積は互いにどれほど自由に変わるだろう。原典は鏡像を一つにまとめ、どの有限個の体積を選んでも円周率と合わせて代数的に独立になると主張する。
+
+この主張には三つの仮定がある。一方、原典の前半で調べる整数係数多項式のガロア群と、そこから得るブロッホ類の一次独立性には、この三つを使わない。本巻ではその境目を第5章と第6章の間に置いた。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Igor Pak（伝達者）, \orig{\textit{Twist-knot trace fields and algebraic independence of volumes}}（Hexagon 2612.01978v1）。\sourcepageref{掲載情報} と \uclaref{配布版}。PDF の日付は2026年12月13日。p.14 の開示では AI による執筆で、Igor Pak 氏は伝達者である。伝達は証明の検証を意味しない。
+\section*{前提と範囲}
+最初は行列と多項式、次に分岐、有限群の表現、最後に二進実現と周期を使う。\bookref{103-二つの結び目・絡み目の体積比}{第103巻}で二つの体積を比べた方法が手がかりになる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{青はライリー多項式 $R_{12}$ の根、橙は $R_{13}$ の根。実部方向を拡大し、虚部は水平な補助線の間を一とした。縦線で共役な対を結んだ。左右に分かれる理由は第2章で証明する。}
+\chapterfree{一族を分ける整数}\label{map}
+\noindent 次数 $d$ が交差数、埋め込みの個数、表現の次元にどう現れるかを追う。どこでも同じ結び目の番号を使う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　二つの添字}\\ねじりの回数と交差数を対応させる};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　行列と多項式}\\漸化式から\\トレース体を作る};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　四項式への変換}\\二対一の写像で\\複素根を調べる};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　剰余体での重根}\\例外が二重根一個に限られる理由};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　慣性と置換}\\互換のグラフから\\対称群を得る};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　ブロッホ類}\\異なる次元の\\既約表現を分ける};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　三つの仮定}\\拡大の周期から各体積を取り出す};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　任意の有限族}\\独立性と体積比の帰結を読む};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad まず $d=3$ の多項式を第1章で作り、第3章で法二十三の重根を求め、第4章で $S_3$ を確認しよう。この一例だけなら判別式による近道も使える。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　ねじり方を一列に並べる}\label{zero}
+\Cl{原典 pp.1–3 第1節、式(1.1)、定理1.1、1.2。ここでの番号 $d$ は交差数から二を引いたものである。}
+\section{鏡像は一度だけ}\label{index}
+ツイスト結び目は、二本の糸をひねった部分と留め具のように組み合った部分を持つ。原典は二重ツイストの記号 $J(2,2n)$ を使い、$n=0$ の自明な結び目と $n=1$ の三葉結び目を除く。残る双曲的なものを鏡像まで一度ずつ
+\[K_d=\begin{cases}J(2,d+1)&d\text{ が奇数},\\J(2,-d)&d\text{ が偶数}\end{cases}\qquad(d\ge2)\]
+と並べる。鏡映は向きを反転するが、符号を付けない体積を保つ。両方を別の添字で数えると、二つの変数の差が零になる。
+\begin{center}\small\begin{tabular}{ccrlc}\toprule $d$&交差数&$n$&二重ツイスト&結び目表\\\midrule 2&4&$-1$&$J(2,-2)$&$4_1$\\3&5&2&$J(2,4)$&$5_2$\\4&6&$-2$&$J(2,-4)$&$6_1$\\5&7&3&$J(2,6)$&$7_2$\\6&8&$-3$&$J(2,-6)$&$8_1$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1.42cm,y=1cm]
+\draw[ax](-3.67,0)--(4.06,0)node[right]{$n$};
+\foreach \i/\d in {-3/6,-2/4,-1/2,2/3,3/5,4/7}{\fill[tealbook](\i,0)circle(2.5pt)node[below]{$\i$};\node[above]at(\i,.23){$d=\d$};}
+\foreach \j in {0,1}{\draw[coral,thick](\j-.07,-.11)--(\j+.07,.11) (\j-.07,.11)--(\j+.07,-.11);\node[below]at(\j,-.07){$\j$};}
+\end{tikzpicture}
+\captionof{figure}{負の側から偶数、正の側から奇数を取る。橙の二か所はこの族の双曲体積を考える際に除外する。}
+\end{panel}
+\section{補空間の体積}\label{volume}
+$M_d=S^3\setminus K_d$ とし、曲率 $-1$ の完備双曲計量に対し $V_d=\vol(M_d)$。最初の $V_2$ は8の字結び目の補空間の体積であり、
+\[V_2=2D(e^{\pi\mathrm i/3})=\frac{3\sqrt3}2 L(2,\chi_{-3}).\]
+ここで $D$ はブロッホ・ウィグナーの二重対数、$\chi_{-3}$ は法三の非自明な指標。前巻のもう一つの例は二成分の絡み目で、この族の $V_3$ には当たらない。
+\begin{example}[無理数性だけからどこまで進めるか]
+仮に $L(2,\chi_{-3})$ の無理数性を既知としても、上の等式だけから $V_2$ の無理数性は導けない。無理数 $2/(3\sqrt3)$ を同じ係数で掛けると一になるからである。
+\end{example}
+\section{無限個の独立性}\label{infinite}
+原典の定理1.1の意味は、相異なる整数 $d_1,\ldots,d_s\ge2$ をどのように選んでも、仮定 A、B、C の下で
+\[\td_{\Qa}\Qa(\pi,V_{d_1},\ldots,V_{d_s})=s+1\]
+となることである。多項式は有限個の変数しか使わないため、この量化で無限族も扱える。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$d$ の異なる\\有限個を選ぶ};\node[alt,text width=31mm](b)at(4.6,0){一つのガロア\\拡大に収める};\node[blk,text width=31mm](c)at(9.2,0){選んだ個数と\\次元を照合する};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{共通の体は選んだ有限集合ごとに替えてよい。同じ有限拡大にすべてのトレース体を入れる必要はない。}
+\end{panel}
+\exercises
+\begin{exercise}
+$d=9$ に対応する $n$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$2n=d+1=10$ から $n=5$。
+\end{proof}
+\begin{exercise}
+$n=-5$ なら交差数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$d=10$ なので十二。
+\end{proof}
+\begin{exercise}
+二つずつの独立性から三つの独立性が従うか。
+\end{exercise}
+\begin{proof}[解答]
+従わない。独立な $x,y$ から作った $x,y,x+y$ はどの二つも独立だが、三つには一次関係がある。
+\end{proof}
+\chapter{結び目群の関係式から多項式へ}\label{c1}
+\Cl{原典 p.4 式(2.1)、(2.2)、補題2.1。群の表示、放物型の規格化、Hoste と Shanahan の次数定理を外部入力として、行列を計算する。}
+\section{二つの放物型行列}\label{presentation}
+$J(2,2n)$ の補空間の基本群について
+\[\langle a,b\mid w^na=bw^n\rangle,\qquad w=ba^{-1}b^{-1}a\]
+という表示を用いる。幾何的ホロノミーを $\SL_2(\C)$ で表し、二つの生成元を
+\[A=\vct{1&1\\0&1},\qquad B=\vct{1&0\\x&1}\]
+に取る。$x=0$ なら $B$ は単位行列で像が可換になってしまう。以下では $x$ を一度不定元と考え、どの条件で関係式が成り立つかを調べる。
+\[W=BA^{-1}B^{-1}A=\vct{1+x&x\\x^2&x^2-x+1}.\]
+行列式は一、トレースは $x^2+2$。右上の成分だけでなく四成分全体を追うために $T_n=W^nA-BW^n$ と置く。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$W$ の\\特性多項式};\node[alt,text width=31mm](b)at(4.6,0){$W^2=(x^2+2)W$\\$-I$};\node[blk,text width=31mm](c)at(9.2,0){行列 $T_n$ も\\同じ漸化式};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$W$ が可逆なので、一つ前の番号を求める向きにも式を使える。}
+\end{panel}
+\section{両向きに進める}\label{recursion}
+$T_0=A-B=\left(\begin{smallmatrix}0&1\\-x&0\end{smallmatrix}\right)$、$T_1=(x+1)T_0$ である。ケイリー・ハミルトンの定理を使うと
+\[T_n=f_nT_0,\qquad f_0=1,\quad f_1=x+1,\quad f_{n+1}=(x^2+2)f_n-f_{n-1}.\]
+特に右上の成分は $f_n$ そのもの。群の関係式が成り立つには $f_n(x)=0$ が必要である。逆にこの式が成り立てば二行二列の差は消えるが、すべての根が指定された幾何的表現を与えるとは主張しない。
+\[\begin{aligned} f_{-1}&=(x^2+2)f_0-f_1=x^2-x+1,\\ f_2&=(x^2+2)f_1-f_0=x^3+x^2+2x+1,\\ f_{-2}&=(x^2+2)f_{-1}-f_0=x^4-x^3+3x^2-2x+1.\end{aligned}\]
+\begin{panel}
+\begin{tikzpicture}[x=2.17cm,y=1cm]
+\foreach \i/\s/\d in {0/{-2}/4,1/{-1}/2,2/0/0,3/1/1,4/2/3,5/3/5}{
+\node[blk](a\i)at(\i,0){$f_{\s}$};\node[below]at(\i,-.45){$\d$};}
+\draw[go](a2)--(a1);\draw[go](a1)--(a0);\draw[go](a3)--(a4);\draw[go](a4)--(a5);
+\end{tikzpicture}
+\captionof{figure}{下段は次数。中央の二つを初期値として外向きに進む。各側で一歩ごとに次数は二ずつ増える。}
+\end{panel}
+$s=2n-1$（$n>0$）または $s=-2n$（$n<0$）なら $f_n$ は次数 $s$ のモニック多項式である。初期値からの帰納法で定数項は常に一。序章の対応で並べた $R_d=f_n$ をライリー多項式と呼ぶ。
+\section{トレースを二乗してもよい理由}\label{traces}
+すべての語のトレースが $x$ の整数係数多項式である。通常のトレース体は $\tr(AB)=2+x$ から $\Q(x)$。二乗したトレース全体で生成する不変トレース体も
+\[(\tr(AB))^2-(\tr(AB^{-1}))^2=(2+x)^2-(2-x)^2=8x\]
+により $k_d=\Q(x)$ である。ここでの $x$ は幾何的表現の値に戻した。
+\begin{theorem}[次数定理の適用]
+Hoste と Shanahan の定理によれば $[k_d:\Q]$ は交差数から二を引いた数である。従って $R_d$ は次数 $d$ の最小多項式であり、$\Q$ 上既約である。
+\end{theorem}
+\clearpage
+\exercises
+\begin{exercise}
+$W$ の行列式を展開せよ。
+\end{exercise}
+\begin{proof}[解答]
+$(1+x)(x^2-x+1)-x^3=1$。
+\end{proof}
+\begin{exercise}
+$f_{-1}$ の根を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(1\pm\sqrt{-3})/2$。一方は前巻の $\rho$ である。
+\end{proof}
+\begin{exercise}
+$f_3$ の次数と定数項はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$2\cdot3-1=5$、定数項は $2\cdot1-1=1$。
+\end{proof}
+\begin{exercise}
+$d=3$ では次数定理なしで既約性を確かめられるか。
+\end{exercise}
+\begin{proof}[解答]
+定数項一のモニック三次式で、有理根候補 $\pm1$ がどちらも根でないから既約。
+\end{proof}
+\chapter{四つの単項式で根を読む}\label{c2}
+\Cl{原典 p.5 式(2.3)。変数変換を漸化式から導き、複素平面での根の位置と実根の個数を本巻で補う。}
+\section{二対一の変換}\label{laurent}
+$u\ne0$ として $x=u-u^{-1}$ と置く。$u$ と $-u^{-1}$ が同じ $x$ を与え、逆には $u^2-xu-1=0$ の解を取ればよい。二根が重なるのは $u^2=-1$ の場合である。
+\[x^2+2=u^2+u^{-2}.\]
+右辺は積が一である二数の和なので、$n$ に関する漸化式を解きやすい。$\Q(u)$ 上で
+\[f_n(u-u^{-1})=A(u)u^{2n}+B(u)u^{-2n}\]
+と置き、$n=0,1$ を代入すると
+\[A(u)=\frac{u+1}{u^2+1},\qquad B(u)=\frac{u(u-1)}{u^2+1}.\]
+分母を払った後の恒等式は特殊な $u$ にも使える。
+\begin{panel}
+\begin{tikzpicture}[x=1.45cm,y=1cm]
+\node[blk](a)at(0,1.4){$u=2$};\node[blk](b)at(0,-.18){$u=-1/2$};
+\node[alt](c)at(2,0.61){$x=3/2$};
+\draw[go](a)--(c);\draw[go](b)--(c);
+\node[blk](d)at(4.85,.61){$u=\mathrm i$};\node[alt](e)at(7,.61){$x=2\mathrm i$};\draw[go](d)--node[above]{二重}(e);
+\end{tikzpicture}
+\captionof{figure}{左では二点の像が同じになる。右では $u^2-2\mathrm i u-1=(u-\mathrm i)^2$ となり一つの点が二度数えられる。}
+\end{panel}
+\section{奇偶を一式にする}\label{four}
+$m=2d+1$、$\ee=(-1)^{d+1}$ とする。$d$ が奇数のとき $2n=d+1$ だから
+\[u^d(u^2+1)\rily(u-u^{-1})=u^{2d+1}(u+1)+(u-1).\]
+偶数のとき $2n=-d$ なので、右辺が $(u+1)+u^{2d+1}(u-1)$ になる。従って両方とも
+\[\boxed{u^d(u^2+1)\rily(u-u^{-1})=F(u)=u^{m+1}+\ee u^m+u-\ee}.\]
+両辺とも整数係数の多項式なので、任意の素数を法としてもよい。$u=\pm\mathrm i$ は左辺に付け足した因子のため常に右辺の根になる。
+\section{複素根は虚軸を挟んで分かれる}\label{half}
+\begin{prop}[表紙の図の理由]
+偶数 $d$ の根は開右半平面に、奇数 $d$ の根は開左半平面にある。実根は偶数なら零個、奇数なら一個。
+\end{prop}
+\begin{proof}
+$x$ が根なら二つの持ち上げのうち $\abs u\ge1$ となる方を選ぶ。$F(-\ee)=-2\ee\ne0$ なので
+\[u^m=\frac{\ee-u}{u+\ee}.\]
+$\abs u=1$ なら $\abs{\ee-u}=\abs{u+\ee}$、従って $u=\pm\mathrm i$。しかし第3章冒頭の微分式で、この二点は標数零の $F$ では単根である。$R_d$ から来る根ではあり得ない。
+よって $\abs u>1$。すると $\abs{\ee-u}^2-\abs{u+\ee}^2=-4\ee\Re u>0$。さらに $\Re x=(1-\abs u^{-2})\Re u$ で、求める符号が出る。
+実根なら $u$ も実数である。偶数の場合は $u>1$ で上式の右辺が負となり不可能。奇数なら $u=-v,\ v>1$ として $v^m=(v+1)/(v-1)$。左辺は一から無限大へ増加し、右辺は無限大から一へ減少するので、解は一つである。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=2.52cm,y=.79cm]
+\draw[ax](-1,0)--(1.13,0)node[right]{$\Re x$};\draw[ax](0,-2)--(0,2.09);
+\foreach \y in {-1,1}{\fill[tealbook](.5,{.866*\y})circle(2.45pt);\draw[coral,thick](-.21508,{1.30714*\y})circle(2.45pt);}
+\draw[coral,thick](-.56984,0)circle(2.45pt);
+\node[left,coral]at(-.45,1.25){$d=3$};\node[right,tealbook]at(.62,.85){$d=2$};
+\end{tikzpicture}
+\captionof{figure}{$R_3$ の橙の一点は負の実軸上にあり、残り二点は共役。$R_2$ の青の二点はともに実部 $1/2$ である。}
+\end{panel}
+\exercises
+\begin{exercise}
+$u$ と $-1/u$ の像が一致することを確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$-1/u-(-u)=u-1/u$。
+\end{proof}
+\begin{exercise}
+$A+B$ を簡約せよ。
+\end{exercise}
+\begin{proof}[解答]
+分子が $u^2+1$ となるので一。
+\end{proof}
+\begin{exercise}
+$d=2$ の四項式を書け。
+\end{exercise}
+\begin{proof}[解答]
+$m=5,\ee=-1$ より $u^6-u^5+u+1$。
+\end{proof}
+\begin{exercise}
+$d=13$ では実埋め込みと非実埋め込みの対は何個か。
+\end{exercise}
+\begin{proof}[解答]
+実埋め込み一個、非実埋め込み六対。
+\end{proof}
+\chapter{例外はただ一つの二重根}\label{c3}
+\Cl{原典 pp.4–5 補題2.2、式(2.3)、(2.4)。標数五で四項式に三重根が現れても元の式に重根が生じない例を補う。}
+\section{次数二の余り}\label{critical}
+第2章の $F$ を微分する。$F=u^m(u+\ee)+u-\ee$ なので、$u(u+\ee)F'$ の高次の項は $((m+1)u+m\ee)F$ を引けば消える。
+\[\begin{aligned} u(u+\ee)F'&=((m+1)u+m\ee)F+Q(u),\\ Q(u)&=m+2\ee u-mu^2.\end{aligned}\]
+標数零で $a=\pm\mathrm i$ なら $Q(a)=2(m+\ee a)\ne0$。$F(a)=0$ を使うと $F'(a)\ne0$ である。これで第2章の証明で残していた箇所も確かめられた。
+次に奇素数 $p$ を法として代数閉包で考える。$F(0)=-\ee,\ F(-\ee)=-2\ee$ は零でない。$Q$ の一次の係数が消えないことに注意する。
+\begin{lemma}[四項式の根の重複度は三以下]
+$F$ が $a$ で $s$ 重の零点を持てば $Q$ は少なくとも $s-1$ 重の零点を持つ。特に $s\ge4$ は不可能である。
+\end{lemma}
+\begin{proof}
+$F=(u-a)^sH$ の微分は $(u-a)^{s-1}$ で割り切れる。標数が $s$ を割れば先頭の項は消えるが、必要な下界は保たれる。微分式を $Q$ について解けば両項とも同じ冪で割り切れる。$Q$ は零多項式ではなく次数は高々二である。
+\end{proof}
+\section{三重根が現れる場所}\label{branch}
+$F$ の三重根では $Q(a)=Q'(a)=0$。$Q'=2\ee-2mu$ なので $m\ne0$、$a=\ee/m$。代入すると $m^2=-1$、従って $a^2=-1$。ここは写像 $x=u-u^{-1}$ の分岐点に当たる。実際
+\[x(u)-x(a)=\frac{(u-a)(au+1)}{au}\]
+であり、$a^2=-1$ なら分子の二因子が同時に消える。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$R_d$ の根\\重複度 $r$};\node[alt,text width=31mm](b)at(4.6,0){分岐点で引き戻す\\重複度 $2r$};\node[blk,text width=31mm](c)at(9.2,0){$u^2+1$ を掛ける\\重複度 $2r+1$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{奇標数では $u^2+1$ の零点は単純。四項式の重複度が三以下だから、この場合は $r\le1$。}
+\end{panel}
+\begin{example}[$d=3$、法五]
+$m=7,\ee=1$。$a=3$ は $a^2=-1$ を満たし、$x(a)=1$。$R_3(1)=5$、$R_3'(1)=7$ だから $1$ は単根だが $F$ の $3$ は三重根となる。
+\end{example}
+分岐点以外では $R_d$ の重複度と $F$ の重複度が一致する。重根なら二重で $Q(a)=0$。$p\mid m$ なら $Q(a)=2\ee a\ne0$ で不可能。それ以外では $Q(a)=0$ を $a$ で割ると
+\[\boxed{x(a)=a-a^{-1}=2\ee/m}\]
+を得る。従って候補はただ一つである。候補が常に根になるわけではない。
+\section{標数二を分ける}\label{two}
+標数二で $F=(u+1)(u^m+1)$、$u^2+1=(u+1)^2$。一因子を約して
+\[u^dR_d(u+u^{-1})=\frac{u^m+1}{u+1}.\]
+$m$ は奇数だから $u^m+1$ の根はすべて単純。右辺の $u=1$ での値は $m=1$ である。$R_d(x)=0$ なら $x\ne0$ で、$u^2+xu+1=0$ の解は $0,1$ のいずれでもない。そこで $1+u^{-2}\ne0$ なので、左に重根を作ることはできない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$d=3$};
+\foreach \y/\s/\t in {1.2/2/{重根なし},0/5/{分岐上は単根},-1.2/23/{$-3$ が二重}}{
+\node[alt](b)at(4,\y){法 $\s$};\node[blk](c)at(8.5,\y){\t};\draw[go](a)--(b);\draw[go](b)--(c);}
+\end{tikzpicture}
+\captionof{figure}{$R_3=x^3+x^2+2x+1$ の三つの還元。法二十三では $(x+3)^2(x-5)$ となる。}
+\end{panel}
+\clearpage
+\exercises
+\begin{exercise}
+法二十三で $2/7$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$7(-3)=-21\equiv2$ なので $-3$。
+\end{proof}
+\begin{exercise}
+$d=3$ で法七なら重根を持つか。
+\end{exercise}
+\begin{proof}[解答]
+$7\mid m$ で候補がなく、持たない。
+\end{proof}
+\begin{exercise}
+$p=3$ で微分が消える三乗の項は問題にならないか。
+\end{exercise}
+\begin{proof}[解答]
+微分後の消滅次数の下界しか使わないため、下界が改善されても差し支えない。
+\end{proof}
+\begin{exercise}
+$d=2$ で法三の $R_2$ を因数分解せよ。
+\end{exercise}
+\begin{proof}[解答]
+$x^2-x+1=(x+1)^2$。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{慣性群から対称群へ}\label{c4}
+\Cl{原典 pp.5–6 定理2.3と p.3 定理1.2。重根が高々一つという局所的な評価を大域的な置換の生成に使う。}
+\section{素イデアルで同じ値に落ちる根}\label{inertia}
+$R_d$ の分解体を $\widetilde k_d$ と書く。既約性によりこれは $k_d$ の正規閉包である。$G_d=\Gal(\widetilde k_d/\Q)$ は $d$ 根を推移的に置換する。すべての根がモニック整数係数多項式を満たすため代数的整数である。
+$p$ の上の素イデアル $\mathfrak P$ を一つ取る。$\mathfrak P$ を保つ自己同型のうち剰余体上で恒等的に作用するものを慣性群と呼ぶ。その元は根を同じ剰余類の中でしか入れ替えられない。
+\begin{panel}
+\begin{tikzpicture}[x=1.25cm,y=1cm]
+\foreach \i in {1,2,3,4,5,6}{
+\node[blk](p\i)at(\i*1.34,1.74){$\alpha_{\i}$};}
+\foreach \i/\j in {1/1,2/2,3/3.5,4/3.5,5/5,6/6}{\draw[go](p\i)--({1.34*\j},.38);}
+\foreach \j in {1,2,3.5,5,6}{\fill[coral]({1.34*\j},.22)circle(2.5pt);}
+\draw[coral,thick,<->,>=Stealth](p3.north)to[bend left=45](p4.north);
+\end{tikzpicture}
+\captionof{figure}{六根が五つの剰余類に落ちる場合の模式図。中央の二根を交換する互換しか、非自明な慣性の元にはなり得ない。}
+\end{panel}
+第3章より $p=2$ では慣性群は自明で、奇素数では自明または一つの互換が生成する二元群である。還元で二重根があるだけで、必ず互換が出るとまでは言っていない。
+\section{すべての有限素点を集める}\label{unramified}
+全有限素点の慣性群を集めて生成した部分群を $H$ とする。共役は素点を入れ替えるので正規である。商 $G_d/H$ では全慣性群の像が自明で、固定体 $\widetilde k_d^H$ は $\Q$ のすべての有限素点で不分岐となる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){全慣性群を\\$H$ に入れる};\node[alt,text width=31mm](b)at(4.6,0){固定体の判別式の\\絶対値は一};\node[blk,text width=31mm](c)at(9.2,0){固定体は $\Q$\\従って $H=G_d$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後の矢印でミンコフスキーの判別式評価を使う。根の判別式と固定体の判別式を混同しない。}
+\end{panel}
+ミンコフスキーの評価により次数が二以上の数体の判別式の絶対値は一より大きい。従って $G_d$ は互換によって生成される推移群である。
+\section{辺の交換で任意の交換を作る}\label{symmetric}
+根を頂点とし、生成に使った互換を辺とするグラフを作る。異なる連結成分へは移れず、同じ成分内では道に沿って移れる。ゆえに推移性から連結である。
+\begin{prop}[連結グラフの辺による生成]
+長さ二の道で $(ab)(bc)(ab)=(ac)$ を使う。道の長さに関する帰納法で両端の互換を作れる。連結ならどの二点も道で結べるため、すべての互換が得られて $G_d=S_d$ となる。
+\end{prop}
+\begin{example}[三次の場合の検算]
+$R_3=x^3+x^2+2x+1$ の判別式は $-23$。三次既約で判別式が平方ではないから $G_3$ は $A_3$ に含まれない。推移的な三文字の置換群の位数は三の倍数なので六に限られる。
+\end{example}
+\exercises
+\begin{exercise}
+$\widetilde k_d$ で全根を固定する元は何か。
+\end{exercise}
+\begin{proof}[解答]
+根が分解体を生成するので恒等元。
+\end{proof}
+\begin{exercise}
+法二での慣性群の位数は何か。
+\end{exercise}
+\begin{proof}[解答]
+一。すべての根の像が異なるためである。
+\end{proof}
+\begin{exercise}
+$(12),(23),(34)$ で $(14)$ を作れ。
+\end{exercise}
+\begin{proof}[解答]
+$(12)(23)(34)(23)(12)$。
+\end{proof}
+\begin{exercise}
+推移群が一つの互換を含むだけで十分か。
+\end{exercise}
+\begin{proof}[解答]
+十分ではない。正方形の対称群は推移的で対角線の鏡映が互換だが、位数八で $S_4$ ではない。
+\end{proof}
+\chapter{次元の違いで体積の元を分ける}\label{c5}
+\Cl{原典 pp.6–7 式(3.1)–(3.5)、定理3.1。有理ブロッホ群の降下と幾何的な不変量を用いる。ここまでは仮定 A、B、C を使わない。}
+\section{五項関係と境界}\label{bloch}
+体 $F\subset\C$ の $0,1$ 以外の元に記号 $[z]$ を割り当てる。それらの有理線形結合を、各項が定義されるときの関係
+\[[x]-[y]+[y/x]-\left[\frac{1-x^{-1}}{1-y^{-1}}\right]+\left[\frac{1-x}{1-y}\right]=0\]
+で割った空間を $\Pq(F)$ とする。有理ブロッホ群とは
+\[\Bq(F)=\ker\left(\Pq(F)\xrightarrow{\del}\bigwedge\nolimits^2_\Q(F^\times\otimes_\Z\Q)\right),\qquad \del[z]=z\wedge(1-z).\]
+外積の中では乗法を加法として書く。従って一の冪根は第一因子が零になり、前巻のような例なら一記号でも核に入る。一般には複数の四面体から来る記号を足したときに初めて境界が消える。
+\[D(z)=\Im\Li_2(z)+\arg(1-z)\log\abs z.\]
+ブロッホ・ウィグナーの二重対数は連続に延長されて五項関係を満たし、$D(\bar z)=-D(z)$ である。指定した埋め込みで評価した $D$ をレギュレーターと呼ぶ。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){幾何的な\\ブロッホ不変量};\node[alt,text width=31mm](b)at(4.6,0){$\beta_d\in\Bq(k_d)$};\node[blk,text width=31mm](c)at(9.2,0){$D(\beta_d)=V_d$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{幾何からの外部入力。向きは体積の値が正になるように選ぶ。従って $\beta_d$ は零ではない。}
+\end{panel}
+\section{埋め込みの置換表現}\label{standard}
+比較する有限個の $\widetilde k_d$ を含む有限ガロア拡大 $L/\Q$ を取り、$G=\Gal(L/\Q)$ とする。有理ブロッホ群について、原典が使う降下の事実は
+\[\Bq(K)=\Bq(L)^{\Gal(L/K)},\qquad \Bq(\Q)=0\]
+である。$X_d$ を $k_d$ から $L$ への $d$ 個の埋め込みの集合とすれば、次の写像は $G$ と可換である。
+\[\Phi_d:\Q[X_d]\longrightarrow\Bq(L),\qquad e_\sigma\longmapsto\sigma\beta_d.\]
+全基底の和は不変だから像は $\Bq(\Q)=0$ に入る。よって係数の和が零の部分空間 $A_d$ に制限しても像は同じである。
+\begin{lemma}[標準表現の既約性]
+$\dim A_d=d-1$ で、$A_d$ は既約な $G$ 表現である。
+\end{lemma}
+\begin{proof}
+第4章から $G$ の置換像は $S_d$。非零の不変部分空間から零でないベクトルを取る。座標和は零だから、全成分が等しいことはない。異なる二成分を交換したものを元のベクトルから引くと、$e_i-e_j$ の非零倍になる。置換で他のすべての差が得られ、それらは $A_d$ を張る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1.7){$(3,-1,-2)$};
+\node[blk](b)at(0,0){$(-1,3,-2)$};
+\node[alt](c)at(4.8,.85){$(4,-4,0)$};\node[blk](d)at(9,.85){$e_1-e_2$};
+\draw[go](a)--node[left]{$(12)$}(b);
+\draw[go](a)--(c);\draw[go](b)--(c);\draw[go](c)--node[above]{$\div4$}(d);
+\end{tikzpicture}
+\captionof{figure}{$d=3$ の例。上下二つのベクトルの差を取ると第三座標が消え、二点の差だけが残る。}
+\end{panel}
+\section{直和の中の非零ベクトル}\label{direct}
+$\Phi_d$ は非零であり、既約な $A_d$ からの制限も非零だから単射。像 $W_d$ は次元 $d-1$ の既約表現となる。相異なる $d$ から来る $W_d$ は次元が違う。有限群の有理表現の半単純性により、これらの和は直和である。
+ここで複素共役を $c\in G$ として
+\[\delta_d=\beta_d-c\beta_d\in W_d,\qquad D(\delta_d)=2V_d>0.\]
+$k_d$ 自身を $c$ が保たなくても、$L$ の中でこの式が書ける。各 $\delta_d$ は別の直和因子の非零ベクトルだから有理数上一次独立である。トレース体の正規閉包同士が線形無関連であるという仮定は使っていない。
+\clearpage
+\exercises
+\begin{exercise}
+$c\delta_d$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$c^2=1$ なので $-\delta_d$。
+\end{proof}
+\begin{exercise}
+$A_4$ の基底を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+この章の $A_4$ は部分空間であり、$e_1-e_4,e_2-e_4,e_3-e_4$ が基底。
+\end{proof}
+\begin{exercise}
+異なる直線三本が二本ずつ交わり零なら直和か。
+\end{exercise}
+\begin{proof}[解答]
+一般には違う。平面内の原点を通る三直線が反例。ここでは既約表現の非同型性がある。
+\end{proof}
+\begin{exercise}
+$d=2,3,5$ のとき $\sum W_d$ の次元はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$1+2+4=7$。取り出す $\delta_d$ は三個。
+\end{proof}
+\chapter{三つの仮定と一つの比較行列}\label{c6}
+\Cl{原典 pp.7–9 第4節。仮定 C は数体の端点に関する追加の仮定である。前巻で使った特定の正方形の積分表示から自動的には従わない。}
+\section{各仮定の役割}\label{abc}
+\paragraph{仮定 A}
+有理ベッチ、代数的ド・ラーム、二進の各実現を整合的に提示した系 $U$ について、二進像のザリスキー閉包の単位成分がベッチ側で有理数体上の群 $H$ に降下し、比較行列 $C_U$ に対し
+\[\td_{\Qa}\Qa(C_U)\ge\dim H\]
+を得る。\periodref{周期の軌道定理7.3（p.41）} のうち必要な下界である。
+\paragraph{仮定 B}
+数体上の有理混合テイトモチーフに対する $p$ 進エタール実現が完全なテンソル関手であり、有限図式における幾何的比較と両立する。さらに整係数の拡大類に対して、各 $p^a$ での簡約と両立する整係数の持ち上げがある。\Zref{奇数ゼータ値の原稿 p.7 補題3.1} の最後の整係数の部分まで必要である。
+\paragraph{仮定 C}
+$F$ は任意の数体、$z\in F\setminus\{0,1\}$ とする。$\PP^1\setminus\{0,1,\infty\}$ 上で零点の単位接ベクトルから $z$ までの長さ二で打ち切った経路モチーフが整合的に提示され、二重対数とブロッホ類に必要な部分商やテンソル構成も使えるとする。有理端点の構成を数体の端点に広げる点が重要である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){C で比較の\\対象を作る};\node[alt,text width=31mm](b)at(4.6,0){B で二進の\\独立性を保つ};\node[blk,text width=31mm](c)at(9.2,0){A で群の次元を\\超越次数に移す};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{原典の仮定を適用する順序で並べた。第5章で得た有理数上の独立性は二番目の段階で使う。}
+\end{panel}
+\section{反不変なら実部を除ける}\label{imaginary}
+$t=2\pi\mathrm i$。標準的なブロッホ・モチーフの構成により $b\in\Bq(F)$ は重み二の拡大類に線形に対応する。境界 $z\wedge(1-z)$ の和が零であることが中間のクンマー部分を取り除く際に効く。対応する拡大の比較行列は
+\[\vct{1&P(b)\\0&t^2},\qquad P(b)\bmod t^2\Q,\qquad \Im P(b)=D(b).\]
+$F$ を複素共役に関して安定に取る。関手性から $P(cb)\equiv\ol{P(b)}\bmod t^2\Q$。$cb=-b$ なら $2\Re P(b)\in t^2\Q$ なので、持ち上げを有理的に変更して $P(b)=\mathrm iD(b)$ にそろえられる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1.75){$P(cb)$};\node[blk](b)at(0,0){$P(-b)$};
+\node[alt](x)at(4,1.75){$\ol{P(b)}$};\node[alt](y)at(4,0){$-P(b)$};
+\node[blk](z)at(8.6,.88){$2\Re P(b)\in t^2\Q$};
+\draw[go](a)--(x);\draw[go](b)--(y);\draw[go](x)--(z);\draw[go](y)--(z);
+\node at(0,.875){$=$};
+\end{tikzpicture}
+\captionof{figure}{上下の行で同じ類に関手性と線形性を適用する。中央二つは $t^2\Q$ を法として等しい。}
+\end{panel}
+\section{共通の一行にまとめる}\label{joint}
+反不変な独立な類 $b_1,\ldots,b_s$ を取る。それぞれの列 $0\to\Q(0)\to X_{b_j}\to\Q(-2)\to0$ を直和し、左端の和写像 $\Q(0)^s\to\Q(0)$ に沿って押し出す。得た $U$ の比較行列は
+\[C_U=\begin{pmatrix}1&\mathrm iD(b_1)&\cdots&\mathrm iD(b_s)\\0&t^2&&0\\\vdots&&\ddots&\\0&0&&t^2\end{pmatrix}.\]
+成分の生成する体は $\Qa(\pi^2,D(b_1),\ldots,D(b_s))$。この $s+1$ 個がすべて独立であるには、仮定 A の右辺で $s+1$ 次元を確保できればよい。
+\exercises
+\begin{exercise}
+仮定 C の経路はどの点から出るか。
+\end{exercise}
+\begin{proof}[解答]
+除いた点 $0$ で単位接ベクトルを選んだ接基点。
+\end{proof}
+\begin{exercise}
+$t^2$ の有理数倍を引くと $D(b)$ は変わるか。
+\end{exercise}
+\begin{proof}[解答]
+変わらない。$t^2$ は実数。
+\end{proof}
+\begin{exercise}
+$s=3$ のとき押し出しの前後の次元は何か。
+\end{exercise}
+\begin{proof}[解答]
+前は六、後は四。左端の和写像の核が二次元ある。
+\end{proof}
+\begin{exercise}
+反不変性の証明で $k_d$ ごとに計算するのを避ける理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+選んだ埋め込みの $k_d$ は複素共役で保たれるとは限らない。共通のガロア拡大なら保たれる。
+\end{proof}
+\chapter{何個選んでも独立になる理由}\label{c7}
+\Cl{原典 pp.8–10 補題4.1、定理4.2、定理1.1の証明と系5.1。円分拡大の群の一次コホモロジーの消滅には、可換性を用いる短い別証明を添える。}
+\section{二進コホモロジーでの独立性}\label{restrict}
+仮定 B の下では重み二の拡大類の二進実現が $\Q_2$ に係数拡大した後も単射になる。第103巻第6章と同じく、有限生成な整係数のモチーフ的コホモロジーを用い、すべての $2^a$ での単射を逆極限に移してから二進数体に移る。原典の補題4.1は零次の有限係数コホモロジーの有限性にも言及している。
+得られた $s$ 個の独立な類を $H^1(F,\Q_2(2))$ に取る。二進円分指標を $\chi$、その核を $N$、像を $\Gamma$ とする。この係数への作用は $\chi^2$ である。
+\begin{lemma}[核に制限しても独立]
+$H^1(F,\Q_2(2))\to H^1(N,\Q_2(2))$ は単射である。
+\end{lemma}
+\begin{proof}
+$N$ で作用が自明なので、制限して零になる類を表すコサイクルは $N$ 上で零である。よって $\Gamma$ 上のコサイクル $z$ に降りる。$\Gamma$ は可換で、$a,b\in\Gamma\subset\Z_2^\times$ に対し
+\[z(a)+a^2 z(b)=z(b)+b^2 z(a).\]
+像は無限なので $b^2\ne1$ を選べる。従って $z(a)=(a^2-1)z(b)/(b^2-1)$ は余境界である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$s$ 個の独立な\\二進の類};\node[alt,text width=31mm](b)at(4.6,0){$\ker\chi$ へ制限\\作用は自明};\node[blk,text width=31mm](c)at(9.2,0){独立な $s$ 本の\\加法的準同型};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{核では $z(gh)=z(g)+z(h)$ となり、余境界はすべて零である。}
+\end{panel}
+\section{行ベクトルが張る空間}\label{dimension}
+$N$ 上の準同型を $z_j$ とすると、$U$ の行列の右上には
+\[(z_1(g),\ldots,z_s(g))\qquad(g\in N)\]
+が現れる。これが真部分空間に入れば、その空間を消す非零の一次形式が $s$ 本の間の関係を与える。従って像は $\Q_2^s$ を張る。線形独立な $s$ 点を選び整数倍の和を取れば、各変数の多項式補間からザリスキー閉包は加法群全体を含む。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \n/\j in {0/2,1/3,2/5}{
+\node[blk](p\n)at(0,{1.2*\n}){$\delta_{\j}$};
+\node[alt](q\n)at(4,{1.2*\n}){$2\mathrm i V_{\j}$};
+\draw[go](p\n)--(q\n);\draw[go](q\n)--(7.67,1.2);}
+\node[blk,align=center]at(9.14,1.2){三方向と\\共通の一方向};
+\end{tikzpicture}
+\captionof{figure}{$d=2,3,5$ から来る三つの非零ベクトルの例。第5章の直和の次元は七だが、ここで選んだ類は三個である。円分指標の方向を一つ加える。}
+\end{panel}
+対角には共通の $\chi^{-2}$ があり、その像は無限。これで $\dim H\ge s+1$ が従う。仮定 A を使えば
+\[\td_{\Qa}\Qa(\pi^2,D(b_1),\ldots,D(b_s))=s+1.\]
+反不変な類では虚部のみで比較行列を表せたので、余分な未知の実部は残っていない。
+\section{鏡像を除いた族への適用}\label{conclude}
+\begin{theorem}[原典の条件付き定理1.1]
+仮定 A、B、C の下で、$\{\pi\}\cup\{V_d:d\ge2\}$ は $\Qa$ 上代数的に独立である。
+\end{theorem}
+\begin{proof}
+有限個の相異なる添字に第5章を適用し、そこで得た $\delta_d$ を前節の $b_j$ とする。レギュレーターは $2V_d$。二で割っても生成体は同じで、$\pi^2$ から $\pi$ への拡大は代数的である。従って序章で述べた超越次数が得られる。
+\end{proof}
+\begin{corollary}[体積比と有理式]
+異なる二つの体積の比は超越的である。さらに有限個の体積に関する代数的係数の非定数有理式の値は超越的である。
+\end{corollary}
+分母は非零多項式なので消えない。値が $\alpha\in\Qa$ なら分母を掛け払って非自明な多項式関係になるためである。
+\clearpage
+\exercises
+\begin{exercise}
+$N$ への制限で余境界が消えるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+$g\in N$ なら $(\chi(g)^2-1)c=0$。
+\end{proof}
+\begin{exercise}
+右上の行ベクトルの像が線形部分空間そのものだと仮定したか。
+\end{exercise}
+\begin{proof}[解答]
+仮定しない。像は加法部分群で、線形包とザリスキー閉包の方が全空間となる。
+\end{proof}
+\begin{exercise}
+$V_2,V_5,V_7,\pi$ の生成体の超越次数は何か。
+\end{exercise}
+\begin{proof}[解答]
+仮定の下で四。
+\end{proof}
+\begin{exercise}
+全体の超越次数はなぜ可算無限か。
+\end{exercise}
+\begin{proof}[解答]
+有限部分で任意に大きくなり、一方で生成元を可算個しか使わない。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{結び目とトレース体}
+\begin{indexsheet}
+\indexrow{index}{twist knot}{ツイスト結び目}{1 要旨}
+\indexrow{index}{mirror image}{鏡像}{1 要旨}
+\indexrow{index}{unknot}{自明な結び目}{2 §1.2}
+\indexrow{index}{trefoil}{三葉結び目}{2 §1.2}
+\indexrow{volume}{finite volume}{有限体積}{2 §1.2}
+\indexrow{infinite}{finite subset}{有限部分集合}{2 §1.2}
+\indexrow{presentation}{geometric holonomy}{幾何的ホロノミー}{2 §1.3}
+\indexrow{presentation}{parabolic normalization}{放物型の規格化}{4 L2.1}
+\indexrow{recursion}{Riley polynomial}{ライリー多項式}{2 §1.3}
+\indexrow{recursion}{monic}{最高次係数が一の}{4 式2.2}
+\indexrow{recursion}{Cayley–Hamilton}{ケイリー・ハミルトンの定理}{4 L2.1}
+\indexrow{traces}{invariant trace field}{不変トレース体}{4 L2.1}
+\indexrow{traces}{irreducible}{既約な}{4 L2.1}
+\indexrow{traces}{minimal polynomial}{最小多項式}{4 L2.1}
+\indexrow{traces}{crossing number}{交差数}{4 L2.1}
+\end{indexsheet}
+\clearpage
+\section*{根と置換}
+\begin{indexsheet}
+\indexrow{laurent}{recurrence}{漸化式}{5 式2.3}
+\indexrow{four}{Laurent-polynomial identity}{ローラン多項式の恒等式}{5 式2.3}
+\indexrow{critical}{odd characteristic}{奇標数}{5 L2.2}
+\indexrow{critical}{multiplicity}{重複度}{5 L2.2}
+\indexrow{branch}{double root}{二重根}{5 L2.2}
+\indexrow{branch}{branch point}{分岐点}{5 L2.2}
+\indexrow{branch}{local degree}{局所次数}{5 L2.2}
+\indexrow{two}{squarefree}{重根を持たない}{5 L2.2}
+\indexrow{two}{separable}{分離的な}{5 L2.2}
+\indexrow{inertia}{splitting field}{分解体}{6 T2.3}
+\indexrow{inertia}{inertia subgroup}{慣性群}{6 T2.3}
+\indexrow{unramified}{fixed field}{固定体}{6 T2.3}
+\indexrow{unramified}{discriminant bound}{判別式の評価}{6 T2.3}
+\indexrow{symmetric}{connected graph}{連結グラフ}{6 T2.3}
+\indexrow{symmetric}{transpositions}{互換}{6 T2.3}
+\end{indexsheet}
+\clearpage
+\section*{ブロッホ類と周期}
+\begin{indexsheet}
+\indexrow{bloch}{five-term relations}{五項関係}{6 式3.1}
+\indexrow{bloch}{pre-Bloch group}{前ブロッホ群}{6 式3.2前}
+\indexrow{bloch}{Bloch–Wigner}{ブロッホ・ウィグナー}{6 §3.1}
+\indexrow{standard}{augmentation subspace}{座標和が零の部分空間}{7 T3.1}
+\indexrow{standard}{rational representation}{有理表現}{7 T3.1}
+\indexrow{direct}{direct summand}{直和因子}{7 T3.1}
+\indexrow{direct}{normal closures}{正規閉包}{7 T3.1}
+\indexrow{abc}{period orbit bound}{周期の軌道の下界}{7 仮定A}
+\indexrow{abc}{exact tensor functor}{完全なテンソル関手}{8 仮定B}
+\indexrow{abc}{number-field endpoints}{数体の端点}{8 仮定C}
+\indexrow{imaginary}{imaginary regulator}{虚部のレギュレーター}{8 §4.2}
+\indexrow{joint}{Push out}{押し出しを取る}{9 T4.2}
+\indexrow{restrict}{extension classes}{拡大類}{9 T4.2}
+\indexrow{dimension}{linear span}{線形包}{9 T4.2}
+\indexrow{conclude}{rational function}{有理式}{10 C5.1}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Igor Pak（伝達者）, \orig{\textit{Twist-knot trace fields and algebraic independence of volumes}}（Hexagon 2612.01978v1）。
+
+\paragraph{定理番号に沿った読み分け}
+\orig{原稿} の p.14 では、Igor Pak 氏は伝達者であり内容の確認を保証していないと明記されている。掲載日は12月14日、\uclaref{PDF} の日付は12月13日である。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&内容&本巻\\\midrule p.2 式(1.1)、定理1.1&鏡像と族の添字&序章、第7章\\pp.4–5 補題2.1、2.2&漸化式と重根の評価&第1–3章\\pp.5–6 定理2.3&慣性群と生成&第4章\\pp.6–7 定理3.1&反不変なブロッホ類&第5章\\pp.7–9 仮定A–C、定理4.2&数体の端点を含む周期&第6、7章\\p.10 系5.1&二体積の比と有理式&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{外部結果}
+原典の文献 [HS01] はトレース体の次数を与える。\lepalmer{Le と Palmer の論文} の多項式との対応は原典 p.4 にある。原典は \kripap{Krisman の原稿} と同じく、数体の点での経路の表示を一つの仮定として独立に掲げている。原典 pp.10–13 のほかの応用をすべて新しい主張として扱うことはできず、同稿第6節が先行結果との関係を整理している。
+\paragraph{本巻の検算}
+$2\le d\le64$ と $257$ 以下の全素数の組を調べ、3,465組のうち48組に重根があった。いずれも第3章の候補で二重根となり、法二では重根がなかった。この有限計算に依存せず、任意の $d$ に対する第3章の証明が第4章の基礎となる。表紙の半平面に関する証明は本巻で加えた。
+\notice{読後の問い}{四次のトレース体を持つ別の結び目を一つ加えるとき、標準表現の次元だけによる証明は第5章のどこで止まるだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
