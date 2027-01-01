@@ -1,0 +1,1003 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第83巻　算術テンソル幾何と格子結び目の判定　v01},pdfsubject={同じ長さの格子多角形と判定表の変換率},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第83巻\quad 算術テンソル幾何と格子結び目の判定}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.04735v4}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.04735v4}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\foxref}[1]{\href{https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/jacobmiller2022.pdf}{#1}}
+\newcommand{\Io}{\mathbf 1}
+\newcommand{\len}{\ell}
+\newcommand{\frn}[1]{\norm{#1}_{\rm F}}
+\newcommand{\BP}{B_+}
+\newcommand{\BM}{B_-}
+\newcommand{\Ystar}{Y_{\ast}}
+\newcommand{\phs}{\varphi_S}
+\newcommand{\HS}{H_S}
+\newcommand{\MW}{\mathcal W}
+\newcommand{\expon}{\nu}
+\newcommand{\knotri}{\{1,2,3\}}
+\newcommand{\rlo}{\mathcal R}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,83};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第83巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){格子結び目の判定};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){同じ長さの格子多角形と判定表の変換率};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \i/\s in {-1/i,0/j,1/\ell}{
+\begin{scope}[shift={(34*\i,0)}]
+\draw[white,opacity=.3,rounded corners=4pt](-15,-14)rectangle(15,14);
+\draw[sea,line width=1.2pt](-17,-7)--(-9,-7)--(9,7)--(17,7);
+\draw[sun,preaction={draw=ink,line width=5pt},line width=1.2pt](-17,7)--(-9,7)--(9,-7)--(17,-7);
+\node[white]at(0,-21){$\s$};
+\end{scope}}
+\foreach \s in {-1,1}{
+\draw[white,line width=.7pt,rounded corners=8pt](-51,7*\s)--(-56,7*\s)--(-56,29*\s)--(56,29*\s)--(56,7*\s)--(51,7*\s);}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \liminf_{n\to\infty}\frac{m_n}{n}\ \ge\ \frac{3\log_2(2k+1)}{2\log_2 k+3\log_2 3}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 同じ長さのひもで結び目を作る。途中に三つの箱を置き、各箱には五通りの絡み方を用意する。箱の外は触らない。選び方は百二十五通りで、そのたびに閉じたひもがほどけるかを問う。
+
+ある実験では六通りが成功し、別の実験では五通りが成功する。ところが一つの箱を行、残り二つを列として判定表を行列にすると、どの向きで比べても階数は五である。本巻は、この二つの表を線形写像で互いに変換する際の、一方向の費用を調べる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Makoto Ozawa, \orig{\textit{Arithmetic Tensor Geometry and Lattice Knots: Knot Equivalence, BFACF Filtrations and Spectral Separation}}（Hexagon 2612.04735v4）。\sourcepageref{2026年12月20日公開の第4版}。主に AI により生成され、人による確認・理解は一部との申告がある。原典の第4–6節、特に定理Cを読む。格子上の構成と、算術テンソル幾何の比較評価を仮定する部分を分ける。
+\section*{前提と範囲}
+\bookref{42-グラフテンソルの二つの分割}{第42巻}の分割による階数、\bookref{70-比較の基数独立性}{第70巻}の二種類の誤差、\bookref{82-二次式のふるいと情報の損失}{第82巻}の三つの添字の集計をつなぐ。結び目については、二本のひもの交差とその閉じ方から始める。対数は底二とする。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{三箱と外側の戻り道の模式図。橙は各箱で上を通る部分、青緑は下を通る部分で、左右を同じ高さでつなぐ。図は半回転を三つ描いたもので、式は原典の下界で、$k$ は各配線で共有する添字の個数を表す。}
+\chapterfree{結び目の図から変換率まで}\label{map}
+\noindent まず整数の和が零かどうかを結び目で判定し、次に判定表そのものをテンソルとして比較する。二つの段階で使う写像は異なる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　格子上の変形}\\一辺を三辺に替える操作と、途中の長さの上限};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　二本の組ひも}\\半回転の合計を\\零和の条件へ戻す};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　長さの統一}\\同じ端点を使い\\閉路の辺数を数える};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　二つの判定表}\\三者で共有する表と、二者ずつ共有する表を作る};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　分割では見えない差}\\正三角形の\\半周長から差を測る};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　多数の実験}\\積と和を判定表の\\操作として読む};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　二種類の誤差}\\大きくてもよい整除誤差と、小さいノルム誤差を分ける};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　変換率の下界}\\分岐数を含む有限の不等式から一回あたりの量へ};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 結び目の予備知識がある場合も、第2章の端点と長さの取り方を確認してほしい。表の変換だけを追う場合は第3章の $k=2$ の表から入れる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　格子上で閉じたひもを動かす}\label{zero}
+\Cl{原典 pp.1–4 第1–3節。移動の同値関係と、三つの入力を持つ判定表の役割を区別する。}
+\section{辺ごとの零と一}\label{polygon}
+$\Z^3$ の隣り合う二点を結ぶ単位辺を使い、出発点に一周して戻るまで頂点を重複して通らない閉路を作る。これを格子多角形と呼ぶ。向きと始点は忘れ、全体の平行移動で移るものは同じとする。回転や鏡映を最初から同一視はしない。
+\begin{definition}[辺の状態]
+多角形 $P$ の辺数を $\len(P)$ とし、各辺 $e$ に二つの基底ベクトル $\lvert0\rangle_e,\lvert1\rangle_e$ を置く。使う辺だけ一として
+\[\psi(P)=\bigotimes_e\lvert\Io_{e\in P}\rangle_e\]
+と符号化する。有限個を除き零番で固定するので、各 $P$ には有限なデータで足りる。
+\end{definition}
+各辺で一番成分への射影を作用させ、それらを足すと $\psi(P)$ の $\len(P)$ 倍になる。これは長さの測定であり、結び目の種類を見分ける測定とは違う。
+\begin{panel}
+\begin{tikzpicture}[x=.8cm,y=.8cm,font=\small]
+\foreach \x in {0,4,8,12}{\draw[gray!60,dashed](\x,0)rectangle++(1.6,1.6);}
+\draw[tealbook,very thick](0,0)--(1.6,0);
+\draw[coral,very thick](4,0)--(4,1.6)--(5.6,1.6)--(5.6,0);
+\draw[tealbook,very thick](8,0)--(9.6,0)--(9.6,1.6);
+\draw[coral,very thick](12,0)--(12,1.6)--(13.6,1.6);
+\foreach \x in {0,8}{\draw[go,<->](\x+2,.8)--(\x+3.6,.8);}
+\foreach \x/\l in {0/1000,4/0111,8/1100,12/0011}{\node[below]at(\x+.8,-.1){$\l$};}
+\end{tikzpicture}
+\captionof{figure}{一面の下、右、上、左の順に記録した状態。外の辺は固定する。左の変更は長さが二増え、右は同じ。}
+\end{panel}
+\section{一面の反対側へ回る操作}\label{moves}
+単位正方形の縁の連続した一、二、三辺からなる弧を、同じ両端を持つ残りの弧に替える。新しい弧が残した多角形と端点以外で交わらないときに限って許す。これが本巻で使う BFACF 移動である。局所的に面を横切ってひもを動かすので結び目の型は変わらない。
+$G_L$ を $\len(P)\le L$ の多角形を頂点、許される移動を辺とするグラフとする。長さ四の単位正方形を二つ、同じ辺に沿って直角に置く。平行移動だけでは移り合わない。長さ四のまま隣接二辺を替えようとすると残り二辺と重なるため動けない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \a in {0,4.4,8.8}{
+\begin{scope}[shift={(\a,0)}]
+\draw[dashed,slate](0,0)--(2,0)--(2,1.6)--(0,1.6)--cycle;
+\draw[dashed,slate](0,0)--(.8,-.6)--(2.8,-.6)--(2,0);
+\end{scope}}
+\draw[tealbook,very thick](0,0)rectangle(2,1.6);
+\draw[coral,very thick](4.4,0)--(5.2,-.6)--(7.2,-.6)--(6.4,0)--(6.4,1.6)--(4.4,1.6)--cycle;
+\draw[tealbook,very thick](8.8,0)--(9.6,-.6)--(11.6,-.6)--(10.8,0)--cycle;
+\foreach \x in {3,7.4}{\draw[go](\x,.5)--++(.9,0);}
+\foreach \x/\m in {1.25/4,5.65/6,10.05/4}{\node[below]at(\x,-.75){$\m$};}
+\end{tikzpicture}
+\captionof{figure}{共有辺を隣の面の三辺に替えて六辺にし、初めの面の三辺を共有辺に戻す。数字は途中を含む辺数。}
+\end{panel}
+二つの正方形は $G_4$ で別の成分、$G_6$ で同じ成分に入る。二つの多角形が同じ成分に入る最小の長さ上限を合流の高さという。この例では五辺の閉路は格子の二部性により存在しないので、高さは六である。
+\section{二つの表の違い}\label{quotient}
+各多角形に基底 $[P]$ を一つ用意し、移動で隣り合う組すべてについて $[P]-[Q]$ が張る部分空間で割る。この商には $G_L$ の成分ごとに基底が一つある。実際、一成分の中の差は道に沿った差の和で書け、成分ごとの係数の総和はどの差も零に送る。
+二つの正方形の像を列にして、使われる行だけを見ると
+\[C_4=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad C_6=\begin{pmatrix}1&1\end{pmatrix}.\]
+このような行列の近似は原典第7、8節の話題である。本巻で扱うのは、三つの入力を選んだ後に閉路が自明な結び目かを問う零一表である。表の一成分が一かどうかを決める際に、途中の長さ上限を課さない。
+\clearpage
+\exercises
+\begin{exercise}
+正方形の向かい合う二辺を他の二辺に一度で替えてよいか。
+\end{exercise}
+\begin{proof}[解答]
+二辺が一つの弧をなさず、端点のつながり方も替わり得るため、ここでは許されない。
+\end{proof}
+\begin{exercise}
+なぜ格子上の閉路の長さは偶数か。
+\end{exercise}
+\begin{proof}[解答]
+三座標の和の偶奇は一歩ごとに反転する。出発点に戻るには偶数歩が必要である。
+\end{proof}
+\begin{exercise}
+同じ成分から三つの多角形を選んで列に並べると、上の商における階数はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+同じ基底ベクトルが三回並ぶので一である。列数は三のままである。
+\end{proof}
+\chapter{整数の和を結び目に尋ねる}\label{c1}
+\Cl{原典 p.6 補題4.1と p.8 の二行二列の例。行列式による判定を、ここではフォックス彩色からも導く。}
+\section{二本を閉じる}\label{braid}
+一方向に進む二本のひもを考える。一方を他方の上に渡して左右を交換する半回転を正、その逆を負と定める。続けて正、負と入れれば端を固定したまま両方を解消できる。半回転の符号の合計を指数 $\expon$ と書く。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \a in {0,5.8}{
+\begin{scope}[shift={(\a,0)}]
+\draw[slate,rounded corners=5pt] (0,.55)--(-.45,.55)--(-.45,1.35)--(4.45,1.35)--(4.45,.55)--(4,.55);
+\draw[slate,rounded corners=5pt] (0,-.55)--(-.45,-.55)--(-.45,-1.35)--(4.45,-1.35)--(4.45,-.55)--(4,-.55);
+\end{scope}}
+\foreach \a in {0,2}{
+\draw[tealbook,very thick](\a,-.55)--++(2,1.1);
+\draw[coral,very thick,preaction={draw=white,line width=4pt}](\a,.55)--++(2,-1.1);}
+\foreach \i in {0,1,2}{
+\draw[tealbook,very thick](5.8+4*\i/3,-.55)--++(4/3,1.1);
+\draw[coral,very thick,preaction={draw=white,line width=4pt}](5.8+4*\i/3,.55)--++(4/3,-1.1);}
+\node at(2,-1.83){$\nu=2$};\node at(7.8,-1.83){$\nu=3$};
+\end{tikzpicture}
+\captionof{figure}{始端と終端を同じ高さで結ぶ。左では二本の閉路、右では一本の閉路ができる。交差では橙が上を通る。}
+\end{panel}
+対応する端点を結ぶ閉じ方を固定する。指数が偶数なら二本はそれぞれもとの位置に戻るので、閉じた後にも二成分ある。奇数なら双方を通る一本の結び目になる。指数が $1,-1$ なら閉じた図の一つの交差は小さな輪として外せ、どちらも自明である。
+\section{指数の絶対値が大きい場合}\label{color}
+\begin{definition}[フォックス彩色]
+素数 $p$ を決め、交差の下を通るたびに切った図の各弧に $\F_p$ の元を付ける。上を通る弧の値を $y$、下の前後を $x,z$ として $x+z=2y$ を課す。少なくとも二つの値を使えば非定数彩色である。
+\end{definition}
+$R_y(x)=2y-x$ と書く。$R_y(y)=y$ により小さな輪の付け外しは彩色を変えず、$R_y(R_y(x))=x$ は同じ弧の下を続けて二度通る動きに対応する。三本がすれ違う動きでは
+\[R_z(R_y(x))=2z-2y+x=R_{R_z(y)}(R_z(x)).\]
+外の値を固定したときの延長が一意に対応するので、三種類のライデマイスター移動で彩色の個数は変わらない。ここでは結び目の図の同値をこの三移動で表せることを用いた。交差のない円は単一の弧だから、非定数彩色がある結び目は自明ではない。
+\begin{prop}[二本の組ひもの判定]
+奇数 $\expon$ に対し、閉じて自明になるのは $\abs\expon=1$ のときに限る。
+\end{prop}
+\begin{proof}
+正の半回転で上を通る位置を先に並べ、横断面の二色を $(a,b)$ とする。次の断面での色は $(2a-b,a)$ になる。差 $h=a-b$ は変わらず、両成分に $h$ を加える変換である。逆の半回転なら $h$ を引く。従って
+\[(a,b)\longmapsto (a+\expon h,b+\expon h).\]
+$\abs\expon>1$ ならこれを割る素数 $p$ を取り、$(a,b)=(1,0)$ とする。法 $p$ で出入口が一致し、異なる二色がある。$\abs\expon=1$ は前節で確認した。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$(1,0)$\\差は一};\node[alt,text width=31mm](b)at(4.6,0){$(2,1)$ の次は\\$(0,2)$};\node[blk,text width=31mm](c)at(9.2,0){$(1,0)$\\三回で戻る};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{三色で正の半回転を三つ行う例。数字は三を法としている。}
+\end{panel}
+\section{零和になるよう係数を選ぶ}\label{zeroeq}
+三つの箱に入れる整数のリストを $A_i,B_j,C_\ell$ とする。各リスト内で値は相異なる。順に
+\[1+4A_i,\quad 4B_j,\quad 4C_\ell\]
+だけ半回転させて閉じる。合計は必ず奇数で、しかも $-1$ にはなれない。従って判定表は
+\[T_{ij\ell}=\Io_{\{A_i+B_j+C_\ell=0\}}\]
+になる。この形の表を加法的な判定表と呼ぶ。剰余を四で指定したことにより、絶対値の二通りが一通りになった。
+\begin{example}[$(0,1),(0),(-1,0)$ の三リスト]
+中央は選択がない。行を最初の番号、列を最後の番号にして指数と判定を並べると
+\[\begin{pmatrix}-3&1\\1&5\end{pmatrix}\longmapsto \begin{pmatrix}0&1\\1&0\end{pmatrix}.\]
+左下では $5+0-4=1$、右下では $5+0+0=5$ である。右下を自明でないと示すには法五で彩色できる。
+\end{example}
+\exercises
+\begin{exercise}
+$\expon=-3$ のとき法三で $(1,0)$ から始めた色の列を書け。
+\end{exercise}
+\begin{proof}[解答]
+一ずつ引いて $(0,2),(2,1),(1,0)$。負の指数でも非定数彩色が閉じる。
+\end{proof}
+\begin{exercise}
+係数四を二に替えるとどこで失敗するか。
+\end{exercise}
+\begin{proof}[解答]
+和が $-1$ のとき指数 $1+2(-1)=-1$ も自明になり、和が零のときだけという条件を満たさない。
+\end{proof}
+\begin{exercise}
+奇数指数 $\expon$ の閉じた図の彩色数を、$p$ が指数を割るかで求めよ。
+\end{exercise}
+\begin{proof}[解答]
+割れば入口の任意の二色が使えて $p^2$。割らなければ $h=0$ に限られ $p$。
+\end{proof}
+\begin{exercise}
+第三リストが重複のないとき、最初の二つの選択に対して成功が高々一つとなる理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+第三の値は $-A_i-B_j$ と決まる。その値がなければ零通り、あれば一通りである。
+\end{proof}
+\chapter{三つの箱の長さをそろえる}\label{c2}
+\Cl{原典 pp.6–7 補題4.1、4.2、定理A。外側の戻り道を座標で決め、固定部分の長さまで数える。}
+\section{格子上の半回転}\label{path}
+三座標を $(t,u,v)$ とする。$t$ を進行方向とし、断面で二本のひもは $p=(-1,0),q=(1,0)$ から出発する。$t=0$ から $7$ まで両方を一歩ずつ進める。途中の整数時刻に、片方だけを $t$ を変えずに次の行き先まで直線で動かす。長さ二の移動も単位辺に細分する。
+\begin{center}\small\begin{tabular}{crll}\toprule 時刻&動かす側&出発点&着点\\\midrule 1&$p$ 側&$(-1,0)$&$(-1,1)$\\2&$q$ 側&$(1,0)$&$(1,-1)$\\3&$p$ 側&$(-1,1)$&$(1,1)$\\4&$q$ 側&$(1,-1)$&$(-1,-1)$\\5&$p$ 側&$(1,1)$&$(1,0)$\\6&$q$ 側&$(-1,-1)$&$(-1,0)$\\\bottomrule\end{tabular}\end{center}
+どの移動も停止中の他方には触れない。時刻七に来ると二本の位置が入れ替わる。これが本当に一回分の半回転かを調べよう。
+\begin{panel}
+\begin{tikzpicture}[x=1.15cm,y=.9cm,font=\small]
+\draw[ax](-2.65,0)--(2.8,0)node[right]{$u$};
+\draw[ax](0,-2.4)--(0,.62)node[above]{$v$};
+\draw[tealbook,thick](2,0)--(2,-2)--(-2,-2)--(-2,0);
+\draw[go](.94,-2)--(.17,-2);\draw[go](-2,-1.2)--(-2,-.45);
+\foreach \p in {(2,0),(2,-1),(2,-2),(0,-2),(-2,-2),(-2,-1),(-2,0)}{\fill[tealbook]\p circle(2pt);}
+\fill[coral](0,0)circle(2.4pt);
+\draw[coral,thick,->,>=Stealth](1.1,0)arc[start angle=0,end angle=-180,radius=1.1];
+\node[above]at(2,0){出発};\node[above]at(-2,0){到着};
+\node[blk]at(5.3,-.95){偏角の変化\\$-\pi$};
+\end{tikzpicture}
+\captionof{figure}{$q$ から来た点の位置から、$p$ から来た点の位置を引く。原点を通らず、下半平面を一回だけ横切る。}
+\end{panel}
+横移動をその時刻の狭い前後に少し傾けると、端点を変えずに進行方向に単調な組ひもにできる。二点の重心は自由に動かせる。差ベクトルは零を避け、長さを一定にしてもよい。図のように連続な偏角が $-\pi$ 変わるから一回の半回転である。これを $\BP$ とし、$v$ の符号を反転して得るものを $\BM$ とする。反転は $p,q$ を個別に固定する。
+\section{逆向きの組を挿入する}\label{equal}
+正負とも軸方向は合計 $14$ 辺、断面内は各ひもで $1+2+1=4$ 辺。従って一つのブロックに $22$ 辺を使い、軸方向の幅は七である。
+\begin{prop}[指数の偶奇がそろった有限リスト]
+リストの全指数と同じ偶奇で、絶対値の最大以上の正整数 $N$ を選ぶ。指数 $a$ の表現を
+\[\BP^{(N+a)/2}\BM^{(N-a)/2}\]
+とすると、端点の集合、両端の対応、軸方向の幅、辺数が入力によらず一定になる。
+\end{prop}
+\begin{proof}
+二つの肩の数は非負整数で、和が $N$、差が $a$。隣り合うブロックは境界の二点だけを共有する。端点の交換は $N$ の偶奇で決まり、幅は $7N$、辺数は $22N$ である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.86cm,font=\small]
+\foreach \i/\e/\np in {0/5/5,1/1/3,2/-3/1}{
+\node[left]at(-.9,-\i){$a=\e$};
+\foreach \j in {1,...,5}{
+\ifnum\j>\np \node[alt,minimum width=11mm]at(1.5*\j-1.5,-\i){$-$};
+\else\node[blk,minimum width=11mm]at(1.5*\j-1.5,-\i){$+$};\fi}
+\node[right]at(7,-\i){$110$ 辺};}
+\end{tikzpicture}
+\captionof{figure}{$N=5$。横一列で一つの箱を表す。同じ長さで正味の指数だけが変わる。}
+\end{panel}
+\section{固定する辺も数える}\label{return}
+各箱で上の $N$ を $N_1,N_2,N_3$ とする。軸方向の全幅を $T=7(N_1+N_2+N_3)$ と書く。本巻では終端 $(T,s,0)$ から同じ側の始端 $(0,s,0)$ へ、$s=\pm1$ ごとに
+\begin{align*}
+ (T,s,0)&\to(T+1,s,0)\to(T+1,2s,0)\\
+         &\to(-1,2s,0)\to(-1,s,0)\to(0,s,0)
+\end{align*}
+と戻す。中央の長い辺列は $\abs u=2$ にあり、箱内の $\abs u\le1$ と交わらない。軸方向の端を一つ出てから曲がるので、途中の断面移動とも接触しない。
+\[c=2(1+1+(T+2)+1+1)=2T+12,\qquad L_0=22(N_1+N_2+N_3)+c.\]
+\begin{example}[三万辺]
+次章の例で $(N_1,N_2,N_3)=(81,336,416)$ を使う。和は $833$、$T=5831$。箱に $18326$ 辺、戻り道に $11674$ 辺で、合計はちょうど $30000$ 辺となる。戻り道の取り方は一意ではない。原典が $c$ とした部分を、ここでは一つ選んで固定した。
+\end{example}
+\notice{閉路の点検}{第3、4章で使う五択の三表につき各 $125$ 通りで、格子座標を一辺ずつ発生させた。閉じる辺を含む全歩の座標差の絶対値の和は各歩で一であり、終点を重複して数えずに相異なる頂点が各 $30000$ 個となった。結び目の型の判定には第1章の論証を用いる。}
+\exercises
+\begin{exercise}
+$v$ だけを反転する必要があるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+二端点はともに $v=0$ なので固定される。上下の通過の仕方を反転し、偏角変化だけを逆にできる。
+\end{proof}
+\begin{exercise}
+指数 $-8,0,4$ を同じ箱で実現する最小のブロック数は、この方式でいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$N=8$。正ブロックの個数は順に零、四、六個である。
+\end{proof}
+\begin{exercise}
+三つの箱のブロック数の和を二増やすと、この戻り道では辺数はいくつ増えるか。
+\end{exercise}
+\begin{proof}[解答]
+箱が $44$ 辺、軸の幅が $14$ 増えて戻り道が $28$ 辺増す。合計 $72$ 辺。
+\end{proof}
+\begin{exercise}
+各箱で正のブロックを全部先に置くのは指数の計算に必要か。
+\end{exercise}
+\begin{proof}[解答]
+必要ない。二本の場合は相隣る逆の対を消せるので、いずれの順でも同じ差になる。
+\end{proof}
+\chapter{三者の一致と二者ずつの一致}\label{c3}
+\Cl{原典 pp.7–9 定理4.3と最小例。整数のリスト、格子内で使う指数、判定表の三つを往復する。}
+\section{三つの番号をすべてそろえる}\label{diagonal}
+$k\ge2,\ d=2k+1$ とし、三つの箱にはそれぞれ $d$ 個の選択肢を与える。和が零になる三つ組を成功と呼ぶ。まず $Y$ の設計として、$M=d+1$ と置き
+\[A_i=i,\qquad B_j=Mj,\qquad C_\ell=-(M+1)\ell,\qquad 1\le i,j,\ell\le d\]
+とする。和は $(i-\ell)+M(j-\ell)$ である。これが零なら $M\mid i-\ell$ だが $\abs{i-\ell}<M$ だから $i=\ell$、さらに $j=\ell$ となる。逆も成立する。
+\begin{definition}[三者の対角]
+判定表は成功した三つ組を基底にして足す。今の表を
+\[Y=D(d)=\sum_{i=1}^d e_i\otimes e_i\otimes e_i\]
+と書く。係数一のセルは $d$ 個しかない。係数零も含めた成分の総数は $d^3$ 個である。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$i,j,\ell$\\各 $d$ 択};\node[alt,text width=31mm](b)at(4.6,0){$M$ を法として\\$i=\ell$};\node[blk,text width=31mm](c)at(9.2,0){残りの式\\$j=\ell$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一の位で二つを合わせ、高い位で残りを合わせる。負の整数もそのまま使える。}
+\end{panel}
+\section{二つずつを三通りに分ける}\label{wires}
+次は表 $X$ を設計する。$Q=3k+1,\ I=\{1,\ldots,k\}$ とし、三つのリストにそれぞれ $Qs+u,4Qt+v,-5Qr+w$ を入れる。$s,t,r$ は独立に選ぶブロックの番号である。
+\begin{center}\small\begin{tabular}{ccccl}\toprule 番号&$u$&$v$&$w$&一致させる箱\\\midrule 1&$I$&$-I$&$\{0\}$&第一と第二\\2&$\{0\}$&$I$&$-I$&第二と第三\\3&$-I$&$\{0\}$&$I$&第三と第一\\\bottomrule\end{tabular}\end{center}
+例えば第一のリストで $s=2$ を選ぶと $u=0$ だけになり、第二のリストで $t=2$ を選ぶと $v=1,\ldots,k$ が可能になる。各リスト内では番号を替えると基準値が $Q$ 以上変わり、ずれの差は高々 $2k$。従って値はすべて異なる。
+\begin{lemma}[ブロックをまたぐ成功はない]
+和が零なら $s=t=r$ である。各ブロックでは二つの箱だけが同じ大きさの添字を共有し、残る箱は固定される。
+\end{lemma}
+\begin{proof}
+和は $Q((s-r)+4(t-r))+u+v+w$ で、$\abs{u+v+w}\le3k<Q$。従ってずれの合計も高い位も零である。$s-r$ は絶対値二以下の四の倍数なので零、次いで $t=r$。各行で零以外の二成分は互いに逆符号で等しい大きさとなる。
+\end{proof}
+二つの箱 $a,b$ が添字を共有する $k$ 項の対角を $W_{ab}(k)$ と書く。第三の箱はそのブロックに一つだけある基底を使う。すると
+\[X=W_{12}(k)\oplus W_{23}(k)\oplus W_{31}(k)\]
+である。一つの箱だけを見ても各ブロックで異なる基底を使うので、これは三因子すべてでの直和である。
+\section{五択の全成功を求める}\label{five}
+$k=2$ なら $Q=7,\ M=6$。次が実際に半回転数に変える前の値である。
+\begin{center}\small\begin{tabular}{crrr}\toprule 表&第一のリスト&第二のリスト&第三のリスト\\\midrule $X$&$8,9,14,20,19$&$27,26,57,58,84$&$-35,-71,-72,-104,-103$\\$Y$&$1,2,3,4,5$&$6,12,18,24,30$&$-7,-14,-21,-28,-35$\\\bottomrule\end{tabular}\end{center}
+第一の箱で絶対値が最大の指数は $1+4\cdot20=81$。同様に第二で $336$、第三で $416$ なので、これらが前章の共通のブロック数になる。
+\begin{panel}
+\begin{tikzpicture}[x=.56cm,y=.56cm,font=\scriptsize]
+\foreach \shift/\name in {0/X,10/Y}{
+\begin{scope}[shift={(\shift,0)}]
+\node at(0,3){$\name$};
+\foreach \jj in {0,...,5}{\draw[slate!50](1.5+\jj,.5)--++(0,5);\draw[slate!50](1.5,.5+\jj)--++(5,0);}
+\foreach \i in {1,...,5}{\node at(1,6-\i){$\i$};\node at(1+\i,6){$\i$};}
+\end{scope}}
+\foreach \i/\j/\l in {1/1/1,2/2/1,3/3/2,3/4/3,4/5/4,5/5/5}{
+\fill[tealbook](1+\j,6-\i)circle(.41);\node[white]at(1+\j,6-\i){$\l$};}
+\foreach \i in {1,...,5}{\fill[coral](11+\i,6-\i)circle(.41);\node[white]at(11+\i,6-\i){$\i$};}
+\end{tikzpicture}
+\captionof{figure}{行に第一、列に第二の番号を取り、成功する第三の番号だけを書いた。空欄は第三をどう選んでも失敗で、零番の入力はない。}
+\end{panel}
+例えば $14+58-72=0$ だから左の三行四列は三である。番号の順序はリストの順で、数の大小順に並べ直してはいない。
+\begin{prop}[非自明な分割の階数]
+$X,Y$ は三つすべての行列化で階数 $d$ である。
+\end{prop}
+\begin{proof}
+$Y$ では各行が互いに異なる単位ベクトルである。$X$ で第一因子を行にしたとき、$12,23,31$ の三ブロックから順に $k,1,k$ の階数を得る。直和なので合計は $2k+1$ になる。第二と第三でもこの三数の順序だけが変わる。
+\end{proof}
+各行列の行は独立だから二つの入力が同じ行を与えることはない。端点近くを固定した箱内の許される移動で二入力が結ばれるなら、どの外側の選択で閉じても型は同じである。それでは二行が一致する。従ってこの例では局所移動で選択肢を減らせない。
+\exercises
+\begin{exercise}
+第一のリストを $8,9,14,19,20$ に並べ替えると図の何が変わるか。
+\end{exercise}
+\begin{proof}[解答]
+第四行と第五行が入れ替わる。成功数も階数も変わらない。
+\end{proof}
+\begin{exercise}
+$k=2$ の $X$ で三番目が一のとき、成功する最初の二番号は何か。
+\end{exercise}
+\begin{proof}[解答]
+$(1,1),(2,2)$ である。$8+27=9+26=35$ が第三の $-35$ と相殺する。
+\end{proof}
+\begin{exercise}
+一般の $k$ で二つの表の成功数の差を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$X$ は $3k$、$Y$ は $2k+1$。差は $k-1$ で $X$ の方が多い。
+\end{proof}
+\begin{exercise}
+$X$ の第一因子を行にしたとき、$23$ のブロックはなぜ階数一か。
+\end{exercise}
+\begin{proof}[解答]
+第一の入力は固定され、一つの非零行に $k$ 個の一が並ぶ。他の行はこのブロックにはない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{階数の一致を越えて}\label{c4}
+\Cl{原典 pp.5–9 第4.1節、定理4.3、pp.10–11 定理B。平面の評価量に関する原典の仮定を掲げる。}
+\section{箱の位置と評価のための位置}\label{plane}
+格子上の三箱を一列に並べたのは、二本のひもを順につなぐためである。判定表の三つの入力を評価するときには、それとは独立に、一辺一の正三角形の頂点に一つずつ置く。平面上の点集合 $I$ の凸包の半周長を $\Delta(I)$ と書く。二点なら距離を使う。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\a in {0/1,1.5/2,3/3}{
+\draw[draw=tealbook,fill=mist](\x,0)rectangle++(1.2,1.5);
+\node at(\x+.6,.75){$\a$};}
+\foreach \y in {.3,1.2}{\draw[slate](-.4,\y)--(4.6,\y);}
+\draw[go](5,.75)--(6.4,.75);
+\draw[tealbook,thick](7.4,-.55)--(10.4,-.55)--(8.9,2.048)--cycle;
+\foreach \x/\y/\a in {7.4/-.55/1,10.4/-.55/2,8.9/2.048/3}{
+\node[circle,inner sep=3pt,draw=coral,fill=sand]at(\x,\y){$\a$};}
+\node at(8.9,.4){$S$};
+\end{tikzpicture}
+\captionof{figure}{左は閉路を作る空間の略図、右は添字を共有する費用を決める配置である。左の箱を伸ばしても右の距離は変えない。}
+\end{panel}
+$U\preceq V$ は、$V$ の三因子のそれぞれに一つの複素線形写像を施すと $U$ が得られることを表す。\atgref{算術テンソル幾何の定理1.1} が与えるとする平面の評価量の族を使う。三頂点全体を $S$ とし、族の各元について
+\[H_S(T)=\Delta(S)\log_2\phs(T),\qquad \Delta(S)=3/2\]
+である。$\phs$ は零で零、非零の単純テンソルで一、制限 $\preceq$ について単調、積について乗法的、各因子に別々のブロックを用いる直和について加法的である。さらに、$I$ 上だけで $a$ 通りの添字を共有して他を固定したときの $H_S$ は $\Delta(I)\log_2a$ である。$\log_2 0=-\infty$ と約束し、$P(T)=\sup H_S(T)$ と置く。
+\section{三辺を先に足す}\label{difference}
+$X$ の一ブロックに対して $H_S(W_{12}(k))=\log_2k$ だから、$\phs$ に直すと $k^{2/3}$。他の二ブロックも同じなので
+\[\phs(X)=3k^{2/3},\qquad \phs(Y)=2k+1.\]
+各評価量で同じ値を得た後に上限を取る。上限そのものに直和加法性を課す必要はない。
+\begin{theorem}[平面の評価の差]
+原典定理4.3の仮定の下で
+\begin{align*}
+ P(X)&=\log_2 k+\tfrac32\log_2 3,\\
+ P(Y)&=\tfrac32\log_2(2k+1),\\
+ P(Y)-P(X)&=\tfrac12\log_2\frac{(2k+1)^3}{27k^2}>0\qquad(k\ge2).
+\end{align*}
+\end{theorem}
+\begin{proof}
+上の計算を対数に戻す。分数の分子から分母を引くと $(k-1)^2(8k+1)$ で正。分数は $k$ とともに無限に増え、差は $\tfrac12\log_2 k+O(1)$ である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\e in {0/1,3/2,6/3,9.5/4}{
+\begin{scope}[shift={(\x,0)}]
+\draw[slate,dashed](0,0)--(1.8,0)--(.9,1.56)--cycle;
+\ifnum\e=1 \draw[tealbook,very thick](0,0)--(1.8,0);\fi
+\ifnum\e=2 \draw[tealbook,very thick](1.8,0)--(.9,1.56);\fi
+\ifnum\e=3 \draw[tealbook,very thick](.9,1.56)--(0,0);\fi
+\ifnum\e=4 \draw[coral,fill=sand,thick](0,0)--(1.8,0)--(.9,1.56)--cycle;\fi
+\foreach \p in {(0,0),(1.8,0),(.9,1.56)}{\fill[ink]\p circle(2pt);}
+\ifnum\e=4\node[below]at(.9,-.2){$2k+1$};\else\node[below]at(.9,-.2){$k^{2/3}$};\fi
+\end{scope}}
+\foreach \x in {2.4,5.4}{\node at(\x,.6){$\oplus$};}
+\draw[slate](8.6,-.55)--(8.6,1.7);
+\end{tikzpicture}
+\captionof{figure}{下の数は $\phs$ の値。左の三辺は異なるブロックにある。同じ三角形の三辺を同時に使うテンソル積ではない。}
+\end{panel}
+$k=2$ の差は $\tfrac12\log_2(125/108)=0.105448\ldots$ である。成功が多い $X$ の方が小さい。
+\section{成功数まで同じにする}\label{extra}
+五択で $Y$ にセル $(1,2,3)$ を一つ追加して $\Ystar$ とする。原典定理Bのリスト
+\begin{center}\small\begin{tabular}{cl}\toprule 箱&値\\\midrule 一&$0,1,4,10,11$\\二&$2,0,-4,10,12$\\三&$-2,-1,0,-20,-23$\\\bottomrule\end{tabular}\end{center}
+で、最初の二つの和が $2,1,0,20,23$ になる組を調べると、対角の五つと追加の一つを得る。例えば零は $4+(-4)$ と $0+0$ から出る。他の四値はそれぞれ一通り。指数の大きさは第2章の範囲に収まる。
+$X,\Ystar$ とも成功は六通りで、どの箱でも入力ごとの成功数を大きい順に並べると $(2,1,1,1,1)$。二つの番号が第三を決めるため、各行列化で行の台は互いに交わらず、行同士の内積行列は対角である。その対角成分はこの五数なので、特異値まで一致する。
+\begin{lemma}[追加のセルを多数回で除く]
+平面の各 $\phs$ で $\phs(\Ystar)\ge5$。
+\end{lemma}
+\begin{proof}
+$n$ 回分をまとめ、三つの箱それぞれで、入力語中に文字 $1$ がちょうど $r$ 回ある語だけ残す。対角の成功は三つの語で同じ回数だけ一を増やす。追加した $123$ は第一の語だけで一を増やし、差を戻す成功はない。従って残るのは
+\[D\left(\binom nr4^{\,n-r}\right)\]
+である。括弧の数を $r=0,\ldots,n$ で足せば $5^n$ だから、最大を取れば $\phs(\Ystar)^n\ge5^n/(n+1)$。$n$ 乗根を取り極限に進む。
+\end{proof}
+従って成功数の違いだけでは評価の差を説明できない。次章以降は変換先を再び $Y$ に戻す。ここで取り出せた大きな対角だけでは、相対誤差付きの議論をそのまま移せないためである。
+\exercises
+\begin{exercise}
+$k=1$ なら正の差が出ない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+各ブロックは一項で、三因子でブロックが分かれている。三つの基底を並べ直せば $D(3)$ になる。
+\end{proof}
+\begin{exercise}
+$X$ の三項を直和でなくテンソル積にしたとき、$H_S$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+積では対数値が加算され、$3\log_2 k$。入力空間も替わる。
+\end{proof}
+\begin{exercise}
+$n=2$ の $\Ystar$ の制限で $r=0,1,2$ に対応する対角の大きさは何か。
+\end{exercise}
+\begin{proof}[解答]
+$16,8,1$。和は $25$ である。全成功数は $36$ あり、規則を固定しない積には対角以外もある。
+\end{proof}
+\begin{exercise}
+五択の二表 $X,\Ystar$ を二回用いる。各箱で成功数ごとの入力語数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+二回とも成功数一の文字なら $16$ 語、片方だけ二なら $8$ 語、両方二なら一語。成功数は順に $1,2,4$ である。
+\end{proof}
+\chapter{多数の判定をまとめる}\label{c5}
+\Cl{原典 p.7 定理A、p.11 第6節の冒頭と p.12 定理Cの証明。和と積で入力空間がどう変わるかを追う。}
+\section{全部の実験が成功する条件}\label{product}
+判定表 $T$ を $n$ 回使う。第一の箱の入力を $n$ 文字の語 $\mathbf i=(i_1,\ldots,i_n)$ とし、第二、第三も同様にまとめる。すべてが成功したときだけ一とする表は
+\[(T^{\otimes n})_{\mathbf i,\mathbf j,\boldsymbol\ell}=\prod_{r=1}^n T_{i_r j_r\ell_r}.\]
+一回ごとの出力の和ではなく積である。$Y$ なら三つの語が完全に一致するときだけ一になり、$Y^{\otimes n}=D(d^n)$ である。
+\begin{example}[$X$ を二回]
+第3章の五択の図から $(3,4,3)$ と $(1,1,1)$ を取る。まとめた入力は $\mathbf i=(3,1),\mathbf j=(4,1),\boldsymbol\ell=(3,1)$ で成功する。最後を $(3,2)$ に変えると、二回目が $(1,1,2)$ になり積は零となる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \j/\a/\b/\c in {0/3/4/3,1/1/1/1}{
+\node[left]at(-.6,-\j){\ifnum\j=0 一回目\else 二回目\fi};
+\foreach \x/\t in {0/\a,2/\b,4/\c}{\node[blk,minimum width=9mm]at(\x,-\j){$\t$};}}
+\foreach \x/\t in {0/3,2/4,4/3}{\draw[go](\x,-1.48)--(\x,-2);
+\node[alt]at(\x,-2.5){$(\t,1)$};}
+\draw[go](5.15,-1.25)--(6.25,-1.25);
+\node[blk]at(8,-1.25){両方で成功\\$1\cdot1=1$};
+\end{tikzpicture}
+\captionof{figure}{横に一回分、縦に同じ箱での選択を読む。変換に使う写像は縦にまとめた空間全体に作用できる。}
+\end{panel}
+原典では、離して置いた結び目の戻り道を切り、重ならない帯に沿って連結和を作る解釈も与えている。結び目の連結和が自明になるのは各因子が自明なときに限るという性質を使う。次節ではその性質を使わず、同じ積を三つの箱で直接作る。
+\clearpage
+\section{箱の数を三つに保つ}\label{digits}
+元の整数リストの絶対値をすべて $B$ 以下とし、整数 $M>3B+1$ を取る。例えば第一の箱の新しい値を
+\[A_{\mathbf i}=\sum_{r=1}^n M^{r-1}A_{i_r}\]
+とし、他の二箱も同様に作る。二つの語が同じ値を持てば、法 $M$ で第一の文字の差は $M$ の倍数で絶対値が $2B$ 以下だから零。差を $M$ で割って繰り返せば、すべての文字が一致する。よって新しいリストにも重複はない。
+\begin{prop}[桁ごとの検査]
+新しい三リストの判定表は $T^{\otimes n}$ である。
+\end{prop}
+\begin{proof}
+三つの値の和が零なら、最初の桁の和は $M$ の倍数で絶対値は $3B$ 以下なので零である。次の桁に対して同じ推論ができる。すべての桁の和が零なら、重み付きの和が零なのは明らかである。
+\end{proof}
+\begin{example}[二回分の一つの整数]
+$X,\ k=2$ で $B=104,\ M=314$ とする。前節の成功例の三箱は
+\[14+314\cdot8,\qquad 58+314\cdot27,\qquad -72-314\cdot35\]
+となり、足すと零である。二回目の最後の番号だけを替えると $-35$ の代わりに $-71$ が入り、合計が $-36\cdot314$ となる。
+\end{example}
+箱を三つに保つと、指数は $M$ のべきに応じて大きくなり得る。積が実現できることは、多数回の判定表を短いひもで実現できることまで含んでいない。
+\section{線形写像による変換とその和}\label{branch}
+$X^{\otimes m}$ を入力とする。三つの長さ $m$ の語の空間それぞれに一つの線形写像 $A_h,B_h,C_h$ を作用させる。出力を長さ $n$ の語の空間に合わせる。この操作を $s$ 種類許し、結果を足したものが
+\[Z=\sum_{h=1}^{s}(A_h\otimes B_h\otimes C_h)X^{\otimes m}.\]
+添字 $h$ を分岐と呼ぶ。ここでは三つの写像を一組で選ぶ。別々に和を取ってからテンソル積を作ると、異なる $h$ を混ぜた項が生まれる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){各箱に同じ番号\\$h$ の直和成分};\node[alt,text width=31mm](b)at(4.6,0){各成分ごとに\\対応する写像};\node[blk,text width=31mm](c)at(9.2,0){同じ出力空間に\\足し込む};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{元の直和には番号がそろった項だけがあり、異なる分岐の写像を混ぜなくて済む。}
+\end{panel}
+\begin{lemma}[分岐を含む評価の上限]
+$Z\ne0$ なら
+\[P(Z)\le mP(X)+\tfrac32\log_2 s .\]
+\end{lemma}
+\begin{proof}
+$s$ 個の $X^{\otimes m}$ の直和を作る。第一因子で $h$ 番目の成分を $A_h$ で送り、出力を足す。第二、第三でも同様にすると $Z$ になる。従ってすべての $\phs$ に対し $\phs(Z)\le s\phs(X)^m$。対数を取り $3/2$ を掛けてから上限を取る。
+\end{proof}
+\exercises
+\begin{exercise}
+$Y^{\otimes 2}$ は各因子が何次元で、何個の一を持つか。
+\end{exercise}
+\begin{proof}[解答]
+各因子は $d^2$ 次元。対角 $D(d^2)$ なので一も $d^2$ 個。全成分数は $d^6$ 個である。
+\end{proof}
+\begin{exercise}
+加法的な表の積で、各桁に定数一を加えた半回転数をそのまま桁にしてよいか。
+\end{exercise}
+\begin{proof}[解答]
+和が零になるのは元の三整数についてである。整数を先にまとめてから、第一の箱だけに最後に一を加える。
+\end{proof}
+\begin{exercise}
+二分岐で三つの写像をそれぞれ先に足すと、展開後に何個の項が現れるか。
+\end{exercise}
+\begin{proof}[解答]
+$2^3=8$ 項。そのうち三つの分岐番号がそろうのは二項だけである。
+\end{proof}
+\begin{exercise}
+$s_n=n^4$ と $s_n=2^n$ の分岐の寄与を、一回あたりで比べよ。
+\end{exercise}
+\begin{proof}[解答]
+前者は $6\log_2 n/n$ で零に収束し、後者は $3/2$ で消えない。
+\end{proof}
+\chapter{大きさと整除を同時に扱う}\label{c6}
+\Cl{原典 pp.11–12 第6節。外部入力は文献 [4] 定理1.1の式 (1.1) と系1.2の前半である。}
+\section{二つの誤差の異なる役割}\label{two}
+変換先を $D=Y^{\otimes n}$ とする。前章の線形写像の和 $Z$ が $D$ そのものを与えなくても、正確な表と評価量でどこまで近いかを知りたい。まず有限の一回の比較を書く。
+\begin{definition}[二種類の誤差を許す分解]
+整数 $b\ge0,\ q\ge1$ を取り、成分ごとに
+\[D=Z+G+E,\qquad Z\in2^{-b}\Z,\qquad G\in2^q\Z\]
+とする。$Z$ の分母は二の $b$ 乗で払え、$G$ は二の $q$ 乗で割り切れる。$E$ に対してはフロベニウスノルム $\frn{E}=(\sum_{\nu}\abs{E_\nu}^2)^{1/2}$ を測る。
+\end{definition}
+\begin{example}[一成分での精算]
+$D_\nu=1,\ b=2,\ q=5$ とすれば
+\[1=\underbrace{-31.25}_{Z_\nu}+\underbrace{32}_{G_\nu}+\underbrace{0.25}_{E_\nu}\]
+と分けられる。$32$ を $32a$ に替えたければ $Z_\nu$ に $32(1-a)$ を足す。$a$ が整数ならどれだけ大きくても成分の条件を保つ。この一成分の例は、表全体で低費用の $Z$ ができることを主張してはいない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$Z$ の小数部\\$b$ 桁まで};\node[alt,text width=31mm](b)at(4.6,0){$D-Z$ を\\二つに分ける};\node[blk,text width=31mm](c)at(9.2,0){$G$ は整除\\$E$ はノルム};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$G$ を大きさで評価する必要はない。$E$ は等式から自動的に $2^{-b}\Z$ に属する。}
+\end{panel}
+\section{比較定理を代入する}\label{transfer}
+次の二量を使う。
+\[\alpha=\log_2(1+3\frn{E}/\frn D),\qquad \beta=\frac{b}{b+q},\qquad \delta=\alpha+\beta.\]
+\begin{theorem}[原典の外部評価]
+\atgref{OpenAI, \textit{Arithmetic tensor geometry}} の定理1.1を単位正三角形で仮定する。$D$ が共有添字の積で、$\delta<1$ のとき、零も含む成分の総数を $N_D$ として
+\[(1-\delta)\big(P(D)-P(Z)\big)\le\delta\log_2N_D+\tfrac32\log_2 3.\]
+\end{theorem}
+この配置の直径は一、半周長は $3/2$ である。左辺に $P$ が出るため、一つの任意の $\HS$ に置き換える議論は用いない。この条件では $Z=0$ も起きない。実際、対角にある各一を偶数の $G$ だけで近似すると各誤差が少なくとも一となり、$\alpha\ge2$ になる。
+\begin{center}\small\begin{tabular}{lll}\toprule 量&$D=D(d^n)$ での値&数えているもの\\\midrule $N_D$&$d^{3n}$&三因子全体の成分\\$\frn D^2$&$d^n$&対角に並ぶ一\\$P(D)$&$\tfrac32 n\log_2 d$&三者で共有する情報\\\bottomrule\end{tabular}\end{center}
+$n$ ごとに $\delta_n$ を付け、両辺を $n(1-\delta_n)$ で割る。すると
+\[\frac{P(Z_n)}n\ge P(Y)-R_n,\qquad R_n=\frac{3\delta_n\log_2d+\frac{3}{2n}\log_2 3}{1-\delta_n}.\]
+例えば $Z_n$ の各成分が整数で $b_n=0$ とできるときは $\beta_n=0$。それでも有限の $n$ では右辺に $1/n$ の分が残る。
+\section{目標を小さくする危険}\label{projection}
+$\Ystar$ を目標にした議論にこの評価を移せるだろうか。$\Ystar^{\otimes n}$ のノルムは $6^{n/2}$ である。第4章の射影により、大きさ $a_n=\binom nr4^{n-r}$ の対角は得られる。だが $a_n\le5^n$ なので、そのノルムは $5^{n/2}$ 以下である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.9cm,font=\small]
+\draw[fill=mist,draw=tealbook](0,0)rectangle(8,1.1);
+\draw[fill=sand,draw=coral](0,0)rectangle(2,1.1);
+\node at(1,.55){$a_n$};
+\node at(5,.55){$6^n-a_n$};
+\draw[go](1,-.1)--(1,-.75);
+\draw[fill=sand,draw=coral](0,-1.95)rectangle(2,-.85);
+\node at(1,-1.4){$a_n$};
+\node[anchor=west]at(2.35,-1.4){分母が $\sqrt{a_n}$ に縮む};
+\end{tikzpicture}
+\captionof{figure}{上段は一のあるセルを模式的に並べたもの。橙の部分だけに誤差があると、その絶対量は射影で減らない。}
+\end{panel}
+実際、選んだ対角にだけ一を置く誤差 $E_n$ を考える。全体との比は
+\[\frac{\sqrt{a_n}}{6^{n/2}}\le(5/6)^{n/2}\longrightarrow0\]
+だが、射影後には対角を丸ごと失い相対誤差は一である。この反例は射影による誤差制御の破れを示す。$\Ystar$ へのすべての変換が可能だと結論するものではない。
+\clearpage
+\exercises
+\begin{exercise}
+$b=3,q=12$ で $\beta$ を求め、$\delta<1$ のために必要な $\alpha$ の範囲を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+$\beta=3/15=1/5$。従って $0\le\alpha<4/5$。
+\end{proof}
+\begin{exercise}
+$d=5,n=2$ で成分数とノルムを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+全成分は $5^6=15625$、一は $25$ 個なのでノルムは五である。
+\end{proof}
+\begin{exercise}
+$b_n=1$ が固定で $q_n=1$ も固定なら、誤差 $E_n$ を零にすれば $\delta_n$ は零に収束するか。
+\end{exercise}
+\begin{proof}[解答]
+指定した桁数のままでは $\beta_n=1/2$ で消えない。別の桁数を選べるかは分解ごとに確認する。
+\end{proof}
+\begin{exercise}
+目標 $D$ の対角の一を一個だけ落とした $Z$ を考える。$G=0$ とすると相対誤差は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\frn E=1$ より $d^{-n/2}$ である。$d>1$ を固定すれば零に収束する。
+\end{proof}
+\chapter{一回分を作るのに何回分が要るか}\label{c7}
+\Cl{原典 pp.11–12 定理Cと p.17 末–18 冒頭の依存関係。有限の数値例と逆側の簡単な構成を補う。}
+\section{有限の回数から見える損失}\label{finite}
+目標は $Y$ の $n$ 回分とし、利用できるのは $X$ の $m_n$ 回分とする。第5章の分岐数を $s_n\ge1$ とし、得られた和 $Z_n$ に第6章の分解があると仮定する。$\delta_n<1$ なら、同じ $Z_n$ の評価を二方向から挟める。
+\[P(Y)-R_n\le\frac{P(Z_n)}n\le\frac{m_n}nP(X)+\frac{3\log_2s_n}{2n}.\]
+$P(X)>0$ である。移項して
+\[\frac{m_n}n\ge\frac{P(Y)-R_n-\frac{3}{2n}\log_2 s_n}{P(X)}.\]
+\begin{example}[分岐を $n$ 通りまで許す場合]
+$k=2,\ b_n=0,\ q_n=1,\ s_n\le n$、相対誤差は $1/n$ 以下とする。$\delta_n\le\log_2(1+3/n)$ を使う。$R_n$ は $\delta_n$ について増加するので、この上限を使えば安全な側に評価できる。
+\begin{center}\small\begin{tabular}{rrrr}\toprule $n$&$\delta_n$ の上限&$R_n$ の上限&比の下限\\\midrule 100&0.042645&0.335117&0.902492\\500&0.008631&0.065437&1.003882\\1000&0.004322&0.032622&1.017136\\10000&0.000433&0.003254&1.029667\\\bottomrule\end{tabular}\end{center}
+表では各列を丸める前の式から計算し、上限は切り上げ、下限は切り捨てた。$n=500$ なら $m_n\ge502$。一回ずつの転用では足りないことが、極限を取る前に分かる。
+\end{example}
+\clearpage
+\section{極限を取る順序}\label{ratio}
+\begin{theorem}[変換率の下界]
+$k\ge2$ を固定して、平面の評価量と第6章の比較定理を仮定する。第5章の形の $Z_n$ で
+\begin{gather*}
+ Y^{\otimes n}=Z_n+G_n+E_n,\qquad Z_n\in2^{-b_n}\Z,\quad G_n\in2^{q_n}\Z\quad\text{（成分ごと）},\\
+ \frac{\log_2s_n}{n}\to0,\qquad \frac{b_n}{q_n}\to0,\qquad
+ \frac{\frn{E_n}}{d^{n/2}}\to0
+\end{gather*}
+ならば
+\[\liminf_{n\to\infty}\frac{m_n}{n}\ge\rlo(k):=\frac{3\log_2(2k+1)}{2\log_2k+3\log_2 3}>1 .\]
+\end{theorem}
+\begin{proof}
+$\alpha_n\to0$、$0\le\beta_n\le b_n/q_n\to0$ なので $\delta_n$ はいずれ一未満になり $R_n\to0$。第一の条件で分岐の寄与も消える。前節の式で下極限を取り、第4章の二つの値を入れる。厳密な不等号は同章の三次式の差から従う。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.52cm,y=4.3cm,font=\small]
+\draw[ax](0,0)--(21.2,0)node[right]{$a$};
+\draw[ax](0,0)--(0,.59);
+\foreach \y/\l in {0/1,.25/1.25,.5/1.5}{\node[left]at(0,\y){$\l$};\draw[slate,dashed](0,\y)--(20,\y);}
+\draw[tealbook,thick] plot coordinates {(1,0.031221) (1.25,0.044237) (1.5,0.057981) (1.75,0.072070) (2,0.086225) (2.25,0.100238) (2.5,0.113963) (2.75,0.127296) (3,0.140169) (3.25,0.152538) (3.5,0.164381) (3.75,0.175688) (4,0.186461) (4.25,0.196711) (4.5,0.206451) (4.75,0.215701) (5,0.224483) (5.25,0.232818) (5.5,0.240730) (5.75,0.248242) (6,0.255376) (6.25,0.262155) (6.5,0.268600) (6.75,0.274730) (7,0.280566) (7.25,0.286125) (7.5,0.291424) (7.75,0.296479) (8,0.301305) (8.25,0.305916) (8.5,0.310325) (8.75,0.314544) (9,0.318584) (9.25,0.322455) (9.5,0.326169) (9.75,0.329733) (10,0.333155) (10.25,0.336445) (10.5,0.339610) (10.75,0.342655) (11,0.345588) (11.25,0.348415) (11.5,0.351140) (11.75,0.353770) (12,0.356310) (12.25,0.358763) (12.5,0.361133) (12.75,0.363426) (13,0.365645) (13.25,0.367793) (13.5,0.369874) (13.75,0.371890) (14,0.373845) (14.25,0.375741) (14.5,0.377581) (14.75,0.379367) (15,0.381103) (15.25,0.382789) (15.5,0.384427) (15.75,0.386021) (16,0.387571) (16.25,0.389080) (16.5,0.390549) (16.75,0.391980) (17,0.393373) (17.25,0.394731) (17.5,0.396055) (17.75,0.397346) (18,0.398605) (18.25,0.399834) (18.5,0.401034) (18.75,0.402205) (19,0.403348) (19.25,0.404466) (19.5,0.405557) (19.75,0.406624) (20,0.407668)};
+\foreach \a/\y in {1/.031221,3/.140169,6/.255376,10/.333155,20/.407668}{
+\fill[coral](\a,\y)circle(1.8pt);\node[below]at(\a,0){$\a$};}
+\end{tikzpicture}
+\captionof{figure}{$k=2^a$ とした下界 $\rlo(k)$。点は整数の例、実線は式を実数 $a$ に延長したもの。縦軸は一から始めた。}
+\end{panel}
+$k=2$ では $\rlo(2)=1.031221\ldots$。次に $k$ を増やすと、分子を $3\log_2k+3\log_2(2+1/k)$ と書けるので $\rlo(k)\to3/2$。$k$ と $n$ を同時に増やす議論では $R_n$ に含まれる $\log_2d$ の扱いを改めて点検する必要がある。
+\section{変換できる側の構成}\label{simpleupper}
+本巻で簡単な上界も作ろう。$X$ の三つの直和ブロックごとに、一つだけ成功を選ぶ。各ブロックで選んだ三座標を残すと、一項の単純テンソルになる。三つのブロックは入力空間のすべてで分かれているため、それぞれを別の基底に送り、$D(3)\preceq X$ が得られる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$X^{\otimes m}$\\三ブロックから};\node[alt,text width=31mm](b)at(4.6,0){$D(3^m)$\\一つずつ残す};\node[blk,text width=31mm](c)at(9.2,0){$D(d^n)$\\余分な対角を捨てる};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$3^m\ge d^n$ なら一分岐で厳密に作れる。誤差も分母の小数部も不要である。}
+\end{panel}
+従って $m=\ceil{n\log_2 d/\log_2 3}$ で十分である。例えば $k=2$ のとき、得られた下界は約 $1.0312$、この構成の極限比は約 $1.4650$。この開きは、一辺から一項ずつしか選ばず、複数の辺の間で添字を合わせていないために生じた。
+\paragraph{本巻の補足　辺を同数ずつ含む直和成分}
+ここからは原典定理Cの下界に、\bookref{81-分母列の新しい素因子}{第81巻}第6章の三角形の構成を組み合わせる。対象は $Y=D(d)$ に限る。線形写像の大きさや計算量には条件を課さない。
+\begin{prop}[下界に近づく厳密な変換]
+各 $k\ge2$ を固定する。一分岐で誤差のない変換
+\[Y^{\otimes n}\preceq X^{\otimes m_n},\qquad m_n/n\longrightarrow\rlo(k)\]
+が存在する。この構成と定理Cの仮定の下で、許された近似列全体にわたる下極限の下限は $\rlo(k)$ である。
+\end{prop}
+\begin{proof}
+$m=3r$ とする。$X^{\otimes m}$ を直和に展開すると、各位置で $12,23,31$ のどの辺を選んだかによって成分が分かれる。各辺を $r$ 回ずつ使う語だけを残す。その個数は
+\[B_m=\frac{m!}{(r!)^3}\ge\frac{3^m}{(m+1)^2}.\]
+実際、三つの出現回数のうち二つの差が二以上なら、多い方から一つ移せば多項係数は増える。均等な場合が最大であり、出現回数の組は初めの二つで決まる。全語数を組の数で割ればよい。
+一語を固定して、同じ辺上の添字を束ねる。$K=k^r$ と書くと、各辺が独立に $K$ 通りの値を取り、各頂点が隣り合う二辺の値を受け取る三角形になる。直和の番号である語は三頂点それぞれで区別できるから、この操作を語ごとに行える。
+\paragraph{一つの三角形から取り出せる対角}
+整数集合 $A\subset[0,K/2)$ で、$a+b=2c$ が $A$ の中で $a=b=c$ のときだけ成り立ち、$\#A\ge K2^{-O(\sqrt{\log_2 K})}$ となるものを使う。構成を確認する。$K$ を十分大きくし
+\[h=\floor{\sqrt{\log_2 K}},\qquad b_0=\floor{K^{1/h}}\]
+と置く。基数 $b_0$ の $h$ 桁の各桁を零から $\floor{(b_0-1)/2}$ に限り、桁の二乗和が同じもののうち最大の組を取る。二倍しても繰上がりがなく $K$ 未満である。等式があれば各桁でも平均の関係があるが、同じ半径の異なる二点の中点は球面の内側に入る。従って三数は一致する。組の大きさは
+\[\#A\ge\frac{(b_0/2)^h}{1+h b_0^2}.\]
+$b_0\ge K^{1/h}/2$ なので必要な下界を得る。
+三辺の添字を $x_0,x_1,x_2\in\Z/K\Z$ とし、三頂点でそれぞれ
+\[x_1-x_0\in A,\qquad x_2-x_1\in A,\qquad x_2-x_0\in 2\cdot A\]
+を課す。最後の集合は $\{2t:t\in A\}$ である。差二つの和も $K$ 未満の代表を持つから、通るのは $(x,x+t,x+2t)$、$t\in A$ に限る。各頂点は自分の二辺だけから $(x,t)$ を復元できる。最後の頂点でも候補の二倍は互いに異なる。通らない局所基底を零に、通るものを対応する共通ラベルの基底に送ると、各ラベルは一度ずつ現れる。
+\paragraph{三の倍数への丸め}
+すべての語を合わせ $D(B_m K\#A)$ を得る。$k$ を固定したまま $m$ を増やすと
+\[\log_2(B_m K\#A)\ge m\left(\log_2 3+\tfrac23\log_2 k\right)-O_k(\sqrt m).\]
+そこで $m_n=3\ceil{(\rlo(k)n+n^{2/3})/3}$ と置く。$\rlo(k)$ と括弧内の係数の積は $\log_2 d$ であり、余分な $n^{2/3}$ 回分が平方根の損失をいずれ上回る。十分大きな $n$ で $d^n$ 個だけを残せる。残りの有限個の $n$ では先の $D(3^m)$ の方法に替えれば極限は変わらない。
+\end{proof}
+\begin{example}[均等な語の効果]
+$k=2,\ m=18$ のとき $K=64,\ A=\{1,8\}$ が使える。一語につき $128$ 個、均等な語は $17153136$ 個なので、得られる対角は $2195601408$ 個。$5^{13}$ 以上である。初めの方法は $3^{18}<5^{13}$ にとどまっていた。
+\end{example}
+\notice{何を数えたか}{変換は三つの入力空間に作用する線形写像である。閉路の辺数、途中に必要な辺数、移動の回数のどれも $m_n$ ではない。自明な結び目かを効率よく判定するアルゴリズムもこの下界からは出てこない。}
+\clearpage
+\exercises
+\begin{exercise}
+$m_n=n+\floor{\sqrt n}$ は定理の条件の下で実現できるか。
+\end{exercise}
+\begin{proof}[解答]
+比が一に収束するため $k\ge2$ で実現できない。固定の $k$ に対する正の差が必要な場面である。
+\end{proof}
+\begin{exercise}
+$b_n=\floor{\sqrt n},q_n=n$ なら整除側の条件はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$b_n/q_n\le1/\sqrt n$ なので満たす。$G_n$ の成分の絶対値には上限を課していない。
+\end{proof}
+\begin{exercise}
+$k=2,n=2$ の目標を $D(3^m)$ の構成で作るには $X$ が何回分要るか。
+\end{exercise}
+\begin{proof}[解答]
+$d^n=25$。$3^2=9<25\le27=3^3$ だから三回分で作れる。
+\end{proof}
+\begin{exercise}
+係数が完全に一致し一分岐のとき、定数項 $\tfrac32\log_2 3$ を払う必要があるか。
+\end{exercise}
+\begin{proof}[解答]
+$Z_n=Y^{\otimes n}$ を直接第5章の上界に入れれば $nP(Y)\le m_nP(X)$。比較の定数項は用いない。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{格子とねじれ}
+\begin{indexsheet}
+\indexrow{polygon}{simple cubic polygons}{立方格子上の単純な閉路}{2 §2}
+\indexrow{polygon}{modulo translation}{平行移動だけで同一視}{2 §2}
+\indexrow{polygon}{lattice edge set}{辺ごとの状態の添字}{2 §2}
+\indexrow{moves}{complementary arc}{一面の残りの弧}{3 §2}
+\indexrow{moves}{four-bit flips}{勝手な反転はできない}{3 §2}
+\indexrow{moves}{least peak length}{道に沿う最大長の最小値}{3 P2.2}
+\indexrow{quotient}{Tensor quotient}{移動で生じる差を消す}{3 P2.2}
+\indexrow{braid}{two-braid closure}{対応する端をつなぐ}{6 L4.1}
+\indexrow{color}{determinant}{原典で使う結び目の行列式}{6 L4.1}
+\indexrow{zeroeq}{integer twists}{整数で与える半回転数}{6 L4.1}
+\indexrow{path}{stationary point}{片方を動かす間の固定点}{6 L4.1}
+\indexrow{path}{continuous argument}{偏角を連続に追う}{6 L4.1}
+\indexrow{equal}{one parity}{一箱で偶奇を合わせる}{7 L4.2}
+\indexrow{equal}{axial duration}{進行方向の幅}{7 L4.2}
+\indexrow{return}{exterior connectors}{共通の戻り道}{7 TA}
+\end{indexsheet}
+\clearpage
+\section*{加法的な判定表と分割}
+\begin{indexsheet}
+\indexrow{diagonal}{additive tests}{整数の零和を判定}{7 TA}
+\indexrow{diagonal}{three-box geometry}{共通の箱の配置}{7 T4.3}
+\indexrow{wires}{block labels}{高い位で識別する番号}{8 T4.3}
+\indexrow{wires}{equal magnitude}{二つのずれの大きさ}{8 T4.3}
+\indexrow{five}{Full row rank}{行の独立性}{8 T4.3}
+\indexrow{five}{successful triples}{自明な結び目になる選択}{8 T4.3}
+\indexrow{plane}{binary logarithms}{底二での測定}{5 §4.1}
+\indexrow{plane}{half the perimeter}{凸包の半周長}{6 §4.1}
+\indexrow{plane}{physical box positions}{実際の座標とは独立}{6 §4.1}
+\indexrow{difference}{compatible systems}{配置の間で整合する族}{6 §4.1}
+\indexrow{difference}{unbounded}{評価の差の増大}{7 T4.3}
+\indexrow{extra}{success statistics}{入力ごとの成功数の分布}{10 TB}
+\indexrow{extra}{type-class method}{文字の出現回数を固定する}{11 TB}
+\indexrow{extra}{row Gram matrix}{行の内積を並べた行列}{11 TB}
+\indexrow{extra}{singular spectra}{行列化の特異値の集まり}{11 TB}
+\end{indexsheet}
+\clearpage
+\section*{積、誤差、変換率}
+\begin{indexsheet}
+\indexrow{product}{connected sum}{独立な実験をつなぐ}{11 §6}
+\indexrow{product}{corresponding inputs}{同じ箱の入力をまとめる}{11 §6}
+\indexrow{digits}{digit sum}{各桁での零和}{7 TA}
+\indexrow{digits}{grouped power}{箱ごとにまとめた積}{7 TA}
+\indexrow{branch}{linear map}{一つの入力空間での変換}{11 §6}
+\indexrow{branch}{block direct sum}{分岐の評価に使う直和}{12 TC}
+\indexrow{two}{two errors}{ノルムと整除の条件}{11 §6}
+\indexrow{two}{no size bound}{整除側の誤差は大きくてよい}{11 §6}
+\indexrow{transfer}{including zeros}{全成分を数える}{11 §6}
+\indexrow{transfer}{Frobenius norm}{成分の絶対値の二乗和の平方根}{12 TC}
+\indexrow{projection}{relative Frobenius error}{射影で変わる相対量}{11 §6}
+\indexrow{projection}{smaller diagonal}{一部の対角だけを残す}{11 §6}
+\indexrow{finite}{Conversion bound}{同じ近似を両側から挟む}{11 TC}
+\indexrow{ratio}{lower bound tends}{下界が近づく値}{12 TC}
+\indexrow{simpleupper}{abstract linear maps}{移動回数との区別}{12 §6}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Makoto Ozawa, \orig{\textit{Arithmetic Tensor Geometry and Lattice Knots: Knot Equivalence, BFACF Filtrations and Spectral Separation}}（Hexagon 2612.04735v4）。
+
+\paragraph{第4版を読む}
+\orig{Makoto Ozawa の第4版} は、第1節で同値判定と変換問題の二つを区別している。本巻の中心は三入力の判定表である。第4版の謝辞と依存関係の説明は pp.17–18 にまたがる。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&内容&本巻\\\midrule pp.1–5&移動と商、局所的な同一視&序章、第3章\\pp.6–7&整数検査と等長の実現&第1、2、5章\\pp.7–9&定理4.3の二つの表&第3、4章\\pp.10–11&定理Bと出現回数による制限&第4章\\pp.11–12&定理Cと変換率&第5–7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{結び目の判定に関する補足}
+原典は D. Rolfsen, \textit{Knots and Links}（1976年）を引き、二本の組ひもの閉包の行列式を使う。本巻第1章では彩色に置き換えた。\foxref{J. Miller, \textit{Quandle Invariants of Knots and Links}}（2022年）本文 p.5 定理1、p.9 定義4で図の移動と彩色の規約を照合できる。
+\paragraph{どこで比較を仮定したか}
+\atgref{文献 [4] の12月11日公開版} pp.2–3 定理1.1と系1.2が第4–7章の平面の計算に対応する。第7章後半の上界は本巻の補足である。原典は第4節の別の計算に一様な量子汎関数を使う。また合流の高さに関する第7節と反復した閉路の第8節の定理Dでは、第4版は小行列式による補題7.3を使う。これらの論証を定理Cの応用として扱わない。
+\notice{読後の問い}{$k=2$ の $X$ の二回分で、各ブロックから一つずつ選ぶ方法では対角は九個になる。異なる二辺を選んだブロックでは、どの頂点で二つの番号を照合できるか。その照合で、さらに何個の対角を残せるか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
