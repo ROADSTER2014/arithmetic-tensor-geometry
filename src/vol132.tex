@@ -1,0 +1,863 @@
+% !TeX program = xelatex
+% 2027-01-02 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第132巻　算術テンソル幾何と有理写像の軌道とS単数　v01},pdfsubject={有理写像の軌道とS単数},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第132巻\quad 算術テンソル幾何と有理写像の軌道とS単数}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.01670v2}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.01670v2}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\gvoiref}[1]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\klsref}[1]{\href{https://arxiv.org/pdf/1406.1990}{#1}}
+\newcommand{\ccsaref}[1]{\href{https://creativecommons.org/licenses/by-sa/4.0/}{#1}}
+\newcommand{\hhf}{\widehat h_f}
+\newcommand{\hco}{h_{\mathrm{coeff}}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\UU}{\OO_{K,S}^{\times}}
+\newcommand{\Bad}{S_{\mathrm{bad}}}
+\newcommand{\ptw}{\mathcal P}
+\newcommand{\eev}{\varepsilon_v}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,132};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第132巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){有理写像の軌道とS単数};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){有理写像の軌道とS単数};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \i/\p in {1/3,2/5,3/17,4/257,5/65537,6/641}{
+\node[anchor=e,white]at(-35,{28-9*\i}){$\p$};
+\node[white]at({14*\i-42},28){$\i$};
+\foreach \j in {1,...,6}{
+\ifnum\i>\j \fill[white!30!ink]({14*\j-42},{28-9*\i})circle(.8);
+\else \ifnum\i=\j \fill[sun]({14*\j-42},{28-9*\i})circle(2.6);
+\else \fill[sea]({14*\j-42},{28-9*\i})circle(1.7);\fi\fi}}
+\draw[white!60!ink](-34,24)--(49,24);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle a_n=2^{2^n}-1,\qquad \det(\ord_{p_i}a_j)_{1\le i,j\le 6}=1$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+二を繰り返し二乗すると、どの項も二の冪である。ところが各項から一を引くと、前のどの項にもなかった素因数が毎回現れる。表紙の最後の行にある六百四十一は、六回目に初めて現れる素数の一つである。
+
+一般の有理写像に移ると、一歩ごとに新しい素因数が出るとは限らない。そこで、どの時刻を選び出せば乗法的に独立な値が残るかを考える。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Dave Goel, \orig{\textit{The Uniform Dynamical S-Unit Conjecture Holds with Linear Bounds; Dynamical Lang Captures Minimal Resultants}}（Hexagon 2612.01670v2）。Dave Goel の \sourcepageref{Hexagon 第2版}（履歴は2026年12月26日、著者の呼称は第3版、全27ページ）。人と AI による原稿で、登録時点で人が確認し理解した部分はないとの申告がある。本巻は定理1.1に絞った独自の解説である。
+\section*{前提と範囲}
+\bookref{8-Vojta予想}{第8巻}に関係する \gvoiref{OpenAI の未査読稿} の定理 A と系1.1を入力に読む。\bookref{55-有理前周期点の分類}{第55巻}の前周期点を最初に分ける。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{列は二乗の回数、行は素数。橙は初めて割り切る項、青緑はその後も割り切る項、小さい点は割り切らない項である。}
+\chapterfree{同じ階数を二つの行列から読む}\label{map}
+\noindent 軌道点の高さに比べて零点や極の高さが大きいときと、小さいときとで、使う行列を変える。どちらでも、独立な列の個数と群の階数を比較する。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　一を引いた列}\\初めて現れる素数\\積と三角行列};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　何を数えるか}\\単数と剰余類\\例外点};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　高さの尺度}\\小さい点の個数\\指数的な成長};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　近さを記す}\\局所近接度\\誤差の総和};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　独立な列}\\符号の相殺\\確率で間引く};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　五回の逆像}\\三点を選ぶ\\還元の良い場所};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　新しい素点}\\三点の不等式\\時刻の間隔};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　範囲を合わせる}\\中間の長さ\\一様性と下界};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第2章では原典の小点の定理を入力とし、第3–7章ではその入力と三点の不等式から、階数が一次で済む理由を追う。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　二乗するたびに一つ増えるもの}\label{zero}
+\Cl{原典 pp.17–18 第7節冒頭に関する本巻の例。$f(z)=z^2$、$x=2$、$R(z)=z-1$ とする。}
+\section{隣の項の商を取る}\label{product}
+$n$ 回の反復を $f^n$ と書く。$a_n=R(f^n(2))$ と置けば $a_0=1$。平方差を使って隣り合う二項を比べると
+\[\frac{a_{n+1}}{a_n}=2^{2^n}+1=:F_n,\qquad a_n=\prod_{j=0}^{n-1} F_j .\]
+$F_n$ はフェルマー数である。$i<n$ なら $F_i\mid a_n$ なので $F_n=a_n+2$ との公約数は二を割る。両者とも奇数だから異なるフェルマー数は互いに素である。
+\begin{center}\small\begin{tabular}{rrrl}\toprule $n$&$f^n(2)$&$a_n$&新しく掛けた数\\\midrule 0&2&1&空積\\1&4&3&3\\2&16&15&5\\3&256&255&17\\4&65536&65535&257\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$a_5$\\$2^{32}-1$};\node[alt,text width=31mm](b)at(4.6,0){$F_5$ を掛ける\\$641\cdot6700417$};\node[blk,text width=31mm](c)at(9.2,0){$a_6$\\$2^{64}-1$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$F_5$ は合成数である。互いに素という条件だけで、新しい素因数を一つ選ぶことができる。}
+\end{panel}
+\section{一行ずつ新しい素数を足す}\label{triangular}
+$i=1,\ldots,m$ ごとに $p_i\mid F_{i-1}$ となる素数を一つ選ぶ。$\ord_p$ は素数 $p$ が掛かる回数で、分母にあれば負で数える。
+\[(\ord_{p_i}a_j)_{i,j\le4}=\begin{pmatrix}1&1&1&1\\0&1&1&1\\0&0&1&1\\0&0&0&1\end{pmatrix}\qquad (p_i=3,5,17,257).\]
+一般に対角成分が正の上三角行列になる。$\prod a_j^{e_j}=1$ の両辺の付値を取ると、最下行から順に $e_m,\ldots,e_1$ が零になる。こうして $a_1,\ldots,a_m$ の乗法的独立性が従う。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\a in {1/3,2/15,3/255,4/65535}{
+\node[blk](n\i)at({2.9*\i},1.25){$\a$};}
+\foreach \i/\a in {1/3,2/5,3/17,4/257}{
+\node[alt](p\i)at({2.9*\i},-.9){$\a$};
+\foreach \j in {\i,...,4}{\draw[go](p\i)--(n\j);}}
+\end{tikzpicture}
+\captionof{figure}{下の素数から、それが割り切る上の数へ矢印を引いた。右端の素数から順に関係式の指数を決める。}
+\end{panel}
+\section{無限素点も数に入れる}\label{units}
+有理数体で $S=\{\infty,3,5,17\}$ を許す。$S$ 単数とは、分子と分母に現れる素数が $3,5,17$ に限られる零でない有理数である。列 $a_n$ では $1,3,15,255$ の四項だけが該当する。$n\ge4$ なら $257$ が必ず残る。
+\notice{引く前はどうか}{$R(z)=z$ に戻すと $\{\infty,2\}$ だけで無限個の相異なる点が条件を満たす。零と無限遠が逆向きにどう動くかを次に調べる。}
+\exercises
+\begin{exercise}
+$F_5$ が現れるのは何番目の積か。
+\end{exercise}
+\begin{proof}[解答]
+$a_6$。$a_n$ の積の最後の添字は $n-1$ である。
+\end{proof}
+\begin{exercise}
+$S$ に $257$ を加えると何項になるか。
+\end{exercise}
+\begin{proof}[解答]
+$a_4$ が加わり五項。$a_5$ 以降は $65537$ を因数に持つ。
+\end{proof}
+\begin{exercise}
+付値行列に $a_0$ を加えると何が起きるか。
+\end{exercise}
+\begin{proof}[解答]
+$a_0=1$ の列は零。列数は増えるが階数は変わらない。
+\end{proof}
+
+\chapter{軌道が乗法群に入る点}\label{c1}
+\Cl{原典 p.4 定理1.1、p.17 注意7.1。元の予想は \klsref{Krieger らの論文} の p.2、予想1.2。}
+\section{時刻と点と値を区別する}\label{distinct}
+\begin{definition}[前方軌道と例外点]
+射影直線をそれ自身に写す次数 $d\ge2$ の有理写像 $f$ を考える。$\OO_f(x)=\{f^n(x):n\ge0\}$ が有限なら $x$ を前周期点と呼ぶ。代数閉包上で $\bigcup_{j\ge0}f^{-j}(\beta)$ が有限のとき、$\beta$ は $f$ の例外点である。
+\end{definition}
+$z^2$ の $1$ は固定点だが、その逆像には二冪位数の根がすべて現れる。従って例外点ではない。$0,\infty$ はそれぞれ逆像が自分一つである。
+\begin{example}[一つの値を与える二点]
+$f(z)=z^2,\ x=-1,\ R(z)=z^2$ なら軌道は $-1,1$ の二点、値は $1$ だけ、これを与える時刻は無限個である。数え方の例として挙げたもので、$R$ の零点と極はどちらも例外点である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){軌道の列\\$-1,1,1,\ldots$};\node[alt,text width=31mm](b)at(4.6,0){相異なる点\\$\{-1,1\}$};\node[blk,text width=31mm](c)at(9.2,0){関数値の集合\\$\{1\}$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{定理の左辺では中央の集合の各点に条件を課す。右端で重複を除いた後では、二点の違いが分からなくなる。}
+\end{panel}
+\section{階数に比例する評価}\label{bound}
+$\Gamma\subset\Qa^\times$ の階数を $r=\dim_{\Q}(\Gamma\otimes_{\Z}\Q)$ とする。根の一はテンソル積を取ると消えるから、ねじれ部分は無限でもよい。$\alpha\in\Qa^\times$ に対し $\alpha\Gamma$ を乗法的剰余類と呼ぶ。
+\begin{theorem}[原典の定理1.1の主張]
+$[K:\Q]\le D$、$x\in\PP^1(K)$、$f,R\in K(z)$ の次数をそれぞれ $d\ge2,t\ge1$ とする。$R$ の零点または極のうち少なくとも一つは $f$ の例外点でないとする。このとき、原典が用いる有効な不等式の下で
+\[\#\{y\in\OO_f(x):R(y)\in\alpha\Gamma\}\le C_{\rm eff}(d,t,D)(1+r).\]
+定数は係数や $x,\alpha$ に依存しない。$R(y)=0,\infty$ は条件を満たさない。
+\end{theorem}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {-1,0,1,2,3,4}{\foreach \j in {0,...,2}{\fill[slate!35](1.55*\i,1.08*\j)circle(1.4pt);}}
+\foreach \i in {-1,0,1,2,3,4}{
+\fill[tealbook](1.55*\i,0)circle(2.7pt);
+\fill[coral](1.55*\i,1.08)circle(2.7pt);}
+\draw[ax](-2,-.46)--(6.7,-.46)node[right]{$\ord_2$};
+\draw[ax](-2,-.46)--(-2,2.63)node[above]{$\ord_3$};
+\node[right]at(6.45,0){$\langle2\rangle$};
+\node[right]at(6.45,1.08){$3\langle2\rangle$};
+\end{tikzpicture}
+\captionof{figure}{$\Gamma=\langle2\rangle$ と $\alpha=3$ の例。指数の格子では剰余類は平行移動で得られる。原点を加えて張る線形空間の次元は一つ増え得る。}
+\end{panel}
+\section{単数への二通りの読み替え}\label{specialization}
+すべての無限素点を含む有限集合 $S$ について $\UU$ を $S$ の外で付値零の元とする。単数定理により階数は $s-1$、ただし $s=\#S$。$\alpha=1$ と置けば上界は $C_{\rm eff}(d,t,D)s$ である。悪い還元をもつ素点をすべて $S$ に入れる必要はない。
+
+一方、体の次数を固定しない元の予想には、実素点と複素素点の個数を $r_1,r_2$ として
+\[[K:\Q]=r_1+2r_2\le2s,\qquad C(s,d)=C_{\rm eff}(d,1,2s)s\]
+を使う。後者を $s$ の一次式とは読めない。$R(z)=z$ で条件から外れるのは $0,\infty$ がともに例外点の場合である。
+\notice{二つの例外点}{二点の逆軌道の和集合を $T$ とすると $f^{-1}(T)\subset T$。全射性から等号で、各ファイバーは一点。各々は全分岐し、第5章の計算から $\#T\le2$。よって $0,\infty$ は固定または交換され、因子を見れば $f(z)=b z^{\pm d}$ となる。}
+\clearpage
+\exercises
+\begin{exercise}
+$f(z)=z^2,\ R(z)=z-1$ の極は例外点である。なぜ定理を使えるか。
+\end{exercise}
+\begin{proof}[解答]
+零点 $1$ が例外点でないためである。
+\end{proof}
+\begin{exercise}
+根の一全体の群に対して上界はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+階数は零なので $C_{\rm eff}(d,t,D)$。ねじれ元の個数は現れない。
+\end{proof}
+\begin{exercise}
+$\Q$ の $S$ 単数群で $S=\{\infty,2,7\}$ の生成元を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$-1,2,7$。自由部分の階数は二。
+\end{proof}
+\begin{exercise}
+無限素点だけを許す虚二次体では $2s$ の評価は鋭いか。
+\end{exercise}
+\begin{proof}[解答]
+複素素点一つで $s=1$、体の次数は二。等号である。
+\end{proof}
+
+\chapter{高さの原点をそろえる}\label{c2}
+\Cl{原典 pp.4–5 定理1.3、1.4、p.8 命題3.1、pp.12–13 第5節、pp.17–18 第7.1節。}
+\section{小さい点が少ないと何が分かるか}\label{small}
+$h$ は絶対対数高さで、有理数 $a/b$ なら既約表示で $\log\max(\abs a,\abs b)$。$f$ を共通因子のない同次式対で表し、その全係数を一つの射影点と見た高さを $\hco(f)$ と書く。
+\[M=1+\min_{\gamma\in\PGL_2(K)}\hco(\gamma f\gamma^{-1}),\qquad \hhf(P)=\lim_{j\to\infty}d^{-j}h(f^j(P)).\]
+最小値は次数と高さが有界な点の有限性から達せられる。標準高さ $\hhf$ は一歩で $d$ 倍され、座標と点を同時に移しても変わらない。
+\begin{prop}[小点の評価からの帰結]
+原典の定理1.3に従い、$\hhf(P)\le c_dM$ を満たす $K$ 有理点は高々 $L=B_{\rm eff}(d,D)$ 個と仮定する。前周期点も高々 $L$ 個である。軌道が無限なら
+\[u:=\hhf(x)> c_d d^{-L}M.\]
+\end{prop}
+\begin{proof}
+前周期点の高さは零。無限軌道でこの下界に反すると $x$ から $f^L(x)$ まで相異なる $L+1$ 点がすべて小点になる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$u\le c_dd^{-L}M$};\node[alt,text width=31mm](b)at(4.6,0){$d^iu\le c_dM$\\$0\le i\le L$};\node[blk,text width=31mm](c)at(9.2,0){$L+1$ 個の小点\\矛盾};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後の点も数える。この一個が厳密な不等号を与える。}
+\end{panel}
+\section{原典の小点の評価はどこから来たか}\label{amplification}
+原典第5節は小さい点とその像の集合から相異なる四点を選び、複比 $t$ を作る。補間と行列式による平均評価から、良い素点で $0,1,\infty$ に当たる重み $N_g(t)$ が
+\[\tfrac12 h(t)-N_g(t)\ge aM/4\]
+を満たす複比が十分多い場合を取り出す。ここで $a>0$ は原典の定数である。$m$ 個選んで積 $(\PP^1)^m$ 上で切断型不等式を使うと、高さは和になるが、同じ悪い素点の重みは一度しか払わない。判別式も一度でよい。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\x in {1/1,2/3,3/5,4/7}{
+\node at(\x,1.3){$t_{\i}$};
+\fill[coral](\x,.54)circle(2.6pt);
+\draw[go](\x,.35)--(4,-.75);}
+\node[blk]at(4,-1.05){一つの素点 $v$};
+\node[alt,align=left]at(9.9,.26){高さは四項\\接触は一回};
+\end{tikzpicture}
+\captionof{figure}{四つの座標が同じ場所で境界に当たる例。積の境界全体で切断する。この性質が原典の小点の定理に必要になる。}
+\end{panel}
+例外集合の定義式より大きい格子を使う。各変数の次数が $\#X$ 未満の多項式が $X^m$ で消えるなら、一変数ずつ根の個数を数えて恒等的に零。従って適切な組を例外集合の外で選べる。平均評価や残る有界高さの場合の証明は原典に譲る。
+\section{無限遠を零点と極から外す}\label{normalize}
+最小を達成する座標で、$0,\ldots,2t$ のうち $R$ の零点でも極でもない $b$ を選ぶ。$\tau(z)=1/(z-b)$ でここを無限遠へ送る。合成した変換 $\gamma$ で $f,x,R$ を
+\[f_1=\gamma f\gamma^{-1},\qquad x_1=\gamma(x),\qquad R_1=R\circ\gamma^{-1}\]
+とすれば $R$ の観測値は変わらない。$b$ の範囲から $1+\hco(f_1)\ll_{d,t}M$。命題3.1の高さ比較 $\abs{h-\widehat h_{f_1}}\ll_d 1+\hco(f_1)$ と最初の下界を合わせると
+\[y_n=f_1^n(x_1),\quad U_n=d^nu,\qquad 1+\hco(f_1)\le Au,\quad 1+h(y_n)\le AU_n\]
+となる $A=A(d,t,D)\ge2$ がある。以下では無限軌道だけを扱う。$y_n=\infty$ は高々一度なので別に数える。
+\clearpage
+\exercises
+\begin{exercise}
+$f=z^2$ のとき $\hhf(2)$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$2^{-j}h(2^{2^j})=\log 2$ より $\log2$。
+\end{proof}
+\begin{exercise}
+複比を使う際に積で切断しないと何が困るか。
+\end{exercise}
+\begin{proof}[解答]
+悪い素点での同じ接触を $m$ 回足すと、その項も $m$ に比例して大きくなり、左辺の増加で抑える議論が失われる。
+\end{proof}
+\begin{exercise}
+$R=z-1$ に $\tau=1/z$ を使うとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$R_1(w)=(1-w)/w$。零点は一、極は零、無限遠の値は $-1$。
+\end{proof}
+\begin{exercise}
+なぜ $1/u\le A$ と言えるか。
+\end{exercise}
+\begin{proof}[解答]
+$1\le1+\hco(f_1)\le Au$ である。
+\end{proof}
+
+\chapter{近接度を行列にする}\label{c3}
+\Cl{原典 pp.18–19 式(16)–(20)、命題7.2、pp.24–25 補題 A.2。以下では $1$ ノルムを成分の絶対値の総和とする。}
+\section{定数を剰余類に吸収する}\label{factor}
+無限遠で零にも極にもならないので、相異なる有限点を $\beta_1,\ldots,\beta_q$ として
+\[R_1(z)=c Q(z),\qquad Q(z)=\prod_{a=1}^q(z-\beta_a)^{m_a},\qquad \sum_a m_a=0,\quad\sum_a\abs{m_a}=2t .\]
+各 $m_a$ は零でない整数。$B=\max h(\beta_a)$ と置く。定数 $c$ を除くために $\Gamma'=\langle\alpha/c,\Gamma\rangle$ を使う。条件を満たす有限点では $Q(y_n)\in\Gamma'$。階数は高々 $r+1$ である。
+
+計算する体 $K_0$ は規格化した $f_1$ の係数と $x_1$ の有限座標と $\beta_a$ が生成する体。分子・分母を別々に分解して $[K_0:\Q]\le D(t!)^2$ となる。元の体 $K$ を丸ごと使わない理由は第5章で分かる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){定数を外す\\$R_1=cQ$};\node[alt,text width=31mm](b)at(4.6,0){群を広げる\\$\Gamma'$};\node[blk,text width=31mm](c)at(9.2,0){対数に移す\\次元 $\le r+1$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$h(c)$ を評価に入れずに済む。$\alpha/c$ 自身は $K_0$ の元でなくてよい。}
+\end{panel}
+\section{一つの場所での近さと全体の高さ}\label{local}
+$K_0$ の素点 $v$ で、通常の絶対値または $\abs p_v=p^{-1}$ を延長し、局所次数を全次数で割った重みを $w_v$ とする。無限素点の指示関数を $\eev$ として、異なる有限点に
+\[P_v(z,b)=\log^+\abs z_v+\log^+\abs b_v-\log\abs{z-b}_v+\eev\log2\]
+を割り当てる。ここで $\log^+a=\log\max(1,a)$。三角不等式により $P_v\ge0$、積公式により $\sum_v w_v P_v(z,b)=h(z)+h(b)+\log2$ である。
+\begin{example}[$z=4,\ b=1$ の場合]
+有限素点では三だけで $\log3$ が現れる。無限素点では $\log(8/3)$。足すと $\log8=h(4)+h(1)+\log2$ になる。
+\end{example}
+さらに二点が同じ $b$ に近いと互いにも近い。すなわち
+\[\min(P_v(z,b),P_v(z',b))\le P_v(z,z')+\eev\log2.\]
+実際、同次座標の最大ノルムを一にし、$b$ の絶対値一の成分を $b_l$ とする。$b_l(z\wedge z')=z_l(b\wedge z')-z'_l(b\wedge z)$ に三角不等式を使う。$\wedge$ は二行二列の行列式で、規格化で生じる分母が $\log^+$ の二項になる。
+\section{前半の点を並べる}\label{matrix}
+$p=1/(4t),\ \delta=p/(10^4t)$ とする。条件を満たす有限点のうち $U_n\le\delta B/(2A)$ のものを時刻順に $z_1,\ldots,z_k$ とする。$d\ge2$ だから最後から幾何級数で遡って
+\[\sum_{i=1}^k(1+h(z_i))\le\delta B .\]
+行を素点、列を点として行列 $W$ を作る。$\sum m_a=0$ のおかげで
+\[W_{vi}=\sum_a m_aw_vP_v(z_i,\beta_a)=-w_v\log\abs{Q(z_i)}_v+\sum_a m_aw_v\log^+\abs{\beta_a}_v .\]
+第一項は $\Gamma'\cap K_0^\times$ の対数像にあり、第二項は共通の列。従って実階数は高々 $r+2$ である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\x in {1/0,2/1.6,3/3.2,4/4.8}{
+\node at(\x,1.3){$z_{\i}$};\draw[slate!35](\x-.72,1)--(\x-.72,-1.35);}
+\foreach \i/\v in {1/.65,2/.33,3/.08,4/.15}{\fill[tealbook]({1.6*\i-1.95},0)rectangle++(.56,\v);}
+\foreach \i/\v in {1/-.28,2/-.19,3/-.91,4/-.31}{\fill[coral]({1.6*\i-1.79},0)rectangle++(.56,\v);}
+\draw[ax](-.72,0)--(5.65,0);
+\node[blk]at(8.25,.54){零点から $z_1$};
+\node[alt]at(8.25,-.77){極から $z_3$};
+\end{tikzpicture}
+\captionof{figure}{一つの場所で零点と極を一つずつ考えた模式図。上は正、下は負。各点 $\beta_a$ について近接度最大の列だけを残すと、この行には高々二列分の寄与が残る。}
+\end{panel}
+\clearpage
+\exercises
+\begin{exercise}
+$Q=(z-1)^2/(z+3)^2$ の $q,t,B$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$q=2,\ t=2,\ B=\log3$。
+\end{proof}
+\begin{exercise}
+$P_5(16,1)$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$16-1=15$ は五で一回割れるから $\log5$。
+\end{proof}
+\begin{exercise}
+$B=0$ のとき前半に属する点はあるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。$U_n=d^nu>0$ である。
+\end{proof}
+\begin{exercise}
+$W$ の列の差だけを取ると階数の上界はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+共通列が消え、対数像の次元は高々 $r+1$。さらに二値の商が $\Gamma$ に入るので高々 $r$ まで下がる。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{少数の列が支える行を使う}\label{c4}
+\Cl{原典 pp.18–20 命題7.2の証明。$k\ge10^4t^2$ として議論する。前半に点があれば $1\le\delta B/2$ なので $B\ge4$。}
+\section{各場所で最も近い点だけを残す}\label{discard}
+$(v,a)$ ごとに $P_v(z_i,\beta_a)$ が最大の添字 $i^*$ を一つ選ぶ。$W$ の和のうち $i=i^*$ の項だけ残した行列を $V$ と書く。一行で残るのは高々 $q\le2t$ 列である。
+\begin{lemma}[捨てる量]
+消した項の絶対値の総和 $D_0$ は $2tk\delta B$ 以下。従って $\norm{W-V}_1\le2tk\delta B$ である。
+\end{lemma}
+\begin{proof}
+$a$ を固定する。$i\ne i^*$ の近接度は $P_v(z_i,z_{i^*})+\eev\log2$ 以下。$i^*$ は場所で変わるので、各場所で全ての非順序対の和に拡大してから足す。高さの項は $(k-1)\sum_i h(z_i)$ で、$\log2$ の係数は $\binom{k}{2}+k-1\le k(k-1)$。従って $k\delta B$ 以下。最後に $\abs{m_a}$ を掛けて足す。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){各行に $k$ 列\\多数の小さい値};\node[alt,text width=31mm](b)at(4.6,0){各 $\beta_a$ の\\最大だけ選ぶ};\node[blk,text width=31mm](c)at(9.2,0){非零は各行で\\高々 $2t$ 列};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{選んだ列が二つの零点で同じでもよい。場所ごとの選択を固定してから誤差を合計する。}
+\end{panel}
+\section{符号が打ち消し合っても残る量}\label{cancel}
+消す前の各列は、符号を外して足せば、高さ $B$ の $\beta_a$ 一つからだけでも $B$ 以上を受け取る。残した項の正負が同じ成分で出会うと、その一部が消える。正の和が $P$、負の絶対値の和が $N$ なら損は $2\min(P,N)$ である。
+
+これは二つずつ組にした絶対値の小さい方の総和の二倍以下である。絶対値が最大の項を他符号の全項と組にするだけでよい。固定した $(a,b)$ が同じ列に残るのは一つの場所で高々一回だから、第3章の近接度比較で全損失は
+\[2\sum_{a<b}\abs{m_am_b}\big(h(\beta_a)+h(\beta_b)+2\log2\big)\le 12t^2 B .\]
+列を $V_i$ と書けば、$\sum_i\pos{B-\norm{V_i}_1}\le D_0+12t^2B<kB/8$。故に少なくとも $3k/4$ 列はノルムが $B/2$ 以上である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {1,...,6}{
+\pgfmathtruncatemacro{\j}{mod(\i,6)+1}
+\node[circle,draw=tealbook,fill=mist,inner sep=4pt](n\i)at({60*\i}:1.58){$\i$};}
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/1}{\draw[slate](n\i)--(n\j);}
+\foreach \i in {1,2,4}{\node[circle,draw=coral,fill=sand,inner sep=4pt] at(n\i){$\i$};}
+\node[alt,align=left] at(6.1,.68){選んだ列 $1,2,4$\\共有する行 $(1,2)$};
+\node[blk,align=left] at(6.1,-.78){列 $4$ は両側の行を\\単独で使える};
+\end{tikzpicture}
+\captionof{figure}{六つの列が円周上で隣の列とだけ一行ずつ共有する例。各頂点を独立に確率 $1/4$ で選ぶと、両隣が選ばれない選択頂点の期待個数は $6(1/4)(3/4)^2=27/32$。}
+\end{panel}
+\section{誤差を戻しても独立な列}\label{random}
+大きな列を独立に確率 $p$ で選ぶ。ある列 $i$ を選んだ条件下で、その非零の行を他の選択列と共有する確率は、各行で高々 $(2t-1)p$、従って $1/2$ 未満である。共有行にある質量の期待値は全体の半分未満。マルコフの不等式により、共有分が四分の三以上になる確率は三分の二未満である。
+
+従って、単独で使える行に $B/8$ 以上残る列を少なくとも $pk/4$ 本取れる。$\norm{W_i-V_i}_1\ge B/16$ の列は高々 $32tk\delta<pk/8$ 本。これを除いた集合を $J$ とする。
+\[\norm{\sum_{i\in J}c_iW_i}_1\ge \sum_{i\in J}\abs{c_i}\big(B/8-\norm{W_i-V_i}_1\big).\]
+実際、各列の専用の行の和集合に制限し、$V$ については絶対値をそのまま足せる。誤差は全行での総和で抑えた。非自明な係数なら右辺は正。故に
+\[pk/8\le\#J\le r+2,\qquad k\le\max\{10^4t^2,32t(r+2)\}.\]
+最後に最初の仮定を外した。確率は列を選べることの証明にだけ使っている。
+\clearpage
+\exercises
+\begin{exercise}
+誤差で落ちる列数の $32$ はどこから出るか。
+\end{exercise}
+\begin{proof}[解答]
+$2tk\delta B$ を $B/16$ で割った係数である。
+\end{proof}
+\begin{exercise}
+$7,-5,-1$ の相殺による損は。
+\end{exercise}
+\begin{proof}[解答]
+絶対値の和は十三、和の絶対値は一。損は十二。
+\end{proof}
+\begin{exercise}
+行ごとの共有事象の独立性は必要か。
+\end{exercise}
+\begin{proof}[解答]
+不要。共有する質量の期待値には期待値の線形性を使う。
+\end{proof}
+\begin{exercise}
+$t=2$ なら $p$ と $8/p$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$p=1/8$、$8/p=64$ である。
+\end{proof}
+
+\chapter{五歩遡って三つの点を選ぶ}\label{c5}
+\Cl{原典 p.25 補題 A.3(1)、p.20 命題7.3、p.9 補題3.2、p.24 補題 A.1。ここからは軌道の後半を扱う。}
+\section{一点のファイバーはいくつあるか}\label{depth}
+$\beta$ を $f_1$ の例外点でない零点または極から選び、$T_j=f_1^{-j}(\beta)$ と置く。全射性により $\#T_j$ は減少しない。リーマン・フルヴィッツの公式で $\sum_P(e_P-1)=2d-2$。逆像が一点しかない値一つで $d-1$ を使うので、そのような値は高々二つである。
+\begin{lemma}[五歩の補題]
+$T_5$ は相異なる三点を含む。
+\end{lemma}
+\begin{proof}
+$T_3$ まで一点ずつなら $T_0,T_1,T_2$ はすべて一点だけの逆像をもつ値からなる。どこかで同じ集合が現れ、逆像の列は以降繰り返す。これは例外点でないことに反する。よって $\#T_3\ge2$。
+
+それでも $\#T_5\le2$ なら $T_3,T_4,T_5$ はすべて二点。$T_3$ と $T_4$ のどの点の逆像も一点だけである。該当する値は高々二つだから $T_3=T_4$。再び逆像の和集合が有限になってしまう。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\s in {0/1,1/1,2/2,3/3,4/6,5/11}{
+\fill[tealbook!77](2*\i-.47,0)rectangle(2*\i+.47,.24*\s);
+\node[above] at(2*\i,.24*\s){$\s$};
+\node[below]at(2*\i,0){$T_{\i}$};}
+\draw[ax](-.72,0)--(11,0);
+\end{tikzpicture}
+\captionof{figure}{$f_1(z)=z^2-1,\ \beta=-1$ の例。$-1\leftarrow0\leftarrow\{-1,1\}$ と始まる。各段の相異なる根の数は $1,1,2,3,6,11$。五歩は全写像に共通の十分な深さである。}
+\end{panel}
+\section{どの体の判別式が必要か}\label{field}
+$\theta_1,\theta_2,\theta_3\in T_5$ を相異なる三点とし、$K_0$ にこの三点の有限座標を添加した体を $E$ と置く。各々の次数は高々 $d^5$。従って
+\[[E:\Q]\le D_2:=D(t!)^2d^{15}.\]
+$\widehat h_{f_1}(\theta_i)=d^{-5}\widehat h_{f_1}(\beta)$ と高さ比較で $h(\theta_i)\ll B+u$。ここから先の $\ll$ の定数は $d,t,D$ だけによる。$K_0$ を生成する数も高さが $O(B+u)$ であり、個数も有界だから、原典の補題 A.1で
+\[d(E):=\frac{\log\abs{\operatorname{Disc}(E)}}{[E:\Q]}\ll B+u .\]
+$K$ に余分な二次拡大を含めても写像は変わらない。次数だけで判別式を抑えようとすると、こうした無関係な拡大の寄与が残ってしまう。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$K_0$\\係数と点から作る};\node[alt,text width=31mm](b)at(4.6,0){$E$\\三点を添加};\node[blk,text width=31mm](c)at(9.2,0){判別式\\$d(E)\ll B+u$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{分解体全体が必要なのは $R_1$ の零点と極の計算。反復逆像からは三点の座標だけを加える。}
+\end{panel}
+\section{取り除く場所を先に決める}\label{good}
+有限素点 $v$ の重みを $\nu_v=\log\#\kappa(v)/[E:\Q]$ とする。次のいずれかが起こる場所を $\Bad$ とする。
+\begin{center}\small\begin{tabular}{ll}\toprule 原因&重みの和を抑える量\\\midrule $f_1$ の同次式対が良い還元を持たない&係数と終結式の高さ\\ある $\beta_a$ が整でない&$h(\beta_a)$\\異なる $\beta_a,\beta_b$ が還元で一致する&二点の近接度の和\\異なる $\theta_i,\theta_j$ が還元で一致する&二点の近接度の和\\\bottomrule\end{tabular}\end{center}
+終結式が単元で係数が整なら還元しても共通零点がない。近接度は還元が一致するとき少なくとも一回の重みを与える。原典の補題3.2、A.2により $\sum_{v\in\Bad}\nu_v\ll B+u$。$\Bad$ は単数を定める $S$ と別に取る。
+\clearpage
+\exercises
+\begin{exercise}
+$z^2-1$ の例で $T_3$ の点を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$z^2-1=\pm1$ より $0,\sqrt2,-\sqrt2$。
+\end{proof}
+\begin{exercise}
+この例で次の段の個数を出す漸化式は。
+\end{exercise}
+\begin{proof}[解答]
+有限点の各逆像は通常二点で $-1$ のときだけ一点。従って $\#T_{j+1}=2\#T_j-\ind_{\{-1\in T_j\}}$。
+\end{proof}
+\begin{exercise}
+$f_1=z^2,\ \beta=1$ なら $T_5$ は何点か。
+\end{exercise}
+\begin{proof}[解答]
+$z^{32}=1$ の相異なる三十二点。
+\end{proof}
+\begin{exercise}
+一点の座標が無限遠のときは体に何を添加するか。
+\end{exercise}
+\begin{proof}[解答]
+何も加えなくてよい。$[1:0]$ は既に有理点である。
+\end{proof}
+
+\chapter{付値の台に新しい場所を見つける}\label{c6}
+\Cl{原典 pp.7–8 定理2.2(3)、p.20 命題7.3。$n\ge5$、$y_n$ は条件を満たす有限点とする。}
+\section{三点に当たると何が起きるか}\label{marks}
+$\mu\in\PGL_2(E)$ で $(\theta_1,\theta_2,\theta_3)$ を $(0,1,\infty)$ へ送る。全て有限なら
+\[\mu(z)=\frac{(z-\theta_1)(\theta_2-\theta_3)}{(z-\theta_3)(\theta_2-\theta_1)} .\]
+無限遠を含むときは差を同次座標の行列式に置き換える。$w=\mu(y_{n-5})$ とすると $w$ は三点のどれでもない。一致すれば五歩先で $y_n=\beta$ となり、条件に反するからである。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](x)at(0,1.22){$y_{n-5}$};
+\node[alt](y)at(5,1.22){$y_n$};
+\node[blk](z)at(0,-1.18){$\theta_i$};
+\node[alt](u)at(5,-1.18){$\beta$};
+\draw[go](x)--node[above]{$f_1^5$}(y);
+\draw[go](z)--node[above]{$f_1^5$}(u);
+\foreach \a/\b in {x/z,y/u}{\draw[dashed,slate](\a)--node[fill=white]{$\equiv_v$}(\b);}
+\node[blk](t)at(9.5,0){$\ord_v Q(y_n)\ne0$};
+\draw[go](5.7,0)--(t);
+\end{tikzpicture}
+\captionof{figure}{良い還元のもとで左の合同を右へ送る。ほかの零点と極が同じ場所に還元されないことが、右端での相殺を防ぐ。}
+\end{panel}
+$v\notin\Bad$ では三点は還元後も異なり、$\mu$ の式も還元できる。$w$ が還元で標点に当たれば、上の図より
+\[\ord_v Q(y_n)=m_\beta\ord_v(y_n-\beta)\ne0 .\]
+ここで $m_\beta$ は $\beta$ に対応する指数である。極で負になっても構わない。
+\section{一回だけ数えた素点の重み}\label{weight}
+$N(w)$ を、還元で $0,1,\infty$ のどれかに当たる有限素点の重みの和とする。原典の定理2.2(3)を次数上限 $D_2$、誤差係数 $\eta=1$ で使うと
+\[h(w)\le2\big(N(w)+d(E)+C_{\rm 3mk}(D_2,1)\big).\]
+$\mu^{-1}$ の係数高さは三点の高さの和の定数倍に定数を加えた量で抑えられ、$u\ge1/A$ だから $h(w)\ge d^{-5}U_n-O(B+u)$。悪い場所を除いて
+\[H_n:=\sum_{\ord_v Q(y_n)\ne0}\nu_v\ \ge\ \frac{U_n}{2d^5}-C_1(B+u) .\]
+ここで和は有限素点だけ。逆に台の各素点の重みに付値の絶対値を掛けても小さくならないので
+\[H_n\le 2h(Q(y_n))\le 4t(AU_n+B+\log2)\le C_2(U_n+B).\]
+従って $U_n\ge4d^5(1+C_1)(B+u)$ という後半の範囲では
+\[\frac{U_n}{4d^5}\le H_n\le2C_2U_n.\]
+\section{同じ剰余類の中で新しければよい}\label{spaced}
+$2C_2/(d^g-1)<1/(4d^5)$ となる正整数 $g$ を選ぶ。時刻を $g$ で割った余りごとに分け、同じ余りの後半の点を時刻順に並べる。一つの時刻 $n$ より前のこの列の重みを足すと
+\[\sum_{\substack{j<n\\\text{同じ列}}}H_j\le 2C_2 U_n\sum_{a\ge1}d^{-ag}< U_n/(4d^5)\le H_n .\]
+従って以前の和集合に属さない素点を一つ選べる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$n_1$\\$v_1$ を選ぶ};\node[alt,text width=31mm](b)at(4.6,0){$n_2$\\$v_2$ は第一列で零};\node[blk,text width=31mm](c)at(9.2,0){$n_3$\\$v_3$ は前二列で零};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{行は選んだ素点。列は時刻。選んだ素点は、別の剰余類の時刻で既に使われていてもよい。}
+\end{panel}
+付値行列 $(\ord_{v_i}Q(y_{n_j}))$ は対角が非零の上三角行列。列の元は $\Gamma'\cap E^\times$ に属し、その付値像の階数は高々 $r+1$。従って同じ剰余類に属する時刻は高々 $r+1$ 個で、全部で $g(r+1)$ 個以下になる。
+\clearpage
+\exercises
+\begin{exercise}
+$\beta$ が二位の極で $\ord_v(y_n-\beta)=3$ なら対応する付値は。他の因子は単元とする。
+\end{exercise}
+\begin{proof}[解答]
+$-2\cdot3=-6$。
+\end{proof}
+\begin{exercise}
+$\Q$ で $Q(y_n)=12/25$ のとき $H_n$ は。
+\end{exercise}
+\begin{proof}[解答]
+$2,3,5$ を一度ずつ数えて $\log30$。
+\end{proof}
+\begin{exercise}
+仮に $d=2,C_2=1$ なら条件を満たす最小の $g$ は。
+\end{exercise}
+\begin{proof}[解答]
+$2^g-1>256$ が必要なので九。
+\end{proof}
+\begin{exercise}
+ここで全軌道に対する原始素因子を得たと言えるか。
+\end{exercise}
+\begin{proof}[解答]
+言えない。比較したのは同じ剰余類で条件を満たす後半の先行点だけである。
+\end{proof}
+
+\chapter{三つの範囲と一次の上界}\label{c7}
+\Cl{原典 p.20 第7.4節、p.17 注意7.1、p.4 定理1.1。最後に序章の列で下界も調べる。}
+\section{高さの比で中間を数える}\label{middle}
+$y_n=\infty$ と $n<5$ を先に除いておく。$V_0=\delta B/(2A)$、$V_1=4d^5(1+C_1)(B+u)$ と置く。中間は $V_0<U_n<V_1$。時刻に等差で刻みを入れると、高さには等比で刻みが入る。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](0,0)--(11.9,0)node[right]{$\log U$};
+\draw[tealbook,line width=1.8pt](0,.43)--(3.4,.43);
+\draw[coral,line width=1.8pt](3.4,.43)--(7.9,.43);
+\draw[tealbook,line width=1.8pt](7.9,.43)--(11.55,.43);
+\foreach \x in {.32,1.26,...,11.6}{\fill[ink](\x,0)circle(2pt);}
+\foreach \x/\a in {3.4/0,7.9/1}{\draw[slate](\x,.78)--(\x,-.3)node[below]{$\log V_{\a}$};}
+\foreach \x/\a in {1.6/前半,5.65/中間,9.75/後半}{\node at(\x,1.1){\a};}
+\end{tikzpicture}
+\captionof{figure}{$B>u$ の模式図。黒点の間隔は $\log d$。橙色の長さが $B$ によらず抑えられれば、黒点の数も抑えられる。}
+\end{panel}
+$B>u$ のとき $V_1/V_0<16Ad^5(1+C_1)/\delta$。$B\le u$ のときは $V_0$ で割らず、$d^n<8d^5(1+C_1)$ を使う。よっていずれも高々
+\[L_0=1+\floor{\log_d\left(16Ad^5(1+C_1)/\delta\right)}\]
+個。$B=0$ の場合も後者に含めた。
+\section{四つの見積もりを足す}\label{total}
+\begin{center}\small\begin{tabular}{lll}\toprule 対象&個数の上界&理由\\\midrule 別に除いた点&$1+5$&無限遠と最初の五歩\\前半&$\max(10^4t^2,32t(r+2))$&近接度の行列\\中間&$L_0$&高さの比\\後半&$g(r+1)$&付値の行列\\\bottomrule\end{tabular}\end{center}
+$1+r\ge1$ と $r+2\le2(r+1)$ を使えば、例えば
+\[C_{\rm eff}=\max\{L,\ 6+10^4t^2+64t+L_0+g\}\]
+で足りる。最初の $L$ は前周期点用である。これは入力となる諸定数からの組み立て方で、実用的な数値が小さいことを意味しない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){積の不等式\\小点を抑える};\node[alt,text width=31mm](b)at(4.6,0){高さの比較\\開始時の下界};\node[blk,text width=31mm](c)at(9.2,0){後半ではさらに\\三点の不等式};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{三点版だけで定理1.1全体を導いたとは言えない。前半の範囲を定める $A$ にも小点の評価が入る。}
+\end{panel}
+\section{任意の階数で等しい個数を実現する}\label{sharp}
+\begin{prop}[本巻の例の正確な個数]
+序章で $\Gamma_m=\langle a_1,\ldots,a_m\rangle$ と置く。$m=0$ のときは自明群。階数は $m$、$R(y)\in\Gamma_m$ となる軌道点はちょうど $m+1$ 個である。
+\end{prop}
+\begin{proof}
+階数は序章の上三角行列から従う。$a_0=1$ と最初の $m$ 個は入る。$n>m$ なら $F_m$ の任意の素因数で $\ord_p(a_n)>0$。$\Gamma_m$ の全元で同じ付値は零だから、それ以降は一つも入らない。
+\end{proof}
+$R=(z-1)^t$ でも各付値が $t$ 倍されるだけで同じ例になる。従って一般の乗法群で $1+r$ の次数を下げることはできない。$F_m$ がいくつの素数に分かれるかは別の問題なので、この議論だけから $S$ 単数に限った最良定数は分からない。
+\exercises
+\begin{exercise}
+$B=u$ のときどの上界を使うか。
+\end{exercise}
+\begin{proof}[解答]
+$B\le u$ として $d^n<8d^5(1+C_1)$ を使えばよい。
+\end{proof}
+\begin{exercise}
+$g=9,r=2$ なら後半は高々何点か。
+\end{exercise}
+\begin{proof}[解答]
+一剰余類三点、九類で二十七点。
+\end{proof}
+\begin{exercise}
+序章の $\Gamma_2$ を素数で書け。
+\end{exercise}
+\begin{proof}[解答]
+$\langle3,15\rangle=\langle3,5\rangle$ である。
+\end{proof}
+\begin{exercise}
+$\Gamma_6$ は $641$ を含むか。
+\end{exercise}
+\begin{proof}[解答]
+含まない。$641$ と $6700417$ での付値は全生成元で等しいが、$641$ 自身では異なる。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{軌道と高さ}
+\begin{indexsheet}
+\indexrow{product}{orbit values}{軌道に沿った値}{17 注意7.1}
+\indexrow{triangular}{upper-triangular}{上三角}{20 命題7.3}
+\indexrow{units}{finite place set}{有限個の素点の集合}{4 定理1.1}
+\indexrow{distinct}{distinct orbit points}{相異なる軌道点}{1 概要}
+\indexrow{distinct}{nonexceptionality}{非例外性}{17 注意7.1}
+\indexrow{bound}{multiplicative subgroup}{乗法部分群}{4 定理1.1}
+\indexrow{bound}{arbitrary torsion}{任意のねじれ部分}{4 定理1.1}
+\indexrow{specialization}{bad-reduction restrictions}{悪い還元についての制限}{4 定理1.1}
+\indexrow{specialization}{uniform bound}{一様上界}{4 定理1.1}
+\indexrow{small}{minimal K-model scale}{最小モデルの尺度}{4 第1節}
+\indexrow{small}{wandering point}{軌道が無限の点}{5 定理1.4}
+\indexrow{amplification}{Product amplification}{積による増幅}{12 図2}
+\indexrow{amplification}{Cartesian grid}{直積格子}{13 第5節}
+\indexrow{normalize}{Height comparison}{高さの比較}{8 命題3.1}
+\indexrow{normalize}{Binomial expansion}{二項展開}{18 第7.1節}
+\end{indexsheet}
+\clearpage
+\section*{近接度と列の独立性}
+\begin{indexsheet}
+\indexrow{factor}{distinct finite zeros and poles}{異なる有限の零点と極}{18 第7.1節}
+\indexrow{factor}{multiplicities}{重複度}{18 第7.1節}
+\indexrow{local}{affine proximity}{アフィン近接度}{24 補題 A.2}
+\indexrow{local}{product formula}{積公式}{25 補題 A.2}
+\indexrow{local}{Plücker identity}{プリュッカーの恒等式}{25 補題 A.2}
+\indexrow{matrix}{geometric series}{幾何級数}{18 命題7.2}
+\indexrow{matrix}{column-independent vector}{列に依存しないベクトル}{18 命題7.2}
+\indexrow{discard}{sparse matrix}{疎行列}{19 命題7.2}
+\indexrow{discard}{maximal entries}{最大の成分}{19 命題7.2}
+\indexrow{discard}{discarded unsigned mass}{捨てた絶対値の和}{19 命題7.2}
+\indexrow{cancel}{sign cancellation}{符号による相殺}{19 命題7.2}
+\indexrow{random}{random subset}{無作為に選ぶ部分集合}{19 命題7.2}
+\indexrow{random}{linearity of expectation}{期待値の線形性}{19 命題7.2}
+\indexrow{random}{conditional probability}{条件付き確率}{19 命題7.2}
+\indexrow{random}{linearly independent}{一次独立}{20 命題7.2}
+\end{indexsheet}
+\clearpage
+\section*{逆像と付値}
+\begin{indexsheet}
+\indexrow{depth}{singleton fiber}{一点だけのファイバー}{25 補題 A.3}
+\indexrow{depth}{surjectivity}{全射性}{25 補題 A.3}
+\indexrow{field}{Discriminant bound}{判別式の上界}{24 補題 A.1}
+\indexrow{field}{finite coordinates}{有限座標}{20 命題7.3}
+\indexrow{good}{good reduction}{良い還元}{20 命題7.3}
+\indexrow{good}{collide modulo}{還元で一致する}{20 命題7.3}
+\indexrow{marks}{matrix height}{行列の高さ}{20 命題7.3}
+\indexrow{weight}{Three-marked line}{三標点付き直線}{8 定理2.2}
+\indexrow{weight}{support weight}{台の重み}{20 命題7.3}
+\indexrow{spaced}{residue class}{剰余類}{20 命題7.3}
+\indexrow{spaced}{fresh place}{新しい素点}{20 命題7.3}
+\indexrow{spaced}{valuation map}{付値写像}{20 命題7.3}
+\indexrow{middle}{middle hits}{中間の該当点}{20 第7.4節}
+\indexrow{total}{disjoint ranges}{互いに素な範囲}{20 第7.4節}
+\indexrow{sharp}{exact rank}{ちょうどの階数}{17 注意7.1}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Dave Goel, \orig{\textit{The Uniform Dynamical S-Unit Conjecture Holds with Linear Bounds; Dynamical Lang Captures Minimal Resultants}}（Hexagon 2612.01670v2）。
+
+\paragraph{原典を読む順番}
+\orig{Goel の原稿} の p.1 の日付は初版の2026年12月13日である。ここでは \sourcepageref{Hexagon の第2版} に登録された著者版第3版を参照した。原典の利用条件は \ccsaref{CC BY-SA 4.0}。本巻の項目の配列、演習、図と計算は独自に構成した。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典 PDF&箇所&本巻\\\midrule p.4、p.17&定理1.1、注意7.1&序章・第1章・第7章\\pp.5、8–13&定理1.3、1.4とその入力&第2章\\pp.17–18&第7.1節と命題7.2&第2–3章\\pp.18–20、24–25&命題7.2、補題 A.2&第3–4章\\pp.9、20、24–25&命題7.3と補題 A.1、A.3&第5–6章\\p.20&第7.4節&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{二つの入力と原予想}
+\gvoiref{文献18の改訂番号 0a7d702} の p.2 定理 A は積の上で、p.3 系1.1は三つの標点の上で用いられる。元の \klsref{文献12の予想1.2} は $R=z$ の場合を扱い、体の次数を別のパラメータとしていない。
+\paragraph{試算で確認したこと}
+表紙の六つの付値、二次多項式の五段の逆像の相異なる根の数、六角形での選択の期待値を照合した。これらは例の確認で、原典が報告する形式化の追試や依存する不等式の証明の独立検証ではない。
+\notice{既刊との関係}{\bookref{128-単数方程式と乗法群の階数}{第128巻}では和の条件を満たす単数の組を数えた。こちらでは軌道が先にあり、その上で一つの関数の値を調べた。高さの増加が後半で間隔を選べる理由である。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月02日　v01}\par
+
+\end{document}
