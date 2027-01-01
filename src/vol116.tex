@@ -1,0 +1,909 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第116巻　算術テンソル幾何と四次方程式の正整数解　v01},pdfsubject={Pell方程式の最小解と奇数乗},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第116巻\quad 算術テンソル幾何と四次方程式の正整数解}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.04364v1}{#1}}
+\newcommand{\spectralref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.04364v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\leref}[1]{\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa76/aa7611.pdf}{#1}}
+\newcommand{\tzvref}[1]{\href{https://arxiv.org/pdf/2106.04523v4}{#1}}
+\newcommand{\millerref}[1]{\href{https://arxiv.org/pdf/1407.2373v1}{#1}}
+\newcommand{\bcompare}[1]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{#1}}
+\newcommand{\heigh}{h_*}
+\newcommand{\hsq}{\mathcal S}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,116};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第116巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){四次方程式の正整数解};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){Pell方程式の最小解と奇数乗};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \x/\lab in {-48/1,-24/3,0/5,24/7,48/9}{
+\node[white!76!ink]at(\x,0){$\lab$};}
+\foreach \x/\a/\b in {-48/1/1,-24/9/5,0/89/29,24/881/169,48/8721/985}{
+\draw[white!36!ink](\x,4)--(\x,11);\draw[white!36!ink](\x,-4)--(\x,-11);
+\node[white]at(\x,16){$\a$};\node[white]at(\x,-16){$\b$};}
+\foreach \x in {-48,-24}{\draw[sea,very thick](\x-6,10)rectangle++(12,12);}
+\foreach \x in {-48,24}{\draw[sun,very thick](\x-6,-22)rectangle++(12,12);}
+\draw[sea,->](-48,24)to[bend left=15](-24,24);
+\draw[sun,->](-48,-24)to[bend right=8](24,-24);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle 3\cdot 3^4-2\cdot 11^2=1,\qquad 2\cdot 13^4-239^2=1$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $3x^4-2y^2=1$ と $2x^4-y^2=1$ は、どちらも $x=y=1$ で成り立つ。もう一つの解を探すと、前者は $(3,11)$、後者は $(13,239)$ にたどり着く。この差はどこから来るのだろう。
+
+$x^2$ に名前を付けて二次方程式に移ると、解が一列に並ぶ。列の第一座標が平方数になったところだけを拾えば、元の問題に戻れる。平方数の出現を待ち続けずに、どこで探すのをやめられるかが本巻の主題である。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Bo He, \orig{\textit{On the quartic Diophantine equation $ax^4-by^2=\pm1$}}（Hexagon 2612.04364v1）。\sourcepageref{Hexagon 第1版}、2026年12月19日掲載、全25ページ。p.5 定理1と p.11 仮説15を扱う。著者は問題設定と証明を主導し、ChatGPT の協力を得た。人による理解の申告は一部である。
+\section*{前提と範囲}
+二次体、合同式と積分を使う。\bookref{49-漸化式に現れる強力数}{第49巻}の数列、\bookref{115-強力数の直後の整数}{第115巻}の六方向も参照。正符号の場合に限り、分類に必要なスペクトル比較は仮説として置く。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{中央の数は奇数乗の指数。上は係数 $(3,2)$、下は $(2,1)$ で得られる第一座標。四角で囲んだ値は平方数で、矢印は二度目の出現までを結ぶ。}
+\chapterfree{第一座標を追う二つの方法}\label{map}
+\noindent 最小解を求めたら、あとは一つの多項式が平方数になるかどうかである。大きな添字を高さで、小さな添字を円分体で扱う。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　二組の例}\\係数が一だけ違う\\四次方程式};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　最小解}\\基本単数の平方根\\奇数乗による表示};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　平方項}\\漸化式と\\素数の添字への帰着};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　六方向}\\仮説の正確な形\\重みを決める積分};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　添字の上界}\\六点の高さを平均\\百四十七の由来};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　円分体}\\平方根を作り\\符号の多数を使う};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　合同式}\\零と負の一だけが\\残る素数を集める};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　係数に戻る}\\二つ目の解の式\\連分数による実例};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 解を求める手順だけなら第1、2章から第7章へ進める。定理が列の先の方まで保証する理由を、第3章から第6章で確かめる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　二つ目の解は何番目か}\label{zero}
+\Cl{原典 pp.1–2 第1.1節、p.5 定理1。$a>1,\ b\ge1$ は互いに素な整数とし、解の両成分は正整数とする。右辺が一の場合を調べる。}
+\section{四次から二次へ}\label{first}
+求める解と次の方程式の解は対応する。
+\[ax^4-by^2=1,\qquad aU^2-bV^2=1,\quad U=x^2,\ V=y.\]
+右の方程式を解くときだけ $U$ が平方数という制約を外す。第一座標が平方数なら正の平方根は一つなので戻し方に曖昧さはない。例えば
+\[3\cdot9^2-2\cdot11^2=243-242=1.\]
+この $U=9$ は $x=3$ を与える。一方 $3\cdot89^2-2\cdot109^2=1$ も成立するが、$9^2<89<10^2$ なので四次の解は得られない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$(3,11)$\\四次の解};\node[alt,text width=31mm](b)at(4.6,0){$(9,11)$\\二次の解};\node[blk,text width=31mm](c)at(9.2,0){$9=3^2$\\平方の判定};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左から中央へは常に進める。中央から左へ戻るには右の確認が必要になる。}
+\end{panel}
+\section{三乗と七乗}\label{examples}
+最小解がともに $(1,1)$ となる二つの例で、$\lambda=\sqrt a+\sqrt b$ の奇数乗を比べよう。$\lambda^k=U_k\sqrt a+V_k\sqrt b$ と書く。
+\begin{center}\small\begin{tabular}{rrrrr}\toprule &\multicolumn{2}{c}{$(a,b)=(3,2)$}&\multicolumn{2}{c}{$(a,b)=(2,1)$}\\$k$&$U_k$&$V_k$&$U_k$&$V_k$\\\midrule 1&1&1&1&1\\3&9&11&5&7\\5&89&109&29&41\\7&881&1\,079&169&239\\\bottomrule\end{tabular}\end{center}
+二度目の平方数は左では三乗、右では七乗で出る。$169=13^2$ から冒頭のもう一つの解が得られる。
+\begin{panel}
+\begin{tikzpicture}[x=2.42cm,y=.77cm]
+\foreach \x/\k/\a/\b in {0/1/1/1,1/3/9/5,2/5/89/29,3/7/881/169}{
+\node at(\x,1.5){$\a$};\node at(\x,-1.5){$\b$};\node[slate]at(\x,0){$\k$};}
+\foreach \x in {0,1}{\draw[tealbook,thick](\x-.19,.95)rectangle++(.38,1.1);}
+\foreach \x in {0,3}{\draw[coral,thick](\x-.19,-2.05)rectangle++(.38,1.1);}
+\node[left]at(-.5,1.5){$(3,2)$};\node[left]at(-.5,-1.5){$(2,1)$};\node[left]at(-.5,0){$k$};
+\end{tikzpicture}
+\captionof{figure}{二つの列の第一座標。指数は $1,3,5,7$ と二ずつ進む。平方数の枠の位置が異なる。}
+\end{panel}
+\section{一般の場合の答え}\label{statement}
+\begin{theorem}[原典の定理1]
+原典の仮説15を仮定する。四次方程式に解があるための必要十分条件は、二次方程式に最小正整数解 $(U_1,V_1)$ があり、$U_1$ が平方数になること。最小とは第一座標が最小という意味である。$x_1=\sqrt{U_1},\ y_1=V_1,\ t=by_1^2$ と置く。
+\end{theorem}
+\begin{itemize}
+\item $t>1$ では $(x_1,y_1)$ だけが解となる。ただし $t=m(m+1)$ と正整数 $m$ で書けるとき、もう一つだけ
+\[\big((2m+1)x_1,\ (4m^2+4m+3)y_1\big)\]
+がある。
+\item $t=1$ では $(a,b)=(2,1)$ であり、解は $(1,1),(13,239)$ である。
+\end{itemize}
+解が存在するかだけなら古典的な判定を使える。仮説15が働くのは、第二の解の候補を表にない大きな指数まで含めて調べ尽くす部分である。
+\exercises
+\begin{exercise}
+$a=7,\ b=6$ で予想される二つ目の解を代入せよ。
+\end{exercise}
+\begin{proof}[解答]
+$t=6=2\cdot3$ より $(5,27)$。$7\cdot625-6\cdot729=4375-4374=1$。
+\end{proof}
+\begin{exercise}
+$ab$ が平方数なら二次方程式に正整数解がないことを示せ。
+\end{exercise}
+\begin{proof}[解答]
+互いに素なので両係数とも平方数。二つの正の平方数の差は一にならない。
+\end{proof}
+\begin{exercise}
+$t=1$ ならなぜ係数が決まるか。
+\end{exercise}
+\begin{proof}[解答]
+$by_1^2=1$ だから $b=y_1=1$、さらに $ax_1^4=2$ だから $a=2,x_1=1$。
+\end{proof}
+\chapter{基本単数の平方根を探す}\label{c1}
+\Cl{原典 p.6 補題5、p.18 定理1の証明。$D=ab$ は平方数でないとする。単数を取る環は $\Z[\sqrt D]$ である。$D$ に平方因子があってもそのまま使う。}
+\section{二乗すると通常の方程式になる}\label{unit}
+$aU^2-bV^2=1$ に対して $\xi=U\sqrt a+V\sqrt b$ と置くと $\xi^{-1}=U\sqrt a-V\sqrt b$。二乗して
+\[\xi^2=(aU^2+bV^2)+2UV\sqrt D,\qquad (aU^2+bV^2)^2-D(2UV)^2=1.\]
+$\varepsilon=r+s'\sqrt D>1$ をこの環のノルム一の単数のうち一を越える最小のものとする。$\xi^2$ を $\varepsilon$ の冪で割り $[1,\varepsilon)$ に収めると、同じ環のノルム一の単数なので一しかない。従って $\xi^2=\varepsilon^h$ である。
+\begin{panel}
+\begin{tikzpicture}[x=2.64cm,y=.65cm]
+\draw[ax](-.2,0)--(3.7,0);
+\foreach \x/\lab in {0/1,1/{\varepsilon},2/{\varepsilon^2},3/{\varepsilon^3}}{\draw[ink](\x,-.12)--(\x,.12);\node[below]at(\x,-.2){$\lab$};}
+\foreach \x in {.5,1.5,2.5,3.5}{\fill[coral](\x,0)circle(2.4pt);}
+\draw[tealbook,very thick](0,.6)--(1,.6);\node[above]at(.5,.7){最初の区間};
+\end{tikzpicture}
+\captionof{figure}{対数目盛り。目盛りは通常の Pell 単数。解がある場合の $\xi$ は橙の中点に現れる。これを次に証明する。}
+\end{panel}
+\section{偶数乗から始められない理由}\label{odd}
+\begin{lemma}[指数の奇偶]
+$h$ は奇数であり、$\sqrt\varepsilon$ が最小正整数解に対応する。
+\end{lemma}
+\begin{proof}
+$h$ が偶数なら $\xi=r'+s''\sqrt D$ と整数で書ける。逆数との和と差を取ると $U\sqrt a=r'$ と $V=s''\sqrt a$ を得る。従って $\sqrt a$ は有理整数で $V$ を割る。$a$ が左辺 $aU^2-bV^2$ を割るので $a>1$ に反する。
+次に $\xi$ に $\varepsilon$ またはその逆数を掛けても $\sqrt a,\sqrt b$ の係数は整数のままである。実際、掛ける単数を $c+d\sqrt D$ とすると係数は
+\[(cU+bdV,\ adU+cV)\]
+になる。$\xi\varepsilon^{-(h-1)/2}=\sqrt\varepsilon$ を作れば、逆数との和と差が正なので両係数は正である。$z>1$ で $z+z^{-1}$ は増加するから、第一座標も最小となる。
+\end{proof}
+逆にこの最小解に $\varepsilon$ を順に掛けると、正整数解を尽くす。$\lambda=\sqrt\varepsilon$ とすれば使う冪は $1,3,5,\ldots$ である。
+\section{三段階の平方判定}\label{test}
+$\varepsilon=r+s'\sqrt D$ を求めた段階で、次の二個が正整数の平方か調べる。
+\[U_1^2=\frac{r+1}{2a},\qquad V_1^2=\frac{r-1}{2b}.\]
+両方が平方なら差の式が成り立つので解がある。一つでも違えば補題から解はない。両方通った後に、$U_1$ 自身が平方かをもう一度調べる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$r,s'$ を求める\\$r^2-D(s')^2=1$};\node[alt,text width=31mm](b)at(4.6,0){$U_1^2,V_1^2$\\整数の平方か};\node[blk,text width=31mm](c)at(9.2,0){$U_1$ 自身\\整数の平方か};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最初の判定で二次の最小解を復元する。最後の一回が四次特有の判定である。}
+\end{panel}
+\begin{theorem}[古典的な存在判定]
+$a,b>1$ なら \leref{Le（1996）p.1 定理1}、$b=1$ なら同頁に記載された Zhu の結果により、四次に解があれば最小解の $U_1$ がすでに平方数である。
+\end{theorem}
+$b=1$ では $V^2-aU^2=-1$ と書き直す。負の Pell 方程式の第二座標がここでの $U$ に当たる。十分性は $x_1=\sqrt{U_1}$ を取るだけでよい。
+\exercises
+\begin{exercise}
+$a=3,b=2$ で $r=5,s'=2$ から最小解を復元せよ。
+\end{exercise}
+\begin{proof}[解答]
+$(r+1)/6=(r-1)/4=1$ だから $(1,1)$ となる。
+\end{proof}
+\begin{exercise}
+$a=2,b=7$ で基本単数が $15+4\sqrt{14}$ のとき、どこで止まるか。
+\end{exercise}
+\begin{proof}[解答]
+$U_1^2=4,\ V_1^2=1$ までは通る。$U_1=2$ が平方でない。
+\end{proof}
+\begin{exercise}
+$\xi$ に $\varepsilon^{-1}$ を掛ける行列の行列式は。
+\end{exercise}
+\begin{proof}[解答]
+$c=r,\ d=-s'$ なので $c^2-abd^2=1$。
+\end{proof}
+\begin{exercise}
+$a=1$ を許すと補題のどこが使えないか。
+\end{exercise}
+\begin{proof}[解答]
+一が左辺を割っても矛盾は出ない。偶数の $h$ を排除する論法が止まる。
+\end{proof}
+\chapter{奇数乗を多項式に移す}\label{c2}
+\Cl{原典 pp.6–7 式(2.1)–(2.6) と命題6、p.18。以下では第一座標だけを追う。原典で同時に扱う第二座標の平方条件は使わない。}
+\section{和と差から二つの列を作る}\label{rec}
+最小解の $U_1$ を平方数として $t=bV_1^2$ と置く。$aU_1^2=t+1$ だから
+\[\lambda=\sqrt{t+1}+\sqrt t,\qquad X=\lambda^2+\lambda^{-2}=4t+2 .\]
+\begin{definition}[Lucas 多項式とその差]
+$L_0=0,\ L_1=1,\ L_{j+2}=XL_{j+1}-L_j$ として
+\[F_j=L_{j+1}-L_j,\qquad G_j=L_{j+1}+L_j.\]
+\end{definition}
+最初の三段を計算すると
+\begin{center}\small\begin{tabular}{clll}\toprule $j$&$L_{j+1}$&$F_j$&$G_j$\\\midrule 0&$1$&$1$&$1$\\1&$X$&$X-1$&$X+1$\\2&$X^2-1$&$X^2-X-1$&$X^2+X-1$\\\bottomrule\end{tabular}\end{center}
+漸化式の特性根は $\lambda^2,\lambda^{-2}$。従って $L_j=(\lambda^{2j}-\lambda^{-2j})/(\lambda^2-\lambda^{-2})$。$k=2j+1$ として隣の項との和と差を取れば
+\[F_j=\frac{\lambda^k+\lambda^{-k}}{\lambda+\lambda^{-1}},\qquad G_j=\frac{\lambda^k-\lambda^{-k}}{\lambda-\lambda^{-1}} .\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$L_{j+1},L_j$\\隣の二項};\node[alt,text width=31mm](b)at(4.6,0){差 $F_j$ は和へ\\和 $G_j$ は差へ};\node[blk,text width=31mm](c)at(9.2,0){$U_k=U_1F_j$\\$V_k=V_1G_j$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中央は $\lambda^k$ と $\lambda^{-k}$ の和と差を指す。最初の引き算から冪の和が出る点に注意する。}
+\end{panel}
+\section{平方条件を一つに絞る}\label{normalized}
+$\hsq$ を正の整数の平方の集合とする。$U_1=x_1^2$ なので
+\[U_k\in\hsq\quad\Longleftrightarrow\quad F_j(4t+2)\in\hsq.\]
+左から右へは、$U_k=x^2$ なら $x_1^2\mid x^2$ より $x_1\mid x$ を使う。$F_j=X_0^2,\ G_j=Y_0$ とおくと
+\[(t+1)X_0^4-tY_0^2=1,\quad x=x_1X_0,\quad y=V_1Y_0.\]
+係数が連続する場合に帰着できた。$j=0$ は $X_0=Y_0=1$。$j=1$ なら
+\[F_1=4t+1,\qquad G_1=4t+3 .\]
+$4t+1$ が平方なら奇数の平方なので $4t+1=(2m+1)^2$、すなわち $t=m(m+1)$。これが序章の公式を与える。
+\begin{panel}
+\begin{tikzpicture}[x=.39cm,y=.72cm]
+\foreach \i in {1,2,3,4}{\pgfmathtruncatemacro{\z}{\i*(\i+1)}
+\fill[tealbook!65](0,\i)rectangle(\z,\i+.54);
+\node[left]at(0,\i+.27){$m=\i$};\node[right]at(\z,\i+.27){$\z$};}
+\draw[slate,dashed](3,.8)--(3,4.9);\node[above]at(3,4.9){$t=3$};
+\end{tikzpicture}
+\captionof{figure}{青い棒の長さが $m(m+1)$。三は二と六の間にあり、三乗からは解が得られない。ほかの冪まで排除するには次の議論が要る。}
+\end{panel}
+\section{大きな添字の残り方}\label{indexlemma}
+\begin{lemma}[Tzanakis と Voutier の補題6.12]
+偶数 $X>2$ で $j>1$ とする。$F_j(X)$ が平方なら $X\equiv2\bmod4$、$j$ は奇数で、$(j,X)=(3,6)$ または $j\ge9$ かつ $2j+1$ は素数である。各 $X$ につきこうした $j>1$ は高々一つである。
+\end{lemma}
+\tzvref{同論文の第4版} で $t_j(X)$ と書く列が $F_j(X)$ に相当する。この補題は既知の入力とする。例えば $j=2$ は $(X-1)^2<F_2(X)<X^2$ から直接消せる。$X=6$ は $F_3(6)=169$ があるので、一意性から処理が終わる。
+残りの問題を以後の記号で書く。$s=t\ge2$ とし、
+\[p=2n+1\ge19\ \text{は素数},\quad n\ \text{は奇数},\qquad F_n(4s+2)=y_0^2 .\]
+$y_0$ は $X_0$ に当たる整数で、初めの方程式の $y$ とは違う。原典式(2.6) の $\epsilon=1,\ d=1$ に当たる。次の二章で $p<147$ を示し、その後の二章でこの範囲をすべて排除する。
+\clearpage
+\exercises
+\begin{exercise}
+$F_3(X)$ を展開せよ。
+\end{exercise}
+\begin{proof}[解答]
+$L_4=X^3-2X$ から $L_3=X^2-1$ を引き、$X^3-X^2-2X+1$。
+\end{proof}
+\begin{exercise}
+$j=3,\ X=6$ で $G_j$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$L_4=204,\ L_3=35$ なので和は二百三十九。
+\end{proof}
+\begin{exercise}
+$X=10$ で $F_1$ と $F_2$ を調べよ。
+\end{exercise}
+\begin{proof}[解答]
+$F_1=9$ は平方、$F_2=89$ は平方でない。添字一は補題の制限の外である。
+\end{proof}
+\begin{exercise}
+$p=29$ を残った問題で考える必要はあるか。
+\end{exercise}
+\begin{proof}[解答]
+$n=14$ が偶数。補題によりこの正符号の場合には不要である。
+\end{proof}
+\chapter{六つの点に仮説を適用する}\label{c3}
+\Cl{原典 pp.10–13 仮説15、補題16、17。ここで使う仮定を、整数の和に対する不等式だけで置き換えない。測る対象は代数的な点である。}
+\section{一つの平方を六方向に分ける}\label{marks}
+$\lambda=\sqrt{s+1}+\sqrt s,\ L=\log\lambda$ と置く。前章の平方の式を
+\[\lambda^p+\lambda^{-p}=(\lambda+\lambda^{-1})y_0^2\]
+と書く。$W^6=-\lambda^{2p}$ の六根それぞれで
+\[1-W^6=\lambda^p(\lambda+\lambda^{-1})y_0^2,\qquad P_W=[1-W:\zeta-\zeta^2W].\]
+$\zeta$ は一の原始三乗根である。$P_W$ は非有理点である。第二座標と第一座標の比が有理数 $u$ なら $W=(\zeta-u)/(\zeta^2-u)$ は絶対値一だが、実際は $\lambda^{p/3}>1$ となる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,60,...,300}{
+\draw[slate!45]({\i+30}:1.74)--({\i+90}:1.74);
+\fill[coral]({\i+30}:1.74)circle(2pt);
+\fill[tealbook](\i:1)circle(2pt);}
+\draw[slate](0,0)circle(1);
+\node[right]at(2.4,.7){橙　$W^6=-\lambda^{2p}$};
+\node[right]at(2.4,-.7){青　$\omega^6=1$};
+\end{tikzpicture}
+\captionof{figure}{複素平面での配置。半径の比は模式的に縮めた。後で使う近さは有限素点での付値であり、この図の距離ではない。}
+\end{panel}
+計量は \bookref{115-強力数の直後の整数}{第115巻} 第1章と同じ Gram 行列 $\frac2{\sqrt3}\left(\begin{smallmatrix}1&1/2\\1/2&1\end{smallmatrix}\right)$ を使う。六つの旗は $W$ の代わりに $\omega$ を入れた点である。
+\begin{center}\small\begin{tabular}{cll}\toprule 型 $j$&原始整数行&高さ $S_j$\\\midrule 0&$(0,1),(1,-1),(1,0)$&$\tfrac12\log(2/\sqrt3)$\\1&$(2,-1),(1,1),(1,-2)$&$\tfrac12\log(2\sqrt3)$\\\bottomrule\end{tabular}\end{center}
+\clearpage
+\section{どの比較を仮定するか}\label{hypo}
+全根、二つの平方根、$i,\zeta$ を含む有限ガロア数体 $M$ を取る。$w\mid q$ で $\nu_w(q)=1,\ n_w=[M_w:\Q_q]/[M:\Q]$。$\heigh$ は上の計量で全埋め込みの対数ノルムを平均し、有限素点で両成分の最小付値に $n_w\log q$ を掛けた和を引いた高さである。
+\begin{definition}[原典仮説15の入力]
+非有理点 $P$ ごとに次の二種の局所量 $g_w$ から一つずつ選ぶ。正の重みは有限個に限り、ほとんどすべての $g_w$ は零とする。このとき
+\[\sum_q\sum_{w\mid q}n_w g_w\log q\le\heigh(P)-\tfrac14\]
+が成り立つと仮定する。点ごとに選択を変えてよい。
+\end{definition}
+第一の選択は $q\ge5$。型 $j$ の原始行を整数基底に補い、その旗での整座標が穏分岐拡大に属し、付値が $c>0$ 以上とする。重みの係数を $\beta>0$ として
+\[
+\begin{aligned}
+ I_1(z;c)&=\min(z/2,c-z/2),\quad I_2(z;c)=\min(z,c-1,2c-z),\\
+ g_w&=\tfrac{10}{13}\left(\int_1^2 I_2(\beta u;c)\frac{du}{u^2}
+ +\int_2^5 I_1(\beta u;c)\frac{du}{u^2}-S_j\beta\right).
+\end{aligned}
+\]
+第二は重み零。$\overline{\Q}_q$ の付値環から $\C_q/\mathcal O_{\C_q}$ へのすべての $\Z_q$ 上の導分 $\partial$ に対し、標準アフィン座標の一方が整で、そこで $\nu_w(\partial x)\ge-\ell,\ \ell\ge0$ とする。剰余類についてのこの条件は代表元によらない。使う量は
+\[g_w=-\frac5{13}\ell+\begin{cases}0&q\ge5,\\ \frac5{13}\min(\ell,1/2)&q=2,\\ \frac4{13}\min(\ell,1/3)&q=3.\end{cases}\]
+\notice{本巻の仮定}{原典は \spectralref{高さ不等式の定理3.3} と \bcompare{Beal 予想の論文の第4節} を動機として挙げる。ここで必要な局所量を含む比較そのものは原典の仮説15であり、その一般的な証明は原典に含まれない。}
+\section{六点の平均をどこまで上げられるか}\label{weight}
+接近の深さが二以上のとき、$c=2$ として $1/2<\beta<1$ を選ぶ。最初の積分を $1/\beta$、次を $2/\beta$ で割ると
+\[\frac{13}{10}g_w=\beta\left(\log\frac{2}{\sqrt{10}\,\beta^2}-S_j\right)+2\beta-\frac9{10}.\]
+実際、一次区間は上りと下り、二次区間は上りと高さ一の平らな部分を使う。括弧を零にする値は
+\[\beta_0=(3/25)^{1/8}>0.7671,\qquad \beta_1=(1/75)^{1/8}>0.5829 .\]
+\begin{panel}
+\begin{tikzpicture}[x=2.05cm,y=.8cm]
+\draw[ax](.7,0)--(5.4,0)node[right]{$u$};
+\foreach \h/\v/\clr/\j in {1/.76718/tealbook/0,2/.58293/coral/1}{
+\draw[\clr,thick](1,\h)--(5,\h);\fill[\clr]({1/\v},\h)circle(2.4pt);\fill[\clr]({2/\v},\h)circle(2.4pt);
+\node[left]at(.92,\h){$j=\j$};}
+\foreach \x in {1,2,5}{\draw[slate,dashed](\x,0)--(\x,2.4);\node[below]at(\x,0){$\x$};}
+\end{tikzpicture}
+\captionof{figure}{二種類の重みでの折れ目。左の点が二次区間に、右の点が一次区間に入る。横軸は重みを掛ける前の $u$。}
+\end{panel}
+各三点ずつなら平均は $\tfrac{10}{13}(\beta_0+\beta_1-9/10)>9/26$。接近が $2m$ 以上なら $c=2m,\ \beta=m\beta_j$ に替える。一次は $m$ 倍、二次では $2m-1\ge m$ なので少なくとも $m$ 倍。従って平均は $9m/26$ を越える。
+\exercises
+\begin{exercise}
+$W^6=-\lambda^{2p}$ はどこで必要か。
+\end{exercise}
+\begin{proof}[解答]
+$1+\lambda^{2p}$ が $1-W^6$ となり、平方因子を持つ式を六個の一次因子に分けられる。
+\end{proof}
+\begin{exercise}
+係数 $10/13$ を次数の積分から求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\int_1^2du/u^2+\int_2^5du/u^2=1+3/10=13/10$ の逆数である。
+\end{proof}
+\begin{exercise}
+$\beta_0>0.7671$ を整数だけで確認する式は。
+\end{exercise}
+\begin{proof}[解答]
+正数の八乗を比較し、$25\cdot7671^8<3\cdot10000^8$ を確認する。
+\end{proof}
+\begin{exercise}
+六根が同じガロア軌道に入ることが必要か。
+\end{exercise}
+\begin{proof}[解答]
+各点に比較を適用してから六式を平均するだけであり、軌道の一致は使わない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{百四十七はどこから来るか}\label{c4}
+\Cl{原典 pp.13–15、補題17–19 と命題14。引き続き正符号に限る。$\overline g_w$ は各素点での六点の算術平均とする。}
+\section{高さの主項と三での補正}\label{pointheight}
+$\lambda,\lambda^{-1}$ ともに代数的整数だから $W$ は単元である。$A=1-W,\ B'=\zeta-\zeta^2W,\ \rho=\zeta-\zeta^2$ とすると $B'=\zeta^2 A+\rho,\ \rho^2=-3$。両成分に共通する付値は三でだけ現れ、
+\[e_w(W)=\min\{\nu_w(1-W),1/2\}\qquad(w\mid3).\]
+無限素点では $\norm{(A,B')}^2=\sqrt3(1+|W|^2)$。実際、$(1,\zeta)$ と $(1,\zeta^2)$ は直交する。$\lambda^2=2s+1+2\sqrt{s(s+1)}$ の共役はその逆数であり、$s(s+1)$ は平方数でない。従って全埋め込みで $|W|=\lambda^{p/3}$ とその逆数は同数ずつ現れる。二つの対数ノルムを平均すると
+\[\heigh(P_W)=\frac p6 L+\frac14\log3+\frac12\log(1+\lambda^{-2p/3})-\sum_{w\mid3}n_w e_w(W)\log3.\]
+\begin{panel}
+\begin{tikzpicture}[x=1.65cm,y=.7cm]
+\draw[ax](-3.5,0)--(3.5,0);
+\foreach \x/\l in {-2.7/{-pL/3},0/0,2.7/{pL/3}}{\fill[slate](\x,0)circle(2pt);\node[below]at(\x,0){$\l$};}
+\draw[tealbook,very thick](-2.7,.4)--(0,.4)--(2.7,2.2);
+\draw[coral,thick,dashed](-2.7,1.3)--(2.7,1.3);
+\node[above,coral]at(-1.4,1.3){平均 $pL/6$};
+\end{tikzpicture}
+\captionof{figure}{横軸は $\log|W|$、青は定数と誤差を省いた $\log^+|W|$。両端の平均により係数が六分の一になる。}
+\end{panel}
+\section{零でない重みと零の重み}\label{local}
+$y_0$ は六と互いに素である。偶数の引数で $L_j$ の偶奇は交互だから $F_n$ は奇数。法三で引数は $0,2,-2$ のいずれかで、$F_n$ はそれぞれ $\pm1,1,(-1)^n p$ に等しく、消えない。
+$q\ge5$ を取る。二つの平方根を加えても分岐指数は高々二で、単元の六乗根を取る操作は不分岐で済む。$m=v_q(y_0)>0$ なら
+\[\nu_w(1-W^6)\ge2m .\]
+法 $q$ で六つの標的は相異なり、各 $W$ にちょうど一つの $\omega$ が近い。六乗根を掛けるとこの対応も一緒に動く。座標変換の行列式は単元なので、第3章から $\overline g_w>9m/26$ が得られる。
+残りで重みを零にする。分岐指数 $e$ の穏分岐拡大では整元の導分の付値は $1/e-1$ 以上である。不分岐部分の導分は零であり、一様化元の Eisenstein 多項式の導関数が付値 $1-1/e$ を持つためである。損失は $q\mid s(s+1)$ のときだけ最大 $5/26$。$\kappa=9/52$ とすると
+\[\sum_{q\ge5}\sum_{w\mid q}n_w\overline g_w\log q\ge\kappa\log(y_0^2)-\frac5{26}\log\frac{s(s+1)}2 .\]
+右辺の分母二は $s(s+1)$ から少なくとも二を一個外せるためである。
+\subsection{二と三での導分}
+二では各被開平数を $2^{2r}a_0,\ v_2(a_0)=0,1$ とする。平方の式を微分すれば $\nu(\partial\sqrt{a_0})\ge-1-v_2(a_0)/2$。$\nu(\partial\lambda)\ge-3/2$ となり、$W^3=\pm i\lambda^p$ と $\nu(\partial i)\ge-1$ から $\nu(\partial W)\ge-3/2$。座標変換もこの下界を保つ。$\ell=3/2$ で $g_w\ge-5/13$。
+三では平方根と $\zeta$ の段階で下界は $-1/2$、三乗の式から $W$ について $-3/2$。$e=e_w(W)$ と略し、$A,B'$ のうち付値 $e$ の方を分母 $D_0$ とし、他方との比を $x$ とする。$D_0x$ の式を微分すると $\partial W$ の係数は $x=B'/A$ なら $\rho/A$、$x=A/B'$ なら $-\rho/B'$。いずれも付値 $1/2-e$ だから
+\[\nu(\partial x)\ge\min(-1/2,1/2-e-3/2,0)-e=-1-2e .\]
+零は整元を法とした誤差を先に数えたもの。$\ell=1+2e$ として高さからの補正を足すと
+\[g_w+e\ge-\tfrac5{13}(1+2e)+\tfrac4{39}+e=-\tfrac{11}{39}+\tfrac3{13}e .\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){分母の付値 $e$};\node[alt,text width=31mm](b)at(4.6,0){座標での損失\\$-10e/13$};\node[blk,text width=31mm](c)at(9.2,0){高さから $+e$\\残り $3e/13$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{三での共通因子を高さの式に残すと、分母のために生じた損失を補える。}
+\end{panel}
+\section{二つの係数の差が添字を制限する}\label{pbound}
+六式を平均して整理すると
+\[
+\begin{aligned}
+ \kappa\log(y_0^2)\le{}&\frac p6L+\frac5{26}\log\frac{s(s+1)}2
+ +\frac5{13}\log2+\frac{83}{156}\log3\\
+ &-\frac14+\frac12\log(1+\lambda^{-2p/3}).
+\end{aligned}
+\]
+一方で $\lambda^2-\lambda^{-2}=4\sqrt{s(s+1)}$。$y_0^2$ は第3章の式から直接評価して
+\[\frac{s(s+1)}2<\frac{\lambda^4}{32},\qquad y_0^2=\lambda^{p-1}\frac{1+\lambda^{-2p}}{1+\lambda^{-2}}>\frac{\lambda^{p-1}}{1+\lambda^{-2}} .\]
+左辺へ集めた $L$ の係数に注目する。
+\[(\kappa-1/6)p-\kappa-10/13=\frac p{156}-\frac{27+120}{156}=\frac{p-147}{156}.\]
+残りは $\lambda\ge\sqrt3+\sqrt2>3,\ 2p/3>4$、$\log(1+x)<x$ を使い
+\[
+\begin{aligned}
+ \frac{p-147}{156}L
+ &<-\frac14-\frac{15}{26}\log2+\frac{83}{156}\log3
+       +\frac9{52}\log(1+\lambda^{-2})+\frac12\log(1+\lambda^{-2p/3})\\
+ &<-\frac14-\frac{15}{26}\frac{69}{100}+\frac{83}{156}\frac{11}{10}
+       +\frac9{52}\frac19+\frac1{162}=-\frac{197}{5265}<0 .
+\end{aligned}
+\]
+$L>0$ なので $p<147$ である。ここまで円分体における類数の情報は使っていない。
+\exercises
+\begin{exercise}
+$s(s+1)$ が平方でない理由は。
+\end{exercise}
+\begin{proof}[解答]
+$s^2<s(s+1)<(s+1)^2$ である。
+\end{proof}
+\begin{exercise}
+$\ell=3/2$ のとき二での $g_w$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$-15/26+5/26=-5/13$。
+\end{proof}
+\begin{exercise}
+$\log2>0.69$ を級数で確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$\log2=2\sum_{j\ge0}3^{-2j-1}/(2j+1)$ の初めの二項で $56/81>0.69$。
+\end{proof}
+\begin{exercise}
+$\log3<1.1$ を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$\exp(1.1)$ の零次から五次までの和が $3.001\ldots>3$。残りも正である。
+\end{proof}
+\chapter{円分体で平方根を作る}\label{c5}
+\Cl{原典 pp.7–9 第3.1、3.2節、補題8–11と命題10。第4章から受け取るのは $p<147$ だけである。正符号では $n=(p-1)/2$ が奇数であることを利用できる。}
+\section{平方のノルムから出発する}\label{cyclo}
+$\xi$ を一の原始 $p$ 乗根とし、$E=\Q(\xi),\ K=\Q(\xi+\xi^{-1})$、$\theta_j=\xi^j+\xi^{-j},\ \theta=\theta_1$ とする。$K$ の次数は $n$。第2章の $F_n(X)$ は
+\[F_n(X)=\prod_{j=1}^n(X+\theta_j).\]
+実際、$\lambda^2=-\xi^j$ なら $\lambda^{2p}=-1$ であり、$\lambda+\lambda^{-1}\ne0$ なので $F_n(-\theta_j)=0$。相異なる $n$ 根を持つモニック多項式だからこの積に一致する。$F_n(2)=1$ より $2+\theta$ は単元である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate](0,0)circle(1.55);
+\foreach \i in {1,2,3}{\draw[tealbook,thick]({360*\i/7}:1.55)--({-360*\i/7}:1.55);
+\foreach \j in {-1,1}{\fill[tealbook]({\j*360*\i/7}:1.55)circle(2pt);}}
+\draw[ax](-1.96,0)--(2.15,0);
+\node[blk,align=left]at(5,0){$\xi^j,\xi^{-j}$\\$\theta_j=2\cos(2\pi j/p)$};
+\end{tikzpicture}
+\captionof{figure}{$p=7$ で共役を二つずつ束ねた例。青い縦線上の二点の実部は等しい。一般に $p-1$ 個の非自明な根が $n$ 組になる。}
+\end{panel}
+$K$ の $p$ 上の唯一の素イデアルは $\frp=(2-\theta)$、$(p)=\frp^n$ でノルムは $p$。$E$ で $2-\theta=(1-\xi)(1-\xi^{-1})$ となり、二因子はともに $p$ 上の素イデアルを生成する。さらに
+\[\theta_i-\theta_j=(\xi^i-\xi^j)(1-\xi^{-i-j})\quad(1\le i<j\le n).\]
+これも両因子が同じ素イデアルを生成するから、$K$ では $(\theta_i-\theta_j)=\frp$。従って $4s+2+\theta_j$ 同士が共有しうる素イデアルは $\frp$ だけである。
+\section{どの共役でも正であることを使う}\label{class}
+$4s+2+\theta=4(s+1)-(2-\theta)$ と書く。もし $p\mid s+1$ なら $\frp$ での指数はちょうど一であり、有理ノルムが $y_0^2$ であることに反する。従ってこの素イデアルは現れない。
+\begin{lemma}[共役の積から一つの平方へ]
+$\eta=(4s+2+\theta)/(2+\theta)$ と置くと $\eta$ は $\mathcal O_K$ の平方である。
+\end{lemma}
+\begin{proof}
+分母は単元で、$\eta=1+4s/(2+\theta)$ だから $\eta\equiv1\bmod4\mathcal O_K$。各 $\theta_j$ は $-2$ より大きく、$\eta$ は全正である。共役の生成するイデアルは互いに素で積が $(y_0)^2$ だから、各イデアルは平方となる。
+
+$K(\sqrt\eta)/K$ を考える。奇素点では指数が偶数だから不分岐。二の上では $Z^2-Z+(1-\eta)/4$ が整係数で判別式 $\eta$ は単元。実素点では全正性により分裂する。非自明なら通常の Hilbert 類体に入る二次拡大となる。一方 \millerref{Miller の定理1.1} により素数 $p\le151$ で $K$ の類数は一である。従って $\sqrt\eta\in K$、さらに整である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\Nm_{K/\Q}(4s+2+\theta)$\\平方数};\node[alt,text width=31mm](b)at(4.6,0){$(\eta)$ は平方\\共役が互いに素};\node[blk,text width=31mm](c)at(9.2,0){$\eta$ は平方\\類体論を使う};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後の段階で単元の問題が残る。全正性と法四の条件が効く箇所である。}
+\end{panel}
+$r$ を $2r\equiv1\bmod p$ で選ぶ。$(\xi^r+\xi^{-r})^2=2+\theta$ であるから
+\[\gamma=(\xi^r+\xi^{-r})\sqrt\eta\in\mathcal O_K,\qquad \gamma^2=4s+2+\theta.\]
+\section{符号を選んで多数の因子を小さくする}\label{norm}
+$\sigma$ を $K$ のガロア群の生成元として $\sigma^j\gamma=e_jr_j$ と書く。ただし $e_j=\pm1,\ r_j=\sqrt{4s+2+\sigma^j\theta}$ とする。
+\[2\sqrt s<r_j<2\sqrt{s+1},\qquad \abs{r_j-r_{j+1}}<\frac4{4\sqrt s} .\]
+後者は平方の差を和で割った。$n$ は奇数なので、隣同士の $e_j,e_{j+1}$ が等しい組と異なる組は同数にならない。$\omega=\gamma-\sigma\gamma$ または $\gamma+\sigma\gamma$ の一方を選ぶと、過半数 $h$ 個が絶対値で差になる。どれも零ではない。和になるものは $4\sqrt{s+1}$ 未満である。
+従って整数のノルムを使い
+\[
+\begin{aligned}
+ s&\le s\abs{\Nm_{K/\Q}(\omega)}^2\\
+ &<16^{n-h}s^{1+n-2h}(1+1/s)^{n-h}
+ \le24^{(n-1)/2}.
+\end{aligned}
+\]
+最後は $2h\ge n+1,\ s\ge2$ による。これで素数 $p$ を止めた後に係数 $s$ への上界も得た。次は逆に下から押す。
+\clearpage
+\exercises
+\begin{exercise}
+$F_n(2)=1$ を漸化式から確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$L_j(2)=j$ が帰納的に分かるから、隣の項との差が一となる。
+\end{proof}
+\begin{exercise}
+$p=19$ で $2r\equiv1$ を満たす最小正整数は。
+\end{exercise}
+\begin{proof}[解答]
+十。二十を十九で割ると余りは一である。
+\end{proof}
+\begin{exercise}
+$n=9$ で符号が同じ隣接組が四つなら、和と差のどちらを使うか。
+\end{exercise}
+\begin{proof}[解答]
+符号が違う五組から小さい差を得るため $\gamma+\sigma\gamma$ を使う。
+\end{proof}
+\begin{exercise}
+$n=9$ で得る $s$ の上限は。
+\end{exercise}
+\begin{proof}[解答]
+$s<24^4=331\,776$。次の合同条件はこの範囲の個別列挙を不要にする。
+\end{proof}
+\chapter{零と負の一だけが残る素数}\label{c6}
+\Cl{原典 p.9 補題12、13と表1。第3節の表は本巻で全行の計算をやり直した。定理1だけにはそのうち十五行を用いる。}
+\section{すべての共役を還元する}\label{residues}
+$q\equiv1\bmod p$ を満たす素数 $q$ を取る。$\F_q^\times$ に位数 $p$ の元 $z$ がある。$\xi$ を $z^j$ に送ると $\Z[\xi]$ から $\F_q$ への写像ができる。$\gamma^2=4s+2+\theta$ にこの写像を施すと、すべての $j=1,\ldots,n$ について
+\[4s+2+z^j+z^{-j}\in\F_q^2,\qquad \F_q^2=\{c^2:c\in\F_q\}\]
+となる。ここでは零も平方に入れる。これらすべてを通る $s$ の剰余の集合を $\mathcal A_{p,q}$ と書く。
+\begin{lemma}[必ず残る二個]
+$0,-1$ は常に $\mathcal A_{p,q}$ に属する。
+\end{lemma}
+\begin{proof}
+$2r\equiv1\bmod p$ とする。$s=0$ なら左辺は $(z^{rj}+z^{-rj})^2$、$s=-1$ なら $(z^{rj}-z^{-rj})^2$ と書ける。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){平方根 $\gamma$\\円分体の整数};\node[alt,text width=31mm](b)at(4.6,0){全共役で平方\\$\mathcal A_{p,q}$ を作る};\node[blk,text width=31mm](c)at(9.2,0){二個だけなら\\$q\mid s(s+1)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一つの共役での平方性は弱い。すべての共役で同時に成り立つことを使う。}
+\end{panel}
+\section{十九と百九十一を手で追う}\label{nineteen}
+$p=19,\ n=9,\ q=191$ を取る。$z=5$ は $5^{19}\equiv1\bmod191$ かつ $5\ne1$ だから使える。$z^j+z^{-j}$ の九個を小さい順に並べた。最初に $\{0,\ldots,190\}$ を取り、条件を一つずつ足す。
+\begin{center}\small\begin{tabular}{crrrrrrrrr}\toprule 値&38&41&70&105&123&132&136&151&158\\\midrule 残数&96&48&27&11&8&3&2&2&2\\\bottomrule\end{tabular}\end{center}
+最初の条件では $4s+40$ が全剰余を一周し、零を含む平方が九十六個ある。六個目までの結果は $\{0,41,190\}$。七個目では四十一に対し $4\cdot41+2+136\equiv111\bmod191$ が平方でないので落ちる。
+\begin{panel}
+\begin{tikzpicture}[x=1.15cm,y=.035cm]
+\foreach \i/\h in {0/96,1/48,2/27,3/11,4/8,5/3,6/2,7/2,8/2}{
+\fill[tealbook!65](\i,0)rectangle++(.58,\h);
+\node[above]at(\i+.29,\h){$\h$};\node[below]at(\i+.29,0){$\the\numexpr\i+1\relax$};}
+\draw[coral,thick](-.1,2)--(8.8,2);
+\end{tikzpicture}
+\captionof{figure}{横は条件を加えた個数、縦は残った剰余の個数。橙の線に達すると二つしか残らず、以降は同じ二つである。}
+\end{panel}
+同じ検査が成功する素数を掛ける。最初の五個について
+\[M=191\cdot229\cdot419\cdot457\cdot1217=10\,192\,709\,598\,329 .\]
+すると $M\mid s(s+1)$。ところが $s<24^4$ より $s(s+1)<2\cdot24^8=220\,150\,628\,352$。正の整数がそれより大きな整数で割れることになり矛盾する。
+\section{十五個の添字を一括して確かめる}\label{checks}
+$p<147$、$p\ge19$、$p\equiv3\bmod4$ を満たす素数について、次の停止条件で調べた。
+\begin{enumerate}
+\item $k=1,\ldots,150$ の順で $q=2kp+1$ を作り、整数平方根までの試し割りで素数だけを残す。
+\item $\F_q^\times$ で $2k$ 乗の像を集める。一以外の像はすべて位数 $p$ である。逆元と組にし、$z^j+z^{-j}$ の異なる値が $n$ 個あることを確認する。
+\item $0\le c\le(q-1)/2$ の $c^2\bmod q$ を表にする。前節の全条件を満たす剰余がちょうど $\{0,q-1\}$ なら $M$ に $q$ を掛ける。$M>2\cdot24^{n-1}$ で止める。
+\end{enumerate}
+次の各組は、採用した個数 $r$、最後の $k$ と $q$ を示す。
+\begin{center}\small\begin{tabular}{rrrrcrrrr}\toprule $p$&$r$&$k$&$q$&&$p$&$r$&$k$&$q$\\\midrule 19&5&32&1217&&79&15&56&8849\\23&6&15&691&&83&16&66&10957\\31&7&24&1489&&103&19&75&15451\\43&10&32&2753&&107&20&85&18191\\47&10&27&2539&&127&22&93&23623\\59&12&39&4603&&131&23&103&26987\\67&13&47&6299&&139&24&132&36697\\71&14&58&8237&&&&&\\\bottomrule\end{tabular}\end{center}
+全行で $2\cdot24^{n-1}<M\le s(s+1)<2s^2<2\cdot24^{n-1}$ となり不可能である。原典は両符号を扱うため $13\le p<147$ の全二十九行を載せている。そちらも採用数の合計は四百七組、最大の $q$ は $36697$ となり一致した。
+\exercises
+\begin{exercise}
+$q=2kp+1$ で候補を尽くせるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+奇素数 $p$ と二がともに $q-1$ を割り、互いに素である。
+\end{proof}
+\begin{exercise}
+$z$ の選び方が答えを変えない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+位数 $p$ の部分群は一つであり、その生成元を替えても逆元同士の組が置換されるだけである。
+\end{proof}
+\begin{exercise}
+$p=19$ で $q=457$ に対応する $k$ は。
+\end{exercise}
+\begin{proof}[解答]
+$(457-1)/38=12$。
+\end{proof}
+\begin{exercise}
+なぜ異なる素数で条件を集めるのか。
+\end{exercise}
+\begin{proof}[解答]
+各素数が一度ずつ割るときだけ、その積で割れることが直ちに従う。同じ素数を繰り返しても二乗の整除性は出ない。
+\end{proof}
+\chapter{最小解から全解を書き出す}\label{c7}
+\Cl{原典 p.5 定理1、pp.18–19 の証明と応用。ここまでの結果を $a,b$ についての手順に戻す。連分数を使った例は本巻の補足である。}
+\section{二つの道を合わせる}\label{classify}
+第1章の判定を通り $U_1=x_1^2,\ V_1=y_1$ が得られたとする。$t=by_1^2$。どの四次の解も $F_j(4t+2)$ の平方から来る。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$j>1$ の平方\\既知の補題};\node[alt,text width=31mm](b)at(4.6,0){$t>1$ なら\\素数 $2j+1$};\node[blk,text width=31mm](c)at(9.2,0){高さで範囲を制限\\合同式で排除};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{仮説15が働くのは最後の枠の前半。最小解が存在することと、三乗の候補を作ることはここに依存しない。}
+\end{panel}
+\begin{proof}[定理1の結び]
+$t>1$ で $j>1$ の平方があれば第2章の補題から $p=2j+1\equiv3\bmod4,\ p\ge19$ が素数となる。第4章で $p<147$、第6章で該当する $p$ はない。残る $j=0,1$ は第2章の計算通りである。二つ目がある場合には $t=m(m+1)$ であり
+\[(x_2,y_2)=\big((2m+1)x_1,(4t+3)y_1\big).\]
+$t=1$ では $F_1=5$ は平方でない。$j=3$ に $F_3=169,\ G_3=239$ があり、同じ補題の一意性から $j>1$ はこれで尽きる。最初の解と合わせて二個である。
+\end{proof}
+原典は最後の場合で Ljunggren の分類も引用している。ここでは既に使った補題からも同じ結論が出た。
+\section{基本単数の探し方}\label{contfrac}
+$\sqrt D$ の単純連分数を使う。通常の Pell 方程式に対する連分数定理によれば、周期長 $l$ が偶数なら第 $l-1$ 近似分数、奇数なら第 $2l-1$ 近似分数に最小のノルム一の解が現れる。最初の整数部を第零と数える。
+\begin{example}[$a=3,\ b=23$]
+$D=69$ の場合、
+\[\sqrt{69}=[8;\overline{3,3,1,4,1,3,3,16}].\]
+近似分数の分子と分母はそれぞれ、直前の項を新しい部分商倍し、さらに一つ前を足して得る。
+\begin{center}\small\begin{tabular}{crrrrrrrr}\toprule 番号&0&1&2&3&4&5&6&7\\\midrule 分子&8&25&83&108&515&623&2384&7775\\分母&1&3&10&13&62&75&287&936\\\bottomrule\end{tabular}\end{center}
+周期は八であり $7775^2-69\cdot936^2=1$。第1章の式から
+\[U_1^2=7776/6=1296,\qquad V_1^2=7774/46=169.\]
+従って $U_1=36=6^2,\ V_1=13$ で四次の解は $(6,13)$。$t=23\cdot169=3887$ は $61\cdot62$ と $62\cdot63$ の間にあるため、仮説15の下でほかの解はない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=.066cm,y=.75cm]
+\draw[ax](-12,0)--(139,0);
+\foreach \x/\l in {0/3782,124/3906}{\fill[tealbook](\x,0)circle(2.3pt);\node[below]at(\x,0){$\l$};}
+\draw[coral,thick](105,0)--(105,.68)node[above]{$3887$};
+\node[above]at(0,.5){$61\cdot62$};\node[below]at(124,-.68){$62\cdot63$};
+\end{tikzpicture}
+\captionof{figure}{連続二整数の積を青で示した。赤い印は二つの積の間にある。この最後の判定は $4t+1$ に整数平方根を取っても行える。}
+\end{panel}
+\section{途中で止まる位置を比べる}\label{branches}
+次表の $r$ は通常の基本単数の有理部分である。$aU^2-bV^2=1$ が解を持たない場合も、$r$ そのものは存在する。
+\begin{center}\small\begin{tabular}{ccrcl}\toprule $a$&$b$&$r$&$(U_1,V_1)$&四次の正整数解\\\midrule 3&1&2&なし&なし\\2&7&15&$(2,1)$&なし\\2&31&63&$(4,1)$&$(2,1)$\\3&2&5&$(1,1)$&$(1,1),(3,11)$\\2&1&3&$(1,1)$&$(1,1),(13,239)$\\\bottomrule\end{tabular}\end{center}
+第一行は $(r+1)/(2a)=1/2$ で停止。第二行は $U_1$ が平方でない。第三行は $t=31$ が連続二整数の積でない。最終二行は二個ずつあるが、最後だけは三乗を経由せず七乗で得た。
+\notice{どの座標を調べるか}{右辺を負の一に替えると、$by^2-ax^4=1$ となる。平方を要求する座標が二次方程式の第二座標に変わるため、本巻の手順をそのまま適用しない。原典 p.5 定理3、4を参照。}
+\exercises
+\begin{exercise}
+公式で得た第二の解が式を満たすことを $t$ だけで確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$(2m+1)^2=4t+1$ より左辺は $(t+1)(4t+1)^2-t(4t+3)^2=1$ となる。
+\end{proof}
+\begin{exercise}
+$(a,b)=(2,31)$ の $x_1=2$ を直接確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\cdot2^4-31\cdot1^2=1$。
+\end{proof}
+\begin{exercise}
+$a=3,b=23$ では $4t+1$ を挟む平方数は。
+\end{exercise}
+\begin{proof}[解答]
+$4t+1=15549$ で、$124^2=15376$ と $125^2=15625$ の間にある。
+\end{proof}
+\begin{exercise}
+すべての係数で最初の三乗だけを調べる手順に反例を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$a=2,b=1$ で三乗は第一座標が五。七乗の百六十九を見落とす。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{最小解と平方の座標}
+\begin{indexsheet}
+\indexrow{first}{quartic}{四次の}{1 表題}
+\indexrow{first}{generalized Pell equation}{一般化Pell方程式}{1 第1節}
+\indexrow{examples}{two solutions}{二つの解}{1 §1.1}
+\indexrow{examples}{positive sign}{正の符号}{2 §1.2}
+\indexrow{statement}{relatively prime}{互いに素な}{5 定理1}
+\indexrow{statement}{first coordinate}{第一座標}{5 主結果}
+\indexrow{statement}{least positive solution}{最小正整数解}{5 定理1}
+\indexrow{unit}{maximal order}{極大整環}{5 主結果}
+\indexrow{unit}{least unit}{最小の単数}{6 補題5}
+\indexrow{odd}{odd}{奇数の}{6 補題5}
+\indexrow{test}{solvability criteria}{可解性の判定条件}{18 定理1の証明}
+\indexrow{rec}{recurrence}{漸化式}{6 第2節}
+\indexrow{rec}{two coefficients}{二つの係数}{6 第2節}
+\indexrow{normalized}{normalized solution}{規格化した解}{18 定理1の証明}
+\indexrow{indexlemma}{prime indices}{素数の添字}{7 命題6の後}
+\end{indexsheet}
+\clearpage
+\section*{六点とスペクトル比較}
+\begin{indexsheet}
+\indexrow{marks}{six roots}{六個の根}{12 §4.3}
+\indexrow{marks}{nonrational}{有理的でない}{12 §4.3}
+\indexrow{marks}{Galois orbit}{ガロア軌道}{12 §4.3}
+\indexrow{hypo}{spectral input}{スペクトル比較の仮定}{11 仮説15}
+\indexrow{hypo}{positive weight}{正の重み}{11 §4.2}
+\indexrow{hypo}{zero weight}{零の重み}{11 §4.2}
+\indexrow{hypo}{derivation}{導分}{11 §4.2}
+\indexrow{hypo}{affine chart}{アフィン座標近傍}{11 §4.2}
+\indexrow{weight}{tame extension}{穏分岐拡大}{11 §4.2}
+\indexrow{weight}{local gain}{局所での増分}{12 補題16}
+\indexrow{pointheight}{height}{高さ}{13 補題17}
+\indexrow{pointheight}{squared norm}{ノルムの二乗}{13 補題17}
+\indexrow{local}{ramification index}{分岐指数}{13 補題18}
+\indexrow{local}{height correction}{高さの補正}{15 補題19}
+\indexrow{pbound}{index bound}{添字の上界}{15 命題14}
+\end{indexsheet}
+\clearpage
+\section*{円分体から係数へ}
+\begin{indexsheet}
+\indexrow{cyclo}{cyclotomic field}{円分体}{7 §3.1}
+\indexrow{cyclo}{prime ideal}{素イデアル}{7 §3.1}
+\indexrow{cyclo}{rational norm}{有理数体へのノルム}{7 補題8}
+\indexrow{class}{ordinary class number}{通常の類数}{7 補題9}
+\indexrow{class}{totally positive}{全正の}{7 補題9}
+\indexrow{class}{Hilbert class field}{ヒルベルト類体}{8 補題9}
+\indexrow{norm}{norm bound}{ノルムの上界}{8 §3.2}
+\indexrow{norm}{opposite signs}{反対の符号}{8 補題11}
+\indexrow{residues}{one congruence}{一つの合同条件}{9 §3.3}
+\indexrow{nineteen}{quadratic residue}{平方剰余}{9 補題13}
+\indexrow{checks}{accepted pairs}{採用した組}{9 補題13}
+\indexrow{checks}{trial division}{試し割り}{9 補題13}
+\indexrow{classify}{classical classification}{古典的な分類}{18 定理1の証明}
+\indexrow{contfrac}{fundamental positive Pell unit}{基本Pell単数}{5 定理2}
+\indexrow{branches}{negative sign}{負の符号}{5 定理4の後}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Bo He, \orig{\textit{On the quartic Diophantine equation $ax^4-by^2=\pm1$}}（Hexagon 2612.04364v1）。
+
+\paragraph{どの仮定で何を得るか}
+原典は正負両方の符号を扱う。本巻では正符号の定理1に集中し、式(2.6) の $\epsilon=1$ の経路を通った。小さい素数を扱う第3節と大きい素数を扱う第4節は互いに独立しており、本巻では先に添字を制限した。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&内容&本巻\\\midrule pp.1–2、5&例と定理1&序章\\p.6 補題5&奇数乗の表示&第1章\\pp.6–7、18&平方と素数の添字&第2章\\pp.10–12 仮説15&比較と局所の積分&第3章\\pp.13–15 命題14&添字への制約&第4章\\pp.7–8 補題8–11&円分体での降下&第5章\\p.9 表1&合同式の検査&第6章\\pp.18–19&条件の復元と応用&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{先行研究の照合}
+\leref{Le（1996）} p.1 は両係数が一を越える場合の定理1と $b=1$ での Zhu の結果を収録する。\tzvref{Tzanakis と Voutier（arXiv 第4版）} 補題6.12の $t_n$ が本巻の $F_n$ である。類数は \millerref{Miller（arXiv 第1版）} の定理1.1を使う。
+\paragraph{検算の範囲}
+原典表1の全二十九行で有限体の平方剰余を作り、個数と停止位置を照合した。第6章では $p=19$ の最初の素数で残数の変化も示した。第7章の連分数は係数から独立に計算した。
+\notice{仮説15}{原典は具体的な局所式(4.2)、(4.3) を入れた式(4.4) を必要としている。これを仮定する箇所は第4章で六つの点の高さを比較するときである。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
