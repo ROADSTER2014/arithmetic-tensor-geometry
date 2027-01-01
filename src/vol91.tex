@@ -1,0 +1,937 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第91巻　算術テンソル幾何と二次指標の例外零点　v01},pdfsubject={二つの行列式で素数の偏りを測る},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第91巻\quad 算術テンソル幾何と二次指標の例外零点}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.08198v2}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.08198v2}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\ssp}{A}
+\newcommand{\ins}{B}
+\newcommand{\ramm}{U}
+\newcommand{\Lel}{\mathcal L}
+\newcommand{\Km}{K}
+\newcommand{\OD}{\OO_K}
+\newcommand{\twoii}{\mathrm i}
+\newcommand{\Ev}{\operatorname{Ev}}
+\newcommand{\mpsi}{\psi_p}
+\newcommand{\sump}{\sum_{p\le x}}
+\newcommand{\Fin}{\sum_{v\nmid\infty}w_v}
+\newcommand{\Arc}{\sum_{v\mid\infty}w_v}
+\newcommand{\dlog}{\frac{L'}{L}}
+\newcommand{\pointslattice}{\foreach \x in {0,1,2}\foreach \y in {0,1,2}{\fill[tealbook](\x,\y)circle(2.6pt);}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,91};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第91巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){二次指標の例外零点};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){二つの行列式で素数の偏りを測る};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \a in {0,1,2}{
+\draw[white,opacity=.28](-57+14*\a,-14)--(-57+14*\a,14);
+\draw[white,opacity=.28](-57,-14+14*\a)--(-29,-14+14*\a);}
+\foreach \a in {0,1,2}\foreach \b in {0,1,2}\fill[sea](-57+14*\a,-14+14*\b)circle(1.25mm);
+\draw[sun,thick](-57,0)--(-29,14);
+\draw[sun,thick](-57,-14)--(-29,0);
+\draw[sun,thick](-43,-14)--(-29,14);
+\draw[sun,thick](-57,-14)--(-43,14);
+\node[white]at(-43,-24){$y^5-y$};
+\foreach \a in {0,...,6}{\foreach \b in {0,1,2}{
+\draw[white,opacity=.5](4+8*\a,-12+10*\b)rectangle(12+8*\a,-2+10*\b);}}
+\foreach \a in {3,4,5,6}\foreach \b in {0,1}{\fill[sea,opacity=.8](4.7+8*\a,-11.3+10*\b)rectangle(11.3+8*\a,-2.7+10*\b);}
+\fill[sun](28.7+24,-11.3)rectangle(35.3+24,-2.7);
+\foreach \i in {0,3,6}\node[white]at(8+8*\i,23){$\i$};
+\node[white]at(32,-24){$z^3-z'$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle 1-\beta\ \ge\ \frac1{\log q}-O\!\left(\frac{1+\log(1+\log q)}{(\log q)^2}\right)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 三で割った余りの世界では、ガウス整数の三乗は共役に等しい。五で割った余りの世界では、五乗しても元に戻る。同じ整数環で見える二種類の合同式を、二つの行列式に記録する。
+
+行列式が大きな素数の積で割れれば、その分だけ絶対値に余裕が要る。ここから素数和に上限を付け、実軸上で一に近づく零点を調べる。どちらの合同式が最後に必要になるだろうか。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Ramdin Mawia, \orig{\textit{Adelic arithmetic tensor geometry of flattenings: the exclusion of Landau–Siegel zeros and a conditional zero-free half-plane}}（Hexagon 2612.08198v2）。Ramdin Mawia の \sourcepageref{2026年12月27日公開の第2版}。人と AI による原稿である。第II部から定理1.1、1.2と系1.3の議論を読む。第III部で仮説を置く定理1.6は結論に含めない。
+\section*{前提と範囲}
+対数は自然対数。二次体の素イデアル分解、多項式の終結式を使う。第7章でディリクレの $L$ 関数の部分分数公式を引用する。\bookref{2-技術的補題とその証明}{第2巻}のエルミート補間、\bookref{4-リーマン予想}{第4巻}の零点と併読できる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左は九つのガウス整数。橙線で結んだ二点の差のノルムは五である。右は単項式の指数で、青が三を一個、橙が二個取り出せる行を示す。}
+\chapterfree{二つの素数和が果たす役割}\label{map}
+\noindent 前半では行列式を割る素数を探し、後半で総和を取る。表紙の不等式へ直接進むときは、第2章の上界が使われる場所を確かめよう。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　三と五の差}\\二次指標の符号を\\素数の重みに変える};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　二点での比較}\\有限素点での損失を\\行列式に集める};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　分解する素数}\\一変数のべきの列を\\三角行列で変える};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　惰性の素数}\\二変数の一方だけを\\微分する理由を知る};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　消えない小行列式}\\点をどのように選べば評価が単射になるか};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　行列式の上下界}\\指数の長方形を細くし高さを抑える};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　符号付きの和}\\全素数の和と分岐分を使い二つの評価を結ぶ};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　実零点への帰結}\\素数和を平均し\\一つの零点を取り出す};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第3章では手で追える八次の例と、表紙の二十一次の例を比べる。一般の大きさで零でない小行列式を選べる理由は第4章にある。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　素数に三通りの符号を付ける}\label{zero}
+\Cl{原典 pp.2–4 定理1.1、1.2、系1.3と注意1.4。導手四の指標で和の意味を確かめる。}
+\section{三を法とし、五を法とする}\label{gaussian}
+$\twoii^2=-1$ とし、$\alpha=a+b\twoii\in\Z[\twoii]$ を取る。二項展開の途中の係数が消えることから
+\[\alpha^3\equiv a-b\twoii=\ol\alpha\pmod3,\qquad \alpha^5\equiv a+b\twoii=\alpha\pmod5 .\]
+$x^2+1$ は三を法として根を持たず、五を法として二と負の二を根に持つ。従って前者の剰余環は九元体で、後者は五元体二つの直積になる。二を法とすると $(x+1)^2$ となり、根が重なる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](o)at(4.73,1.67){$\Z[\twoii]$};
+\node[alt](a)at(0,0){$p=2$\\分岐　$0$};
+\node[blk](b)at(4.73,0){$p=3$\\惰性　$-1$};
+\node[blk](c)at(9.46,0){$p=5$\\分解　$+1$};
+\foreach \n in {a,b,c}\draw[go](o)--(\n);
+\end{tikzpicture}
+\captionof{figure}{下段は各素数に対する $\chi_{-4}(p)$ の値。分岐では一つの素イデアルの二乗、分解では異なる二つの積、惰性では素イデアルのままになる。}
+\end{panel}
+\section{素数の個数を重み付きで測る}\label{weights}
+一般の基本判別式 $D$、$q=\abs D\ge3$、$K=\Q(\sqrt D)$ とし、対応する原始二次指標を $\chi=\chi_D$ とする。$q$ が導手である。二次体の素数分解則より、分解、惰性、分岐に応じて $\chi(p)$ は $1,-1,0$ である。
+$p\le x$ の各素数に $(\log p)/p$ の重みを付ける。分解、惰性、分岐の順に和を $\ssp(x),\ins(x),\ramm(x)$ と呼ぶ。原典の $\mathrm{Spl},\mathrm{In},\mathrm{Ram}$ に対応する。求める差は
+\[S_\chi(x)=\sump\chi(p)\frac{\log p}p=\ssp(x)-\ins(x).\]
+\begin{center}\small\begin{tabular}{rrrrr}\toprule $x$&$\ssp$&$\ins$&$\ramm$&$S_{\chi_{-4}}$\\\midrule 5&0.32189&0.36620&0.34657&$-0.04432$\\13&0.51919&0.86218&0.34657&$-0.34299$\\29&0.80196&1.15348&0.34657&$-0.35151$\\100&1.28880&1.73409&0.34657&$-0.44529$\\10000&3.50609&4.03820&0.34657&$-0.53211$\\\bottomrule\end{tabular}\end{center}
+この表では $q=4$ が固定される。求めたいのは、$q$ も動かしたときに一つの絶対定数で働く不等式である。
+\section{どちら向きの評価が必要か}\label{target}
+$\Lel(x)=1+\log(1+\log x)$ とおく。$x\ge1$ に対し原典が示す両側評価は、ある絶対定数 $\kappa$ により
+\[-\frac12\log q-\kappa\Lel(x)\le S_\chi(x)\le\frac12\log q+\kappa .\]
+両端で余りの形が違う。左側は惰性の上界、右側は分解の上界から得る。$L(s,\chi)$ の対数微分には素数和の負号付き平均が現れる。実零点が一に近いと対数微分が大きくなるから、零点を制限するには左側が重要である。
+\notice{結論の読み方}{表紙の $\beta$ は $L(s,\chi)$ の $0<\beta<1$ にある実零点を仮定したときの値である。実零点の存在は仮定の中にのみ現れる。導手が小さいとき表紙の下界は負にもなり得る。}
+\exercises
+\begin{exercise}
+$1+\twoii$ の三乗を計算し、三を法として確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$-2+2\twoii$ は $1-\twoii$ と合同。
+\end{proof}
+\begin{exercise}
+導手四で $x$ が七をまたぐと差はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+$7\equiv3\bmod4$ だから $(\log7)/7$ だけ減る。
+\end{proof}
+\begin{exercise}
+$p$ が分岐するとき $(1+\chi(p))/2$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$1/2$。第2章の行列式ではこの半分が必要になる。
+\end{proof}
+\chapter{行列式の両側を読む}\label{c1}
+\Cl{原典 pp.5–6 式（1.6）、pp.9–10 定理3.2、注意3.3、p.21 命題9.1。二点、正方、正則の場合の比較を直接証明する。}
+\section{一つの整数を二通りに分解する}\label{norm}
+$0\ne u\in\OD$ に対し、体ノルム $\Nm_{K/\Q}(u)=u\ol u$ は零でない整数になる。$D>0$ のときの横線は複素共役ではなく二次体の非自明な自己同型を指す。$u\OD$ の素イデアル分解での指数を $\ord_{\frp}u$ とし、$\#(\OD/\frp)=p^{f_\frp}$ と書く。
+\[\frac12\log\abs{u\ol u}=\frac12\sum_p\sum_{\frp\mid p} f_\frp\ord_\frp u\log p .\]
+実際、$\OD$ の整数基底で見た $u$ 倍写像の行列式は体ノルムであり、その絶対値が像の指数である。他方、指数は各素イデアルのノルムを重複度の分だけ掛けたものになる。
+\begin{example}[五と一足す虚数単位]
+$\Z[\twoii]$ では $5=(2+\twoii)(2-\twoii)$、$2=-\twoii(1+\twoii)^2$。$u=5(1+\twoii)$ のノルムは五十である。二の上の素イデアルの寄与は $\tfrac12\log2$、五の上の二つは合わせて $\log5$。和は $\tfrac12\log50$ となる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](n)at(5,1.72){$5(1+\twoii)$};
+\foreach \x/\i/\v/\a in {0/1/{1+\twoii}/2,5/2/{2+\twoii}/5,10/3/{2-\twoii}/5}{
+\node[alt](x\i)at(\x,0){$(\v)$\\$\tfrac12\log \a$};\draw[go](n)--(x\i);}
+\end{tikzpicture}
+\captionof{figure}{各箱は一つの素イデアルとその寄与である。同じ五の上にあっても別々に指数を数える。}
+\end{panel}
+\section{有限素点と無限素点の正規化}\label{places}
+$p$ の上の素点 $v$ を $\frp$ と対応させ、$p$ 自身の指数を $e_\frp$ とする。
+\[\abs u_v=p^{-\ord_\frp(u)/e_\frp},\qquad w_v=\frac{e_\frp f_\frp}2.\]
+無限素点では、二つの実埋め込みをそれぞれ重み半分で数え、共役な複素埋め込み一対は絶対値が等しいので重み一で数える。この記法で $u=\det M\ne0$ に先ほどの等式を適用すると
+\[\Fin(-\log\abs{\det M}_v)=\Arc\log\abs{\det M}_v.\]
+左辺の各項は $M$ が整数環上なら非負である。調べたい素数だけ左に残しても右を超えない。
+\begin{center}\small\begin{tabular}{ccccc}\toprule 種類&素点数&各 $e_\frp$&各 $f_\frp$&各 $\frp$ で指数一の寄与\\\midrule 分解&2&1&1&$(\log p)/2$\\惰性&1&1&2&$\log p$\\分岐&1&2&1&$(\log p)/2$\\\bottomrule\end{tabular}\end{center}
+最後の列は $w_v\log p/e_\frp$。分岐で $p$ の倍数と $\frp$ の元を取り違えると、ここで二倍の差が出る。
+\section{二点の比較から極限を取る}\label{loss}
+一方の地点に行の基底、もう一方に列の基底を置く。二点間のテンソル $\sum M_{ij}e_i\otimes f_j$ を二点で分けて行列にすれば $M$ である。局所整数環上の基本変形で得るスミス標準形の対角成分の絶対値を $s_1,\ldots,s_r$ とする。ここでは $M$ は正則な $r$ 次の整数環上の行列である。
+\[0<s_j\le1,\quad\prod_js_j=\abs{\det M}_v,\quad \delta_{\lambda,v}=-\log\left(\frac1r\sum_js_j^\lambda\right).\]
+原典の局所での損失は $\log r$ から $\log\sum_js_j^\lambda$ を引いたもの。相加相乗平均を使うと $\lambda>0$ で
+\[0\le\frac{\delta_{\lambda,v}}\lambda\le-\frac1r\log\abs{\det M}_v .\]
+$\lambda=0$ で対数の中は一だから微分により右辺が $\lambda\downarrow0$ の極限に等しい。有限素点で重みを掛けて加えると、右辺の和は無限素点での行列式の対数の平均を $r$ で割ったもの。二点での比較のうち本巻に必要な部分を得た。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$M=\diag(1,3)$\\$p=3$ は惰性};
+\node[alt](b)at(4.48,0){$\lambda=1$\\$\log(3/2)$};
+\node[blk](c)at(9.04,0){$\lambda\downarrow0$\\$\tfrac12\log3$};
+\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$s_1=1,s_2=1/3$ の例で $\delta_{\lambda,v}/\lambda$ を比べた。正の $\lambda$ では行列式に対応する右端の値より小さい。}
+\end{panel}
+\notice{比較の強さ}{この形では有限の $\lambda$ の損失そのものを行列式と同一視できない。原典の第9.2節の通り、二つの応用が使うのは極限での等式である。平面上の一般の比較定理は前提にしない。}
+\exercises
+\begin{exercise}
+$\Z[\twoii]$ で $u=3$ のとき左辺は何か。
+\end{exercise}
+\begin{proof}[解答]
+三は惰性、指数一、剰余次数二で $\log3$。
+\end{proof}
+\begin{exercise}
+分岐した二の上で $\abs{1+\twoii}_v$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+指数一で $e_\frp=2$、従って $2^{-1/2}$。
+\end{proof}
+\begin{exercise}
+行列式が単数なら有限素点での損失はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+各 $s_j$ は一以下で積が一なので全部一。損失は零。
+\end{proof}
+\begin{exercise}
+$s_1=s_2=1/p$ の場合に極限は必要か。
+\end{exercise}
+\begin{proof}[解答]
+$\delta_{\lambda,v}=\lambda\log p$ だからどの $\lambda>0$ でも同じ比を得る。
+\end{proof}
+\chapter{分解素数を一変数で数える}\label{c2}
+\Cl{原典 pp.15–16 定理5.1。本章は定数を明示せず、点を取る長方形を簡略にして同じ主要項を得る。}
+\section{九点の差をすべて掛ける}\label{vdm}
+$N+1$ 個の相異なる代数的整数 $y_0,\ldots,y_N$ を選び、列を $1,t,\ldots,t^N$、行を各点での評価とする。ヴァンデルモンド行列の行列式は
+\[\det V=\det(y_i^j)_{0\le i,j\le N}=\prod_{0\le i<k\le N}(y_k-y_i).\]
+実際に左辺は任意の二点を同じにすると零となり、全次数は右辺と同じ $d_N=N(N+1)/2$。$y_0^0y_1^1\cdots y_N^N$ の係数が一なので比例定数も一である。
+\begin{example}[表紙の格子]
+$D=-4$、$N=8$ とし、$y_{3b+a}=a+b\twoii$、$0\le a,b\le2$ とする。差のノルムは二点間の距離の二乗である。
+\begin{center}\small\begin{tabular}{cccccc}\toprule ノルム&1&2&4&5&8\\\midrule 組の数&12&8&6&8&2\\\bottomrule\end{tabular}\end{center}
+例えば五なら横に二、縦に一の組が四つ、横に一、縦に二の組が四つ。計三十六組のノルムの積は $2^{26}5^8$。この順に行を並べた行列式は $-5\,120\,000\twoii$ になる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\u/\v in {0/2/1,3.94/1/2,7.88/2/2}{
+\begin{scope}[shift={(\x,0)}]
+\draw[step=1,rulegray](0,0)grid(2,2);
+\draw[coral,very thick](0,0)--(\u,\v);
+\pointslattice
+\end{scope}}
+\foreach \x/\t in {1/{2+\twoii},4.94/{1+2\twoii},8.88/{2+2\twoii}}{\node[below]at(\x,-.16){$\t$};}
+\end{tikzpicture}
+\captionof{figure}{左と中央がノルム五の代表、右は八の代表。五の上の異なる素イデアルが左と中央で現れる。}
+\end{panel}
+\section{素数ごとに列を取り替える}\label{triangular}
+$p$ を固定し、$j=kp+u,\ 0\le u<p$ と書く。第 $j$ 列を作る単項式を
+\[t^j\longmapsto(t^p-t)^k t^u\]
+に変える。最高次の係数は一で、他の項はすべて低次である。この一斉の列変換は三角行列で対角が一、従って行列式を変えない。
+\begin{panel}
+\begin{tikzpicture}[x=1.17cm,y=1cm]
+\foreach \j in {0,...,8}{\node at(\j,1.5){$\j$};}
+\foreach \j in {0,...,4}{\node[blk]at(\j,.45){$0$};}
+\foreach \j in {5,...,8}{\node[alt]at(\j,.45){$1$};}
+\draw[go](5,-.17)--(8,-.17)node[midway,below]{$t^5-t$ が因子};
+\node[left]at(-.44,1.5){$j$};\node[left]at(-.44,.45){$\floor{j/5}$};
+\end{tikzpicture}
+\captionof{figure}{九点の例で五を法にする。最初の五列はそのまま、残り四列からそれぞれ一個ずつ因子を取り出せる。}
+\end{panel}
+分解または分岐するとき、それぞれの $\frp\mid p$ について $\OD/\frp=\F_p$ なので $y_i^p-y_i\in\frp$。第 $j$ 列の全要素は $\frp^{\floor{j/p}}$ に入り、行列式は列ごとの指数を足した分だけ割れる。分解なら二つの素点、分岐なら一つを数え、第1章により
+\[\Fin(-\log\abs{\det V}_v)\ \ge\ \sum_{p\le N}\frac{1+\chi(p)}2\left(\sum_{j=1}^N\floor{j/p}\right)\log p.\]
+九点の例で五について右辺は $4\log5$。二については $16\log2/2$。実際の寄与は順に $4\log5,13\log2$ だから、すべての指数を回収する必要はない。
+\section{点の個数を平方根に変える}\label{heights}
+$N\ge\sqrt q$ とする。$\OD=\Z+\Z\omega$ として、$D\equiv1\bmod4$ なら $\omega=(1+\sqrt D)/2$、それ以外は $\sqrt D/2$。どちらの埋め込みでも $\abs\omega\le\sqrt q$。
+\[B_0=\ceil{\sqrt{N+1}\,q^{-1/4}},\qquad A_0=\ceil{(N+1)/B_0}.\]
+$0\le a<A_0,\,0\le b<B_0$ から相異なる $a+b\omega$ を $N+1$ 個選べる。どちらの埋め込みでも差の大きさは
+\[(A_0-1)+(B_0-1)\sqrt q\le2\sqrt{N+1}\,q^{1/4}.\]
+従って無限素点の和は $d_N(\tfrac12\log N+\tfrac14\log q+O(1))$ 以下。有限側の床は $\sum_{j=1}^N\floor{j/p}\ge d_N/p-N$ とする。第1章で比較して $d_N$ で割ると
+\[\ssp(N)+\tfrac12\ramm(N)\le\tfrac12\log N+\tfrac14\log q+O(1)+\frac{2\vartheta(N)}{N+1}.\]
+ここで $\vartheta(x)=\sum_{p\le x}\log p=O(x)$ は第6章で示す。求める分解側の上界が得られた。
+\notice{$q^{1/4}$ の由来}{二方向に取れる個数の積を $N+1$ 以上にし、長さをほぼ同じにしたい。一方の単位が $\sqrt q$ 程度だから、各方向の長さにその平方根が現れる。}
+\exercises
+\begin{exercise}
+$p=5,j=7$ の列は何に変わるか。
+\end{exercise}
+\begin{proof}[解答]
+$t^7-t^3$ の評価の列。
+\end{proof}
+\begin{exercise}
+九点のうち差のノルムが四になる組を数えよ。
+\end{exercise}
+\begin{proof}[解答]
+横に二進む三組と縦に二進む三組で六組。
+\end{proof}
+\begin{exercise}
+$p=3$ で同じ議論が使えないことを一点で示せ。
+\end{exercise}
+\begin{proof}[解答]
+$\twoii^3-\twoii=-2\twoii$ は三で割れない。
+\end{proof}
+\begin{exercise}
+$N=8,q=4$ のとき本章の $A_0,B_0$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$B_0=\ceil{3/\sqrt2}=3$、$A_0=3$。
+\end{proof}
+\chapter{惰性素数に合わせて微分する}\label{c3}
+\Cl{原典 pp.16–18 注意6.1、6.2、補題6.9。二変数を同じ地点に置く理由と、普通の微分を使う理由を分けて確かめる。}
+\section{共役が現れる合同式}\label{frobenius}
+$p$ が惰性なら $\OD/p\OD$ は $p^2$ 元体になる。この体で $u\mapsto u^p$ は $\F_p$ を固定する非自明な自己同型である。整数基底の $\omega$ の最小多項式は剰余体上で二つの根 $\omega,\ol\omega$ を持ち、どちらも $\F_p$ にない。従って $p$ 乗は二根を交換する。
+\[\alpha^p\equiv\ol\alpha\pmod{p\OD}\qquad(\alpha\in\OD).\]
+変数を $z,w$ とし、$(\alpha,\ol\alpha)$ の形の点で評価する。この二変数の関係を表す多項式が
+\[\mpsi(z,w)=z^p-w\]
+である。$w$ は原典の $z'$。変数の両方に関する単項式を一つの地点にまとめ、他方の地点に点の番号と微分の次数を置く。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一つの地点\\$z^rw^s$};\node[alt,text width=31mm](b)at(4.6,0){基底の変更\\$z^p-w$};\node[blk,text width=31mm](c)at(9.2,0){もう一つの地点\\$(\alpha,\ol\alpha),j$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二つの次数を混ぜる基底変換は単項式の側で行う。評価点と微分の一覧には手を触れない。}
+\end{panel}
+\section{一点からいくつも条件を取る}\label{jets}
+$R,J$ を正整数とし、$0\le r<R,\,0\le s<J$ の単項式を使う。$P$ 個の点 $P_i=(\alpha_i,\ol\alpha_i)$ で、値に加えて一階から $J-1$ 階までの $z$ 微分を取る。まとめたものをジェットと呼ぶ。行を $(r,s)$、列を $(i,j)$ で並べると
+\[M_{(r,s),(i,j)}=(\partial_z^jz^rw^s)(P_i)=\begin{cases}\dfrac{r!}{(r-j)!}\alpha_i^{r-j}\ol{\alpha_i}^{\,s}&j\le r,\\0&j>r.\end{cases}\]
+\begin{lemma}[微分しても失わない因子]
+任意の非負整数 $h,j$ と $Q\in\OD[z,w]$ について
+\[\partial_z^j(\mpsi^h Q)(\alpha,\ol\alpha)\in p^h\OD .\]
+\end{lemma}
+\begin{proof}
+各 $\mpsi$ について、微分が零回なら評価したとき $p$ の倍数になる。一回以上なら微分した多項式の全係数が $p$ の倍数になる。積の微分公式で分配するとどの項にもそのような因子が $h$ 個ある。係数は整数である。
+\end{proof}
+$\partial_w\mpsi=-1$ ならこの議論は破れる。また $\partial_z^p\mpsi=p!$ を $p!$ で割って使うと一になる。方向と正規化の両方が重要である。
+\begin{example}[四点で作る正則な八次行列]
+$R=4,J=2,\alpha_i=0,1,2,\twoii$ の順とし、行を $1,w,z,zw,z^2,z^2w,z^3,z^3w$ とする。列は各点で値、微分の順。$p=3$ なら $z^3$ の行から $w$ の行を引くと
+\[(0,0,\quad0,3,\quad6,12,\quad0,-3).\]
+確かに三が取れる。行列式も確認しよう。元の行列の最初の二列は第一、第三の単位ベクトル。そこで展開すると負号が付く。残る六次行列の最初の二列は $(1,1,1,1,1,1)^{\mathsf T}$ と $(0,1,2,2,3,3)^{\mathsf T}$。上二行で下を消し、さらに左上の $-2$ を使って第一列を消去すると
+\[\det M=(-1)(-2)\det\begin{pmatrix}4&-5-\twoii&2+6\twoii\\6&-3-3\twoii&-3+3\twoii\\18&-16-6\twoii&22\twoii\end{pmatrix}=168\twoii.\]
+順序を変えずに計算すると三をちょうど一個含む。
+\end{example}
+\section{取り出す個数を長方形に書き込む}\label{rectangle}
+単項式 $z^rw^s$ を
+\[z^{r-ph}\mpsi^h w^s=\sum_{\nu=0}^h(-1)^\nu\binom h\nu z^{r-p\nu}w^{s+\nu}\]
+に変える。先頭以外は $z$ の次数が小さく、基底変換の行列式は一である。全項が長方形に収まる最大の $h$ は
+\[h_{r,s}=\min(\floor{r/p},J-1-s).\]
+\begin{panel}
+\begin{tikzpicture}[x=1.2cm,y=.93cm]
+\foreach \r in {0,...,6}{\node[below]at(\r,-.49){$\r$};\foreach \s in {0,1,2}{
+\pgfmathtruncatemacro{\hnum}{min(floor(\r/3),2-\s)}
+\ifnum\hnum=0\def\noire{white}\else\ifnum\hnum=1\def\noire{mist}\else\def\noire{sand}\fi\fi
+\draw[draw=rulegray,fill=\noire](\r-.5,\s-.5)rectangle(\r+.5,\s+.5);\node at(\r,\s){$\hnum$};}}
+\foreach \s in {0,1,2}\node[left]at(-.53,\s){$\s$};
+\node at(-1.26,2.65){$s$};\node at(7,-.8){$r$};
+\draw[coral,thick,->,>=Stealth](5.75,.11)--(3.26,.89);
+\draw[coral,thick,->,>=Stealth](2.75,1.11)--(.26,1.89);
+\end{tikzpicture}
+\captionof{figure}{$R=7,J=3,p=3$ の各行の指数。橙のマスの置換は $z^6-2z^3w+w^2$。矢印が展開後の三項を結ぶ。}
+\end{panel}
+この図の和は $2+2+2+3=9$。$0,1,2,\twoii,1+\twoii,2+\twoii,2\twoii$ の七点で二十一次行列を作ると、行列式の体ノルムの三進付値は十八である。惰性なので剰余次数二を除くとちょうど九となる。
+\notice{点の数を節約する}{$RJ$ 本の行を区別するには値だけなら少なくとも $RJ$ 点が要る。微分を使えば $P$ を $R$ の定数倍に抑えられる。次に、一般の $R,J$ でそのような点の選び方を証明する。}
+\exercises
+\begin{exercise}
+$p=3$ で $\mpsi$ を $z$ で二回微分し $\alpha=\twoii$ で評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+$6\twoii$。
+\end{proof}
+\begin{exercise}
+二十一次の図の $(5,1)$ に対応する多項式は何か。
+\end{exercise}
+\begin{proof}[解答]
+$z^2(z^3-w)w=z^5w-z^2w^2$。
+\end{proof}
+\begin{exercise}
+$R=4,J=2,p=3$ で正の $h$ を取る行はどれか。
+\end{exercise}
+\begin{proof}[解答]
+$(3,0)$ のみ。$(3,1)$ では $w$ の次数が足りない。
+\end{proof}
+\begin{exercise}
+この八次行列の行列式の体ノルムを素因数分解せよ。
+\end{exercise}
+\begin{proof}[解答]
+$168^2=2^6\cdot3^2\cdot7^2$。七の因子は $h_{r,s}$ からは見えない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{消えない小行列式の選び方}\label{c4}
+\Cl{原典 pp.17–18 補題6.4–6.8。補題6.6の多重度を、原典の注意6.7での交点の数え方に沿い、終結式を使って説明する。}
+\section{格子の細い辺にも点を置く}\label{grid}
+整数 $C\ge2,\ X\ge\max(\sqrt q,(16C)^2)$ に対して単項式の長方形の辺を
+\[R=X,\qquad J=\floor{X/C},\qquad X/(2C)\le J\le X/C\]
+とする。これとは別に、評価点のための長方形を取る。
+\[t=2\sqrt X\,q^{-1/4},\quad N_2=\max(16C,\ceil t),\quad N_1=\ceil{4X/N_2}.\]
+$0\le x_j<N_j$ の整数の組から $\alpha=x_1+x_2\omega$ を作る。個数は $P=N_1N_2$。必要な三条件を確かめよう。
+\begin{center}\small\begin{tabular}{cl}\toprule 量&評価\\\midrule 短い辺&$\min(N_1,N_2)\ge16C$\\点の数&$4X\le P<8X$\\各埋め込みでの大きさ&$\abs{\tau(\alpha)}\le H=19C\sqrt X\,q^{1/4}$\\\bottomrule\end{tabular}\end{center}
+$t\ge2$ なので $\ceil t\le3t/2$。従って $N_2\le3\sqrt X$、$N_1\ge4\sqrt X/3\ge16C$ で、$P<4X+N_2<8X$。また $N_1\le4X/t+1\le3\sqrt X\,q^{1/4}$。$N_2\sqrt q$ は $16C\sqrt q$ と $3t\sqrt q/2$ の大きいほう以下だから $16C\sqrt X\,q^{1/4}$ 以下。二つを足せばよい。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[tealbook,thick,fill=mist](0,0)rectangle(4.5,2.3);
+\draw[coral,thick,fill=sand](6.2,0)rectangle(11.32,2.56);
+\node at(2.25,1.15){$P=4140$};\node at(8.76,1.28){$RJ=524288$};
+\node[below]at(2.25,0){$N_1=90$};\node[above]at(2.25,2.3){$N_2=46$};
+\node[below]at(8.76,0){$R=1024$};\node[above]at(8.76,2.56){$J=512$};
+\end{tikzpicture}
+\captionof{figure}{$X=1024,C=2,q=4$。左は点の格子、右は単項式の指数。左右で縮尺が違う。一つの点に五百十二個の条件を課す。}
+\end{panel}
+\section{単なる零点の個数}\label{count}
+$\C$ への埋め込みを固定し、点を $P_i=(a_i,b_i)=(\alpha_i,\ol{\alpha_i})$ とする。第二座標は互いに異なる。次数 $d$ の零でない二変数多項式 $G$ が消える点は高々 $Jd$ 個である。
+\begin{proof}
+$(x_1,x_2)\mapsto(x_1+x_2\omega,x_1+x_2\ol\omega)$ は行列式 $\ol\omega-\omega\ne0$ の線形変換。合成後も零でなく、次数は $d$。合成後の多項式の $x_2$ に関する次数を $e$ とする。最高次係数が消える $x_1$ は高々 $d-e$ 個である。それ以外の縦線では零点が高々 $e$ 個だから、総数は
+\[(d-e)N_2+eN_1\le d\,P/\min(N_1,N_2)\le d\,X/(2C)\le dJ .\]
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1.24cm,y=.58cm]
+\foreach \u in {0,...,7}{\draw[rulegray](\u,0)--(\u,4);\foreach \v in {0,...,4}\fill[slate](\u,\v)circle(1pt);}
+\draw[coral,thick](2,0)--(2,4);
+\foreach \v in {0,...,4}\fill[coral](2,\v)circle(2.8pt);
+\foreach \u in {0,1,3,4,5,6,7}{\foreach \v in {1,3}\fill[tealbook](\u,\v)circle(2.8pt);}
+\node[right]at(7.3,3){通常};
+\node[above]at(2,4.2){例外};
+\end{tikzpicture}
+\captionof{figure}{$(x_1-2)(x_2-1)(x_2-3)$ の零点。例外の縦線では全部を数え、それ以外では二点ずつ数える。}
+\end{panel}
+\section{一つより余分な重複度}\label{multiplicity}
+\begin{prop}[ジェット評価の単射性]
+全点で第3章の $J$ 個の条件を満たす、すなわち $\partial_z^jF(P_i)=0$ が $0\le j<J$ で成り立つとする。$\deg_zF<R,\deg_wF<J$ なら $F=0$。
+\end{prop}
+\begin{proof}
+零でないと仮定する。各点で $F(z,b_i)$ の $z=a_i$ における零の位数を数え、$J$ で打ち切る。恒等的に零なら $J$ とする。仮定から合計は $PJ$。積について打ち切った位数は、各因子で打ち切った位数の和以下である。
+既約因子 $G$ を一つ取る。$w-c$ 型なら寄与は高々 $J$。他の場合は $a=\deg_zG\ge1,b=\deg_wG$ とおく。どの $G(z,b_i)$ も零多項式ではない。もしそうなら $w-b_i$ が因子となる。位数が正の点は前節で高々 $J(a+b)$ 個だから、各点の最初の一はこれで払える。
+残りを数えるため $D_G(w)=\op{Res}_z(G,\partial_zG)$ を取る。標数零で $G$ は $\C(w)$ 上でも既約だから $D_G\ne0$。シルベスター行列は $2a-1$ 次で各成分の $w$ 次数は高々 $b$。従って $\deg D_G\le(2a-1)b$。
+$G(z,b_i)$ の位数が $m_i\ge1$ のとき、$w=b_i$ でのシルベスター写像
+\[(U,V)\longmapsto UG+V\partial_zG,\quad \deg U<a-1,\quad\deg V<a\]
+の像は $(z-a_i)^{m_i-1}$ の倍数に含まれる。行き先は次数 $2a-1$ 未満の多項式空間なので、階数は少なくとも $m_i-1$ 下がる。定数の可逆な行操作でその本数の行を $w=b_i$ で零にでき、行列式は $(w-b_i)^{m_i-1}$ で割れる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){曲線上で\\位数 $m_i$};\node[alt,text width=31mm](b)at(4.6,0){像の余次元\\$\ge m_i-1$};\node[blk,text width=31mm](c)at(9.2,0){終結式の零\\位数 $\ge m_i-1$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{例として $G=z^3-w$ を原点で見ると、像は $z^2$ の倍数に入り、終結式は定数倍を除いて $w^2$ になる。}
+\end{panel}
+$b_i$ は異なるので余分な個数の合計は $2ab$ 以下。既約因子を重複込みで並べ、次数を $(a_k,b_k)$ とする。$w-c$ 型にも同じ上界が通用する。よって
+\[PJ\le\sum_k\bigl(J(a_k+b_k)+2a_k b_k\bigr)\le J(R+J)+2RJ .\]
+最後に $\sum a_k b_k\le(\sum a_k)(\sum b_k)$ を使った。ところが $P\ge4R$ かつ $J<R$ なので $PJ>3RJ+J^2$。矛盾である。
+\end{proof}
+従って第3章の行列は行階数 $RJ$ を持つ。列を $RJ$ 本選び、行を全部残した正則な正方行列が得られる。
+\exercises
+\begin{exercise}
+図の格子で例外を含む零点数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$5+7\cdot2=19$。上界 $3\cdot8=24$ に収まる。
+\end{proof}
+\begin{exercise}
+$X=1024,C=2,q=4$ の場合、条件の数と矛盾に使う上界は何か。
+\end{exercise}
+\begin{proof}[解答]
+$PJ=2119680$、$3RJ+J^2=1835008$。
+\end{proof}
+\begin{exercise}
+$w-b_i$ の因子だけを別にした理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+代入後に恒等的に消えて有限の位数を持たない。寄与を $J$ に抑えた。
+\end{proof}
+\begin{exercise}
+$G=z^2-w$ で終結式の原点での位数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\partial_zG=2z$、終結式は $-4w$ なので一。重根の余分な一と一致する。
+\end{proof}
+\chapter{惰性素数の和を抑える}\label{c5}
+\Cl{原典 pp.17–19 定理6.3、式（6.4）、（6.5）。有限側の指数を数えてから、無限側の行の長さを測る。原典の $S'$ は本巻の $J$ に等しい。}
+\section{長方形の端で失う分}\label{cutloss}
+第4章で選んだ正方部分を $M$、$\Delta=\det M$ と書く。選んだ列は以下の全素数について固定しておく。行の基底変換は素数ごとにやり直してよい。第3章から惰性素数 $p$ に対し
+\[\Delta\in p^{E_p}\OD,\qquad E_p=\sum_{r=0}^{R-1}\sum_{s=0}^{J-1}\min\bigl(\floor{r/p},J-1-s\bigr).\]
+$k=\floor{r/p}$ とする。もし $k<J$ なら内側の和は
+\[(J-k)k+\sum_{a=0}^{k-1}a=Jk-\frac{k(k+1)}2\ge Jk-k^2.\]
+$k\ge J$ なら右辺が非正だから同じ下界が使える。
+\begin{panel}
+\begin{tikzpicture}[x=.95cm,y=.64cm]
+\draw[draw=tealbook,fill=mist](0,0)rectangle(8,4);
+\foreach \u/\v in {4/3,5/2,6/1,7/0}{\draw[draw=coral,fill=sand](\u,\v)rectangle(\u+1,4);}
+\draw[rulegray](0,0)grid(8,4);
+\foreach \s in {0,...,7}\node[below]at(\s+.5,0){$\s$};
+\node[fill=mist,inner sep=2pt]at(2,2){$Jk$};\node[right]at(8.25,3){失う十個};
+\node[right]at(8.25,.12){$s$};
+\end{tikzpicture}
+\captionof{figure}{$J=8,k=4$ では全体三十二のうち、右上の階段状の十を失って二十二残る。証明では十を十六で抑えても足りる。}
+\end{panel}
+$r/p-1<k\le r/p$ を代入し、$0\le r<R$ で足すと
+\[E_p\ge\frac{R^2J}{2p}-\frac{RJ}{2p}-RJ-\frac{R^3}{3p^2}.\]
+例えば $R=1024,J=512,p=3$ なら直接の和は $69\,332\,461$、右辺は約 $49\,098\,600$ である。小さい素数では最後の項が大きくなり得る。
+\section{小さい素数をいったん外す}\label{tail}
+$C\le p\le X=R$ の惰性素数だけを積公式の左辺に残す。各項に $\log p$ を掛け、基準の大きさ $R^2J/2$ で割る。直前の式の三つの減少分がそれぞれどれほどになるか、第6章の初等評価も使って調べる。
+\begin{center}\small\begin{tabular}{ll}\toprule 減少分を足した後の上界&大きさ\\\midrule $\frac1R\sum_{p\le X}(\log p)/p$&$O((\log X)/X)$\\[3pt]$\frac2R\sum_{p\le X}\log p$&$O(1)$\\[3pt]$\frac{2R}{3J}\sum_{m\ge C}(\log m)/m^2$&$O(\log C)$\\\bottomrule\end{tabular}\end{center}
+最後の和は積分比較で $O((1+\log C)/C)$、$R/J\le2C$ だからこの形になる。小さい素数を初めから含めると最後の評価に $O(C)$ が残る。外した素数の元の重みは合計でも $\log C+O(1)$ 以下なので、後から戻せる。
+\[\ins(X)\le\frac{2}{R^2J}\Fin\bigl(-\log\abs{\Delta}_v\bigr)+O(\log C).\]
+\section{行の長さを掛ける}\label{hadamard}
+埋め込み $\tau$ を一つ固定する。第3章の $(r,s)$ 行の各要素の絶対値は $R^J H^{r+s}$ 以下である。微分の係数に $R$ が高々 $J$ 回現れ、微分するごとに $z$ の次数は減る。行の長さはさらに $\sqrt{RJ}$ を掛けたもの以下。アダマールの不等式から
+\[\log\abs{\tau(\Delta)}\le\frac{RJ(R+J)}2\log H+J\,RJ\log R+\frac{RJ}2\log(RJ).\]
+第一項には $\sum_{r,s}(r+s)=RJ(R+J-2)/2$ を使った。同じ上界で両埋め込みを平均し、積公式を使う。
+\[\ins(X)\le\left(1+\frac JR\right)\log H+\frac{2J}R\log R+\frac{\log(RJ)}R+O(\log C).\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){点の大きさ\\$\log H$};\node[alt,text width=31mm](b)at(4.6,0){微分の回数\\$J/R\le1/C$};\node[blk,text width=31mm](c)at(9.2,0){小素数の費用\\$O(\log C)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{高さの主要項に、微分を使うための増分と、長方形の端で生じた和の誤差を加える。}
+\end{panel}
+$H=19C\sqrt X\,q^{1/4}$ なので $\log H=\tfrac12\log X+\tfrac14\log q+\log(19C)$。$q\le X^2$ より最初の二項の和は $\log X$ 以下である。これで
+\[\ins(X)\le\tfrac12\log X+\tfrac14\log q+\frac3C\log X+O(\log C).\]
+\begin{theorem}[惰性素数への上界]
+$X$ が $\max(\sqrt q,10^5)$ 以上の整数なら
+\[\ins(X)\le\tfrac12\log X+\tfrac14\log q+O(\Lel(X)).\]
+\end{theorem}
+\begin{proof}
+$C=\floor{\log X}$ を使う。$X\ge10^5$ で $\sqrt X/\log X$ は増加し、始めから十六を超えるので第4章の条件を満たす。$\log X/C\le2$ かつ $\log C\le\Lel(X)$。
+\end{proof}
+\notice{係数二分の一を守る}{値だけで $RJ$ 点を用意すると、長さに $\sqrt{RJ}$ が現れる。ここでは $P<8R$ 点ですむため、$\log H$ の主要部を $\tfrac12\log X$ にできた。}
+\exercises
+\begin{exercise}
+$k=J$ のとき内側の和の正確な値は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\sum_{a=0}^{J-1}a=J(J-1)/2$。
+\end{proof}
+\begin{exercise}
+$R=1024,J=512$ のとき基準にした数 $R^2J/2$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2^{28}=268\,435\,456$。
+\end{proof}
+\begin{exercise}
+$C$ を定数の二に固定するとどの項が問題になるか。
+\end{exercise}
+\begin{proof}[解答]
+$(3/C)\log X$ が主要項と同じ大きさになる。
+\end{proof}
+\begin{exercise}
+$X=10^5$ で選ぶ $C,J$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\floor{\log X}=11$、$\floor{10^5/11}=9090$。
+\end{proof}
+\chapter{二つの上界を組み合わせる}\label{c6}
+\Cl{原典 p.5 式（1.7）、pp.19–20 補題7.1と式（7.1）。原典が引用する素数の初等評価も必要な精度まで証明する。}
+\section{すべての素数での和}\label{mertens}
+全素数の重みの和を $T(x)=\sum_{p\le x}(\log p)/p$ とする。まず
+\[\vartheta(x)=O(x),\qquad T(x)=\log x+O(1)\]
+を確認する。$n<p\le2n$ の各素数は $\binom{2n}n$ を割る。従って
+\[\vartheta(2n)-\vartheta(n)\le\log\binom{2n}n\le2n\log2.\]
+$n=1,2,4,\ldots$ と取り、$x$ 以上の最小の二のべきまで足せばよい。
+\begin{panel}
+\begin{tikzpicture}[x=.63cm,y=1cm]
+\foreach \l/\r/\c in {1/2/sand,2/4/mist,4/8/sand,8/16/mist}{\draw[slate,fill=\c](\l,0)rectangle(\r,.75);}
+\foreach \i in {1,2,4,8,16}\node[below]at(\i,0){$\i$};
+\foreach \p in {2,3,5,7,11,13}{\fill[tealbook](\p,.375)circle(2.5pt);\node[above]at(\p,.84){$\p$};}
+\end{tikzpicture}
+\captionof{figure}{二のべきで素数を分ける。左端を含めず右端を含めるので二は最初の区間で数える。}
+\end{panel}
+次に、$n!$ を割る各素数の指数を、$p,p^2,\ldots$ の倍数の個数として数える。
+\[\log(n!)=\sum_{p\le n}\floor{n/p}\log p+\sum_{p^j\le n,\ j\ge2}\floor{n/p^j}\log p .\]
+第一の和は $nT(n)+O(\vartheta(n))$。第二の和は高々
+\[n\sum_p\frac{\log p}{p(p-1)}=O(n)\]
+である。素数を二以上の整数に広げてもこの級数は収束する。積分比較で $\log(n!)=n\log n+O(n)$ なので、$n$ で割ると主張が出る。実数 $x\ge1$ は整数部分に置き換えられる。
+\section{分岐する素数の合計}\label{ramified}
+分岐は $p\mid q$ のときに限る。すべての素数を $q$ まで足すと $\log q$ 程度になるが、ここでは素因子だけの積が $q$ 以下である。
+\[\ramm(x)\le T(y)+\frac1y\sum_{p\mid q}\log p\le\log y+O(1)+\frac{\log q}y .\]
+$y=1+\log q$ とすれば $\ramm(x)=O(\Lel(q))$。特に $\sqrt q\le x$ なら $1+\log q\le2(1+\log x)$ から $\ramm(x)=O(\Lel(x))$。
+\begin{example}[判別式が $-84$ の場合]
+$-21$ は平方因子を持たず四で割ると三余るので $D=4\cdot(-21)$ は基本判別式。分岐は二、三、七の三つで、$y\simeq5.43$ が二と三を小さい側、七を大きい側に分ける。七の項は $\log7/y$ 以下である。
+\end{example}
+\section{分岐分を半分ずつ含める意味}\label{difference}
+$T=\ssp+\ins+\ramm$ から次の二つの恒等式を得る。
+\[S_\chi=\ssp-\ins=2(\ssp+\ramm/2)-T=T-\ramm-2\ins.\]
+第一の上界を取るときは $T$ を下から評価する。第二の下界を取るときも $T$ を下から評価する。いずれでも $\log x$ の項が消える。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1.05){$\ssp+\ramm/2$ の上界};
+\node[alt](b)at(0,-1.05){$\ins$ の上界};
+\node[blk](c)at(4.62,1.05){二倍し $T$ を引く};
+\node[alt](d)at(4.62,-1.05){$T-\ramm$ から\\二倍を引く};
+\node[blk](e)at(9.34,1.05){$S_\chi$ の上界};
+\node[alt](f)at(9.34,-1.05){$S_\chi$ の下界};
+\draw[go](a)--(c);\draw[go](c)--(e);\draw[go](b)--(d);\draw[go](d)--(f);
+\end{tikzpicture}
+\captionof{figure}{上の経路では分岐分がちょうど消える。下の経路には分岐分と第5章の余りが残る。}
+\end{panel}
+\begin{theorem}[二次指標の重み付き素数和]
+すべての $x\ge1$ について、導手と $x$ に依存しない定数で
+\[-\tfrac12\log q-O(\Lel(x))\le S_\chi(x)\le\tfrac12\log q+O(1)\]
+が成り立つ。
+\end{theorem}
+\begin{proof}
+$X=\floor x\ge\max(\sqrt q,10^5)$ のとき、上段に第2章を代入すれば $\log X+\tfrac12\log q+O(1)-\log X$。下段に第5章を代入すれば
+\[\log X-O(\Lel(x))-\log X-\tfrac12\log q-O(\Lel(X)).\]
+それより小さい $x$ は $\abs{S_\chi(x)}\le T(x)\le\log x+O(1)\le\tfrac12\log q+O(1)$ で足りる。
+\end{proof}
+逆に $\ssp=(T-\ramm+S_\chi)/2,\ins=(T-\ramm-S_\chi)/2$ だから、$x\ge\sqrt q$ ではどちらも $\tfrac12\log x$ からのずれが高々 $\tfrac14\log q+O(\Lel(x))$ である。素数の個数の差への評価ではなく、指定した重みの和に関する主張である。
+\exercises
+\begin{exercise}
+$n=8$ のとき $\binom{2n}n$ を割る $n<p\le2n$ の素数は何か。
+\end{exercise}
+\begin{proof}[解答]
+十一と十三。実際 $\binom{16}8=12870$。
+\end{proof}
+\begin{exercise}
+$n=10$ で $10!$ の二の指数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$5+2+1=8$。
+\end{proof}
+\begin{exercise}
+$D=-84$ で $x=6$ のとき $\ramm(x)$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$(\log2)/2+(\log3)/3$。七はまだ入らない。
+\end{proof}
+\begin{exercise}
+$\ramm$ を除去して $2\ssp-T$ だけで $S_\chi$ を表せるか。
+\end{exercise}
+\begin{proof}[解答]
+$2\ssp-T=S_\chi-\ramm$。分岐が現れれば一致しない。
+\end{proof}
+\chapter{一に近い実零点を調べる}\label{c7}
+\Cl{原典 pp.20–21 式（8.1）から（8.3）、注意8.1と第9.1節。原典と同様に原始指標の部分分数公式を使う。ここで $\chi$ は実指標である。}
+\section{素数和を確率の重みで平均する}\label{abel}
+$\sigma=1+\delta,\ 0<\delta\le1/2$ とする。$L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}$ のオイラー積の対数微分を絶対収束する範囲で取る。
+\[\dlog(\sigma,\chi)=-\sum_p\frac{\chi(p)\log p}{p^{1+\delta}}-\sum_p\sum_{k\ge2}\frac{\chi(p)^k\log p}{p^{k(1+\delta)}}.\]
+第二の和は第6章と同じ収束級数により絶対値が $O(1)$。第一の和を負号抜きで書けば
+\[\sum_p\frac{\chi(p)\log p}{p^{1+\delta}}=\delta\int_1^\infty S_\chi(x)x^{-1-\delta}\dd x.\]
+実際、素数 $p$ の重みが右辺で現れるのは $x\ge p$ のところで、$\delta\int_p^\infty x^{-1-\delta}\dd x=p^{-\delta}$。絶対収束により加える順序を交換できる。
+\begin{panel}
+\begin{tikzpicture}[x=1.74cm,y=2.65cm]
+\fill[mist](1,0)--(1,.36788)plot[domain=1:5.5,samples=60](\x,{exp(-\x)})--(5.5,0)--cycle;
+\draw[ax](0,0)--(5.94,0)node[right]{$u$};
+\draw[ax](0,0)--(0,1.18);
+\draw[tealbook,very thick]plot[domain=0:5.5,samples=68](\x,{exp(-\x)});
+\draw[coral,dashed,thick](1,0)--(1,.36788);
+\node[below]at(1,0){$1$};
+\node[left]at(0,1){$1$};
+\node at(3.5,.64){$x\ge e^{1/\delta}$ の重み};
+\draw[go](3.5,.5)--(1.6,.087);
+\end{tikzpicture}
+\captionof{figure}{$u=\delta\log x$ に移ると密度は $e^{-u}$。一より右の面積は無限遠まで含めて $1/e$ となる。$\delta$ を下げると大きい $x$ まで見える。}
+\end{panel}
+全重みは一だから第6章の定数項はそのまま残る。$\log(1+\log x)$ の平均は、対数の凹性と $\int_0^\infty ue^{-u}\dd u=1$ により
+\[\int_0^\infty\log(1+u/\delta)e^{-u}\dd u\le\log(1+1/\delta).\]
+従って負号を戻して
+\[-\tfrac12\log q-O(1)\le\dlog(1+\delta,\chi)\le\tfrac12\log q+O(1+\log(1/\delta)).\]
+左の下界は古典的な非消滅 $L(1,\chi)\ne0$ と連続性により $\delta=0$ にも残る。右の上界はそのままでは極限を取れない。
+\section{一つの正の項に絞る}\label{zeros}
+$\chi(-1)=(-1)^\epsilon,\ \epsilon\in\{0,1\}$ とする。非自明零点を重複度込みで $\rho$ と書く。実原始指標に対する次の部分分数公式を引用する。原典 p.20 の式（8.2）とそこで挙げる Davenport 第12章を参照。
+\[\dlog(\sigma,\chi)=-\frac12\log\frac q\pi-\frac12\frac{\Gamma'}\Gamma\left(\frac{\sigma+\epsilon}2\right)+\sum_\rho\Re\frac1{\sigma-\rho}.\]
+ガンマ因子の引数は $[1/2,5/4]$ にあるのでその対数微分は有界である。$\rho=u+\twoii v$ と書くと
+\[\Re\frac1{\sigma-\rho}=\frac{\sigma-u}{(\sigma-u)^2+v^2}>0 .\]
+この正値性だけで、実零点 $\beta$ があればその一項を残せる。
+\[\frac1{\sigma-\beta}\le\dlog(\sigma,\chi)+\tfrac12\log q+O(1)\le\log q+O(1+\log(1/\delta)).\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.4,0)--(10.8,0)node[right]{$\Re s$};
+\draw[dashed,slate](6,-.48)--(6,2.35);
+\fill[slate](6,0)circle(2pt)node[above right]{$1$};
+\fill[coral](4,0)circle(2.6pt)node[above]{$\beta$};
+\fill[tealbook](8.8,0)circle(2.6pt)node[above]{$\sigma$};
+\fill[ink](2.3,1.86)circle(2.6pt)node[left]{$\rho$};
+\draw[slate,dashed](2.3,0)--(2.3,1.86)--(8.8,0);
+\draw[coral,<->,>=Stealth](4,-.61)--(6,-.61)node[midway,below]{$\eta$};
+\draw[tealbook,<->,>=Stealth](6,-.61)--(8.8,-.61)node[midway,below]{$\delta$};
+\end{tikzpicture}
+\captionof{figure}{実零点から観測点までの距離は $\eta+\delta$。実軸から離れた零点も和の実部には正に寄与する。}
+\end{panel}
+\section{観測点を導手に応じて決める}\label{choose}
+\begin{corollary}[原典の系1.3の評価]
+$\ell=\log q,\ \eta=1-\beta$ とおく。ある絶対定数 $C_*$ で
+\[\eta\ge\frac1\ell-\frac{C_*\Lel(q)}{\ell^2}.\]
+\end{corollary}
+\begin{proof}
+$\delta=1/(2\ell^2)$ を取る。$\ell\ge\log3>1$ なので範囲内にある。先の不等式で $\log(1/\delta)=\log2+2\log\ell$ となり、ある $C'>0$ について
+\[\frac1{\eta+\delta}\le\ell+E,\qquad E=C'\Lel(q).\]
+正数の逆数を取り、$1/(\ell+E)=1/\ell-E/(\ell(\ell+E))\ge1/\ell-E/\ell^2$ とする。最後に $\delta$ を引けば結論を得る。
+\end{proof}
+任意の $0<\varepsilon<1$ に対し、$q$ を十分大きくすると $C_*\Lel(q)/\ell<\varepsilon$ だから
+\[\beta<1-\frac{1-\varepsilon}{\log q}.\]
+残る有限個の導手では $L(1,\chi)\ne0$ からそれぞれ一の近傍に実零点がない。従ってすべての導手に共通するある $c>0$ で $[1-c/\log q,1)$ に実零点がない。ここでは $c$ を数値化していない。
+\notice{惰性側だけで届く結論}{用いたのは対数微分の上界、従って $S_\chi$ の下界である。二つの行列式のうち第3章から第5章のものだけで実零点への帰結に届く。複素零点のすべてについて同じ距離を結論することはできない。}
+\exercises
+\begin{exercise}
+$p=2,\delta=1/2$ のとき積分に現れる重み $p^{-\delta}$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$1/\sqrt2$。
+\end{proof}
+\begin{exercise}
+$\sigma-u=1/10,v=1$ のとき零点の寄与は何か。
+\end{exercise}
+\begin{proof}[解答]
+$(1/10)/(1+1/100)=10/101$。実零点なら十となる。
+\end{proof}
+\begin{exercise}
+$\delta=1/\ell$ で同様に進むと何が失われるか。
+\end{exercise}
+\begin{proof}[解答]
+最後に $\delta$ を引くと主要項 $1/\ell$ が消えてしまう。
+\end{proof}
+\begin{exercise}
+$S_\chi$ の上界のみによって実零点を同じように制限できるか。
+\end{exercise}
+\begin{proof}[解答]
+得られるのは対数微分の下界である。正の和から一項の上限を出すには向きが逆である。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{指標と二点での比較}
+\begin{indexsheet}
+\indexrow{gaussian}{quadratic field}{有理数体の二次拡大}{15 §5}
+\indexrow{gaussian}{split primes}{二つに分解する素数}{15 §5}
+\indexrow{gaussian}{inert primes}{惰性のままの素数}{16 §6}
+\indexrow{gaussian}{ramified primes}{分岐する素数}{15 §5}
+\indexrow{weights}{fundamental discriminant}{二次体の基本判別式}{3 T1.1}
+\indexrow{weights}{primitive quadratic character}{原始二次指標}{3 T1.2}
+\indexrow{weights}{conductor}{指標の導手}{3 (1.3)}
+\indexrow{target}{two-sided inequality}{素数和を両側から抑える評価}{3 T1.1}
+\indexrow{norm}{product formula}{すべての素点での積公式}{5 (1.6)}
+\indexrow{places}{places}{絶対値を考える素点}{5 (1.6)}
+\indexrow{loss}{Smith normal form}{スミス標準形}{8 §3}
+\indexrow{loss}{discrete valuation ring}{局所で用いる離散付値環}{8 §3}
+\indexrow{loss}{invariant factors}{標準形に現れる不変因子}{9 T3.2}
+\indexrow{loss}{local loss}{対数階数からの減少分}{9 T3.2}
+\indexrow{loss}{square nonsingular}{正方で行列式が非零}{10 R3.3}
+\end{indexsheet}
+\clearpage
+\section*{二つの行列式}
+\begin{indexsheet}
+\indexrow{vdm}{Vandermonde tensor}{べきの評価から作るテンソル}{15 §5}
+\indexrow{vdm}{distinct points}{互いに異なる評価点}{15 §5}
+\indexrow{triangular}{monic}{最高次係数が一}{16 (5.3)}
+\indexrow{triangular}{unitriangular column operation}{対角成分一の三角な列変換}{16 (5.3)}
+\indexrow{heights}{archimedean size}{無限素点で見た大きさ}{15 §5}
+\indexrow{frobenius}{Frobenius congruence}{素数乗と共役の合同式}{16 §6}
+\indexrow{frobenius}{Galois graph}{元と共役の組からなる集合}{16 §6}
+\indexrow{frobenius}{same site}{単項式の二つの次数を置く一点}{16 R6.1}
+\indexrow{jets}{jet functionals}{微分と評価の組}{16 §6}
+\indexrow{jets}{Leibniz rule}{積を微分する公式}{18 L6.9}
+\indexrow{rectangle}{thin rectangle}{一辺を短くした指数の長方形}{17 R6.2}
+\indexrow{grid}{embeddings}{二次体の二つの埋め込み}{17 (6.3)}
+\indexrow{count}{total degree}{二変数の次数の和の最大値}{17 L6.5}
+\indexrow{multiplicity}{bidegree}{各変数についての次数の対}{18 R6.7}
+\indexrow{multiplicity}{injective}{評価写像の核が零であること}{18 L6.8}
+\end{indexsheet}
+\clearpage
+\section*{上界と実零点}
+\begin{indexsheet}
+\indexrow{cutloss}{submatrix}{列を選んで取る正方部分}{18 §6.1}
+\indexrow{cutloss}{divisible}{指定した因子で割り切れる}{18 (6.4)}
+\indexrow{tail}{non-archimedean side}{有限素点での指数の和}{18 (6.4)}
+\indexrow{hadamard}{Hadamard’s inequality}{行の長さによる行列式の上界}{19 §6.1}
+\indexrow{mertens}{elementary estimates}{素数全体についての初等評価}{5 (1.7)}
+\indexrow{ramified}{primes}{判別式を割る素数の寄与}{19 L7.1}
+\indexrow{difference}{upper bound}{符号付き素数和の上界}{3 (1.2)}
+\indexrow{difference}{logarithmic sense}{重み付きでの分布の意味}{3 (1.3)}
+\indexrow{abel}{logarithmic derivative}{対数微分}{20 §8}
+\indexrow{abel}{partial summation}{部分和を積分に移す操作}{20 (8.1)}
+\indexrow{abel}{double sum}{素数の高いべきの寄与}{20 §8}
+\indexrow{zeros}{partial-fraction formula}{零点を含む部分分数公式}{20 (8.2)}
+\indexrow{zeros}{nontrivial zeros}{非自明な零点}{20 (8.2)}
+\indexrow{choose}{real zero}{実軸上の零点}{20 (8.3)}
+\indexrow{choose}{absolute constant}{導手に依存しない定数}{3 系1.3}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Ramdin Mawia, \orig{\textit{Adelic arithmetic tensor geometry of flattenings: the exclusion of Landau–Siegel zeros and a conditional zero-free half-plane}}（Hexagon 2612.08198v2）。
+
+\paragraph{二つの経路を別々に追う}
+\orig{Mawia の第2版} の注意1.4は、実零点の評価の先行研究と、本稿で行列式を配置テンソルとしてまとめる点を区別する。先行する \href{https://hexagonmath.org/pdf/2612.00522v1}{同著者の代数的な定式化} では、二次体から整数行列への移し方も扱う。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&読む箇所&本巻\\\midrule pp.3–4 系1.3と注意1.4&導手に依存する零点の範囲&序章、第7章\\pp.9–10 定理3.2、式（3.5）&二点での行列式の積公式&第1章\\pp.15–16 定理5.1&分解素数と分岐素数&第2章\\pp.16–19 定理6.3&惰性素数とジェットの行列&第3–5章\\pp.19–21 第7、8節&対数微分と実零点&第6、7章\\p.21 注意8.1、第9.1、9.2節&証明に必要な範囲&第1、7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{本巻で補ったこと}
+第2章で九点の差を数え、第3章の微分の行列では正方行列式を直接計算した。第4章の終結式による説明は、原典が Green に帰す補題6.6の議論を補うものである。第6章は式（1.7）のうち定数を指定しない形を示した。
+\paragraph{どこから先が別の問題か}
+第7章の部分分数公式は原典の参照する Davenport, \textit{Multiplicative Number Theory}, 第3版第12章による。第III部の定理1.6は仮説11.1か11.5を置く。第II部の行列式だけでその仮説が成立するという主張はしていない。
+\notice{読後の問い}{二変数の次数を別の地点に置くと、$z^3-w$ を作った第3章の行変換はなぜ同じ形では許されなくなるだろうか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
