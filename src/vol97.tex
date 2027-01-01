@@ -1,0 +1,893 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第97巻　算術テンソル幾何と面積がπの二乗になる図形　v01},pdfsubject={なぜ平面では足りず、三次元なら作れるのか},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第97巻\quad 算術テンソル幾何と面積がπの二乗になる図形}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.01747v1}{#1}}
+\newcommand{\periodref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.01747v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\ra}{\mathbb R_{\mathrm{alg}}}
+\newcommand{\Be}{\mathcal B}
+\newcommand{\Vset}{\mathcal V}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\htw}{\mathrm{HT}}
+\newcommand{\vdeg}{\operatorname{vdeg}}
+\newcommand{\twopi}{2\pi\mathrm i}
+\newcommand{\circlech}{\nu}
+\newcommand{\Pgroup}{\mathcal M}
+\newcommand{\favg}{b_m}
+\newcommand{\meshsolid}[2]{
+\foreach \a in {0,...,10}{\foreach \b in {0,...,10}{
+\coordinate (m\a-\b)at({5*(\a-\b)},{-1.55*(\a+\b)+32/((1+.01*\a*\a)*(1+.01*\b*\b))});
+}}
+\fill[#1,opacity=.12](m0-0)--(m10-0)--(m10-10)--(m0-10)--cycle;
+\foreach \i in {0,...,10}{
+\draw[#1,opacity=.85,line width=.49pt](m\i-0)\foreach \j in {1,...,10}{--(m\i-\j)};
+\draw[#1,opacity=.85,line width=.49pt](m0-\i)\foreach \j in {1,...,10}{--(m\j-\i)};
+}
+\draw[#2,thick](-50,-15.5)--(0,-31)--(50,-15.5);
+\draw[#2,dashed,opacity=.7](-50,-15.5)--(0,0)--(50,-15.5)(0,0)--(m0-0);
+\draw[#2,thick](m0-10)--(-50,-15.5)(m10-0)--(50,-15.5)(m10-10)--(0,-31);
+\foreach \i in {0,10}{\foreach \j in {0,10}{\fill[#2](m\i-\j)circle(.86mm);}}
+}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,97};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第97巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){面積がπの二乗になる図形};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){なぜ平面では足りず、三次元なら作れるのか};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\meshsolid{sea}{sun}
+\node[white,above]at(m0-0){$16$};\node[white,left]at(m0-10){$8$};\node[white,right]at(m10-0){$8$};\node[white,right=2.4mm]at(m10-10){$4$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle 0\le z(1+x^2)(1+y^2)\le16,\qquad 0\le x,y\le1$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 円板を二つ用意し、面積どうしを掛ければ $\pi^2$ が手に入る。では、それだけの面積を持つ一枚の平面図形を、多項式の不等式だけで描けるだろうか。
+
+係数に何を許すかで問いは変わる。$\pi$ をそのまま書いてよければ一辺 $\pi$ の正方形で済む。実代数的数だけに限ると、原典はどんなに多くの条件を組み合わせても平面では作れないと結論する。三次元では表紙の立体が答えになる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace twinheterodox, \orig{\textit{The dimension of periods and semialgebraic volumes}}（Hexagon 2612.01747v1）。\sourcepageref{2026年12月14日掲載の初版}（表紙は13日）の定理1.1、命題2.1と第3、4節を扱う。掲載時の申告では本文は主に AI による生成で、人による理解は一部。原典 p.19 の点検報告も周期の軌道定理を外部入力とする。
+\section*{前提と範囲}
+第1章までは積分を、第2章からはコホモロジー、代数群の表現、ホッジ・テイト重みを使う。\bookref{7-奇数ゼータ値の代数的独立性}{第7巻}の比較行列と\bookref{33-奇数次イジング積分}{第33巻}の周期の議論も参照できる。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{青の格子は上面を $x$ と $y$ の各方向に十分割したもの。橙が底面と各頂点の高さ、数字が高さの値である。縦方向は縮めて描いた。}
+\chapterfree{立体の体積から平面の限界を探る}\label{map}
+\noindent 上からは一つの図形を描く。下からはすべての図形に共通な性質を、断面、行列、表現の順に探す。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　体積の次元}\\高さの積で上界を作り、長さの限界を見る};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　曲線に沿う積分}\\三次曲線の囲む面積と対数を行列に書き込む};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　断面の長さ}\\非有界な集合も\\一つ少ない変数へ};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　境界のある周期}\\相対コホモロジーと\\重みの範囲};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　周期の軌道}\\一つの数の等式を群全体での恒等式にする};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　面積の限界}\\右からの平行移動で\\重み二を取り出す};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　べきの最小次元}\\任意の $n$ について\\上界と下界を合わせる};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　多項式への応用}\\係数に負の数があっても正の高さを作る};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 表紙の立体を計算してから、平面での議論だけを知りたければ第1、4、5章へ。最後は別の立体で $(\pi-3)^2$ を作ろう。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　体積を測るのに必要な次元}\label{zero}
+\Cl{原典 pp.1–2 定理1.1。体積の値を計算できることと、その値が一つの領域の体積であることを分けて考える。}
+\section{どのような図形を認めるか}\label{definition}
+$\ra=\Qa\cap\R$ とする。実数のうち有理係数の零でない多項式の根になるもの全体である。
+\begin{definition}[半代数的集合と体積次数]
+$\ra$ 係数の多項式の等式と不等式を有限回、和集合、共通部分、補集合で組み合わせて作る集合を扱う。$\R^m$ でそのような集合の有限な $m$ 次元ルベーグ体積の集合を $\Vset_m$ とする。$u>0$ に対し
+\[\vdeg(u)=\min\{m\ge1:u\in\Vset_m\}.\]
+該当する $m$ がなければ無限大とする。
+\end{definition}
+$\R$ 上では有限個の多項式の実根で直線を切ると、各開区間で符号は一定。恒等的に零の多項式は初めに除いてよい。実根はすべて実代数的数で、無限の長さの区間は採用できない。従って有限な長さは代数的である。
+\begin{panel}
+\begin{tikzpicture}[x=.93cm,y=1cm]
+\draw[ax](0,0)--(12.1,0);
+\foreach \x/\t in {1/{-\sqrt2},3.1/{-1},5/0,7/{1/2},9/1,11/{\sqrt2}}{\draw[slate](\x,-.12)--(\x,.12);\node[below]at(\x,-.23){$\t$};}
+\draw[tealbook,line width=2pt](1,0)--(3.1,0)(9,0)--(11,0);
+\foreach \x in {1,3.1,9,11}{\fill[tealbook](\x,0)circle(2pt);}
+\fill[coral](7,0)circle(2.2pt);
+\end{tikzpicture}
+\captionof{figure}{$1\le x^2\le2$ の二つの区間に一点 $1/2$ を追加した模式図。長さは $2(\sqrt2-1)$ のまま。点の順を強調しており間隔は実寸ではない。}
+\end{panel}
+$\pi$ は超越的だから長さとしては実現できず、単位円板で実現できるので $\vdeg(\pi)=2$ となる。
+\section{数字を係数に使わず高さを決める}\label{height}
+$f(t)=4/(1+t^2)$ とすれば
+\[\int_0^1 f(t)\dd t=4[\arctan t]_0^1=\pi.\]
+積分の変数は一つである。$f$ は定数一ではないので、これを長さの表示とは呼ばない。表紙の領域では同じ関数を二回使う。
+\[H(x,y)=f(x)f(y),\qquad \int_0^1\int_0^1 H(x,y)\dd x\dd y=\pi^2.\]
+分母は常に正だから $0\le z\le H(x,y)$ は表紙の多項式不等式になる。高さは四以上十六以下。体積 $9.8696\ldots$ はその間にある。
+\begin{panel}
+\begin{tikzpicture}[x=3cm,y=.2cm]
+\foreach \i/\t/\c in {0/16/tealbook,1/12.8/coral,2/8/slate}{
+\begin{scope}[shift={({1.43*\i},0)}]
+\draw[ax](0,0)--(1.11,0);\draw[ax](0,0)--(0,17);
+\fill[\c,opacity=.15](0,0)--plot[domain=0:1,samples=30](\x,{\t/(1+\x*\x)})--(1,0)--cycle;
+\draw[\c,thick,domain=0:1,samples=30]plot(\x,{\t/(1+\x*\x)});
+\node[below]at(.5,0){$x=\ifnum\i=0 0\else\ifnum\i=1 1/2\else 1\fi\fi$};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{表紙の立体を左から $x=0,1/2,1$ で切る。各図の横軸は $y$、縦軸は $z$。断面積はそれぞれ $4\pi,16\pi/5,2\pi$。}
+\end{panel}
+\section{まだ平面が残っている}\label{minimum}
+$\pi^2$ が代数的なら $\pi$ も代数的になる。従って $\pi^2$ も長さにはならず、$2\le\vdeg(\pi^2)\le3$。ここまでで排除できていないのが面積である。原典 p.2 の Viu-Sos の問いがまさにこの場合に当たる。
+\exercises
+\begin{exercise}
+区間 $[0,\sqrt2]$ の条件を整数係数で書け。
+\end{exercise}
+\begin{proof}[解答]
+$x\ge0,\ x^2\le2$。
+\end{proof}
+\begin{exercise}
+表紙の立体の $x=y=1/2$ での高さはいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$16/(5/4)^2=256/25$。
+\end{proof}
+\begin{exercise}
+二つの単位円板の直積は何次元で、体積はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+四次元で $\pi^2$。表紙の立体は一つ少ない座標で済む。
+\end{proof}
+\chapter{面積を曲線の積分として読む}\label{c1}
+\Cl{原典 pp.4–5 の説明と p.5 の例1、例2。縦に切って得た長さを一変数で積分する。積分する道が閉じているかどうかで二例が分かれる。}
+\section{三次曲線の囲む領域}\label{cubic}
+$0\le x\le1,\ y^2\le x-x^3$ とする。内部で縦の断面は一本の区間で、その長さは $2\sqrt{x-x^3}$。曲線 $E:y^2=x-x^3$ 上で上下の枝をつないだ道を $\gamma$ とする。
+\begin{panel}
+\begin{tikzpicture}[x=8cm,y=2.75cm]
+\fill[mist]plot[domain=0:1,samples=110,variable=\u]({sin(90*\u)^2},{sin(90*\u)*cos(90*\u)*sqrt(1+sin(90*\u)^2)})--plot[domain=1:0,samples=110,variable=\u]({sin(90*\u)^2},{-sin(90*\u)*cos(90*\u)*sqrt(1+sin(90*\u)^2)})--cycle;
+\draw[ax](-.09,0)--(1.14,0)node[right]{$x$};\draw[ax](0,-.83)--(0,.87)node[above]{$y$};
+\foreach \s in {1,-1}{\draw[tealbook,very thick,domain=0:1,samples=110,variable=\u]plot({sin(90*\u)^2},{\s*sin(90*\u)*cos(90*\u)*sqrt(1+sin(90*\u)^2)});}
+\draw[coral,line width=1.5pt](.5,-.61237)--(.5,.61237);
+\node[below left]at(0,0){$0$};\node[below right]at(1,0){$1$};
+\draw[go](.31,.68)--(.43,.74);\draw[go](.43,-.74)--(.31,-.68);
+\node[above]at(.72,.66){$\gamma$};
+\end{tikzpicture}
+\captionof{figure}{上を左から右に、下を右から左にたどる。橙は $x=1/2$ の断面で、長さは $2\sqrt{3/8}=\sqrt{3/2}$。}
+\end{panel}
+向きをこのように選ぶと、下の枝では $y$ も $\dd x$ の向きも反転する。従って
+\[\text{面積}=\int_0^1 2\sqrt{x-x^3}\dd x=\int_\gamma y\dd x.\]
+$t=x^2$ と置けば $\int_0^1 t^{-1/4}(1-t)^{1/2}\dd t=0.958512\ldots$ でもある。これは\bookref{94-有理点でのガンマ値の無理数度}{第94巻}のベータ積分の例である。
+\section{どの列が面積を与えるか}\label{secondcol}
+周期行列では、道を行、微分形式を列にして、交点の成分に対応する積分を置く。この曲線では $\omega=\dd x/y,\ \eta=x\dd x/y$ を用いる。$2y\dd y=(1-3x^2)\dd x$ より
+\[\dd(xy)=\frac{3x-5x^3}{2y}\dd x,\qquad\]
+\[\frac25(\eta+\dd(xy))=\frac{x-x^3}y\dd x=y\dd x.\]
+等式はまず $y\ne0$ で得られ、微分形式の等式として延びる。端の $y=0$ では $\dd x/y=2\dd y/(1-3x^2)$ を使える。閉じた道で完全微分の積分は零なので
+\[\text{面積}=\frac25\int_\gamma\eta=\frac25(M_E)_{12}.\]
+ここでは $\gamma$ を最初の行とした。射影的に閉じると、無限遠点で $x,y$ の極の位数は二、三である。$\omega$ は正則だが $\eta$ は二位の極を持つ。正則な一形式だけを集めるとこの表示を見落とす。
+\section{終点と始点が違う例}\label{relative}
+$1\le x\le2,\ 0\le y\le1/x$ の面積は $\log2$。$\bG_m=\mathbb A^1\setminus\{0\}$ 上で、$\gamma$ を一から二への線分、$\delta$ を一から反時計回りに回る単位円とする。
+\begin{panel}
+\begin{tikzpicture}[x=1.55cm,y=1.55cm]
+\draw[ax](-1.3,0)--(2.4,0);\draw[ax](0,-1.25)--(0,1.3);
+\draw[tealbook,thick](0,0)circle(1);
+\draw[go](1,0)arc(0:72:1);
+\draw[coral,->,>=Stealth,very thick](1,0)--(2,0);
+\foreach \j in {1,2}{\fill[ink](\j,0)circle(1.7pt);\node[below right]at(\j,0){$\j$};}
+\draw[fill=white,ink](0,0)circle(2.5pt);
+\node[above]at(1.5,0){$\gamma$};\node[above left]at(-.68,.72){$\delta$};
+\node[blk]at(4.37,.5){$\int_\gamma\dd x/x=\log2$};
+\node[alt]at(4.37,-.5){$\int_\delta\dd x/x=2\pi\mathrm i$};
+\end{tikzpicture}
+\captionof{figure}{白丸の原点を除く。橙は端点を持つ道、青は一周する道。右の二つの値は同じ列に入る。}
+\end{panel}
+相対コホモロジー $H^1(\bG_m,\{1,2\})$ を考えれば、指定した二点に境界を持つ道も行に使える。列を $\dd x,\ \dd x/x$ と取ると
+\[M=\begin{pmatrix}1&\log2\\0&\twopi\end{pmatrix}.\]
+$\dd x$ が完全微分でも相対的には一行目の値が残る。$\gamma$ の前に $\delta$ を $k$ 周だけ入れると第一行に第二行の $k$ 倍を加えた行列になる。
+\clearpage
+\exercises
+\begin{exercise}
+三次曲線の道を逆向きにすると $\int y\dd x$ はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+符号が反転する。同じ面積を得るには積分の前に負号を置く。
+\end{proof}
+\begin{exercise}
+$\int_\gamma\dd(xy)$ が零となる理由を述べよ。ただし三次曲線の道とする。
+\end{exercise}
+\begin{proof}[解答]
+始点と終点で関数 $xy$ の値が同じである。
+\end{proof}
+\begin{exercise}
+単位円を $x=e^{\mathrm i\theta}$ で書き $\int_\delta\dd x/x$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\dd x/x=\mathrm i\dd\theta$ なので $\twopi$。
+\end{proof}
+\begin{exercise}
+対数の行列の第一行に第二行を二回加えたとき、行列式はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$\twopi$ のまま。第一行第二列だけが $\log2+4\pi\mathrm i$ に変わる。
+\end{proof}
+\chapter{断面を取って一変数減らす}\label{c2}
+\Cl{原典 p.6 の比較行列の定義、pp.7–9 命題2.1。平面の場合を、非有界な集合も含む一般次元に広げる。}
+\section{比較行列の成分の張る空間}\label{spans}
+数体上滑らかな準射影多様体 $X$ と、空または単純正規交差因子 $D$ を取る。後者は局所座標で相異なる座標超平面が集まった形である。複素数への埋め込みを選び $U=H^j(X,D)$ に対し
+\[M_U:U_{\dR}\otimes\C\longrightarrow U_B\otimes\C\]
+をとる。列は代数的なド・ラーム基底、行は有理相対ホモロジーの基底である。
+\begin{definition}[$\Be_d$ の添字]
+$\dim X\le d$、次数 $j$ は任意として、上の全成分の $\Qa$ 線形包を $\Be_d$ とする。線形結合は有限和である。
+\end{definition}
+原典の命題2.1は $\Be_d=\Span_{\Qa}\Vset_{d+1}$、さらに右でコンパクトな集合に限ってもよいという。下界に必要なのは $\Vset_{d+1}\subseteq\Be_d$ の向きである。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$d+1$ 次元の領域};\node[alt,text width=31mm](b)at(4.6,0){$d$ 変数の関数\\縦の長さ};\node[blk,text width=31mm](c)at(9.2,0){次元 $d$ のグラフ\\積分を行列に入れる};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{積分の変数が一つ減る。グラフを記述するための座標の総数と、そのグラフ自体の次元を区別する。}
+\end{panel}
+\section{無限に長い断面をどうするか}\label{slice}
+$S\subset\R^d\times\R$ の体積が有限とする。各 $x$ で最後の座標 $u$ の許される集合を $S_x$ とする。半代数的な円筒分解により $S_x$ は有限個の区間と点で、端点は区分的に半代数的な関数で書ける。無限端点を持つ場合もある。
+トネリの定理で $\int\vol_1(S_x)\dd x$ は有限。従って長さが無限の $x$ は零集合に限られ、その場所の長さを零に変更してよい。得られる関数 $h$ は非負、半代数的かつ可積分である。
+\begin{example}[上にも右にも有界とは限らない]
+$\{x\ge1,\ y\ge0,\ x^2y\le1\}$ に直線 $\{x=0\}$ を加える。零の上の断面は無限、$x\ge1$ では $1/x^2$、その他は空。面積は $\int_1^\infty x^{-2}\dd x=1$ である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1.7cm,y=2cm]
+\draw[ax](-.4,0)--(5.68,0)node[right]{$x$};
+\draw[<->,coral,thick](0,-.65)--(0,1.65);
+\fill[mist](1,0)--plot[domain=1:5.4,samples=50](\x,{1/(\x*\x)})--(5.4,0)--cycle;
+\draw[tealbook,thick,domain=1:5.45,samples=60]plot(\x,{1/(\x*\x)});
+\draw[tealbook,thick](1,0)--(1,1);
+\foreach \i in {1,...,5}{\node[below]at(\i,0){$\i$};}
+\node[right]at(1.5,.9){$y=1/x^2$};\node[right]at(3.7,.4){右へ続く};
+\end{tikzpicture}
+\captionof{figure}{橙の直線の面積は零。青の曲線の下では、無限に延びる側も積分しなければならない。}
+\end{panel}
+\section{次元を増やさず特異点を解消する}\label{resolve}
+$h$ のグラフで最後の座標を $u$ とし、$u\dd x_1\wedge\cdots\wedge\dd x_d$ を積分する。開いた連続性のセルに分けると、グラフのザリスキ閉包は次元 $d$。基底への射影は各主要成分で一般に有限となる。低次元部分、特異点、射影の臨界点を除いた後、射影で向きを入れる。
+\paragraph{絶対収束の役割}
+原典は射影閉包を取り、無限遠、例外因子、形式の零と極、領域を指定する関数の零と極を同時に解消する。得られた滑らかなモデルでは、境界の近くの積分が単元 $v$ を用いて
+\[v(x)\,x_1^{a_1}\cdots x_r^{a_r}\dd x_1\wedge\cdots\wedge\dd x_d,\qquad a_i\in\Z\]
+となる。持ち上げた鎖の閉包の点では、符号条件が座標の符号だけで決まる小箱を取れる。ある開いた象限が丸ごと含まれ、単元の絶対値は正の定数で下から抑えられる。$a_i<0$ が一つでもあればその変数の絶対積分が発散する。従って鎖の閉包は極と交わらない。
+\paragraph{相対的な鎖を作る}
+極を多様体から除いて正則な最高次形式を得る。境界に合わせて三角形分割すれば内部の面は向きが逆で消え、境界だけを残す。形式は次数のため各境界成分上で零になる。原典が引用する半代数的なストークスの定理と比較定理により、この積分は相対的な比較の成分の線形結合となる。解消後も次元は $d$ なので $h$ の積分は $\Be_d$ に入る。
+\clearpage
+\exercises
+\begin{exercise}
+$d=0$ のとき $\Be_0$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+線上の長さの議論と代数的点の周期から $\Qa$。
+\end{proof}
+\begin{exercise}
+前節の無限領域で $x\ge A\ge1$ の面積を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1/A$。無限遠を捨てればその分だけ誤差が出る。
+\end{proof}
+\begin{exercise}
+$a_i=-1$ のとき何が発散するか。
+\end{exercise}
+\begin{proof}[解答]
+$\int_0^\delta t^{-1}\dd t$ が対数的に発散する。
+\end{proof}
+\begin{exercise}
+グラフ $u=1/x^2$ の座標数と次元はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+座標は二つ、次元は一。
+\end{proof}
+\chapter{境界のある周期の重み}\label{c3}
+\Cl{原典 pp.8–11 命題2.1後半と補題3.1、3.2。周期を表すために変数を増やしても、元の次元で重みを抑えたい。}
+\section{一つの体積と体積の和}\label{compact}
+まず命題2.1の逆向きの仕組みを述べる。$j>d$ なら $j$ 次形式を直接積分できない。そこでアフィン開被覆を取り、因子の成分どうしの交わりも含めて、交代和の複体を使う。被覆の次数が $p$、境界の次数が $q$ なら使う微分形式の次数は
+\[r=j-p-q,\qquad 0\le r\le d.\]
+たとえば射影直線の二次の類は、二つの標準開集合の共通部分で $\dd x/x$ を使って表せる。$p=1,q=0,r=1$ である。
+原典は有限個の特異単体を細分し、共通の面で一致するように頂点を実代数的な点で近似し、管状近傍からの引き戻しを使う。こうして滑らかな半代数的単体で計算できることを示す。単体に引き戻した $r$ 次形式の係数は有界で、実部と虚部をそれぞれ正部分と負部分に分けられる。各部分の下側はコンパクトで、足りない次元には単位立方体を掛ける。
+\begin{panel}
+\begin{tikzpicture}[x=4.2cm,y=1.25cm]
+\fill[mist](0,0)--(.5,0)--(0,1)--cycle;
+\fill[sand](.5,0)--(1,0)--(1,-1)--cycle;
+\draw[ax](-.1,0)--(1.16,0);\draw[ax](0,-1.2)--(0,1.32);
+\draw[tealbook,thick](0,1)--(.5,0);\draw[coral,thick](.5,0)--(1,-1);
+\node[above right]at(.5,0){$1/2$};\node[below]at(1,-1){$1$};
+\node[blk]at(1.93,.6){正部分の面積 $1/4$};
+\node[alt]at(1.93,-.6){負部分の面積 $1/4$};
+\end{tikzpicture}
+\captionof{figure}{$1-2t$ の例。正負の面積の差が積分を与える。逆向きでは線形包が必要となる理由がここにある。}
+\end{panel}
+\section{境界で円を消す}\label{suspend}
+周期の軌道定理を使うには、ベッチ、代数的ド・ラーム、二進エタールの三つで同じ対象と射を指定する。相対群を滑らかな多様体の通常のコホモロジーから取り出すのが補題3.1である。
+$D_i$ を切り出す標準切断を $s_i$ として $u_iv_i=s_i$ を加える。$v_i$ は線束 $\OO_X(D_i)$ の値、$u_i$ は数である。零になる $s_i$ は別々の局所座標だから、それらを消去した全空間 $R$ は滑らかである。
+\begin{panel}
+\begin{tikzpicture}[x=1.31cm,y=1.15cm]
+\foreach \t/\xpos in {1/0,0/4.5}{
+\begin{scope}[shift={(\xpos,0)}]
+\draw[ax](-1.56,0)--(1.62,0)node[right]{$u$};\draw[ax](0,-1.55)--(0,1.52)node[above]{$v$};
+\ifnum\t=0\draw[coral,very thick](-1.5,0)--(1.49,0)(0,-1.5)--(0,1.44);
+\else\foreach \a in {-1,1}{\draw[tealbook,very thick,domain=.68:1.5]plot({\a*\x},{\a/\x});}\fi
+\fill[ink](1,\t)circle(2.6pt);
+\node[below]at(0,-1.6){$uv=\t$};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{実点の断面。黒点は $(1,s)$。左の複素ファイバーは $\C^\times$ と同型で、右の二軸の和は一点に縮む。}
+\end{panel}
+$(u_i,v_i)$ を $(1,s_i)$ に戻す写像を $r_i$ とし、成分数を $b$ とする。$e=\prod_i(1-r_i^*)$ は可換な射影の積である。境界の逆像では少なくとも一組の二軸が一点に縮む。閉被覆の交わりごとに $e$ はコホモロジー上零になる。冪等なので全体でも零である。
+全 $u_i\ne0$ の開集合に制限するときは境界に対する相対群を使う。境界の小近傍で、消える枝の $(u_i,v_i)$ を $t$ 倍、$s_i$ を $t^2$ 倍して境界に縮める。開集合では $u_i$ を固定して $v_i$ を調整する。両側で境界上の相対的な茎が消え、境界外では同じなので比較できる。開集合は $X\times\bG_m^b$ で、$e$ は各因子の一次だけを残す。従って
+\[eH^{j+b}(R)\simeq H^j(X,D)(-b).\]
+テイト捻りを戻して元の対象を得る。補助変数を導入したまま次元を数える必要はない。
+\section{開多様体と相対群での範囲}\label{weights}
+\begin{lemma}[補題3.2]
+$\Q_2(-1)$ のホッジ・テイト重みを一とする。$\dim X\le d$ なら $W=H^j(X,D)$ の重みは $[0,d]$ に入る。
+\end{lemma}
+\begin{proof}
+滑らかな射影多様体ではフィルトレーションを保つ比較定理と微分形式の次数の上界を使う。滑らかな開多様体では良いコンパクト化を取り、ギシンのスペクトル系列を使う。余次元 $a$ の交わりは次元 $d-a$ 以下で、捻り $(-a)$ が重みを $a$ だけ上げる。従って上端は $(d-a)+a=d$。最後に $D$ に対する相対群を計算する交代複体には、このような捻りはない。部分商を取ると新たな重みは現れないので結論を得る。
+\end{proof}
+\clearpage
+\exercises
+\begin{exercise}
+射影直線の $H^2$ の重みは二か。
+\end{exercise}
+\begin{proof}[解答]
+一である。$\Q_2(-1)$ に対応し、コホモロジーの次数とは違う。
+\end{proof}
+\begin{exercise}
+$r_i^*$ が冪等な理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+二度戻しても一度戻した点にとどまる。
+\end{proof}
+\begin{exercise}
+有限のフィルトレーションの各次数で $e$ が零なら、なぜ全体で零か。
+\end{exercise}
+\begin{proof}[解答]
+$e$ は段を一つ以上下げ、十分な冪で零になる。しかも $e^k=e$。
+\end{proof}
+\begin{exercise}
+$W$ の重みが $[0,d]$ なら $\End W$ はどうか。
+\end{exercise}
+\begin{proof}[解答]
+$W^\vee\otimes W$ なので差を取り $[-d,d]$ に入る。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{数値の等式を群の上で動かす}\label{c4}
+\Cl{原典 pp.5–6、9 式 (O)。\periodref{OpenAI の周期に関する原稿、定理7.3と第8.1節} を入力として明記する。}
+\section{何周したかを代数的に読む}\label{winding}
+第1章の対数の例に戻る。$N=2^m$ とし、$z\mapsto z^N$ を通して $\gamma+k\delta$ を一から持ち上げる。$\zeta=e^{2\pi\mathrm i/N},\ \alpha=2^{1/N}>0$ とすると、終点は $\zeta^k\alpha$。一周が上では $1/N$ 周になるからである。
+\begin{panel}
+\begin{tikzpicture}[x=1.55cm,y=1.55cm]
+\draw[ax](-1.52,0)--(1.57,0);\draw[ax](0,-1.53)--(0,1.52);
+\draw[slate,dashed](0,0)circle(1.1892);
+\foreach \i in {0,...,3}{\fill[tealbook](90*\i:1.1892)circle(2pt);\node[fill=white,inner sep=1pt]at(90*\i+15:1.48){$\i$};}
+\draw[coral,very thick,->,>=Stealth](1,0)arc(0:90:1)--(0,1.1892);
+\node[blk]at(4.04,.7){$k=1\colon 1\to\mathrm i\to\mathrm i\alpha$};
+\node[alt]at(4.04,-.7){$k=5\colon$ 同じ終点};
+\end{tikzpicture}
+\captionof{figure}{$N=4$ での終点とその番号。橙は先に一周した道の持ち上げ。終点から分かるのは四を法とした巻き数である。}
+\end{panel}
+ガロア自己同型が $\zeta\mapsto\zeta^a,\ \alpha\mapsto\zeta^b\alpha$ と移すなら、終点の番号は $k\mapsto ak+b$ となる。すべての $m$ で整合的に根を選ぶと、$a\in\Z_2^\times,b\in\Z_2$ の変換を得る。相対ホモロジーでは $\gamma$ は $\gamma+b\delta$ に、$\delta$ は $a\delta$ に移る。後者は二つの道の差を取って確かめられる。
+\section{行に作用する方を選ぶ}\label{transpose}
+列ベクトルに作用すると約束すればホモロジーの行列は $A$、双対のコホモロジーでは $A^{-t}$ になる。
+\[A=\begin{pmatrix}1&0\\b&a\end{pmatrix},\qquad A^{-t}=\begin{pmatrix}1&-b/a\\0&1/a\end{pmatrix}.\]
+実際、同時に動かしたときペアリングが変わらない条件は $A^tA^{-t}=I$。上三角の行列を複素数上で考え、左から比較行列に掛けると
+\[\begin{pmatrix}1&u\\0&v\end{pmatrix}M\]
+\[=\begin{pmatrix}1&\log2+\twopi u\\0&\twopi v\end{pmatrix}.\]
+この式ではまだ、どの $u,v$ が許されるかも、数値の間の関係が保たれるかも分からない。二進数を任意に複素数と見なして計算したわけでもない。
+\section{共通の代数群と軌道}\label{orbit}
+有限個の対象を同じ数体上に置く。必要ならその埋め込みに応じて共役を取り、直和 $U$ の二進表現をベッチ座標で見る。原典は次の二つを使う。
+\begin{theorem}[周期の軌道定理から使う形]
+整合する表示のもと、二進ガロア像のザリスキ閉包の単位成分は有理数体上の群 $G\subseteq\GL(U_B)$ を拡大したものである。さらに代数的係数の多項式 $P$ に対して
+\[P(M_U)=0\quad\Longrightarrow\quad P(gM_U)=0\quad(g\in G(\C)).\]
+\end{theorem}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){二進表現\\ガロアの像};\node[alt,text width=31mm](b)at(4.6,0){有理数上の群 $G$\\単位成分};\node[blk,text width=31mm](c)at(9.2,0){複素数上の軌道\\$gM_U$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中央の群の定義体が重要である。右で見つけた部分商を次章で左へ持ち帰る。}
+\end{panel}
+数体をさらに有限拡大しても像の閉包の単位成分は同じ。有限指数部分群に移ると、元の閉包が新しい閉包の有限個の平行移動で覆われ、次元が変わらないからである。
+\notice{各行列の関係を保つ}{比較はド・ラームからベッチへの向きで、原典の $M=c^{-1}$ を使う。各直和成分には同じ $g$ の像を掛ける。二つの全く同じ成分を別の $g$ で動かせば、初めに成り立っていた成分の等式すら壊れうる。}
+\clearpage
+\exercises
+\begin{exercise}
+$N=4$ で複素共役は番号一をどこへ送るか。
+\end{exercise}
+\begin{proof}[解答]
+$\alpha$ は実で $a=-1,b=0$ だから三。
+\end{proof}
+\begin{exercise}
+$a=3,b=1$ のアフィン写像は法八で $k=5$ をどこへ送るか。
+\end{exercise}
+\begin{proof}[解答]
+$16\equiv0$。これは変換則の計算である。
+\end{proof}
+\begin{exercise}
+$g$ の上三角成分 $u(g)$ と対角成分 $v(g)$ のうち群の指標はどちらか。
+\end{exercise}
+\begin{proof}[解答]
+$v(gh)=v(g)v(h)$。上の成分は $u(h)+u(g)v(h)$ である。
+\end{proof}
+\begin{exercise}
+軌道上で恒等的に消えるなら元の点で消えるか。
+\end{exercise}
+\begin{proof}[解答]
+単位元を代入すればよい。原典の入力は逆向きに必要である。
+\end{proof}
+\chapter{一つの成分から表現を取り出す}\label{c5}
+\Cl{原典 pp.5–6、11 補題4.1。$\pi^2$ に対しては一次元の表現で足りる。まずその場合に群の操作を計算する。}
+\section{もし曲線の周期で書けたら}\label{square}
+平面の面積の一つが $\pi^2$ なら、第2章から $\pi^2=\sum_j a_jp_j$ となる。各 $p_j$ は次元一以下の対の比較行列の成分、$a_j\in\Qa$。$-4\pi^2=(\twopi)^2$ なので、対数の例も直和に入れれば代数的係数の多項式関係である。軌道定理により
+\[f(g)=\pi^2v(g)^2=\sum_j a_jp_j(g)\]
+がすべての $g$ で成り立つ。右辺は対応する成分を動かしたものとする。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1.1){$g\mapsto\pi^2v(g)^2$};\node[alt](b)at(6.7,1.1){$g\mapsto\sum_j a_jp_j(g)$};
+\node[blk](c)at(0,-1.1){$g\mapsto v(h)^2f(g)$};\node[alt](d)at(6.7,-1.1){$g\mapsto\sum_j a_jp_j(gh)$};
+\draw[go](a)--node[left]{$R_h$}(c);\draw[go](b)--node[right]{$R_h$}(d);
+\node at(3.35,1.1){$=$};\node at(3.35,-1.1){$=$};
+\end{tikzpicture}
+\captionof{figure}{$R_h f(g)=f(gh)$ は関数の右平行移動。左側の関数は定数倍にしか動かない。右側にも同じ一次元表現が見えるはずである。}
+\end{panel}
+ここで $f(1)=\pi^2\ne0$ が効く。零関数なら、どの指標を掛けても結果が同じである。
+\section{固定した行と動く列}\label{coefficient}
+有限次元表現 $W$ の行 $\ell$ を固定して
+\[\Phi_\ell:W_\C\to\C[G],\qquad w\mapsto\bigl(g\mapsto\ell(gw)\bigr)\]
+と置く。$R_h\Phi_\ell(w)=\Phi_\ell(hw)$ が直接確かめられる。$gM$ の一成分では、$w$ は行列 $M$ の一列、$\ell$ は一つの座標を読む写像になる。
+\begin{lemma}[補題4.1]
+整合した表示を持つ $T$ が、連結な二進代数群のもとで絶対既約とする。$M_T$ の零でない一成分が $\Be_d$ に入れば、$T$ のすべての重みは $[0,d]$ に入る。
+\end{lemma}
+\begin{proof}[複素数上での部分商]
+有限個の $W_i$ の成分の和としてその成分を書く。軌道定理を $T\oplus\bigoplus_i W_i$ に適用し、関数として等しいことを得る。一方は $\Phi_\ell(w)$、他方は $\sum_j\Phi_{\ell_j}(w_j)$ と書ける。複数の行には同じ表現のコピーを用意する。
+左で $\Phi_\ell$ は非零の準同型である。共同の群は $T$ の群に全射で、絶対既約性は複素数上でも成り立つ。従って核は零で、$w$ の軌道の線形包は全体。右では準同型の像の部分表現となる。これで $T_\C$ は右の直和の部分商と分かる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a){$\bigoplus_j W_{i(j),\C}$};\node[alt](b)at(4.28,0){関数への像\\直和の商};\node[blk](c)at(8.79,0){平行移動の張る空間\\$T_\C$ と同型};
+\draw[go,->>](a)--(b);\draw[go](c)--node[above]{単射}(b);
+\end{tikzpicture}
+\captionof{figure}{左からの矢印は全射。右の空間は中央の部分空間である。}
+\end{panel}
+\section{部分商を二進側に戻す}\label{transfer}
+\begin{proof}[補題の証明の続き]
+部分商の存在は、不変部分空間 $B\subset A$ と $A/B\simeq T$ の存在である。基底を並べた行列に最大階数を課し、作用を保つ条件を書く。連結で標数零なのでリー代数の有限個の基底について調べればよい。非零の小行列式の逆数も変数とすれば、有理係数の有限連立多項式になる。
+複素解があるので零点定理により $\Qa$ に解がある。これを $\ol{\Q}_2$ に移す。先の既約性の移行も、真の不変部分空間の存在を同じ手順で調べればよい。元の周期の数値を二進化する必要はない。
+有限拡大後のガロア群と二の上の分解群に制限すると、第3章の重みの範囲は部分商にも継承される。これで補題を得る。
+\end{proof}
+$\pi^2$ のとき $v^2$ は $\Q_2(-2)$ に対応し重みは二。曲線の側は零と一に限られるので矛盾する。
+\clearpage
+\exercises
+\begin{exercise}
+$R_hR_kf$ を $g$ で評価せよ。
+\end{exercise}
+\begin{proof}[解答]
+$(R_k f)(gh)=f(ghk)$ で $R_{hk}f(g)$。
+\end{proof}
+\begin{exercise}
+なぜ右から掛けると行を固定できるか。
+\end{exercise}
+\begin{proof}[解答]
+$\ell(ghw)=\ell(g(hw))$ と列だけを変えられる。
+\end{proof}
+\begin{exercise}
+$D\ne0$ を多項式の等式で表せ。
+\end{exercise}
+\begin{proof}[解答]
+新しい変数 $t$ を一つ入れ $tD=1$。
+\end{proof}
+\begin{exercise}
+右辺に二つの周期の積を許しても同じ矛盾が出るか。
+\end{exercise}
+\begin{proof}[解答]
+出ない。テンソル積では重み一同士から二が生じうる。
+\end{proof}
+\chapter{円周率の冪の最小次元}\label{c6}
+\Cl{原典 p.2 定理1.1、p.11 の証明。非有界な集合も含む下界と、コンパクトな具体例で達成される上界を合わせる。}
+\section{一行一列で足りる}\label{tate}
+$\Q(-1)$ の比較の成分を $\twopi$ とする。第1章で $\delta$ に沿って $\dd x/x$ を積分した値である。その $n$ 個のテンソル積 $T=\Q(-n)$ は一次元で、任意の係数拡大後にも既約である。
+\[M_T=\bigl((\twopi)^n\bigr),\qquad \htw(T)=\{n\}.\]
+\begin{theorem}[定理1.1]
+すべての整数 $n\ge1$ に対して $\vdeg(\pi^n)=n+1$。
+\end{theorem}
+\begin{proof}[下界]
+$m\le n$ 次元で実現できたと仮定する。単位区間を $n-m$ 個掛けると体積を変えずに $n$ 次元になる。第2章の包含から $\pi^n\in\Be_{n-1}$。この空間は $\Qa$ 上線形で $(2\mathrm i)^n$ は代数的なので、$M_T$ の成分も入る。第5章の補題により $n\in[0,n-1]$ となって矛盾する。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1.23cm,y=.8cm]
+\foreach \n in {1,...,5}{
+\draw[very thick,mist,line width=7pt](0,-\n)--(\n-1,-\n);
+\foreach \j in {1,...,\n}{\fill[tealbook](\j-1,-\n)circle(2.7pt);}
+\fill[coral](\n,-\n)circle(3.2pt);
+\node[left]at(-.46,-\n){$n=\n$};}
+\foreach \n in {0,...,5}{\node at(\n,-.3){$\n$};}
+\node[align=left,tealbook]at(6.5,-2){許される\\重み};\node[coral]at(6.5,-4){$\Q(-n)$};
+\end{tikzpicture}
+\captionof{figure}{横は重み。青が次元 $n-1$ 以下から来る重みの範囲。橙は常に右へ一つはみ出す。}
+\end{panel}
+\section{高さだけを一つにまとめる}\label{product}
+\begin{proof}[上界]
+$[0,1]^n$ 上に一つだけ高さの座標 $z$ を追加する。
+\[0\le z\prod_{j=1}^n(1+x_j^2)\le 4^n.\]
+分母の各因子は一以上なので高さは有界、条件は閉じており整数係数である。体積はフビニの定理により
+\[\int_{[0,1]^n}\prod_{j=1}^n f(x_j)\dd x_1\cdots\dd x_n\]
+\[=\prod_{j=1}^n\int_0^1 f(x_j)\dd x_j=\pi^n.\]
+これで両側がそろった。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$n$ 枚の円板\\$2n$ 座標};\node[alt,text width=31mm](b)at(4.6,0){$n$ 本の積分\\高さの積};\node[blk,text width=31mm](c)at(9.2,0){一つの領域\\$n+1$ 座標};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左と右の体積は同じである。各円板で別々に使っていた高さを、右では一つの変数で実現した。}
+\end{panel}
+\section{どの演算を閉じ込められるか}\label{ring}
+$\Be_1$ は $\pi$ を含むが $\pi^2$ を含まない。従って $\Be_1$ は環ではない。これに対して平面の面積をすべて含む体は、すでに $\pi^n$ をすべて含む。面積に関する否定的な結論を、その体への非所属に読み替えることはできない。
+\begin{center}\small\begin{tabular}{clll}\toprule $n$&直積の次元&最小次元&排除する空間\\\midrule $1$&$2$&$2$&$\Be_0$\\$2$&$4$&$3$&$\Be_1$\\$3$&$6$&$4$&$\Be_2$\\$5$&$10$&$6$&$\Be_4$\\\bottomrule\end{tabular}\end{center}
+一方、命題2.1から $\Be_a\Be_b\subseteq\Be_{a+b}$ も考えられる。各比較成分の積を二つの対の外積で表せばよい。境界は $D\times Y$ と $X\times E$ の和で、積の局所座標で再び単純正規交差になる。クンネスの公式で行と列もテンソル積に取れる。この添字の和は $\pi$ の冪で達成される。
+\clearpage
+\exercises
+\begin{exercise}
+$\pi^4$ の最小次元と対応する重みを答えよ。
+\end{exercise}
+\begin{proof}[解答]
+次元五、重み四。
+\end{proof}
+\begin{exercise}
+$\sqrt2\,\pi^3$ の最小次元はどうか。
+\end{exercise}
+\begin{proof}[解答]
+四。下界では係数を割り、上界では高さを $\sqrt2$ 倍する。
+\end{proof}
+\begin{exercise}
+$n=3$ の高さの最小値と最大値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+全座標が一なら八、零なら六十四。
+\end{proof}
+\begin{exercise}
+$\Be_1$ の二つの元の積を含めるのに $\Be_2$ が必要な例を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$\pi\cdot\pi$ がその例である。
+\end{proof}
+\chapter{負の係数があるときの立体}\label{c7}
+\Cl{ここからは定理1.1の証明を使った本巻の補足である。原典の番号付き定理としては扱わない。}
+\section{最高次の項だけを残す}\label{polynomial}
+\begin{prop}[正の値を取る多項式]
+$P(X)=\sum_{j=0}^n c_jX^j\in\ra[X]$、$c_n\ne0$、$n\ge1$、$P(\pi)>0$ とする。このとき $\vdeg(P(\pi))=n+1$ である。
+\end{prop}
+\begin{proof}[下界]
+$j<n$ なら $\pi^j\in\Be_{n-1}$。$j=0$ では定数一を用い、正の $j$ では第6章の領域に単位区間を掛ける。もし $P(\pi)\in\Be_{n-1}$ なら
+\[\pi^n=c_n^{-1}\left(P(\pi)-\sum_{j<n}c_j\pi^j\right)\in\Be_{n-1}\]
+となる。これは第6章で排除した。
+\end{proof}
+上界は少し工夫を要する。たとえば $\pi-3$ は正だが、$4/(1+t^2)-3$ は $t=1$ で負になる。負の分を切り捨てれば積分が増えてしまう。
+\begin{panel}
+\begin{tikzpicture}[x=8.4cm,y=1.3cm]
+\fill[mist](0,0)--plot[domain=0:.57735,samples=45](\x,{4/(1+\x*\x)-3})--cycle;
+\fill[sand](.57735,0)--plot[domain=.57735:1,samples=45](\x,{4/(1+\x*\x)-3})--(1,0)--cycle;
+\draw[ax](0,-1.34)--(0,1.4);\draw[ax](-.08,0)--(1.13,0)node[right]{$t$};
+\draw[tealbook,thick,domain=0:1,samples=70]plot(\x,{4/(1+\x*\x)-3});
+\node[below]at(.52,0){$1/\sqrt3$};\node[below]at(1,-1){$1$};
+\node[tealbook]at(.23,.3){$+$};\node[coral]at(.88,-.31){$-$};
+\end{tikzpicture}
+\captionof{figure}{変化の大きな高さをそのまま使った例。橙の面積を失わずに、全体を正に保ちたい。}
+\end{panel}
+\section{区間を細分して平均する}\label{average}
+各小区間の同じ位置を標本点に取る。$m$ は正整数とする。
+\[b_m(t)=\frac1m\sum_{k=0}^{m-1} f\left(\frac{k+t}{m}\right),\quad 0\le t\le1.\]
+置換 $u=(k+t)/m$ で小区間の積分を足すと $\int_0^1 b_m(t)\dd t=\pi$。しかも $f$ は減少するので
+\[b_m(1)\le\pi\le b_m(0),\qquad\]
+\[b_m(0)-b_m(1)=\frac{f(0)-f(1)}m=\frac2m.\]
+最後の差では内部の分点がすべて消える。従って $b_m$ は定数 $\pi$ に一様収束する。
+\begin{panel}
+\begin{tikzpicture}[x=5cm,y=.81cm]
+\draw[ax](1.94,0)--(4.24,0);
+\foreach \x in {2,2.5,3,3.5,4}{\draw[slate](\x,-.12)--(\x,.12)node[below=2pt]{$\x$};}
+\foreach \j/\m/\a/\b in {1/8/3.014/3.264,2/7/2.9953/3.281,3/4/2.8812/3.3812,4/2/2.6/3.6,5/1/2/4}{
+\draw[tealbook,very thick](\a,\j)--(\b,\j);
+\foreach \t in {\a,\b}{\fill[tealbook](\t,\j)circle(2.1pt);}
+\node[left]at(1.99,\j){$m=\m$};}
+\draw[slate,dashed](3,.2)--(3,5.6);\draw[coral,thick](3.14159,.35)--(3.14159,5.6)node[above]{$\pi$};
+\end{tikzpicture}
+\captionof{figure}{各段は $b_m$ の値域。破線が三。八分割の段では左端が三を越えている。}
+\end{panel}
+\begin{proof}[上界]
+$[0,1]^n$ 上の有理関数
+\[H_m(t)=\sum_{j=0}^n c_j\prod_{r=1}^j b_m(t_r)\]
+を使う。空積は一とする。異なる変数を使ったので積分は正確に $P(\pi)$。有限個の和と積であるから $H_m$ は一様に正の定数 $P(\pi)$ に近づく。十分大きな一つの $m$ を固定すれば全点で正。分母は正なので $0\le z\le H_m(t)$ は実代数的な多項式の不等式で書ける。これで上界が得られる。
+\end{proof}
+\section{八分割で作る別の立体}\label{concrete}
+$P(X)=(X-3)^2$ で、積の形を活かした別の高さを使う。直接足すと
+\[b_8(1)=\sum_{k=1}^8\frac{32}{64+k^2}=\frac{48901837037}{16224958100}>3.\]
+従って正方形の上で $(b_8(x)-3)(b_8(y)-3)$ は正で、その下の体積は $(\pi-3)^2=0.0200484\ldots$。七分割では $b_7(1)=2.99533\ldots$ なので、端点の異なる二因子を掛けると負になる。どちらの判定にも高さの係数として $\pi$ は現れない。
+\exercises
+\begin{exercise}
+定数 $P=7/3$ ならどの次元で足りるか。
+\end{exercise}
+\begin{proof}[解答]
+長さ $7/3$ の区間で足りる。
+\end{proof}
+\begin{exercise}
+$\int_0^1 b_2(t)\dd t$ を二つの区間の積分に戻せ。
+\end{exercise}
+\begin{proof}[解答]
+$\int_0^{1/2} f(u)\dd u+\int_{1/2}^1 f(u)\dd u=\pi$。
+\end{proof}
+\begin{exercise}
+上の立体で $x=y$ の同じ因子を二乗して一変数で積分するとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+平均の二乗に正の分散が加わる。目的の値より大きい。
+\end{proof}
+\begin{exercise}
+$4-\pi$ の最小次元は何か。
+\end{exercise}
+\begin{proof}[解答]
+二。高さ $4-f(t)$ は初めから非負で、長さでは実現できない。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{体積と曲線の積分}
+\begin{indexsheet}
+\indexrow{definition}{real algebraic coefficients}{実代数的な係数}{1 §1}
+\indexrow{definition}{finite unions}{有限和集合}{1 §1}
+\indexrow{definition}{bounded intervals}{有界区間}{1 §1}
+\indexrow{definition}{unit disk}{単位円板}{1 §1}
+\indexrow{height}{one-variable integral}{一変数積分}{2 §1}
+\indexrow{height}{unit square}{単位正方形}{2 §1}
+\indexrow{minimum}{volume degree}{体積次数}{2 §1}
+\indexrow{minimum}{unbounded sets}{非有界な集合}{2 §1}
+\indexrow{cubic}{vertical slicing}{縦の断面を取ること}{4 §1}
+\indexrow{cubic}{cubic oval}{三次曲線の卵形線}{5 例1}
+\indexrow{cubic}{upper branch}{上の枝}{5 例1}
+\indexrow{secondcol}{de Rham basis}{ド・ラーム基底}{5 §1}
+\indexrow{relative}{relative period}{相対周期}{5 例2}
+\indexrow{relative}{relative homology}{相対ホモロジー}{5 §1}
+\indexrow{winding}{inverse limit}{逆極限}{5 例2}
+\end{indexsheet}
+\clearpage
+\section*{次元と境界}
+\begin{indexsheet}
+\indexrow{spans}{comparison matrix}{比較行列}{6 §1}
+\indexrow{spans}{linear span}{線形包}{6 §1}
+\indexrow{slice}{vertical fibers}{縦のファイバー}{8 P2.1}
+\indexrow{slice}{Tonelli’s theorem}{トネリの定理}{8 P2.1}
+\indexrow{resolve}{semialgebraic cell decomposition}{半代数的セル分解}{7 P2.1}
+\indexrow{resolve}{Zariski closure}{ザリスキ閉包}{8 P2.1}
+\indexrow{resolve}{absolute convergence}{絶対収束}{8 P2.1}
+\indexrow{resolve}{open orthant}{開いた象限}{8 P2.1}
+\indexrow{resolve}{pole divisor}{極因子}{8 P2.1}
+\indexrow{resolve}{relative chain}{相対鎖}{8 P2.1}
+\indexrow{compact}{cover degree}{被覆の次数}{8 P2.1}
+\indexrow{compact}{nearest-point map}{最近点写像}{9 P2.1}
+\indexrow{suspend}{commuting retractions}{可換なレトラクション}{10 L3.1}
+\indexrow{suspend}{Tate twist}{テイト捻り}{10 L3.1}
+\indexrow{weights}{Gysin spectral sequence}{ギシンのスペクトル系列}{11 L3.2}
+\end{indexsheet}
+\clearpage
+\section*{軌道からの制限}
+\begin{indexsheet}
+\indexrow{transpose}{inverse transpose}{逆行列の転置}{5 例2}
+\indexrow{orbit}{identity component}{単位成分}{9 (O)}
+\indexrow{orbit}{rational structure}{有理構造}{9 (O)}
+\indexrow{orbit}{dyadic Galois image}{二進ガロア像}{9 (O)}
+\indexrow{square}{circle character}{円から来る指標}{6 §1}
+\indexrow{coefficient}{right translation}{右平行移動}{11 L4.1}
+\indexrow{coefficient}{matrix coefficient}{行列係数}{11 L4.1}
+\indexrow{coefficient}{absolutely irreducible}{絶対既約な}{11 L4.1}
+\indexrow{transfer}{subquotient}{部分商}{11 L4.1}
+\indexrow{transfer}{rank conditions}{階数条件}{11 L4.1}
+\indexrow{transfer}{decomposition group}{分解群}{11 L4.1}
+\indexrow{tate}{Hodge–Tate weights}{ホッジ・テイト重み}{11 L4.1}
+\indexrow{product}{compact region}{コンパクトな領域}{11 T1.1}
+\indexrow{ring}{field operations}{体の四則演算}{2 §1}
+\indexrow{ring}{algebraically independent}{代数的に独立な}{3 T1.2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace twinheterodox, \orig{\textit{The dimension of periods and semialgebraic volumes}}（Hexagon 2612.01747v1）。
+
+\paragraph{まず面積だけを読む}
+\orig{twinheterodox の研究草稿} の p.2 で高さを確認し、pp.4–6 で三次曲線、対数、群の作用をたどる。$\pi^2$ の下界は p.11 の補題4.1の一次元の場合である。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&焦点&本巻\\\midrule pp.1–2 定理1.1&体積次数と上界&序章、第6章\\pp.4–6 例1、例2&曲線と巻き数&第1、4章\\pp.7–9 命題2.1&一変数を減らす&第2、3章\\pp.9–11 式 (O)、補題3.1、3.2&比較の整合性と重み&第3、4章\\p.11 補題4.1&一次独立性の議論&第5、6章\\\bottomrule\end{tabular}\end{center}
+\paragraph{定理の依存関係}
+\periodref{周期の軌道定理の原稿 p.41 定理7.3} が算術テンソル幾何の結果を数値に伝える箇所である。原典 p.19 に記載の確認作業も、この外部定理の証明を点検したものではない。下界と第7章の最小性はその入力に依存する。上界の立体の積分は直接計算できる。
+\paragraph{その先}
+原典 p.3 の定理1.2は、次元の低い体積から生成した体をさらに拡大しても代数的に独立な例があると述べる。$\pi^n$ はすでに $\pi$ の属する体の元なので、このための例にはならない。本巻で追加した多項式の立体も同様である。
+\notice{自分で設計する}{$P(X)=X^2-9$ の場合、$b_8(x)b_8(y)-9$ と $(b_8(x)-3)(b_8(y)+3)$ を比べよ。どちらの立体の体積も同じか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
