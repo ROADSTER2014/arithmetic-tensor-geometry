@@ -1,0 +1,976 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第79巻　算術テンソル幾何と途中観測と二経路の幅　v01},pdfsubject={観測を残す費用を特異値から測る},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第79巻\quad 算術テンソル幾何と途中観測と二経路の幅}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.10868v1}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.10868v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\nf}[1]{\norm{#1}_{\mathrm F}}
+\newcommand{\noo}[1]{\norm{#1}_{\mathrm{op}}}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\cut}{\mid}
+\newcommand{\compPei}[1]{\href{https://zenodo.org/records/25422930}{#1}}
+\newcommand{\FengCost}[1]{\href{https://arxiv.org/pdf/2612.21913v1}{#1}}
+\newcommand{\HLS}[1]{\href{https://arxiv.org/pdf/2302.10208v2}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,79};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第79巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){途中観測と二経路の幅};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){観測を残す費用を特異値から測る};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \sg/\cl in {1/sea,-1/sun}{
+\draw[\cl,line width=1.25pt](-48,30*\sg)--(-24,15*\sg)--(24,-15*\sg)--(48,-30*\sg);
+\foreach \i in {-3,-2,-1,1,2,3}{
+\fill[\cl](16*\i,-10*\i*\sg)circle(1.85mm);
+\fill[ink](16*\i,-10*\i*\sg)circle(.88mm);}
+}
+\draw[white,densely dashed](-24,-39)--(-24,39);
+\draw[white,densely dashed](24,-39)--(24,39);
+\draw[white,opacity=.25](-54,-32)rectangle(54,32);
+\node[white] at(-48,37){$x$};\node[white]at(48,37){$x'$};
+\node[white] at(-48,-37){$y'$};\node[white]at(48,-37){$y$};
+\node[white]at(0,26){$\epsilon(u)$};\node[white]at(0,-26){$\epsilon'(u')$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \lim_{n\to\infty}\frac{\log_2 w_n}{n}=\sqrt{2}\min_{C}H\!\left((\sigma_j^2)_j\right)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 硬貨の表裏を記録する。次の硬貨は、直前と同じ面が確率 $0.8$ で出る。最初と最後だけ記録すれば、十分長い列では二つの面はほぼ独立になる。途中も残しておいたら、両端を分けるにはどれだけの情報を横切らなければならないだろう。
+
+本巻ではこの問いを、確率の平方根を使った配列を二組並べ、階数の小さな項の和で近似する問題にする。途中の観測を左右どちらに置くかは、項ごとに決めてよい。すべてに同じ符号を掛けて足し合わせると、違う切り方をした項を一度に扱える。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Yan Ru Pei, \orig{\textit{Modular tensor crossings with intermediate observations}}（Hexagon 2612.10868v1）。\sourcepageref{2026年12月29日掲載}。人と AI の混合執筆で、人による確認・理解は一部と申告されている。定理1、4が前提とする仮説2を明示し、命題5–8とは区別する。表紙の式も仮説2と定理1の精度条件の下での結論である。
+\section*{前提と範囲}
+\bookref{42-グラフテンソルの二つの分割}{第42巻}と\bookref{43-二経路のメモリー検索}{第43巻}の二分割の問題を、観測を記録した配列へ広げる。特異値分解、直交射影、大数の法則を用いる。対数は $\ln$ を除き底二とする。費用は配列を表す幅で測る。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{二本の線の色は経路、輪は観測、破線は切り方の候補を示す。交点の位置には観測を置いていない。}
+\chapterfree{二つの向きに残る階数と誤差}\label{map}
+\noindent まず一経路の切り方を決める。次に二経路を重ね、項ごとに異なる切り方をした和に、どの操作なら一斉に施せるかを考える。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　三枚の硬貨}\\途中を残す記録と両端だけの記録で特異値を比べる};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　幅の予算}\\二つの向きの階数を数え、平坦な場合の仮説を読む};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　符号と特異値}\\小さい値と大きい値を\\別の方法で抑える};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　射影と格子}\\誤差の小さい符号を選び\\整数行列に丸める};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　平坦な二経路}\\対角成分をそろえて下界を導き、逆に上界を作る};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　端点の情報}\\独立反復を外し\\重みを付けて抽出する};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　二状態の鎖}\\区間の切断と\\任意の切断を比べる};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　三状態の反例}\\一ビットの記録で小さな固有値がどう動くか調べる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 硬貨の例から始めるときは、序章の後に第6章と第7章を読むとよい。第5章では目標の倍率を変えるので、式を移す前にノルムを確かめよう。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　三枚の硬貨の記録}\label{zero}
+\Cl{原典 pp.1–2 の導入と式 (1)、(2)、pp.10–11 の命題6、7。確率 $0.8$ の数値例は本巻で計算した。}
+\section{一枚ずつ増やす}\label{coin}
+$X_0$ は公平な硬貨の面を $+1,-1$ で表したものとする。直前の面 $a$ に対して次の面 $b$ を出す確率を
+\[K(a,b)=\frac{1+cab}{2},\qquad c=\frac35\]
+とする。$K$ の対角成分は $4/5$、非対角成分は $1/5$。一枚前までの履歴を知っても、次に必要なのは直前の面だけである。初めから公平なので、どの時刻も公平である。
+\begin{center}\small\begin{tabular}{lccc}\toprule 面の組&同じ面の確率&違う面の確率&積の平均\\\midrule $(X_0,X_1)$&$4/5$&$1/5$&$3/5$\\$(X_1,X_2)$&$4/5$&$1/5$&$3/5$\\$(X_0,X_2)$&$17/25$&$8/25$&$9/25$\\\bottomrule\end{tabular}\end{center}
+最後の行では、二回続けて同じか、二回続けて変わる確率を足した。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \i/\j in {0/0,4/1,8/2}{\node[blk] (x\j) at(\i,1.8){$X_{\j}$};}
+\draw[go](x0)--node[above]{$3/5$}(x1);\draw[go](x1)--node[above]{$3/5$}(x2);
+\node[alt](a)at(0,0){$X_0$};\node[alt](b)at(8,0){$X_2$};
+\draw[go](a)--node[below]{$9/25$}(b);
+\draw[ax,dashed](x0)--(a);\draw[ax,dashed](x2)--(b);
+\end{tikzpicture}
+\captionof{figure}{上段は三枚、下段は両端だけの記録。矢印上の数は二つの面の積の平均である。}
+\end{panel}
+\section{表を平方根に直す}\label{amplitude}
+確率表 $P$ の各成分の平方根を取ったものを $\Psi$ とする。行列の平方根という意味ではない。成分の二乗和は一になる。添字を二群に分け、一方を行、他方を列に並べ直すことを切断 $C$ といい、得た行列を $\Psi_C$ と書く。
+\begin{definition}[切断のエントロピー]
+$\Psi_C$ の特異値を $\sigma_j$ と置く。二乗和は変わらないので $p_j=\sigma_j^2$ は確率分布である。
+\[H_C=H(p)=-\sum_{j:p_j>0}p_j\log p_j,\qquad s(P)=\min_{C\ \text{両端を分ける}} H_C .\]
+\end{definition}
+三枚の場合、$X_0\mid X_1X_2$ で切ると行は二つ、列は四つ。列の順を $++,+-,-+,--$ とすると
+\[\Psi_C=\frac1{5\sqrt2}\begin{pmatrix}4&2&1&2\\2&1&2&4\end{pmatrix},\qquad \Psi_C\Psi_C^{\trans}=\begin{pmatrix}0.5&0.4\\0.4&0.5\end{pmatrix}.\]
+二乗特異値は $0.9,0.1$ となる。反対側の辺で切っても、三枚の順を逆にすれば同じ表となる。これで両端を分ける切断は尽きた。
+\begin{example}[両端だけを残す]
+真ん中の面について確率を足してから平方根を取る。二枚の表は
+\[\Psi_{\rm end}=\frac1{5\sqrt2}\begin{pmatrix}\sqrt{17}&\sqrt{8}\\ \sqrt{8}&\sqrt{17}\end{pmatrix}.\]
+二乗特異値は $(1\pm\sqrt{1-(9/25)^2})/2$。したがって切断のエントロピーは三枚で約 $0.4690$、両端だけで約 $0.2118$ ビットとなる。
+\end{example}
+\section{二経路の幅に読み替える}\label{two}
+一枚目から最後までを一経路とする。独立な記録を $n$ 組用意し、同じ時刻の $n$ 個の面を束ねて一語にする。さらにこの経路を二本使い、両端を分ける行列の階数で表現の幅を測る。何を分けるかは次章で正確に決める。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$P$ を作る\\必要なら周辺化};\node[alt,text width=31mm](b)at(4.6,0){$\Psi=\sqrt P$\\分割ごとの $H_C$};\node[blk,text width=31mm](c)at(9.2,0){最小の $H_C$\\幅の指数へ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{周辺化は不要な添字について確率を足す操作。真ん中で平方根を取った後に足すと、別の量になる。}
+\end{panel}
+第1章の条件を満たすとき、幅の対数を $n$ で割った極限は $\sqrt{2}\,s(P)$。三枚で約 $0.6633$、両端だけで約 $0.2995$ である。二本を別々に表す場合に現れそうな係数二が $\sqrt2$ になった理由は、二つの向きの幅を同時に使えることにある。
+\clearpage
+\exercises
+\begin{exercise}
+真ん中が裏で、両端が表になる確率を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(1/2)(1/5)(1/5)=1/50$。行列の第1行第3列の二乗である。
+\end{proof}
+\begin{exercise}
+二つの行の内積を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$(8+2+2+8)/50=0.4$。対角成分は各行の二乗和 $0.5$ である。
+\end{proof}
+\begin{exercise}
+二つの確率が $1/4,1/4$ のとき、足した後に平方根を取る場合と先に取る場合を比べよ。
+\end{exercise}
+\begin{proof}[解答]
+前者は $1/\sqrt2$、後者は $1$。周辺化を振幅の線形な縮約と取り違えてはいけない。
+\end{proof}
+\chapter{項ごとに違う切り方を許す}\label{c1}
+\Cl{原典 pp.1–3 定理1、仮説2。平坦な場合を独立の入力として述べ、文献 [10] 命題1との対応を補う。}
+\section{二本を横に並べる}\label{model}
+有限個の有限集合を添字に持つ非負の配列 $A$ を取り、成分の和を一とする。一つの添字を脚と呼ぶ。二つの脚 $x,y$ を両端として指定し、そのほかを中間の観測とする。フロベニウスノルム $\nf A$ は全成分の二乗和の平方根である。
+\[\Psi=A/\nf A,\quad s=\min_{C:\,x,y\text{ を分ける}}H\big((\sigma_j(\Psi_C)^2)_j\big),\quad Y_n=A^{\otimes n}\otimes A^{\otimes n}.\]
+序章では $A=\sqrt P/\sum_z\sqrt{P(z)}$ と置いたので $\Psi=\sqrt P$ である。$s$ を計算するときは単位ノルムにそろえるが、実際の目標は $Y_n$。そのノルムは $\nf A^{2n}$ であり、一よりずっと小さくなり得る。
+
+$A^{\otimes n}$ の各脚には $n$ 個の添字を一語として置く。二本目の両端を $x',y'$ とする。ある項を一つの切断で行列にし、その階数が $w$ 以下なら、その切断で幅 $w$ の枝と呼ぶ。端点だけを見たとき、許される切断は二通りである。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \d/\a/\b/\r in {0/{x'}/{y'}/m_n,6/{y'}/{x'}/v_n}{
+\begin{scope}[shift={(\d,0)}]
+\fill[mist](-.55,-.5)rectangle(.55,2.35);\fill[sand](2.45,-.5)rectangle(3.55,2.35);
+\draw[dashed,slate](1.5,-.58)--(1.5,2.44);
+\node at(0,1.8){$x$};\node at(0,0){$\a$};\node at(3,1.8){$y$};\node at(3,0){$\b$};
+\draw[go](.4,1.8)--(2.6,1.8);\draw[thick,coral](.4,0)--(2.6,0);
+\node at(1.5,-.92){$\r$};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{色付きの縦の組が行と列になる。上の経路の向きを固定し、下の経路のどちらの端を行に入れるかで区別する。}
+\end{panel}
+各枝で、中間の語は一語ずつ左右どちらへ置いてもよい。同じ向きの枝でも違う配置を選べる。$X$ を枝の有限和とし、第一の向き $xx'\mid yy'$、第二の向き $xy'\mid yx'$ のそれぞれで幅の合計を $m_n,v_n$ 以下とする。予算は一以上とし、使わなくてもよい。
+\clearpage
+\section{どこで丸めるか}\label{precision}
+\begin{definition}[二つの格子と相対誤差]
+整数 $b\ge0,q\ge1$ を取り、全成分について
+\[T=X+G,\qquad X\in 2^{-b}\Z,\quad G\in 2^q\Z,\qquad E_n=\inf\frac{\nf{Y_n-T}}{\nf{Y_n}}\]
+とする。下限は上記の予算と格子を満たす全近似について取る。
+\end{definition}
+$X$ の個々の枝の大きさや分母は問わない。$G$ は階数自由である。例えば $b=3,q=2$ のとき、$X$ の成分が $33/8$ なら $G$ の成分を $-4$ にして $1/8$ にできる。このとき $X$ 単独の誤差は意味を持たない。
+\begin{theorem}[原典の定理1]
+次節の仮説を置く。$A$ は固定し、$\rho,\tau\ge0$ とする。幅の条件と精度の条件に名前を付ける。
+\[\begin{aligned}\text{幅}\quad&\log m_n\le n\rho+o(n),\qquad \log v_n\le n\tau+o(n),\\ \text{条件L}\quad&\log(1+b/q)=o(n),\\ \text{条件U}\quad&b\ge C_A n\quad(C_A\text{ は十分大きい定数}).\end{aligned}\]
+$\rho^2+\tau^2<4s^2$ では、幅の条件と条件Lの下で $E_n\to1$。$\rho^2+\tau^2=4s^2$ では、条件Uの下で幅の条件を満たす予算と $G=0$ の近似を選んで相対誤差を零に近づけられる。
+
+両条件の下では、固定した $0<\eps<1$ に対し、誤差 $\eps$ 以下を許す共通の最小整数予算 $m_n=v_n=w_n$ が十分大きな $n$ で存在し、$\log w_n/n\to\sqrt2\,s$。
+\end{theorem}
+円周上では対数幅の $o(n)$ を選べる。例えば $2^{n\rho+\sqrt n}$ を切り上げた予算を許すが、上限をぴったり $2^{n\rho}$ と指定した場合まで保証しない。条件Lを満たす $b=0$ でも $s>0$ のときは、やがて全目標成分が $1/2$ 未満になり、整数での最良近似は零になる。
+\section{二枚の単位行列を入力にする}\label{flat}
+$[D]=\{1,\dots,D\}$ の四つの添字に
+\[J_D(i,j,k,l)=\ind_{i=k}\ind_{j=l}\]
+を置く。一の個数は $D^2$ である。$ij\mid kl$ と $il\mid jk$ のどちらの切断でも、行から対応する列が一意に決まる。中間の脚はない。
+\notice{仮説2（平坦な交差）}{$\log D=na+o(n),\ a>0$ とする。二つの向きで幅が $m_n,v_n$ 以下の行列一つずつを足し、前節の格子を課す。$\rho^2+\tau^2<4a^2$ かつ条件Lなら $\nf{J_D-T}/D$ の下限は一に近づく。等号の場合は幅の条件内で整数値の和 $X=J_D$ を厳密に実現できる。}
+\begin{panel}
+\begin{tikzpicture}[x=1.65cm,y=1.65cm,font=\small]
+\fill[mist](0,0)--(2,0)arc[start angle=0,end angle=90,radius=2]--cycle;
+\draw[ax](0,0)--(2.56,0)node[right]{$\rho$};\draw[ax](0,0)--(0,2.5)node[above]{$\tau$};
+\draw[tealbook,very thick](2,0)arc[start angle=0,end angle=90,radius=2];
+\draw[dashed,slate](0,0)--(1.8,1.8);
+\fill[coral](1.4142,1.4142)circle(1.8pt)node[right=3pt,ink]{$(\sqrt2 a,\sqrt2 a)$};
+\node at(2,-.24){$2a$};\node at(-.24,2){$2a$};
+\node at(.6,1.15){誤差 $1$ へ};
+\end{tikzpicture}
+\captionof{figure}{青い領域の内部で下界を用い、円弧で構成を使う。点は二つの予算をそろえる場合。}
+\end{panel}
+\compPei{Pei の先行稿} p.2 式 (1) にある二つの辺の指数をともに $a$ とすると、命題1で符号を調べる量は
+\[\min\left\{2a-\max(\rho,\tau),\ \sqrt2\,a-\sqrt{(\rho^2+\tau^2)/2}\right\}.\]
+第二成分が正なら第一成分も正である。円弧上の端では一方だけで全 $D^2$ 個を列挙すればよい。下界に至る算術テンソル比較はこの仮説に含まれている。次章以降では、与えられた近似を格子を保ったままこの形に移す。
+\exercises
+\begin{exercise}
+一経路に中間の脚が二つある。二本合わせて第一の向きの切断はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+四つの語を独立に配置して $2^4=16$。同じ語の中の文字は分離しない。
+\end{proof}
+\begin{exercise}
+$a=1,\rho=1$ なら円弧上の $\tau$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\tau=\sqrt3$。$(1,1)$ は下界の領域にある。
+\end{proof}
+\begin{exercise}
+条件L、Uを両立する例を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$q=1,\ b=\ceil{C_A n}$ なら $\log(1+b/q)=O(\log n)$。
+\end{proof}
+\begin{exercise}
+$s>0$ なら $\max_z A(z)<1$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+最大が一なら成分和一と非負性から台は一点で、どの切断も階数一。エントロピーは零になる。
+\end{proof}
+\chapter{語に符号を振って特異値を測る}\label{c2}
+\Cl{原典 pp.3–5 第2節の式 (7)、補題3。ここでの射影は目標の解析のために使う。}
+\section{すべての枝に同じ縮約を施す}\label{sign}
+中間の一語 $h$ を固定した断面を $U_h$ とする。成分ごとに $+1,-1$ を等確率で取る独立な符号 $\epsilon_h$ により
+\[U\longmapsto\sum_h\epsilon_h U_h\]
+と置く。別の脚には独立な別の符号列を使うが、同じ脚にはどの枝でも同じ列を使う。これなら和の格子が保たれる。どの切断から見ても、行か列の一方だけに作用するので階数も増えない。
+\begin{example}[文字に分けられない符号]
+長さ二の語 $00,01,10,11$ に $(1,1,1,-1)$ を付けることもある。二つの文字の符号の積では、四つの積は必ず一になる。したがってこの配置は一文字ずつの独立な符号の積では実現できない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[blk](a)at(0,1.8){$xh\mid y$};
+\node[alt](b)at(0,0){$x\mid hy$};
+\node[blk](c)at(6,.9){$x\mid y$};
+\draw[go](a)--node[above,sloped]{行を符号付きで足す}(c);
+\draw[go](b)--node[below,sloped]{列を符号付きで足す}(c);
+\end{tikzpicture}
+\captionof{figure}{同じ脚を消すと、その脚だけ置き方が違った二つの切断は一つに合流する。}
+\end{panel}
+一成分について $S=\sum_h\epsilon_h u_h$ と置けば
+\[\E S^2=\sum_hu_h^2,\qquad \E S^4=3\left(\sum_hu_h^2\right)^2-2\sum_hu_h^4.\]
+偶数回現れる添字だけが残り、全添字一致の数え過ぎを二回分引いた。出力の二成分 $S,T$ に対して $\E S^2T^2\le\sqrt{\E S^4\E T^4}$。全成分対で足し、各回の直前で条件付けると $j$ 回後の配列 $U_j$ は
+\[\E\nf{U_j}^2=\nf U^2,\qquad \E\nf{U_j}^4\le3^j\nf U^4.\]
+序章の三枚で中間の面を消す。符号が同じなら二乗ノルムは $1.64$、異なれば $0.36$。平均は一でも、個々の結果は単位ノルムとは限らない。
+\section{小さな値の集まりを一つの切断で抑える}\label{small}
+\begin{lemma}[縮約後の帯]
+$\Psi^{\otimes N}$ の中間の語をすべて消した端点行列を $W$ とする。固定した任意の $\delta>0$ に対し
+\[I_N(\delta)=[2^{-N(s+\delta)},2^{-N(s-\delta)}],\qquad \E\sum_{\sigma_j(W)^2\notin I_N(\delta)}\sigma_j(W)^2\longrightarrow0 .\]
+ここでは $W$ を規格化し直さない。
+\end{lemma}
+一つの切断 $C$ に対し、正の二乗特異値 $p_j$ を確率 $p_j$ で選ぶ。$-\log p_j$ の平均は $H_C$。テンソル積では二乗特異値が積になるので、この情報量は $N$ 個の独立な量の和になる。大数の法則から、単位反復あたりの情報量が $H_C$ から固定幅以上離れたラベルの総質量は零に近づく。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[mist](2,0)rectangle(7,1);
+\draw[ax](-.2,0)--(10.4,0)node[right]{$-\frac1N\log \sigma^2$};
+\foreach \x/\y in {2/{s-\delta},4.5/s,7/{s+\delta}}{\draw[slate](\x,-.1)--(\x,1);\node[below]at(\x,-.1){$\y$};}
+\node at(.8,.53){大};\node at(8.2,.53){小};
+\node at(4.5,1.42){残す帯};
+\end{tikzpicture}
+\captionof{figure}{横軸の値が大きいほど二乗特異値は小さい。帯の右側から先に処理する。位置関係の模式図である。}
+\end{panel}
+最小値 $s$ を実現する切断で $2^{-N(s+\delta/2)}$ 以上の二乗特異値だけを残す。切り捨てた二乗和は $o(1)$、残りの階数は $R=\floor{2^{N(s+\delta/2)}}$ 以下。この配列も同じ符号で縮約すれば、階数は高々 $R$、期待二乗誤差は $o(1)$ のままである。
+
+特異値を大きい順に $R$ 個残すのがフロベニウスノルムで最良の階数 $R$ 以下の近似だから、$W$ の $R$ 番目より後の期待質量は $o(1)$。最初の $R$ 個の中で帯より小さい値の和も $R2^{-N(s+\delta)}\le2^{-N\delta/2}$ で抑えられる。
+\section{大きな値の集まりには二つの切断を使う}\label{large}
+任意の $r'<s$ に対して、残ったすべての端点分離切断で $2^{-Nr'}$ を超える二乗特異値の期待質量が $o(1)$ になることを、消した脚の数で帰納する。初めは各 $H_C\ge s$ と大数の法則から従う。
+
+次に消す脚を $H$ とし、残す切断を $U\mid V$ とする。$r'<r<s$ を取る。今の配列 $T$ を $U\mid HV$ と見たとき、$2^{-Nr}$ を超える二乗特異値に対応する左特異ベクトルを除く。$UH\mid V$ で同じことを右特異ベクトルに行う。二つの射影は別々の側に働くので可換で、除かれた二乗ノルムはそれぞれの損失の和以下。残りを $T'$ とすれば $\E\nf{T-T'}^2=o(1)$ である。
+
+$T'$ の断面を $M_h$ とし、$Z=\sum_h\epsilon_h M_h$ と置く。$L=\sum M_hM_h^{\trans}, R=\sum M_h^{\trans}M_h$ は上の二切断のグラム行列で、作用素ノルムは $2^{-Nr}$ 以下、跡は $\nf{T'}^2$ である。新しい符号だけで平均を取ると
+\[\begin{aligned}\E_\epsilon\tr((ZZ^{\trans})^2)&=\tr(L^2)+\tr(R^2)+\sum_{i,j}\tr((M_iM_j^{\trans})^2)\\ &\quad-2\sum_i\tr((M_iM_i^{\trans})^2)\le 3\cdot 2^{-Nr}\nf T^2 .\end{aligned}\]
+実際、第三項は $\tr(B^2)\le\nf B^2$ から $\sum_{i,j}\nf{M_iM_j^{\trans}}^2=\tr(R^2)$ 以下である。
+
+$T$ 自身を同じ符号で縮約したものを $W_0$ とし、問題の大きな成分を左から取り出す直交射影を $P_0$ とする。階数は $2^{Nr'}\nf{W_0}^2$ 以下なので
+\[\nf{P_0 W_0}^2\le2\nf{W_0-Z}^2+2\sqrt{2^{Nr'}\nf{W_0}^2\tr((ZZ^{\trans})^2)} .\]
+これは $\tr(P_0 ZZ^{\trans})$ にコーシー・シュワルツを使った。平均を取れば第一項が $o(1)$、第二項は再び同じ不等式と $\E\nf T^2=1$ から $2\sqrt3\,2^{-N(r-r')/2}$ 以下。脚の本数は固定であり、最後に $r'=s-\delta$ とすれば補題を得る。
+\exercises
+\begin{exercise}
+中間の符号がともに正のとき、序章の縮約の出力を書け。
+\end{exercise}
+\begin{proof}[解答]
+$\vct{1&4/5\\4/5&1}/\sqrt2$。対角の二乗和が一、非対角の二乗和が $0.64$。
+\end{proof}
+\begin{exercise}
+最良近似で $R$ が行列の小さい方の辺を超えたらどうするか。
+\end{exercise}
+\begin{proof}[解答]
+その後の特異値はすべて零と読む。近似誤差は零である。
+\end{proof}
+\begin{exercise}
+$\tr(R^2)=\sum_{i,j}\nf{M_iM_j^{\trans}}^2$ を確かめよ。
+\end{exercise}
+\begin{proof}[解答]
+$\tr(M_i^{\trans}M_i M_j^{\trans}M_j)$ の先頭を末尾へ移し、積とその転置の積の跡と見る。
+\end{proof}
+\begin{exercise}
+$T'$ の二つの射影を実際の全近似にも施すと何が困るか。
+\end{exercise}
+\begin{proof}[解答]
+別の枝にとっては複数の脚をまたぐ線形写像になり、階数の上限を失い得る。また射影が整数行列とも限らない。
+\end{proof}
+\chapter{誤差の小さい符号と整数の射影}\label{c3}
+\Cl{原典 pp.5–6 第3.1節の式 (9)、(10)。符号を選ぶ測度と、行列を丸める確率を使い分ける。}
+\section{最初の何文字かを固定する}\label{slice}
+下界の証明に入る。$\rho^2+\tau^2<4s^2$ と条件Lを仮定する。目標を零で近似すれば常に相対誤差一なので、これを一定量だけ改善できないことを示せばよい。仮にある部分列で、相対誤差が固定した $\eps<1$ 以下の $T$ があるとする。$s>0$ であり、$a_*=\max_z A(z)<1$。
+\[\rho^2+\tau^2<4(1-\lambda)^2s^2,\qquad \ell=\floor{\lambda n},\quad N=n-\ell\]
+となるように小さい $0<\lambda<1$ を取る。二本とも各語の先頭 $\ell$ 文字を固定する。全部の固定の仕方で二乗誤差を足せば元の二乗誤差になるので、目標が非零で相対誤差 $\eps$ 以下の断面が一つはある。
+\begin{example}[ノルムで重みを付ける]
+二つの断面の目標の長さが $1,3$、誤差の長さが $0.8,0.6$ なら、全体の相対誤差の二乗は $(0.64+0.36)/(1+9)=0.1$。各断面の相対誤差の二乗 $0.64,0.04$ を $1:9$ で平均した値である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\ell$ 文字を固定\\係数 $a_i$};\node[alt,text width=31mm](b)at(4.6,0){残りの $N$ 文字\\$\Psi^{\otimes N}$};\node[blk,text width=31mm](c)at(9.2,0){中間の語を消す\\端点行列 $W_i$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{一経路での操作。先頭の成分の積 $a_i$ は、後で整数倍しても対角成分を小さく保つために必要になる。}
+\end{panel}
+各経路で固定した係数を $0<a_i\le a_*^\ell$ と書く。残りを第2章の符号で縮約した結果は
+\[Y_c=a_1a_2\nf A^{2N}\, W_1\otimes W_2,\qquad T_c=\text{同じ固定と縮約を施した }T.\]
+二本には独立に符号を振る。枝の中間の脚がすべて消え、各向きの枝の和は階数の劣加法性で一つの行列にできる。この段階で初めて、四つの端点に対する二つの階数だけが残った。
+\clearpage
+\section{良い事象を同時に満たす}\label{tilted}
+$u_i=\nf{W_i}^2$ と置く。$\E u_i=1$ で独立なので、符号の分布に $u_1u_2$ を掛けると確率分布 $\prb_*$ になる。これが前節の断面における $1:9$ に相当する。
+\[\E_*\frac{\nf{Y_c-T_c}^2}{\nf{Y_c}^2}\le\frac{\E\nf{Y_c-T_c}^2}{(a_1a_2\nf A^{2N})^2}\le\eps^2 .\]
+分母が零になる選び方には新しい分布で重みがない。右に移るとき、それらの非負の誤差を足して上から評価している。
+\begin{lemma}[同時選択]
+$\eps<\eps'<1$ を固定する。十分ゆっくり $\delta_N\downarrow0$ を選べば、二本とも $1/N\le u_i\le N$、帯 $I_N(\delta_N)$ 外の質量の割合が $o(1)$、かつ相対誤差が $\eps'$ 以下となる一組の符号が存在する。
+\end{lemma}
+\begin{proof}
+中間の脚の数を $j$ とする。$u_i<1/N$ の新確率は $1/N$ 以下、$u_i>N$ の新確率は $\E u_i^2/N\le3^j/N$ 以下。帯外の質量を $b_i'$ とすれば $\E_*(b_i'/u_i)=\E b_i'$。第2章の補題を $\delta=1,1/2,1/3,\ldots$ と順に用い、期待値が $1/k^2$ 以下になる十分遅い時点から $\delta_N=1/k$ に替える。マルコフの不等式により、帯外の割合が $1/k$ を超える確率は $1/k$ 以下。
+
+これらの失敗確率は零に近づく。一方、相対誤差が $\eps'$ を超える確率は $(\eps/\eps')^2<1$。和が一未満になればよい。
+\end{proof}
+帯内のラベル数を $r_i$ とすると、質量の上下限を一個あたりの上下限で割って
+\[\frac{1-o(1)}{N}2^{N(s-\delta_N)}\le r_i\le N2^{N(s+\delta_N)},\qquad\log r_i=Ns+o(n).\]
+\section{実際に掛けるのは整数行列}\label{rounding}
+各 $W_i$ の帯内の左・右特異ベクトルを行に並べ、合計四つの行直交行列 $U_j$ を作る。$\mathcal U=\bigotimes_j U_j$ は目標を二つの対角行列の積に移し、二乗ノルムの $1-o(1)$ を残す。一般の $U_j$ をそのまま $T_c$ に掛けると、格子を守れない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ax](-.5,0)--(8.6,0);
+\foreach \x/\t in {0/2,2.4/{2.3},8/3}{\draw[slate](\x,-.1)--(\x,.1)node[below=5pt]{$\t$};}
+\draw[go](2.4,.22)to[bend right=30]node[above]{$0.7$}(0,.22);
+\draw[go](2.4,.22)to[bend left=25]node[above]{$0.3$}(8,.22);
+\end{tikzpicture}
+\captionof{figure}{端数の確率で上の整数に丸める。平均は $2.3$ のままで、分散は ちょうど $0.3\cdot0.7$ になる。}
+\end{panel}
+経路 $i$ の倍率を $d_i=\ceil{n\sqrt{r_i}}$ として $d_iU_j$ の各成分を独立に平均を保って丸め、整数行列 $d_i B_j$ を得る。評価の中だけで $d_i$ を割る。誤差の平均が零なので、グラム行列の期待値に付け加わるのは対角成分だけである。
+\[\E B_j=U_j,\qquad \E(B_j^{\trans}B_j)\preceq U_j^{\trans}U_j+\frac{r_i}{4d_i^2}I\preceq U_j^{\trans}U_j+\frac1{4n^2}I .\]
+$\preceq$ は右辺から左辺を引くと半正定値になる順序である。四つの行列も独立なので、$\mathcal B=\bigotimes_j B_j$ と書けば
+\[\E\nf{(\mathcal B-\mathcal U)T_c}^2\le\big((1+1/(4n^2))^4-1\big)\nf{T_c}^2 .\]
+実際、二乗を展開すると $\E(\mathcal B^{\trans}\mathcal B)-\mathcal U^{\trans}\mathcal U$ の二次形式となる。四つの上界の積で補正を一つも選ばなかった項が消え、他は $\noo{U_j}\le1$ で評価できる。
+
+$\nf{T_c}\le(1+\eps')\nf{Y_c}$ だから、ある丸め方で付加誤差が $o(\nf{Y_c})$ となる。整数行列を掛けた実際の出力は、$d_1^2d_2^2\mathcal U Y_c$ に対し相対誤差 $\eps'+o(1)$。巨大かもしれない各枝や $G$ の大きさを使う必要はなかった。
+\exercises
+\begin{exercise}
+$a_*=0.8,\lambda=0.1$ のとき $a_i$ の上限を $n$ で書け。
+\end{exercise}
+\begin{proof}[解答]
+$0.8^{\floor{0.1n}}$。指数的に零に向かう。
+\end{proof}
+\begin{exercise}
+中間の脚一つで $u=1.64,0.36$ が等確率なら、新しい一経路の確率はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+それぞれ $0.82,0.18$。二本では積を使う。
+\end{proof}
+\begin{exercise}
+$-1.2$ を平均を保って丸める分布と分散を答えよ。
+\end{exercise}
+\begin{proof}[解答]
+$-2$ を確率 $0.2$、$-1$ を $0.8$。分散は $0.16$。
+\end{proof}
+\begin{exercise}
+$B_j$ と $d_i B_j$ のどちらが $G$ の格子を常に保つか。
+\end{exercise}
+\begin{proof}[解答]
+後者である。$2^q$ の整数倍の整数係数和は再び $2^q$ の整数倍になる。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{対角成分の大きさをそろえる}\label{c4}
+\Cl{原典 pp.6–7 第3.1節後半と第3.2節。仮説2の下界と構成を使う場所を分ける。}
+\section{末尾の整数倍に備える}\label{reserve}
+前章の対角行列の各成分を、ほとんど同じ値にそろえたい。もし値が $0.37$ なら、それを一にするには $1/0.37$ 倍したいが、整数倍では最も近い三倍でも $1.11$ にしかならない。一方 $0.0037$ なら $270$ 倍で $0.999$。値を小さくしておけば逆数を丸める影響が小さい。
+
+最小切断での $\Psi$ の正の特異値を $\alpha_j$ とする。$\sum_j\alpha_j^2=1$ を利用し、対数の凹性から
+\[s=2\sum_j\alpha_j^2\log(1/\alpha_j)\le2\log\sum_j\alpha_j\le2\log\sum_z\abs{\Psi(z)}=-2\log\nf A.\]
+第二の不等式は特異値の和をノルムと見た三角不等式である。成分一つだけの行列の特異値の和はその成分の絶対値だからよい。最後の等式で $A$ の成分和を一としたことが効いた。
+
+経路 $i$ に残る一つの対角成分は、対応する $W_i$ の特異値を $\beta$ として
+\[\begin{aligned}
+ d_i^2a_i\nf A^N\beta
+ &\le 2^{Ns+o(n)}a_*^\ell\,2^{-Ns/2}\,2^{-N(s-\delta_N)/2}\\
+ &\le a_*^\ell\,2^{o(n)}.
+\end{aligned}\]
+前章で $d_i$ は階数の平方根に多項式を掛けた程度だった。指数 $Ns$ が二つの半分の和で消え、残した $\ell$ 文字が最後に効く。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$d_i^2$ の増加\\$2^{Ns+o(n)}$};\node[alt,text width=31mm](b)at(4.6,0){二つの減少分\\各 $2^{-Ns/2+o(n)}$};\node[blk,text width=31mm](c)at(9.2,0){残った積\\$a_*^\ell 2^{o(n)}$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後は $a_*<1$ と $\ell/n\to\lambda>0$ により指数的に小さい。}
+\end{panel}
+\section{同じ大きさの正方形を切り出す}\label{bins}
+帯の中の特異値を、隣の境界との比が $1+1/n$ となる区間に分ける。対数での長さは $N\delta_N$ 以下、区間幅は対数で $\log(1+1/n)$ なので $O(n^2)$ 個で足りる。
+\begin{lemma}[小さな組を捨てる]
+各経路でラベルの個数が $2^{Ns-N\delta_N-10\log n}$ 未満の組を除く。失う二乗質量は、$W_i$ で測って $O(n^{-8})$ である。
+\end{lemma}
+\begin{proof}
+一ラベルの二乗質量は $2^{-N(s-\delta_N)}$ 以下。個数の上限と掛ければ、一組で $n^{-10}$ 未満になる。組数を掛け、さらに全体が $1/N$ 以上であることから相対的にも無視できる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.9cm,y=.9cm,font=\small]
+\draw[slate](0,0)rectangle(3,3);
+\foreach \x in {.25,.75,1.25,1.75,2.25,2.75}{\fill[tealbook](\x,3-\x)circle(2.1pt);}
+\draw[coral,thick](0,3)rectangle(1,2)(1,2)rectangle(2.5,.5)(2.5,.5)rectangle(3,0);
+\draw[go](3.6,1.5)--(5.3,1.5);
+\draw[slate](6,0)rectangle(9,3);
+\foreach \x in {.5,1.5,2.5}{\fill[tealbook](6+\x,3-\x)circle(2.1pt);}
+\draw[coral,thick](6,2)rectangle(7,3)(8,0)rectangle(9,1);
+\node at(1.5,-.48){大きさ $2,3,1$};\node at(7.5,-.48){三つから二つを選ぶ};
+\end{tikzpicture}
+\captionof{figure}{左は区間ごとの正方形。右では中央の組を拡大し、赤い二つのラベルを行・列で共有して選んだ。非対角の二成分も残す。}
+\end{panel}
+各組の行と列に同じラベルを置いた正方形を取り、二本分の直積を見る。互いに素な領域が目標の二乗質量の $1-o(1)$ を含むので、二乗誤差を足せば、ある二組の直積で相対誤差は $\eps'+o(1)$ 以下。各辺 $D_i$ は $\log D_i=Ns+o(n)$ を満たす。
+
+対応する対角の積を一つ選び $c_n$ とする。他の積との比は大きくても $(1+1/n)^2$ なので、すべて $c_n$ に替えた目標への相対誤差の増加は $O(1/n)$。次に大きい方の組から $D=\min(D_1,D_2)$ 個を一様に選び、行と列で共通に使う。大きい方の辺を $D'$ と書くと、一致したラベルの残る確率は $D/D'$、異なるラベルではそれ以下。目標の二乗ノルムは正確に $D/D'$ 倍になるから、ある選択で相対誤差は増えない。
+
+こうして得た出力を $S$ とし、$k$ を $1/c_n$ に最も近い整数とすれば
+\[\frac{\nf{kS-J_D}}{D}\le k c_n\frac{\nf{S-c_nJ_D}}{c_nD}+\abs{kc_n-1}\le(1+c_n/2)(\eps'+o(1))+c_n/2.\]
+$c_n\to0$ であり、全操作は格子と幅を保った。$\log D=n(1-\lambda)s+o(n)$ と第3章の厳密な不等式から仮説2の下界に反する。これで $E_n\to1$ である。
+\section{円弧からの構成}\label{upper}
+上界では最初から最小切断を一つ選ぶ。その切断で $\Psi^{\otimes n}$ の帯に残る $D$ 個の特異ラベルを取ると、$\log D=ns+o(n)$ で二乗質量は $1-o(1)$。二本とも切り詰めた目標は、仮説2の円弧上の構成で得た $J_D$ に四つの線形写像を掛ければ作れる。特異ベクトルでラベルを展開し、各経路の一端で $A^{\otimes n}$ の特異値も掛ける。四つの作用素ノルムは一以下である。$s=0$ なら階数一の切断を使い $D=1$ とする。
+
+各辺が $2^{Cn}$ 以下、$\nf A\ge2^{-C}$ となる $C\ge1$ を取る。四写像の各成分を $B=\ceil{(4C+3)n}$ ビットの小数に丸める。写像一つの作用素誤差はフロベニウスノルムで抑えて $2^{Cn-B}$ 以下。写像を一つずつ取り替え、$\nf{J_D}=D\le2^{Cn}$ を使うと合計は
+\[O(2^{2Cn-B})=o(\nf A^{2n}).\]
+整数の和 $J_D$ に四写像を掛けたので、$b\ge4B$ なら格子も満たす。$G=0$ としてよい。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){円弧上で $J_D$\\厳密な整数値};\node[alt,text width=31mm](b)at(4.6,0){最小切断を固定\\四つの写像};\node[blk,text width=31mm](c)at(9.2,0){各写像 $B$ ビット\\全体 $4B$ ビット};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{下界と異なり、最初から同じ切断を選べるので中間の脚をまとめて展開できる。}
+\end{panel}
+対称点 $\rho=\tau=\sqrt2\,s$ で構成すれば共通予算の上極限が従う。下極限がそれ未満なら、ある部分列で円の内側に入って下界に反する。$s=0$ では予算が一以上であることから従い、定理の証明が終わる。
+\exercises
+\begin{exercise}
+$D'=5,D=3$ とする。異なる二ラベルの残る確率を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(3/5)(2/4)=3/10$。一致したラベルの確率 $3/5$ より小さい。
+\end{proof}
+\begin{exercise}
+区間分けで二本のラベルの積の比が $(1+1/n)^2$ 以下となるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+各経路の一組の中で最大値と最小値の比が $1+1/n$ 以下だからである。
+\end{proof}
+\begin{exercise}
+$C=2$ なら本文の十分なビット数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$B=11n$ なので $b\ge44n$。最小必要ビット数を主張してはいない。
+\end{proof}
+\begin{exercise}
+下界の整数倍と上界の丸めではなぜ扱いが違うか。
+\end{exercise}
+\begin{proof}[解答]
+下界は未知の $G$ が最後まで $2^q$ の倍数になる必要がある。上界は $G=0$ を選び、最終的に $X$ が指定の細かい格子に乗ればよい。
+\end{proof}
+\chapter{独立反復を仮定しない端点の検査}\label{c5}
+\Cl{原典 pp.7–10 第4節、定理4と命題5。ここでは $n$ は規模を示す数で、目標のノルムを一に変える。}
+\section{起こりやすさの比を調べる}\label{info}
+一つの大きな実験の分布 $P=P_n$ を取り、両端の同時分布を $p$、周辺分布を $p_X,p_Y$ とする。今度は $U=\sqrt P$ をそのまま使い、$Y=U\otimes U$ と置く。$\nf Y=1$ である。$h>0$ に対して
+\[H_n=\{(x,y):p(x,y)>0,\ p(x,y)\ge2^{nh}p_X(x)p_Y(y)\},\qquad \eta_n=p(H_n).\]
+独立な端点に比べて何倍起こりやすいかを見ている。例えば大きさ $2^n$ の集合上で左端は一様、右端は左端と必ず一致するとする。同じ値の組は確率 $2^{-n}$ で、独立なら $2^{-2n}$。$h=1$ でも $\eta_n=1$ である。
+\begin{theorem}[情報密度の尾]
+中間の脚の数 $L$ が $o(n)$ で、条件Lと仮説2の下界を仮定する。第1章の格子と幅の条件の下で、$\rho^2+\tau^2<4h^2$ なら
+\[\nf{Y-T}^2\ge\eta_n^2-o(1).\]
+\end{theorem}
+独立に反復した場合は、比の対数が端点の相互情報量を平均に持つ独立な変数の和になる。相互情報量より小さい正の $h$ に対して $\eta_n\to1$。ただし今の目標と第1章の目標は一般に倍率が違う。任意の実数倍は格子を保つとは限らない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){中間の脚を縮約\\$B_{xy}$};\node[alt,text width=31mm](b)at(4.6,0){大きい比の組\\重み $B_{xy}^2$};\node[blk,text width=31mm](c)at(9.2,0){組を復元抽出\\対角を一に近づける};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{第2章のスペクトルの帯の代わりに、指定した組だけから対角を作る。}
+\end{panel}
+\section{二本で同じラベルと異なるラベルを分ける}\label{sampled}
+\begin{proof}[定理の証明]
+$\rho^2+\tau^2<4a^2$ となる $0<a<h$ を取り、$D=\floor{2^{na}}$。誤差が一以下のときだけ考えればよく、$\nf T\le2$ としてよい。前と同様に独立な符号で二本を縮約し $B_1,B_2$ を得る。$T$ の縮約を $T_c$、残差を $R_c=B_1\otimes B_2-T_c$ と書く。第2章から
+\[\E\nf{R_c}^2=\nf{Y-T}^2,\qquad \E\nf{T_c}^2\le4,\quad \E B_{xy}^2=p(x,y),\quad \E B_{xy}^4\le3^L p(x,y)^2\]
+である。最後の二式は各経路の固定した端点での評価である。
+
+\key{抽出する範囲}\quad $K=n3^L,\ M=nK$ とし、各経路で
+\[S=\{(x,y)\in H_n:0<B_{xy}^2\le Kp(x,y)\},\qquad W=\sum_{S}B_{xy}^2\]
+と置く。上の打切りで失う期待質量は $\sum_{H_n}3^L p(x,y)/K\le1/n$。従って $\eta_n-1/n\le\E W\le1$。両方の $W_i$ が $1/n$ 以上である事象を $\mathcal E$ とし、その上で符号を固定する。
+
+\key{整数の倍率}\quad 各経路で $S$ から $B_{xy}^2/W$ の確率で $D$ 組を独立に選ぶ。重複を許し、行 $x_i$、列 $y_i$ をそれぞれ次の値に最も近い整数 $l_i,r_i$ 倍して取り出す。
+\[\frac{\sqrt{Mp_Y(y_i)}}{B_{x_iy_i}},\qquad \frac1{\sqrt{Mp_Y(y_i)}}.\]
+$B_{xy}^2\le Kp_Y(y)$ かつ $p_Y(y)\le2^{-nh}$ である。後者は $p(x,y)\le p_X(x)$ による。相対丸め誤差は順に $\frac12\sqrt{K/M}$、$\frac12\sqrt{M2^{-nh}}$ 以下。$L=o(n)$ よりともに零に向かう。したがって $l_ir_iB_{x_iy_i}=1+o(1)$ が符号によらず一様に成り立つ。
+
+\key{重みの比較}\quad 一つの入力位置 $(x,y)$ が出力 $(i,j)$ に選ばれたときの二乗倍率を、選ばれなければ零として平均する。$i=j$ なら確率中の $B_{xy}^2$ が倍率の分母と消え、上界は $(1+o(1))/W$。$i\ne j$ では選択が独立である。行と列で別々に和を取ると
+\[\begin{aligned}\E_s[l_i^2\ind_{x_i=x}]&\le\frac{(1+o(1))M}{W}\sum_{y:(x,y)\in S}p_Y(y)\le\frac{(1+o(1))M2^{-nh}}{W},\\ \E_s[r_j^2\ind_{y_j=y}]&\le\frac{1+o(1)}{MWp_Y(y)}\sum_{x:(x,y)\in S}Kp(x,y)\le\frac{(1+o(1))K}{MW}.\end{aligned}\]
+$\E_s$ は抽出だけの平均である。第一行には $H_n$ の条件を固定した行で足した。周辺確率零の場所は初めから選ばれない。
+
+\key{合算}\quad 一経路について、出力ラベルをすべて足し $D$ で割る。一致部分の上界は $(1+o(1))/W$。不一致部分はその $DK2^{-nh}/W\le z_n=nDK2^{-nh}=o(1)$ 倍以下。二経路の重みは掛け合わせられる。
+\begin{center}\small\begin{tabular}{lll}\toprule 第一経路&第二経路&$W_1W_2$ 倍した重みの上界の次数\\\midrule 一致&一致&$O(1)$\\一致&不一致&$O(z_n)$\\不一致&一致&$O(z_n)$\\不一致&不一致&$O(z_n^2)$\\\bottomrule\end{tabular}\end{center}
+四つの整数写像の積を $\mathcal M$ とする。両方一致なら目標は一に近いので残差 $R_c$ を評価し、それ以外の場所では $J_D$ が零なので $T_c$ を直接評価する。仮説2が各実現に一様に使えることから
+\[\begin{aligned}(1-o(1))W_1W_2&\le W_1W_2\,\E_s\nf{J_D-\mathcal M T_c}^2/D^2\\&\le(1+o(1))\nf{R_c}^2+o(1)\nf{T_c}^2+o(1)W_1W_2 .\end{aligned}\]
+一致部分の丸め誤差の一様上限を $\gamma_n=o(1)$ とすると、最終項は $(u+v)^2\le(1+\zeta)u^2+(1+1/\zeta)v^2$ に $\zeta=\gamma_n+1/n$ を使えば得られる。
+
+最後に $\ind_{\mathcal E}$ を掛けて符号の平均を取る。経路の独立性から $\E[\ind_{\mathcal E}W_1W_2]\ge\pos{\eta_n-2/n}^2$。右辺の期待値には $\E W_1W_2\le1$ と証明冒頭の二式を使えば結論を得る。
+\end{proof}
+\section{枝の大きさを制限できるとき}\label{ordinary}
+格子も補正もなく、$T=\sum_jX_j$ に $\sum_j\nf{X_j}\le2^{n\kappa+o(n)}$ を課せるなら、$\max(\rho,\tau)+2\kappa<2h$ の下で同じ下界が、仮説2なし、任意の $L$ で成立する。
+\begin{lemma}[ブロックのノルム]
+行列 $M$ をブロック $M_{xy}$ に分け、$D_{xy}=\nf{M_{xy}}$ と置くと $\noo M\le\noo D$。
+\end{lemma}
+\begin{proof}
+$\abs{u^{\trans}Mv}\le\sum_{x,y}\norm{u_x}_2D_{xy}\norm{v_y}_2$。二つのノルム列の長さは元のベクトルの長さに等しい。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\y/\v/\w in {0/1.2/{3,4}/5,2/1.2/{0,0}/0,0/0/{1,0}/1,2/0/{0,2}/2}{
+\draw[tealbook](\x,\y)rectangle++(2,1.2);\node at(\x+1,\y+.6){$(\v)$};
+\draw[coral](6+\x*.6,\y)rectangle++(1.2,1.2);\node at(6.6+\x*.6,\y+.6){$\w$};}
+\draw[go](4.3,1.2)--(5.7,1.2);
+\end{tikzpicture}
+\captionof{figure}{各ブロックを一つの数にする。例では横二成分のブロック四つが二行二列の行列になった。}
+\end{panel}
+$U$ を端点が $H_n$ に入るところに制限して $U_H$ とする。どの切断でもそのブロックのノルムは
+\[\sqrt{p(x,y)}\ind_{H_n}\le 2^{-nh/2}\frac{p(x,y)}{\sqrt{p_X(x)p_Y(y)}}\]
+であり、分母が零なら零とする。右の分数の行列の作用素ノルムは一である。実際、二次元の和を分布 $p$ での積の平均と見てコーシー・シュワルツを使い、周辺確率の平方根で等号を得る。非負行列の成分ごとの上界はベクトルの絶対値を使えばノルムの上界になる。
+
+従って $V=U_H\otimes U_H$ の各枝での作用素ノルムは $2^{-nh}$ 以下。一方、各枝の特異値の和は個数の平方根と二乗和の平方根の積以下だから
+\[\abs{\pair VT}\le 2^{-nh}\sqrt{\max(m_n,v_n)}\sum_j\nf{X_j}=o(1).\]
+両経路とも $H_n$ に属するところで誤差の二乗を展開すれば、$\nf V^2-2\pair VT=\eta_n^2-o(1)$ 以上になる。
+\exercises
+\begin{exercise}
+$p=p_Xp_Y$ では $h>0$ に対して何が言えるか。
+\end{exercise}
+\begin{proof}[解答]
+$H_n$ は空である。この検査からは正の下界は得られない。
+\end{proof}
+\begin{exercise}
+$L=\floor{\sqrt n}$ なら $K$ は多項式か。
+\end{exercise}
+\begin{proof}[解答]
+多項式より速く増えるが $\log K=\log n+L\log3=o(n)$。証明には後者で足りる。
+\end{proof}
+\begin{exercise}
+$i\ne j$ なのに選んだ入力の値が一致することはあるか。
+\end{exercise}
+\begin{proof}[解答]
+復元抽出なのである。独立性は二回の抽出について用いるので問題にならない。
+\end{proof}
+\begin{exercise}
+$X_1=A,X_2=-A$ とすると $\nf T$ の上界から何が言えないか。
+\end{exercise}
+\begin{proof}[解答]
+$\nf T=0$ でも二枝のノルム和は $2\nf A$。後者を小さいと仮定する命題5には追加の制約がある。
+\end{proof}
+\chapter{一方の端が二状態なら何を消せるか}\label{c6}
+\Cl{原典 pp.10–11 命題6、7、式 (14)–(16)。この章のエントロピー比較自体は仮説2を使わない。}
+\section{一方が二状態で十分である}\label{binary}
+第1章の正規化 $A=\sqrt P/\sum_z\sqrt{P(z)}$ に戻る。端点の同時分布を $p$、二項エントロピーを $h_2(u)=-u\log u-(1-u)\log(1-u)$ とする。端では連続に延長する。
+\begin{prop}[観測を消す最小値]
+少なくとも一方の端点が二状態なら、中間の観測の一部または全部を消した分布 $P'$ について
+\[\min_{P'}s(P')=s(p)=h_2(\lambda),\qquad\lambda=\noo{\sqrt p}^{\,2}.\]
+さらに、端点の同時分布が同じなら、中間に別の有限個の観測を加えても $s(p)$ を下回れない。
+\end{prop}
+\begin{proof}
+任意の端点分離切断で、行を左端の値、列を右端の値によってブロックに分ける。各ブロックの二乗ノルムは中間の観測をすべて足した $p(x,y)$。第5章のブロックの補題から最大の二乗特異値は $\lambda$ 以下である。
+
+一方、端点だけの行列は一方の辺が二なので、二乗特異値は零を補って $(\lambda,1-\lambda,0,\ldots)$、$\lambda\ge1/2$ である。大きい順に並べた部分和は、第一項で任意の切断のもの以上、第二項から既に一。従ってこの列が他のすべての列をメジャライズする。エントロピーは成分を均すと減らないので $H_C\ge h_2(\lambda)$。中間の観測をすべて消せば等号を達成する。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=2cm,y=2.5cm,font=\small]
+\draw[ax](0,0)--(3.6,0)node[right]{$k$};\draw[ax](0,0)--(0,1.3);
+\draw[dashed,slate](0,1)--(3.5,1);\node[left]at(0,1){$1$};
+\foreach \i in {1,2,3}{\node[below]at(\i,0){$\i$};}
+\draw[thick,tealbook](0,0)--(1,.8)--(2,1)--(3,1);
+\draw[thick,coral](0,0)--(1,.6)--(2,.85)--(3,1);
+\foreach \x/\y/\z in {1/.8/.6,2/1/.85,3/1/1}{\fill[tealbook](\x,\y)circle(1.5pt);\fill[coral](\x,\z)circle(1.4pt);}
+\node[tealbook]at(2,1.18){$(0.8,0.2,0)$};\node[coral]at(2.35,.47){$(0.6,0.25,0.15)$};
+\end{tikzpicture}
+\captionof{figure}{縦軸は大きい順の先頭 $k$ 個の和。二状態の列では二つ目以降の比較は自動的に済む。数は部分和の説明用である。}
+\end{panel}
+この二状態の場合は部分和の一般定理を使わずに済む。最大成分が $\lambda$ になるまで、他の成分から最大成分へ質量を移す。次に残りを一つにまとめる。$-u\log u$ の凹性から、こうして一層偏らせる各操作でエントロピーは増えない。
+\section{連続した区間に切れば最小値に達する}\label{markov}
+$X_0,\ldots,X_m$ を二状態のマルコフ連鎖とし、$m\ge1$ とする。端点は $X_0,X_m$。隣の二点の分布を $P_{i,i+1}$ と書く。
+\begin{prop}[辺の最小値]
+\[s(P)=\min_{0\le i<m}s(P_{i,i+1}).\]
+\end{prop}
+\begin{proof}
+$i$ と $i+1$ の間だけを切って左右を二つの区間に分ける。隣の二点の振幅に、左では $X_i$ を条件とした過去、右では $X_{i+1}$ を条件とした未来の条件付き確率の平方根を付ける。例えば左の写像は
+\[e_a\longmapsto\sum_{\mathbf u}\sqrt{\prb((X_0,\ldots,X_{i-1})=\mathbf u\mid X_i=a)}\ e_{(\mathbf u,a)} .\]
+最後に $a$ が残るから違う $a$ の像は直交し、確率の和が一なので長さも一。条件の確率が零なら好きな単位ベクトルを同じラベル内で使う。マルコフ性でこの両側の写像の積が全体の振幅となり、非零特異値は元の二点のまま。これで上界を得る。
+
+逆にどんな切断でも、左端から右端までたどると所属する側が変わる辺がある。その両端を新しい端点とすれば、前節からこの切断のエントロピーはその辺の値以上。よって辺の最小値以上である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1.7cm,y=1cm,font=\small]
+\foreach \y/\l in {0/{交互},1.5/{区間}}{\node[left]at(-.55,\y){\l};\draw[slate](0,\y)--(3,\y);}
+\foreach \i/\cl/\co in {0/tealbook/tealbook,1/tealbook/coral,2/coral/tealbook,3/coral/coral}{
+\fill[\cl](\i,1.5)circle(3.5pt);\fill[\co](\i,0)circle(3.5pt);\node at(\i,.75){$X_{\i}$};}
+\draw[slate,dashed](1.5,1.1)--(1.5,1.9);
+\foreach \x in {.5,1.5,2.5}{\draw[slate,dashed](\x,-.4)--(\x,.4);}
+\end{tikzpicture}
+\captionof{figure}{同じ色を一群とする。下の切断も許される。下界には、色の変わる辺のうちどれか一つがあれば足りる。}
+\end{panel}
+\section{一様な鎖で残る量と減る量}\label{chain}
+公平な二値変数の積の平均が $u$ なら、同時確率表の平方根は
+\[\frac12\vct{\sqrt{1+u}&\sqrt{1-u}\\\sqrt{1-u}&\sqrt{1+u}}.\]
+行列式は $u/2$、二乗特異値の和は一なので二つの値は $(1\pm\sqrt{1-u^2})/2$。そこで
+\[f(u)=\sqrt2\,h_2\!\left(\frac{1+\sqrt{1-u^2}}2\right)\]
+と置く。序章の鎖で $\E[X_{i+1}\mid X_i]=cX_i$ だから端点の積の平均は $c^m$。外場がなく自由端の一様なイジング鎖で、遷移の重み $e^{\beta Jab}$ を各行で規格化すれば $c=\tanh(\beta J)$ としてまさにこの形になる。
+\begin{center}\small\begin{tabular}{rrrr}\toprule 辺数 $m$&端点相関（$c=0.6$）&全記録の指数&両端のみの指数\\\midrule $1$&$0.6000$&$0.66326$&$0.66326$\\$2$&$0.3600$&$0.66326$&$0.29948$\\$3$&$0.2160$&$0.66326$&$0.13085$\\$4$&$0.1296$&$0.66326$&$0.05564$\\$8$&$0.0168$&$0.66326$&$0.00152$\\\bottomrule\end{tabular}\end{center}
+第1章の条件を課して初めて、全記録の共通幅の指数が $f(c)$、両端だけでは $f(c^m)$ と読める。表の各行は $m$ を固定して $n\to\infty$ としたもの。$m$ も $n$ と同時に増やす主張はこの定理にはない。
+\exercises
+\begin{exercise}
+$\lambda\ge1/2$ を使ったのはどこか。
+\end{exercise}
+\begin{proof}[解答]
+端点だけの列で先頭が $\lambda$ となり、残りを一つに集めてもそれ以下になるところである。
+\end{proof}
+\begin{exercise}
+$c=0$ と $c=1$ で $f(c)$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+順に $0,\sqrt2$。二乗特異値は $(1,0)$ と $(1/2,1/2)$ になる。
+\end{proof}
+\begin{exercise}
+四枚の硬貨で両端を分ける切断のうち、区間に分けないのは何通りか。
+\end{exercise}
+\begin{proof}[解答]
+二つの中間脚の置き方は四通り。区間に分ける三通りを除いた一通りである。
+\end{proof}
+\begin{exercise}
+条件付き確率の平方根を付ける際、$a$ を捨ててはいけない理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+異なる $a$ で条件付き分布の台が重なると、像の直交性が失われる。
+\end{proof}
+\chapter{一ビットを消すと費用が増える例}\label{c7}
+\Cl{原典 pp.11–12 命題8と第6節、p.11 式 (16)。二次方程式で直接求める方法と数値表を補う。}
+\section{一つの列を二つに分ける}\label{split}
+二状態の証明で使ったのは「二番目までで一」という性質である。三状態では最大成分の比較だけでは足りない。例えば $(0.7,0.2,0.1)$ と $(0.65,0.35,0)$ は、大きい順に一つ足す場合と二つ足す場合で大小が逆になる。これに似たことが実際の観測でも起きる。
+
+\HLS{Hayden・Lemm・Sorce の式 (2.1)} に基づく原典の例を取る。両端の状態はそれぞれ $1,2,3$。$t>0$、$a=t^2$ として
+\[\sqrt p=\frac1{\sqrt{4+2a}}\begin{pmatrix}1&0&t\\1&1&0\\0&1&t\end{pmatrix}.\]
+中間に「両端がともに三であった」という一ビット $b$ を記録する。端点の組が決まればこのビットは決定的である。切断 $x\mid yb$ で、$y=3$ の列だけが分かれる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node at(0,1){$\begin{pmatrix}1&0&t\\1&1&0\\0&1&t\end{pmatrix}$};
+\draw[go](1.65,1)--node[above]{$b$}(3.65,1);
+\node at(5.7,1){$\begin{pmatrix}1&0&t&0\\1&1&0&0\\0&1&0&t\end{pmatrix}$};
+\node at(0,-.2){$x\mid y$};\node at(5.7,-.2){$x\mid yb$};
+\end{tikzpicture}
+\captionof{figure}{規格化因子と零だけの列を省いた。列を分けると、第一行と第三行の内積への $t^2$ の寄与だけが消える。}
+\end{panel}
+\section{小さい固有値を二次方程式で追う}\label{eigen}
+分母を除いた二行列に対し、行同士の内積でグラム行列を作る。左と右は順に
+\[M_1=\begin{pmatrix}1+a&1&a\\1&2&1\\a&1&1+a\end{pmatrix},\qquad M_2=\begin{pmatrix}1+a&1&0\\1&2&1\\0&1&1+a\end{pmatrix}.\]
+どちらも第一、第三成分の交換と可換で、反対称な方向 $(1,0,-1)^{\trans}$ の固有値は $1$ と $1+a$。残る面では $(1,0,1)^{\trans}/\sqrt2,(0,1,0)^{\trans}$ の順に見ると
+\[K(w)=\begin{pmatrix}1+wa&\sqrt2\\\sqrt2&2\end{pmatrix},\qquad w=2\ \text{または}\ 1 .\]
+固有値の積は $2wa$、和は $3+wa$。大きい方が $3+O(a)$ なので、小さい方は $2wa/3+O(a^2)$ である。$4+2a$ で割ると、最小の二乗特異値は両端だけなら $a/3+O(a^2)$、ビットを置いた切断なら $a/6+O(a^2)$ となる。
+\begin{prop}[三状態の反転]
+十分小さい $t>0$ で $s(P)<s(p)$ となる。
+\end{prop}
+\begin{proof}
+残る二つの固有値は正の値から $O(a)$ しか動かず、エントロピーへの寄与も $O(a)$ の変化である。零に近い値では、固定した $d>0$ に対し $u=da+O(a^2)$ なら $-u\log u=da\log(1/a)+O(a)$。従って
+\[s(p)-H_{x\mid yb}=\frac{a}{6}\log(1/a)+O(a)>0 .\]
+$s(P)$ はこの一切断の値以下だからよい。
+\end{proof}
+\begin{center}\small\begin{tabular}{rrrr}\toprule $t$&両端だけ&$x\mid yb$&$xb\mid y$\\\midrule $0.5$&$1.102834$&$1.058692$&$1.134980$\\$0.1$&$0.839966$&$0.830242$&$0.841872$\\$0.01$&$0.811788$&$0.811580$&$0.811808$\\\bottomrule\end{tabular}\end{center}
+三列とも二乗特異値のエントロピーである。右端はビットを反対側に移した場合の直接計算。最小値の反転を証明するには中央の切断一つだけで足りる。
+\section{二状態での結論はどこまで届くか}\label{agree}
+最後に二状態へ戻り、相関の大きさから具体的な観測の一致を読む。公平な符号 $S,T$ の積の平均を $c$ とし、あらかじめ $T$ の符号を反転してよいとする。最小の不一致確率は $(1-\abs c)/2$。原典の式 (16) は
+\[\frac{1-\abs c}{2}\le\frac{\ln2}{\sqrt2}\big(\sqrt2-f(\abs c)\big)\]
+と述べる。$g(u)=1-h_2((1+u)/2)$ とすると $g(0)=g'(0)=0$ で、$0\le u<1$ では $g''(u)=1/((1-u^2)\ln2)\ge1/\ln2$。二回積分し、$u=\sqrt{1-c^2}$ と $1-\abs c\le1-c^2$ を使えば端での連続性も含めて従う。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){隣接する二点\\$f(\abs c)$};\node[alt,text width=31mm](b)at(4.6,0){向きを決める\\不一致の確率};\node[blk,text width=31mm](c)at(9.2,0){確率の和が有限\\以後は一致};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{ここで必要なのは指定された一対ずつの情報である。全経路を最小にした値と混同してはならない。}
+\end{panel}
+同じ確率空間上の公平な符号列で、最初の向きを固定し、隣接対ごとに不一致が最小になるよう次の符号の向きを決める。右辺の総和が有限なら、第一ボレル・カンテリの補題より、不一致はほとんど確実に有限回しか起こらない。独立性は不要である。
+
+三状態の例では、ビットを残すことが有利な切断を生んだ。これに対して二状態での不一致の結論は、各指定対について両端だけを見て得た数値から出発する。この違いは、何を記録することに費用を払うのかという序章の問いに戻ると明確になる。
+\exercises
+\begin{exercise}
+$M_1$ の第一行と第三行の差から何が読めるか。
+\end{exercise}
+\begin{proof}[解答]
+差は $(1,0,-1)$。対称性により、反対称な方向の固有値が一と分かる。
+\end{proof}
+\begin{exercise}
+$K(w)$ の二つの固有値を閉じた形で書け。
+\end{exercise}
+\begin{proof}[解答]
+$\big(3+wa\pm\sqrt{(wa-1)^2+8}\big)/2$。和と積を照合できる。
+\end{proof}
+\begin{exercise}
+$t=0$ で最小値の差はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+三列目の寄与が消え、ビットも常に零。どちらも二乗特異値は $3/4,1/4,0$ で差は零。
+\end{proof}
+\begin{exercise}
+$c=-0.8$ のとき一方の符号を反転すると、不一致確率はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+反転前は $0.9$、反転後は $0.1$。$f$ の値は変わらない。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{二本の経路と幅}
+\begin{indexsheet}
+\indexrow{coin}{adjacent spin}{隣の面との相関}{1 §1}
+\indexrow{coin}{end spins}{両端の面の積}{1 §1}
+\indexrow{amplitude}{entrywise square root}{成分ごとの平方根}{2 式2}
+\indexrow{amplitude}{singular values}{切断の確率分布を作る}{2 式1}
+\indexrow{two}{independent repetitions}{同じ時刻を一語に束ねる}{1 要旨}
+\indexrow{model}{leg}{配列の一つの添字}{1 §1.1}
+\indexrow{model}{Frobenius norm}{二乗和で長さを測る}{1 §1.1}
+\indexrow{model}{intermediate word}{枝ごとに選べる置き方}{2 式3}
+\indexrow{model}{branch}{階数を課す各項}{2 §1.1}
+\indexrow{precision}{raw sum}{補正を施す前の和}{2 式5}
+\indexrow{precision}{fractional precision}{小数点以下のビット数}{2 T1}
+\indexrow{precision}{sublinear slack}{対数幅に許した余裕}{2 T1}
+\indexrow{flat}{flat rectangle}{二枚の単位行列}{3 仮説2}
+\indexrow{flat}{uniform}{すべての候補への下界}{3 §1.2}
+\indexrow{flat}{amplification}{法を固定して行う増幅}{3 §1.2}
+\end{indexsheet}
+\clearpage
+\section*{符号と整数への丸め}
+\begin{indexsheet}
+\indexrow{sign}{entire leg}{一語全体に一符号}{3 §2}
+\indexrow{sign}{fourth moment}{四回とも一致する場合}{4 式7}
+\indexrow{small}{no further normalization}{縮約後のノルムを残す}{4 L3}
+\indexrow{small}{small values}{最小切断で近似する側}{4 L3}
+\indexrow{large}{large values}{全切断で帰納する側}{4 L3}
+\indexrow{large}{two projections}{異なる側で値を切る}{4 L3}
+\indexrow{slice}{reserve}{先頭の文字を固定する}{5 式9}
+\indexrow{slice}{rank subadditivity}{同じ向きの枝をまとめる}{5 §3.1}
+\indexrow{tilted}{probability density}{ノルムで重み付け}{5 §3.1}
+\indexrow{tilted}{tail bounds}{帯から外れた割合}{5 §3.1}
+\indexrow{rounding}{integer projections}{二つの格子を保つ}{6 式10}
+\indexrow{rounding}{Gram term}{丸めの分散の寄与}{6 式10}
+\indexrow{reserve}{nuclear norm}{対角成分を小さくする}{6 §3.1}
+\indexrow{bins}{geometric bins}{一定の比で値を区切る}{6 §3.1}
+\indexrow{upper}{grouped dimensions}{必要な小数精度を見積もる}{7 §3.2}
+\end{indexsheet}
+\clearpage
+\section*{端点の情報と途中の観測}
+\begin{indexsheet}
+\indexrow{info}{unit amplitude}{目標の規格化を変える}{7 §4}
+\indexrow{info}{information density}{独立な場合との比の対数}{7 式11}
+\indexrow{sampled}{sampling matched pairs}{端点の組を抽出する}{8 T4}
+\indexrow{sampled}{with replacement}{同一ラベルを再び許す}{8 T4}
+\indexrow{sampled}{unmatched}{異なる抽出の積}{8 T4}
+\indexrow{ordinary}{norm budget}{枝のノルムの合計}{9 P5}
+\indexrow{ordinary}{blocks}{端点ごとに分けた行列}{9 式14}
+\indexrow{binary}{one binary endpoint}{一方が二状態の場合}{10 P6}
+\indexrow{binary}{majorizes}{上位の部分和の比較}{10 P6}
+\indexrow{markov}{consecutive sites}{隣接する観測の同時分布}{11 P7}
+\indexrow{markov}{isometries}{履歴を長さを保って付ける}{11 P7}
+\indexrow{chain}{transition probability}{自由端の鎖の遷移}{11 §5.1}
+\indexrow{split}{intermediate bit}{第三列を分ける記録}{11 P8}
+\indexrow{eigen}{smallest eigenvalues}{零から出る項の大小}{12 P8}
+\indexrow{agree}{disagreement probability}{観測間で向きを決める}{11 式16}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Yan Ru Pei, \orig{\textit{Modular tensor crossings with intermediate observations}}（Hexagon 2612.10868v1）。
+
+\paragraph{主張を仮定ごとにたどる}
+\orig{原典}の第1節と第4節は同じ近似規則で、目標の大きさが異なる。$A$ の成分和を一とする場合と、$U$ の二乗和を一とする場合を区別する。特に $b=0$ の例でこの違いを確かめるとよい。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&比較の対象&本巻\\\midrule p.2 定理1&反復した経路の共通予算&第1、4章\\pp.4–5 補題3&縮約後の帯外質量&第2章\\pp.5–7 第3節&整数写像と二つの格子&第3、4章\\pp.7–10 定理4、命題5&情報密度による下界&第5章\\pp.10–12 命題6–8&観測を消した場合の大小&第6、7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{算術テンソル幾何との接点}
+仮説2の参照先は Pei, \compPei{\textit{Modular tensor crossings and the Ising checkerboard}}（2026年12月18日第1版）p.2 命題1。平面の費用と整数の構成を使い、法を固定する増幅には \FengCost{Feng, 文献 [4]} の補題14.3b、式 (14.7)、系14.4を使う。この経路で OpenAI, \atgref{\textit{Arithmetic tensor geometry}} の定理5.8、8.1が入る。第5章のノルム制限付きの比較、第6、7章のエントロピー計算はこの増幅に依存しない。
+\paragraph{例の再計算}
+原典第5.2節は \HLS{Hayden・Lemm・Sorce の反例} を行の順と変数を替えて用いる。本巻では摂動の微分に代えて二次方程式を解いた。鎖では辺数一から八、相関 $0,0.6,0.8,1$ について両端を分ける全配置の特異値を計算し、辺の最小値と照合した。
+\notice{読後の問い}{中間の脚の数を増やすと、第3章で失敗確率を抑えた $3^j/N$ と、第5章で用いた $n3^L$ はそれぞれどの程度まで許容されるか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
