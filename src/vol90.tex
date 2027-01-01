@@ -1,0 +1,924 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第90巻　算術テンソル幾何と重み付きオートマトンの記憶幅　v01},pdfsubject={すべての切れ目を一台で受け持つ},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第90巻\quad 算術テンソル幾何と重み付きオートマトンの記憶幅}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.04945v1}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.04945v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\cuts}[2]{#1^{[#2]}}
+\newcommand{\wlo}{w_{\ell i}}
+\newcommand{\ww}{\boldsymbol\omega}
+\newcommand{\ddim}{\mathcal D}
+\newcommand{\ggam}{\gamma(e,m,h)}
+\newcommand{\hh}{\mathsf H}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Tg}{\mathcal T}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\indlab}[2]{D_{\{#1\}}(#2)}
+\newcommand{\idmat}{\mathbf I}
+\newcommand{\diagwidth}[1]{\draw[rulegray](#1,-.2)--(#1,3.1);}
+\newcommand{\fourpoints}{\foreach \i in {0,1,2,3}{\diagwidth{\i*3.4}\node[above]at(\i*3.4,3.1){$\the\numexpr\i+1\relax$};}}
+\newcommand{\mainroute}{
+\draw[go](0,2.68)--(3.4,2.68)node[midway,above]{$a:2$};
+\draw[go](3.4,2.68)--(6.8,2.68)node[midway,above]{$c:3$};
+\draw[go](6.8,2.68)--(10.2,2.68)node[midway,above]{$d:2$};
+\draw[ink,very thick](0,1.67)--(10.2,1.67)node[midway,above]{$b:2$};
+\foreach \x in {0,6.8,10.2}\fill[ink](\x,1.67)circle(2.5pt);
+\fill[slate](3.4,.91)circle(2.5pt)node[right]{$t:2$};}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,90};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第90巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){重み付きオートマトンの記憶幅};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){すべての切れ目を一台で受け持つ};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \x in {-57,-19,19,57}{\draw[white,opacity=.35](\x,-26)--(\x,26);}
+\foreach \x/\y/\d in {-57/-19/2,-19/19/3,19/57/2}{
+\draw[sea,line width=1.25pt](\x,19)--(\y,19)node[midway,above]{$\d$};
+\fill[sea](\x,19)circle(1.65mm);\fill[sea](\y,19)circle(1.65mm);}
+\draw[white,thick](-57,1)--(57,1)node[midway,above]{$2$};
+\foreach \x in {-57,19,57}\fill[white](\x,1)circle(1.55mm);
+\foreach \x/\y/\d in {-57/-19/3,-19/19/2,19/57/3}{
+\draw[sun,thick,dashed](\x,-19)--(\y,-19)node[midway,below]{$\d$};
+\fill[sun](\x,-19)circle(1.55mm);\fill[sun](\y,-19)circle(1.55mm);}
+\foreach \x in {-38,0,38}{\node[white]at(\x,-8){$12$};}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \sum_{\ell=1}^{K}\min_{1\le i<s}\frac{w_{\ell i}}{r_i}\ \ge\ 1\qquad\text{（厳密な計算）}$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 左から順に文字を読み、離れた場所で同じ記号が使われているかどうかを検査する。切れ目ごとに必要な記憶は、一度読んで後で照合する記号の組の数で決まる。
+
+何台かの機械が計算した値を足す場合はどうだろう。各切れ目で幅の大きな機械を別々に選べても、一台の費用の下限は分からない。ここでは、すべての切れ目に同時に通用する一台を見つける。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Floris Alderliefste（取りまとめ）, \orig{\textit{Layered weighted automata attain the minimum wire cost in arithmetic tensor geometry on a line}}（Hexagon 2612.04945v1）。\sourcepageref{2026年12月20日公開の初版}。主に AI が生成し、投稿者による証明の理解は申告されていない。原典の命題1、定理2、補題3を中心に、定理5、6の例まで進む。
+\section*{前提と範囲}
+行列の階数、行列式、直交射影を使う。対数は二を底とする。\bookref{89-勾配降下法の順序と復元費用}{第89巻}と共通の小行列式の議論を有限の大きさで用いる。表紙の式は一致を調べるテンソルの積についての結論である。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{縦の四本は文字を読む位置。中央の白い記号は第二地点で読まない。上と中央の配線の階数は順に四、六、四。下の補助線を加えるとすべて十二になる。}
+\chapterfree{一本の行列にまとめる}\label{map}
+\noindent 一台での記憶幅を理解してから、複数の機械に対する不等式を組み立てる。後半では、共通の記号による分担を調べる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　一台の重み}\\実数の行列を順に掛けて、一つの値を出す};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　残りの入力}\\続きに対する関数を基底にして最小の幅を作る};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　一致の積}\\飛び越す記号を数え\\階数をそろえる};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　端から端へ}\\途中の添字を結び\\置換行列を作る};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　二つの誤差}\\小行列式で守った階数から同じ一台の下限を得る};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　一つの共通記号}\\整数の最適値と\\有理数での下限を比べる};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　種類ごとの分担}\\記号の出現比率で\\必要な幅を分ける};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　長方形による被覆}\\左右どちらを比較するかで分岐する例に戻る};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 表紙の例の計算は第2、3章にある。二つの比較を一台と二台で処理したときの違いは、序章と第7章で一回分と多数回分を比べよう。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　重みを足す機械}\label{zero}
+\Cl{原典 pp.1–2 第1節。三文字の例で、幅、配線の費用、機械の台数を分けて観察する。}
+\section{行列を一列に並べる}\label{run}
+有限集合 $X_i$ から第 $i$ 文字 $x_i$ を読む。各文字に実行列 $A_i(x_i)$ を割り当てて積を取る。
+\[Z(x_1,\ldots,x_s)=A_1(x_1)\cdots A_s(x_s),\quad A_i(x_i)\in\R^{w_{i-1}\times w_i}.\]
+$w_0=w_s=1$ とする。最初は行ベクトル、最後は列ベクトルなので出力は実数である。このような機械を層状の重み付きオートマトンという。同じ文字でも位置により行列が異なってよい。
+\begin{example}[最初の二文字を比較する]
+$x,y$ を $\{0,1\}$ から取り、第三文字は $\ast$ のみとする。
+\[A_1(0)=(1,0),\quad A_1(1)=(0,1),\quad A_2(y)=A_1(y)^{\mathsf T},\quad A_3(\ast)=(1).\]
+出力は $x=y$ で一、それ以外で零である。二文字目を読む前の状態空間は二次元、その後は一次元でよい。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){開始};
+\node[alt](b)at(3.28,.8){$0$};\node[alt](c)at(3.28,-.8){$1$};
+\node[blk](d)at(6.6,0){一致};\node[blk](e)at(9.6,0){終了};
+\draw[go](a)--(b)node[midway,above]{$0$};\draw[go](a)--(c)node[midway,below]{$1$};
+\draw[go](b)--(d)node[midway,above]{$0$};\draw[go](c)--(d)node[midway,below]{$1$};\draw[go](d)--(e)node[midway,above]{$\ast$};
+\end{tikzpicture}
+\captionof{figure}{矢印の文字を読むと重み一で移る。ほかの移り方は重み零。各経路の重みの積を全経路について足すのが行列積である。}
+\end{panel}
+\section{一回の計算にいくら払うか}\label{charge}
+切れ目 $i$ の長さを $\omega_i>0$ とする。状態空間の次元 $w_i$ が幅であり、一台で全体を計算する費用は
+\[\sum_{i=1}^{s-1}\omega_i\log w_i.\]
+幅一では添字に選択の余地がないので費用は零となる。重みを格納するビット数や実際の実行時間を求めているのではない。
+$K$ 台を別々に動かした出力 $Z_\ell$ を足して $Z$ を作る場合、支払うのは
+\[\max_{\ell\le K}\sum_i\omega_i\log w_{\ell i}.\]
+同じ機械の費用を最後まで足した後で最大を取る。
+\section{比べる場所が二通りある}\label{twobranch}
+各地点が共通の種別 $L$ または $R$ を読む。種別が三地点で一致しなければ零とする。$L$ なら $(x,y,\ast)$ の最初の二つ、$R$ なら $(\ast,y,z)$ の最後の二つが一致すれば一とする。文字の選択はそれぞれ $d$ 通り。種別が異なれば文字集合は重ならないようにする。
+\begin{center}\small\begin{tabular}{lccc}\toprule 機械&第一の幅&第二の幅&単位間隔での費用\\\midrule $L$ だけ&$d$&1&$\log d$\\$R$ だけ&1&$d$&$\log d$\\一台で両方&$d+1$&$d+1$&$2\log(d+1)$\\\bottomrule\end{tabular}\end{center}
+一台なら途中で種別を取り違えないよう二つの状態空間を直和にする。二台なら担当しない文字を読んだ時点で零を出せばよい。$d=16$ なら一台で約 $8.175$、二台なら四となる。個々の切れ目で大きいほうを選ぶと $4+4=8$ になるが、実際に両方で四を払う機械はない。
+\notice{問いの限定}{種別で仕事が変わるこの例では、二台の得意な切れ目が逆である。表紙の主張には、同じ一致条件の積を計算するという仮定が要る。}
+\exercises
+\begin{exercise}
+$w=(2,3)$、長さが $(1,2)$ の一台の費用を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1+2\log3=\log18$。
+\end{proof}
+\begin{exercise}
+文字の順が $0,1,\ast$ なら図の機械の出力はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+一歩目に上を通ると二歩目に $1$ を読んで進めない。出力は零。
+\end{proof}
+\begin{exercise}
+二台の費用が $3,5$ のとき本巻でいくらを払うか。
+\end{exercise}
+\begin{proof}[解答]
+最大の五を払う。総仕事量の八とは別の指標である。
+\end{proof}
+\chapter{残りの入力を関数として覚える}\label{c1}
+\Cl{原典 pp.2–3 命題1。一台の最小幅を求め、線の外に補助点を置くことまで許した費用と比較する。}
+\section{先頭を固定したら何が残るか}\label{residual}
+長さ $s$ の入力に実数を割り当てる零でない関数 $Z$ を考える。先頭 $i$ 文字を $u$、残りを $v$ として、行を $u$、列を $v$ で並べた行列を $\cuts Zi$ と書く。$i$ 文字を読み終えた後、続き $v$ ごとにどの値を返すべきかが、関数
+\[Z_u:v\mapsto Z(u,v)\]
+にまとめられる。これらを残余関数と呼ぶ。その張る空間 $V_i$ は行列の行空間だから、$\dim V_i=\rank\cuts Zi$。
+\begin{example}[いくつ状態が要るか]
+二文字の値を次のように決める。
+\[\cuts Z1=\begin{pmatrix}1&0&1\\0&1&1\\1&1&2\end{pmatrix}\]
+第一文字には三通りがあるが、第三行は第一行と第二行の和である。従って残余関数の種類は三、空間の次元は二。状態として行ベクトル $(1,0),(0,1),(1,1)$ のどれかを作れば、第二文字に従って列ベクトル $(1,0)^{\mathsf T},(0,1)^{\mathsf T},(1,1)^{\mathsf T}$ のどれかを掛けるだけでよい。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\j/\k in {1/1/{(1,0)},0/2/{(0,1)},-1/3/{(1,1)}}{
+\node[blk](a\j)at(0,\y){第一文字 $\j$};
+\node[alt](b\j)at(3.89,\y){$\k$};
+\draw[go](a\j)--(b\j);}
+\node[blk](c)at(8.42,0){第二文字が三\\二成分の和を出力};
+\foreach \j in {1,2,3}{\draw[go](b\j)--(c);}
+\end{tikzpicture}
+\captionof{figure}{第三の残余関数を別の基底にする必要はない。第一、第二の二つを係数一ずつで足した状態である。}
+\end{panel}
+\section{各長さで基底を選び直す}\label{basis}
+\begin{prop}[一台での最小幅]
+零でない $Z$ を出力する機械は、すべての切れ目で $w_i\ge\rank\cuts Zi$ を満たす。しかもすべてで同時に等号が成立する機械がある。
+\end{prop}
+\begin{proof}
+行列積を切れ目のところで分け、先頭から得られる行ベクトルと残りから得られる列ベクトルを並べると、$\cuts Zi$ は幅 $w_i$ の空間を経由する。これが必要性である。
+十分性には $V_i$ の基底を各 $i$ で選ぶ。次の文字 $x$ を固定すると
+\[V_i\longrightarrow V_{i+1},\qquad f\longmapsto(v\mapsto f(x,v))\]
+が定まる。生成元 $Z_u$ の行き先は $Z_{ux}$ であり、関数の等式を制限するので、同じ元を別の線形結合で書いても行き先は変わらない。この線形写像を行ベクトルに右から掛ける行列にすればよい。
+始めの $V_0$ は $Z$ だけで張られ、$V_s$ は空の続きでの値を返す一次元空間である。両端の基底を $Z$ と定数一に選べば、行列をすべて掛けた結果は $Z$ の値そのものとなる。
+\end{proof}
+\paragraph{序章の直和で検算する}
+最初の切れ目で $L$ だけを考えると、行の $x$ は列の $y$ と一致しなければならない。単位行列だから階数は $d$。$R$ では左側の入力は $\ast$ しかなく階数一。種別の一致は、両方の文字集合を別にした直和で表される。行にも列にも二つの種別があり、行列は対角ブロック二つに分かれるから階数は $d+1$。次の切れ目も同様である。
+\section{遠回りする配線を線に戻す}\label{projection}
+位置 $x_1<\cdots<x_s$ に出力点があるとする。各配線は次元 $d$ の同じ添字を両端で共有し、長さに $\log d$ を掛けた費用を持つ。補助点では添字を数に、出力点では添字を出力文字の空間に線形に写す。
+\begin{theorem}[原典の命題1]
+出力が $Z$ となる配線全体の最小費用は
+\[\sum_{i<s}(x_{i+1}-x_i)\log\rank\cuts Zi .\]
+\end{theorem}
+\begin{proof}
+前節の機械で隣り合う二点間に状態の添字を運べば実現できる。逆向きには、配線の全頂点を出力の直線へ直交射影する。$x_i$ と $x_{i+1}$ の間で頂点と重ならない $t$ を取り、射影の左右を分ける。
+切れ目を横切るすべての添字を固定すれば、左と右はそれぞれの入力だけに依存する。よって $\cuts Zi$ は階数一以下の行列の和で、その項数は横切る配線の次元の積。対数を取って $t$ で積分すると、各配線は端点間の射影の長さ以下にわたって寄与する。これは元の長さ以下であり、主張が従う。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.55,0)--(10.95,0);
+\foreach \i in {0,3,7,10}{\fill[ink](\i,0)circle(2.5pt)node[below]{$\i$};}
+\draw[tealbook,very thick](0,0)--(2,1.8)--(8,2.65)--(10,0);
+\draw[tealbook,thick](2,1.8)--(3,0) (8,2.65)--(7,0);
+\foreach \i/\y in {2/1.8,8/2.65}{\fill[tealbook](\i,\y)circle(2.5pt);\draw[slate,dashed](\i,\y)--(\i,0);}
+\draw[coral,thick](5,-.36)--(5,3.05)node[above]{$t$};
+\draw[slate,<->,>=Stealth](2,-.84)--(8,-.84)node[midway,below]{射影長六};
+\end{tikzpicture}
+\captionof{figure}{中央の配線は射影の座標が二から八までの切断に現れる。出力の間だけで積分しても下界は得られる。}
+\end{panel}
+\exercises
+\begin{exercise}
+例の $\cuts Z1$ の第二列と第三列の差を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+第三列から第二列を引くと第一列が得られる。列階数も二。
+\end{proof}
+\begin{exercise}
+$Z$ が零でないことは両端で何を保証したか。
+\end{exercise}
+\begin{proof}[解答]
+始めと終わりの残余空間がともに一次元であること。
+\end{proof}
+\begin{exercise}
+点 $(2,1),(8,9)$ を結ぶ四次元の配線を横軸へ射影する。費用と積分への寄与は何か。
+\end{exercise}
+\begin{proof}[解答]
+長さ十と射影長六に $\log4=2$ を掛け、$20$ と高々 $12$。
+\end{proof}
+\begin{exercise}
+三点で二つの階数が $2,8$、間隔が $3,1$ のとき最小費用を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$3\log2+\log8=6$。
+\end{proof}
+\chapter{記号を覚える範囲を決める}\label{c2}
+\Cl{原典 p.3 第2節、p.5 定理2の証明。飛び越す記号のある四地点を通し例にする。}
+\section{記号が一致する場合だけ一を返す}\label{equality}
+空でない $I\subseteq\{1,\ldots,s\}$ に対し
+\[D_I(d)=\sum_{a=0}^{d-1}\bigotimes_{i\in I}\mathbf e_a^{(i)}\]
+を考える。添字は零から始める。$I$ に入る各点で同じ記号を読んだときだけ係数が一になる。$I$ に入らない点には一通りの添字しかないと考える。検査をいくつか同時に課すには積を取る。
+\[Y=\bigotimes_\nu D_{I_\nu}(d_\nu).\]
+この積は同じ点に来た添字を一つの組として扱う。各記号に一度ずつ値を指定すれば係数一の位置が一つ決まるので、係数の二乗和は $\norm Y_F^2=\prod_\nu d_\nu$。
+\begin{prop}[切れ目をまたぐ記号]
+切れ目 $i$ における行列の階数は
+\[r_i=\prod_{\nu:\ \min I_\nu\le i<\max I_\nu} d_\nu .\]
+\end{prop}
+\begin{proof}
+両側に現れる記号は、行と列のそれぞれで一つの値にそろえる必要がある。片側の内部で一致していない行と列はすべて零である。残った行と列には、切れ目をまたぐ記号の組が付く。同じ組なら一、異なる組なら零。従って各組につき一つの零でない全一行列があり、階数は組の数である。
+\end{proof}
+\section{書かれていない位置を通過する}\label{skip}
+次の四地点の例を使う。$a,b,d,t$ は二通り、$c$ は三通りの値を持つ。第二地点だけで使う $t$ については、どちらの値でも検査に通る。
+\[Y=\indlab{1,2}2\otimes\indlab{1,3,4}2\otimes\indlab{2,3}3\otimes\indlab{3,4}2\otimes\indlab{2}2 .\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fourpoints\mainroute
+\foreach \x/\r in {1.7/4,5.1/6,8.5/4}{\node[coral]at(\x,.34){$r=\r$};}
+\end{tikzpicture}
+\captionof{figure}{線や点に付けた数字は記号の選択肢の数。黒い線の記号 $b$ は第二地点で読まないが、左右の値を照合するためにそこを越えて覚えておく。}
+\end{panel}
+\begin{center}\small\begin{tabular}{cccc}\toprule 地点&受け取る文字&読み終えた後の記憶&次の幅\\\midrule 1&$(a,b)$&$(a,b)$&4\\2&$(a,c,t)$&$(c,b)$&6\\3&$(b,c,d)$&$(d,b)$&4\\4&$(b,d)$&空&1\\\bottomrule\end{tabular}\end{center}
+各切れ目で必要な組をそのまま状態にすればこの機械を作れる。例えば第二地点の遷移は、入ってきた $a$ と読んだ $a$ が等しいとき、$b$ を保って $c$ を書き込む。受け取れる文字の個数は順に $4,12,12,4$。全配列の $4\cdot12\cdot12\cdot4=2304$ 成分の中で一は $48$ 個ある。
+\section{幅を公倍数にそろえる}\label{balance}
+一般の $Y$ に戻り、$D=\lcm_{1\le i<s} r_i$ とする。切れ目ごとに、その両側の隣り合う二点だけを結ぶ配線を加える。
+\[W=\bigotimes_{i<s}D_{\{i,i+1\}}(D/r_i).\]
+$W$ は検査のための補助テンソルである。各機械に実際に使わせて費用を請求するものではない。行列のテンソル積の階数はそれぞれの階数の積となるので、$Y\otimes W$ の階数はすべて $D$ になる。機械の出力 $Z_\ell$ も同じように拡大すると
+\[\rank\bigl((Z_\ell\otimes W)^{[i]}\bigr)\le\frac D{r_i}w_{\ell i}.\]
+この右辺に既に $w_{\ell i}/r_i$ が現れている。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fourpoints\mainroute
+\foreach \x/\y/\n in {0/3.4/{u:3},3.4/6.8/{v:2},6.8/10.2/{w:3}}{\draw[coral,dashed,thick,->,>=Stealth](\x,.12)--(\y,.12)node[midway,below]{$\n$};}
+\foreach \x/\r in {1.7/{4\cdot3},5.1/{6\cdot2},8.5/{4\cdot3}}{\node at(\x,-1.02){$\r=12$};}
+\end{tikzpicture}
+\captionof{figure}{朱の破線は検査用の配線。表紙に加えて、第二地点のみに現れる $t$ も描いた。}
+\end{panel}
+この例で $\norm W_F^2=3\cdot2\cdot3=18$、従って $\norm{Y\otimes W}_F^2=48\cdot18=864$。誤差にも同じ配線を加えればその二乗和は同じ十八倍となり、相対誤差は保たれる。
+\exercises
+\begin{exercise}
+第二地点で $b$ を読まないのに、第一の切れ目で $b$ を捨てられないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+第三、第四地点で再び現れる $b$ と第一地点の値を照合する必要がある。
+\end{proof}
+\begin{exercise}
+$t$ の選択肢を五に変える。階数と二乗和を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+切れ目をまたがないため階数は $(4,6,4)$ のまま。二乗和は $48\cdot5/2=120$。
+\end{proof}
+\begin{exercise}
+共通の次元を二十四に選んだとき補助の幅はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+順に $6,4,6$ となる。最小公倍数に限る必要はない。
+\end{proof}
+\begin{exercise}
+元の三つの切れ目の長さをすべて一とした費用は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\log4+\log6+\log4=\log96$。
+\end{proof}
+\chapter{両端だけを残す}\label{c3}
+\Cl{原典 pp.5–6 定理2の証明。途中の座標を足し上げて、一つの行列で全切れ目の幅を比較する。}
+\section{終わる組と始まる組を対応させる}\label{bij}
+内部の地点 $j$ に左右から来る記号を考える。左の切れ目をまたぐ記号を、この地点で終わるものとそのまま先まで続くものに分ける。右の切れ目では、後者に新たに始まるものが加わる。左右の組の総数はどちらも $D$。続く記号は同じだから、終わる組と始まる組の個数は等しい。この個数を $b_j$ とする。空の組は一通り。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1){$(a,u)$\\六通り};
+\node[alt](b)at(4.6,1){$\pi_2$\\一対一};
+\node[blk](c)at(9.2,1){$(c,v)$\\六通り};
+\draw[go](a)--(b);\draw[go](b)--(c);
+\draw[ink,thick,->,>=Stealth](0,-.64)--(9.2,-.64)node[midway,above]{$b$ は二通りのまま通過};
+\node[below]at(4.6,-.78){第二地点の文字に $b$ は含まれない};
+\end{tikzpicture}
+\captionof{figure}{表紙の第二地点では $2\cdot3=3\cdot2$。一個ずつの記号の選択肢が等しくなくても、組の間に全単射がある。}
+\end{panel}
+各地点の全単射 $\pi_j$ を一つずつ選び、その対応に合う座標だけを残す。一地点だけで読む記号については、両端も含めて一つの値に固定する。残った内部の各地点の文字に $+1$ か $-1$ を割り当て、その重みを掛けて和を取る。これを縮約という。両端は固定済みの記号を除き、行と列として残す。
+\begin{prop}[逆にたどれる計算]
+$Y\otimes W$ の縮約は $D$ 次の符号付き置換行列 $P$ になる。
+\end{prop}
+\begin{proof}
+左端で一つの組を指定すると、続く記号はそのまま運ばれ、終わる組から始まる組が一意に決まる。右端に着くまでの経路は一本で、寄与はその経路の符号の積である。逆向きに各 $\pi_j^{-1}$ を使えば右端から一意に戻れる。
+\end{proof}
+\section{表紙の十二通りをたどる}\label{twelve}
+第2章の $t$ を零に固定する。第二、第三地点の対応と符号を以下のように取ろう。
+\[3a+u=2c+v,\qquad 3d+w=5-(2c+v),\qquad (-1)^v,\quad(-1)^b .\]
+$3a+u$ は零から五までを一度ずつ取る。第三地点ではこの順序を裏返す。行番号は $3(2a+b)+u$、列番号は $3(2b+d)+w$ とする。例えば $(a,b,u)=(1,1,2)$ なら $(c,v)=(2,1)$、$(d,w)=(0,0)$。符号は負が二つで正、行十一の列六に一が入る。
+\begin{panel}
+\begin{tikzpicture}[x=.49cm,y=.30cm]
+\draw[step=1,rulegray,thin](0,0)grid(12,12);
+\foreach \i/\j/\c in {0/5/tealbook,1/4/coral,2/3/tealbook,3/11/coral,4/10/tealbook,5/9/coral,6/2/coral,7/1/tealbook,8/0/coral,9/8/tealbook,10/7/coral,11/6/tealbook}{
+\fill[\c](\j+.5,11.5-\i)circle(2.75pt);
+\node[left,font=\scriptsize]at(0,11.5-\i){$\i$};
+\node[above,font=\scriptsize]at(\i+.5,12){$\i$};}
+\fill[tealbook](14,8)circle(2.75pt)node[right,ink]{正の成分};
+\fill[coral](14,4)circle(2.75pt)node[right,ink]{負の成分};
+\end{tikzpicture}
+\captionof{figure}{第三地点で読む $b$ によっても符号が変わる。十二行のどの二行も違う列を選ぶ。}
+\end{panel}
+\section{誤差だけが増幅されないようにする}\label{signs}
+目標と無関係な実配列 $E$ を同じ操作で縮約して $F$ とする。対応を各点独立に一様に選び、一点だけの記号も一様に固定する。その選択肢の総数を $S$ とする。一般の入力座標が残る確率は
+\[\frac{1}{S\prod_{1<j<s}b_j}.\]
+実際に、指定済みの一つの終わる組が指定した始まる組に送られる確率は $1/b_j$ である。
+さらに、内部の地点ごとに残る\key{文字全体}に独立で公平な符号を振る。同じ行と列に加わる二項が異なるなら、少なくとも一つの地点で文字が異なる。その地点の符号の一つが一度だけ掛かるため、二項の積の期待値は零になる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){文字で区別\\$x\ne x'$};\node[alt,text width=31mm](b)at(4.6,0){独立な符号\\$\E(\sigma_x\sigma_{x'})=0$};\node[blk,text width=31mm](c)at(9.2,0){二乗の項\\だけ残る};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{三番目の地点で $b$ だけが違う二項にも独立な符号が必要になる。対応 $\pi_3$ の番号だけで符号を選ぶとこの計算が崩れる。}
+\end{panel}
+一方、目標の一の個数は、各記号を最後に読む地点で数えると $DS\prod b_j$。最後の地点で終わる組が $D$ 通りある。従って $\norm E_F\le e\norm Y_F$ なら
+\[\E\norm F_F^2=\frac{\norm{E\otimes W}_F^2}{S\prod b_j}\le e^2D.\]
+少なくとも一つの選び方がこの上限を満たす。表紙の例では $864/(2\cdot6\cdot6)=12$。上の固定した符号は置換の例であり、任意の誤差にこの上限を保証する選び方は誤差を見て決める。
+\exercises
+\begin{exercise}
+行番号一の非零成分の位置と値を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$a=b=0,u=1$ だから $c=0,v=1,d=w=1$。列四、値 $-1$。
+\end{proof}
+\begin{exercise}
+すべての記号のうち一地点だけのものがないなら $S$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+空積を取り一。
+\end{proof}
+\begin{exercise}
+表紙の例で誤差の二乗和が元は八なら、縮約後の二乗和の平均はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$8\cdot18/(2\cdot6\cdot6)=2$。
+\end{proof}
+\begin{exercise}
+$s=2$ のとき符号による相殺は要るか。
+\end{exercise}
+\begin{proof}[解答]
+内部の和がないので不要。一点だけの記号の選択の平均は残る。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{小行列式から同じ一台を選ぶ}\label{c4}
+\Cl{原典 pp.4–6 定理2と補題3。二種類の誤差を分け、機械の和についてだけ分母を制限する。}
+\section{足してから格子に入る}\label{errors}
+整数 $m\ge2,\ h\ge1$ を固定する。機械の和と目標の差を、$m$ の倍数の誤差と実数として小さい誤差に分ける。
+\[Y=Z+G+E,\quad Z=\sum_\ell Z_\ell\in h^{-1}\Z^{\calA},\quad G\in m\Z^{\calA},\quad \norm E_F\le e\norm Y_F .\]
+ここで $\calA$ は入力全体、$0\le e<1$。$G$ の大きさに制約はなく、$E$ に合同条件はない。個々の $Z_\ell$ の分母にも制約がない。
+第3章の縮約は係数が整数なので、補助線を付けてから誤差が小さくなる選択をすれば
+\[P=U+V+F,\quad U\in h^{-1}\Z^{D\times D},\quad V\in m\Z^{D\times D},\quad \norm F_F^2\le e^2D .\]
+\begin{lemma}[符号付き置換の検査]
+$\rank U\ge D\ggam$。ただし
+\[\ggam=(1-e^2)\begin{cases}1& h=1,\\[2pt]\dfrac{\log m-\log(1+e)}{\log m+\log h}& h>1.\end{cases}\]
+\end{lemma}
+$h=1$ なら左から $P^{-1}$ を掛けて目標を単位行列にする。新しい誤差 $P^{-1}F$ は整数で、零でない行一本に少なくとも二乗和一を使う。残る $(1-e^2)D$ 本以上の行と対応する列では、新しい $U$ は $m$ を法として単位行列である。その小行列式は一と合同で零にならない。$m$ が素数である必要はない。
+\section{消えた方向の分を引く}\label{kernel}
+$h>1$ として $B=P-F=U+V,\ t=\rank B$ とおく。$\ker B$ 上で $F$ は $P$ と一致する。核の正規直交基底を全体の基底に延ばし、各基底ベクトルの $F$ による像の長さの二乗を足す。
+\[D-t\le\norm F_F^2\le e^2D,\qquad \norm{F\vert_{(\ker B)^\perp}}_F^2\le e^2D-(D-t)\le e^2t .\]
+\begin{panel}
+\begin{tikzpicture}[x=.85cm,y=1cm]
+\draw[coral,fill=sand](0,0)rectangle(2,.76);
+\draw[tealbook,fill=mist](2,0)rectangle(3,.76);
+\draw[ink](0,0)rectangle(12,.76);
+\draw[slate,->,>=Stealth](1,-.64)node[below]{核で二}--(1,0);
+\draw[slate,->,>=Stealth](4,1.45)node[above]{残りは高々一}--(2.5,.76);
+\node at(7.5,.38){使えない部分};
+\draw[slate,<->,>=Stealth](0,-1.69)--(12,-1.69)node[midway,below]{$D=12$};
+\end{tikzpicture}
+\captionof{figure}{$e=1/2,\ t=10$ のとき誤差の予算は三。朱の二を消費したので、青の一しか直交補空間には残らない。}
+\end{panel}
+核では $B$ が零だから、直交補空間で三角不等式を使うと $\norm B_F\le(1+e)\sqrt t$。零でない $t$ 次小行列式 $\Delta$ を取る。対応する正方行列の特異値の二乗の和は $\norm B_F^2$ 以下で、相加相乗平均により $\abs\Delta\le(1+e)^t$ である。
+次に $R=\rank U<t$ とする。$R\ge t$ なら既に十分である。$\Delta$ を行ごとに $U,V$ に分けて展開し、$U$ 由来の行が $j$ 本の項を考える。$j>R$ ならその行だけで一次従属なので項は零である。それ以外の項は
+\[m^{t-j}h^{-j}\Z=m^{t-R}h^{-R}(mh)^{R-j}\Z\subseteq m^{t-R}h^{-R}\Z\]
+に入る。和も同じ格子に入り、零でない。従って
+\[m^{t-R}h^{-R}\le(1+e)^t,\qquad R\ge t\frac{\log m-\log(1+e)}{\log m+\log h}.\]
+分子は正で、$t\ge(1-e^2)D$。これで補題の両場合が示された。
+\notice{どこで精度を上げたか}{核の消費を引かず、直交補空間で $e\sqrt D$ を使うと、$1+e$ の代わりに $1+e/\sqrt{1-e^2}$ が現れる。$m=2$ で誤差が大きいときに正の下界が消えてしまう。}
+\section{各機械でいちばん細い場所を選ぶ}\label{same}
+\begin{theorem}[全切れ目の同時不等式]
+第2章の積 $Y$ について、本章の条件の下で
+\[\sum_{\ell=1}^K\min_{i<s}\frac{w_{\ell i}}{r_i}\ge \ggam .\]
+従ってある同じ $\ell$ で、すべての $i$ について $w_{\ell i}\ge r_i\ggam/K$ が成り立つ。
+\end{theorem}
+\begin{proof}
+$Z_\ell\otimes W$ の縮約を $U_\ell$ と書く。切れ目を一つ固定すれば縮約はその両側で別々の線形写像を施すことなので、行列の階数は増えない。$U_\ell$ 自体は切れ目の選び方によらない。よって
+\[D\ggam\le\rank U\le\sum_\ell\rank U_\ell\le D\sum_\ell\min_i\frac{w_{\ell i}}{r_i}.\]
+両辺を $D$ で割る。少なくとも一つの最小値は平均以上である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){各切れ目で\\階数を評価};\node[alt,text width=31mm](b)at(4.6,0){同じ行列に\\最小値を適用};\node[blk,text width=31mm](c)at(9.2,0){機械を足して\\補題を使う};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{例えば比が $(1,1/4),(1/4,1)$ なら列和は両方 $5/4$。各行の最小値の和は $1/2$ で、厳密な計算の条件に反する。}
+\end{panel}
+\exercises
+\begin{exercise}
+$m=6,h=1,D=12,e=1/2$ のとき $\rank U$ の下界は何か。
+\end{exercise}
+\begin{proof}[解答]
+非零の誤差行は高々三本、従って九。
+\end{proof}
+\begin{exercise}
+$m=h=2,D=12,e=1/2$ のとき整数に丸めた下界を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$12\gamma\simeq1.868$ の切り上げで二。
+\end{proof}
+\begin{exercise}
+$m=2,h=3,t=4,R=2$ の小行列式が属する格子は何か。
+\end{exercise}
+\begin{proof}[解答]
+$2^2/3^2$ の整数倍。分母をすべての行について払う必要はない。
+\end{proof}
+\begin{exercise}
+表紙の例を二台で厳密に計算するとき、同じ一台で保証できる幅はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$(4,6,4)$ の半分で $(2,3,2)$ 以上。
+\end{proof}
+\chapter{共通の記号を分ける}\label{c5}
+\Cl{原典 pp.6–8 系4、定理5。整数での達成例と、二つの素数に関する有理行列での非達成例を計算する。}
+\section{同じ仕事を任せる}\label{tags}
+全地点で値の一致を調べる記号を一つ加える。
+\[Y=D_{\{1,\ldots,s\}}(M)\otimes Y_0,\qquad q_i=\rank Y_0^{[i]} .\]
+$Y_0$ は一致の積で、各値に共通である。第4章の仮定で $h=1$ とし、$K$ 台以下で支払う最小費用を $L$ と書く。$c=(1-e^2)M/K$ とおくと
+\[\sum_i\omega_i\log\ceil{c q_i}\le L\le \sum_i\omega_i\log\bigl(q_i\ceil c\bigr).\]
+下界は $r_i=Mq_i$ と第4章の同時不等式から得る。上界のため、$M$ 個から $\ceil{(1-e^2)M}$ 個を選び、できる限り平均に分ける。一台の担当は高々 $\ceil c$ 個である。担当した値の番号と $Y_0$ の記憶を対にすればよい。担当しない値での出力を零にする。目標の二乗和は各値に $1/M$ ずつ分かれるので、除いた値の分は許容誤差に収まる。
+\begin{example}[八個のうち六個を三台で残す]
+$M=8,K=3,e=1/2$ なら $c=2$。$Y_0$ に第2章の四地点を使えば、単位間隔でちょうど $\log(8\cdot12\cdot8)=\log768$ である。どんな三台を使っても、同じ一台が三つの切れ目でそれぞれ $8,12,8$ 以上の幅を持つ。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1.24cm,y=1cm]
+\foreach \i/\c in {1/tealbook,2/tealbook,3/ink,4/ink,5/coral,6/coral,7/rulegray,8/rulegray}{
+\draw[fill=\c,draw=\c](\i-.45,0)rectangle(\i+.45,.72);\node[white]at(\i,.36){$\i$};}
+\foreach \x/\lab in {1.5/一台目,3.5/二台目,5.5/三台目,7.5/除外}{\node[below]at(\x,-.12){\lab};}
+\end{tikzpicture}
+\captionof{figure}{同じ八分の一の重みを持つ仕事を分ける。除いた二個で二乗和の四分の一を使い切る。}
+\end{panel}
+\section{同じ誤差に二つの検査を課す}\label{visible}
+今度は、実数で小さくしたい差そのものに合同条件を課す。$s=2$、$Y_0$ を一成分の一とし、共通の記号に整数の重みを付ける。原典の定理5のうち次の例を直接証明する。
+\begin{prop}[三つの重みを二枠に置く]
+$A=\diag(11,10,9)$ とする。階数二以下の有理行列 $B$ に対し
+\[A-B\in 2\Z_{(2)}^{3\times3},\qquad A-B\in 3\Z_{(3)}^{3\times3}\]
+を求める。このとき $\norm{A-B}_F^2$ の下限は $81$ で、最小値は存在しない。
+\end{prop}
+$\Z_{(p)}$ は分母に $p$ が現れない有理数の環である。例えば $3/7$ は三を法として零、二を法として一である。
+\begin{center}\small\begin{tabular}{cccc}\toprule 法&十一&十&九\\\midrule 2&1&0&1\\3&2&1&0\\\bottomrule\end{tabular}\end{center}
+二を法とすると第一、第三座標の小行列式は消えない。三を法とすると第一、第二座標が同じ役割を果たす。各検査で必要なのは二枠だが、両方で現れる座標を合わせると三つになる。
+\section{最良の切り捨ては検査に落ちる}\label{limit}
+\begin{proof}
+$P$ を $B$ の行空間への直交射影とする。$B=BP$ より、行ごとに直交する二つの差に分けられる。
+\[\norm{A-B}_F^2=\norm{A(I-P)}_F^2+\norm{AP-B}_F^2.\]
+第一項は $302-(121P_{11}+100P_{22}+81P_{33})$ である。各対角成分は零以上一以下で和が二以下だから、括弧の中は高々 $221$。等号には $P_{11}=P_{22}=1,P_{33}=0$ が必要で、そのとき $P$ は最初の二座標への射影となる。従って差の二乗和が $81$ なら $B=AP=\diag(11,10,0)$。これは二を法とする検査を通らない。
+そこで非負整数 $t$ に対し $h=6t+1$ として
+\[B_h=11\mathbf e_1\mathbf e_1^{\mathsf T}+\begin{pmatrix}0\\10-6/h\\3/h\end{pmatrix}\begin{pmatrix}0&1+3/h&3/h\end{pmatrix}.\]
+$h$ はどちらの法でも一と合同である。下の二次部分は、法二で $(0,1)^{\mathsf T}(0,1)$、法三で $(1,0)^{\mathsf T}(1,0)$ と合同になる。二つの外積の和だから階数は高々二である。$t\to\infty$ で $B_h$ は最良の切り捨てに近づく。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1.82cm,y=.78cm]
+\draw[ax](0,0)--(5.7,0)node[right]{$h$};
+\draw[ax](0,0)--(0,4.87);
+\foreach \i/\y/\v in {1/4.339/102.827,2/3.845/87.996,3/2.541/81.347,4/.563/81.004}{
+\fill[tealbook](\i,\y)circle(2pt)node[above right,ink]{$\v$};}
+\foreach \i/\v in {1/7,2/13,3/61,4/601}{\node[below]at(\i,0){$\v$};}
+\foreach \i/\j in {1/-2,2/-1,3/0,4/1}{\draw[slate,dashed,opacity=.54](0,\i)--(5.1,\i);\node[left]at(0,\i){$10^{\j}$};}
+\end{tikzpicture}
+\captionof{figure}{$B_h$ の差の二乗和を小数第三位まで記した。縦軸は下限八十一からの超過分を対数目盛で示す。}
+\end{panel}
+\notice{一般の定理との接点}{原典では最大の重みを残す枠と、各素数で消えない枠を比べる。第3章の縮約で各重みが同じ回数だけ繰り返されるので、射影による下界が多地点にも移る。}
+\exercises
+\begin{exercise}
+$c=3/2,q_i=3$ の切れ目で下界と上界の幅はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+下界に使う幅は五、上界の構成は六。
+\end{proof}
+\begin{exercise}
+$h=7$ で $B_h$ の第三対角成分を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$9/49$。法二で一、法三で零。
+\end{proof}
+\begin{exercise}
+$h=1$ のとき差の二乗和を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+下の二次部分の差は行の順に $(-6,-12),(-12,0)$ で $324$。
+\end{proof}
+\begin{exercise}
+法三だけを課すと結論はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+$\diag(11,10,0)$ が許され、下限が最小値になる。
+\end{proof}
+\chapter{出現回数で仕事を分ける}\label{c6}
+\Cl{原典 pp.8–10 式（2）から（6）、定理6。台数を固定し厳密な出力を求める場合を証明する。誤差を許す場合は範囲の変化を述べる。}
+\section{同じ個数でも並びが違う}\label{type}
+$J$ 種類の一致の積 $Y_j$ を用意する。どの地点でも種別が読めるものとし、異なる種別の文字集合は交わらない。直和 $T=\bigoplus_jY_j$ は、全地点で種別が同じ $j$ なら $Y_j$ の値を、そうでなければ零を返す。
+$T^{\otimes n}$ を計算するには各地点で $n$ 個の文字をまとめて読む。各地点の種別の列を語と呼び、$j$ が $n_j$ 個ある語の型を $u=(n_1,\ldots,n_J)/n$ とする。ある型の文字だけに各地点で制限し、語に番号を付ける。さらに各語を種別で並べ直す。同じ種別内では元の順を保つ。
+\[M_u=\frac{n!}{\prod_j n_j!},\qquad Y(u)=D_{\{1,\ldots,s\}}(M_u)\otimes\bigotimes_jY_j^{\otimes n_j}.\]
+$M_u$ はその型の語の総数である。右辺の第一因子で、型だけが同じで語が異なるものを排除する。第二因子は同じ語の下で必要な検査を行う。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\a/\b/\i in {1.16/LLR/{1,2,3}/1,0/LRL/{1,3,2}/2,-1.16/RLL/{2,3,1}/3}{
+\node[blk](a\i)at(0,\y){$\mathrm{\a}$};
+\node[alt](b\i)at(4.3,\y){第 $\i$ 番};
+\node[blk](c\i)at(9,\y){$\mathrm{LLR}$};
+\draw[go](a\i)--(b\i);\draw[go](b\i)--(c\i)node[midway,above]{$\b$};}
+\end{tikzpicture}
+\captionof{figure}{各地点で元の位置を矢印の順に読む。右端は同じ並びになるが、中央の番号が違えば目標の値は零である。}
+\end{panel}
+$s=3$ の序章の例なら、$n=3,n_L=2,n_R=1$ で階数は $(3d^2,3d)$。$d=16$ では $(768,48)$ になる。語の番号を落とすと両方とも三分の一になってしまう。
+\section{型の階数から必要な幅を出す}\label{demand}
+$a_{ij}=\log r_i(Y_j)$ とおき、確率ベクトル $u$ に対し、$0\log0=0$ の約束で
+\[\hh(u)=-\sum_j u_j\log u_j,\qquad f_i(u)=\hh(u)+\sum_j u_j a_{ij}\]
+と定める。型の部分の階数は $R_i(u)=M_u2^{n\sum_j u_ja_{ij}}$。多項係数について
+\[(n+1)^{-J}2^{n\hh(u)}\le M_u\le 2^{n\hh(u)}\]
+が成り立つ。実際、種別の確率を $u_j$ にした独立試行でこの型の確率は $M_u2^{-n\hh(u)}$。この型は最頻である。正の確率の別の型で個数が $n_j$ より多い所から足りない所へ一ずつ移すと、多項係数と確率因子の積は減らない。型の数は高々 $(n+1)^J$ だから両側の評価を得る。
+よって $n^{-1}\log R_i(u)$ と $f_i(u)$ の差は一様に零へ近づく。$K$ 台で計算できたとき、各機械を型の部分に制限しても幅は増えない。第4章を $Y(u)$ に適用すると、型ごとにある一台 $\ell$ が
+\[\frac{\log w_{\ell i}}n\ge f_i(u)-\frac{J\log(n+1)+\log K}n\qquad(\text{すべての }i)\]
+を満たす。語ごとに一台を選ぶだけではエントロピーの項が得られない。
+\section{直方体で全体を覆う}\label{box}
+$[0,z]$ を全座標で $0\le x_i\le z_i$ となる点 $x$ の集合とする。$\Delta$ は種別の確率ベクトル全体。$L_n(K)$ を厳密な計算の最適費用とする。
+\begin{theorem}[固定した台数での極限]
+\[\lim_{n\to\infty}\frac{L_n(K)}n=C_K=\min_{z_\ell\ge0}\left\{\max_{\ell\le K}\ww\cdot z_\ell:\ f(\Delta)\subseteq\bigcup_{\ell\le K}[0,z_\ell]\right\}.\]
+\end{theorem}
+\begin{proof}
+$z_\ell$ の各座標は対応する $f_i$ の最大値で切ってよい。各点を覆う条件は閉条件なので、コンパクト性により最小値がある。
+下極限を与える部分列を選び、最適な機械の $\log w_{\ell i}/n$ をすべて同時に収束させる。一台で各回の状態を記憶すれば費用は $O(n)$、各 $\omega_i$ は正だから有界である。不足の台数は幅一の零出力で補う。任意の $u\in\Delta$ に近づく型を取れば、前節の不等式により極限のどれかの箱が $f(u)$ を覆う。実際、同じ箱が無限回選ばれる。収束させた箱の一覧は $u$ を取る前に固定した。これで下界を得る。
+逆に各型を覆う箱に割り振る。箱 $\ell$ の一台に担当した型の直和を計算させる。異なる型を混ぜた入力は零になる。第1章により第 $i$ の幅は、担当する型の階数の和で足りる。この和は $(n+1)^J2^{nz_{\ell i}}$ 以下で、対数を $n$ で割ると余分な項は消える。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){型ごとに\\一台が必要};\node[alt,text width=31mm](b)at(4.6,0){その一台の\\箱に割り振る};\node[blk,text width=31mm](c)at(9.2,0){担当分を直和\\幅は加算};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左が下界、右が構成。同じ箱に何種類入れても、型の数の対数は $n$ に比べて小さい。}
+\end{panel}
+\notice{誤差があるときの原典の主張}{$p_j=\norm{Y_j}_F^2/\sum_k\norm{Y_k}_F^2$ とする。第4章の条件で $\sup e_n<1$、$-(\log e_n^2)/n\to\rho$、$\log(1+\log h_n/\log m_n)=o(n)$ なら、原典の定理6は $\Delta$ を $\sum u_j\log(u_j/p_j)\le\rho$ の部分に替える。型の二乗和の比率が $M_u\prod p_j^{n_j}$ であることを使う。誤差零は $\rho=\infty$ に当たる。}
+\exercises
+\begin{exercise}
+$n=4,n_L=n_R=2$ のとき語は何個あるか。
+\end{exercise}
+\begin{proof}[解答]
+$4!/(2!2!)=6$ 個。
+\end{proof}
+\begin{exercise}
+各語で左右の階数がともに $16^2$ なら型の階数は何か。
+\end{exercise}
+\begin{proof}[解答]
+両方とも $6\cdot16^2=1536$。
+\end{proof}
+\begin{exercise}
+$n_j$ より多い $k_j$ から少ない $k_i$ へ一つ移したとき型の確率は何倍か。
+\end{exercise}
+\begin{proof}[解答]
+両方の $u$ 成分が正なら $k_j n_i/((k_i+1)n_j)>1$ 倍。
+\end{proof}
+\begin{exercise}
+機械の担当型を同時に全部覚える必要はあるか。
+\end{exercise}
+\begin{proof}[解答]
+ない。第一地点で型を読み、担当した型に対応する部分空間だけを使う。
+\end{proof}
+\chapter{左右の比較を何台で分けるか}\label{c7}
+\Cl{原典 pp.10–11 第4節、命題7。座標を中央でずらさず、左の種別の割合を横軸に取る。対数の底は引き続き二。}
+\section{二つの要求の最大点が違う}\label{frontier}
+序章の $d=16$ に戻る。間隔は一、厳密な計算を考え、$L$ の割合を $t$ とする。$H_2(t)=\hh(t,1-t)$ と書く。$L$ で第一の幅が十六、$R$ で第二の幅が十六なので
+\[f(t)=H_2(t)+4t,\qquad g(t)=H_2(t)+4(1-t).\]
+$f'(t)=\log((1-t)/t)+4$ から $f$ は $b=16/17$ で最大の $\log17$ を取る。$g(t)=f(1-t)$ は $a=1/17$ で最大になる。$t<a$ の点は $(f(a),g(a))$ に両座標で抑えられ、$t>b$ でも同様である。従って $[a,b]$ だけを扱えばよい。この区間で $f$ は増え、$g$ は減る。
+\begin{panel}
+\begin{tikzpicture}[x=10.4cm,y=.89cm]
+\draw[ax](0,0)--(1.06,0)node[right]{$t$};
+\draw[ax](0,0)--(0,4.67);
+\foreach \x/\la in {.05882/a,.5/{1/2},.94118/b}{\draw[dashed,rulegray](\x,0)--(\x,4.16);\node[below]at(\x,0){$\la$};}
+\foreach \i in {1,2,3,4}\node[left]at(0,\i){$\i$};
+\draw[tealbook,very thick]plot[smooth]coordinates{(0,0)(.05,.4864)(.1,.869)(.2,1.522)(.3,2.081)(.4,2.571)(.5,3)(.6,3.371)(.7,3.681)(.8,3.922)(.9,4.069)(.94118,4.08746)(1,4)};
+\draw[coral,very thick]plot[smooth]coordinates{(0,4)(.05882,4.08746)(.1,4.069)(.2,3.922)(.3,3.681)(.4,3.371)(.5,3)(.6,2.571)(.7,2.081)(.8,1.522)(.9,.869)(.95,.4864)(1,0)};
+\node[tealbook]at(.23,1.07){$f$};\node[coral]at(.77,1.07){$g$};
+\fill(.5,3)circle(2pt);
+\end{tikzpicture}
+\captionof{figure}{左の割合が半分なら両方とも三。二つの最大点の間で一方を下げようとするともう一方が上がる。}
+\end{panel}
+\section{二台なら中央で分ける}\label{pair}
+区間 $[x,y]\subseteq[a,b]$ を一つの箱で覆う最小費用は $f(y)+g(x)$。左端で第二座標を、右端で第一座標を決めれば足りる。一つの箱が覆うパラメータは区間になる。左端から、そこに届いて最も右まで進む箱を順次選び、重なった部分を切り詰めると分割が得られる。従って
+\[C_K=\min_{a=x_0\le\cdots\le x_K=b}\ \max_{1\le j\le K}\bigl(f(x_j)+g(x_{j-1})\bigr).\]
+一台なら $C_1=2\log17$。二台なら境目を $x$ として、大きいほうの費用は $\log17+\max(f(x),g(x))$。最大の中の二つは一方が増え他方が減るので、交点 $x=1/2$ が最適である。
+\[C_2=3+\log17\simeq7.08746.\]
+\begin{panel}
+\begin{tikzpicture}[x=1.65cm,y=1.01cm]
+\fill[mist](0,0)rectangle(3,4.08746);
+\fill[sand,opacity=.68](0,0)rectangle(4.08746,3);
+\draw[tealbook,thick](0,4.08746)--(3,4.08746)--(3,0);
+\draw[coral,thick](0,3)--(4.08746,3)--(4.08746,0);
+\draw[slate,dashed](3,4.08746)--(4.08746,4.08746)--(4.08746,3);
+\draw[ax](0,0)--(4.78,0)node[right]{$f$};
+\draw[ax](0,0)--(0,4.69)node[above]{$g$};
+\draw[ink,very thick]plot[smooth]coordinates{(.5581,4.08746)(.869,4.069)(1.522,3.922)(2.081,3.681)(2.571,3.371)(3,3)(3.371,2.571)(3.681,2.081)(3.922,1.522)(4.069,.869)(4.08746,.5581)};
+\foreach \i/\la in {3/3,4.08746/{\log17}}{\node[below]at(\i,0){$\la$};\node[left]at(0,\i){$\la$};}
+\fill(3,3)circle(2pt)node[below left]{$t=1/2$};
+\draw[ax](5.05,4.51)node[right]{一台}--(4.08746,4.08746);
+\end{tikzpicture}
+\captionof{figure}{原点を左下とする二つの箱で黒い曲線を覆う。一台なら破線の角まで必要になる。各軸は一回あたりの対数幅である。}
+\end{panel}
+\section{台数を増やす}\label{advance}
+曲線上で $f+g=4+2H_2(t)\le6$。中央では六なので $C_K\ge6$。費用六では $x<1/2$ から $y\ge1/2$ までを一つの箱で覆えない。$g(x)>3$ だからである。従って有限の台数では六を超える。一方、等分割の幅を零に近づければ、一様連続性から $C_K\to6$ を得る。
+上限 $c>6$ を仮定して $x=a$ から
+\[x\longmapsto f^{-1}\bigl(\min\{f(b),c-g(x)\}\bigr)\]
+を繰り返す。逆関数は $[a,b]$ 上のもの。この行き先は出発点に関して非減少である。毎回最も遠くまで進む方法にほかの分割が先行できないことが帰納的に分かる。$K$ 回で終点に届くかどうかで $c$ を二分探索できる。
+\begin{center}\small\begin{tabular}{cccc}\toprule 台数&一回あたりの費用&台数&一回あたりの費用\\\midrule 1&8.17493&4&6.48974\\2&7.08746&6&6.28992\\3&6.69172&8&6.19434\\5&6.36906&16&6.06737\\\bottomrule\end{tabular}\end{center}
+例えば三台の境目は約 $0.40730,0.59270$ となり、三つの費用は丸める前には一致する。原典の命題7はさらに $K^2(C_K-6)\to4\pi^2\ln2$ を示す。ここだけ $\ln$ は自然対数である。
+\notice{一回での四はどこへ行ったか}{一回の二種類を二台で分けると費用は四だった。多数回では $2^n$ 個の種別の語を二台で受け持つ。その語の識別にも幅が要り、中央付近では各切れ目で一回あたり一ビットが加わる。}
+\exercises
+\begin{exercise}
+$t=1/4$ で必要な二つの対数幅を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$H_2(1/4)\simeq0.81128$ より $1.81128,3.81128$。
+\end{proof}
+\begin{exercise}
+分割点を $0.4$ とした二台の費用はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$g(0.4)\simeq3.37095$ より約 $7.45841$ で中央分割より高い。
+\end{proof}
+\begin{exercise}
+二種類を等確率としたとき、第6章の相対エントロピーはいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$t\log(2t)+(1-t)\log(2(1-t))=1-H_2(t)$。
+\end{proof}
+\begin{exercise}
+固定した正の誤差率 $e<1$、分母一での極限を原典の定理6から求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\rho=0$ で $t=1/2$ のみを覆えば足りる。台数にかかわらず六。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{一台と配線}
+\begin{indexsheet}
+\indexrow{run}{layered weighted automaton}{順に文字を読む重み付きの機械}{2 §1}
+\indexrow{run}{state paths}{状態を通る経路}{2 §1}
+\indexrow{charge}{cost of the run}{一台が払う費用}{2 §1}
+\indexrow{charge}{positive gap lengths}{隣接する点の距離}{2 §1}
+\indexrow{twobranch}{left comparison}{最初の二点の比較}{1 §1}
+\indexrow{twobranch}{disjoint alphabets}{交わらない文字集合}{2 §1}
+\indexrow{residual}{residual functions}{先頭を決めた後の関数}{2 §1}
+\indexrow{residual}{row space}{行の張る空間}{2 §1}
+\indexrow{basis}{prefix length}{固定した文字の個数}{2 §1}
+\indexrow{basis}{empty suffix}{残りの文字がない状態}{2 §1}
+\indexrow{projection}{minimum wire cost}{配線の費用の最小値}{3 P1}
+\indexrow{projection}{auxiliary vertices}{出力以外に加える点}{3 P1}
+\indexrow{projection}{threshold cuts}{ある位置で線を切る操作}{3 P1}
+\indexrow{equality}{identity blocks}{単位行列をなす部分}{3 §2}
+\indexrow{skip}{active label}{再び読むので覚えておく記号}{3 §2}
+\end{indexsheet}
+\clearpage
+\section*{縮約と二つの誤差}
+\begin{indexsheet}
+\indexrow{balance}{relative error}{目標の大きさに対する誤差}{5 T2}
+\indexrow{balance}{balancing dimension}{幅をそろえる次元}{5 図1}
+\indexrow{bij}{ending and starting tuples}{終わる組と始まる組}{5 T2}
+\indexrow{bij}{uniform bijection}{一様に選ぶ全単射}{5 T2}
+\indexrow{twelve}{signed permutation}{符号を付けた置換}{5 T2}
+\indexrow{twelve}{reversible map}{両側からたどれる対応}{5 図1}
+\indexrow{signs}{whole local coordinate}{各地点の一文字全体}{5 T2}
+\indexrow{signs}{cross term}{異なる二項を掛けた項}{5 T2}
+\indexrow{errors}{Frobenius norm}{成分の二乗和の平方根}{4 T2}
+\indexrow{errors}{integral optimum}{整数での最適値}{4 L3}
+\indexrow{kernel}{orthonormal basis}{互いに直交する単位長の基底}{4 L3}
+\indexrow{kernel}{orthogonal complement}{核と直交する部分空間}{4 L3}
+\indexrow{kernel}{singular values}{行列の特異値}{4 L3}
+\indexrow{same}{simultaneous cut inequality}{全切れ目についての不等式}{4 T2}
+\indexrow{same}{rank subadditivity}{和の階数を上から抑える性質}{6 T2}
+\end{indexsheet}
+\clearpage
+\section*{担当と箱の費用}
+\begin{indexsheet}
+\indexrow{tags}{common label}{全地点で読む記号}{6 系4}
+\indexrow{tags}{integral sum}{整数値を取る和}{6 系4}
+\indexrow{visible}{congruence tests}{複数の法での合同の検査}{7 T5}
+\indexrow{visible}{visible terms}{指定した法で消えない項}{7 T5}
+\indexrow{limit}{infimum}{達成されるとは限らない下限}{7 T5}
+\indexrow{limit}{least-squares argument}{二乗和を最小にする議論}{7 T5}
+\indexrow{type}{tag words}{各地点で読む種別の語}{9 T6}
+\indexrow{type}{local projections}{各点での部分への制限}{9 T6}
+\indexrow{demand}{necessary widths}{各切れ目の幅の下界}{9 T6}
+\indexrow{box}{width regions}{許される幅の組の範囲}{8 T6}
+\indexrow{box}{convergent subsequence}{収束する部分列}{9 T6}
+\indexrow{frontier}{entropy constraint}{エントロピーによる制約}{10 §4}
+\indexrow{pair}{interval cover}{区間による被覆}{10 P7}
+\indexrow{advance}{greedy iteration}{行ける最遠点へ進む反復}{11 P7}
+\indexrow{advance}{strict decrease}{台数による費用の狭義減少}{11 P7}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Floris Alderliefste（取りまとめ）, \orig{\textit{Layered weighted automata attain the minimum wire cost in arithmetic tensor geometry on a line}}（Hexagon 2612.04945v1）。
+
+\paragraph{長さを掛ける理由}
+\orig{原典の初版} の命題1は、\atgref{文献 [16] の配線の費用} が一直線上ではオートマトンの幅の対数を積分したものに等しいと述べる。線の外に補助点を置いた場合も含む。幅は実数である重みの格納量とは異なる。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&読む箇所&本巻\\\midrule pp.1–3 命題1&同じ残余空間を使う費用の上下界&序章、第1章\\pp.3–6 定理2&記号の積と符号による縮約&第2、3章\\p.4 補題3&核で消費した誤差と小行列式&第4章\\pp.6–8 系4と定理5&分担と重み付きの合同条件&第5章\\pp.8–10 定理6&型を直方体で覆う問題&第6章\\pp.10–11 命題7&左右二つの比較に対する分割&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{どの議論が算術的か}
+原典 p.4 の補題3で、文献 [16] 定理2.1の小行列式の大きさと整除性の比較を使う。実数だけの誤差評価では、法の倍数をいくらでも加えられる条件を扱えない。第3章ではこの補題を一度で使うために縮約の係数を整数に保った。
+\paragraph{本巻で計算した例}
+表紙は原典の図1とは異なる四地点で、幅の違う三か所を十二にそろえた。第5章の重みは本巻独自のもので、分母を払って合同条件を検算した。第7章の表は貪欲な分割の数値で、二台までは閉じた式でも照合した。
+\notice{読後の問い}{左の比較だけ文字数を四に下げる。$f$ と $g$ の最大点、二台の境目、台数を増やした極限の三つはそれぞれどう動くだろう。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
