@@ -1,0 +1,867 @@
+% !TeX program = xelatex
+% 2027-01-02 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第141巻　算術テンソル幾何と四次元楕円面の離散制限定理　v01},pdfsubject={弦の高さで四点の組み方を選ぶ},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第141巻\quad 算術テンソル幾何と四次元楕円面の離散制限定理}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.10315v1}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.10315v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\wangvo}[1]{\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{#1}}
+\newcommand{\bdref}[1]{\href{https://arxiv.org/pdf/1310.5244v1}{#1}}
+\newcommand{\bpref}[1]{\href{https://hexagonmath.org/pdf/2612.02325v1}{#1}}
+\newcommand{\psvref}[1]{\href{https://arxiv.org/pdf/1405.6125}{#1}}
+\newcommand{\suppA}{\mathcal A}
+\newcommand{\hcheck}{\check h}
+\newcommand{\HHq}{H_Q}
+\newcommand{\relj}{\mathcal R_j}
+\newcommand{\bbx}{\mathbf x}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,141};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第141巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){四次元楕円面の離散制限定理};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){弦の高さで四点の組み方を選ぶ};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \x/\y/\label in {-46/17/a,46/-17/b,-46/-17/{-x},46/17/{-y}}{
+\fill[white](\x,\y)circle(1.3);}
+\draw[sea,very thick](-46,17)--(46,-17) (-46,-17)--(46,17);
+\draw[white,dashed](-46,17)--(46,17) (-46,-17)--(46,-17);
+\draw[sun,very thick](-46,17)--(-46,-17) (46,17)--(46,-17);
+\node[white,above] at(-46,18){$a$};
+\node[white,above] at(46,18){$-y$};
+\node[white,below] at(-46,-18){$-x$};
+\node[white,below] at(46,-18){$b$};
+\node[white,above] at(0,18){$3$};
+\node[sun,left] at(-47,0){$3$};
+\node[white,fill=ink,inner sep=4pt] at(0,0){$1$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle a+b=x+y,\qquad H([a+b])=1,\quad H([a-x])=H([a-y])=3$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+同じ和を作る二点を数える。第一座標の和が二、残りは全て零と決めても、四次元の球面上では多くの組が残る。ところが四点がそろった後で組み方を変えてよければ、もう一つ条件を付けられる。
+
+どの二点を最初に組ませるか。長さが一番大きい組を選ぶのだろうか。整数ベクトルを共通因子で割った後の大きさに注目しよう。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Ziming Wang, \orig{\textit{Discrete restriction for ellipsoids in four variables}}\\（Hexagon 2612.10315v1）。\sourcepageref{2026年12月28日付第1版}、全16ページ。末尾に研究・確認・執筆に Codex を使用したとの記載があり、登録ページでは人の理解は一部とされる。
+\section*{前提と範囲}
+原典は式(1.2)を仮定として明示している。本巻もそれを (V) として定理1.2を条件付きで扱う。第3–6章では幾何学的な入力を明示し、計数と高さの両側を追う。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{四点を記号で配置した組合せ図。同じ色の二辺が一つの組分けで、数字は各辺の両端の和の方向の高さ。最大値が同じ二通りのうち橙を先に取る。点間の距離は表していない。}
+\chapterfree{四点をどの二組に分けるか}\label{map}
+\noindent 序章では整数だけで方向を計算する。第1–2章で必要な個数評価を特定し、第3–6章でその証明を読む。第7章で任意の実係数と中心まで戻る。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　三十通り}\\同じ和を作る\\方向の高さ};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　四次モーメント}\\トーラスの直交性\\一様性の範囲};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　組み替え}\\最大の高さ\\行と列の上限};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　曲線と曲面}\\集中しない条件\\一度目の応用};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　高さの符号}\\留数と消失次数\\標点を吹き上げる};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　有限体の超平面}\\行列式と重複\\横断性と分散};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　方向の個数}\\入射条件\\二度目の応用};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　実係数への移行}\\十五列の行列\\小さな損失};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第140巻の曲線の場合と比べると、点を一剰余類に集める方法から、法 $p$ の一つの超平面に集める方法へ移るのが本巻の特徴である。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　三十通りから五通りへ}\label{zero}
+\Cl{原典 p.3、式(1.5)の直前と直後。$n=26$ における内訳は本巻の計算。}
+\section{四つの平方数の和}\label{sphere}
+$\Lambda_n=\{x\in\Z^4:\abs{x}^2=n\}$ とする。球面上の二点の和を $s=(2,0,0,0)$ に固定する。$\abs{x}^2=\abs{s-x}^2=n$ から
+\[2s\cdot x=\abs s^2,\qquad x_1=1,\qquad x_2^2+x_3^2+x_4^2=n-1.\]
+$n=26$ とする。二十五は $25+0+0$ または $16+9+0$ に分かれる。最大が九なら三つの九で二十七、どれかを四以下に下げると二十二以下である。最大が十六なら残りの九は九と零でしか作れない。よって六通りと二十四通り、合計三十通りとなる。$x$ を決めれば相手は $s-x$ で決まる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$s$ を固定};\node[alt,text width=31mm](b)at(4.6,0){第一座標は一};\node[blk,text width=31mm](c)at(9.2,0){残りは半径五の\\球面上};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{四次元の球面を一枚の超平面で切った。切り口自体が二次元の球面である。}
+\end{panel}
+\section{向きだけで決まる高さ}\label{height}
+非零整数ベクトル $v$ に対して
+\[H([v])=\frac{\max_i\abs{v_i}}{\gcd(v_1,v_2,v_3,v_4)}\]
+と置く。最大公約数は正に取る。非零の有理数倍で同じ方向を表せば、整数にそろえてから原始化することで同じ値が得られる。
+$a=(1,5,0,0)$ として $x=a$ を除く。残る二十九点に対して $H([x-a])$ を計算する。
+\begin{center}\small\begin{tabular}{crrrr}\toprule 高さ&1&2&3&5\\\midrule 点数&5&8&8&8\\累積&5&13&21&29\\\bottomrule\end{tabular}\end{center}
+軸上の残る五点では差の非零成分が一つか、絶対値の等しい二つである。$(4,3,0)$ 型では $x_2$ が $\pm3$ の八点で高さ二、$\pm4$ の八点で三、零の八点で五。例えば $(0,-8,4,0)$ は四で割ると $(0,-2,1,0)$ になる。$H([s])=1$ だから高さがこれ以下なのは五通りに限られる。
+\section{四点が決まった後で相手を選ぶ}\label{choice}
+\[a=(1,5,0,0),\quad b=(1,-5,0,0),\quad x=(1,4,3,0),\quad y=(1,-4,-3,0).\]
+$a+b=x+y$ である。符号を付けた列を $(a,b,-x,-y)$ とすれば、第一項の相手は三通り。残り二つの和は最初の組の和の負だから、高さは両側で同じである。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.9cm]
+\node[blk](a)at(0,0){$a$};
+\foreach \yy/\name/\v/\h in {1.35/b/{(2,0,0,0)}/1,0/{-x}/{(0,1,-3,0)}/3,-1.35/{-y}/{(0,9,3,0)}/3}{
+\node[blk](b)at(2.6,\yy){$\name$};
+\node[alt](c)at(6.1,\yy){$\v$};
+\node[blk](d)at(9.2,\yy){$\h$};
+\draw[go](a)--(b);\draw[go](b)--(c);\draw[go](c)--(d);}
+\end{tikzpicture}
+\captionof{figure}{左から相手、和、方向の高さ。下段は和の全成分を三で割る。最大の高さが同じなら先に現れる相手を選ぶ。}
+\end{panel}
+和 $s$ を先に固定したままではこの例の $x$ は高さ条件に入らない。しかし $a$ と $-x$ を先に組めば、$a+b$ も $a-y$ もその高さ以下になる。第2章でこの見方を四次モーメント全体に適用する。
+\exercises
+\begin{exercise}
+$x=(1,-4,0,3)$ のとき $H([x-a])$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+差は $(0,-9,0,3)$ で三で割って高さ三。
+\end{proof}
+\begin{exercise}
+$H([a+b])$ は一なのに $\abs{a+b}$ が二なのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+方向の高さは共通因子二を取り去る。長さは拡大縮小で変わる。
+\end{proof}
+\begin{exercise}
+なぜ $x=a$ を先に除いたか。
+\end{exercise}
+\begin{proof}[解答]
+差ベクトルが零となって方向が定まらない。四次モーメントでは反対の二点がある場合として別に扱う。
+\end{proof}
+
+\chapter{四次モーメントの中の整数方程式}\label{c1}
+\Cl{原典 pp.2–3、式(1.1)–(1.4)。主題は定理1.2である。}
+\section{積分で和の一致を選び出す}\label{torus}
+$\bT^4=\R^4/\Z^4$ 上で、積分は単位立方体上の体積一の測度を使う。有限個を除き零の複素数列 $a=(a_x)_{x\in\Z^4}$ に対し
+\[Ea(\theta)=\sum_x a_x e(x\cdot\theta),\qquad e(u)=\exp(2\pi i u),\qquad \norm a_2^2=\sum_x\abs{a_x}^2.\]
+$\int_{\bT^4}e(v\cdot\theta)\,d\theta$ は整数ベクトル $v$ が零なら一、それ以外は零。従って $\norm{Ea}_2=\norm a_2$。四乗の場合は $(Ea)^2$ に同じ計算をすると
+\[\norm{Ea}_4^4=\sum_s\abs{(a*a)(s)}^2,\qquad(a*a)(s)=\sum_x a_x a_{s-x}.\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){二つの周波数};\node[alt,text width=31mm](b)at(4.6,0){同じ和 $s$ ごとに\\係数を足す};\node[blk,text width=31mm](c)at(9.2,0){絶対値の二乗を\\全て足す};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二乗した関数の周波数は二つの整数ベクトルの和。異なる和に対応する項は積分で消える。}
+\end{panel}
+係数が集合 $A$ の指示関数なら、これは $x+y=z+w$ を満たす順序付き四つ組の個数、すなわち加法エネルギーである。重複を許す。
+\section{まず八点だけで計算する}\label{small}
+$\Lambda_1=\{\pm e_i:1\le i\le4\}$ で $e_i$ は座標単位ベクトル。和が零なら八通り、同じ点を足す和は八種類で各一通り、異なる軸の和は二十四種類で各二通り。従って
+\[8^2+8\cdot1^2+24\cdot2^2=168.\]
+\begin{center}\small\begin{tabular}{rrrr}\toprule $n$&$\#\Lambda_n$&加法エネルギー&非零の和の最大表示数\\\midrule 1&8&168&2\\2&24&3384&8\\3&32&6048&12\\5&48&12528&10\\6&96&102240&24\\10&144&220752&30\\26&336&1146384&48\\\bottomrule\end{tabular}\end{center}
+表は格子点を全列挙して計算した。$n=26$ で序章の三十通りは最大ではない。同じ和の組数を一様にごく小さく抑えようとする方針には難点がある。
+\section{楕円面の係数に一様な主張}\label{theorem}
+\begin{definition}
+原典の式(1.2)を (V) と書く。滑らかで射影的、幾何学的に整な $\Q$ 上の多様体 $Y$、巨大な直線束 $L$、正の有理数 $\delta$ に対し、ある真閉集合 $Z$ の外で
+\[h_{K_Y}(w)\le\delta h_L(w)+O_{Y,L,\delta}(1)\qquad(w\in Y(\Q)\setminus Z).\]
+$h$ は対数高さ、$K_Y$ は標準因子である。
+\end{definition}
+原典は \wangvo{定理 A（p.2）} の境界が空で基礎体と点の定義体が $\Q$ の場合をこの仮定とする。判別式と切断された数え上げの項が消える。使うのは $\delta=1$ の場合だけである。
+\begin{theorem}
+(V) を仮定する。任意の実対称正定値四次行列 $Q$、中心 $c\in\R^4$、$\rho>0$ と $P\ge2$ を取る。$Q(x)=x^{\mathsf T}Qx$ と書き、$a$ は
+\[\{x\in[-P,P]^4\cap\Z^4:Q(x-c)=\rho^2\}\]
+に台を持つとする。任意の $\eps>0$ で
+\[\norm{Ea}_{L^4(\bT^4)}\ll_\eps P^\eps\norm{a}_{\ell^2}.\]
+定数は $Q,c,\rho$ や係数列に依存しない。これが定理1.2である。
+\end{theorem}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){任意の実係数};\node[alt,text width=31mm](b)at(4.6,0){箱の大きさ $P$};\node[blk,text width=31mm](c)at(9.2,0){損失 $P^\eps$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{整数格子と箱は仮定に含まれる。点数だけから箱の大きさは決まらず、一般の実点集合に対する二次の評価は得られない。}
+\end{panel}
+\exercises
+\begin{exercise}
+$\int_{\bT^4}e((1,0,0,0)\cdot\theta)\,d\theta$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+第一座標で一周期積分すると零。
+\end{proof}
+\begin{exercise}
+$\Lambda_1$ の異なる軸の和が二十四種類であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+軸を二本選んで六通り、符号が四通り。
+\end{proof}
+\begin{exercise}
+$a$ の台が一点なら定理の左辺はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+絶対値が一定なので唯一の係数の絶対値。$\norm a_2$ に等しい。
+\end{proof}
+\begin{exercise}
+四乗した不等式で $P^{4\eps}$ が現れるとき $P^\eps$ と書き直せるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+元の評価を小さい指数 $\eps/4$ で適用する。定数の依存も取り直す。
+\end{proof}
+
+\chapter{最大の高さを与える相手}\label{c2}
+\Cl{原典 pp.3–5、式(1.5)、命題2.1と式(2.1)–(2.3)。この章では原点中心で有理係数の楕円面を扱う。}
+\section{楕円面に合わせた方向の高さ}\label{direction}
+正定値有理対称行列 $Q$ を、座標の順を固定して消去し
+\[Q=U^{\mathsf T}\operatorname{diag}(d_1,d_2,d_3,d_4)U\]
+と書く。$U$ は対角成分一の有理上三角行列、$d_j$ は正の有理数。主座小行列式が正なので順に平方完成できる。$v\ne0$ に対し
+\[\psi_Q(v)=[d_j(Uv)_j^2]_{j=1}^4,\qquad h_Q(v)=\tfrac12 h(\psi_Q(v)),\qquad H_Q(v)=\exp h_Q(v).\]
+有理射影点の高さ $h$ は原始整数座標の最大絶対値の対数。$Q=I$ なら、原始座標を二乗しても最大公約数は一であり、半分を取ることで $H_Q(v)=H([v])$ となる。
+\begin{example}
+$Q(v)=(v_1+v_2)^2+2v_2^2+v_3^2+v_4^2$ なら $v=(1,1,0,0)$ は $[4:2:0:0]=[2:1:0:0]$ に写る。従って $H_Q(v)=\sqrt2$。一般には整数値とは限らない。
+\end{example}
+\section{固定した二点から数える条件}\label{count}
+\begin{prop}
+(V) を仮定する。$P\ge2$ とし、$Q$ の各成分と正の有理数 $n$ の分子・分母の絶対値を $P$ 以下とする。箱内の整数点 $a,b$ が $Q(a)=Q(b)=n,\ a\ne b,\ s=a+b\ne0$ を満たすとする。$K\ge1$ に対し
+\[Q(x)=Q(s-x)=n,\qquad x\ne a,\qquad H_Q(x-a)\le K H_Q(s)\]
+を満たす箱内の整数点は $O_\eps(KP^\eps)$ 個。これが原典の命題2.1である。
+\end{prop}
+$K=1$ の場合が主定理に必要である。$s-x$ が箱の外でもこの命題では数えてよい。逆に、方向の条件は外さない。証明は第3–6章に譲り、まず命題からどのように主張が出るかを見る。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){和が零の四点};\node[alt,text width=31mm](b)at(4.6,0){$z_1+z_j$ の高さを\\最大にする};\node[blk,text width=31mm](c)at(9.2,0){他の和の高さは\\それ以下};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{中心が原点なので後半の二点を反転してよい。最大の相手は $j=2,3,4$ の三候補から一意に選ぶ。}
+\end{panel}
+\section{行と列を両方数える}\label{rows}
+非負の重み $f_i$ を用い、$z_1+z_2+z_3+z_4=0$ の組の積 $\prod_i f_i(z_i)$ を足す。反対の二点があれば残りも反対なので、組み方ごとに二度の Cauchy–Schwarz で $\prod_i\norm{f_i}_2$ 以下。同じ点が二つあれば残る二点の中点も楕円面上にあり、狭義凸性により両方ともその点の負である。
+
+残りでは $H_Q(z_1+z_j)$ を最大にする最小の $j$ を取り、他の添字を $k<l$ とする。行を $(z_1,z_j)$、列を $(z_k,z_l)$ としてこの規則を満たす関係を $\relj$ と書く。
+\begin{center}\small\begin{tabular}{llll}\toprule 固定&命題の $a,b$&命題の $x$&比較する高さ\\\midrule 行&$z_1,z_j$&$-z_k$&$H_Q(z_1+z_k)\le H_Q(z_1+z_j)$\\列&$z_k,z_l$&$-z_1$&$H_Q(z_k+z_1)\le H_Q(z_k+z_l)$\\\bottomrule\end{tabular}\end{center}
+右端の二つの上限は等しい。いずれも最後の一点は決まるので、一行または一列の個数は $M\ll_\eps P^\eps$。従って
+\[\sum_{\relj}\prod_i f_i(z_i)\le\Bigl(\sum_{\relj}f_1^2f_j^2\Bigr)^{1/2}\Bigl(\sum_{\relj}f_k^2f_l^2\Bigr)^{1/2}\le M\prod_i\norm{f_i}_2.\]
+\begin{panel}
+\begin{tikzpicture}[x=.85cm,y=.65cm]
+\foreach \i in {0,...,4}{\draw[slate!40](0,\i)--(6,\i);}
+\foreach \i in {0,...,6}{\draw[slate!40](\i,0)--(\i,4);}
+\fill[tealbook!12](0,2)rectangle(6,3);
+\fill[coral!15](3,0)rectangle(4,4);
+\foreach \i/\j in {0/2,3/2,3/0,1/1,4/1,2/3,5/3}{\fill[ink](\i+.5,\j+.5)circle(2.7pt);}
+\node[right]at(6.35,2.5){行 $(z_1,z_j)$};
+\node[below]at(3.5,-.15){列 $(z_k,z_l)$};
+\end{tikzpicture}
+\captionof{figure}{関係を行列で見る模式図。左の平方和は行の重複数、右の平方和は列の重複数を使う。一方の上限だけでは同じ結論にならない。}
+\end{panel}
+$j$ で足し、重みを係数の絶対値と二つの反転に選ぶ。第1章の恒等式から原点中心の有理データの場合が従う。$P$ の代わりに固定冪 $P^C$ が必要でも、指数を $\eps/C$ にして同じ型に戻せる。
+\clearpage
+\exercises
+\begin{exercise}
+$Q=I$ で $v=(0,-6,9,0)$ の $\psi_Q$ と $H_Q$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$[0:4:9:0]$ と三。二乗後の射影高さは $\log9$。
+\end{proof}
+\begin{exercise}
+$j$ の候補が三つあるとき定数はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+各 $\relj$ の上界を三つ足すだけで、$P$ の指数は変わらない。
+\end{proof}
+\begin{exercise}
+$z_1=z_2=z$ なら $z_3=z_4=-z$ を二次形式で示せ。
+\end{exercise}
+\begin{proof}[解答]
+$Q(z_3+z_4)=4n$。平行四辺形則より $Q(z_3-z_4)=0$。正定値性で一致し、和から値が決まる。
+\end{proof}
+\begin{exercise}
+$n=6$ の全列挙で反対の対を含む組は $27360$、残りは添字順に $34560,22272,18048$ 組だった。総数は合うか。
+\end{exercise}
+\begin{proof}[解答]
+和は $102240$ で第1章の表に一致する。最大時に添字を選ぶ規則があるので複数の枝を同時には数えない。
+\end{proof}
+
+\chapter{曲線への集中を先に排除する}\label{c3}
+\Cl{原典 pp.5–6、8、14–16、補題2.2、式(3.1)と(4.1)。最初に仮定 (V) が必要になる箇所である。}
+\section{弦の中点を原点に移す}\label{surface}
+$Q(v,w)=v^{\mathsf T}Qw$ と書く。$Q(x)=Q(s-x)=n$ は
+\[V=\{x\in\bA^4:Q(x)=n,\quad Q(s,x)=Q(s)/2\}\]
+と同値。$y=x-s/2$ なら $Q(s,y)=0$ で
+\[Q(y)=n-Q(s)/4=Q(a-b)/4>0.\]
+$s\ne0$ なので $Q(s)\ne0$。直交補空間上の三変数二次形式は非退化、右辺は非零。従って $V$ は滑らかで幾何学的に整な曲面である。この曲面に $a$ を指定し、標点と呼ぶ。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){四変数の楕円面};\node[alt,text width=31mm](b)at(4.6,0){和 $s$ を固定\\一枚の超平面};\node[blk,text width=31mm](c)at(9.2,0){標点 $a$ のある\\二次曲面 $V$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{三次元の楕円面を一つ切った段階では曲面が残る。そこにさらに一本の方程式を課すと曲線の評価が使える。}
+\end{panel}
+\section{無限遠の点が二つ以上ある場合}\label{curve}
+\begin{lemma}
+(V) の下で、$\Q$ 上定義された $\bA^4$ の閉集合 $Z$ が次元一以下、次数 $D$ 以下で、複素数への基底変換後に実正定値楕円面の方程式を満たすとする。すると $\#(Z(\Z)\cap[-P,P]^4)\ll_{\eps,D}P^\eps$ である。次数は孤立点も含めた幾何的成分の射影次数の和とする。
+\end{lemma}
+原典付録の証明を \bookref{140-球面の小領域と格子点}{第140巻} と比較する。反例なら次数有界の既約曲線成分 $C_P$ 上に、ある固定した $\gamma>0$ で少なくとも $P^\gamma$ 個の点がある列が取れる。$D^2$ 個を超えれば次数 $D$ の式がその点全てで消えることと曲線で消えることは同値。曲線外の一点は、その点と曲線を結ぶ直線の合併を避ける一般の直線を中心に平面へ射影して分離できる。
+次数 $D$ の Veronese 像の張る空間は整数点の単項式評価から復元され、最大小行列式でパラメータの高さは $O_D(\log P)$。閉包の次元が最小の部分列を取る。正規化した一般の曲線の無限遠には少なくとも二点ある。もし一点しかなければ、有理定義の曲線でその像は複素共役で固定されるが、正定値の最高次部分は無限遠の実点を許さない。原典 p.15 は正規化と被約境界を族に延ばしてこれを確認している。
+\begin{center}\small\begin{tabular}{lll}\toprule &第140巻&本巻の付録\\\midrule 点の空間&三次元&四次元\\合同にするもの&全三座標&一つの座標 $u$\\吹き上げの中心&全ての点が一致&全ての $u$ が一致\\\bottomrule\end{tabular}\end{center}
+非定数の座標 $u$ を選び、相対微分が消えない開集合で議論する。正規化上で無限遠の被約逆像を $B$ とすると、対数標準束の切断の次元は種数を $g$ として $g-1+\deg B\ge1$。外積、共通座標 $[1:x_1:\cdots:x_m]$ と直像の大域生成を使えば、$m$ 重ファイバー積の滑らかな射影モデル上で、固定した真閉集合の外に
+\[h_K\ge-C_0\log P-O_m(1)\]
+を得る。$C_0$ は $m$ に依存しない。大域生成には原典 p.15 の引用する \psvref{Popa と Schnell の定理2.3・補題2.4} を用いる。
+\section{一座標だけを合同にする}\label{avoid}
+$u(x_1)=\cdots=u(x_m)$ の滑らかな中心を吹き上げる。余次元は $m-1$。例外因子の係数は $m-2$ である。(V) に共通座標と底の非常に豊富な束の和の引き戻しを使う。上界は $(1+C)\log P+O_m(1)$。$C$ も $m$ に依存しない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$P^{\gamma/3}\le p$\\$p\le P^{\gamma/2}$};\node[alt,text width=31mm](b)at(4.6,0){$u$ の余りは\\高々 $p$ 種類};\node[blk,text width=31mm](c)at(9.2,0){一剰余類に\\$\gg P^{\gamma/2}$ 点};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{各点が開条件を失う素数は有界個。区間内で平均して、少なくとも半数の点が良い還元を持つ素数を選ぶ。}
+\end{panel}
+例外を除く固定の非消失条件は、一変数群ずつ Bézout の定理を使って満たせる。標数零では中心の外、法 $p$ では中心上なので、例外因子の高さは $\log p-O_m(1)$ 以上。従って
+\[\bigl((m-2)\gamma/3-C_0-1-C\bigr)\log P\le O_m(1).\]
+先に $m$ を大きく固定すれば矛盾する。これが補題2.2の論証である。
+\notice{曲面での帰結}{命題2.1の反例列で候補集合 $\suppA_P$ の大きさが $N\ge KP^\gamma$ とする。$V$ で恒等的に消えない次数 $d$ 以下の多項式が切り出す部分の次数は高々 $2d$。補題を $\gamma/2$ で使い、そこに入る候補は $o(N)$ 個。複素係数でも、同じ候補点での消失と $V$ 上での恒等的消失は有理線形条件なので、前者だけを満たす有理多項式に替えられる。}
+\exercises
+\begin{exercise}
+$a=b$ を除いたのは曲面の方程式にどう効くか。
+\end{exercise}
+\begin{proof}[解答]
+$Q(a-b)/4$ が零でないので、頂点を持つ錐になることを防ぐ。
+\end{proof}
+\begin{exercise}
+曲面上の次数三の式が恒等的に消えない場合、交わりの次数の上限はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+曲面は次数二なので六。
+\end{proof}
+\begin{exercise}
+$u$ の相対微分が零でないことをなぜ求めるか。
+\end{exercise}
+\begin{proof}[解答]
+別々の因子方向で $u(x_i)-u(x_1)$ の微分が独立となり、中心が所要の余次元で滑らかになる。
+\end{proof}
+\begin{exercise}
+$P^{\gamma/2}=o(N)$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$N\ge KP^\gamma,\ K\ge1$ だから比は $P^{-\gamma/2}$ 以下で零に向かう。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{弦の高さに付く負号}\label{c4}
+\Cl{原典 pp.6–9、式(3.2)–(3.4)と(4.2)–(4.4)。局所計算から高さの差に至る部分を読む。}
+\section{二次曲面上の留数}\label{forms}
+命題2.1が偽と仮定し、前章末の反例列を取る。パラメータ $(Q,n,a,b)$ の閉包の次元が最小となる部分列を選び、底の滑らかな開集合で曲面族を扱う。係数の高さの仮定から、固定した射影モデル上の底の固定した因子の高さは上から $C\log P+O(1)$ で抑えられる。この時点では組の長さ $m$ をまだ決めない。
+$V$ の二本の方程式の微分と楔積を取ると四変数の体積形式になる相対二形式を $\eta_Q$ とする。符号と底から来る微分を除いた留数の記法である。素因子に沿う位数を $\nu$ とし、ベクトルでは各成分の最小の位数を使う。局所変数 $t$ の微分に $dt/t$ を使った基底で係数の位数の最小値を取るのが対数位数である。
+\[d(t^j u)=t^j(ju\,dt/t+du).\]
+$u$ が単元なら $df$ の対数位数は $\nu(f)$ 以上、$d\log f$ なら零以上。最高次微分形式の対数位数は通常の位数より一大きい。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\nu(f)$ を測る};\node[alt,text width=31mm](b)at(4.6,0){$df$ で少なくとも\\$\nu(f)$ を保つ};\node[blk,text width=31mm](c)at(9.2,0){$d\log f$ は\\零以上};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{境界での極を測る。全ての因子について最高次の外積を作ってから、通常の位数に戻す。}
+\end{panel}
+\section{一つの座標を消して残る三変数}\label{residue}
+$Q=I$ とする。$\nu(s_k)=\nu(s)$ となる $k$ を選ぶ。$s\cdot x=\abs s^2/2$ で $x_k$ を消すと留数には $1/s_k$ が現れる。残った三変数での二次部分は、$u=(s_j/s_k)_{j\ne k}$ として $I+uu^{\mathsf T}$。各成分は付値環にあり、還元後の階数は少なくとも二である。一つの階数一以下の補正では三次単位行列の階数を二以上下げられない。
+単元行列式の二変数部分 $B$ を持つよう定数係数の座標 $(y_1,y_2,z)$ を選ぶ。ここで二方向を初めから決め打ちしない。非消失は多項式条件で、定数体は無限だから選べる。二変数で平方完成し、有限拡大で因数分解すると
+\[\ell_1\ell_2=F(z),\qquad \eta_I=\frac{c_0}{s_k\sqrt{\det B}}\,d\log\ell_1\wedge d\bigl(z(x)-z(a)\bigr)\]
+となる。$c_0$ は非零定数。$\ell_2$ での微分が $\ell_1$ を与え、$d\ell_1$ を割るので対数微分になる。$z(a)$ は底から来る。従って対数位数は $\nu(x-a)-\nu(s)$ 以上である。
+一般の $Q$ では $A=\operatorname{diag}(\sqrt{d_j})U$ で座標を移す。体積形式の係数 $\det A$ を戻して下界は
+\[\nu(A(x-a))-\nu(As)-\nu(\det A).\]
+底の最高次形式との外積で底から来る余分な微分が消える。有限拡大では最高次形式の対数位数が分岐指数倍となるので、最後にこれを割り戻す。(V) は有理数体上でしか使わない。
+\section{因子の係数から高さへ}\label{signs}
+各因子で $x_i=a$ の切断を吹き上げると、差の方向を与える写像 $\psi_Q(x_i-a)$ が延長される。グラフを閉じて開部分の外で解消したモデルを $W_m$ とする。$v=x_i-a$ または $s$ として、因子 $C_Q(v)$ の $\nu$ での係数を $\min_j\nu(d_j(Uv)_j^2)$ で定義する。
+座標関数 $f_j=d_j(Uv)_j^2$ が恒等的に零でないとき、第 $j$ 座標超平面の引き戻しの係数は $\nu(f_j)-\min_l\nu(f_l)$ である。従って
+\[C_Q(v)\sim-\psi_Q(v)^*\OO(1),\qquad h_{C_Q(v)}=-2h_Q(v)+O_m(1).\]
+\begin{center}\small\begin{tabular}{lll}\toprule 対象&位数での役割&高さの下界での役割\\\midrule 弦 $x_i-a$&正の項&$-h_Q(x_i-a)$\\法線を指定する $s$&負の項&$+h_Q(s)$\\\bottomrule\end{tabular}\end{center}
+底への射を $f$、底の最高次形式 $\beta$ の極を覆う境界を $B_0$、$[1:x_1:\cdots:x_m]$ の無限遠超平面の引き戻しを $B_\infty$ とする。$\Omega=f^*\beta\wedge\bigwedge_i\eta_{Q,i}$ について、原典の式(4.3)は
+\[\begin{aligned}2\Div(\Omega)-\sum_i C_Q(x_i-a)+mC_Q(s)&+m\Div(\det Q)\\ &+2B_\infty+4f^*B_0\ge0.\end{aligned}\]
+境界では $\det Q=(\det A)^2$ を使い、通常の位数に戻す一回分の損と底の極を最後の二項で補う。開部分では余次元二の切断を吹き上げているので、例外因子 $E_i$ に対し $\Div(\Omega)=\sum_i E_i$、$C_Q(x_i-a)=2E_i$ となり相殺する。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){共通座標で\\$h_{B_\infty}\le\log P+O_m(1)$};\node[alt,text width=31mm](b)at(4.6,0){主因子の高さは\\有界};\node[blk,text width=31mm](c)at(9.2,0){誤差の係数は\\$m$ によらない};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{選んだ点は有効な差の台に入らない。$m$ 個の境界の高さを一つずつ足さず、共通座標で一度だけ数える。}
+\end{panel}
+よってある $m$ に依存しない $C_1$ に対し
+\[\begin{aligned}h_{K_{W_m}}&\ge m h_Q(s)-\sum_i h_Q(x_i-a)-C_1\log P-O_m(1)\\&\ge-m\log K-C_1\log P-O_m(1).\end{aligned}\]
+最後に $H_Q(x_i-a)\le K H_Q(s)$ を使った。弦の高さに正号が付いていれば、この上限は下界の証明には使えない。
+\exercises
+\begin{exercise}
+$f=t^{-3}$ のとき $df$ の通常の位数と対数位数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$df=-3t^{-4}dt=-3t^{-3}dt/t$ なので $-4,-3$。
+\end{proof}
+\begin{exercise}
+吹き上げ後に $\psi_Q$ の成分が同時に消えないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+差の座標が切断のイデアルを生成するので、共通の例外因子を除けば同時に消えない。可逆変換と二乗、単元倍でも保たれる。
+\end{proof}
+\begin{exercise}
+$K=1$ で方向に由来する下界は何か。
+\end{exercise}
+\begin{proof}[解答]
+各 $h_Q(s)-h_Q(x_i-a)$ が非負なので合計も零以上。
+\end{proof}
+\begin{exercise}
+$O_m(1)$ と $C_1\log P$ の依存性の違いは何か。
+\end{exercise}
+\begin{proof}[解答]
+$m$ を固定すれば前者は $P$ によらない。後者は $P$ とともに増えるので、後で $m$ を選ぶために $C_1$ を $m$ と独立に取る。
+\end{proof}
+
+\chapter{法を一つ選び、超平面を一枚選ぶ}\label{c5}
+\Cl{原典 pp.9–11、第5.1節。個数に加えて、多項式の評価が張る空間を保つ必要がある。}
+\section{重なりを数える行列式}\label{repeated}
+反例列で $N\ge KP^\gamma$、一方 $K\le N\le(2P+1)^4$。部分列で $\log K=(\alpha+o(1))\log P,\ 0\le\alpha\le4$ とする。$\alpha<\lambda<\mu<\alpha+\gamma$ を固定し、$P^\lambda\le p\le P^\mu$ の素数を考える。$N/P^\mu\to\infty$ である。
+次数 $d$ 以下の多項式関数を $V$ 上で考え、その次元を $h$ とする。基底を一点で評価して並べた列が評価ベクトルである。目標は、ある $p$ と法 $p$ の超平面を選び、そこに還元される点だけで元の複素評価ベクトルが全空間を張るようにすること。さらに還元は良好で $a$ と異なり、曲面の接平面が超平面に含まれないとする。
+\begin{definition}
+$L_0>4h^2$ を共通の上限から選ぶ。$N/(L_0p)$ 個を超す点のある剰余類に入る全点数を $B_p$、開条件や標点との差で悪い還元を持つ点数を $b_p$ とする。重複があっても構わない。
+\end{definition}
+各点が悪くなる素数は区間に $O(1)$ 個。分母や非零の座標差は $P$ の固定冪で抑えられ、各素数は $P^\lambda$ 以上だからである。従って $\sum_p b_p\log p/p=o(N)$。次に $B_p+b_p<N/2$ の素数の存在を示す。
+\section{二次元であることの効果}\label{determinant}
+$d$ とは別に大きな次数 $k$ を固定する。次数 $k$ 以下の関数空間の次元 $h_k$ は、代数的に独立な二座標の単項式だけでも $\binom{k+2}2$ 以上。単項式基底を取り、非復元抽出した $h_k$ 個の点で行列式 $D$ を作る。先に選んだ行の張る空間が真なら、それを含む超平面が消失条件を一つ与える。第3章末の非集中性から、$k$ を固定すれば確率 $1-o(1)$ で $D\ne0$。
+$c_p$ を抽出点数から使われた剰余類数を引いた数とする。各類の一行を残して他の行からそれを引くと $p^{c_p}\mid D$。非零のとき
+\[\sum_p c_p\log p\le\log\abs D\le h_k k\log P+O_k(1).\]
+零のときも、各対の座標差のうち非零のものを一つ使えば、左辺は $O_k(\log P)$。従って期待値では $o_k(\log P)$ の追加で済む。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.8cm]
+\foreach \i/\c in {0/tealbook,1/tealbook,2/tealbook,3/coral,4/coral,5/slate}{
+\fill[\c](\i,1)circle(3pt);}
+\node[blk](a)at(1,-.4){三点から二};
+\node[alt](b)at(3.6,-.4){二点から一};
+\node[blk](c)at(6.2,-.4){一点から零};
+\node[right]at(5.6,1){$c_p=6-3=3$};
+\draw[slate](1,.7)--(a);\draw[slate](3.5,.7)--(b);\draw[slate](5,.7)--(c);
+\end{tikzpicture}
+\captionof{figure}{各色が一つの剰余類。二点の組の総数と、行を引いた後で $p$ を取り出せる行数は違う。}
+\end{panel}
+大きな剰余類を、大きさ $b$ が $N/(2L_0p)$ から $2N/(L_0p)$ までの部分に分ける。分割は重複数を増やさない。各部分に入る抽出点数 $Z$ に対して
+\[(Z-1)_+\ge\binom Z2-\binom Z3,\qquad \E\binom Zi=\binom{h_k}i\binom bi\big/\binom Ni.\]
+三次の期待値と二次の期待値の比は $(h_k-2)(b-2)/(3(N-2))=o(1)$。各部分の下限を用いて足すと $\E c_p\gg h_k^2 B_p/(L_0pN)$ を得る。
+全ての $p$ で $B_p+b_p\ge N/2$ なら、素数和 $\sum_p(\log p)/p=(\mu-\lambda+o(1))\log P$ より
+\[\left(\frac{\mu-\lambda}{2}+o(1)\right)\log P\le\sum_p\frac{B_p\log p}{Np}\ll\frac{L_0 k}{h_k}\log P+o_k(\log P).\]
+$k/h_k\to0$ だから、十分大きな $k$ を固定してから $P$ を動かせば矛盾。良い素数で両種を除き、残る点数を $N'\ge N/2$ とする。
+\section{評価ベクトルの方向を均す}\label{variance}
+残った評価ベクトル $v_i\in\C^h$ は定数関数も評価するため非零。各超平面に入る個数は非集中性により $N'/h$ 未満。ある $g\in\SL_h(\C)$ について
+\[u_i=\frac{gv_i}{\abs{gv_i}},\qquad \sum_i u_i u_i^*=\frac{N'}h I.\]
+実際 $\sum_i\log\abs{gv_i}$ を最小にする。最大特異値 $M$ が無限大なら、対応する右特異ベクトルの収束部分列を取る。その極限に直交する $r<N'/h$ 個を除けば像の長さは $\gg M$。例外でも行列式一より最小特異値は $M^{1-h}$ 以上。従って和は $(N'-hr)\log M+O(1)$ 以上で発散し、最小値を取る。トレース零のエルミート行列 $B$ に沿って $\exp(tB)g$ で微分すれば表示の和はスカラー行列で、トレースから係数が決まる。
+法 $p$ のアフィン一次式の定数項も含む全係数を独立一様に選ぶ。零となる点の $u_i u_i^*$ を足す。期待値は $N'I/(ph)$ であり、異なる剰余類の二点での評価は独立である。各類の個数を $m_c$ とすれば、平均からの Frobenius ノルムの二乗の期待値は
+\[\le p^{-1}\sum_c m_c^2\le N'N/(L_0p^2).\]
+接平面全体まで含む事象は三つの独立な条件を課すため確率 $p^{-3}$。そのような零を除くと、除いた行列のトレースの期待値は $N'/p^3$ である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){平均は\\$N'I/(ph)$};\node[alt,text width=31mm](b)at(4.6,0){誤差が最小固有値\\未満の選択がある};\node[blk,text width=31mm](c)at(9.2,0){残った列が\\全空間を張る};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{分散から作用素ノルムの平均を抑え、横断しない点の寄与はトレースで抑える。}
+\end{panel}
+全誤差の作用素ノルムの期待値は $(N'/p)(\sqrt{2/L_0}+p^{-2})<N'/(ph)$。よって正定値のまま残る選択があり、所要の超平面を得る。
+\exercises
+\begin{exercise}
+なぜ $k$ を $P$ とともに増やさないのか。
+\end{exercise}
+\begin{proof}[解答]
+非集中性の定数や零行列式の例外確率は $k$ に依存するため、先に固定して極限を取る。
+\end{proof}
+\begin{exercise}
+同じ剰余類の二点の零事象は独立か。
+\end{exercise}
+\begin{proof}[解答]
+同一の事象である。そこで各類をまとめて $m_c^2$ で評価した。
+\end{proof}
+\begin{exercise}
+接平面を含むのが三条件となる理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+一点での値が零、独立な二接方向での一次部分がともに零。アフィン一次式の定数項も自由にする。
+\end{proof}
+\begin{exercise}
+外積和が正定値ならなぜ張るか。
+\end{exercise}
+\begin{proof}[解答]
+全ての列に直交する非零ベクトルがあればその上の二次形式が零となる。正定値性に反する。
+\end{proof}
+
+\chapter{方向の個数を抑える}\label{c6}
+\Cl{原典 pp.11–12、第5.2節と式(5.1)。第4章の符号と第5章の法の大きさが合流する。}
+\section{同じ超平面に入る条件}\label{incidence}
+$W_m$ に双対射影空間 $(\PP^4)^\vee$ を掛け、超平面 $\ell$ も動かす。各点は良い開部分にあり標点とは異なり、$\ell$ がどの接平面も含まないとする。
+\[\ell(1,x_1)=\cdots=\ell(1,x_m)=0\]
+はこの開部分で滑らかな余次元 $m$ の条件である。それぞれの式が別の曲面因子のある接方向に非零の微分を持つ。同じ点を繰り返した組にもこの議論は通る。
+閉包を吹き上げ、必要な解消を開部分の外で行った空間を $Y$ とする。双対空間の超平面類を $\check H$ とすれば、引き戻しの記号を省いて
+\[K_Y\sim K_{W_m}-5\check H+(m-1)E+F.\]
+ここで $-5$ は四次元射影空間の標準束の係数。$E$ は今の吹き上げによる例外因子の閉包、$F$ は開部分の外の上にある有効因子である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$m$ 個の入射条件};\node[alt,text width=31mm](b)at(4.6,0){余次元 $m$};\node[blk,text width=31mm](c)at(9.2,0){係数 $m-1$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{前章で接平面を含む場合を捨てたのは、各条件の独立性を還元後にも確保するためである。}
+\end{panel}
+\section{例外集合に入らない持ち上げ}\label{lift}
+共通の点の座標、底の非常に豊富な束、$\check H$ の和の引き戻しに (V) を使う。これらで一般の組を復元できるから巨大である。超平面の高さを $\hcheck$ とすれば、例外を避けて
+\[h_{K_Y}\le C_2\log P+\hcheck+O_m(1)\]
+となる。$C_2$ は $m$ と独立である。
+(V) で除かれる集合の像、良い開部分の補集合、入射条件の中心を避けるため、超平面の係数に関して斉次な式 $\Phi$ の非消失を課す。原典はアフィン座標で主開集合を選び、双対射影空間の座標について斉次化する。底の選び方により、十分先の各ファイバーと双対空間との積の上で $\Phi$ は恒等的には消えない。
+まず $m$ を固定した後、各点の座標群と超平面の係数群に関する次数を全て抑える $d$ を取る。第5章の結論をこの $d$ に用い、超平面の係数について非零多項式が残るように、各点を順に選ぶ。評価ベクトルが張るので、候補を全て試して恒等的に零になるなら、曲面の全点に対してもそうなってしまう。
+\begin{example}
+法 $p$ の係数が $\bar b$ なら、代表 $0\le b<p$ に対して $b,b+p,\ldots,b+dp$ の $d+1$ 通りがある。次数 $d$ 以下の一変数多項式は、この全てで消えれば零である。五つの係数でこの議論を繰り返し、$\Phi\ne0$ の持ち上げが見つかる。
+\end{example}
+これで $\hcheck\le\mu\log P+O_d(1)$。一方、法 $p$ では入射条件を満たす。横断的な零点があるので係数は全部が $p$ の倍数ではない。標点と異なる条件のおかげで前の吹き上げはこの場所を変えない。入射のイデアルの引き戻しは $\Z_p$ の非零イデアルで $p\Z_p$ に含まれる。従って $h_E\ge\log p-O_m(1)$ となる。
+\section{二つの評価の間に正の差を作る}\label{combine}
+\[\begin{aligned}h_{K_Y}&\ge-m\log K-C_1\log P-5\hcheck+(m-1)\log p-O_m(1),\\h_{K_Y}&\le C_2\log P+\hcheck+O_m(1).\end{aligned}\]
+双対空間の寄与が $-5$ と右辺の $+1$ から合計で六となる。$\log K=(\alpha+o(1))\log P$ を代入して
+\[\bigl((m-1)\lambda-m\alpha-6\mu-C_1-C_2-o_m(1)\bigr)\log P\le O_m(1).\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ax](-.3,0)--(10,0);
+\foreach \x/\z in {1/\alpha,3.7/\lambda,6.4/\mu,9/{\alpha+\gamma}}{
+\draw[ink](\x,-.12)--(\x,.13);\node[below]at(\x,-.14){$\z$};}
+\draw[coral,very thick](3.7,.1)--(6.4,.1);
+\draw[go](1,.67)--node[above]{$\lambda-\alpha$}(3.7,.67);
+\node[above]at(5.25,.23){$\log_Pp$};
+\end{tikzpicture}
+\captionof{figure}{橙が素数の指数を選ぶ区間。矢印の正の長さに $m$ が掛かる。図の目盛間隔は模式的である。}
+\end{panel}
+$\lambda>\alpha$ なので $m(\lambda-\alpha)>\lambda+6\mu+C_1+C_2$ となる整数を選べる。この $m$ を使って先ほどの構成を済ませ、最後に $P\to\infty$ とすれば矛盾する。従って命題2.1が成り立つ。
+\clearpage
+\exercises
+\begin{exercise}
+$m$ 個の点を重複なく選ぶ必要がない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+同じ点であってもファイバー積の別々の座標であり、それぞれの方向に独立に微分できる。
+\end{proof}
+\begin{exercise}
+$p=7,\ d=2,\ \bar b=3$ の三候補を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$3,10,17$。法七の条件は同じで、有理数上では異なる。
+\end{proof}
+\begin{exercise}
+$\lambda=\alpha$ でも結論は出るか。
+\end{exercise}
+\begin{proof}[解答]
+表示した比較では $m$ の係数が零になり、残りの損を超えられない。
+\end{proof}
+\begin{exercise}
+証明で $d$ をいつ選ぶか。
+\end{exercise}
+\begin{proof}[解答]
+$m$ を決めた後で例外を避ける式を選び、その次数から決める。第5章の結論は固定したどの次数にも使える。
+\end{proof}
+
+\chapter{実係数の楕円面に戻る}\label{c7}
+\Cl{原典 pp.5–6、13–14、実データへの移行と第6.4節。最後に定理1.1への応用を述べる。}
+\section{十五列の整数行列}\label{rational}
+台 $A$ の点が一つ以下なら自明である。二点以上とし、四変数の次数二以下の多項式を $A$ で評価する。単項式は定数一個、一次が四個、二次が十個。行列は十五列で成分は $O(P^2)$ の整数。核 $\mathcal I$ に元の楕円面の式が入る。
+$\dim\mathcal I=1$ なら十四行の最大小行列式から有理な生成元を取れる。分子の大きさは $14!P^{28}$ 以下にできる。符号を選び二次部分を正定値として平方完成すれば、有理中心と正の有理数である半径の二乗を得る。固定サイズの逆行列と積しか使わないので、分子分母は $P$ の固定冪以下で済む。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){中心を引く};\node[alt,text width=31mm](b)at(4.6,0){共通分母を払う};\node[blk,text width=31mm](c)at(9.2,0){二組の和の一致は\\保存される};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{両側に同じ数の点があるので平行移動の寄与が消える。係数の二乗和も変わらない。}
+\end{panel}
+変換後の点は整数で、箱と数値の高さも固定冪で抑えられる。第2章の評価と第6章の命題から結論が出る。ここで保存したのは四次モーメントの等式である。
+\section{二本の式があれば例外は五つまで}\label{two}
+$\dim\mathcal I\ge2$ とする。有理な基底を持つ核の中で正定値性は開条件なので、有理係数の式 $q$ で二次部分が正定値のものを選べる。二点を含むから半径は正。これを $Q(x-c)=\rho^2$ と書き直す。この $Q,c$ は取り直したものである。独立なもう一式 $q'$ も有理に取る。$q$ は最高次部分の階数が四なので二つの一次式の積にはならない。従って
+\[Z=\{q=q'=0\},\qquad\dim Z\le2,\quad\deg Z\le4.\]
+$s\ne2c$ なら和が $s$ の組の第一点は $Z$ 上にあり、さらに
+\[H_s:\quad Q(s-2c,x-c)=Q(s-2c)/2\]
+を満たす。異なる $s$ は異なる実超平面を与える。法線が比例しても左辺は比例率一乗、右辺は二乗で変わるためである。
+二次元成分が異なる二超平面に含まれることはない。平行なら交わらず、交われば実アフィン平面の複素化になる。二次元成分がこの平面なら実直線を含み、正定値楕円面の有界性に反する。従って例外的な和は成分ごとに一つと $2c$ で高々五個。
+\begin{center}\small\begin{tabular}{lll}\toprule 和の種類&一つの和の評価&足し方\\\midrule 通常&組数 $\ll_\eps P^\eps$&Cauchy–Schwarz と畳み込み\\例外&$\abs{(a*a)(s)}\le\norm a_2^2$&高々五個の和\\\bottomrule\end{tabular}\end{center}
+通常の和では $Z\cap H_s$ に補題2.2を使った。$\sum_s(\abs a^2*\abs a^2)(s)=\norm a_2^4$ だから、二乗した畳み込みの総和は $O_\eps(P^\eps\norm a_2^4)$。これで定理1.2が従う。
+\section{球面で何が得られ、どこまで損を減らせるか}\label{test}
+$Q=I,\ c=0,\ R=\sqrt n$ とする。$P=\max(2,R)$ で四乗の評価を得る。二座標を固定し残りに二平方和の表示数の上界を使えば $\#\Lambda_n\ll_\eps R^{2+\eps}$。残りの和が零なら一通り。Cauchy–Schwarz により $\norm{Ea}_\infty\ll_\eps R^{1+\eps}\norm a_2$。補間で
+\[\norm{Ea}_p\ll_\eps R^{1-4/p+\eps}\norm a_2\qquad(4\le p\le\infty).\]
+これは \bdref{Bourgain と Demeter の公開稿の予想1.1} で次元を四にしたもの。原典では (V) の下の定理1.1となる。$a=\ind_A$ なら $\norm{Ea}_\infty\le\#A$ も使え、$k\ge2$ で $k$ 個ずつの和が等しい組数は $O_\eps(R^\eps(\#A)^{2k-2})$ となる。
+\begin{example}
+方向の個数で $K=1$ でも絶対定数では足りない。原典 p.14 に従い $m=5^j,\ M=2\ceil{\sqrt m}+1,\ s=(M,1,0,0)$ と置く。$u_1^2+u_2^2=m$ を満たす整数対に対して
+\[x(u)=((M+1)/2,(1-M)/2,u_1,u_2),\quad n=(M^2+1)/2+m.\]
+$x(u),s-x(u)$ は両方とも $\Lambda_n$ に属する。一つ $a=x(u_0)$ を固定すると、他の全てで $H([x(u)-a])\le2\sqrt m<M$。ガウス整数で $5=(2+i)(2-i)$ の二因子の配分が $j+1$ 通り、単元が四通り。従って少なくとも $4(j+1)-1$ 個が残る。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1.02cm,y=.071cm]
+\draw[ax](0,0)--(9,0)node[right]{$j$};
+\draw[ax](0,0)--(0,42);
+\foreach \j in {1,...,8}{
+\pgfmathtruncatemacro{\ttv}{4*\j+3}
+\fill[tealbook!80](\j-.28,0)rectangle(\j+.28,\ttv);
+\node[above]at(\j,\ttv){$\ttv$};
+\node[below]at(\j,0){$\j$};}
+\end{tikzpicture}
+\captionof{figure}{二平方和から実際に構成した個数。各 $j$ で全ての整数対と高さ条件を検算した。固定した二点から作れる組数の下界であり、四次モーメント全体の下界とは区別する。}
+\end{panel}
+\exercises
+\begin{exercise}
+評価行列が十五列となる二次単項式の内訳は何か。
+\end{exercise}
+\begin{proof}[解答]
+平方四種類、異なる二変数の積六種類。定数と一次を加えて十五列。
+\end{proof}
+\begin{exercise}
+$s=2c$ に $H_s$ が使えない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+両辺とも零となって全空間になり、次元を下げられない。
+\end{proof}
+\begin{exercise}
+$p=8$ の球面の評価で $\eps$ を除いた $R$ の指数はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$1-4/8=1/2$。四乗ノルムと上限ノルムを半分ずつ使う。
+\end{proof}
+\begin{exercise}
+$j=2$ の例で $M,n$ と構成した個数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$m=25,\ M=11,\ n=61+25=86$。十二対から一つを引いて十一個。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{四点の和と方向}
+\begin{indexsheet}
+\indexrow{sphere}{sphere}{球面}{2 第1節}
+\indexrow{sphere}{hyperplane section}{超平面切断}{2 第1節}
+\indexrow{height}{projective height}{射影高さ}{2 第1節}
+\indexrow{choice}{zero sum}{零和}{3 式(1.5)の後}
+\indexrow{choice}{pairing}{組分け}{3 第1節}
+\indexrow{torus}{additive energy}{加法エネルギー}{1 キーワード}
+\indexrow{small}{lattice points}{格子点}{1 キーワード}
+\indexrow{theorem}{discrete restriction}{離散制限}{2 第1節}
+\indexrow{theorem}{positive definite symmetric matrix}{正定値対称行列}{3 定理1.2}
+\indexrow{theorem}{complex coefficients}{複素係数}{3 定理1.2}
+\indexrow{theorem}{lattice box}{格子点を含む箱}{3 第1節}
+\indexrow{direction}{upper triangular}{上三角}{4 式(2.1)の前}
+\indexrow{direction}{identity matrix}{単位行列}{4 式(2.1)の後}
+\indexrow{count}{height ratio}{高さの比}{3 第1節の構成}
+\indexrow{rows}{weighted estimate}{重み付き評価}{4 第2節}
+\end{indexsheet}
+\clearpage
+\section*{曲面と高さの符号}
+\begin{indexsheet}
+\indexrow{rows}{opposite}{互いに反対の}{4 式(2.3)の後}
+\indexrow{rows}{reflection}{原点に関する反転}{5 第2節}
+\indexrow{surface}{marked point}{標点}{3 第1節}
+\indexrow{curve}{curve bound}{曲線の上界}{5 第2節}
+\indexrow{curve}{Veronese embedding}{ヴェロネーゼ埋め込み}{14 付録}
+\indexrow{curve}{normalization}{正規化}{15 付録}
+\indexrow{avoid}{smooth centre}{滑らかな中心}{15 付録}
+\indexrow{forms}{relative residue}{相対留数}{6 第3節}
+\indexrow{forms}{logarithmic order}{対数位数}{6 第3節}
+\indexrow{residue}{residue field}{剰余体}{7 第3節}
+\indexrow{residue}{fibre power}{ファイバー冪}{7 第3節}
+\indexrow{signs}{coordinate hyperplane}{座標超平面}{8 式(4.2)の前}
+\indexrow{signs}{principal divisor}{主因子}{9 式(4.4)の前}
+\indexrow{signs}{ramification index}{分岐指数}{9 第4節}
+\indexrow{signs}{canonical height}{標準因子の高さ}{9 第4節}
+\end{indexsheet}
+\clearpage
+\section*{法の選択と実係数への移行}
+\begin{indexsheet}
+\indexrow{repeated}{residue classes}{剰余類}{10 第5節}
+\indexrow{repeated}{evaluation space}{評価空間}{10 第5節}
+\indexrow{determinant}{monomial basis}{単項式基底}{10 第5節}
+\indexrow{determinant}{heavy class}{多くの点を含む類}{10 第5節}
+\indexrow{variance}{affine linear form}{アフィン一次式}{11 第5節}
+\indexrow{variance}{pairwise independence}{二つずつの独立性}{11 第5節}
+\indexrow{variance}{variance}{分散}{11 第5節}
+\indexrow{incidence}{tangent planes}{接平面}{11 式(5.1)の前}
+\indexrow{incidence}{dual hyperplane class}{双対空間の超平面類}{11 式(5.1)の後}
+\indexrow{lift}{transverse zero}{横断的な零点}{12 第5節}
+\indexrow{combine}{discrete valuation ring}{離散付値環}{12 第5節}
+\indexrow{rational}{maximal minors}{最大小行列式}{5 第2節}
+\indexrow{two}{real hyperplanes}{実超平面}{5 第2節}
+\indexrow{test}{interpolation}{補間}{6 第2節}
+\indexrow{test}{directional count}{方向を制限した個数}{14 第6節}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Ziming Wang, \orig{\textit{Discrete restriction for ellipsoids in four variables}}\\（Hexagon 2612.10315v1）。
+
+\paragraph{どの結果を仮定したか}
+\orig{Wang 第1版} の p.2、式(1.2)が仮定 (V) である。\wangvo{OpenAI の稿の定理 A} との対応は原典の説明に従った。\bdref{Bourgain と Demeter の予想1.1} は公開第1版の p.1 にあり、そこでの $n$ は次元を表す。本巻の $n$ は半径の二乗である。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&要点&本巻\\\midrule pp.2–3&定理1.1–1.2、式(1.5)&序章・第1章\\pp.4–5&命題2.1から重み付き評価&第2章\\pp.5、8、14–16&補題2.2と式(4.1)&第3章\\pp.6–9&留数の位数と式(4.4)&第4章\\pp.9–11&法と超平面を選ぶ&第5章\\pp.11–12&式(5.1)と高さの比較&第6章\\pp.5–6、13–14&実係数、球面、例&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{曲線の議論との違い}
+\bpref{Barreto と Price の原稿} 第4–5節は共通の合同条件と高さの方法の出典。\bookref{140-球面の小領域と格子点}{第140巻}では曲線の点の座標を合同にした。ここでは曲面上の標点を先に吹き上げ、方向の高さを残した状態で合同条件を使う。
+\paragraph{表の検算}
+第1章の表は二点の和の出現回数の二乗和を集計した。表のうち $n\le10$ では、四点の全ての組を反対の対があるものと三つの添字に振り分けて再集計した。第7章の例では $1\le j\le8$ の二平方和を全列挙した。
+\notice{評価の範囲}{定理1.2は四次元の箱内の周波数に関するもの。原典第6節には二つの楕円面に関する双線形の応用もある。ここでは四次評価が主題である。}
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月02日　v01}\par
+
+\end{document}
