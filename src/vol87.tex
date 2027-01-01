@@ -1,0 +1,977 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第87巻　算術テンソル幾何と立方体符号と標数　v01},pdfsubject={一つの分割を超平面で見つける},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第87巻\quad 算術テンソル幾何と立方体符号と標数}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.05863v1}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.05863v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\songref}[1]{\href{https://arxiv.org/pdf/2610.18905v2}{#1}}
+\newcommand{\Gm}{\mathcal G}
+\newcommand{\Ev}{S_+}
+\newcommand{\Od}{S_-}
+\newcommand{\vv}{\mathbf 1}
+\newcommand{\lp}{\log_2}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\cc}{\mathbf c}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ggap}{\Delta H_p}
+\newcommand{\Der}{D_M}
+\newcommand{\unit}{\mathbf e}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cubecoords}{
+\coordinate(v000)at(0,0);\coordinate(v100)at(3.45,0);\coordinate(v010)at(1.35,1.14);\coordinate(v110)at(4.8,1.14);
+\coordinate(v001)at(0,3.45);\coordinate(v101)at(3.45,3.45);\coordinate(v011)at(1.35,4.59);\coordinate(v111)at(4.8,4.59);}
+\newcommand{\cubelines}{\draw[slate!60](v000)--(v100)--(v101)--(v001)--cycle (v010)--(v110)--(v111)--(v011)--cycle (v000)--(v010) (v001)--(v011) (v100)--(v110) (v101)--(v111);}
+\newcommand{\posfour}{\foreach \i in {000,110,101,011}{\fill[tealbook](v\i)circle(3pt);}}
+\newcommand{\negfour}{\foreach \i in {111,100,010,001}{\fill[coral](v\i)circle(3pt);}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,87};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第87巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){立方体符号と標数};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){一つの分割を超平面で見つける};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\begin{scope}[xshift=-59mm,yshift=-23mm,x=1cm,y=1cm]
+\cubecoords
+\draw[white!70](v000)--(v100)--(v101)--(v001)--cycle (v010)--(v110)--(v111)--(v011)--cycle (v000)--(v010) (v001)--(v011) (v100)--(v110) (v101)--(v111);
+\draw[sea,thick](v000)--(v110)--(v011)--cycle (v000)--(v101)--(v011) (v101)--(v110);
+\draw[sun,thick](v111)--(v100)--(v010)--cycle (v111)--(v001)--(v100) (v001)--(v010);
+\foreach \i in {000,110,101,011}{\fill[sea](v\i)circle(1.5mm);}
+\foreach \i in {111,100,010,001}{\fill[sun](v\i)circle(1.5mm);}
+\end{scope}
+\draw[->,>=Stealth,white](-8,0)--(6,0);
+\draw[white,dashed,thick](33,-30)--(33,30);
+\draw[sea,very thick](10,-24)--(10,24);\draw[sun,very thick](56,-24)--(56,24);
+\foreach \y in {-24,-12,5,24}{\fill[sea](10,\y)circle(1.7mm);}
+\foreach \y in {-24,-5,13,24}{\fill[sun](56,\y)circle(1.7mm);}
+\draw[white,<->,>=Stealth](11,-30)--(55,-30)node[midway,below]{$\eta$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \Delta H_p(x)>0\quad\Longleftrightarrow\quad\operatorname{conv}x(S_+)\cap\operatorname{conv}x(S_-)=\varnothing$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 立方体の八つの頂点を二色に塗る。隣り合う頂点が違う色になるように塗ると、各色の四点は正四面体を作る。この色分けを一枚の平面で実現することはできない。二つの正四面体の中心が同じだからである。
+
+この配置には数の計算が隠れている。立方体の各頂点で一次式の値を記録し、二を法とする計算と三を法とする計算を比べる。両者の違いが現れるのはちょうどこの二色の分け方だけである。点を置き直して初めて、その違いが超平面による切断の平均に現れる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Ruifeng Cao, \orig{\textit{Characteristic rigidity, affine blindness, and two-error wire-cost bounds for generalized cube codes}}（Hexagon 2612.05863v1）。\sourcepageref{2026年12月22日公開の初版}。人と AI が作成し、全体を人が確認し理解したとの申告がある。定理2.1、3.1、3.2を読む。最大小行列式を分類する証明と、持ち上げたときの差を単体の体積で計算する部分は本巻の補足である。
+\section*{前提と範囲}
+行列の階数、有限体の基本と凸集合を用いる。\bookref{86-射影順序と状態準備の費用}{第86巻}と共通のガウス切断公式を使う。本巻では複数の添字を同じ位置に置くことも許す。対数の底は二とする。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左は二つの四面体を同じ立方体に入れた図。右では各色の四点を一本ずつの線分に移した。白い破線が二色を分ける。色は符号を作る体を替えても同じである。}
+\chapterfree{どの切断が現れるか}\label{map}
+\noindent まず座標の集合を固定し、体を替えてどこに差が出るかを探す。次に、その切断が現れる確率と、現れたときの区間の長さを調べる。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　八頂点を二色に塗る}\\標数二と三で一つの行列の階数を比べる};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　符号の記録}\\二つの射影の大きさから切断の値を作る};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　一つの分割}\\対ごとの列の選択と\\行列式の分類};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　分離の幅}\\しきい値を積分し\\正になる条件を証明する};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　標準配置}\\アフィン写像を施した場合と、単位立方体の値を調べる};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　二つの平行な列}\\長方形の角度積分と\\四元の二つの計算};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　もう一つの座標}\\持ち上げに必要な次元と\\正規分布の条件付き平均};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　小さな動きの効果}\\単体の体積を使って差の最初の項を求める};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 表紙の同値は第3章で証明する。第4章と第5章で同じ符号を異なる配置に置き、第6章と第7章では配置を連続的に動かす。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　二つの四面体をつくる}\label{zero}
+\Cl{原典 pp.5–6 第2.2節、文献 [9] 補足命題8.2。八点でどの行列が違いを生むかを確かめる。}
+\section{八点を値の記録に使う}\label{cube}
+立方体の頂点を $v_1v_2v_3$ と書く。例えば $101$ は $(1,0,1)$ である。一の個数の偶奇で二つに分ける。
+\[\Ev=\{000,011,101,110\},\qquad\Od=\{111,100,010,001\}.\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[xshift=-3.1cm]\cubecoords\cubelines
+\draw[tealbook,thick](v000)--(v011)--(v101)--cycle (v000)--(v110)--(v011) (v110)--(v101);
+\posfour
+\foreach \i/\d in {000/below,110/right,101/right,011/above}{\node[\d=2pt]at(v\i){$\i$};}\end{scope}
+\begin{scope}[xshift=3.3cm]\cubecoords\cubelines
+\draw[coral,thick](v111)--(v001)--(v010)--cycle (v111)--(v100)--(v001) (v100)--(v010);
+\negfour
+\foreach \i/\d in {111/above,100/below,010/left,001/left}{\node[\d=2pt]at(v\i){$\i$};}\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左が $S_+$、右が $S_-$。同じ色の相異なる二点は二桁だけ違い、距離はすべて $\sqrt2$ である。}
+\end{panel}
+各頂点に列 $a_v=(1,v_1,v_2,v_3)^t$ を対応させる。体 $k$ の元 $\alpha_i$ で
+\[f(v)=\alpha_0+\alpha_1v_1+\alpha_2v_2+\alpha_3v_3\]
+を作り、八頂点での値を並べたものを一語とする。係数をすべて動かした語の集合が符号である。$000$ の値が定数項を決め、続いて各単位ベクトルでの差が残りの係数を決める。
+\section{行列式が二になる四本}\label{two}
+$S_+$ 上の値だけを指定し、係数を決めたい。四本の列は
+\[G_+=\begin{pmatrix}1&1&1&1\\0&0&1&1\\0&1&0&1\\0&1&1&0\end{pmatrix},\qquad\det G_+=2.\]
+第一列で展開すると対角だけが零でほかは一という三次正方行列が出る。その行列式には二つの三巡回置換が寄与する。従って $\F_3$ では四本が独立である。
+$\F_2$ では四本を足すと零である。一方、先頭三本は独立なので階数は三となる。実際、$v_1+v_2+v_3$ は $S_+$ 上で零になり、$S_-$ では一になる。見えていない係数が一つある。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){四つの値を指定\\$S_+$ 上};\node[alt,text width=31mm](b)at(4.6,0){二を法とする\\和が零の八通り};\node[blk,text width=31mm](c)at(9.2,0){三を法とする\\全八十一通り};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{後の二枠は同じ行列を二つの体で読んだ結果である。体の大きさが異なるので、語数の比較にはそれぞれの体の大きさを底とする対数を使う。}
+\end{panel}
+\section{平面を動かしても選べない}\label{center}
+$S_-$ は $v\mapsto\vv-v$ で $S_+$ から得られる。これは各体でアフィン式の空間を保つから、こちらの四点でも同じ階数差が生じる。
+しかし幾何学的には二色の重心はともに $(1/2,1/2,1/2)$。ある実ベクトル $g$ と実数 $s$ で $S_+$ のすべてが $g\cdot v\le s$、$S_-$ のすべてが $g\cdot v>s$ なら、平均を取って同じ点に相反する不等式を得る。これが数の違いを幾何学で検出できない最初の例である。
+\exercises
+\begin{exercise}
+$S_+$ の四点で第二座標が一のものはいくつあるか。
+\end{exercise}
+\begin{proof}[解答]
+$011,110$ の二つ。重心の第二座標は $1/2$。
+\end{proof}
+\begin{exercise}
+二元体上で $S_+$ に順に $(1,0,1,1)$ と記録させられるか。
+\end{exercise}
+\begin{proof}[解答]
+四つの和が一になるため不可能。四本の列の関係に反する。
+\end{proof}
+\begin{exercise}
+$\F_3$ で $v_1+v_2+v_3$ は $011$ にどの値を与えるか。
+\end{exercise}
+\begin{proof}[解答]
+二である。$\F_2$ で零だった関数値がここでは消えない。
+\end{proof}
+\chapter{頂点で評価した式を符号にする}\label{c1}
+\Cl{原典 pp.5–7 式（2.3）–（2.14）、定理2.1(1)。本巻では体と $\Z/N\Z$ を扱う。}
+\section{反対側の点を対にしておく}\label{general}
+$t\ge2$ を整数、$M=t+1$ とする。$M$ 次元の標準基底を $e_i$、全座標が一の点を $\vv$ と書き、次の $2M+2$ 点に限る。
+\begin{align*}
+ \Ev&=\{0,\vv-e_1,\ldots,\vv-e_M\},\\
+ \Od&=\{\vv,e_1,\ldots,e_M\},\qquad E_t=\Ev\sqcup\Od .
+\end{align*}
+$t=2$ なら序章の八点である。$t=3$ なら四次元立方体の十六点中十点だけを使う。原典の even、odd は一般にはビット和の偶奇と一致しない。例えば $t=3$ では $1110$ は一が三個でも $S_+$ の点である。ここでは後で使う重みの符号で呼ぶ。
+\begin{definition}[一般化立方体符号]
+$a_v=(1,v_1,\ldots,v_M)^t$ を列とする行列を $\Gm_t$ とする。環 $R$ 上で
+\[C_t(R)=\{(\alpha_0+\alpha_1v_1+\cdots+\alpha_Mv_M)_{v\in E_t}:\alpha_i\in R\}.\]
+これは $\Gm_t$ の行で生成される。系列の添字 $t$ と転置を区別するため、以下の転置には $\mathsf T$ を用いる。
+\end{definition}
+$0,e_1,\ldots,e_M$ に当たる列は、先頭列をほかから引くと単位行列になる。従って体に限らず、$r=M+1$、$N=\abs R$ と置けば $\abs{C_t(R)}=N^r$ である。
+\begin{center}\small\begin{tabular}{cccc}\toprule $t$&次元 $M$&使う点の数&語数\\\midrule 2&3&8&$N^4$\\3&4&10&$N^5$\\5&6&14&$N^7$\\\bottomrule\end{tabular}\end{center}
+\section{二つの射影を一緒に数える}\label{cutrank}
+$C=C_t(R)$、$X\subseteq E_t$ とする。$\pi_X$ は語を $X$ に属する文字だけに制限する写像である。各点に基底 $\unit_a$、$a\in R$ を置いて
+\[T_C=\sum_{c\in C}\bigotimes_{v\in E_t}\unit_{c_v}\]
+を作る。$X$ 側を行、$X^c$ 側を列にまとめた行列の階数を $r_C(X)$ とする。符号の値を決める環 $R$ と、零と一の行列を読む体は区別する。
+\begin{prop}[射影の個数から得る階数]
+どの体で行列を読んでも
+\[r_C(X)=\frac{\abs{\pi_XC}\abs{\pi_{X^c}C}}{\abs C}.\]
+\end{prop}
+\begin{proof}
+片側にだけ台を持つ部分符号を $K_X,K_{X^c}$ とする。$K_X+K_{X^c}$ の各剰余類は一の長方形を作る。行または列を共有する二つの長方形は、対応する二語の差が片側だけに台を持つことから一致する。従って階数は剰余類数 $\abs C/(\abs{K_X}\abs{K_{X^c}})$。射影の核は反対側に台を持つ部分符号なので式が出る。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){符号の環 $R$\\どの語を残すか};\node[alt,text width=31mm](b)at(4.6,0){零一の配列 $T_C$\\行と列に分ける};\node[blk,text width=31mm](c)at(9.2,0){読み取る体\\階数は同じ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{本巻でいう標数の違いは、左の環を替えることで生まれる。}
+\end{panel}
+$R=\F_\ell$ のとき、$d_\ell(X)$ を列集合 $X$ の $\F_\ell$ 上の階数とすると
+\[f_\ell(X):=\frac{\lp r_C(X)}{\lp\ell}=d_\ell(X)+d_\ell(X^c)-r.\]
+序章の二色を分けると $f_2(\Ev)=3+3-4=2$、$f_3(\Ev)=4+4-4=4$ となる。規格化した後も差が二だけ残る。
+\section{重みを付けた自己双対性}\label{dual}
+座標ごとの重みを次のように決める。数値はまず整数で読む。
+\begin{center}\small\begin{tabular}{crrrr}\toprule $v$&$0$&$e_j$&$\vv-e_j$&$\vv$\\\midrule $w_v$&$t-1$&$-1$&$1$&$-(t-1)$\\\bottomrule\end{tabular}\end{center}
+$D=\diag(w)$ と置く。$\Gm_tD\Gm_t^{\mathsf T}$ の成分は、重みの和、座標を一つ掛けた和、二つ掛けた和からなる。順に
+\begin{align*}
+ \sum_v w_v&=(t-1)-M+M-(t-1)=0,\\
+ \sum_v w_v v_i&=-1+(M-1)-(t-1)=0,\\
+ \sum_v w_v v_i v_j&=(M-2)-(t-1)=0\qquad(i\ne j).
+\end{align*}
+$v_i^2=v_i$ だから行列は零である。$C^\perp$ を $C$ と内積零の語全体とすると $CD\subseteq C^\perp$。$t-1$ が $R$ の単元なら $D$ は可逆であり、$CD$ の大きさは $N^r$。他方、$\Gm_t$ に可逆な $r$ 列があるから $C^\perp$ も残りの $r$ 個の文字で一意に決まり、$CD=C^\perp$ を得る。
+\paragraph{一方の射影だけを残す}
+$X$ に台を持つ $C^\perp$ の語の数は、$R^X$ 内で $\pi_X C$ と直交するベクトルの数 $N^{\#X}/\abs{\pi_X C}$ である。体なら次元公式、$\Z/N\Z$ なら生成行列を Smith 標準形にして確認できる。対角成分 $a$ が生成する像の大きさは $N/\gcd(a,N)$、核の大きさは $\gcd(a,N)$ だからである。
+$D$ は台を変えないため、この数は $\abs{K_X}$ に等しい。前節の式に $\abs{\pi_{X^c}C}=\abs C/\abs{K_X}$ を入れると
+\[\lp r_C(X)=2\lp\abs{\pi_XC}-(\#X)\lp N.\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](c)at(0,0){$C$ の語};
+\node[alt](d)at(4.3,0){$C^\perp$ の語};
+\node[blk](e)at(0,-1.5){$X$ に台を持つ語};
+\node[alt](f)at(4.3,-1.5){$(\pi_X C)^\perp$};
+\draw[go](c)--node[above]{$D$}(d);\draw[go](e)--node[above]{$D$}(f);
+\draw[slate,->,>=Stealth](e)--(c);\draw[slate,->,>=Stealth](f)--(d);
+\end{tikzpicture}
+\captionof{figure}{横矢印は全単射、縦矢印は包含である。右下から右上へは $X$ の外を零で延長する。}
+\end{panel}
+\exercises
+\begin{exercise}
+$t=3$ のとき使わない六点を特徴付けよ。
+\end{exercise}
+\begin{proof}[解答]
+一がちょうど二個の点である。個数は $\binom42=6$。
+\end{proof}
+\begin{exercise}
+$t=3,R=\F_2$ で $D$ のどこが問題になるか。
+\end{exercise}
+\begin{proof}[解答]
+$t-1=2$ が零となり、両端の二点の座標を消すので可逆でない。
+\end{proof}
+\begin{exercise}
+$\Z/6\Z$ で二倍写像の像と核の要素数はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+像は $\{0,2,4\}$ で三、核は $\{0,3\}$ で二。
+\end{proof}
+\begin{exercise}
+$X=\varnothing$ のとき切断階数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+空の断片は一通り、もう片側は全語なので $r_C(X)=1$ となる。
+\end{proof}
+\chapter{差が出る分割は一つだけ}\label{c2}
+\Cl{原典 p.7、p.9 と \songref{Song・Cao 第2版の補足 pp.S19–S20 命題8.2、補題8.3}。ここでは必要な二標数の場合を、整数の行列式を分類して導く。}
+\section{すべての対の和をそろえる}\label{pairs}
+以下 $t=p$ は素数、$q$ は $p$ より大きい素数で、$M=p+1,r=p+2$ とする。$a_0,a_{e_1},\ldots,a_{e_M}$ を $b_0,b_1,\ldots,b_M$ と書く。これらは整数上の基底である。立方体で向かい合う二点に対応する列の和は、いつも
+\[h=(2,1,\ldots,1)^{\mathsf T}=-(p-1)b_0+\sum_{i=1}^M b_i.\]
+従って全列を $(b_i,h-b_i)$ の $r$ 対にまとめられる。$h$ のこの基底における成分を $\beta_i$ とする。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\i in {0/0,2.7/1,5.4/2,9.4/M}{
+\node[blk,minimum width=18mm](a\i)at(\x,1.6){$b_{\i}$};
+\node[alt,minimum width=18mm](b\i)at(\x,0){$h-b_{\i}$};
+\draw[slate,dashed](a\i)--(b\i);}
+\node at(7.4,.8){$\cdots$};
+\draw[coral,very thick](-1.07,-.55)rectangle(1.07,2.15);
+\end{tikzpicture}
+\captionof{figure}{一列ずつ選ぶ場合と、上下とも選んだ対がある場合に分ける。色は上段と下段を表す。}
+\end{panel}
+$r$ 列からなる正方行列を作る。二つ以上の対で上下をともに採ったなら、それらの和が等しいという関係があり、行列式は零となる。
+ちょうど一つの対で上下とも採れば、一つの番号 $j$ が欠ける。二重に取った対の片方を和 $h$ に替え、ほかの $h-b_i$ はこの $h$ から引いて $b_i$ にできる。よって絶対行列式は $\abs{\beta_j}$、すなわち $1$ または $p-1$。いずれの素数でも消えない。
+\section{各対から一列ずつ取る}\label{transverse}
+下段を採用した番号の集合を $D$ とする。下段を採った列に $-1$ を掛けると、基底表示では単位行列の第 $i$ 列から $i\in D$ のときだけ $\beta$ を引いた行列になる。
+\begin{lemma}[一つずつ取ったときの絶対行列式]
+$k=\#(D\setminus\{0\})$ とすれば
+\[\left|1-\sum_{i\in D}\beta_i\right|=\begin{cases}\abs{1-k}&0\notin D,\\ \abs{p-k}&0\in D.\end{cases}\]
+が絶対行列式である。
+\end{lemma}
+\begin{proof}
+列の多重線形性で展開する。どの列も単位列を選んだ項は一。$-\beta$ を一列だけ使うと寄与は $-\beta_i$、二列以上使う項は同じ列があって消える。
+\end{proof}
+$0\le k\le p+1$ だから零でない絶対行列式は高々 $p$。しかも $p$ に等しいのは次の二つだけである。
+\begin{center}\small\begin{tabular}{ccl}\toprule $0\in D$ か&$k$&選んだ頂点\\\midrule いいえ&$p+1$&$0$ とすべての $\vv-e_i$、すなわち $\Ev$\\はい&$0$&$\vv$ とすべての $e_i$、すなわち $\Od$\\\bottomrule\end{tabular}\end{center}
+これが列の独立性が違う二つの基底候補である。$q>p$ という条件が、ほかの小さい整数が法 $q$ で消える可能性を除いている。
+\begin{example}[$p=3$ の全五列選択]
+十列から五列を選ぶ $252$ 通りを調べる。二重の対がちょうど一つなら、欠ける番号に五通り、二重の番号に四通り、残りに $2^3$ 通りがある。うち $32$ 通りで番号零が欠け、絶対行列式は二。各対から一列ずつの $32$ 通りには上の式を使う。
+\begin{center}\small\begin{tabular}{crrrr}\toprule 絶対行列式&0&1&2&3\\\midrule 二重の対が二つ以上&60&0&0&0\\二重の対が一つ&0&128&32&0\\各対から一列&8&14&8&2\\合計&68&142&40&2\\\bottomrule\end{tabular}\end{center}
+\end{example}
+\section{列数が違う場合も調べる}\label{allsets}
+\begin{theorem}[一分割の性質]
+$X\subseteq E_p$ について
+\[f_q(X)-f_p(X)=\begin{cases}2&X=\Ev\ \text{または}\ \Od,\\0&\text{それ以外}.\end{cases}\]
+\end{theorem}
+\begin{proof}
+列数 $r$ 未満の独立集合を考える。$\F_q$ で独立なら、全列を使ってその集合を $r$ 本の基底に延ばせる。もし延ばした先が例外の二つのいずれかなら、その中の元の集合にない一本を外す。残る $r-1$ 本のうち一つについて対の相手を加えれば、二重の対が一つだけの基底になる。従って元の集合は $\F_p$ でも独立である。逆に $\F_p$ 上の基底はすべて $\F_q$ 上でも基底なので、より小さい独立集合にも同じことがいえる。
+これで例外の二集合は $\F_p$ 上で階数 $r-1$ と分かる。さらに、その一つを真に含む集合では、余分な一本がどれか一対を二重にする。その対でない別の一本を除いてもとの $r$ 本と追加分から $r$ 本を選び直せば、両標数で基底である。どちらの例外も含まない集合は内部で選べる独立集合が二つの体で同じである。
+従って $d_q(X)-d_p(X)$ は二つの例外でだけ一となる。補集合を取ると例外は入れ替わり、第1章の $f$ の式で差は二になる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){最大の小行列式\\絶対値が $p$};\node[alt,text width=31mm](b)at(4.6,0){階数の差は一\\各側で発生};\node[blk,text width=31mm](c)at(9.2,0){切断の差は二\\一組の分割};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二つの集合は互いに補集合なので、左右の順を問わない切断としては一つである。}
+\end{panel}
+\exercises
+\begin{exercise}
+$p=2$ で二重の対が一組なら絶対行列式はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$\abs{\beta_j}$ はどの $j$ でも一である。
+\end{proof}
+\begin{exercise}
+$p=5$、$0\in D$、$k=2$ のとき絶対行列式はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$\abs{5-2}=3$ となる。より小さい素数三では消える。
+\end{proof}
+\begin{exercise}
+例外での $f_p$ と $f_q$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$2(r-1)-r=p$ と $2r-r=p+2$。
+\end{proof}
+\begin{exercise}
+$p=3$ で $r=5$ のうち、二重の対が二つある選択を直接数えよ。
+\end{exercise}
+\begin{proof}[解答]
+二重の二組を五組から選び、残り三組から一組を選び上下を決める。$\binom52\cdot3\cdot2=60$。
+\end{proof}
+\chapter{一つの分割を積分に残す}\label{c3}
+\Cl{原典 p.5 式（2.3）、pp.8–10 定理3.1（1）。算術テンソル幾何のどこを使うかを確かめる。}
+\section{超平面を動かす}\label{integral}
+各頂点を空間内の点に写す $x:E_p\to\R^d$ を選ぶ。同じ位置に来た添字に対応する因子は一つに束ねる。$g\in\R^d$ とし、$g\cdot x(v)$ を各点の高さと呼ぼう。切断の集合は
+\[X(g,\tau)=\{v:g\cdot x(v)>\tau\}.\]
+$\tau$ を下げていくと、高い点から順に集合に入る。同じ高さの点は一緒に入る。
+\begin{theorem}[ガウス切断公式を部分群に使う]
+\atgref{文献 [8] 付録A、p.92 定理A.1} を使う。部分群のテンソル $T_C$ のユークリッド空間上のスペクトル汎関数の値は
+\[H_C(x)=\frac{\sqrt{2\pi}}2\,\E_g\!\int_{\R}\lp r_C(X(g,\tau))\,d\tau,\]
+ここで $g$ の各成分は独立な標準正規変数である。この対象では右辺が汎関数の選び方にもテンソルを読む体にもよらない。
+\end{theorem}
+$X$ が空か全体なら行列の階数は一。従って最小の高さから最大の高さまでを積分すれば足りる。一方、積分の区間の長さは $\norm g$ に点集合の直径を掛けた量以下である。階数は有限個の値しか取らず、平均は有限である。
+\begin{example}[一つの方向]
+高さが $0,2,2,5$ なら、最大の一点だけを上に残す切断を長さ三、上の三点を残す切断を長さ二だけ数える。二点だけを上に残す切断は一度も現れない。
+\end{example}
+\section{しきい値の幅を取る}\label{interval}
+原典の規格化を使う。以後 $p<q$ は素数である。
+\[\ggap(x)=\frac{H_{C_p(\F_q)}(x)}{\lp q}-\frac{H_{C_p(\F_p)}(x)}{\lp p}.\]
+第2章から、差の積分に寄与するのは $\Ev,\Od$ の二つだけである。上側に $\Od$ が残るためには $\Ev$ の最大値以上、$\Od$ の最小値未満のしきい値を取る。該当する区間の長さを
+\[m(g)=\pos{\min_{v\in\Od}g\cdot x(v)-\max_{u\in\Ev}g\cdot x(u)}\]
+と書く。ここで $a_+=\max(a,0)$ とする。
+\begin{panel}
+\begin{tikzpicture}[x=0.97cm,y=1cm]
+\foreach \y/\w in {1.42/{順序が分かれる},0/{順序が混じる}}{\draw[ax](0,\y)--(9,\y) node[right]{$\tau$};\node[anchor=east,font=\small]at(-.1,\y){\w};}
+\fill[sand](2.8,1.2)rectangle(4.9,1.64);
+\draw[tealbook,thick](.45,1.42)--(2.8,1.42) (.45,0)--(5,0);
+\draw[coral,thick](4.9,1.42)--(8,1.42) (3,-.05)--(8,-.05);
+\draw[<->,>=Stealth](2.8,1.9)--(4.9,1.9)node[midway,above]{$m(g)$};
+\foreach \i in {.45,1,1.6,2.8}{\fill[tealbook](\i,1.42)circle(2.4pt);}
+\foreach \i in {4.9,6,7.7,8}{\fill[coral](\i,1.42)circle(2.4pt);}
+\foreach \i in {.45,1,3.8,5}{\fill[tealbook](\i,0)circle(2.4pt);}
+\foreach \i in {3,4.4,7.7,8}{\fill[coral](\i,-.05)circle(2.4pt);}
+\node[below]at(4,-.1){$m(g)=0$};
+\end{tikzpicture}
+\captionof{figure}{青緑が $S_+$、朱が $S_-$。上の図で薄い帯の左端はしきい値に使えるが、右端は使えない。}
+\end{panel}
+逆向きに分ける幅は $m(-g)$。各切断の差は二で、$g$ と $-g$ は同じ分布を持つ。従って
+\begin{align*}
+ \ggap(x)&=\frac{\sqrt{2\pi}}2\,\E_g[2m(g)+2m(-g)]\\
+ &=2\sqrt{2\pi}\,\E_g m(g).
+\end{align*}
+これで $q$ の値は完全に消えた。幅を片向きに限った後にも係数二が残ることに注意しよう。
+\section{二つの凸包を見る}\label{separation}
+$A=\conv x(\Ev)$、$B=\conv x(\Od)$ と書く。線形関数は凸結合を保つので、最大値と最小値は凸包を取っても変わらない。
+\begin{prop}[幅の平均が正になる条件]
+$\ggap(x)>0$ と $A\cap B=\varnothing$ は同値である。
+\end{prop}
+\begin{proof}
+両方に入る点 $c$ があれば、$\min_{b\in B}g\cdot b\le g\cdot c\le\max_{a\in A}g\cdot a$。常に幅は零である。
+交わらないとする。二つの凸包はコンパクトだから、最短距離を与える $a_0,b_0$ を取れる。$g_0=b_0-a_0$ と置く。任意の $a\in A$ に対し、$a_0+s(a-a_0)$ と $b_0$ の距離の二乗は $0\le s\le1$ で $s=0$ のとき最小である。右微分を取ると $g_0\cdot(a-a_0)\le0$。同様に $g_0\cdot(b-b_0)\ge0$。よって $m(g_0)=\norm{g_0}^2>0$。
+有限個の連続関数の最大値と最小値は連続なので、この不等式は開近傍で保たれる。ガウス密度はそこで正である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\filldraw[fill=mist,draw=tealbook,thick](-1,0)--(2,0)--(2,1.6)--(.5,2.2)--cycle;
+\filldraw[fill=sand,draw=coral,thick](4,.8)--(7,-.3)--(8,1.5)--(6,2.1)--cycle;
+\foreach \x in {2,4}{\draw[dashed,slate](\x,-.4)--(\x,2.35);\fill(\x,.8)circle(2pt);}
+\draw[go](2,.8)--(4,.8)node[midway,above]{$g_0$};
+\node[left]at(2,.8){$a_0$};\node[right]at(4,.8){$b_0$};
+\node at(.45,1.06){$A$};\node at(6.18,1){$B$};
+\end{tikzpicture}
+\captionof{figure}{点線は最短線分に垂直な支持直線。両者の間にしきい値を選ぶ。}
+\end{panel}
+\exercises
+\begin{exercise}
+$x$ の全点を $b$ だけ平行移動したとき $m$ はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+どちらの極値にも $g\cdot b$ が加わり、差は変わらない。
+\end{proof}
+\begin{exercise}
+$\Ev$ 全体を零、$\Od$ 全体を実数 $a>0$ に置く。差を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$m(g)=a(g)_+$。$\E(g)_+=1/\sqrt{2\pi}$ なので $2a$。
+\end{proof}
+\begin{exercise}
+$g_0$ を単位ベクトルに取り直すときの分離の幅は何か。
+\end{exercise}
+\begin{proof}[解答]
+正の倍率には幅も同じ倍率で従う。従って $\norm{g_0}$、すなわち凸包間の距離。
+\end{proof}
+\begin{exercise}
+$A$ と $B$ が一点だけで接していれば差は正か。
+\end{exercise}
+\begin{proof}[解答]
+零である。その一点を $c$ とすれば、どの方向にも正の幅を作れない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{立方体のままでは見えない}\label{c4}
+\Cl{原典 pp.6–8 定理2.1（2）（3）。中心を二通りに作り、射影の順序を二通りに分ける。}
+\section{対角線上の共通部分}\label{radon}
+$x(v)=v$ とする。$M=p+1$ 個の $\vv-e_i$ の平均は $p\vv/(p+1)$。これと零を結ぶ線分は $S_+$ の凸包に含まれる。同じように $e_i$ の平均と $\vv$ を結ぶ線分は $S_-$ の凸包に含まれる。二つは重なっている。
+\begin{panel}
+\begin{tikzpicture}[x=9cm,y=1cm]
+\draw[ax](-.04,0)--(1.08,0)node[right]{$s$};
+\foreach \i/\n in {0/0,.25/{1/(p+1)},.5/{1/2},.75/{p/(p+1)},1/1}{\draw[slate](\i,.08)--(\i,-.08)node[below]{$\n$};}
+\fill[mist](.25,.1)rectangle(.75,1.98);
+\draw[tealbook,very thick](0,1.6)node[left]{$S_+$}--(.75,1.6);
+\draw[coral,very thick](.25,.55)--(1,.55)node[right]{$S_-$};
+\foreach \i in {0,.75}{\fill[tealbook](\i,1.6)circle(2pt);}
+\foreach \i in {.25,1}{\fill[coral](\i,.55)circle(2pt);}
+\draw[dashed](.5,.1)--(.5,1.96);
+\end{tikzpicture}
+\captionof{figure}{対角線 $s\vv$ 上の二つの線分を上下に分けて表示した。目盛りの位置は $p=3$ の場合である。}
+\end{panel}
+中心 $\vv/2$ は各側の全頂点に正の係数を付けて表示できる。
+\[\frac{p-1}{2p}\,0+\sum_i\frac{\vv-e_i}{2p}=\frac{\vv}2=\frac{p-1}{2p}\vv+\sum_i\frac{e_i}{2p}.\]
+両辺で係数の和は一である。従って行列 $L$ とベクトル $b$ が何であっても $x(v)=Lv+b$ としたときに $L\vv/2+b$ は共通点であり、第3章から $\ggap(x)=0$ である。
+\notice{規格化の意味}{等しいのは $H/\lp\abs R$。例えば体の大きさが二から三に変われば、値 $H$ 自体が変わっても矛盾しない。}
+\section{どの四点目が入るか}\label{order}
+$p=2$ で実際の値を求めよう。立方体の各軸の入れ替えや $v_i\mapsto1-v_i$ は一次式の定数項と係数を可逆に変換する。従って符号を保つ。座標を裏返したときに高さに加わる定数も幅に影響しない。等号が成り立つ確率零の方向を除き、$g$ の成分の絶対値を大きい方から $a>b>c>0$ と並べてよい。
+\begin{center}\small\begin{tabular}{crrrrrrrr}\toprule 順位&1&2&3&4&5&6&7&8\\\midrule $a>b+c$&111&110&101&100&011&010&001&000\\$a<b+c$&111&110&101&011&100&010&001&000\\\bottomrule\end{tabular}\end{center}
+どちらでも $111,110,101,011$ に一次式の値を指定すれば、係数が順に求まる。実際、$111$ の値から残りのそれぞれの値を引けば各変数の係数となる。対して $100$ の値は $110$ と $101$ の和から $111$ の値を引いて決まる。
+\begin{panel}
+\begin{tikzpicture}[x=.91cm,y=1cm]
+\node[blk](a)at(0,0){$111$};\node[blk](b)at(2,0){$110$};\node[blk](c)at(4,0){$101$};
+\node[alt](d)at(6.7,.79){$100\to011$\\第五が自由};\node[blk](e)at(6.7,-.82){$011\to100$\\第四が自由};
+\node[blk](f)at(10,0){全係数が\\定まる};
+\draw[go](a)--(b);\draw[go](b)--(c);\draw[go](c)--(d);\draw[go](c)--(e);\draw[go](d)--(f);\draw[go](e)--(f);
+\end{tikzpicture}
+\captionof{figure}{第四、第五の二点をともに加えた段階で全体が決まる。二点の順序によって、四点までの自由な文字数が変わる。}
+\end{panel}
+\section{二つの計算が同じ式になる}\label{sumwidth}
+$L=\lp N$ とする。最初の $j$ 点の射影は $j\le3$ なら $N^j$ 通り、$j\ge5$ なら $N^4$ 通りである。第1章の自己双対性を使うと七つの隙間に掛ける切断の対数階数を $L$ で割ったものは次の通り。
+\begin{center}\small\begin{tabular}{cccccc}\toprule $a$ の条件&最初の三つ&中央&最後の三つ&第三の幅&中央の幅\\\midrule $a>b+c$&$1,2,3$&2&$3,2,1$&$c$&$a-b-c$\\$a<b+c$&$1,2,3$&4&$3,2,1$&$a-b$&$b+c-a$\\\bottomrule\end{tabular}\end{center}
+最初の二つの幅は $c,b-c$ である。後半は前半の逆順だから、第三と中央の幅を表から入れると、切断積分を $L$ で割ったものはそれぞれ
+\begin{align*}
+ 2\{c+2(b-c)+3c\}+2(a-b-c)&=2(a+b+c),\\
+ 2\{c+2(b-c)+3(a-b)\}+4(b+c-a)&=2(a+b+c).
+\end{align*}
+絶対値を取った標準正規変数の平均は $\sqrt{2/\pi}$。よって単位立方体では
+\[H_C(x)=\frac{\sqrt{2\pi}}2\,2L\cdot3\sqrt{2/\pi}=6\lp N.\]
+以上は任意の有限体か $R=\Z/N\Z$ で有効である。原典は各段階で新たに加わる自由度に高さを掛ける。本巻では切断を使い、順位の中央で値が違う様子を残した。
+\exercises
+\begin{exercise}
+$p=5$ のとき、二つの線分が重なる区間を $s$ で答えよ。
+\end{exercise}
+\begin{proof}[解答]
+$1/6\le s\le5/6$。
+\end{proof}
+\begin{exercise}
+$(a,b,c)=(7,4,2)$ で七つの幅を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2,2,2,1,2,2,2$。重み付きの和は $26$。
+\end{proof}
+\begin{exercise}
+$(a,b,c)=(5,4,2)$ にすると第四の点の影響はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$011$ が先に入る。幅は $2,2,1,1,1,2,2$、中央の重みは四で和は $22$。
+\end{proof}
+\begin{exercise}
+一辺を二倍に伸ばす相似拡大で何が変わるか。
+\end{exercise}
+\begin{proof}[解答]
+すべての高さの差が二倍になる。従って $12\lp N$ になる。
+\end{proof}
+\chapter{長方形で見分ける二つの四元}\label{c5}
+\Cl{原典 pp.8–11 定理3.1（2）、表2。分離による増分を先に求め、各切断で何ビット増えるかを後で調べる。}
+\section{列の端だけで決まる増分}\label{planar}
+$\Ev$ の凸包を $\{0\}\times[0,\ell]$、$\Od$ の凸包を $\{\eta\}\times[0,\ell]$ にする。まず $\eta,\ell>0$ とする。二次元の正規ベクトルを $g=\rho(\cos\theta,\sin\theta)$ とおく。上向きの成分が正なら右列の下端から左列の上端を引き、負なら右列の上端から左列の下端を引く。
+\[m(g)=\rho\pos{\eta\cos\theta-\ell\abs{\sin\theta}}.\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[tealbook,very thick](0,0)--(0,3);\draw[coral,very thick](3.8,0)--(3.8,3);
+\foreach \y in {0,1.25,2.22,3}{\fill[tealbook](0,\y)circle(2.6pt);}
+\foreach \y in {0,.82,2.15,3}{\fill[coral](3.8,\y)circle(2.6pt);}
+\draw[slate,dashed](0,3)--(3.8,0);\draw[<->,>=Stealth](-.5,0)--(-.5,3)node[midway,left]{$\ell$};
+\draw[<->,>=Stealth](0,-.3)--(3.8,-.3)node[midway,below]{$\eta$};
+\begin{scope}[shift={(6.4,1.42)}]
+\fill[sand](0,0)--(-51.7:2.1)arc(-51.7:51.7:2.1)--cycle;
+\draw[slate](-51.7:2.1)--(0,0)--(51.7:2.1);
+\draw[ax](-.7,0)--(3,0);\draw[ax](0,-1.7)--(0,1.9);
+\draw[go](0,0)--(26:2.65)node[right]{$g$};
+\draw(.78,0)arc(0:51.7:.78);\node at(38:1.18){$\theta_0$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左の点線に直交する向きが右の扇形の上端を決める。扇形の内部で右列だけを切り取れる。}
+\end{panel}
+$\theta_0=\arctan(\eta/\ell)$ と置く。角度は $(-\pi,\pi)$ に一様であり、これと独立に半径は密度 $\rho e^{-\rho^2/2}$、平均 $\sqrt{\pi/2}$ を持つ。第3章の係数にこの平均と $1/(2\pi)$ を掛けると一である。従って
+\begin{align*}
+ \ggap(x)&=2\int_0^{\theta_0}(\eta\cos\theta-\ell\sin\theta)\,d\theta\\
+ &=2(\sqrt{\eta^2+\ell^2}-\ell)=:D .
+\end{align*}
+$\ell=0$ なら $2\eta$、$\eta=0$ なら零であり、同じ式でよい。
+\section{八点を四隅へ配る}\label{corners}
+$p=2$ として、色で左右、第一ビットで上下を決める。隅ごとに二文字が置かれる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate,thick](0,0) rectangle(6.2,2.7);
+\node[blk]at(0,0){$000,\ 011$};\node[blk]at(0,2.7){$101,\ 110$};\node[alt]at(6.2,0){$010,\ 001$};\node[alt]at(6.2,2.7){$100,\ 111$};
+\node[left]at(-1.45,0){$v_1=0$};\node[left]at(-1.45,2.7){$v_1=1$};
+\draw[slate,dashed](3.1,-.33)--(3.1,3.1);
+\node at(0,1.34)[right,tealbook]{$S_+$};\node at(6.2,1.34)[left,coral]{$S_-$};
+\end{tikzpicture}
+\captionof{figure}{点線の切断だけが左右の色を分ける。対角の二隅と残りの二隅は直線で分けられない。}
+\end{panel}
+$R=\Z/N\Z$、$L=\lp N$、$e=\lp\gcd(2,N)$ と置く。$e$ は $N$ が偶数なら一、奇数なら零。集合と補集合を入れ替えても切断の値は同じなので、一隅と二隅の場合を計算すれば足りる。
+\begin{center}\small\begin{tabular}{lccc}\toprule 選択&零以外の Smith 不変因子&$\lp\abs{\pi_X C}$&$\lp r_C(X)$\\\midrule 一隅&$1,1$&$2L$&$2L$\\横に二隅&$1,1,1$&$3L$&$2L$\\対角に二隅&$1,1,1$&$3L$&$2L$\\縦に二隅&$1,1,1,2$&$4L-e$&$4L-2e$\\\bottomrule\end{tabular}\end{center}
+一隅の二列には値の違う行がある。これを先頭行と合わせれば行列式は $\pm1$。横は $v_1$ が一定、対角は $v_2=v_3$ または $v_2+v_3=1$ で、残る自由な二変数は四通りを走る。よって定数項も含め三つの係数が独立。縦だけは序章の行列式二であり、正の不変因子の積が二だから表の形となる。
+\section{周長にいくら加えるか}\label{cyclic}
+空でも全体でもない切断すべてに共通の $2L$ を取り出す。高さ全体の幅は $\eta\abs{g_1}+\ell\abs{g_2}$ なので、この部分の値は $2(\eta+\ell)L$ である。縦二隅の切断ではさらに $2(L-e)$ が加わる。前節の $D$ はこの切断だけに二を付けた値であった。
+\begin{theorem}[同じ文字数での差]
+\begin{align*}
+ H_{C_2(\Z/N\Z)}(x)&=2(\eta+\ell)L+D(L-e),\\
+ H_{C_2(\F_{2^k})}(x)&=2(\eta+\ell)k.
+\end{align*}
+\end{theorem}
+二式目では行列式二は零となり、独立な三列は残る。縦の切断も対数階数 $2k$ を持ち、追加分がない。$\Z/4\Z$ での二倍写像の像は二元、$\F_4$ では一元であることがこの差を作っている。
+\begin{example}[幅八、高さ十五]
+対角線は十七、$D=4$。$\Z/4\Z$ では $46\cdot2+4(2-1)=96$ だが、$\F_4$ では $46\cdot2=92$ となる。単位立方体に戻すと両方とも $12$ である。
+\end{example}
+\exercises
+\begin{exercise}
+幅三、高さ四で $D$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+対角線が五だから二。原典の二つの四元の例は $30$ と $28$ になる。
+\end{proof}
+\begin{exercise}
+$\Z/8\Z$ と $\F_8$ の値の差を $D$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$L=3,e=1$ だから $2D$。
+\end{proof}
+\begin{exercise}
+$N$ が奇数のとき、$H/L$ を二つの長さで書け。
+\end{exercise}
+\begin{proof}[解答]
+$2\eta+2\sqrt{\eta^2+\ell^2}$。縦の二辺が対角線二本に替わる。
+\end{proof}
+\begin{exercise}
+$\ell>0$ を固定して $\eta$ を小さくする。$D/\eta^2$ の極限は何か。
+\end{exercise}
+\begin{proof}[解答]
+有理化して $2/(\sqrt{\eta^2+\ell^2}+\ell)$ を得る。極限は $1/\ell$。
+\end{proof}
+\chapter{一つだけ座標を加える}\label{c6}
+\Cl{原典 pp.11–12 定理3.2。二色の距離を少しだけ変え、増分を一変数の正規積分にする。}
+\section{距離から必要な次元を知る}\label{lift}
+長方形では同じ位置に二点を置いた。今度はもとの $M$ 個の座標をそのまま残し、$\Od$ の点だけを一斉に高さ $\eta>0$ に移す。
+\[x_\eta(v)=(v,\eta\ind_{\Od}(v))\in\R^{M+1}.\]
+同じ色の二点間距離は変わらず、違う色なら距離の二乗が $\eta^2$ だけ増える。新しい座標の値が $\eta/2$ となる超平面が二色を分けるので、$\ggap(x_\eta)>0$ である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\c in {0/tealbook,2.25/coral}{\draw[draw=\c!70,fill=\c!7](-1,\y)--(5,\y)--(6,\y+.74)--(0,\y+.74)--cycle;}
+\draw[slate,dashed](-1,1.13)--(5,1.13)--(6,1.87)--(0,1.87)--cycle;
+\foreach \x/\y in {0/.18,1.45/.48,3.22/.24,4.68/.61}{\fill[tealbook](\x,\y)circle(2.6pt);}
+\foreach \x/\y in {.48/.39,1.94/.17,2.5/.55,4.44/.19}{\draw[slate!65,densely dotted](\x,\y)--(\x,\y+2.25);\draw[coral](\x,\y)circle(2.6pt);\fill[coral](\x,\y+2.25)circle(2.6pt);}
+\foreach \y/\n in {0/0,1.125/{\eta/2},2.25/\eta}{\node[right]at(6.22,\y+.35){$\n$};}
+\draw[ax](-1.65,0)--(-1.65,3.28);
+\end{tikzpicture}
+\captionof{figure}{もとの座標を板上に模式化した。白抜きは移動前の朱の点。二色間の距離は変化する。}
+\end{panel}
+\begin{prop}[新しい距離を保つ最小次元]
+$x_\eta$ の与える全距離をユークリッド空間で実現するには $M+1=p+2$ 次元が必要である。
+\end{prop}
+\begin{proof}
+$x_\eta(0)$ を基点とし、$e_1,\ldots,e_M,\vv$ に対応する点までの差を列に並べる。最後の列から初めの $M$ 本の和を引くと
+\[\det\begin{pmatrix}I_M&\vv\\\eta\vv^{\mathsf T}&\eta\end{pmatrix}=\eta-M\eta=-p\eta .\]
+従って差ベクトルはすべて独立である。別の配置でも差ベクトル $u_i$ の内積は
+\[\langle u_i,u_j\rangle=\tfrac12(\norm{u_i}^2+\norm{u_j}^2-\norm{u_i-u_j}^2)\]
+で距離から復元できる。Gram 行列の階数が同じなので、次元を下げられない。
+\end{proof}
+\section{持ち上げる前の重なり}\label{overlap}
+$g\in\R^M$、$S=\sum_i g_i$ とする。$\Od=\vv-\Ev$ だから
+\begin{align*}
+ z(g)&=\max_{u\in\Ev}g\cdot u-\min_{v\in\Od}g\cdot v\\
+ &=2\max(0,S-g_1,\ldots,S-g_M)-S\\
+ &=\max(-S,S-2g_1,\ldots,S-2g_M).
+\end{align*}
+この量は原典の $\Delta_{p+1}(g)$ である。もし $z(g)\le0$ なら $S\ge0$ で、すべての $g_i\ge S/2$。和を取れば $S\ge MS/2$。$M\ge3$ だから $S=0$、従って $g=0$ である。
+\begin{example}[符号の向きを替える]
+$M=3$ とする。$g=(2,1,1)$ なら $S=4$、$z=2$ だが、$-g$ では $S=-4$、$z=4$ となる。重なりは正ではあっても、向きを反転したとき一般には同じでない。
+\end{example}
+\section{新しい方向だけを先に平均する}\label{tail}
+新しい成分を $Z$ として $g$ から独立な標準正規変数に取る。$g$ 自体も各成分が独立な標準正規ベクトルとする。$\Od$ の各点に $\eta Z$ が加わるので第3章から
+\[\ggap(x_\eta)=2\sqrt{2\pi}\,\E_{g,Z}\pos{\eta Z-z(g)}.\]
+$g$ を固定し $z=z(g)$、$\phi$ を標準正規密度、$\bar\Phi(a)=\int_a^\infty\phi(s)\,ds$ とすれば
+\begin{align*}
+ \E_Z\pos{\eta Z-z}&=\int_{z/\eta}^\infty(\eta s-z)\phi(s)\,ds\\
+ &=\eta\phi(z/\eta)-z\bar\Phi(z/\eta).
+\end{align*}
+最後の等号は $\phi'(s)=-s\phi(s)$ による。あとは $g$ について平均すればよい。
+\begin{panel}
+\begin{tikzpicture}[x=1.25cm,y=1cm]
+\draw[ax](-2.6,0)--(4.5,0)node[right]{$s$};
+\fill[sand](1,0)--plot[smooth,domain=1:4,samples=80](\x,{2.1*exp(-.5*\x*\x)})--(4,0)--cycle;
+\draw[tealbook,thick]plot[smooth,domain=-2.5:4,samples=80](\x,{2.1*exp(-.5*\x*\x)});
+\draw[slate,dashed](1,0)node[below]{$z/\eta$}--(1,1.8);
+\draw[coral,thick](-2.3,.012)--(1,.012)--(3.4,2.05)node[above]{$(\eta s-z)_+$};
+\node[tealbook]at(-1.72,1.48){$\phi(s)$};
+\end{tikzpicture}
+\captionof{figure}{朱の折れ線と青緑の密度の積を積分する。淡色は積が正になる範囲。縦の尺度は別々に取った。}
+\end{panel}
+\exercises
+\begin{exercise}
+$p=3$ と $\eta=1/6$ の場合の行列式は何か。
+\end{exercise}
+\begin{proof}[解答]
+$-3/6=-1/2$、必要な次元は五。
+\end{proof}
+\begin{exercise}
+$z(g)$ は $g$ の正の定数倍にどう応じるか。
+\end{exercise}
+\begin{proof}[解答]
+線形関数の最大値だから $z(cg)=cz(g)$（$c>0$）。
+\end{proof}
+\begin{exercise}
+$z$ を固定し、条件付き平均を $\eta$ で微分せよ。
+\end{exercise}
+\begin{proof}[解答]
+二項で合成関数の微分による項が打ち消され、$\phi(z/\eta)$ が残る。従って平均は狭義増加。
+\end{proof}
+\begin{exercise}
+$\eta\to\infty$ で $\ggap(x_\eta)/\eta$ の極限を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$(Z-z/\eta)_+$ は $Z_+$ 以下で $Z_+$ に収束する。優収束定理から極限は $2\sqrt{2\pi}\E Z_+=2$。
+\end{proof}
+\chapter{小さな持ち上げと単体の体積}\label{c7}
+\Cl{原典 pp.11–13 定理3.2の小振幅側を、ここでは重なりの小さい領域の体積から求める。以下の一般の $p$ の計算と次項は本巻の補足である。}
+\section{重なりが一以下の領域を描く}\label{sublevel}
+$\eta$ を小さくすると、$Z$ が同じ値でも $z(g)$ がごく小さい方向にしか幅が残らない。$K=\{g:z(g)\le1\}$ を考えよう。第6章の最大値から次が分かる。
+\[g\in K\quad\Longleftrightarrow\quad S\ge-1,\quad g_i\ge(S-1)/2\quad(1\le i\le M).\]
+$y_i=g_i-(S-1)/2$ と変数を替える。$\sum y_i=(M-(M-2)S)/2$ なので、条件は
+\[y_i\ge0,\qquad \sum_i y_i\le M-1=p.\]
+変換の線形部分は $\vv$ の方向に $1-M/2$ 倍、直交する方向に一倍である。従って $K$ は有界な単体で、その体積は
+\[V_M=\frac{2p^M}{(p-1)M!}.\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[ax](-.5,0)--(3.4,0)node[right]{$y_1$};\draw[ax](0,-.3)--(0,3.15)node[above]{$y_2$};
+\draw[ax](0,0)--(-1.65,-1.16)node[left]{$y_3$};
+\filldraw[fill=mist,draw=tealbook,thick](2.6,0)--(0,2.6)--(-1.33,-.94)--cycle;
+\draw[dashed,slate](2.6,0)--(0,0)--(0,2.6) (0,0)--(-1.33,-.94);
+\node at(.43,.58){$p=2$};
+\end{scope}
+\draw[go](3.98,.78)--(5.26,.78)node[midway,above]{$y\to g$};
+\begin{scope}[xshift=6.25cm,yshift=-.91cm,scale=.74]
+\cubecoords\cubelines
+\draw[tealbook,thick](v111)--(v100)--(v010)--cycle (v111)--(v001)--(v100) (v001)--(v010);
+\foreach \i in {111,100,010,001}{\fill[tealbook](v\i)circle(2.7pt);}
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{$M=3$。左の座標単体を逆変換した右の $K$ は一辺二の立方体内の正四面体である。}
+\end{panel}
+たとえば $y=0$ は $g=\vv/(p-1)$、$y=pe_i$ は $g=pe_i-\vv$ に対応する。$p=2$ の四頂点は長さの二乗が三、異なる二頂点の内積が $-1$ である。
+\section{次数を決める一回の積分}\label{leading}
+$Z_+=\max(Z,0)$ とし、$F_M(\eta)=\ggap(x_\eta)$ と書く。固定した $g,Z$ について
+\[(\eta Z-z(g))_+=\eta\int_0^{Z_+}\ind_{\{z(g)\le\eta t\}}\,dt.\]
+この等号は両辺が同じ区間の長さを表すことによる。$g$ の積分域は $\eta tK$ だから、正規密度を入れ $g=\eta t w$ とすると
+\[F_M(\eta)=\frac{2\sqrt{2\pi}\,\eta^{M+1}}{(2\pi)^{M/2}}\,\E_Z\int_0^{Z_+}t^M\int_K e^{-\eta^2t^2\norm w^2/2}\,dw\,dt.\]
+積分の順序の交換は非負性による。$K$ 上で $\norm w$ は有界であり、$0\le1-e^{-a}\le a$（$a\ge0$）を使えば指数関数を一に替えたときの誤差は、外の係数を除き $O(\eta^2\E Z_+^{M+3})$。正規分布のモーメントは有限である。
+\begin{prop}[任意の素数での最初の項]
+$M=p+1$ のとき
+\[F_M(\eta)=A_M\eta^{M+1}+O(\eta^{M+3}),\qquad A_M=\frac{2\sqrt{2\pi}\,V_M\,\E Z_+^{M+1}}{(2\pi)^{M/2}(M+1)} .\]
+\end{prop}
+\begin{center}\small\begin{tabular}{ccccc}\toprule $p$&$M$&$V_M$&$\E Z_+^{M+1}$&最初の項\\\midrule 2&3&$8/3$&$3/2$&$\eta^4/\pi$\\3&4&$27/8$&$8/\sqrt{2\pi}$&$27\eta^5/(10\pi^2)$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$g$ の領域\\体積は $\eta^M$ に比例};\node[alt,text width=31mm](b)at(4.6,0){しきい値の幅\\もう一つ $\eta$};\node[blk,text width=31mm](c)at(9.2,0){正規密度\\原点で正};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{領域と幅の二つの要因から $M+1$ 乗が生じる。小さい幅を作る方向の頻度も必要である。}
+\end{panel}
+\section{四次の次に来る項}\label{second}
+さらに $t=uZ$（$Z>0$）と置く。$Z$ の積分では、正規密度の指数に $1+\eta^2u^2\norm w^2$ が掛かる。新変数を $Z\sqrt{1+\eta^2u^2\norm w^2}$ に取れば、$Z^{M+1}dZ$ の倍率が取り出せる。従って
+\[\frac{F_M(\eta)}{A_M\eta^{M+1}}=\E_{U,W}\!\left(1+\eta^2 U^2\norm W^2\right)^{-(M+2)/2}.\]
+ここで $W$ は $K$ に一様、独立な $U$ は区間 $[0,1]$ に密度 $(M+1)u^M$ を持つ。
+\paragraph{四面体の平均}
+$M=3$ とする。$W$ を四頂点の凸結合で表した係数を $\lambda_i$ とする。$\lambda_i\ge s$ の部分は相似比 $1-s$ の四面体なので、$\Pr(\lambda_i\ge s)=(1-s)^3$ である。従って $\E\lambda_i^2=2\int_0^1s(1-s)^3\,ds=1/10$。頂点の内積から
+\[\norm W^2=4\sum_{i=1}^4\lambda_i^2-1,\qquad \E\norm W^2=3/5,\qquad \E U^2=2/3.\]
+有界な変数の上で展開すると二次の係数は $-(5/2)(3/5)(2/3)=-1$。よって
+\[\ggap(x_\eta)=\frac{\eta^4}{\pi}\bigl(1-\eta^2+O(\eta^4)\bigr)\qquad (p=2).\]
+\begin{center}\small\begin{tabular}{crrr}\toprule $\eta$&$F_3(\eta)$&$F_3(\eta)/\eta^4$&$(1-\pi F_3(\eta)/\eta^4)/\eta^2$\\\midrule $1/2$&$0.01601902$&$0.256305$&$0.7792$\\$1/4$&$0.00117098$&$0.299772$&$0.9318$\\$1/8$&$0.00007652$&$0.313427$&$0.9819$\\$1/16$&$0.00000484$&$0.317072$&$0.9954$\\\bottomrule\end{tabular}\end{center}
+右端は一に近づく。数値は積分による検算で、誤差の次数の根拠はその上の展開である。
+\exercises
+\begin{exercise}
+$M=3$ の変数変換の絶対行列式は何か。
+\end{exercise}
+\begin{proof}[解答]
+$1/2$。座標単体の体積 $2^3/6$ の二倍が $K$ の体積となる。
+\end{proof}
+\begin{exercise}
+正規密度の微分を用いて $\E Z_+^5$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+部分積分で $\E Z_+^5=4\E Z_+^3=8\E Z_+=8/\sqrt{2\pi}$。
+\end{proof}
+\begin{exercise}
+$F_M(\eta)/(A_M\eta^{M+1})$ が一以下の理由を二通りに述べよ。
+\end{exercise}
+\begin{proof}[解答]
+指数関数を一で抑えてもよい。最後の平均の中が一以下であることからも分かる。
+\end{proof}
+\begin{exercise}
+$p=5$ で振幅を半分にしたとき、差の比は $\eta\downarrow0$ で何になるか。
+\end{exercise}
+\begin{proof}[解答]
+$M=6$ だから $(1/2)^7=1/128$。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{頂点と符号}
+\begin{indexsheet}
+\indexrow{cube}{Hamming-parity tetrahedra}{偶奇に対応する二四面体}{5 §2.2}
+\indexrow{cube}{affine functions}{一次式と定数を合わせた関数}{2 §1}
+\indexrow{two}{characteristic transition}{特定の標数での変化}{1 要旨}
+\indexrow{center}{affine blindness}{一次式の配置では消える差}{5 §2.2}
+\indexrow{general}{generalized cube codes}{限られた頂点を使う符号}{5 §2.2}
+\indexrow{general}{integer matrix}{整数の列を並べた行列}{5 §2.2}
+\indexrow{general}{duality weight vector}{符号の二群を定める重み}{5 §2.2}
+\indexrow{cutrank}{finite abelian groups}{文字を加えられる有限群}{3 §2.1}
+\indexrow{cutrank}{matrix rank}{二群にまとめた行列の階数}{3 §2.1}
+\indexrow{cutrank}{coset formula}{射影の個数による表示}{5 §2.1}
+\indexrow{dual}{orthogonal complement}{各語に直交する語の集合}{6 §2.2}
+\indexrow{dual}{weighted Gram identity}{重み付き内積の消滅}{6 T2.1}
+\indexrow{pairs}{column submatrix}{選んだ列からなる行列}{7 T2.1}
+\indexrow{transverse}{unimodular}{行列式の絶対値が一}{6 §2.2}
+\indexrow{allsets}{one-cut theorem}{一つの分割だけに現れる差}{6 T2.1}
+\end{indexsheet}
+\clearpage
+\section*{分離と平均}
+\begin{indexsheet}
+\indexrow{integral}{factors sharing a point}{同じ点にある因子}{3 §2.1}
+\indexrow{integral}{ordinary spectral functional}{通常のスペクトル汎関数}{3 §2.1}
+\indexrow{integral}{Gaussian cut formula}{正規ベクトルによる積分}{5 (2.3)}
+\indexrow{integral}{linear threshold}{高さを分けるしきい値}{5 (2.3)}
+\indexrow{interval}{normalized characteristic gap}{文字数で規格化した差}{8 (3.1)}
+\indexrow{interval}{positive part}{負の値を零とする部分}{8 §3.1}
+\indexrow{interval}{Gaussian symmetry}{向きを反転する対称性}{10 T3.1}
+\indexrow{separation}{compact convex hulls}{有限個の点の凸包}{10 T3.1}
+\indexrow{separation}{open cone}{正の幅を保つ方向の集合}{10 T3.1}
+\indexrow{radon}{midpoint}{対角線の中点}{7 (2.15)}
+\indexrow{radon}{diagonal segment}{二つの凸包に入る線分}{6 T2.1}
+\indexrow{radon}{affine map}{凸結合を保つ変換}{6 T2.1}
+\indexrow{order}{open cones}{高さの順序を固定した領域}{8 T2.1}
+\indexrow{order}{unimodular basis}{整数上で可逆な基底}{8 T2.1}
+\indexrow{sumwidth}{canonical unit three-cube}{一辺一の標準の立方体}{6 T2.1}
+\end{indexsheet}
+\clearpage
+\section*{長方形と持ち上げ}
+\begin{indexsheet}
+\indexrow{planar}{planar bipartite columns}{二色を平行な列に分ける配置}{9 T3.1}
+\indexrow{planar}{polar coordinates}{半径と角度による表示}{10 T3.1}
+\indexrow{corners}{four-corner rectangle}{八点を四隅に集めた長方形}{9 T3.1}
+\indexrow{corners}{Smith normal form}{整数行列の標準形}{10 T3.1}
+\indexrow{corners}{diagonal pair}{対角線上にある二隅}{10 T3.1}
+\indexrow{cyclic}{perimeter}{長方形の周長}{9 T3.1}
+\indexrow{cyclic}{cyclic ring}{整数を法で割った環}{9 T3.1}
+\indexrow{lift}{lift amplitude}{別の座標に動かす長さ}{11 §3.2}
+\indexrow{lift}{isometric embedding}{すべての距離を保つ写像}{11 T3.2}
+\indexrow{lift}{displacement vectors}{基点からの差ベクトル}{11 T3.2}
+\indexrow{overlap}{overlap}{向きに対する二群の重なり}{11 §3.2}
+\indexrow{tail}{standard normal density}{標準正規分布の密度}{11 T3.2}
+\indexrow{sublevel}{simplex}{独立な辺で張られる単体}{11 T3.2}
+\indexrow{leading}{quartic order}{振幅の四乗から始まる次数}{11 T3.2}
+\indexrow{second}{asymptotics}{振幅の極限での展開}{11 T3.2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Ruifeng Cao, \orig{\textit{Characteristic rigidity, affine blindness, and two-error wire-cost bounds for generalized cube codes}}（Hexagon 2612.05863v1）。
+
+\paragraph{一つの例外から始める}
+\orig{Ruifeng Cao の初版} の第2、3節が本巻の中心である。符号に関する前提と、配置を動かして得る結論を分けて読める。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&照合する内容&本巻\\\midrule pp.5–7 定理2.1&符号と射影の式&序章、第1、2章\\pp.7–8 式（2.15）以下&凸結合と立方体の値&第4章\\pp.8–11 定理3.1&分離と四隅の配置&第3、5章\\pp.11–13 定理3.2&持ち上げと小振幅&第6、7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{使った二つの結果}
+\songref{文献 [9]、第2版の補足 pp.S19–S20、命題8.2と補題8.3} が一分割の性質の出所である。第2章では最大サイズの小行列式を分類して直接に示した。素数対 $(2,3),(3,5),(5,7)$ では全列部分集合も調べた。
+\atgref{文献 [8]、2026年12月11日公開版の付録A、定理A.1} はその差を切断の積分に移す段階で使う。原典第4節の誤差を許す配線の下界には別に精度と近似の仮定がある。
+\paragraph{計算を比べる}
+原典は四次の項を方向の領域ごとに求める。第7章では単体の体積で代用し、次の係数も計算した。表の検算は四面体の重心座標を順に区間へ写し、$U$ とともに各変数で18点と24点の Gauss 積分を行った。第5章は四隅の空でない真部分集合14通りで不変因子を照合した。
+\notice{読後の問い}{同じ立方体で、最後の座標を $\eta\ind_{\Od}$ から $\eta(2\ind_{\Od}-1)$ に替えると、第7章の四次の係数はどう変化するか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
