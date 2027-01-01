@@ -1,0 +1,1085 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第73巻　算術テンソル幾何とe＋πの無理数度　v01},pdfsubject={近似の精度を同じ行列の二つの誤差で測る},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第73巻\quad 算術テンソル幾何とe＋πの無理数度}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.10603v1}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.10603v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\htn}{\operatorname{ht}}
+\newcommand{\Near}{\operatorname{Near}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\DX}{\mathcal D}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\archive}[1]{\href{https://elegancemath.com/papers/spectrum-lean-2026-12-28.zip}{#1}}
+\newcommand{\upstream}[1]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,73};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第73巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){e＋πの無理数度};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){近似の精度を同じ行列の二つの誤差で測る};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \x/\tag in {0/1,90/i,180/-1,270/-i}{
+\draw[white,opacity=.25] (0,0)--(\x:36);
+\draw[sea,line width=1.2pt] (\x:34)--(\x+90:34);
+\draw[-{Stealth[length=2.7mm]},white,line width=.8pt] (\x:34)--(\x+45:24.04);
+\fill[sun] (\x:34)circle(1.6mm);
+\node[white]at(\x:41){$\tag$};}
+\draw[densely dotted,white,opacity=.6](0,0)circle(24.04);
+\fill[white](0,0)circle(.85mm);
+\node[sea]at(0,7){$2\pi i$};
+\foreach \j in {0,...,5}{
+\draw[white,opacity=.22](-58,6*\j-15)--(58,6*\j-15);
+\fill[sea](-58,6*\j-15)circle(.82mm);
+\fill[sun](58,6*\j-15)circle(.82mm);}
+\foreach \j in {0,...,4}{\draw[sea,opacity=.75,->,>=Stealth](42,6*\j-15)--(55,6*\j-9);}
+\draw[sun,->,>=Stealth] (42,15)to[out=45,in=0](64,0)to[out=-90,in=15](60,-15);
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \left|e+\pi-\frac pq\right|\ \ge\ q^{-C}\qquad(q\ge q_0)$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $e+\pi$ を分数で表すなら、$293/50$ と $920/157$ のどちらを選ぶだろう。後者は分母が三倍ほどに増え、誤差はおよそ六十七分の一に減る。分母の大きさを考慮しても、よい近似になっている。
+
+このように急に精度の上がる瞬間が、どれほどの規模で繰り返し起こりうるか。小数をいくら長く計算しても、その先で起きることはわからない。そこで、よすぎる近似が一つ見つかったと仮定し、その分母から行列の大きさを決める。
+
+行列を作るのに使うのは、対数の値が一周で $2\pi i$ だけ変わるという事実である。分母を払うときには一周を細かい歩みに分け、階数を抑えるときには同じ一周を短い経路の組合せで読み直す。二つの計算が同じ行列を指すことに注目しよう。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Oleg Shumar, \orig{\textit{An explicit upper bound for the irrationality exponent of e + $\pi$}}（Hexagon 2612.10603v1）。2026年12月28日付。定理1、命題2・5・6、補題7を中心に扱う。\sourcepageref{掲載時の申告}によれば本文の大部分は AI が生成し、人による理解は一部に及ぶ。著者の形式検証の報告は第11節にある。ここでは定理1をこの原稿の主張として読む。
+\section*{前提と範囲}
+\bookref{6-シャヌエル予想}{第6巻}のシャヌエル予想から得る超越性と、近似の良さを測る問題の違いから始める。\bookref{2-技術的補題とその証明}{第2巻}の補間と階数の考え方を用い、有限段階の列に対する排除命題、局所データをまとめる定理、解析接続の評価は引用する。行列、複素対数、有限体の初歩を仮定する。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{菱形の四辺をたどると対数が一周分増える。右の六点は周波数の和を取った後、剰余類が一つずつ巡回する様子を表す。}
+\chapterfree{一つの近似が二つの評価に入るまで}\label{map}
+\noindent 最終章で突き合わせる条件を第1章で先に書いておく。第2、3章は数の組を列にする準備、第4、5章は解析接続を算術的に扱う準備である。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　近さの尺度}\\分母の二乗を掛けて比べ、指数の上限と端点での評価を区別する};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　排除命題}\\高さ、成分の誤差、捨てる階数をどの順で指定するかを調べる};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　一変数の補間}\\有限体で点を動かし\\二つの方向を読む};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　三本の列}\\微分を使って\\整数倍を取り出す};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　一周の行列}\\巡回移動を周波数に分けてテイラー係数に作用させる};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　共通分母}\\対数の積と\\二項係数を別々に数える};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　境界の列}\\近似する行列を固定し\\階数の損失を測る};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　指数の決定}\\代入に必要な精度と高さを一つの長さで満たして矛盾を得る};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第4章の法六の計算と第6章の幅三十二の例を先に試すとよい。前者は一周後の移動先、後者は移動で区間を飛び出す列を教えてくれる。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　どれだけ近ければよすぎるのか}\label{zero}
+\Cl{原典 pp.1–3、定理1と第2節。数表と小数の誤差保証は本巻の計算。}
+\section{二乗を掛けてから比べる}\label{nearby}
+$X=e+\pi$ と書く。整数 $p$ と正整数 $q$ に対し、誤差を $q^{-2}$ 単位で測る数を $R(p,q)=q\abs{qX-p}$ とする。分母の上限を決めて近い分数を探す問題と、分母ごとに違う物差しを当てる問題では、選ばれる分数も違う。
+\begin{center}\small\begin{tabular}{rrrr}\toprule $p$&$q$&$X-p/q$&$R(p,q)$\\\midrule 41&7&$+0.002731625$&$0.13385$\\293&50&$-0.000125518$&$0.31379$\\627&107&$+0.000061398$&$0.70294$\\920&157&$+0.000001871$&$0.04611$\\\bottomrule\end{tabular}\end{center}
+誤差の絶対値は下に行くほど小さい。ところが最初の三行の中で二乗を掛けた誤差が一番小さいのは最初の行である。最後の行で初めて、その値をさらに小さくできた。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=2.2cm,font=\small]
+\draw[ax](-.6,0)--(10,0)node[right]{$q$};
+\draw[ax](-.6,0)--(-.6,1.12)node[above]{$R$};
+\draw[slate,dashed](-.6,1)--(9.7,1)node[right]{$1$};
+\foreach \x/\q/\y in {0.4/7/.13385,3/50/.31379,6.42/107/.70294,9.42/157/.04611}{
+\draw[line width=2.5pt,tealbook](\x,0)--(\x,\y);
+\fill[coral](\x,\y)circle(2pt);\node[below]at(\x,0){$\q$};}
+\end{tikzpicture}
+\captionof{figure}{四つの分数の誤差をそれぞれの $q^{-2}$ で割った値。棒の高さには分母の違いが織り込まれている。}
+\end{panel}
+\begin{example}[計算を打ち切る位置]
+$a>1$ に対して $S(a)=\sum_{j=0}^{39}(-1)^j/((2j+1)a^{2j+1})$ と置く。交代級数の評価から $\arctan(1/a)$ は $S(a)$ と $S(a)+1/(81a^{81})$ の間にある。二倍角を二度使うと $\tan(4\arctan(1/5))=120/119$。ここから $\arctan(1/239)$ を引くと、角は第一象限にあり正接は一となる。従って
+\[\pi=16\arctan(1/5)-4\arctan(1/239).\]
+一方、$e$ の級数を $1/30!$ まで取れば残りは $2/31!$ 未満。負の項では上下を入れ替えてこれらの有理数を足すと
+\[5.859874482048<X<5.859874482049\]
+を得る。表の値はこの区間の両端で丸めを確かめられる。
+\end{example}
+\section{端点での不等式}\label{supremum}
+\begin{definition}[無理数度]
+無理数 $x$ に対し、任意に大きな正整数 $q$ について既約分数 $p/q$ で $\abs{x-p/q}<q^{-\nu}$ を満たすものがあるような実数 $\nu$ の上限を $\mu(x)$ とする。上に非有界なら $+\infty$ とする。
+\end{definition}
+\begin{theorem}[原典の定理1]
+$C=2^{3\cdot 2^{38}\cdot10^{2782}}$ とする。ある整数 $q_0\ge2$ が存在して
+\[\forall q\ge q_0,\quad\forall p\in\Z,\qquad \abs{X-\frac pq}\ge q^{-C}.\]
+ここで $q$ は整数であり、既約性は課さない。従って $X$ は無理数で $2\le\mu(X)\le C$。さらに $2^{2^{9281}}<C<2^{2^{9282}}$。
+\end{theorem}
+$q_0$ の数値は示されていない。最後の二重指数は $C$ を挟んでおり、$\mu(X)$ の下界として書いてあるのは $2$ である。
+
+上限が $C$ 以下なら、$C$ より大きな指数を使う近似は、指数を一つ固定するごとに有限個に限られる。ちょうど $C$ のところでも有限かどうかは上限の定義からは決まらない。例えば誤差が仮に $\frac12 q^{-C}$ となる列があれば、各 $\delta>0$ について終局的に $q^{-C-\delta}$ より大きいのに、常に $q^{-C}$ より小さい。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){\textbf{端点の式}\\全分子を許す};\node[alt,text width=31mm](b)at(4.6,0){既約分数に制限\\$\nu>C$ を除く};\node[blk,text width=31mm](c)at(9.2,0){上限の評価\\$\mu(X)\le C$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右に進む二段階で、未約分の分数と指数が等しい場合の情報が落ちる。}
+\end{panel}
+\section{下界二と有限性の違い}\label{pigeon}
+\begin{prop}[ディリクレの近似]
+$x$ が無理数なら $\abs{x-p/q}<q^{-2}$ を満たす既約分数の分母は非有界である。
+\end{prop}
+\begin{proof}
+$0,x,\ldots,Nx$ の小数部分を $[0,1)$ の長さ $1/N$ の半開区間に分ける。同じ区間にある二点を引くと $1\le q\le N$ と整数 $p$ が得られ、$\abs{qx-p}<1/N$。従って誤差は $1/(qN)$ 未満で、約分後の分母 $q'$ についても $(q')^{-2}$ 未満である。もし $q'$ が有界なら、$x$ の一以内の候補は有限個。そのどれとも一致しない $x$ に対し、誤差を $1/N$ 未満にし続けることはできない。
+\end{proof}
+代数的独立な二数の和は超越数である。和が代数的なら、その最小多項式の変数に二変数の和を代入して多項式関係ができてしまうからだ。しかし小数
+\[L=\sum_{j=1}^{\infty}10^{-j!}\]
+を考えよう。$k\ge2$ 項目までの切り捨ては末尾の数字が一で分母 $q_k=10^{k!}$ の既約分数であり、残りは $2q_k^{-(k+1)}$ 未満。小数の一の間隔は限りなく開き、循環しない。この無理数の無理数度は無限である。有理係数の多項式の値で近似を制限する次の演習から、これは超越数でもある。
+\exercises
+\begin{exercise}
+$41/7$ と同じ数を $82/14$ と書くと、$R$ は何倍になるか。
+\end{exercise}
+\begin{proof}[解答]
+誤差は一定で、分母の二乗は四倍になる。したがって $R$ は四倍になる。
+\end{proof}
+\begin{exercise}
+有理数 $x=a/b$ に対して、定理の端点の式と同じ式が成り立ちえない理由を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$b>0$ として $q=kb$、$p=ka$ を取る。$k$ を大きくしても左辺は零、右辺は正である。ここで未約分の分数を許したことが効く。
+\end{proof}
+\begin{exercise}
+次数 $d\ge2$ の実代数的数 $x$ について、整数係数の最小多項式 $F$ を使い $\mu(x)\le d$ を示せ。
+\end{exercise}
+\begin{proof}[解答]
+$q^dF(p/q)$ は非零整数。$\abs{x-p/q}\le1$ なら区間上の $\abs{F'}$ の上界 $M>0$ を使い $q^{-d}\le\abs{F(p/q)}\le M\abs{x-p/q}$。$\nu>d$ なら $q^{\nu-d}>M$ の範囲で近似は不可能である。
+\end{proof}
+\chapter{同じ列に課される三条件}\label{c1}
+\Cl{原典第3節 pp.3–6、命題2、表1。幾何の計算はその中の経路比較を抜き出したもの。}
+\section{成分が小さいことと階数が小さいこと}\label{small}
+$X$ を近似する話に、なぜ行列の階数が現れるのだろう。まず、例外をどこまで許すかの違いをつかんでおく。$m$ は正整数とする。
+\begin{definition}[成分の評価と階数を許す評価]
+行列 $T$ の各成分の絶対値が $e^h$ 以下であることを $\op{Small}(h,T)$ と書く。同じ形の $T,U$ に対し
+\[\Near(R,h;T,U)\iff \exists Z,\quad \rk Z\le R,\quad\op{Small}(h,T-U-Z)\]
+と書く。$Z$ の成分の大きさはここでは制限しない。
+\end{definition}
+例えば $J$ をすべての成分が一の四次正方行列とする。$T-U=10^{30}J+e^{-m}I_4$ とすれば、どの成分も大きい。しかし $J$ の像は $(1,1,1,1)^{\mathsf T}$ の張る直線なので $\Near(1,-m;T,U)$ である。逆に $T-U=e^{-m}I_4$ は全階数を持つが $\Near(0,-m;T,U)$ である。
+\begin{panel}
+\begin{tikzpicture}[x=5.5mm,y=5.5mm,font=\small]
+\foreach \s/\z in {0/A,8/B,16/C}{
+\begin{scope}[shift={(\s,0)}]
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+\ifnum\s=16\relax\fill[mist](\i,\j)rectangle++(1,1);\else\fill[sand](\i,\j)rectangle++(1,1);\fi}}
+\ifnum\s=8\relax\else
+\foreach \i in {0,...,3}{\fill[tealbook](\i+.5,3.5-\i)circle(2pt);}
+\fi
+\draw[slate,thin,step=1](0,0)grid(4,4);
+\end{scope}}
+\node at(6,2){$=$};\node at(14,2){$+$};
+\node at(2,-.8){$T-U$};\node at(10,-.8){$10^{30}J$};\node at(18,-.8){$e^{-m}I$};
+\end{tikzpicture}
+\captionof{figure}{橙の各升に同じ大きな数が入り、緑の点にだけ小さな値が加わる。除く成分は十六か所でも、除く像は一次元で済む。}
+\end{panel}
+\begin{lemma}[切り出し]
+$\Near(R,h;T,U)$ が成り立てば、同じ行と列を両行列から選んだ部分行列にも同じ評価が成り立つ。
+\end{lemma}
+\begin{proof}
+行を選ぶ射影を $P$、列を選ぶ座標部分空間の包含を $I$ とする。$PZI$ の像は $P(\im Z)$ に含まれ、誤差の各成分は元の誤差の成分である。行や列の並べ替えを付け加えても同様。
+\end{proof}
+任意の基底変換では成分を何個も足す可能性がある。原典で行列の並べ方と切る列の位置を細かく指定する理由の一つである。
+\section{長さを決める前に固定するもの}\label{stop}
+有限個の時刻と型に整数行列を割り当てたものを原典では board と呼ぶ。一回の指示に対応する列を、複数の座標系から読めるようにする。固定するのはこの表、法 $n$、数体 $K$、表現 $\rho$、読み出し位置、重みとその上限などである。すべてが任意に選べるわけではない。原典の配置の条件を満たして初めて次の命題を使える。
+
+本巻で使う値を
+\[s=10^{10},\quad b=10s^{124},\quad A=b^{50000},\quad \tau_m=m/1000\]
+と置く。長さ $m$ における入力は代数的なベクトル $u$ と複素行ベクトル $E$ である。位置、引数、符号から作る行列を原典にならって $X$ 型、$Y$ 型の文字と呼ぶ。単独の実数 $X=e+\pi$ とは区別する。
+\begin{prop}[原典命題2の適用形]
+指定された配置を一つ固定する。十分大きいすべての $m$ で、次の三条件を同時に実現する入力はない。
+\begin{enumerate}[leftmargin=2em]
+\item 評価点は互いに異なる。基準側と共役側の二つの座標変換も逆変換も成分は $e^{\tau_m}$ 以下。各共役と付随データに対し、埋め込んだ $X$ 型の成分も同じ上界を持ち、所定の次数変換後には目標との差が $e^{-Am}$ 以下になる。
+\item 指定された表現で、基準精度の倍率が一である移送行列の族が、所定の高さの範囲で得られる。共役による置換、基準との近さ、局所化の条件は第4〜6章で述べる。
+\item 位置と符号を固定して、全引数にわたる $X$ 型の全成分を一組にした高さが $\tau_m$ 以下。それぞれの $Y$ 型も高さが $\tau_m$ 以下。
+\end{enumerate}
+\end{prop}
+これは原典の \texttt{Tuned}、\texttt{Instrument} と高さ条件を、役割に沿って言い換えたもの。配置を定義する全条件、特に原典表2の算術的な条件を省いて独立の一般行列命題としては使えない。
+
+原典が呼び出す列の排除定理では、固定した表に対し閾値 $D_0$ を選んでから列を任意に動かす。ここで $D_m=b^{48000}m$、$\Lambda_m=D_m/b^{600}$、状態の集合を $S_m$ とする。表1で求める二つの誤差に対し、許す階数はいずれも $\#S_m/b^{600}$ である。
+\begin{center}\small\begin{tabular}{lcc}\toprule 読み方&成分の誤差の上限&構成で得る上限\\\midrule 基準の座標&$\exp(-D_m^{0.99})$&$\exp(-m/2)$\\共役側の指定部分&$\exp(-b^{1000}D_m)$&$\exp(-Am/2)$\\\bottomrule\end{tabular}\end{center}
+第一行では $D_m^{0.99}/m=b^{47520}m^{-0.01}\to0$ を使う。第二行では $b^{49000}m\le Am/2$ が初めから成り立つ。八つの行列の積で組み立てる列について、各因子の高さが $\Lambda_m/16$ 以下で $\log\#S_m\le\Lambda_m/16$ なら、積の高さは $8(\Lambda_m/16+\log\#S_m)\le\Lambda_m$。各積和の項数がこの対数を生む。二つの読み方で同じ積を使うことが決定的である。
+\section{経路の長さが指数に入る場所}\label{width}
+原典は二経路の排除、近似の排除、列の排除と進む。最初の段階でテンソルの支えを覆う多角形の周長の半分が効く。ここだけを具体的に追おう。$0<h\le1/10$ として
+\[w=(-1,0),\quad o=(0,-3h/2),\quad p=(1,-9h/8),\quad a=(2,0),\]
+さらに $b_*=(3,0),\ t=(4,0)$ を取る。$wo,ot$ の長さの和は $\sqrt{1+9h^2/4}+\sqrt{16+9h^2/4}\le21/4$。上辺の五を足して二で割ると幅の上限 $W_0=41/8$ を得る。
+\begin{panel}
+\begin{tikzpicture}[x=2cm,y=1.25cm,font=\small]
+\coordinate(w)at(-1,0);\coordinate(o)at(0,-1.5);\coordinate(p)at(1,-1.125);\coordinate(a)at(2,0);\coordinate(b)at(3,0);\coordinate(t)at(4,0);
+\fill[mist](w)--(o)--(t)--cycle;
+\draw[slate](o)--(w)--(t)--cycle;\draw[slate,dashed](o)--(b);
+\draw[tealbook,very thick](w)--(o)--(p)--(a)--(b);
+\foreach \u/\v in {w/w,a/a,b/b_*,t/t}{\fill[ink](\u)circle(1.7pt)node[above]{$\v$};}
+\foreach \u in {o,p}{\fill[coral](\u)circle(2pt)node[below]{$\u$};}
+\end{tikzpicture}
+\captionof{figure}{縦の単位を $h$ として拡大した図。緑の折れ線の最初の三辺について、高低差を二乗して足す。}
+\end{panel}
+$\sqrt{1+x^2}\le1+x^2/2$ により
+\[\abs{wo}+\abs{op}+\abs{pa}\le 3+\frac12\left(\frac94+\frac9{64}+\frac{81}{64}\right)h^2=3+\frac{117}{64}h^2.\]
+$N_0h^2=1$ なら、超過分を $10N_0$ 倍して三を足しても $681/32<22$。原典の相対階数 $s^{-42}$ の項に戻ると、$\log s>22$ より
+\[\frac{22-42\log s}{41/8}\le-8\log s.\]
+すなわち指数関数に戻した寄与は $s^{-8}$ 以下になる。別経路で得る節約とこの項を合わせ、原典はテンソル比較へ渡す。以上は定数の出所を示す計算である。重みを付けたネットワークの比較自体は引用している。
+\clearpage
+\exercises
+\begin{exercise}
+$T-U$ に対して階数 $r$、$U-V$ に対して階数 $s'$ を許し、成分誤差がそれぞれ $e^h$ 以下とする。$T-V$ の評価を与えよ。
+\end{exercise}
+\begin{proof}[解答]
+除く二行列を足すとその像は二つの像の和に含まれる。ゆえに $\Near(r+s',h+\log2;T,V)$。
+\end{proof}
+\begin{exercise}
+$\Near(0,0;T,0)$ を満たす二次行列で、左から行の和を作ると成分が一を超える例を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+全成分が一の行列でよい。第一行に第二行を足すと二となる。階数を保つ行基本変形でも成分の上限は変わりうる。
+\end{proof}
+\begin{exercise}
+$D_m^{0.99}\le m/2$ に十分な $m$ を一つ書け。
+\end{exercise}
+\begin{proof}[解答]
+$m^{0.01}\ge2b^{47520}$ を要求すればよい。したがって $(2b^{47520})^{100}$ で足りる。この一条件だけの閾値である。
+\end{proof}
+\begin{exercise}
+$W_0$ を大きく見積もり $11$ とした場合、同じ $-41\log s$ から指数 $-8$ は出るか。
+\end{exercise}
+\begin{proof}[解答]
+割って得るのは $-41/11$ であり $-8$ より大きい。分子の側でもより小さい階数を保証しなければ同じ結論を回復できない。
+\end{proof}
+\chapter{二つの数を一つの変数で扱う}\label{c2}
+\Cl{原典第4節 pp.6–9。混合分離評価、補間からの局所条件、有限個の素数を合わせる命題の使い分け。}
+\section{逆数と二つの比}\label{one}
+和 $X$ をまるごと分母に入れて
+\[r_0=\frac1X,\qquad x_0=\pi r_0,\qquad y_0=e r_0\]
+と置く。すると $x_0+y_0=1$ であり、$x_0,y_0$ はともに零と一の間にある。さらに $\omega=2\pi i$、$\theta=1/(2i)$ とすれば
+\[\theta\omega r_0=x_0,\qquad e r_0=y_0=1-x_0.\]
+第一の等式は閉路の周期を含み、第二の等式は指数関数の値を含む。いずれも未知の実数のべきとしては $r_0$ の一次である。この共通性を後で使う。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[slate,line width=.5pt](0,0)--(10,0);
+\draw[tealbook,line width=3pt](0,0)--(5.361,0);
+\draw[coral,line width=3pt](5.361,0)--(10,0);
+\foreach \x/\lab in {0/0,5.361/x_0,10/1}{\draw[ink](\x,-.12)--(\x,.12)node[above]{$\lab$};}
+\node[below]at(2.68,-.12){$\pi r_0$};\node[below]at(7.68,-.12){$e r_0$};
+\draw[ax](5,-.65)--(5,-.15);
+\node[below]at(5,-.65){$1/2$};
+\end{tikzpicture}
+\captionof{figure}{長さを和で割ると、左の部分の終点だけで右の部分も決まる。$\pi>e$ なので分点は中点の右側にある。}
+\end{panel}
+\begin{prop}[原典第4.1節の入力を仮定する]
+次数を $d$ 以下に制限した代数的数 $\alpha$ について、ある $c_d>0$ が存在し
+\[\abs{2\pi i/e-\alpha}\ge\exp\bigl(-c_d(1+\htn(\alpha))\bigr)\]
+とする。このとき $x_0$ は超越数である。
+\end{prop}
+\begin{proof}
+$2\pi i/e$ が代数的なら、その次数を $d$ とし、その数自身を $\alpha$ に取れる。右辺は正なので矛盾。ところが $2\pi i/e=2ix_0/(1-x_0)$ であるから、$x_0$ が代数的ならこの商も代数的になる。
+\end{proof}
+この入力は原典文献 [8] の混合分離評価の特殊化である。ここで得たのは、整数係数の非零多項式 $P$ なら $P(x_0)\ne0$ という性質。分離定数 $c_d$ の具体的な値は最後の指数に入らない。
+\section{二つの方向を保つ補間}\label{interp}
+一変数 $Z$ で
+\[d(Z)=1-Z,\quad u(Z)=-Z,\quad c(Z)=(1-Z)^2,\quad w(Z)=\frac{-Z}{1-Z}\]
+を使う。$z\ne1$ なら $d(z)w(z)=u(z)$、$d(z)(1-z)=c(z)$。二次元の座標を $(v_0,v_1)\mapsto(v_0+c(z)v_1,-c(z)v_1)$ と変える行列式は $-c(z)\ne0$ である。ここまでは有限体でも成り立つ。
+
+素数を近似の分子 $p$ と区別して $\ell$ と書く。$\F_\ell$ で零と一を除き、$J+1$ 個の相異なる $z$ を選ぶ。次数 $J$ 以下の多項式に対する評価は、行 $v_J(z)=(1,z,\ldots,z^J)$ を縦に並べた行列である。その核に属する多項式は次数より多くの根を持つため零。正方行列なので逆行列がある。
+\begin{example}[法十七、次数二]
+点 $2,3,5$ を使うと
+\[V=\vct{1&2&4\\1&3&9\\1&5&8},\quad \det V\equiv(3-2)(5-2)(5-3)=6\pmod {17}.\]
+$P(Z)=2+Z+3Z^2$ を当てると $P(2)=16$、$P(3)\equiv15$、$P(5)\equiv14$。この三つから元の三係数が戻る。一次式で三点を読めるとは限らず、二次まで用意する意味がある。
+\end{example}
+法 $\ell$ の円分指標の値を $\lambda$ とし、$z'=z/\lambda$ と置く。$\lambda=1,z$ を避ければ $z'\ne z,1$。$w(z')-w(z)=(z-z')/((1-z')(1-z))$ だから傾きも異なる。だが原典の二本の行は
+\[(0,1)\otimes v_J(z'),\qquad (1,w(z))\otimes v_J(z').\]
+後者の $w$ には元の点を入れる。多項式の対 $(P,Q)$ にこれらを当てると、$Q(z')$ と $P(z')+w(z)Q(z')$ が得られる。第二の値から第一の $w(z)$ 倍を引くと $P(z')$ が残る。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[blk](a)at(0,0){元の点 $z=3$\\$w(z)=10$};
+\node[alt](b)at(5,0){$z'=3/4=5$\\$v_2(5)=(1,5,8)$};
+\node[blk](c)at(10,0){$Q(5)$\\$P(5)+10Q(5)$};
+\draw[go](a)--node[above]{$\lambda=4$}(b);\draw[go](b)--(c);
+\draw[go,dashed](a.south)to[out=-30,in=-150]node[below]{係数 $10$ を保つ}(c.south);
+\end{tikzpicture}
+\captionof{figure}{$\F_{17}$ では $4\cdot5=3$。$w(5)=14$ を使うと、破線で運んだ係数を変えてしまう。}
+\end{panel}
+\section{良い共役の割合と一つの法}\label{primes}
+$\ell\ge17$ とし、$K=\Q(i)$ とする。$\ell$ 乗根を二乗に送る自己同型を一つ取り、その平方を $\sigma$ とする。$K/\Q$ は二次ガロア拡大だから $\sigma$ は $K$ を固定し、円分指標の値は四である。$G_K$ の任意の元に左から $1,\sigma,\sigma^2$ を掛けたときの値
+\[\lambda,\qquad4\lambda,\qquad16\lambda\]
+は互いに異なる。禁じた値は二個だけなので、少なくとも一つは使える。許される元の集合を $U_z$ とすると三つの平行移動が $G_K$ を覆う。正規化した $G_{\Q}$ のハール測度で $G_K$ は $1/2$ を占めるから $U_z$ の測度は少なくとも $1/6$。有限商から引き戻した集合なので開かつ閉である。
+\notice{共通部分を取る前に}{これは各 $z$ に対する主張である。異なる $z$ に対する事象の独立性も、同一の三候補の一つが全点に通用することも示していない。}
+
+原典の時刻の間隔は $s$。$L=s^{92}$、$N=Ls+2$、$J=3s^{124}$ と置く。$0\le k<L$ に対し $ks,ks+1,ks+2$ の読み取りを用意する。例えば
+\[2(N+1)(s^{31}+1)=2s^{124}+2s^{93}+6s^{31}+6\le J.\]
+$\tau=2^{35}$ とし、$\tau\le\log\ell\le2\tau$ の素数を $8bs^{30},b,b$ 個の三群に分ける。供給数は原典第4.3節のチェビシェフ評価に従う。この順に取った累積積を $n_1,n_2,n$ とすれば
+\[b\tau\le\log(n/n_2)\le2b\tau,\qquad \log(n/n_1)\le4b\tau.\]
+第一群だけで $\log n_1\ge8bs^{30}\tau$。従って $2s^{30}\log(n/n_1)\le\log n_1$。後から加える二群の影響を相対的に小さくできる。
+
+以上の計算と原典表2の残る条件の下で、同第4.4節の有限中国剰余定理を伴う構成を引用する。これは剰余の貼り合わせに加えて、基準側と測度 $1/s$ 以上の共役側で同じ読み出しを使えるようにする。結果として一つの表に対し、座標集合 $W$ と表現の次数に関する量が
+\[\#W\le b,\quad \log n\le8bs^{30}(2\tau+1),\quad D_R=n^{\#W}b^{110000},\quad d_\rho=n^{b^{110}}\]
+と取れる。いずれもこれから選ぶ分数によらない。
+\clearpage
+\exercises
+\begin{exercise}
+$w$ を二回合成するとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$1-w(z)=1/(1-z)$ だから $w(w(z))=z$。定義される範囲で単射になることもわかる。
+\end{proof}
+\begin{exercise}
+法十七で $z=3$、$\lambda=4$、$P(5)=14$、$Q(5)=2$ のとき、二本の行の出力と復元値を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+出力は $2,14+20\equiv0$。$0-10\cdot2\equiv14$ で $P(5)$ が戻る。第二の出力が零でも、二行の独立性は失われていない。
+\end{proof}
+\begin{exercise}
+同じ素数で $z=4$、初期の指標値が一なら、三候補のうち何が残るか。
+\end{exercise}
+\begin{proof}[解答]
+一と四が禁じられ、十六が残る。$4/16\equiv13$ は四とも一とも異なる。
+\end{proof}
+\begin{exercise}
+$\log n\le 8bs^{30}(2\tau+1)$ を群の大きさから示せ。
+\end{exercise}
+\begin{proof}[解答]
+各対数を $2\tau$ で抑えて足せば $16bs^{30}\tau+4b\tau$。$4\tau\le8s^{30}$ なので所望の形になる。
+\end{proof}
+\chapter{三本の列から整数を取り出す}\label{c3}
+\Cl{原典第5節 pp.9–10、補題3、式 (6)。分母の $y_0^{N+1}$ と微分の符号を一緒に追う。}
+\section{代数的な微分を一つ決める}\label{derive}
+以下 $x=x_0$、$y=1-x$、$w=-x/y$ と短く書く。$x$ は超越的という前章の入力により、$\Q(x)$ では多項式 $P$ に対して
+\[\DX(P(x))=xP'(x)\]
+と定められる。同じ値を表す異なる有理係数多項式がないからである。分数には商の微分を使う。特に
+\[\DX x=x,\qquad \DX y=-x=wy,\qquad \DX(x^j y^\ell)=(j+\ell w)x^jy^\ell.\]
+この微分は複素数の通常の位相に関する連続性を要求しない。$\pi$ や $e$ を通常の解析で定数とみなし、その比を微分する操作とは違う。
+
+原典では $\C$ 全体の $\Q$ 導分を取る。$x$ を超越基底に含め、他の基底元で値を零とすれば基底の生成する有理関数体に導分が入る。代数拡大上では、元 $\alpha$ の最小多項式を $F$、係数を微分した多項式を $F^\DX$ として
+\[\DX\alpha=-F^\DX(\alpha)/F'(\alpha)\]
+と値が強制される。標数零では分離的なので分母は消えない。この式で単拡大へ延長でき、一意性により延長は両立する。次の具体的な計算は $\Q(x)$ の中で済む。
+\begin{example}[一次の項が消える組合せ]
+$R=x^2y$ とすると $\DX R=2x^2-3x^3$。$wR=-x^3$ なので $(2+w)R$ と一致する。$\DX R-wR$ と差を取ると、$x$ に依存する係数 $w$ が消えて $2R$ になる。
+\end{example}
+\section{有限個の点を整数一つで分ける}\label{separate}
+$J_*=J+(N+1)d_{\rm base}$ とする。本例では $d_{\rm base}=2$ を使える。次数 $J_*$ 以下の係数列を三組並べた空間を考える。第一の組に作用する行と、残り二つの行を
+\[\chi_0(P)=\frac{P(x)}{y^{N+1}},\quad \eta_T=(T-w)\chi_0,\quad \psi_T=T^2\chi_0-\DX\circ\chi_0\]
+と定める。最後の導分は行の各成分に作用する。$P$ の係数が有理数のときに $\DX(\chi_0(P))$ と書いて計算できる。
+
+行全体を $E(T)=(\chi_0,\eta_T,\psi_T)$ とする。剰余類ベクトル $v\in(\Z/n\Z)^W$ の各成分を $0,\ldots,n-1$ の整数に持ち上げた列を $\wh v$ とし、評価点を $\lambda_v(T)=E(T)\wh v$ と置く。
+\begin{lemma}[原典補題3]
+ある整数 $T$ を選ぶと、すべての $\lambda_v(T)$ は互いに異なる。
+\end{lemma}
+\begin{proof}
+異なる二列の差を多項式の三つ組 $(P_0,P_1,P_2)$ とし、零でない最後の組の番号を $h$ とする。評価の差を $T$ の多項式とみると、$T^h$ の係数は $\chi_0(P_h)$。$x$ の超越性と $y\ne0$ からこれは零でない。よって一対ごとに除く整数は高々二個。対の総数は有限なので残る整数がある。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=.84cm,y=.66cm,font=\small]
+\foreach \j/\label in {0/0,1/1,2/2}{
+\draw[slate](0,\j)--(10,\j);
+\node[left]at(-.25,\j){$h=\label$};}
+\foreach \i in {0,...,10}{\draw[slate](\i,-.17)--(\i,.17);\node[below]at(\i,-.17){$\i$};}
+\foreach \x/\y in {3/1,1/2,8/2}{\draw[coral,thick](\x-.12,\y-.15)--(\x+.12,\y+.15)(\x-.12,\y+.15)--(\x+.12,\y-.15);}
+\draw[tealbook,rounded corners](4.7,-.24)rectangle(5.3,2.24);
+\node[right]at(10.4,1){$T$};
+\end{tikzpicture}
+\captionof{figure}{三対だけを取り出した模式図。上の二次式では整数根は高々二つ、定数の行にはない。全対に共通な白い場所を選ぶ。}
+\end{panel}
+ここで一度選んだ $T$ は動かさない。点の間の最小距離も正になるが、いかに小さいかは問わない。逆行列の大きさに影響するこの定数は、後に $q_0$ の側へ入る。
+\section{同じ単項式の三つの読み方}\label{columns}
+$0\le\ell\le N,\ 0\le j\le J$ とし、今度は具体的に
+\[P_0(Z)=Z^j(1-Z)^{N+\ell+1},\qquad P_1(Z)=-Z^{j+1}(1-Z)^{N+\ell}\]
+と置く。両者の次数は高々 $J+2N+1$。$R=y^\ell x^j$ とすると $\chi_0(P_0)=R$、$\chi_0(P_1)=wR$。三本の列と行 $E(T)$ の積を並べよう。
+\begin{center}\small\begin{tabular}{ccc}\toprule 列&行を当てた値&$R$ の係数\\\midrule $(P_0,0,0)$&$R$&$1$\\$(P_1,P_0,0)$&$wR+(T-w)R$&$T$\\$(0,-\ell P_0,P_0)$&$-\ell(T-w)R+T^2R-\DX R$&$T^2-\ell T-j$\\\bottomrule\end{tabular}\end{center}
+三行目で $\ell wR$ と $-\ell wR$ が消える。三つの係数はいずれも整数であり、どれかを $a$ と書く。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$a\theta^j Z^{\ell+j}$\\係数は $\Q(i)$};\node[alt,text width=31mm](b)at(4.6,0){$Z=r_0$ を代入\\$e^\ell\omega^j$ を掛ける};\node[blk,text width=31mm](c)at(9.2,0){$a y^\ell x^j$\\行と列の積};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{二つの定数を一つずつ $r_0$ と組ませる。変数の指数が $\ell+j$ なのはそのためである。}
+\end{panel}
+\begin{prop}[厳密な等式]
+選択された成分に $f_{\ell j a}(Z)=a\theta^jZ^{\ell+j}$ を入れ、他を零とすれば
+\[e^\ell f_{\ell j a}(r_0)\omega^j=aR.\]
+\end{prop}
+\begin{proof}
+左辺は $a(er_0)^\ell(\theta\omega r_0)^j$。第2章の二式を入れる。
+\end{proof}
+\begin{example}[$\ell=1,\ j=2,\ T=4$ での第三列]
+$a=16-4-2=10$、$\theta^2=-1/4$ より $f(Z)=-5Z^3/2$。これに $e(2\pi i)^2$ を掛け、$Z=r_0$ とすれば $10e\pi^2r_0^3=10yx^2$。$T=4$ は係数を試す値であり、全評価点の分離を確認した値ではない。
+\end{example}
+全列分の多項式を束ねたものが $f$ である。厳密な式を満たす点 $r_0$ から $q/p$ へ動くと、$f(q/p)$ の成分はすべて $K$ に入る。ここで得る算術的な扱いやすさと引き換えに生じる誤差を、第7章で数える。
+\exercises
+\begin{exercise}
+$\DX w$ を $x,y$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+商の微分から $(-xy+x\DX y)/y^2=-x(y+x)/y^2=-x/y^2$。
+\end{proof}
+\begin{exercise}
+評価点が $M$ 個なら、補題の証明から $T$ を非負整数のどこまで探せばよいか。
+\end{exercise}
+\begin{proof}[解答]
+除かれる整数は高々 $2\binom M2=M(M-1)$ 個。零からこの値までには一つ余る。これは探索範囲であって数値的に分離を判定する手続きまでは与えない。
+\end{proof}
+\begin{exercise}
+$\ell=0$ の第三列では微分はどこに残るか。
+\end{exercise}
+\begin{proof}[解答]
+$P_0=Z^j(1-Z)^{N+1}$ なので $\chi_0(P_0)=x^j$。第二組の項が消え、第三組が $T^2x^j-jx^j$ を出す。
+\end{proof}
+\begin{exercise}
+例の $f$ で $\abs{z},\abs{r_0}\le1$ のとき $\abs{f(z)-f(r_0)}$ を $\abs{z-r_0}$ で抑えよ。
+\end{exercise}
+\begin{proof}[解答]
+立方差を分解すれば、残る $z^2+zr_0+r_0^2$ の絶対値は三以下。従って上界は $(15/2)\abs{z-r_0}$ である。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{対数の一周を行列にする}\label{c4}
+\Cl{原典第6節 pp.10–12、補題4、命題5、式 (7)–(9)。この章の $x,y$ はシートの剰余類。}
+\section{四辺の対数を足す}\label{polygon}
+$1,i,-1,-i,1$ の順に線分で結んだ閉路を $\gamma$ とする。原点を除く平面の道に沿って対数の枝を連続に選び、終点と始点での値の差を $L(\gamma)$ と書く。始点で枝を変えると全体が $2\pi i$ の整数倍だけずれるので、差は同じである。道をつなげば差は足し算になる。
+
+第一辺は $z(v)=1+v(i-1)$、$0\le v\le1$。$\abs{z(v)}^2=2(v-1/2)^2+1/2$ なので原点を通らない。偏角は零から $\pi/2$ へ動き、両端の絶対値は一だから差は $\pi i/2$。他の辺は回転で得られ、差も変わらない。四辺の和は $\omega=2\pi i$ である。
+\begin{panel}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,font=\small]
+\foreach \i/\z in {0/1,90/i,180/-1,270/-i}{
+\draw[go](\i:1.35)--(\i+90:1.35);
+\node at(\i:1.65){$\z$};}
+\fill[coral](0,0)circle(1.5pt);
+\draw[ax](2.2,0)--(3.55,0)node[midway,above]{$L$};
+\draw[ax](4.3,-1.35)--(9.1,-1.35);
+\foreach \j in {0,...,4}{\fill[tealbook](4.3+1.06*\j,-1.35+.62*\j)circle(1.6pt);}
+\draw[tealbook,thick](4.3,-1.35)--(8.54,1.13);
+\foreach \j in {1,...,4}{\draw[slate,dashed](4.3+1.06*\j,-1.35)--(4.3+1.06*\j,-1.35+.62*\j);}
+\node[above]at(8.54,1.13){$2\pi i$};
+\node[anchor=west]at(4.22,1){対数の増分};
+\end{tikzpicture}
+\captionof{figure}{左では始点に戻る。右の点は各頂点までの累積増分で、頂点間の直線は値を結ぶ補助線である。}
+\end{panel}
+各辺を $u_0=42\,000\,000$ 等分し、全歩数を $t=4u_0$ とする。一歩の変位 $\eta$ は $u_0\eta\in\Z[i]$ で $\abs{\eta}=\sqrt2/u_0$。分母を数えるには前者を、誤差を数えるには後者を使う。
+\section{法が合成数でも使える射影}\label{fourier}
+$R_n=\Z/n\Z$、$\mc H=R_n^\times\times R_n$ と置き、シート $(g,x)$ を座標系 $z\mapsto gz+x$ と考える。$\chi(z)=\exp(2\pi i\wh z/n)$ と書く。$\wh z$ は $0$ から $n-1$ の代表で、指数関数の周期により $\chi$ は加法指標である。
+\begin{lemma}[周波数への分解]
+$r\in R_n$ に対し $P_r((g,x),(h,y))=\ind_{g=h}\chi(r(y-x))/n$ と置くと
+\[\sum_rP_r=I,\qquad P_rP_s=\ind_{r=s}P_r.\]
+\end{lemma}
+\begin{proof}
+$k\ne0$ なら $\sum_y\chi(ky)$ は $y$ を一だけずらしても同じだが、全体に $\chi(k)\ne1$ が掛かるので零である。$k=0$ では $n$。最初の式は $k=y-x$ の場合。積の式では第一座標を固定し、途中の添字を $y$ として
+\[(P_rP_s)_{xz}=\frac{\chi(sz-rx)}{n^2}\sum_y\chi((r-s)y)\]
+を使う。二度現れた $n$ の一つが消える。
+\end{proof}
+形の合う行列族に対し $\mc M(U)=\sum_rP_r\otimes U_r$ と書けば、$\mc M(U)\mc M(V)=\mc M((U_rV_r)_r)$ である。異なる周波数の積が消えるからだ。表現 $\rho$ と平行移動 $\sh$ を使い、整数 $a$ に対して
+\[T_a(\gamma)=\sum_r P_r\otimes\left[\exp\left(\frac{a\wh rL(\gamma)}n\right)\rho(\sh(aL(\gamma)))\right]\]
+と置くと、対数の加法性が行列の合成則になる。$L(\gamma)=j\omega$ のとき、指数関数は $\chi(ajr)$。行 $x$、列 $y$ に寄与するのは $y-x+aj=0$ の場合だけである。
+\begin{example}[法六の二周]
+$n=6,\ a=1,\ j=2$ なら入力 $y=5$ は $x=1$ に移る。$x=4$ を試すと位相の引数は $3r$ になり、$1,-1$ が三組できて零。$3$ は法六で単元ではないが、指標和は消える。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1.6cm,y=1.45cm,font=\small]
+\foreach \j in {0,...,5}{
+\node[blk,minimum width=8mm](u\j)at(\j,1.6){$\j$};
+\node[alt,minimum width=8mm](d\j)at(\j,0){$\j$};}
+\foreach \i/\j in {0/2,1/3,2/4,3/5}{\draw[go](u\i)--(d\j);}
+\foreach \i/\j in {4/0,5/1}{\draw[->,>=Stealth,coral,thick](u\i)--(d\j);}
+\node[left]at(-.45,1.6){$y$};\node[left]at(-.45,0){$x$};
+\end{tikzpicture}
+\captionof{figure}{上段の列から下段の行へ二つ進む置換。橙の二本だけが法六の端をまたぐ。}
+\end{panel}
+\section{二種類の三角行列}\label{taylor}
+$1$ の近くの正則な行列関数 $F$ について、$F(1+w)$ を掛けて $w^k$ 以上を捨てる作用を $J_k(F)$ と書く。$F(1+w)=\sum F_j w^j$ なら
+\[J_3(F)=\vct{F_0&0&0\\F_1&F_0&0\\F_2&F_1&F_0}.\]
+一方、中心を $\eta$ だけ動かし、四項から二項にする作用は
+\[\vct{1&\eta&\eta^2&\eta^3\\0&1&2\eta&3\eta^2}.\]
+これは $(w+\eta)^j$ の定数項と一次項を取ったもの。一般に添字 $i\le j$ で成分が $\binom ji\eta^{j-i}$ となる。乗算では低い次数から高い次数へ、中心の移動では高い次数から低い次数へ情報が流れる。
+
+長さ $M=2^tm$ から始め、歩くたびに長さを半分にする中心移動の積を $\tau_{m,t}$ とする。$1$ の近くで $\log1=0$ と選び
+\[F_{a,r}(z)=\exp\!\left(\frac{a\wh r}n\log z\right)\rho(\sh(a\log z))\]
+と置く。各周波数での始点の乗算、中央の移動、終点の逆向きの乗算を右から順に合成する。
+\[U_r=J_m(F_{-a,r})(I\otimes\tau_{m,t})J_M(F_{a,r}).\]
+原典の命題5は全体の長方形行列が $\mc M(U)$ になると述べる。実際、中央の作用はシートを変えないので、両端を周波数に分けてから掛け合わせると同じ $r$ の項だけ残る。各入力の最初の $m$ 列を選ぶ包含を $\iota$ とすれば、その切り出し $G_a$ の成分は
+\[\ind_{g=h}\sum_{r\in R_n}\chi(r(y-x))\frac{(U_r)_{(i,v),(j,\iota w)}}{n}.\]
+$i,j$ は表現の添字、$v,w$ は $0$ から $m-1$ までの次数である。係数を $\alpha_r$ と略記すれば $F(z)=\sum_r\chi(rz)\alpha_r$ から
+\[\alpha_h=\frac1n\sum_z F(z)\chi(-hz)\]
+と一意に復元できる。高さを評価したい係数が、解析的に作った行列の係数と確かに同じだとわかる。
+\clearpage
+\exercises
+\begin{exercise}
+菱形を逆向きにたどると、$a=1$ のシートはどう動くか。
+\end{exercise}
+\begin{proof}[解答]
+増分は $-\omega$。従って $x=y-1$ に移る。逆向きの一周との合成は恒等移動である。
+\end{proof}
+\begin{exercise}
+法六の例で周波数 $r=2$ の指標を $y=0,\ldots,5$ で足せ。
+\end{exercise}
+\begin{proof}[解答]
+$\zeta=\exp(2\pi i/3)$ として $2(1+\zeta+\zeta^2)=0$。$\zeta\ne1$ と $\zeta^3=1$ を使った。
+\end{proof}
+\begin{exercise}
+$1+2w+3w^2+4w^3$ の中心を $1/2$ だけ動かし、最初の二項を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+定数項は $1+1+3/4+1/2=13/4$、一次係数は $2+3+3=8$ となる。
+\end{proof}
+\begin{exercise}
+射影の積で $r=s$ の項が残ることを使い、$P_r$ の像を固定した $g$ ごとに求めよ。
+\end{exercise}
+\begin{proof}[解答]
+出力の $x$ 成分は $\chi(-rx)$ と入力に依存する一つのスカラーの積。入力 $\chi(-ry)$ を選べばそのまま出るので、像はこのベクトルが張る直線である。
+\end{proof}
+\chapter{すべての係数に一つの分母}\label{c5}
+\Cl{原典第7節 pp.12–13、式 (10)、命題6。最小公倍数の上界は原典文献 [9] による。}
+\section{階乗が残るか}\label{binomial}
+$F_{a,r}$ の最初の因子は $z^\lambda$、$\lambda=a\wh r/n$ である。$z=1+w$ での係数を $f_k$ と書けば $zf'(z)=\lambda f(z)$ から
+\[(k+1)f_{k+1}=(\lambda-k)f_k,\qquad f_0=1,\qquad f_k=\binom\lambda k.\]
+素直に分子を展開すると分母は $n^kk!$。これを $k$ に依存しない底の指数関数に置き換えたい。
+\begin{lemma}[一つの二項係数]
+整数 $u$ と正整数 $n$ について $n^{2k}\binom{u/n}{k}$ は整数である。
+\end{lemma}
+\begin{proof}
+素数 $\ell$ ごとに分母を調べる。$\ell\nmid n$ のとき、$u, u-n,\ldots,u-(k-1)n$ のうち $\ell^j$ で割れるものは少なくとも $\floor{k/\ell^j}$ 個ある。実際、添字の連続する $\ell^j$ 個ごとに剰余が一巡する。これを $j\ge1$ で足せば $k!$ に含まれる $\ell$ の個数以上。分子が零なら初めからよい。
+
+$\ell\mid n$ のときは分子からの寄与を無視しても、分母の付値は $k\ord_\ell n+\ord_\ell(k!)\le k\ord_\ell n+k\le2k\ord_\ell n$。すべての素数で分母が消えた。
+\end{proof}
+\begin{example}[半整数の三次係数]
+$\binom{1/2}3=(1\cdot(-1)\cdot(-3))/(2^3\cdot6)=1/16$。奇素数三は分子で消える。$2^{2\cdot3}=64$ を掛けると四で、必要最小限の分母を探す必要はない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1.25cm,y=.8cm,font=\small]
+\foreach \j/\n/\r in {0/1/1,1/-1/2,2/-3/0,3/-5/1,4/-7/2,5/-9/0,6/-11/1,7/-13/2,8/-15/0}{
+\node at(\j,1){$\n$};\node at(\j,0){$\r$};}
+\foreach \j in {2,5,8}{\draw[tealbook,thick,rounded corners](\j-.38,-.38)rectangle(\j+.38,1.38);}
+\foreach \j in {0,3,6}{\draw[slate](\j-.35,-.55)--(\j-.35,-.74)--(\j+2.35,-.74)--(\j+2.35,-.55);}
+\node[left]at(-.45,1){分子};\node[left]at(-.45,0){法三};
+\end{tikzpicture}
+\captionof{figure}{$u=1,n=2$ の九個の因子。三の倍数が三個、九の倍数が一個ある。これで $9!$ の三の付値四を説明できる。}
+\end{panel}
+\clearpage
+\section{対数の積では次数を並べる}\label{lcm}
+$\log(1+w)$ の正次数 $k$ の係数は $(-1)^{k+1}/k$。表現の行列成分が平行移動とその逆の座標の整数係数多項式で、次数が $d=d_\rho$ 以下であることを使う。平行移動に制限すると座標は定数または $a\log z$ の一次式だから、正次数の因子は高々 $d$ 個である。
+
+$L_0(k)=\lcm(1,\ldots,k)$、$L_0(0)=1$ とし、
+\[D(M,d)=\prod_{\nu=1}^dL_0\!\left(\floor{\frac M\nu}\right)\]
+とする。積に現れた次数を $k_1\ge\cdots\ge k_j\ge1$ の順に並べ、合計を $M$ 以下とする。$\nu k_\nu\le k_1+\cdots+k_\nu\le M$。従って $k_\nu$ は第 $\nu$ 因子を割り、$k_1\cdots k_j$ は $D(M,d)$ を割る。因子が共通の素因数を持っても、それぞれ別の場所を割り当てたので問題はない。
+\begin{example}[総次数六、三因子まで]
+$D(6,3)=60\cdot6\cdot2=720$。例えば $(3,2,1)$ には $60,6,2$、$(2,2,2)$ にも同じ三つの枠を当てられる。総次数を六以下にして実際に現れる積を列挙すると、一因子で $1,2,3,4,5,6$、二因子でさらに $8,9$、三因子の積はすべてこれまでに現れる。最小公倍数は $360$ である。
+\end{example}
+\begin{center}\small\begin{tabular}{ccc}\toprule 三因子の先頭&残りの次数&積\\\midrule $4$&$1,1$&$4$\\$3$&$2,1$ または $1,1$&$6,3$\\$2$&$2,2$ または $2,1$ または $1,1$&$8,4,2$\\$1$&$1,1$&$1$\\\bottomrule\end{tabular}\end{center}
+\begin{prop}[スペクトルの分母]
+第4章の $\alpha_r$ は $K$ の元であり、添字と引数 $a$ に共通な正整数
+\[\Delta=u_0^{tM}\, n^{4M+1}\,D(M,d)^2\]
+を掛けると代数的整数になる。
+\end{prop}
+\begin{proof}
+両端の乗算にそれぞれ $n^{2M}D(M,d)$ を用意する。片方の長さは $m$ だが $m\le M$ なのでこれで足りる。中央の一歩の係数は二項係数と $\eta$ のべきの積で、$u_0^M$ を掛けると $\Z[i]$ に入る。これを $t$ 回分取り、最後に周波数の射影に残った一個の $n$ を加える。有限和で共通分母は増えない。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){両端の乗算\\$n^{4M}D(M,d)^2$};\node[alt,text width=31mm](b)at(4.6,0){中央の移動\\$u_0^{tM}$};\node[blk,text width=31mm](c)at(9.2,0){周波数の射影\\$n$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{三つの寄与を掛け合わせる。一歩ごとに射影の分母を掛ける必要はない。}
+\end{panel}
+\section{個数を掛けずに高さを測る}\label{joint}
+$B_M=2^M$ とする。両端の関数は $\abs{z-1}\le1/2$ の近傍で正則で、固定された有限個の関数しかない。コーシーの評価により各 $k$ 次係数は $R2^k$ 以下。十分大きい $m$ で $R\le B_M$、表現の次元 $r_\rho\le M$ とできる。両端は有理係数であり、変位 $\eta$ の共役も絶対値一以下である。従ってすべての埋め込みで同じ評価ができる。
+
+各端で $B_M^2$、中央の各歩で成分と和の項数にそれぞれ $B_M$、二回の行列積の和にそれぞれ $r_\rho M\le B_M^2$ を見込めば
+\[\abs{\sigma(\alpha_r)}\le B_M^{2t+8}/n.\]
+$\log L_0(k)\le7k$ を引用し、$\sum_{\nu\le d}1/\nu\le1+\log d$ を使うと $\log D(M,d)\le7M(1+\log d)$。$c=2^{t+100}$ と置いて
+\begin{align*}
+ \log(\Delta B_M^{2t+8}) &\le t^2M+(4M+1)\log n+14M(1+\log d)\\
+ &\quad +(2t+8)M\log2\\
+ &\le100(t+1)^2M\log(ndA)\le cm\log(ndA)=:P .
+\end{align*}
+最後は $100(t+1)^2\le2^{100}$ と $M=2^tm$ を使った。したがって $\Delta\le e^P$、$\abs{\sigma(\Delta\alpha_r)}\le e^P/n$。指標はどの埋め込みでも絶対値一だから、$n$ 項を足せば $G_a$ の各成分を払った値は $e^P$ 以下である。
+
+全成分を $g_1,\ldots,g_l$ として、アフィン高さとは $(1:g_1:\cdots:g_l)$ の射影高さをいう。数体の各場所で座標の絶対値の最大を取り、その対数を局所次数の重み付きで平均して足す。すべての座標に $\Delta$ を掛けても積公式により不変。有限の場所では整数性から寄与が非正、無限の場所の合計は $P$ 以下となる。組の長さ $l$ はこの上界に現れない。
+
+最後に $\sigma\in G_K$ は $\alpha_r$ を固定する。円分指標が $\lambda$ なら $\chi(r(y-x))$ は $\chi(r(\lambda y-\lambda x))$ に移る。$g=h$ も $\lambda g=\lambda h$ と同値で、行と列のシートを同時に置換すればよい。これで共役に対する整合性と高さの二条件が揃う。
+\clearpage
+\exercises
+\begin{exercise}
+$\binom{1/3}2$ を求め、補題の分母との比を調べよ。
+\end{exercise}
+\begin{proof}[解答]
+値は $-1/9$。$3^4=81$ は分母の九倍である。
+\end{proof}
+\begin{exercise}
+$M=8,d=3$ のときの $D$ と、次数 $(4,2,2)$ の分母の積を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$840\cdot12\cdot2=20160$。積は $16$ で、商は $1260$。
+\end{proof}
+\begin{exercise}
+$L_0(M)^d$ を使う粗い方法と比べ、対数の評価で何が改善されるか。
+\end{exercise}
+\begin{proof}[解答]
+前者の上界は $7Md$。次数を並べると $7M(1+\log d)$ で足り、$d$ に関する増え方が対数に下がる。
+\end{proof}
+\begin{exercise}
+$(1/2,1/3,1/2)$ のアフィン高さを有理数体で求めよ。
+\end{exercise}
+\begin{proof}[解答]
+整数の同次座標は $(6:3:2:3)$ で共通因数は一。従って $\log6$ である。二つ目の $1/2$ を除いても値は変わらない。
+\end{proof}
+\chapter{境界の列だけを捨てる}\label{c6}
+\Cl{原典第8節 pp.13–15、補題7と後続の局所化。数えるのは変わった成分の個数ではなく列の数である。}
+\section{調節できるものを分ける}\label{two}
+$F_a$ を第4章の長方形行列 $\mc M(U)$、$G_a$ をその各入力の最初の $m$ 列を残した行列とする。関数 $F_{a,r}(z)$ とは別である。$r=\#\mc H\cdot m r_\rho$ と書く。ここでは周波数を表す添字は不要なので、$r$ は出力の次元に使う。
+
+最終的に欲しいのは、基準となる一周の移動を誤差 $e^{-m}$ 以内で実現し、しかも各 $2\le B\le A$ と $\abs a\le B$ で、ある局所的な行列 $L_{a,B}$ に対して
+\[\Near(r/B,-Bm;G_a,L_{a,B})\]
+となることである。$B$ を大きくすると許す階数も誤差も厳しくなる。このために $G_a$ を選び直すことはできない。
+\begin{lemma}[原典補題7の二評価]
+$Y=2^{2t}B$ とする。十分大きな $m$ について、同じ $F_a$ で次の二つが成り立つ。添字は必要に応じ並べ替える。
+\begin{enumerate}[leftmargin=2em]
+\item $G_a$ と一周の行列 $T_a\otimes I_m$ の成分ごとの差は $e^{-2m}$ 以下。
+\item ある $U^*_{a,B}$ について $\Near(r/Y,-Ym;F_a,U^*_{a,B})$。ここで $U^*_{a,B}$ は、原典の半径 $400$ の条件を満たす高々 $Y^{20}$ 本の直線移動からなる閉路 $\gamma$ に対する $T_a(\gamma)\otimes H'$ の線形結合で、$H'$ は複素 $m\times M$ 行列である。停止する歩みも許す。
+\end{enumerate}
+\end{lemma}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[blk](f)at(0,0){$F_a$\\長方形};
+\node[alt](u)at(6.6,0){$U^*_{a,B}$\\短い閉路の和};
+\node[blk](g)at(0,-1.9){$G_a$\\正方形};
+\node[alt](v)at(6.6,-1.9){切り出した近似};
+\draw[go](f)--node[above]{$r/Y,\ e^{-Ym}$}(u);
+\draw[go](f)--node[left]{列を選ぶ}(g);
+\draw[go](u)--node[right]{同じ列}(v);
+\draw[go](g)--node[below]{$r/Y,\ e^{-Ym}$}(v);
+\end{tikzpicture}
+\captionof{figure}{二番目の評価を下へ移す。第一の評価が適用できる行列は左下にあり、右下を作る途中で変わらない。}
+\end{panel}
+原典は基準の評価に小円板のテイラー展開を使い、第二の評価には広い範囲での逆向きの座標変換を用いる。両方で変換前の行列を同じ有限積として表す等式が必要である。第1章の切り出しの補題は、その等式を得た後で初めて使える。
+\section{一歩で落ちる項を見積もる}\label{tail}
+半径 $e^{-21/10}$ の円板で正則関数の大きさを共通の定数で抑え、その定数をくくり出す。$2l$ 項を $l$ 項にする際、捨てた添字 $2l+j$ の項が出力 $i<l$ に入るなら変位の次数は $2l+j-i\ge l+j+1$。係数にコーシー評価を使い、二項係数は $2^{2l+j}$ 以下とする。原典の $\abs\eta<e^{-137/8}$ と $\log2<7/10$ により、寄与の対数の上限は
+\begin{align*}
+ &(7/10+21/10)(2l+j)-(137/8)(l+j+1)\\
+ &\hspace{8mm}=-(461/40)l-(573/40)j-137/8\\
+ &\hspace{8mm}\le-23l/2-2-j.
+\end{align*}
+従って $j\ge0$ に関する和を取っても上界は $2e^{-23l/2-2}$。長さが半減するたびにこの誤差がどう伝わるかは、補題7で引用した帰納的な評価に含まれる。
+
+もう一方の評価で閉路の巻き数を制限しよう。許された直線移動の両端 $z,z'$ は $\abs{z'-z}\le\min(\abs z,\abs{z'})/2$ を満たす。対数の変化は
+\[\abs{\log(1+(z'-z)/z)}\le\sum_{k\ge1}\frac{2^{-k}}k\le1.\]
+したがって閉路全体の対数の変化が $j\omega$ なら $2\pi\abs j\le Y^{20}$。シートの移動量 $\abs{aj}$ は $D_B=BY^{20}$ 以下である。
+\section{区間の中なら剰余が外れる}\label{boundary}
+幅 $T_B=16BD_B$ で $0,\ldots,n-1$ を連続する区間に分け、最後だけ短くてもよい。原典の値で幅が法を超えないことを確かめる。
+\[T_B=2^{4+40t}B^{22}\le A^{38}A^{22}=A^{60}\le n.\]
+実際、$4+40t\le33\cdot124\cdot50000\cdot38$、$2^{33}\le s$、$b\ge s^{124}$ が最初の評価を与える。最後は $60\cdot50000\log b<\tau\le\log n$ による。
+
+各区間の左右から $D_B$ 個ずつの入力を除く。重なったらその区間を全部除く。残った $y$ と $\abs{aj}\le D_B$ に対し、$x=y+aj$ は普通の整数の等式であり、同じ区間に収まる。$u(x)$ を区間の左端からの距離とすれば $u(x)-u(y)=aj$ である。
+\begin{example}[境界の割合だけを抜き出す]
+$B=2$、移動量の上限を模型で $D=1$ とし、$T=32,n=70$ とする。区間は $[0,31],[32,63],[64,69]$。入力 $31$ は右へ一つ動くと次の区間に入る。$30$ なら右へ動いても大丈夫。除くのは $0,31,32,63,64,69$ の六個であり $6/70<1/8$ となる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1.65mm,y=1cm,font=\small]
+\foreach \a/\b in {0/32,32/64,64/70}{
+\fill[mist](\a,0)rectangle(\b,.65);
+\fill[coral](\a,0)rectangle(\a+1,.65);
+\fill[coral](\b-1,0)rectangle(\b,.65);
+\draw[slate](\a,0)rectangle(\b,.65);}
+\foreach \x/\lab in {0/0,32/32,64/64}{\node[below]at(\x,0){$\lab$};}
+\node[right]at(70,.32){$69$};
+\draw[go](30.5,.8)to[out=150,in=30](29.5,.8);
+\node at(30,1.46){$30\mapsto29$};
+\end{tikzpicture}
+\captionof{figure}{幅三十二で分けた七十列。短い最後の区間でも左右の一列を除く。境界の両側に橙が現れる。}
+\end{panel}
+区間数は $n/T_B+1$ 以下。除いた割合は
+\[\frac{2D_B(n/T_B+1)}n\le\frac{4D_B}{T_B}=\frac1{4B}.\]
+第一座標 $g$ とテイラー次数、表現の各成分をすべて数えても割合は同じ。切った近似行列の該当列だけを零にすれば変化の階数は高々 $r/(4B)$ である。
+
+残した列で同じ $x,y$ に寄与する閉路はすべて表現側に $\rho(\sh((x-y)\omega))$ を持つ。区間の左端が同じであり、これは二つの座標系の変換に等しい。テイラーの添字を固定すると、線形結合もそのスカラー倍である。これが所要の局所性である。第1章の切り出しと合わせ、許す階数と誤差は
+\[r/Y+r/(4B)\le r/B,\qquad e^{-Ym}\le e^{-Bm}.\]
+基準の側には $e^{-2m}\le e^{-m}$ がある。こうして第5章の算術的な二条件と本章の二条件が、一つの族 $G_a$ に対して揃う。
+\clearpage
+\exercises
+\begin{exercise}
+$2l=6$ で最初に捨てる次数から、最後に残る出力の次数へ移るときの変位の指数は何か。
+\end{exercise}
+\begin{proof}[解答]
+入力六、出力二なので四である。これは $l+1$ に等しい。
+\end{proof}
+\begin{exercise}
+法七十の例で入力 $65$ から移れる三点と、対応する区間内の距離を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$64,65,66$ で、左端から $0,1,2$。出力が端でもよい。捨てたのは入力列である。
+\end{proof}
+\begin{exercise}
+最後の区間が一列しかないとき、両端を数えた上界は使えるか。
+\end{exercise}
+\begin{proof}[解答]
+使える。実際の除去は一列で $2D_B$ 以下。上界で重複を多めに数えても結論に影響しない。
+\end{proof}
+\begin{exercise}
+$G_a$ 自身の境界列を零にすると何が問題になるか。
+\end{exercise}
+\begin{proof}[解答]
+一周の置換では各入力から所定の出力がある。その列を消せば基準側で小さな成分誤差を保証できない。変更するのは局所近似に使う行列だけである。
+\end{proof}
+\chapter{近似の精度と高さを同時に満たす長さ}\label{c7}
+\Cl{原典第9節 pp.15–17、定理1の結論、第10節 p.18 の命題8。対数は底を指定しない限り自然対数。}
+\section{長くしたい理由と短くしたい理由}\label{length}
+$C$ と $H_*$ を次のように取る。
+\[U=b^2s^{30}=10^{2782},\quad \tau=2^{35},\quad H_*=\exp((16\tau+16)U),\quad C=2^{24\tau U}.\]
+$24\tau=3\cdot2^{38}$ なので序章の値である。もし $\abs{X-p/q}<q^{-C}$ なら、$q$ が十分大きいとき $5<p/q<6$。$z=q/p$ とすると
+\[\abs{z-r_0}=\frac{\abs{X-p/q}}{X(p/q)}<q^{-C},\qquad \htn(z)\le\log q+\log6.\]
+第二の式には、既約分数に直せば分子、分母とも $6q$ 以下であることを使った。$z$ を第3章の多項式に入れた $u=f(z)$ を入力にする。
+
+長さを $m=\ceil{H_*\log q}$ と置く。文字の成分を表す多項式の次数の上界を $D_*$ と書こう。必要になるのは次の二つの厳密な不等式である。
+\[1000D_*<H_*,\qquad AH_*<C.\]
+最初の条件は、$D_*\log q$ 程度の高さを $m/1000$ 以下にするためにある。二番目は、近似に由来する誤差 $q^{-C}$ から $e^{-Am}$ の小ささを確保するためにある。長さを増すと前者は容易になり、後者は難しくなる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ax](0,0)--(11.5,0);
+\draw[tealbook,line width=2pt](2.2,0)--(9.5,0);
+\foreach \x/\lab in {2.2/1000D_*,9.5/C\!/\!A}{\filldraw[draw=tealbook,fill=white,thick](\x,0)circle(2.7pt)node[below=4pt]{$\lab$};}
+\fill[coral](6,0)circle(2.7pt)node[below=4pt]{$H_*$};
+\draw[go](2.25,.62)--node[above]{高さ}(5.3,.62);
+\draw[go](9.45,.62)--node[above]{精度}(6.7,.62);
+\end{tikzpicture}
+\captionof{figure}{$\log q$ に掛ける係数の許される範囲。両端の余裕が、天井関数と固定された多項式の定数を吸収する。}
+\end{panel}
+\begin{prop}[指数の選択]
+第2章の $D_R$ に対し $D_*=(N+J)D_R$ で十分であり、上の二不等式が成立する。
+\end{prop}
+\begin{proof}
+$f$ の各成分の次数は $N+J$ 以下である。これを使って次数 $D_R$ 以下の単項式にアフィン変換を代入すると、係数に生じる積の因子数は高々 $D_R$。係数の取り出しや定数行列との積は次数を増やさない。より大きい表現全体の上限 $d_\rho$ で代用しないことに注意する。
+\begin{align*}
+ \log(1000D_*)&\le\log1000+110001\log b+b\log n\\
+ &<\bigl(1/5+8(2\tau+1)\bigr)U<(16\tau+16)U .
+\end{align*}
+ここで $\log b=1241\log10<3000$、$\log n\le8bs^{30}(2\tau+1)$ を用いた。さらに $50000\log b<U/10$、$\log2>0.69$ だから
+\[\log(AH_*)<(16\tau+16.1)U<24\tau U\log2.\]
+最後の比較では $24\cdot0.69-16=0.56$ なので $0.56\tau>16.1$ で足りる。
+\end{proof}
+\section{有限な添字を探す}\label{uniform}
+共役を与える自己同型全体は無限である。自己同型ごとに「十分大きい $q$」を選べても、そのまま全体で最大を取ることはできない。原典第9.2節の操作を分けておこう。
+\begin{enumerate}[leftmargin=2em]
+\item $z$ は有理数で、$f(z)$ の成分は $K$ にある。$G_K$ の元はこれらを変えない。
+\item 指標に対する作用は法 $n$ の単元を通じて決まる。残るのは読み出しの位置、引数、符号、剰余類、固定された表現の添字など有限個の値である。
+\item この段階で成分を与える多項式を列挙する。原典の次数変換の恒等式と第3章の等式により、比較する目標は対応する多項式を $r_0$ に入れた値である。
+\end{enumerate}
+長さで変わる配置への移し替えは、これらの成分を選択、反復し、零を補うだけである。したがって先に有限個の成分を見積もればよい。
+\begin{lemma}[代入の誤差]
+$P(Z)=\sum_{j=0}^d a_j Z^j$ とし、$\abs z,\abs w\le1$ とする。
+\[\abs{P(z)-P(w)}\le\left(\sum_{j=1}^d j\abs{a_j}\right)\abs{z-w}.\]
+\end{lemma}
+\begin{proof}
+$z^j-w^j=(z-w)\sum_{l=0}^{j-1}z^{j-1-l}w^l$ とし、和の各項の絶対値を一で抑える。
+\end{proof}
+有限個の上界をまとめて $K_1\ge1$ とすると、誤差は $K_1q^{-C}$ 以下。切り上げにより $m\le H_*\log q+1$ なので
+\[(C-AH_*)\log q\ge\log K_1+A\]
+なら $K_1q^{-C}\le e^{-Am}$。左辺の係数は正である。変換前の成分も有限個の多項式の単位円板上の上限で抑えられるので、やがて $e^{m/1000}$ 以下となる。
+
+評価点の分離には第3章の整数 $T$ を使う。共役側の座標変換に現れるねじりも原典では有限な剰余環上の一般線形群と二個の単元に帰着する。有限個の行列と逆行列の成分を抑えてから、それらの対角ブロックを繰り返せば、ここでも同じ上界が使える。
+\section{高さの傾きと最後の矛盾}\label{finish}
+\begin{lemma}[同時代入]
+固定された代数的係数の多項式族 $(F_i)$ の最大次数が $D_*$ 以下なら、ある定数 $K_2$ により
+\[\htn((F_i(z))_i)\le D_*\htn(z)+K_2 .\]
+\end{lemma}
+\begin{proof}
+同じ $z$ を全成分に掛けても、各場所での最大値に必要な因子は $\max(1,\abs z_v)$ 一個である。定数の組を足すときは各場所の三角不等式を使い、その組の高さと、無限の場所からの $\log2$ が加わる。$F_i(Z)=ZG_i(Z)+F_i(0)$ を全成分に一度に適用し、次数を一ずつ下げればよい。次数零なら組の高さ自体が定数となる。
+\end{proof}
+従って、すべての位置と符号について定数の最大を取った後で
+\[(H_*-1000D_*)\log q\ge1000(D_*\log6+K_2)\]
+なら高さは $m/1000$ 以下となる。$Y$ 型は固定された組と零から選ぶため、その高さは有界。第1章の高さ条件が満たされる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$q$ の下限を固定\\$m=\ceil{H_*\log q}$};\node[alt,text width=31mm](b)at(4.6,0){違反する $p$ を仮定\\$u=f(q/p)$};\node[blk,text width=31mm](c)at(9.2,0){三条件が揃う\\命題2に矛盾};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{共通の下限を作る段階で違反する分子を指定していない。従って結論は全分子に通用する。}
+\end{panel}
+\begin{proof}[定理1の結論への帰着]
+第2章の表と第3章の行を固定した。第4〜6章で得る移送行列の族と第1章の排除命題は、それぞれ十分大きな $m$ で使える。$m\to\infty$ なので、本章の条件も含めて一つの $q_0$ を取る。もし $q\ge q_0$ で違反する $p$ があれば、第1章の三条件を実現する。これは命題2に反する。
+
+ゆえに端点での下界を得る。$X$ の無理性は序章の演習の通り。$\nu>C$ かつ $q>1$ なら $q^{-\nu}<q^{-C}$ なので $\mu(X)\le C$。下界二は序章の近似命題による。
+\end{proof}
+最後に $3\cdot10^{2782}$ を整数のまま比較すると $2^{9243}<3\cdot10^{2782}<2^{9244}$。各辺に $2^{38}$ を掛け、二を底にべき乗すれば定理の二重指数の間隔になる。原典表3の第六段階では $\tau$ が $2^{45}$ で、最終の値の $1024$ 倍である。従って第六段階の定数は $C^{1024}$。同じ閾値で、最終段階の下界の方が強い。
+\exercises
+\begin{exercise}
+模型で $D_*=3,A=2,C=8000$ とする。$H_*$ の選べる範囲と一例を挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$3000<H_*<4000$。例えば $3500$ なら高さの余裕は $500$、精度の余裕は $1000$ である。
+\end{proof}
+\begin{exercise}
+近似が $p/q=293/50$ の場合、代入する有理数とその高さを求めよ。
+\end{exercise}
+\begin{proof}[解答]
+逆数 $50/293$ で、既約だから高さは $\log293$。これは $\log50+\log6$ 以下である。
+\end{proof}
+\begin{exercise}
+有理数 $z=u/v$ に対し、組 $(z,z^2,z^3)$ の高さを直接求めよ。ただし $u,v$ は互いに素で $v>0$。
+\end{exercise}
+\begin{proof}[解答]
+$(v^3:uv^2:u^2v:u^3)$ は原始的で、最大絶対値は $\max(\abs u,v)^3$。従って $3\htn(z)$ で、各次数の和は現れない。
+\end{proof}
+\begin{exercise}
+閾値の選び方だけから $q_0$ を計算できない理由を二つ挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+例えば、列の排除を始められる $D_0$ の数値と、評価点の最小間隔を使って逆行列を抑える定数が必要になる。正の余裕を計算しただけではこれらの値は得られない。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{近似と有限段階の排除}
+\begin{indexsheet}
+\indexrow{nearby}{rational approximations}{近さを分母の二乗で測る}{2 §2}
+\indexrow{supremum}{irrationality exponent}{既約分数を使う上限}{1 §1}
+\indexrow{supremum}{endpoint}{端点も含む評価}{2 §1}
+\indexrow{supremum}{threshold}{分子を決める前の閾値}{1 T1}
+\indexrow{pigeon}{reduced fractions}{約分後の分母}{17 §9}
+\indexrow{pigeon}{transcendence}{超越性だけで足りるか}{2 §2}
+\indexrow{small}{entrywise maximum}{成分ごとの大きさ}{3 §3}
+\indexrow{small}{submatrix}{列を選んだときの誤差}{3 §3}
+\indexrow{stop}{finite obstruction}{同時に成立しない三条件}{3 P2}
+\indexrow{stop}{decoder}{列の座標の読み替え}{3 §3}
+\indexrow{stop}{letters}{位置で指定する二種類の行列}{3 §3}
+\indexrow{stop}{rank allowance}{除ける階数の上限}{4 表1}
+\indexrow{stop}{joint affine height}{複数の引数の同時評価}{4 表1}
+\indexrow{width}{semiperimeter}{周長の半分と幅}{5 §3}
+\indexrow{width}{channel cost}{迂回の長さが残す項}{6 §3}
+\end{indexsheet}
+\clearpage
+\section*{補間と閉路}
+\begin{indexsheet}
+\indexrow{one}{mixed estimate}{比を超越的とする入力}{6 §4.1}
+\indexrow{one}{coordinate}{和で規格化した変数}{6 §4.1}
+\indexrow{interp}{Vandermonde}{相異なる点での評価}{7 §4.3}
+\indexrow{interp}{shifted point}{指標で動かした点}{7 §4.3}
+\indexrow{interp}{probe rows}{多項式の二つの読み取り}{7 §4.3}
+\indexrow{primes}{Haar measure}{三つの平行移動による被覆}{7 §4.3}
+\indexrow{primes}{activation}{局所の条件を一つに合わせる}{8 §4.4}
+\indexrow{derive}{derivation}{変数を自身に移す導分}{6 §4.1}
+\indexrow{separate}{separating row}{三組の評価を並べる}{9 §5}
+\indexrow{separate}{evaluation node}{有限集合からの分離}{9 L3}
+\indexrow{columns}{register coordinate}{単項式を書き込む成分}{10 §5}
+\indexrow{polygon}{displacement}{一歩の分母と長さ}{10 §6.1}
+\indexrow{fourier}{frequency projections}{巡回移動の分解}{10 §6}
+\indexrow{fourier}{character sum}{異なる周波数の直交性}{11 L4}
+\indexrow{taylor}{rectangular transport}{係数の個数を半減する積}{11 §6.2}
+\end{indexsheet}
+\clearpage
+\section*{共通分母から端点へ}
+\begin{indexsheet}
+\indexrow{binomial}{scalar factor}{二項係数の分母}{12 P6}
+\indexrow{lcm}{least common multiple}{次数の順に分母を払う}{13 §7}
+\indexrow{lcm}{spectrum}{周波数ごとの係数を固定する}{12 P6}
+\indexrow{joint}{homogeneous coordinates}{一組として測る高さ}{13 §7}
+\indexrow{joint}{Galois covariance}{シートの同時置換}{13 §7}
+\indexrow{two}{reference accuracy}{一周の移動への近さ}{13 §8}
+\indexrow{two}{localization}{局所的な行列への近さ}{13 §8}
+\indexrow{tail}{discarded term}{移動で捨てた次数の寄与}{14 L7}
+\indexrow{tail}{direct edges}{閉路の巻き数の上限}{14 L7}
+\indexrow{boundary}{boundary columns}{区間を越えうる入力}{15 §8}
+\indexrow{boundary}{tile frame}{区間内の原点の決め方}{15 §8}
+\indexrow{length}{degree calculation}{代入後の次数の傾き}{16 §9.1}
+\indexrow{uniform}{uniform block estimate}{無限の共役を有限個に絞る}{16 §9.2}
+\indexrow{uniform}{Lipschitz bound}{代入する点の誤差を移す}{16 §9.2}
+\indexrow{finish}{prime scale}{最終段階の指数の変化}{18 表3}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Oleg Shumar, \orig{\textit{An explicit upper bound for the irrationality exponent of e + $\pi$}}（Hexagon 2612.10603v1）。
+
+\paragraph{定理の前に読む二つの式}
+\orig{原典} p.1 の式 (2) で $p$ と $q$ の条件を確かめ、p.6 の式 (4) に移る。第9節の二つの不等式は、代入誤差と高さのうちどちらにどの余裕を充てるかを示す。先に余裕を見てから p.9 の式 (5) に戻ると、二つの次数 $D_R,d_\rho$ を使い分ける場所がわかる。
+\paragraph{テンソル比較を使う場所}
+pp.3–5 の命題2と表1を \upstream{原典文献 [6] の対象版}と合わせて読む。分数の近似から既成のシャヌエル予想を経由する論法とは区別したい。p.3 では第2節の定性的な比較と、$s$ の値を指定する証明の依存関係が分けられている。
+\paragraph{本文の記述と形式化の対応}
+\archive{著者の再現資料}の \texttt{anc/src/Printed.lean} には、上限で指数を定める箇所と、全分子に対する端点の式が別々に書かれている。第11節の報告と照合するときは次の順がよい。
+\begin{center}\small\begin{tabular}{ll}\toprule 読む箇所&宣言名またはファイル\\\midrule 定理1の命題&\texttt{Paper.TheoremOne}\\命題2&\texttt{Paper.obstruction}\\周波数の同定&\texttt{Fourier.Paper.simultaneous}\\補題7の行列の固定&\texttt{Finite25/Loop.lean}\\最終結論&\texttt{Paper.theoremOne}\\\bottomrule\end{tabular}\end{center}
+原典に掲載された配布版の照合値と公開アーカイブを確認し、投稿資料の定理文と対応表を照合した。形式証明の検査結果は著者の報告である。本巻では別途、近似表、有限体の例、共通分母、区間の端の個数、二重指数の間の整数比較を計算した。
+\notice{読後の問い}{仮に分母の上限を半分にできても、代入後の次数が二倍になったら $H_*$ の許される範囲は広がるか。第5章の $\Delta$ と第7章の $D_*$ の入る式を別々に確かめよう。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
