@@ -1,0 +1,845 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第101巻　算術テンソル幾何とKloosterman–Bessel級数　v01},pdfsubject={零になる対称性と、係数を固定したまま動く円周率},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第101巻\quad 算術テンソル幾何とKloosterman–Bessel級数}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.01793v1}{#1}}
+\newcommand{\periodref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.01793v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\Isum}{\mathcal I}
+\newcommand{\Jsum}{\mathcal J}
+\newcommand{\coef}{\mathcal P}
+\newcommand{\fons}[1]{\href{https://arxiv.org/pdf/1912.02277v2}{#1}}
+\newcommand{\brwn}[1]{\href{https://arxiv.org/pdf/1710.07912v2}{#1}}
+\newcommand{\onor}[1]{\href{https://uva.theopenscholar.com/files/ken-ono/files/110.pdf}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,101};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第101巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){Kloosterman–Bessel級数};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){零になる対称性と、係数を固定したまま動く円周率};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\begin{scope}[shift={(-35,0)}]
+\draw[white!45!ink](-27,0)--(27,0);
+\draw[sea] (0,0)circle(23mm);
+\foreach \i in {0,...,12}{\draw[white!50!ink]({360*\i/13}:22mm)--({360*\i/13}:24mm);}
+\foreach \i in {0,3,5,6,7,8,10}{\draw[->,>=Stealth,sea,very thick](0,0)--({360*\i/13}:22mm);\fill[sun]({360*\i/13}:23mm)circle(1mm);}
+\foreach \i in {0,5,6,7,8}{\draw[sun,thick]({360*\i/13}:23mm)circle(1.95mm);}
+\node[white]at(0,-29){$-x+x^{-1}\pmod {13}$};
+\end{scope}
+\begin{scope}[shift={(40,-7)}]
+\draw[white!45!ink](-37,0)--(20,0);
+\coordinate(A0)at(0,0);
+\foreach \i [count=\j,remember=\j as \oldj (initially 0)]in{0,3,5,5,6,6,7,7,8,8,10,0}{
+\draw[sea,very thick,->,>=Stealth](A\oldj)--++({360*\i/13}:7mm)coordinate(A\j);}
+\fill[white](0,0)circle(.9mm);\draw[sun,->,>=Stealth,line width=1.35pt](0,-5)--({-4.636737*7},-5);
+\node[white]at(-15,-22){$K(-1,1;13)$};
+\end{scope}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle 2\pi\,\mathcal I_{12,1}(1,1)=a_1(P_{-1})$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent 大きさ一の複素数を十二個足す。和が正の実数になると思っていたら、表紙の例は負になった。このような有限和を分母ごとに作り、正の重みを付けて無限に足す。どんなときに全体が零になり、どんなときに無理数になるだろう。
+
+鍵になるのは円周率の位置である。級数に $2\pi$ を掛けたものが超越数だと分かっても、掛ける前の数が $1$ という可能性さえ消えない。原典では多くのフーリエ係数を一斉に固定し、その上で円周率を動かす。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace twinheterodox, \orig{\textit{Ono's Kloosterman–Bessel sums are zero or transcendental}}（Hexagon 2612.01793v1）。\sourcepageref{掲載情報} と p.15 によると主に AI が執筆。p.1 の定理1、pp.2–3 の定理2と補題3を中心とする。後者は外部の周期の軌道定理を用いる。
+\section*{前提と範囲}
+前半は剰余類と収束する級数、後半はモジュラー形式、コホモロジー、代数群を使う。\bookref{7-奇数ゼータ値の代数的独立性}{第7巻}、\bookref{62-多重Eisenstein値の次元}{第62巻}、\bookref{66-新形式の共役と中心零点}{第66巻}も参照。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左は十三乗根で、二重の印は同じ方向が二回出ることを表す。右は単位を縮めて端からつないだ図。橙の矢印が和で、終点は実軸上の負の側に来る。}
+\chapterfree{係数と円周率を分ける}\label{map}
+\noindent 和の符号は有限和の算術と実解析で決まる。超越性の議論では零でないことをどこで使うかに注意する。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　一つ目の例}\\最初の四項を計算する};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　逆元の対称性}\\各分母で消える\\例を作る};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　絶対収束}\\三次以上の項で\\初項と比較する};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　一次の項}\\重さ二を処理し、負になる和も調べる};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　フーリエ係数}\\二つの符号と\\二種類の級数};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　一価周期}\\係数の体を行列の\\成分から作る};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　平均で作る方向}\\一価周期を固定し円周率を動かす};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　重さ十二の恒等式}\\二つの和から円周率を求める};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 序章から第4章へ進み、第7章で二つの数を実際に代入できる。超越性に必要な外部入力は第5、6章で扱う。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　重さ十二の最初の四項}\label{zero}
+\Cl{原典 p.1 式(1)、\onor{Ono の問題2（p.8）}。実際の数値は本巻の計算による。}
+\section{逆元が指数に入る}\label{finite}
+$c\ge2$ に対して $U_c=(\Z/c\Z)^\times$、$e_c(t)=\exp(2\pi\mathrm it/c)$ と書く。$x\in U_c$ の逆元は $xx^{-1}\equiv1\bmod c$ を満たす剰余類である。
+\begin{definition}[クルースターマン和]
+整数 $a,b$ に対し
+\[K(a,b;c)=\sum_{x\in U_c}e_c(ax+bx^{-1}),\qquad K(a,b;1)=1.\]
+\end{definition}
+$\varphi(c)=\#U_c$ 個の単位ベクトルの和なので、絶対値は $\varphi(c)$ 以下。とくに $a=-1,b=1$ で $x=x^{-1}$ ならそのベクトルは右を向く。$c=2,3,4$ ではすべてがそうなる。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\c/\k in {0/2/1,4/3/2,8/4/2}{
+\draw[ax](\x-.27,0)--(\x+2.75,0);
+\foreach \j in {1,...,\k}{\draw[go,very thick](\x+\j-1,0)--(\x+\j,0);}
+\fill[coral](\x+\k,0)circle(2pt);
+\node[above]at(\x+1,.16){$c=\c$};
+\node[below]at(\x+1,-.18){$K=\k$};}
+\end{tikzpicture}
+\captionof{figure}{各線分の長さを一とした。$c=3$ と $4$ では和が同じだが、次に $c$ で割るため係数は異なる。}
+\end{panel}
+\section{重みを与える関数}\label{bessel}
+整数 $\nu\ge1$ と正の実数 $t$ に対して、第一種変形ベッセル関数の展開は
+\[I_\nu(t)=\sum_{r=0}^\infty\frac{(t/2)^{\nu+2r}}{r!(\nu+r)!}.\]
+連続する項の比は $t^2/(4(r+1)(\nu+r+1))$ で零に近づく。すべての項が正である。正整数 $m,n,N$ と偶数 $k\ge2$ を固定し、$\nu=k-1$、$X=4\pi\sqrt{mn}$ と置く。
+\[\Isum_{k,N}(m,n)=\sum_{\substack{c\ge1\\N\mid c}}\frac{K(-m,n;c)}c I_\nu(X/c).\]
+$N$ をレベル、$k$ を重さという。関数 $I_\nu$ と級数全体 $\Isum_{k,N}$ は字形と添字で区別する。
+\clearpage
+\section{四項の寄与}\label{example}
+$k=12,\ N=m=n=1$ のとき次の数表が得られる。$c=1$ だけで値の大半を占める。
+\begin{center}\small\begin{tabular}{rrl}\toprule $c$&$K/c$&項の値（概数）\\\midrule 1&$1$&$293.297533865$\\2&$1/2$&$0.008187646$\\3&$2/3$&$0.000081469$\\4&$1/2$&$0.000002207$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$x\in U_c$};\node[alt,text width=31mm](b)at(4.6,0){$K(-1,1;c)/c$};\node[blk,text width=31mm](c)at(9.2,0){$I_{11}(4\pi/c)$\\を掛ける};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{分母を決めると、有限和と重みを別々に計算できる。最後に分母を動かして足す。}
+\end{panel}
+\begin{example}[表紙の分母での寄与]
+$c=13$ で左から $x=1,2,\ldots,12$ と進むと $-x+x^{-1}$ の剰余は
+\[0,\ 5,\ 6,\ 6,\ 3,\ 5,\ 8,\ 10,\ 7,\ 7,\ 8,\ 0.\]
+従って $\theta=2\pi/13$ と置くと
+\[K(-1,1;13)=2+2\cos(3\theta)+4\cos(5\theta)+4\cos(6\theta).\]
+この値は約 $-4.63674$。表紙の右では見やすいようにこの十二本を角度順に並べ、正の実軸を向く二本を最初と最後に分けた。ベッセル関数は正なので、この分母を加えると部分和はわずかに減る。
+\end{example}
+\exercises
+\begin{exercise}
+$c=5$ で $2$ の逆元を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\cdot3=6$ だから $3$。
+\end{proof}
+\begin{exercise}
+$I_{11}(t)$ の最低次の項は何か。
+\end{exercise}
+\begin{proof}[解答]
+$(t/2)^{11}/11!$。
+\end{proof}
+\begin{exercise}
+表の四項の和を小数第四位まで求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$293.3058$。無限和の誤差の見積もりは第7章で行う。
+\end{proof}
+\chapter{逆元と二つの対称性}\label{c1}
+\Cl{原典 p.1 定理1直後の消滅例。法五、十三、十六の比較と、法十六の消滅の別証明を補う。}
+\section{共役を取っても変わらない}\label{real}
+$(-x)^{-1}=-x^{-1}$ であり、$x\mapsto-x$ は $U_c$ を並べ替える。従って
+\[\ol{K(a,b;c)}=K(-a,-b;c)=K(a,b;c).\]
+この実数性は $c=1,2$ のように $x$ と $-x$ が異ならない場合にも成り立つ。さらに $x\mapsto x^{-1}$ によって $K(a,b;c)=K(b,a;c)$。二つを合わせれば $K(-m,n;c)=K(-n,m;c)$ である。
+\begin{example}[法五]
+$x=1,2,3,4$ の順に $-x+x^{-1}$ は $0,1,4,0$。$\zeta=e_5(1)$ として和は $2+\zeta+\zeta^{-1}$。$u=\zeta+\zeta^{-1}$ は $u^2+u-1=0$ の正の根なので、和は $(3+\sqrt5)/2$ である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[slate] (0,0)circle(1.29);\draw[ax](-1.58,0)--(1.72,0);
+\foreach \a in {0,72,-72}{\draw[go,very thick](0,0)--(\a:1.29);}
+\node[above right]at(0.39,1.12){$\zeta$};\node[below right]at(.39,-1.12){$\zeta^{-1}$};\node[above]at(1.86,.14){$2$ 本};
+\end{scope}
+\begin{scope}[shift={(4,0)}]
+\draw[ax](-.35,0)--(5,0);
+\draw[go,very thick](0,0)--(1.48,0);\draw[go,very thick](1.48,0)--(2.96,0);
+\draw[go,very thick](2.96,0)--++(72:1.48)coordinate(tip);\draw[go,very thick](tip)--++(-72:1.48)coordinate(tail);
+\fill[coral](tail)circle(2.2pt)node[below]{$2+2\cos(2\pi/5)$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{左は方向、右は加えた順序。共役の二本は鉛直成分を消し合う。水平方向への寄与が正となるのは角の余弦が正だからである。}
+\end{panel}
+\section{半周ずらす}\label{shift}
+$4\mid c$ とする。$s=c/2$ は偶数であり $c\mid s^2$。$x$ も $x^{-1}$ も奇数なので
+\[(x+s)(x^{-1}+s)\equiv1+s(x+x^{-1})+s^2\equiv1\pmod c.\]
+従って $x\mapsto x+s$ は $U_c$ 上の固定点のない対合で、逆元も同じだけずれる。指数部の増分は $(n-m)s$ である。$m,n$ の偶奇が異なれば寄与は $-1$ 倍となる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$x\leftrightarrow x+s$};\node[alt,text width=31mm](b)at(4.6,0){位相差は\\$(n-m)\pi$};\node[blk,text width=31mm](c)at(9.2,0){奇偶が違えば\\二項の和は零};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$N$ が四の倍数なら対象となるすべての分母で同じ対合が使える。これが級数そのものの消滅を保証する。}
+\end{panel}
+\section{条件を外したとき}\label{sixteen}
+$K(-1,1;16)$ でも和は零になる。ここでは $c/2$ の平行移動では証明できない。各奇数 $x$ に対して $x^2$ は法十六で $1$ か $9$。$x^{-1}-x=(1-x^2)x^{-1}$ はそれぞれ $0$ か $8$ である。
+\begin{center}\small\begin{tabular}{lrl}\toprule $x$&$x^2\bmod16$&各項\\\midrule $1,7,9,15$&1&$1$\\$3,5,11,13$&9&$-1$\\\bottomrule\end{tabular}\end{center}
+この計算は一個の分母についての事実である。全倍数を調べるには別の考察を要する。
+\exercises
+\begin{exercise}
+序章の和は $m,n$ を交換して変わるか。
+\end{exercise}
+\begin{proof}[解答]
+変わらない。$K$ の対称性と $\sqrt{mn}$ の対称性を使う。
+\end{proof}
+\begin{exercise}
+$K(-1,2;4)$ の二つの項を書け。
+\end{exercise}
+\begin{proof}[解答]
+$x=1,3$ に対して $\mathrm i,-\mathrm i$。
+\end{proof}
+\begin{exercise}
+表紙の十三乗根で指数の剰余 $3$ を与える $x$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$x^2+3x-1=0$ は法十三で重根 $5$ を持つ。
+\end{proof}
+\begin{exercise}
+$16\mid c$ なら常に $K(-1,1;c)=0$ と示せ。
+\end{exercise}
+\begin{proof}[解答]
+$s=c/4$ として $c\mid s^2$。$x^{-1}\equiv x\bmod4$ なので $(x+s)^{-1}\equiv x^{-1}-s\bmod c$。指数部の差は $-2s$。四つの元からなる巡回の中で符号が交代する。
+\end{proof}
+\chapter{重みを掛けたときの収束と符号}\label{c2}
+\Cl{原典 p.4 第3節。ヴェイユの評価を入力とし、収束に要る部分と、初項の優越に要る部分を分ける。}
+\section{重さ二でも絶対収束する理由}\label{weil}
+$t$ の正の冪だけを持つ $I_\nu$ の展開から $I_\nu(X/c)\le c^{-\nu} I_\nu(X)$。$\nu\ge3$ なら $\abs K/c\le1$ で十分である。$\nu=1$ ではこの方法だけだと調和級数になる。ここで $\tau_0(c)=\sum_{d\mid c}1$ として
+\[\abs{K(-m,n;c)}\le\tau_0(c)\sqrt{c\gcd(m,n,c)}\]
+を使う。すべての $\nu\ge1$ で級数の絶対値和は
+\[I_\nu(X)\sqrt{\gcd(m,n)}\sum_{c=1}^\infty\tau_0(c)c^{-3/2}\]
+以下。末尾の和は $c=de$ と分解すると $\zeta(3/2)^2$ で有限である。
+\begin{panel}
+\begin{tikzpicture}[x=1.75cm,y=2cm]
+\draw[ax](.6,0)--(6.7,0)node[right]{$c$};
+\foreach \i in {1,2,3,4,5,6}{\node[below]at(\i,0){$\i$};}
+\draw[coral,thick,samples=70,domain=1:6.25]plot(\x,{1/\x});
+\draw[tealbook,very thick,samples=70,domain=1:6.25]plot(\x,{1/(\x*sqrt(\x))});
+\node[coral]at(4,1.02){$c^{-1}$};\node[tealbook]at(4,.63){$c^{-3/2}$};
+\end{tikzpicture}
+\captionof{figure}{比較する冪の違い。青線に実際には約数の個数が掛かるが、その分は二重和で処理できる。}
+\end{panel}
+\section{法が両方の添字を割る場合}\label{first}
+$m=Na,n=Nb$、$x=X/N=4\pi\sqrt{ab}$ とする。最初の有限和ではすべての項が $1$ である。従って
+\[\frac{N}{\varphi(N)}\Isum_{k,N}(Na,Nb)=I_\nu(x)+\sum_{j\ge2}u_j I_\nu(x/j),\quad u_j=\frac{K(-Na,Nb;Nj)}{j\varphi(N)}.\]
+オイラーの積 $\varphi(d)/d=\prod_{p\mid d}(1-1/p)$ で $N$ から $Nj$ に移ると、因子が加わるか不変である。従って
+\[\abs{u_j}\le\frac{\varphi(Nj)/(Nj)}{\varphi(N)/N}\le1.\]
+\section{三次以上の項を一括で抑える}\label{quarter}
+$s\ge3$ なら、単調性から
+\[\sum_{j=2}^\infty j^{-s}\le 2^{-3}+\int_2^\infty t^{-3}\dd t=\frac14 .\]
+\begin{panel}
+\begin{tikzpicture}[x=1.5cm,y=14cm]
+\draw[ax](.9,0)--(7.2,0)node[right]{$t$};
+\filldraw[draw=coral,fill=sand](1,0)rectangle(2,.125);
+\foreach \j in {3,...,7}{\filldraw[draw=tealbook,fill=mist](\j-1,0)rectangle(\j,{1/(\j*\j*\j)});}
+\draw[tealbook,thick,domain=2:7,samples=80]plot(\x,{1/(\x*\x*\x)});
+\foreach \j in {2,3,4,5,6,7}{\node[below]at(\j,0){$\j$};}
+\node at(1.5,.065){$\frac18$};\node at(4.8,.089){$\int_2^\infty t^{-3}\dd t=1/8$};
+\end{tikzpicture}
+\captionof{figure}{橙の長方形を一つ取り出す。残りの長方形は右端の高さを用いるので、青い曲線の下に収まる。}
+\end{panel}
+\begin{prop}[重さ四以上の正値性]
+$\nu\ge3$ なら $I_\nu(x/j)\le j^{-3}I_\nu(x)$ である。第二項以降の絶対値和は初項の四分の一以下。従って $\Isum_{k,N}(Na,Nb)>0$ である。
+\end{prop}
+\exercises
+\begin{exercise}
+$c=12$ の約数の個数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$12=2^2\cdot3$ から $3\cdot2=6$。
+\end{proof}
+\begin{exercise}
+$\varphi(18)/18$ と $\varphi(6)/6$ を比べよ。
+\end{exercise}
+\begin{proof}[解答]
+ともに $(1-1/2)(1-1/3)=1/3$。
+\end{proof}
+\begin{exercise}
+上の仮定で級数全体は初項の何倍の範囲にあるか。
+\end{exercise}
+\begin{proof}[解答]
+$3/4$ 倍以上 $5/4$ 倍以下。
+\end{proof}
+\begin{exercise}
+$k=6$ なら四分の一をどう小さくできるか。
+\end{exercise}
+\begin{proof}[解答]
+$s\ge5$。$2^{-5}+\int_2^\infty t^{-5}\dd t=3/64$ を使う。
+\end{proof}
+\chapter{一次の項を七次の項と比べる}\label{c3}
+\Cl{原典 p.4 の正値性の証明。最後の節は第2章の評価を使って、割り切れない場合の符号まで調べる本巻の補足である。}
+\section{逆元を小さな法に移す}\label{fibers}
+$k=2$ のとき $I_1(x)=x/2+(x/2)^3/2!+\cdots$。最初の単項式だけを特別に扱う。引き続き $m=Na,n=Nb$ とする。
+\begin{lemma}[等しい大きさのファイバー]
+自然な群準同型 $U_{Nj}\to U_j$ は全射であり、各逆像の個数は $\varphi(Nj)/\varphi(j)$。
+\end{lemma}
+\begin{proof}
+$j$ を割る素数については、単元を任意に持ち上げてよい。$N$ だけを割る素数については $1$ を選ぶ。中国剰余定理でこれらを同時に満たせる。各逆像は核の剰余類である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=1.6cm,y=1cm]
+\foreach \x/\u/\v/\w in {0/1/7/1,1/5/11/2}{
+\foreach \t/\i in {-.56/\u,.56/\v}{\node[blk](a)at(3*\x+\t,1.6){$\i$};\draw[go](a)--(3*\x,.36);}
+\node[alt]at(3*\x,0){$\w$};}
+\node[left]at(-1.06,1.6){$U_{12}$};\node[left]at(-1.06,0){$U_3$};
+\end{tikzpicture}
+\captionof{figure}{$N=4,j=3$ での簡約。位相の分子の共通因子四が分母の四と消えるので、同じ行き先なら同じ値を与える。}
+\end{panel}
+$K(-Na,Nb;Nj)=\varphi(Nj)K(-a,b;j)/\varphi(j)$ から$\abs{u_j}\le\abs{K(-a,b;j)}/\varphi(j)$ を得る。
+\section{定数八十一の由来}\label{seventh}
+$g=\gcd(a,b)$ とする。$j/\varphi(j)$ は異なる素因子一つにつき高々二倍なので $\tau_0(j)$ 以下である。第2章の評価を使うと
+\[\frac x2\sum_{j\ge2}\frac{\abs{u_j}}j\le \frac x2\sqrt g\sum_{j\ge1}\frac{\tau_0(j)^2}{j^{3/2}}\le\frac x2\sqrt g\,\zeta(3/2)^4<81\frac x2\sqrt g .\]
+二つ目の不等号では、素数冪 $p^e$ を四数の積に書く方法の個数 $\binom{e+3}3$ が $(e+1)^2$ 以上であることを使った。最後は $1+\int_1^\infty t^{-3/2}\dd t=3$ との比較である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一次の尾\\$<81(x/2)\sqrt g$};\node[alt,text width=31mm](b)at(4.6,0){$(x/2)^7/(3!4!)$\\の四分の一未満};\node[blk,text width=31mm](c)at(9.2,0){全体の尾\\$<I_1(x)/2$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{三次以上の尾には第2章の四分の一を使う。一次の尾を比較するときに限り、七次の項を取り出す。}
+\end{panel}
+実際 $x/2=2\pi\sqrt{ab}>6g$ なので、七次の項は $(x/2)6^6g^6/144=324(x/2)g^6$ より大きい。$g^6\ge\sqrt g$ から図の評価が従い、初項の半分よりも多くが残る。
+\section{初項が負の場合}\label{negative}
+\begin{prop}[符号の十分条件]
+$k\ge4$ なら、任意の正整数 $m,n,N$ について
+\[\abs{K(-m,n;N)}>\varphi(N)/4\]
+のとき、級数全体の符号はこの有限和の符号に一致する。
+\end{prop}
+\begin{proof}
+初項は $K(-m,n;N)I_\nu(X/N)/N$。残りの絶対値和は $\varphi(Nj)/(Nj)\le\varphi(N)/N$ と三次以上の評価により $\varphi(N)I_\nu(X/N)/(4N)$ 以下である。
+\end{proof}
+$m=1,n=2$ のとき $N=2,3$ ではどちらも $K=-1$。重さ四での級数はそれぞれ約 $-288.10,-9.00$ となる。$N=4$ では厳密に零である。
+\exercises
+\begin{exercise}
+$U_{18}\to U_6$ の各逆像の大きさは何か。
+\end{exercise}
+\begin{proof}[解答]
+$6/2=3$。
+\end{proof}
+\begin{exercise}
+$\binom{e+3}3-(e+1)^2$ を因数分解せよ。
+\end{exercise}
+\begin{proof}[解答]
+$(e+1)e(e-1)/6$ で、非負整数 $e$ なら非負。
+\end{proof}
+\begin{exercise}
+$m=1,n=2,N=3$ の初項の符号を確認せよ。
+\end{exercise}
+\begin{proof}[解答]
+$K=e_3(1)+e_3(2)=-1$ で負。
+\end{proof}
+\begin{exercise}
+七次の比較を五次で置き換え、同じ粗い評価で $g=1$ を扱えるか。
+\end{exercise}
+\begin{proof}[解答]
+$6^4/(2!3!)=108$ は必要な $324$ に届かない。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{二つのポアンカレ級数}\label{c4}
+\Cl{原典 p.2 式(2)。\fons{Fonseca の命題3.6（pp.15–16）} でフーリエ展開の符号と規格化を確認する。}
+\section{正と負の添字}\label{signs}
+上半平面上で $q=e^{2\pi\mathrm iz}$ とし、$a_n(F)=[q^n]F$ と書く。$\Gamma_0(N)$ は $\SL_2(\Z)$ のうち左下の成分が $N$ の倍数のものからなる。無限遠点の固定群を $\Gamma_\infty$ と書く。重さ $k>2$ では、整数 $h\ne0$ に対して
+\[P_{h,k,N}(z)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma_0(N)}(cz+d)^{-k} e^{2\pi\mathrm i h\gamma z},\quad \gamma=\vct{a&b\\c&d}.\]
+左から平行移動を合成しても指数関数は変わらず、$-1$ 倍は偶数の重さで消える。重さ二にはペーターソンの正則化を用いる。以下では重さとレベルを省略する。
+\begin{center}\small\begin{tabular}{lll}\toprule 添字&無限遠点での展開&他の尖点\\\midrule $m>0$&正冪のみ&消える\\$-m<0$&$q^{-m}$ と正冪&消える\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$q^h$ を選ぶ};\node[alt,text width=31mm](b)at(4.6,0){群で足し合わせる};\node[blk,text width=31mm](c)at(9.2,0){$P_h$ の正冪の\\係数を取り出す};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{負の添字を用いたときも、読み取るのは $n>0$ の場所である。}
+\end{panel}
+\section{通常の関数と変形した関数}\label{expansion}
+$I_\nu$ の展開の第 $r$ 項（$r=0,1,\ldots$）に $(-1)^r$ を掛けて得られる関数を $J_\nu$ とし、
+\[\Jsum_{k,N}(m,n)=\sum_{N\mid c,\ c>0}\frac{K(m,n;c)}c J_{k-1}(X/c)\]
+と書く。$\abs{J_\nu(t)}\le I_\nu(t)$ なので、正の $t$ に対して第2章の議論を再利用できる。
+\begin{theorem}[フーリエ展開からの入力]
+$b_{mn}=2(-1)^{k/2}(n/m)^{(k-1)/2}$、$\delta_{mn}$ は $m=n$ のとき一、それ以外で零。正整数 $m,n$ について
+\[\begin{aligned} a_n(P_{-m})&=\pi b_{mn}\Isum_{k,N}(m,n),\\ a_n(P_m)&=\delta_{mn}+\pi b_{mn}\Jsum_{k,N}(m,n).\end{aligned}\]
+\end{theorem}
+右辺の差は二箇所ある。負の添字では $q^{-m}$ が $q^n$ に寄与しない。残りの項も $K$ の第一引数とベッセル関数の種類が連動して変わる。
+\begin{panel}
+\begin{tikzpicture}[x=1.23cm,y=1cm]
+\draw[ax](-2.2,0)--(6.1,0)node[right]{$q$ の次数};
+\foreach \x/\t in {-1.35/{-m},0/0,1/1,2/2,3/3,4/4,5/5}{\draw[slate](\x,.09)--(\x,-.09)node[below]{$\t$};}
+\draw[->,thick,coral](-1.35,1.05)node[above]{主部}--(-1.35,.15);
+\draw[tealbook,thick](.65,.33)--(.65,.58)--(5.5,.58)--(5.5,.33);
+\node at(3.1,1.1){$\pi b_{mn}\Isum_{k,N}(m,n)$};
+\end{tikzpicture}
+\captionof{figure}{負の添字の場合。主部の次数は模式的に置き、正冪の側では各 $n$ に対応する係数をまとめて示した。}
+\end{panel}
+\section{未知数を分母に置く}\label{field}
+$\coef$ を、$\Qa$ にすべての $a_n(P_{\pm m,k,N})$ を添加した体とする。$b_{mn}$ は零でない代数的数なので、二つの級数はともに $u/\pi$、$u\in\coef$ と書ける。
+\begin{example}[重さ十二の対角]
+レベル一、$m=n=1$ で $b_{11}=2$。負の添字では序章の値が $a_1(P_{-1})/(2\pi)$、正の添字では $(a_1(P_1)-1)/(2\pi)$ を得る。前者の係数は約 $1842.895$、後者の係数は約 $2.840$ である。
+\end{example}
+\exercises
+\begin{exercise}
+$k=6,m=n$ の $b_{mn}$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$-2$。
+\end{proof}
+\begin{exercise}
+$P_m$ の係数が $1$ で $m=n$ のとき $\Jsum$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+対角項を引くと零。
+\end{proof}
+\begin{exercise}
+$k=12,m=1,n=2$ の $b_{12}$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\cdot2^{11/2}=64\sqrt2$。
+\end{proof}
+\begin{exercise}
+$u$ が非零で $u/\pi$ が $\coef$ 上代数的ならどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$\pi=u/(u/\pi)$ も $\coef$ 上代数的になる。
+\end{proof}
+\chapter{一価周期をどこに見るか}\label{c5}
+\Cl{原典 pp.2–3 式(3)、\fons{Fonseca の定理9.3（p.30）}。その定理の対称冪の添字を本巻の $k-2$ に直す。}
+\section{比較行列と対合}\label{comparison}
+$\Q$ 上の幾何から来るコホモロジーに、代数的微分形式からのド・ラーム座標と、位相的なサイクルを使うベッチ座標を入れる。対応する基底を固定し、積分で前者から後者へ移す行列を $P$ とする。添字のない $P$ は比較行列専用である。
+\begin{definition}[一価対合]
+複素点の共役からベッチ側に誘導される有理線形な対合を $C$ とし、複素線形に延長する。この作用をド・ラーム側に運んだ
+\[S=P^{-1}CP\]
+を用いる。$C$ は座標の複素数を共役にする反線形写像とは異なる。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a){ド・ラーム};\node[alt](b)at(6.4,0){ベッチ};
+\node[blk](c)at(0,-2){ド・ラーム};\node[alt](d)at(6.4,-2){ベッチ};
+\draw[go](a)--node[above]{$P$}(b);\draw[go](c)--node[below]{$P$}(d);
+\draw[go](a)--node[left]{$S$}(c);\draw[go](b)--node[right]{$C$}(d);
+\node at(3.2,-1){$PS=CP$};
+\end{tikzpicture}
+\captionof{figure}{比較してから対合を施す道と、対合を施してから比較する道。下辺を逆にたどれば $P^{-1}$ が必要になる。}
+\end{panel}
+\section{二次元の見本}\label{matrix}
+$C=\diag(1,-1)$、$P=\left(\begin{smallmatrix}1&z\\0&w\end{smallmatrix}\right)$、$w\ne0$ と置けば
+\[S=\vct{1&-z/w\\0&1/w}\vct{1&z\\0&-w}=\vct{1&2z\\0&-1}.\]
+$S^2=1$ を直接確かめられる。$w$ の情報は消えている。実際 $P$ の下段だけを非零定数倍する操作は左から対角行列を掛けることであり、$C$ と可換である。実際の周期では、このような操作を許す群を特定する必要がある。
+\section{どのコホモロジーを取るか}\label{parabolic}
+モジュラー曲線 $Y_0(N)$ の適当な細かいレベルの被覆上で普遍楕円曲線を $p$ として
+\[U_{k,N}=H^1_{\mathrm{par}}\bigl(Y_0(N),\Sym^{k-2}R^1p_*\Q\bigr)\]
+を使う。下添字はコンパクト台付きコホモロジーから通常のコホモロジーへの像を意味する。$k=2$ ならコンパクト化 $X_0(N)$ の $H^1$ である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$k-2$ 個の\\ファイバー};\node[alt,text width=31mm](b)at(4.6,0){各 $H^1$ を取り\\対称冪を作る};\node[blk,text width=31mm](c)at(9.2,0){有限群の\\不変部分};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{重さが四以上の場合の Scholl の構成の概略。特異点を解消したコンパクト化の次数 $k-1$ の部分を使う。}
+\end{panel}
+$N$ の倍数で三以上のフルレベルに上がり、全成分を残す。因子の入れ替えには次数一同士の符号があるので、幾何的な交代射影がテンソルの対称冪を与える。ここでの代数的対応はベッチ、ド・ラーム、二進の各実現に同時に作用する。これが次章の軌道定理を適用するための要点である。
+\begin{theorem}[Fonseca の係数体の定理]
+$k,N$ を固定する。この $U_{k,N}$ の一価対合の成分が生成する体は、両符号すべてのフーリエ係数が生成する体と一致する。基礎体を $\Q$ から $\Qa$ に広げても等しい。
+\end{theorem}
+\exercises
+\begin{exercise}
+$S^2=1$ を一般に示せ。
+\end{exercise}
+\begin{proof}[解答]
+$P^{-1}C^2P=1$。
+\end{proof}
+\begin{exercise}
+$P$ を $hP$ に替えたとき $S$ が不変となる条件は何か。
+\end{exercise}
+\begin{proof}[解答]
+$h^{-1}Ch=C$。$P$ が可逆なので必要十分。
+\end{proof}
+\begin{exercise}
+$k=4$ のとき階数二の局所系の対称冪の階数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+二次の単項式が三個なので三。
+\end{proof}
+\begin{exercise}
+なぜ添字の一方を捨てないのか。
+\end{exercise}
+\begin{proof}[解答]
+上の体の等式は両符号を合わせた主張であり、一方だけでも同じとは限らない。
+\end{proof}
+\chapter{平均を取って円周率を動かす}\label{c6}
+\Cl{原典 p.3 補題3と定理2の証明。\periodref{周期の軌道定理7.3（p.41）} を入力とする。群を有理数体上に定める部分もこの入力に含む。}
+\section{有限個で十分な理由}\label{orbit}
+$\pi$ が $\coef$ 上代数的だと仮定する。一つの多項式に現れる有限個の係数は、第5章の定理により有限個の $S$ の成分を使う有理式で書ける。その分の系の直和に、比較行列の成分が $2\pi\mathrm i$ であるテイト直線 $\Q(-1)$ を加える。
+\begin{theorem}[原典が使う軌道定理の形]
+ベッチ側で同定した二進ガロア像のザリスキー閉包の単位連結成分を $G$ とする。両実現を整合的に与えた上記の系では、$\Qa$ 係数の多項式 $R$ に対して
+\[R(P)=0\quad\Longrightarrow\quad R(hP)=0\qquad(h\in G(\C)).\]
+\end{theorem}
+比較の向きが引用元と逆なので、ここでの $P$ は引用元の $c_U^{-1}$ である。逆行列を含む有理式を扱うときは、行列式の冪を掛けてから上の含意を使える。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){多項式の関係};\node[alt,text width=31mm](b)at(4.6,0){必要な系だけ\\直和にまとめる};\node[blk,text width=31mm](c)at(9.2,0){軌道上の各点\\でも同じ関係};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{すべての重さとレベルで一つの巨大な行列を使う必要はない。}
+\end{panel}
+\section{テイト指標が消えない方向}\label{average}
+テイト直線への作用を $\chi:G\to\bG_m$ とする。円分指標の像は無限なので、全閉包からの射は乗法群へ全射である。連結成分は有限個しかないから、単位成分だけでも像は正次元で全射になる。標数零で $d\chi(X)\ne0$ となる $X\in\Lie G_\C$ が取れる。
+複素共役 $C$ 自身が単位成分に入るとは限らない。しかし全閉包に入るので単位成分を正規化する。テイト直線上ではスカラーだから $\chi(ChC^{-1})=\chi(h)$。これらの関係は有理的に記述され、複素数体へ移る。
+\[Y=\tfrac12(X+CXC^{-1}),\quad CYC^{-1}=Y,\qquad d\chi(Y)=d\chi(X).\]
+\begin{panel}
+\begin{tikzpicture}[x=1.35cm,y=1cm]
+\draw[ax](-.3,0)--(6.4,0)node[right]{$d\chi$};
+\draw[ax](0,-1.64)--(0,1.64);
+\draw[slate,dashed](4,-1.37)--(4,1.37);
+\foreach \y/\lab in {1.37/X,-1.37/{CXC^{-1}}}{\draw[go](0,0)--(4,\y)node[right]{$\lab$};}
+\draw[->,>=Stealth,very thick,coral](0,0)--(4,0)node[above right]{$Y$};
+\end{tikzpicture}
+\captionof{figure}{共役の作用を鏡映として描いた二次元の模式図。平均によって反変成分だけが消える。横軸で測る値は変わらない。}
+\end{panel}
+\section{動く根の矛盾}\label{roots}
+$h(t)=\exp(tY)$ は $C$ と可換だから $S$ を変えず、テイト周期を $2\pi\mathrm i\exp(t\,d\chi(Y))$ に変える。$\pi$ の関係式を $2\pi\mathrm i$ の関係式に書き直す。係数の分母は $S$ が固定されるため零にならず、すべての $t$ に同じ非零多項式が使える。その根が無限個になるのは矛盾である。
+\begin{corollary}[原典の定理1と定理2から]
+軌道定理など以上の入力の下で $\pi$ は $\coef$ 上超越的で、$\Isum,\Jsum$ は零でなければ $\coef$ 上超越的である。実際、第4章の $u/\pi$ で $u\ne0$ なら分母を復元できる。レベル一の $\Isum$ は必ず正なので例外がない。
+\end{corollary}
+\exercises
+\begin{exercise}
+差 $(X-CXC^{-1})/2$ を取るとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$d\chi$ の値が零になる。
+\end{proof}
+\begin{exercise}
+テイト直線の $S$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+複素共役の作用は $-1$ なので比較のスカラーが消え、$-1$。
+\end{proof}
+\begin{exercise}
+$h(t)$ と $C$ が可換であることを示せ。
+\end{exercise}
+\begin{proof}[解答]
+$Y$ の各冪が $C$ と可換であり、指数関数の級数に移せる。
+\end{proof}
+\begin{exercise}
+$\Isum=0$ ではどの手順が破れるか。
+\end{exercise}
+\begin{proof}[解答]
+$u=0$ となり、$\pi=u/\Isum$ という復元ができない。
+\end{proof}
+\chapter{二つの和を使って円周率を取り出す}\label{c7}
+\Cl{原典 p.13 式(12) と \brwn{Brown の系1.4（p.5）}。係数の展開と打切り誤差を本巻で補う。}
+\section{四千七百万台の整数}\label{discriminant}
+$\Delta=q\prod_{d\ge1}(1-q^d)^{24}$、$j=E_4^3/\Delta$ とする。$E_4$ は定数項一の重さ四のアイゼンシュタイン級数である。\bookref{100-Eisenstein級数の零点}{第100巻}の展開を使い、有理数係数の形式級数として計算すれば
+\[\begin{aligned}\Delta&=q-24q^2+252q^3-1472q^4+\cdots,\\j&=q^{-1}+744+196884q+21493760q^2+\cdots.\end{aligned}\]
+主部が $q^{-1}$ で定数項と $q$ の係数が零の重さ十二の形式を作る。まず $\Delta j^2$ の定数項 $2\cdot744-24=1464$ を消す。
+\[\Delta(j^2-1464j)=q^{-1}-142236q+51123200q^2+\cdots.\]
+次に $142236\Delta$ を加えると
+\[\Delta'=\Delta(j^2-1464j+142236)=q^{-1}+47\,709\,536q^2+\cdots.\]
+ここでのダッシュは別の形式の名前であり、微分を表さない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$q^{-1}$ を作る\\$\Delta j^2$};\node[alt,text width=31mm](b)at(4.6,0){定数項を消す\\$-1464\Delta j$};\node[blk,text width=31mm](c)at(9.2,0){一次を消す\\$+142236\Delta$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{各段階で前に整えた項が保たれる。二次の係数は最後に $24\cdot142236$ だけ減る。}
+\end{panel}
+\section{周期比を消去する}\label{recovery}
+$A=\Isum_{12,1}(1,1)$、$B=\Isum_{12,1}(1,2)$ と置く。Brown の公式が与える係数は $\Delta'+\rho\Delta$ の正冪の部分である。$\rho$ は周期の比で、ここでは値を知らなくてもよい。第4章の規格化で
+\[2\pi A=\rho,\qquad 2\pi\,2^{11/2}B=47\,709\,536-24\rho.\]
+左の式を二十四倍して右の式に加え、$16\pi$ で割れば
+\[\boxed{3A+4\sqrt2 B=2\,981\,846/\pi}.\]
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,1.6){$2\pi A$};\node[blk](b)at(0,-.12){$64\sqrt2\,\pi B$};
+\node[alt](m)at(4.25,.74){$47\,709\,536$};
+\node[blk](z)at(8.8,.74){$\pi$ を復元};
+\draw[go](a)--node[above]{$\times24$}(m);\draw[go](b)--(m);\draw[go](m)--node[above]{割り算}(z);
+\end{tikzpicture}
+\captionof{figure}{二つの係数を足して周期比だけを消す。係数の体を固定した第6章と違い、ここでは $A,B$ 自身を既知とする。}
+\end{panel}
+\section{最後に誤差を測る}\label{remainder}
+$\nu>1$ とする。$(\nu+r)!\ge\nu!(\nu+1)^r$ と $\abs K/c\le1$ を用い、分母 $c>D$ をすべて捨てたときの誤差は
+\[R_D=\frac{(X/2)^\nu}{\nu!}\exp\left(\frac{X^2}{4D^2(\nu+1)}\right)\frac1{(\nu-1)D^{\nu-1}}\]
+以下となる。実際、$r$ についての和を指数関数で抑え、$\sum_{c>D}c^{-\nu}$ を $D$ からの積分で抑えた。$D=128$ の結果を示す。
+\begin{center}\small\begin{tabular}{lrl}\toprule &部分和（表示は丸めた）&$R_D$ の上界\\\midrule $A$&$293.305805387958064332$&$1.28\cdot10^{-21}$\\$B$&$167632.238986274226351240$&$5.79\cdot10^{-20}$\\\bottomrule\end{tabular}\end{center}
+有限和を丸める前に、実部の余弦を使い Arb の192ビット精度で区間計算した。枠内の等式の両辺の差の絶対値は部分和で $4.34\cdot10^{-21}$ と $4.35\cdot10^{-21}$ の間。合成した尾の上界は $3.32\cdot10^{-19}$ 未満で、計算は等式と整合する。
+\exercises
+\begin{exercise}
+$\Delta j$ の定数項は何か。
+\end{exercise}
+\begin{proof}[解答]
+$E_4^3$ だから一。
+\end{proof}
+\begin{exercise}
+$47\,709\,536/16$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$2\,981\,846$。
+\end{proof}
+\begin{exercise}
+$\pi$ を $A,B$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$2\,981\,846/(3A+4\sqrt2 B)$。分母は正。
+\end{proof}
+\begin{exercise}
+$D$ を二倍にしたとき $\nu=11$ の上界はどう変わるか。
+\end{exercise}
+\begin{proof}[解答]
+指数関数の因子も減るので $2^{-10}$ 倍未満になる。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{和と収束}
+\begin{indexsheet}
+\indexrow{finite}{Kloosterman sum}{クルースターマン和}{1 §1}
+\indexrow{finite}{units}{単元}{1 §1}
+\indexrow{bessel}{modified Bessel function}{変形ベッセル関数}{1 §1}
+\indexrow{bessel}{positive integers}{正整数}{1 §1}
+\indexrow{example}{irrationality}{無理数性}{1 §1}
+\indexrow{example}{level one}{レベル一}{1 T1}
+\indexrow{real}{multiplier}{乗数}{1 §1}
+\indexrow{shift}{different parity}{異なる偶奇}{1 T1直後}
+\indexrow{shift}{opposite signs}{互いに逆の符号}{1 T1直後}
+\indexrow{weil}{converge absolutely}{絶対収束する}{1 §1}
+\indexrow{weil}{Weil bound}{ヴェイユの評価}{4 §3}
+\indexrow{first}{first term}{初項}{4 §3}
+\indexrow{quarter}{absolute tail}{尾の絶対値の和}{4 §3}
+\indexrow{fibers}{equal fibers}{等しい大きさの逆像}{4 §3}
+\indexrow{seventh}{linear term}{一次の項}{4 §3}
+\end{indexsheet}
+\clearpage
+\section*{モジュラー形式と周期}
+\begin{indexsheet}
+\indexrow{signs}{trivial character}{自明な指標}{2 §2}
+\indexrow{signs}{regularization}{正則化}{2 §2}
+\indexrow{signs}{cusp form}{尖点形式}{2 §2}
+\indexrow{signs}{principal part}{主部}{2 §2}
+\indexrow{expansion}{ordinary Bessel function}{通常のベッセル関数}{2 §2}
+\indexrow{expansion}{Fourier expansions}{フーリエ展開}{2 式2}
+\indexrow{field}{nonzero algebraic number}{零でない代数的数}{2 式2}
+\indexrow{comparison}{comparison maps}{比較写像}{2 §2.1}
+\indexrow{comparison}{topological cycles}{位相的なサイクル}{2 §2.1}
+\indexrow{comparison}{linear involution}{線形対合}{2 §2.1}
+\indexrow{comparison}{single-valued involution}{一価対合}{2 §2.1}
+\indexrow{matrix}{rational functions}{有理関数}{2 §2.1}
+\indexrow{parabolic}{universal elliptic curve}{普遍楕円曲線}{3 式3直後}
+\indexrow{parabolic}{parabolic cohomology}{放物型コホモロジー}{3 §2.1}
+\indexrow{parabolic}{symmetric power}{対称冪}{3 §2.1}
+\end{indexsheet}
+\clearpage
+\section*{群と復元}
+\begin{indexsheet}
+\indexrow{parabolic}{algebraic correspondences}{代数的対応}{3 §2.1}
+\indexrow{orbit}{identity component}{単位連結成分}{3 §2.2}
+\indexrow{orbit}{Zariski closure}{ザリスキー閉包}{3 §2.2}
+\indexrow{orbit}{finite direct sum}{有限直和}{3 §2.2}
+\indexrow{orbit}{Betti marking}{ベッチ側での同定}{3 §2.2}
+\indexrow{orbit}{clearing denominators}{分母を払うこと}{3 式4直後}
+\indexrow{average}{Tate line}{テイト直線}{3 L3}
+\indexrow{average}{cyclotomic image}{円分指標の像}{3 L3}
+\indexrow{average}{surjectivity}{全射性}{3 L3}
+\indexrow{average}{normalizes}{正規化する}{3 L3}
+\indexrow{roots}{infinitely many roots}{無限個の根}{3 L3}
+\indexrow{discriminant}{weight twelve}{重さ十二}{13 式12前}
+\indexrow{recovery}{period ratio}{周期比}{13 式12前}
+\indexrow{recovery}{explicit generators}{明示的な生成元}{13 式12前}
+\indexrow{remainder}{finite test}{有限判定}{13 §9}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace twinheterodox, \orig{\textit{Ono's Kloosterman–Bessel sums are zero or transcendental}}（Hexagon 2612.01793v1）。
+
+\paragraph{三つの問い}
+\orig{twinheterodox の原稿} は \onor{Ono の問い} に対し、零の可能性、正値性、超越性を分けて扱う。重さ二を含めた正値性は、周期の超越性の主張を使わずに読める。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&根拠&本巻\\\midrule p.1 式(1)、定理1&級数の定義と消滅&序章、第1章\\p.4 第3節&初項が優越する評価&第2、3章\\p.2 式(2)&\fons{Fonseca 命題3.6}&第4章\\pp.2–3 式(3)、補題3&一価対合と軌道&第5、6章\\p.13 式(12)&\brwn{Brown 系1.4}&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{零を有限回で判定するという主張}
+原典 pp.13–14 第9節の有限判定は第7章の近似とは異なる。式(13)では $1/\pi$ といくつかの周期パラメーターを $\pi$ で割った数を並べ、各和をそれらの代数的係数の一次式に直す。原典の独立性の主張を使うと、係数の行が零かどうかで厳密に判定できる。独立性の全計算や新形式の分類は本巻の範囲外である。
+\paragraph{検算の範囲}
+本巻では重さ十二の二つの和を分母128まで計算した。第3章の負の例では512まで取り、誤差を $0.000224$ 未満とした。原典 p.15 の AI による点検報告でも、外部入力の \periodref{周期の軌道定理} 全体が形式検証されたとはしていない。
+\notice{読後の問い}{初項が小さくて第3章の条件を満たさないとき、有限個の初めの項と残りの誤差を使って、どのような場合に非零を保証できるか。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
