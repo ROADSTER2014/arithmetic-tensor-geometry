@@ -1,0 +1,937 @@
+% !TeX program = xelatex
+% 2027-01-02 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第146巻　算術テンソル幾何とアデール比較からの局所量の復元　v01},pdfsubject={階数からは読めない大きさの比},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第146巻\quad 算術テンソル幾何とアデール比較からの局所量の復元}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.01557v1}{#1}}
+\newcommand{\adelicref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.01557v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\hcoef}{h_{\mathrm{coeff}}}
+\newcommand{\wloc}{w_v}
+\newcommand{\FrobW}{\operatorname{Fr}}
+\newcommand{\kl}{\operatorname{KL}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,146};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第146巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){アデール比較からの局所量の復元};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){階数からは読めない大きさの比};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \a/\b/\u/\v/\co in {-52/19/52/-19/sea,-52/0/52/0/white,-52/-19/52/19/sun}{
+\draw[\co!64,line width=.65pt](\a,\b)--(-34,\b)--(-9,0)(9,0)--(34,\v)--(\u,\v);}
+\foreach \x/\y/\r/\co in {-48/19/1.3/sea,-48/0/2.6/white,-48/-19/3.9/sun,48/19/3.9/sun,48/0/2.6/white,48/-19/1.3/sea}{
+\fill[\co](\x,\y)circle(\r);}
+\draw[white!72](-9,0)--(9,0);
+\foreach \x/\lab in {-9/{\lambda_1},9/{\lambda_2}}{
+\fill[white](\x,0)circle(1.2);
+\node[white,above] at(\x,2){$\lab$};}
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle b_v(\lambda_1),\ldots,b_v(\lambda_{r-1})\quad\longmapsto\quad\{s_{vi}/\max_j s_{vj}\}_{i=1}^r$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+対角成分が一、八、二十七の行列を、対角成分が全て一の行列と比べる。階数は同じ三である。ところが二での割れ方に注目すれば、最初の行列で八だけがほかと違う。
+
+この違いは、テンソルの大域的な評価と局所的な評価の間の差に現れる。その差を一つの素点で何度か調べれば、行列のどんな情報が元に戻るだろうか。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Antoine-Auguste Le Blanc, \orig{\textit{The eñe product, the big Witt ring and the asymptotic spectrum of tensors}}（Hexagon 2612.01557v1）。\sourcepageref{Antoine-Auguste Le Blanc の第1版}（2026年12月13日）、全34ページ。登録情報によれば主に AI が生成し、人が確認して理解したのは一部分である。
+\section*{前提と範囲}
+原典 p.24 の定理10.2を中心に読む。比較定理は外部の入力として明示し、そこから先の二つの復元法を証明する。数値例、重根の近くの計算、同じ値を与える二例は本巻の補足である。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{左に三つの大きさ、中央に二つの測定条件、右に順番を替えた三つの大きさを描いた。円の半径は比が残ることの模式図である。個々の円と測定条件が一対一に対応するわけではない。}
+\chapterfree{二つの復元法を読み分ける}\label{map}
+\noindent 数を戻す計算と、同じ結果を与える別の候補がないことの証明とを分ける。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　一つの行列}\\素点で変わる量\\何を既知とするか};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　比較定理}\\直和の公式\\大域と局所の差};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　局所多項式}\\直和と積\\べき和の記録};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　二種類の差}\\最大値で割る\\二乗和で割る};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　有限素点で戻す}\\一を一つ除く\\単因子の重複度};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　複素素点で戻す}\\最後のべき和は一\\特異値の比};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　任意の測定条件}\\個数の差と符号\\零点を数える};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　復元の限界}\\精度と重根\\全ての素点の和};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第4–5章では測りやすいパラメータを自分で選ぶ。既に別のパラメータで測定を済ませた場合にも、第6章の一意性が使える。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　一つの行列を三つの場所で見る}\label{zero}
+\Cl{原典 pp.22–24 の第9.1節、命題10.1、定理10.2。対数は自然対数を用いる。行列 $M_0$ は本巻を通して使う例である。}
+\section{大きさを測る規則}\label{sizes}
+数体 $K$ は実埋め込みを持たないとする。素点 $v$ ごとに絶対値 $\abs{\cdot}_v$ が決まる。複素素点では対応する埋め込みを一つ選び、複素数の通常の絶対値を用いる。有限素点 $v\mid p$ では有理数上で $\abs{p}_v=p^{-1}$ とする。従って有理数の $p$ の因子が一つ増えるごとに、値は $1/p$ 倍になる。
+\begin{example}
+$K=\Q(i)$ で $M_0=\diag(1,8,27)$ とする。非零の対角成分の絶対値を元の順番のまま書く。
+\begin{center}\small\begin{tabular}{lccc}\toprule 見る場所&$1$&$8$&$27$\\\midrule 複素素点&$1$&$8$&$27$\\$v\mid2$&$1$&$1/8$&$1$\\$v\mid3$&$1$&$1$&$1/27$\\そのほかの有限素点&$1$&$1$&$1$\\\bottomrule\end{tabular}\end{center}
+二の上では $27$ は単数なので、$1$ と見分けられない。三の上では逆に $8$ を $1$ と見分けられない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=2.15cm,y=.77cm]
+\foreach \x/\a in {0/{$1$},1.9/{$8$},3.8/{$27$}}{\node at(\x,1.3){\a};}
+\foreach \x/\a/\b in {0/1/1,1.9/.125/1,3.8/1/.037037}{
+\fill[tealbook](\x-.23,0)rectangle(\x+.23,\a);
+\fill[coral](\x-.23,-1.6)rectangle(\x+.23,{-1.6+\b});}
+\foreach \y/\lab in {0/{2},-1.6/{3}}{
+\draw[slate,thin](-.42,\y)--(4.22,\y);\node[left]at(-.47,\y+.43){$v\mid\lab$};}
+\end{tikzpicture}
+\captionof{figure}{上段は二の上、下段は三の上。棒の高さは局所絶対値で、各段の最大は一。どの段にも零はない。}
+\end{panel}
+\section{対角成分が見えないとき}\label{matrix}
+一般の長方形行列 $M$ は基底を固定して考える。階数を $r\ge1$ とし、次の正の数を重複込みで $s_{v1},\ldots,s_{vr}$ と書く。
+\begin{definition}
+複素素点では $M^*M$ の正の固有値の平方根、すなわち非零特異値を取る。有限素点では付値環上のスミス標準形の非零対角成分の絶対値を取る。分母があれば一度全体に同じ数を掛けて消し、最後にその絶対値で割り戻す。
+\end{definition}
+例えば $\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)$ の第二列から第一列を引くと $\diag(1,2)$ になる。この操作も逆操作も整数係数なので、二の上での大きさは $1,1/2$。一方、複素素点では $M^*M$ の跡が六、行列式が四で、特異値は $\sqrt{3+\sqrt5},\sqrt{3-\sqrt5}$ となる。列の引き算は普通の長さを保たない。
+\section{復元できるものを正確に述べる}\label{goal}
+行列の行と列の脚を距離 $w>0$ だけ離す。大域評価 $\Hg(M)$、係数ノルム $F_v(M)$、正のパラメータ $\lambda$ による局所評価 $P_{v,\lambda}(M)$ から
+\[b_v(M;\lambda)=\Hg(M)+\lambda\log F_v(M)-P_{v,\lambda}(M)\]
+を得る。これを比較の差と呼び、行列が明らかなときは $b_v(\lambda)$ とする。
+\begin{theorem}
+階数 $r$、距離 $w$、一つの素点 $v$ が既知とする。相異なる任意の正の数 $\lambda_1,\ldots,\lambda_{r-1}$ と、それぞれでの差の正確な値から、非零の大きさの組が順序と共通の正の倍率を除いて一意に定まる。
+\end{theorem}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){一つの素点\\$r,w$ は既知};\node[alt,text width=31mm](b)at(4.6,0){異なる $r-1$ 点\\$b_v(\lambda_j)$};\node[blk,text width=31mm](c)at(9.2,0){比の多重集合\\重複を保つ};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{入力はパラメータと測定値の対。別々の素点で一度ずつ測った値を混ぜてはいけない。}
+\end{panel}
+階数一なら正の一数は倍率を除けば一種類しかないから測定は不要。階数三なら二度の測定で足りる。個々の行や列の向きと、零の成分を何個補ったかは復元の対象に含まれない。
+\clearpage
+\exercises
+\begin{exercise}
+$v\mid3$ で $\abs{8/27}_v$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$\abs{8}_v=1$、$\abs{27}_v=1/27$ なので $27$。
+\end{proof}
+\begin{exercise}
+対角成分 $1,8,27$ を全て二倍すると二の上で各値はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+全て半分になる。最大値で割った三つの数は変わらない。
+\end{proof}
+\begin{exercise}
+階数二なら定理が要求する差の個数は何個か。
+\end{exercise}
+\begin{proof}[解答]
+一個である。二数の倍率を除くと一つの比を求めればよい。
+\end{proof}
+
+\chapter{比較定理から行列の公式を取り出す}\label{c1}
+\Cl{原典 p.22 の定理9.1、p.23 の命題10.1。外部入力は \adelicref{アデール比較の基礎稿} の定理A.1（pp.6–7）である。}
+\section{大域で足し合わせるときの重み}\label{place}
+$v$ の下の有理数体の素点を $v_0$ とし、完備化を $K_v,\Q_{v_0}$ とする。重みと積公式を
+\[n_v=\frac{[K_v:\Q_{v_0}]}{[K:\Q]},\qquad \sum_{v\mid\infty}n_v=1,\qquad \sum_v n_v\log\abs a_v=0\quad(a\in K^\times)\]
+の形で使う。無限素点の和では共役な埋め込みを一組に数える。複素数の絶対値を二乗してから使うと重みと重複してしまう。
+\begin{example}
+$\Q(i)$ の無限素点は一つで重み一。二の上にも一つあって重み一である。$a=1+i$ なら複素絶対値は $\sqrt2$。$(1+i)^2=2i$ と $\abs i_v=1$ から二の上では $1/\sqrt2$、そのほかの有限素点では一である。二つの対数の和は零になる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\log\sqrt2$\\複素素点};\node[alt,text width=31mm](b)at(4.6,0){$-\log\sqrt2$\\二の上};\node[blk,text width=31mm](c)at(9.2,0){和は零\\ほかは零};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{スカラー $1+i$ の例。積公式は異なる素点の値を合わせる規則で、一つの素点内での和ではない。}
+\end{panel}
+基底を固定したテンソル $T$ の係数を $T_I$ とするとき
+\[F_v(T)=\begin{cases}\bigl(\sum_I\abs{T_I}_v^2\bigr)^{1/2}&v\mid\infty,\\ \max_I\abs{T_I}_v&v\nmid\infty.\end{cases}\]
+行列でも複素素点の $F_v$ は最大特異値とは限らない。単位行列 $I_r$ を入れると $\sqrt r$ となる。
+\section{どの性質を借りるか}\label{rule}
+二点の距離を $w$ とする。$\wloc=w$（有限素点）、$\wloc=w+\lambda/2$（複素素点）と書く。$a>0$ に対して
+\[\mathcal S_a(x_1,\ldots,x_k)=a\log\sum_{j=1}^k e^{x_j/a}.\]
+以下では $P_v=P_{v,\lambda}$ と略記する。
+\begin{theorem}
+比較定理は大域評価 $\Hg$ と、各 $\lambda>0$、各 $v$ で局所評価 $P_v$ 上の確率分布を与える。必要な性質を二点の場合に限って記す。
+\begin{center}\small\begin{tabular}{lll}\toprule 規則&$\Hg$&$P_v$\\\midrule 非零スカラー $c$&$0$&$\lambda\log\abs c_v$\\テンソル積&和&和\\両点で区別できる直和&$\mathcal S_w$&$\mathcal S_{\wloc}$\\値を増やさない操作&各点での線形写像&各点での縮小写像\\\bottomrule\end{tabular}\end{center}
+ここで縮小写像は作用素ノルムが一以下の線形写像。さらに、非零の $K$ 上のテンソルについて
+\[P_v(T)\le\Hg(T)+\lambda\log F_v(T),\qquad \sum_v n_v\bigl(\E P_v(T)-\Hg(T)\bigr)\ge0 .\]
+\end{theorem}
+左の不等式は分布の台の各評価に成り立つ。右は期待値を含む。両方を使えば
+\[0\le\sum_v n_v\E b_v(T;\lambda)\le\lambda\sum_v n_v\log F_v(T).\]
+右辺は高さの定数倍である。$\Hg(T)$ の項だけを全素点について足すと収束しないことがあるから、比較定理の括弧内で引き算する。
+\section{二点では局所評価の選び方が消える}\label{diagform}
+大域では行と列の基本変形で階数 $r$ の行列を $I_r$ にし、必要に応じて零を補って元に戻せる。両向きの単調性から同じ評価になる。$I_r$ は一を両点で区別して $r$ 個並べた直和なので $\Hg(M)=\mathcal S_w(0,\ldots,0)=w\log r$。
+局所では、複素素点でユニタリ行列を使い、有限素点では付値環上の可逆行列を使う。前者は二乗和を保つ。後者は各行の係数が絶対値一以下だから、非アルキメデス的な三角不等式により最大ノルムを増やさない。逆行列も同様なので等長である。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](m)at(-4,0){行列 $M$};
+\node[blk](d)at(0,0){対角形\\$a_1,\ldots,a_r$};
+\node[alt](p)at(4.2,0){$\mathcal S_{w_v}$\\を適用};
+\draw[go](m.north)to[bend left=28]node[above]{等長変換}(d.north);
+\draw[go](d.south)to[bend left=28]node[below]{逆変換}(m.south);
+\draw[go](d)--node[above]{$s_{vi}=\abs{a_i}_v$}(p);
+\end{tikzpicture}
+\captionof{figure}{零行と零列の追加は座標の埋め込み、除去は射影である。どちらもノルム一以下なので値を保つ。}
+\end{panel}
+スミス標準形の分母を払ったときは、同じ両側の可逆行列を元の行列に作用させれば対角成分だけが割り戻される。以上より
+\[\boxed{\Hg(M)=w\log r,\qquad P_v(M)=w_v\log\sum_{i=1}^r s_{vi}^{\lambda/w_v}.}\]
+右辺は分布の台で一定である。従って行列の場合に限れば、局所評価とその期待値を同一視できる。
+\exercises
+\begin{exercise}
+$\Q(i)$ の複素素点の重みはなぜ一か。
+\end{exercise}
+\begin{proof}[解答]
+完備化は $\C$ で $\R$ 上二次、数体も $\Q$ 上二次なので $2/2=1$。
+\end{proof}
+\begin{exercise}
+$\mathcal S_a(x,\ldots,x)$ で $x$ が $k$ 個ならどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$a\log(ke^{x/a})=x+a\log k$。
+\end{proof}
+\begin{exercise}
+$v\mid2$ で行を二倍する操作を常に元へ戻せるか。局所評価の議論で答えよ。
+\end{exercise}
+\begin{proof}[解答]
+逆はその行を二で割り、ノルムが二になる。両向きの縮小写像による議論は使えない。
+\end{proof}
+\begin{exercise}
+複素素点で $I_r$ の比較の差を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$w\log r+\lambda\log\sqrt r-(w+\lambda/2)\log r=0$。
+\end{proof}
+
+\chapter{局所の大きさを多項式に記録する}\label{c2}
+\Cl{原典 pp.3–4 の第2.1–2.3節、p.23 の命題10.1。ここでは正の実数をパラメータとする有限積に絞る。}
+\section{零点とその逆数}\label{factors}
+正の数の列 $a=(a_1,\ldots,a_r)$ から
+\[L_a(z)=\prod_{i=1}^r(1-a_i z)\]
+を作る。零点は $1/a_i$ で、記録したい数はその逆数である。列を並べる順序を忘れる代わりに、重複度は零点の重複度に残る。定数項が一なので、形式的べき級数として逆数を取ることもできる。
+\begin{definition}
+二列をつなげる演算は通常の積 $L_a L_b$ に対応する。全ての対の積をリストにする演算を
+\[L_a\star L_b=\prod_{i,j}(1-a_i b_j z)\]
+と書き、原典に従って eñe 積と呼ぶ。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1.65cm,y=1.05cm]
+\foreach \i/\a in {0/1,1/2}{
+\node[blk](l\i)at(0,-1.6*\i){$\a$};}
+\foreach \j/\b in {0/3,1/5}{
+\node[alt](r\j)at(2,-1.6*\j){$\b$};}
+\foreach \i in {0,1}{\foreach \j in {0,1}{\draw[tealbook](l\i)--(r\j);}}
+\draw[go](2.55,-.8)--(3.3,-.8);
+\foreach \i/\j/\a in {0/0/3,0/1/5,1/0/6,1/1/10}{
+\node[blk,minimum width=12mm]at({4.0+\j},{-.25-1.1*\i}){$\a$};}
+\end{tikzpicture}
+\captionof{figure}{左の各線が右の一つの積に対応する。通常の積なら四個の数は $1,2,3,5$ である。今回は積の次数だけでは区別できない。}
+\end{panel}
+この規約では通常の積をウィット環の加法とみなし、その零元は定数一。$\star$ の単位元は $1-z$ である。よく使われる大ウィット環の規約で $(1-az)^{-1}$ を取る場合とは、級数の逆数を取って行き来する。
+\clearpage
+\section{対数微分からべき和を取り出す}\label{ghosts}
+$L(0)=1$ とする。ゴースト成分 $g_n(L)$ を
+\[-z\frac{L'(z)}{L(z)}=\sum_{n\ge1}g_n(L)z^n\]
+で定める。一因子からは $a_i z/(1-a_i z)$ が出る。積の対数微分は和だから、形式的な等式として
+\[g_n(L_a)=\sum_i a_i^n,\qquad g_n(L_aL_b)=g_n(L_a)+g_n(L_b)\]
+を得る。全ての対の積の $n$ 乗を足すときは二つの和に分離できるから
+\[g_n(L_a\star L_b)=g_n(L_a)g_n(L_b).\]
+\begin{example}
+$a=(1,2),\ b=(3,5)$ なら第一成分は三と八で、通常の積の第一成分は十一、$\star$ では二十四。第二成分は五と三十四なので、$\star$ で $170=9+25+36+100$ になる。
+\end{example}
+第 $n$ 成分を第 $mn$ 成分に取り替える操作は、この有限積で $a_i$ を $a_i^m$ に替えることで実現できる。これをウィットのフロベニウス $\FrobW_m$ と書く。重複を数えても因子の個数は変わらない。
+\section{直和と積を区別する}\label{localpoly}
+固定した $v,w,\lambda$ で $a_i=s_{vi}^{\lambda/w_v}$ とする。
+\begin{prop}
+局所ウィット多項式 $L_{v,M}=L_a$ は、両点での直和を通常の積に、クロネッカー積を $\star$ に移す。さらに $P_v(M)=w_v\log g_1(L_{v,M})$ である。
+\end{prop}
+\begin{proof}
+二つの行列を局所で同時に扱うため、それぞれを別の等長変換で対角形にする。変換の直和もテンソル積も等長である。直和では対角成分が並び、テンソル積では全ての対の積になる。有限素点で必要な並べ替えは置換行列でできる。最後の等式は第1章の公式である。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}[x=3.6cm,y=1cm]
+\node[blk,minimum width=31mm]at(-1,0){$M\oplus N$\\列を連結};
+\node[blk,minimum width=31mm]at(0,0){$M\otimes N$\\全ての対の積};
+\node[alt,minimum width=31mm]at(1,0){$\FrobW_m L_{v,M}$\\各数の $m$ 乗};
+\end{tikzpicture}
+\captionof{figure}{三つの操作の対照表。初めの二つは行列から作り、右は多項式に施す。普通の行列の合成はいずれとも違う。}
+\end{panel}
+実際、複素素点で $M=\left(\begin{smallmatrix}0&2\\1&0\end{smallmatrix}\right)$ は特異値が二と一。$M^2=2I_2$ では二と二になる。一方、各特異値を二乗すれば四と一、$M\otimes M$ なら四、二、二、一である。
+\notice{第一成分を知ること}{$g_1$ の値だけを残すと $(1,3)$ と $(2,2)$ はともに四である。第二成分は十と八になる。本巻の問題で $\lambda$ を変えるのは、異なるべきの情報を引き出すためである。}
+\exercises
+\begin{exercise}
+$L=(1-3z)^2$ の零点と $g_2$ を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+零点は $1/3$ が二重に現れ、$g_2=18$。
+\end{proof}
+\begin{exercise}
+$(1-2z)\star(1-3z)$ と通常の積の一次係数を比較せよ。
+\end{exercise}
+\begin{proof}[解答]
+前者は $-6$、後者は $-5$。
+\end{proof}
+\begin{exercise}
+$L=1-az$ の $\FrobW_2 L$ と $L^2$ を書け。
+\end{exercise}
+\begin{proof}[解答]
+前者は $1-a^2z$、後者は $1-2az+a^2z^2$。
+\end{proof}
+\begin{exercise}
+二つの行列の階数が二と三のとき、直和とクロネッカー積の局所多項式の次数は何か。
+\end{exercise}
+\begin{proof}[解答]
+非零の対角成分数を数える。直和は五、クロネッカー積は六。
+\end{proof}
+
+\chapter{比較の差をべき和に変える}\label{c3}
+\Cl{原典 p.24 の式(10.1)を導く。対数の底は両方の場合に共通である。$v$ は固定し $s_i=s_{vi}$ と書く。}
+\section{最大値で割る場所}\label{finite}
+有限素点で $F_v(M)=\max_i s_i$ を確かめる。行列の左右に付値環上の行列を掛けると、各成分は元の成分の絶対値一以下の係数による和になる。従って係数の最大絶対値は増えない。スミス標準形に移す行列は逆も同じ性質を持つので、対角形で測ればよい。
+ここで $B=\max_i s_i,\ x_i=s_i/B$ とすると、第1章から
+\[\begin{aligned}P_v(M)&=w\log\Bigl(B^{\lambda/w}\sum_i x_i^{\lambda/w}\Bigr)\\&=\lambda\log B+w\log\sum_i x_i^{\lambda/w}.\end{aligned}\]
+第一項は比較の差を取ると消える。よって
+\[\frac{b_v(\lambda)}w=\log r-\log\sum_i x_i^{\lambda/w},\qquad \sum_i x_i^{\lambda/w}=r e^{-b_v(\lambda)/w}.\]
+全ての $x_i$ は一以下で少なくとも一つが一。従ってこの和は一以上 $r$ 以下で、差が零となるのは全て一のときに限る。最大値が $d$ 個なら $\lambda\to\infty$ で和は $d$ に近づく。
+\begin{panel}
+\begin{tikzpicture}[x=1.55cm,y=4.6cm]
+\draw[ax](0,0)--(5.4,0)node[right]{$\lambda$};
+\draw[ax](0,0)--(0,.54)node[above]{$b_v$};
+\draw[slate,dashed](0,.405465)--(5.1,.405465);
+\node[left]at(0,.405465){$\log(3/2)$};
+\draw[tealbook,very thick,domain=0:5,samples=75]plot(\x,{ln(3/(2+pow(8,-\x)))});
+\foreach \x in {1,2,4}{\draw[coral,densely dotted](\x,0)--(\x,{ln(3/(2+pow(8,-\x)))});
+\fill[coral](\x,{ln(3/(2+pow(8,-\x)))})circle(1.7pt);
+\node[below]at(\x,0){$\x$};}
+\end{tikzpicture}
+\captionof{figure}{$M_0$、二の上、$w=1$。曲線は $\log(3/(2+8^{-\lambda}))$。最大値一が二個あるので破線に近づく。左端は極限で補った。}
+\end{panel}
+\clearpage
+\section{二乗和で割る場所}\label{arch}
+複素素点なら $F_v(M)^2=\Tr(M^*M)=\sum_i s_i^2$。この値を $B^2$ と書き直し、
+\[p_i=\frac{s_i^2}{B^2},\qquad \alpha=\frac{\lambda}{2w+\lambda}\]
+と置く。$p$ は各項が正の確率ベクトルで、$0<\alpha<1$。$w_v=w+\lambda/2$ から $\lambda/w_v=2\alpha$、$w_v/w=1/(1-\alpha)$ が従う。
+\[\begin{aligned}P_v(M)&=w_v\log\sum_i(B\sqrt{p_i})^{2\alpha}\\&=\lambda\log B+\frac{w}{1-\alpha}\log\sum_i p_i^\alpha.\end{aligned}\]
+ここでも $\lambda\log B$ が消える。残った項はレニーエントロピー $H_\alpha(p)$ で書ける。
+\[\frac{b_v(\lambda)}w=\log r-H_\alpha(p),\qquad H_\alpha(p)=\frac{\log\sum_i p_i^\alpha}{1-\alpha}.\]
+$u^\alpha$ の厳密な凹性から $r^{-1}\sum_i p_i^\alpha\le (1/r)^\alpha$。等号は全ての $p_i$ が等しいときだけである。一方 $p_i^\alpha\ge p_i$ なので $H_\alpha\ge0$ となる。従って有限素点と同じく $0\le b_v\le w\log r$ で、零になる条件も同じである。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\lambda>0$};\node[alt,text width=31mm](b)at(4.6,0){$\alpha=\lambda/(2w+\lambda)$};\node[blk,text width=31mm](c)at(9.2,0){$\sum_i p_i^\alpha$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最後の和は $\exp((1-\alpha)(\log r-b_v(\lambda)/w))$。$\alpha$ の範囲は開区間 $(0,1)$ に限られる。}
+\end{panel}
+\section{同じパラメータを入れて比べる}\label{actual}
+どちらも局所の大きさ全てを $c>0$ 倍すると、$\lambda\log F_v$ と $P_v$ が同じ $\lambda\log c$ だけ増える。差から共通倍率が失われる理由である。元の行列に $K^\times$ の元を掛ける操作はその一例である。
+$M_0=\diag(1,8,27),\ w=1$ で数値を比べよう。表の各値は第1章の定義から求めた差を小数第六位まで示した。
+\begin{center}\small\begin{tabular}{rrrrr}\toprule $\lambda$&$v\mid2$&$v\mid3$&$v\mid5$&複素素点\\\midrule $1$&$0.344840$&$0.387116$&$0$&$0.478568$\\$2$&$0.397683$&$0.404779$&$0$&$0.608658$\\$4$&$0.405343$&$0.405464$&$0$&$0.697877$\\\bottomrule\end{tabular}\end{center}
+同じ $\lambda=1$ でも、有限素点で観測するのは一乗の和、複素素点で観測するのは $p_i$ の三分の一乗の和である。以降の厳密な計算では表の丸めた値を代入しない。
+\exercises
+\begin{exercise}
+最大値が二つで $r=5$ なら、有限素点の $b_v(\lambda)$ の極限を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\lambda\to\infty$ で $w\log(5/2)$。
+\end{proof}
+\begin{exercise}
+$\alpha=1/2$ に対応する $\lambda$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\lambda=2w$。
+\end{proof}
+\begin{exercise}
+複素素点で大きさ $3,4$ に対応する確率ベクトルは何か。
+\end{exercise}
+\begin{proof}[解答]
+二乗和は二十五なので $(9/25,16/25)$。
+\end{proof}
+\begin{exercise}
+複素素点で差が零なら、正方行列 $M$ は単位行列の定数倍か。
+\end{exercise}
+\begin{proof}[解答]
+一般には違う。例えば非自明な置換行列は特異値が全て一である。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{有限素点で単因子の比を戻す}\label{c4}
+\Cl{原典 p.24、定理10.2の証明の前半と直後の段落。ニュートンの公式を導く部分と二の上の計算を補う。}
+\section{べき和から根を持つ多項式へ}\label{newton}
+正の数 $y_1,\ldots,y_m$ が未知で、$S_j=\sum_i y_i^j$ が $1\le j\le m$ まで分かっているとする。基本対称式 $e_k$ を
+\[L(z)=\prod_i(1-y_i z)=\sum_{k=0}^m(-1)^k e_kz^k,\qquad e_0=1\]
+によって定める。第2章の対数微分の式に $L$ を掛けると
+\[-z L'(z)=L(z)\sum_{j\ge1} S_jz^j.\]
+両辺の $z^k$ の係数を比べ、符号を整理すればニュートンの公式
+\[k e_k=\sum_{j=1}^k(-1)^{j-1}e_{k-j} S_j\]
+となる。右辺に現れる $e$ の添字は全て $k$ より小さい。従って
+\[e_1=S_1,\quad 2e_2=e_1S_1-S_2,\quad 3e_3=e_2S_1-e_1S_2+S_3\]
+のように順に求められる。最後に
+\[R(Y)=Y^mL(1/Y)=Y^m-e_1Y^{m-1}+\cdots+(-1)^m e_m\]
+を作る。これは $\prod_i(Y-y_i)$ なので、今度は零点そのものが欲しい数になる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$S_1,\ldots,S_m$\\べき和};\node[alt,text width=31mm](b)at(4.6,0){$e_1,\ldots,e_m$\\基本対称式};\node[blk,text width=31mm](c)at(9.2,0){$R(Y)=0$\\重根も数える};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{$L(z)$ をそのまま解くと逆数が得られる。上の $R$ を使うと最後に逆数を取る必要がない。}
+\end{panel}
+\section{最大値が何個あっても一つだけ外す}\label{maximum}
+$\lambda_k=kw$、$1\le k\le r-1$ と選ぶ。第3章から得られるのは $\sum_i x_i^k$ である。$r$ 個の数に対し、べき和が一つ足りないように見える。ところが最大値の一は初めから分かっている。
+\begin{prop}
+各測定から
+\[S_k=r e^{-b_v(kw)/w}-1\]
+を作り、前節で $m=r-1$ とすれば、得られた根に一を一個戻した列が求める正規化された大きさである。
+\end{prop}
+\begin{proof}
+一の $k$ 乗は常に一である。従ってこの $S_k$ は一を一個外した残りのべき和になる。残りにも一がある場合は $R$ の根として回収される。
+\end{proof}
+\begin{example}
+$M_0,\ w=1,\ v\mid2$ における入力を $\lambda_1=1,\lambda_2=2$ と
+\[b_v(1)=\log(24/17),\qquad b_v(2)=\log(64/43)\]
+とする。$3e^{-b_v}$ はそれぞれ $17/8,129/64$ なので
+\[S_1=9/8,\quad S_2=65/64,\quad e_2=\tfrac12(81/64-65/64)=1/8.\]
+従って $R(Y)=Y^2-9Y/8+1/8=(Y-1)(Y-1/8)$。一を戻せば $1,1,1/8$ となり、序章の表と順序を除き一致する。
+\end{example}
+\section{一度で済む特別な測定}\label{digits}
+有限素点に固有の情報もある。完備化の付値環で極大イデアルを生成する元を $\pi$ とする。非零の数の絶対値は $\abs\pi_v$ の整数乗だから、最大値で割ったものは非負整数乗である。$x_i=\abs\pi_v^j$ の重複度を $m_j$ と書き、
+\[a=\abs\pi_v^{\lambda/w}<1/r\]
+となるよう $\lambda$ を選ぶ。$\abs\pi_v<1$ だから可能である。一度の測定で
+\[T_0=r e^{-b_v(\lambda)/w}=\sum_{j\ge0}m_j a^j\]
+が分かる。$m_j$ の総和は $r$。最初の項以外の和は高々 $ra<1$ だから $\floor{T_0}=m_0$ である。続いて
+\[m_j=\floor{T_j},\qquad T_{j+1}=(T_j-m_j)/a\]
+を繰り返す。残りの重複度の総和も $r$ 以下なので帰納法が使える。得た重複度の和が $r$ に達したら終わる。
+\begin{panel}
+\begin{tikzpicture}[x=1.42cm,y=.66cm]
+\draw[ax](-.55,0)--(6.75,0)node[right]{$j$};
+\foreach \j/\v in {0/2,1/0,2/0,3/0,4/0,5/0,6/1}{
+\fill[tealbook](\j-.19,0)rectangle(\j+.19,\v);
+\node[below]at(\j,0){$\j$};\node[above,coral]at(\j,\v){$\v$};}
+\node[left]at(-.55,1.05){$m_j$};
+\end{tikzpicture}
+\captionof{figure}{$\Q(i)$ の二の上で $\pi=1+i$ を使う。非零の二本の棒は $\abs\pi_v^0$ が二個、$\abs\pi_v^6=1/8$ が一個であることを示す。}
+\end{panel}
+この例では $r=3,\ w=1,\ \lambda=4$ とすれば $a=1/4$。$T_0=2+4^{-6}$ から最初の二を除き、四を掛ける操作を六度行えば一が現れる。必要なのは小数点以下の小さな違いを残せる正確な測定である。
+\exercises
+\begin{exercise}
+$S_1=6,S_2=14,S_3=36$ の三数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$e_1=6,e_2=11,e_3=6$。$R=(Y-1)(Y-2)(Y-3)$ より $1,2,3$。
+\end{proof}
+\begin{exercise}
+最大値が二重であると知らないときも一を引けるか。
+\end{exercise}
+\begin{proof}[解答]
+最大値が少なくとも一回現れることは正規化の定義から確実である。二つ目は根から得られる。
+\end{proof}
+\begin{exercise}
+$a=1/4,\ T_0=2+4^{-6}$ に対し $T_1,T_5$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$T_1=4^{-5},\ T_5=1/4$。
+\end{proof}
+\begin{exercise}
+$m_j=0$ が一度出たらそこで終われるか。
+\end{exercise}
+\begin{proof}[解答]
+終われない。指数に飛びがある。重複度の総和が $r$ に達したかで判定する。
+\end{proof}
+
+\chapter{複素素点で特異値の比を戻す}\label{c5}
+\Cl{原典 p.24 の定理10.2の証明。重複する特異値を持つ二例は、測定を一つ省くと何が起きるかを示す補足。}
+\section{べき和を最後に一つ補う}\label{last}
+複素素点では既知の最大値一を外す方法をそのまま使えない。正規化された $p_i$ について既知なのは $\sum_i p_i=1$ である。この和を最後のべき和として使えるように、新しい未知数を
+\[y_i=p_i^{1/r}\]
+とする。$y_i^r=p_i$ だから $S_r=\sum_i y_i^r=1$ が分かる。残りを得るために $\alpha=k/r$ を実現したい。$k/r=\lambda/(2w+\lambda)$ を解くと
+\[\lambda_k=\frac{2wk}{r-k},\qquad 1\le k\le r-1.\]
+これらは全て正で、$k$ とともに狭義に増加する。第3章の式を書き換えれば
+\[S_k=\sum_i y_i^k=\exp\left(\left(1-\frac{k}{r}\right)\left(\log r-\frac{b_v(\lambda_k)}{w}\right)\right).\]
+\begin{panel}
+\begin{tikzpicture}[x=1.25cm,y=2.25cm]
+\draw[ax](0,0)--(7.4,0)node[right]{$\lambda/w$};
+\draw[ax](0,0)--(0,1.23)node[above]{$\alpha$};
+\draw[slate,dashed](0,1)--(7,1);\node[left]at(0,1){$1$};
+\draw[tealbook,very thick,domain=0:7,samples=60]plot(\x,{\x/(2+\x)});
+\foreach \x/\a/\z in {1/.333333/{1/3},4/.666667/{2/3}}{
+\draw[densely dashed,coral](0,\a)--(\x,\a)--(\x,0);
+\fill[coral](\x,\a)circle(1.7pt);
+\node[left]at(0,\a){$\z$};\node[below]at(\x,0){$\x$};}
+\end{tikzpicture}
+\captionof{figure}{$r=3$ のとき二点は $1,4$。$\alpha=1$ の破線には有限の $\lambda$ で届かないが、そこで欲しい和は定義から既知である。}
+\end{panel}
+ニュートンの公式を $m=r$ で使って $y_i$ を得たら、$r$ 乗して $p_i$ を得る。多項式の言葉では $L_y$ に $\FrobW_r$ を施すことに当たる。最後に平方根を取れば $s_i/(\sum_j s_j^2)^{1/2}$。最大値で割り直せば有限素点と同じ形式で答えられる。
+\section{三つの特異値を二つの差から求める}\label{cubic}
+$M_0$ と $w=1$ に戻る。$c=\sqrt[3]{794}$ と書こう。二つの測定値を厳密な形で示す。
+\[b_v(1)=\log3-\tfrac32\log(14/c),\qquad b_v(4)=\log3-3\log(98/c^2).\]
+$c$ は問題の数値を短く表示するための記号にすぎない。測定から $S_k$ を得る公式に行列の二乗和を別途入力する必要はない。
+\begin{center}\small\begin{tabular}{rcll}\toprule $k$&$\lambda_k$&べき和&出所\\\midrule 1&$1$&$14/c$&測定した第一の差\\2&$4$&$98/c^2$&測定した第二の差\\3&なし&$1$&確率の総和\\\bottomrule\end{tabular}\end{center}
+まず $e_1=14/c$、$2e_2=(196-98)/c^2$。さらに
+\[3e_3=\frac{49\cdot14-14\cdot98+794}{c^3}=\frac{108}{c^3}.\]
+よって $R(Y)=Y^3-(14/c)Y^2+(49/c^2)Y-36/c^3$。$U=cY$ として分母を払うと
+\[U^3-14U^2+49U-36=(U-1)(U-4)(U-9).\]
+次の三段を順に行う。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$y_i$\\$(1,4,9)/c$};\node[alt,text width=31mm](b)at(4.6,0){$p_i$\\$(1,64,729)/794$};\node[blk,text width=31mm](c)at(9.2,0){$\sqrt{p_i}$\\$(1,8,27)/\sqrt{794}$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最初の矢印は三乗、次の矢印は平方根。共通倍率を除けば $1:8:27$ を回収できた。}
+\end{panel}
+\section{一つの測定では同じ値になる二組}\label{collision}
+$r=3,\ w=1$ のまま、今度は $\lambda=2$ だけで調べよう。$\alpha=1/2$ なので
+\[b_v(2)=\log 3-2\log\frac{s_1+s_2+s_3}{\sqrt{s_1^2+s_2^2+s_3^2}}.\]
+対角成分を $(1,4,4)$ と $(2,2,5)$ にした二つの行列では、分子はどちらも九、分母もどちらも $\sqrt{33}$。従って差は等しく $\log(11/9)$ である。しかし最大値で割った組は $(1/4,1,1)$ と $(2/5,2/5,1)$ となり、重複する場所も異なる。
+もう一つ、$\lambda=1$ を加えよう。三分の一乗の和を比較すると
+\[\frac{1+2\sqrt[3]{16}}{\sqrt[3]{33}},\qquad \frac{2\sqrt[3]{4}+\sqrt[3]{25}}{\sqrt[3]{33}}.\]
+分子は前者が $6.04$ 未満、後者が $6.09$ より大きい。これは $2.52^3>16,\ 1.587^3<4,\ 2.924^3<25$ から有理数だけで分かる。こうして追加の一点で区別できた。
+\exercises
+\begin{exercise}
+$r=4$ の三つの $\lambda_k/w$ を順に挙げよ。
+\end{exercise}
+\begin{proof}[解答]
+$2/3,2,6$。
+\end{proof}
+\begin{exercise}
+$r=2$ の場合に $y_i$ からさらに平方と平方根を施す必要はあるか。
+\end{exercise}
+\begin{proof}[解答]
+不要である。既に $y_i=\sqrt{p_i}$。
+\end{proof}
+\begin{exercise}
+$r=3$ で $S_3=1$ という条件がなければ、どの基本対称式が決まらないか。
+\end{exercise}
+\begin{proof}[解答]
+$3e_3=e_2S_1-e_1S_2+S_3$ の $e_3$。
+\end{proof}
+\begin{exercise}
+二組が同じ $b_v(2)$ を持つのは定理に反するか。
+\end{exercise}
+\begin{proof}[解答]
+反しない。階数三で一意性が保証されるのは異なる二つの正のパラメータで測ったときである。
+\end{proof}
+
+\chapter{任意の測定条件で一意性を示す}\label{c6}
+\Cl{原典 p.24 の定理10.2、証明の後半。符号変化と零点の数え方を詳しく述べる。指数は整数でなくてよい。}
+\section{二つの候補を階段関数で比べる}\label{count}
+\begin{lemma}
+正の実数 $m$ 個を、相異なる正の指数 $s_1,\ldots,s_m$ に対する $m$ 個のべき和が、重複を含む順序なしの組として一意に決める。
+\end{lemma}
+二つの候補を $u_1,\ldots,u_m$ と $v_1,\ldots,v_m$ とする。この章の添字付き $v_i$ は第二の数列である。二列の累積個数の差
+\[C(t)=\#\{i:u_i\le t\}-\#\{i:v_i\le t\}\]
+は整数値の右連続階段関数であり、最小の数より左と最大の数より右で零になる。各点での跳び幅は二つの重複度の差だから、$C=0$ は両列の多重集合が同じことと同値である。
+\begin{panel}
+\begin{tikzpicture}[x=1.42cm,y=1cm]
+\draw[ax](.45,0)--(6.7,0)node[right]{$t$};
+\foreach \x/\t in {1/1,2/2,3/3,4/4,5/5,6/6}{
+\draw[slate!55,dashed](\x,-1.14)--(\x,1.16);
+\node[below]at(\x,-1.13){$\t$};}
+\foreach \a/\b/\c/\co in {1/2/1/tealbook,2/3/0/slate,3/4/-1/coral,4/5/0/slate,5/6/1/tealbook}{
+\draw[very thick,\co](\a,\c)--(\b,\c);
+\fill[\co](\a,\c)circle(1.65pt);
+\draw[\co,fill=white](\b,\c)circle(1.65pt);}
+\fill[slate](6,0)circle(1.65pt);
+\node[left]at(.83,1){$+1$};\node[left]at(.83,-1){$-1$};
+\node[above]at(2.5,.13){$a$};\node[above]at(4.5,.13){$b$};
+\end{tikzpicture}
+\captionof{figure}{第一列 $1,4,5$、第二列 $2,3,6$。塗りつぶした側を区間に含める。零区間を除けば正、負、正と推移する。$a,b$ は符号を分ける候補点。}
+\end{panel}
+跳び幅の絶対値の合計は、二列で合わせて $2m$ 個の数があるから高々 $2m$。零区間を飛ばした後、符号が $j$ 回変わるとしよう。最初に零を離れるのに一以上、各符号変化に二以上、最後に零へ戻るのに一以上を使う。ゆえに $C\ne0$ なら
+\[1+2j+1\le2m,\qquad j\le m-1.\]
+\section{べき和の一致から積分の消滅へ}\label{moments}
+両列の全ての数より大きい $B$ を取る。任意の正数 $s$ と各 $u_i$ に対して
+\[s\int_0^B\ind_{\{u_i\le t\}}t^{s-1}\,dt=B^s-u_i^s.\]
+列ごとに足して引くと $mB^s$ は消え、
+\[s\int_0^\infty C(t)t^{s-1}\,dt=\sum_i v_i^s-\sum_i u_i^s.\]
+従って二列で測定したべき和が等しいなら、全ての $s=s_k$ で左辺は零である。$s<1$ でも $C$ は零の近くで消えているから積分に問題はない。
+$\int C(t)f(t)\,dt$ を正にするような $f$ を、$t^{s_k-1}$ の線形結合で作ることができれば矛盾となる。上図なら $a=5/2,\ b=9/2$ とし、指数に一、二、三が使える場合、$f(t)=(t-a)(t-b)$ とすればよい。
+\begin{panel}
+\begin{tikzpicture}[x=1.45cm,y=.38cm]
+\draw[ax](.7,0)--(6.47,0)node[right]{$t$};
+\fill[mist] (1,0)--plot[domain=1:2,samples=35](\x,{(\x-2.5)*(\x-4.5)})--(2,0)--cycle;
+\fill[sand] (3,0)--plot[domain=3:4,samples=35](\x,{(\x-2.5)*(\x-4.5)})--(4,0)--cycle;
+\fill[mist] (5,0)--plot[domain=5:6,samples=35](\x,{(\x-2.5)*(\x-4.5)})--(6,0)--cycle;
+\draw[tealbook,thick,domain=1:6,samples=70]plot(\x,{(\x-2.5)*(\x-4.5)});
+\foreach \x/\a in {2.5/a,4.5/b}{\fill[ink](\x,0)circle(1.7pt);\node[above=3pt]at(\x,0){$\a$};}
+\node[above]at(3.5,3.1){$f(t)=(t-a)(t-b)$};
+\end{tikzpicture}
+\captionof{figure}{色を付けた三つの区間だけで $C$ は非零である。中央では $C$ も $f$ も負になる。従って $\int C f$ では三つの面積を全て足す。}
+\end{panel}
+実際の積分は $85/12$ である。この図の二列はべき和が一致するという仮定を満たさない。次に、このような符号合わせが任意の指数でも可能であることを示す。
+\section{ロルの定理で余分な零点を排除する}\label{rolle}
+\begin{lemma}
+相異なる実数 $a_1<\cdots<a_q$ に対して、係数が全て零ではない $\sum_{k=1}^q c_kt^{a_k}$ は、正の実軸に重複度込みで高々 $q-1$ 個の零点しか持たない。
+\end{lemma}
+\begin{proof}
+零係数を捨て、残る項数で帰納する。一項なら正の実軸に零点がない。二項以上のとき $t^{a_1}$ で割っても正の零点の重複度は変わらない。微分すれば定数項が消え、残りは異なるべきの $q-1$ 項だから零点数は高々 $q-2$。
+割った後の関数が相異なる点に重複度 $d_1,\ldots,d_l$ の零点を持てば、微分後も各点で少なくとも $d_i-1$ 個分が残る。さらに隣同士の各開区間にロルの定理で一つずつある。従って微分後には少なくとも $\sum_i d_i-1$ 個ある。任意の有限個の零点に対してこの議論ができるので結論が従う。
+\end{proof}
+$C\ne0$ と仮定する。符号が変わるたびに、二つの符号を分ける位置を一つ選ぶ。零の区間があればその内部を、符号が跳んで変われば跳んだ点を使う。こうして $j$ 点を選べる。$j+1\le m$ だから、$j+1$ 個のべき $t^{s_k-1}$ を使って全ての選択点で零になる線形結合を探せる。条件は $j$ 本の斉次一次方程式であり、非零の係数解がある。
+先の補題から、この関数 $f$ の零点は指定した $j$ 点だけで全て単純である。従って各点で符号を変える。一番初めの符号を $C$ に合わせれば、端点を除いて $C f\ge0$ で、ある区間で正となる。$j=0$ なら一項を選ぶだけでよい。よって $\int C f>0$。前節で示した積分の消滅と矛盾して $C=0$、最初の補題を得る。
+\begin{corollary}
+有限素点では最大値一を一つ外して $m=r-1$、指数を $\lambda_k/w$ とする。複素素点では $m=r$、指数を $\lambda_k/(2w+\lambda_k)$ とし、さらに指数一の和を加える。後者の追加分はほかのどの指数とも異なる。これで序章の定理が任意の測定条件で証明された。
+\end{corollary}
+\exercises
+\begin{exercise}
+$C$ が $+2$ から $-1$ に直接跳んだとき変動にいくつ加わるか。
+\end{exercise}
+\begin{proof}[解答]
+絶対値を取るので三。符号変化は一回である。
+\end{proof}
+\begin{exercise}
+$m=2$ のとき符号変化は高々何回か。
+\end{exercise}
+\begin{proof}[解答]
+一回。二回なら出発と終着を含めて六以上の変動が必要になる。
+\end{proof}
+\begin{exercise}
+$0<s<1$ で負の指数 $s-1$ が出ても零点の補題を使えるか。
+\end{exercise}
+\begin{proof}[解答]
+使える。対象は正の実軸で、最小のべきはそこで消えない。
+\end{proof}
+\begin{exercise}
+一意性の証明でニュートンの公式に代わるものは何か。
+\end{exercise}
+\begin{proof}[解答]
+符号変化に合わせた線形結合と積分の消滅である。一般の指数から根を求める具体的な算法までは与えていない。
+\end{proof}
+
+\chapter{復元の精度と全ての素点の和}\label{c7}
+\Cl{原典 pp.24–25 の第10.2節、式(10.2)、p.33 の第14.2節の問(2)。第1節の二変数の例は本巻で計算した。}
+\section{二つの値が近づくとき}\label{precision}
+値が一意に決まることと、小さい測定誤差で安全に値を戻せることには隔たりがある。まず $S_k=\sum_i y_i^k$、$k=1,\ldots,m$ のヤコビ行列は $(k y_i^{k-1})_{k,i}$。行ごとに $k$ を出せばヴァンデルモンド行列式が残り、
+\[\det\left(\frac{\partial S_k}{\partial y_i}\right)_{k,i}=m!\prod_{i<j}(y_j-y_i).\]
+重複があれば行列式は零になる。一方、$S_k$ から基本対称式を作る段階は定数で割るだけなので、重複があっても公式は使える。
+\begin{example}
+複素素点で $r=2,\ \lambda=2w$。$p=(1/2+t,1/2-t)$、$0\le t<1/2$ とする。比較の差を $b(t)$ と書けば
+\[\begin{aligned}b(t)/w&=\log2-2\log\bigl(\sqrt{1/2+t}+\sqrt{1/2-t}\bigr)\\&=-\log\frac{1+\sqrt{1-4t^2}}2=t^2+\tfrac32 t^4+O(t^6).\end{aligned}\]
+確率のずれは $t$、差のずれは二次である。もし一様な定数 $C$ で $t\le C b(t)/w$ と抑えられれば、$t$ で割って零に近づけると $1\le0$ となる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=20cm,y=19cm]
+\draw[ax](0,0)--(.425,0)node[right]{$t$};
+\draw[ax](0,0)--(0,.27);
+\draw[tealbook,very thick,domain=0:.4,samples=80]plot(\x,{-ln((1+sqrt(1-4*\x*\x))/2)});
+\draw[coral,thick,dashed,domain=0:.4,samples=55]plot(\x,{\x*\x});
+\foreach \x in {.1,.2,.3,.4}{\node[below]at(\x,0){$0\x$};}
+\foreach \y in {.1,.2}{\node[left]at(0,\y){$0\y$};\draw[slate!35](0,\y)--(.4,\y);}
+\node[right,tealbook]at(.06,.229){$b(t)/w$};
+\node[right,coral]at(.06,.154){$t^2$};
+\end{tikzpicture}
+\captionof{figure}{青緑は正確な差、橙の破線は二次近似。二つの大きさが一致する左端に近いほど、横方向の変化は縦に小さく現れる。}
+\end{panel}
+この計算は逆向きに一次の誤差評価を一様には置けない例である。全ての階数や測定条件に対する最適な誤差評価は定理10.2の主張に含まれない。
+\section{最高次の外積で倍率を相殺する}\label{exterior}
+ここからは $v$ を動かす。局所の大きさの相乗平均を $G_v=(\prod_i s_{vi})^{1/r}$ とし、
+\[J_v=w_v\log\left(\frac1r\sum_i(s_{vi}/G_v)^{\lambda/w_v}\right)\]
+を考える。括弧の中の相加平均は相乗平均一以上なので $J_v\ge0$ である。差 $b_v$ と足すと、複雑なべき和そのものが消える。
+\[\begin{aligned}b_v+J_v&=w\log r+\lambda\log F_v-w_v\log\sum_i s_{vi}^{\lambda/w_v}\\&\quad +w_v\log\sum_i s_{vi}^{\lambda/w_v}-w_v\log r-\lambda\log G_v\\&=\lambda\log(F_v/G_v)-(w_v-w)\log r.\end{aligned}\]
+$M$ は階数 $r$ なので、$\bigwedge^r M$ は階数一である。実際、局所で対角形に直すと $r$ 個の非零成分を全て取った積だけが残る。ユニタリ行列の外積はユニタリで、付値環上の可逆行列の外積は逆行列も付値環上にある。従って
+\[F_v\left(\bigwedge^r M\right)=\prod_i s_{vi}=G_v^r.\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){大きさの組\\$s_{v1},\ldots,s_{vr}$};\node[alt,text width=31mm](b)at(4.6,0){非零の積\\$G_v^r$};\node[blk,text width=31mm](c)at(9.2,0){外積の係数\\$r$ 次の小行列式};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{長方形の行列では、最後の係数は一般に一つではない。局所で対角形へ移すことで積の公式が得られる。}
+\end{panel}
+\section{局所の計算が大域で残すもの}\label{height}
+$\hcoef(T)=\sum_v n_v\log F_v(T)$ と書く。ほとんど全ての有限素点で $M$ の各成分は整数で、ある固定した非零の $r$ 次小行列式が単数になる。そのような素点では $s_{vi}$ は全て一である。実際、各 $s_{vi}$ は一以下で積が一になる。従って次の和は有限個の寄与だけで計算できる。
+\[\sum_v n_v(b_v+J_v)=\lambda\left(\hcoef(M)-\frac1r\hcoef\left(\bigwedge^r M\right)-\frac12\log r\right).\]
+最後の項は複素素点でだけ $w_v-w=\lambda/2$ が現れ、その重みの和が一だからである。個々の $b_v,J_v$ が依存する距離 $w$ が右辺からは消えた。
+\begin{example}
+$M_0$ では有限素点で最大絶対値が一、複素素点で $F_v=\sqrt{794}$。最高次の外積はスカラー $216$ なので積公式で高さ零である。従って
+\[\sum_v n_v(b_v+J_v)=\frac{\lambda}{2}\log(794/3).\]
+寄与しうるのは二と三の上、それに複素素点だけである。序章の三列の表から同じ値を確かめられる。
+\end{example}
+局所では、差を異なるパラメータで測ると一つの行列にある大きさの比を取り戻せた。大域では、別の非負量を足すことでパラメータに対して線形な高さの式が残る。全ての素点を先に足し合わせると、どの素点で差が生じたのかは一般に読み分けられない。
+例えば $\Q(i)$ 上の $\diag(1,2+i)$ と $\diag(1,2-i)$ を考える。$5=(2+i)(2-i)$ の二つの素点における大きさの組は $(1,1/5)$ と $(1,1)$ で、共役を取ると二点の役割が入れ替わる。両素点の重みは等しく、複素絶対値も変わらない。従ってどの $\lambda$ でも差の重み付き総和は同じだが、$2+i$ が極大イデアルに入る素点に限れば一方の差だけが正になる。
+\clearpage
+\exercises
+\begin{exercise}
+$m=2$ のべき和のヤコビ行列式を直接求めよ。
+\end{exercise}
+\begin{proof}[解答]
+行は $(1,1)$ と $(2y_1,2y_2)$。従って $2(y_2-y_1)$。
+\end{proof}
+\begin{exercise}
+$b(t)/w$ の先頭が $t^2$ なら、$t$ を半分にしたとき差はおよそ何倍か。
+\end{exercise}
+\begin{proof}[解答]
+$t$ が十分小さいとき約四分の一である。
+\end{proof}
+\begin{exercise}
+$J_v=0$ となる条件は何か。
+\end{exercise}
+\begin{proof}[解答]
+相加相乗平均の等号条件から非零の大きさが全て等しいこと。
+\end{proof}
+\begin{exercise}
+$M_0$ の無限素点での $\log G_v$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$1\cdot8\cdot27=216=6^3$ だから $\log6$。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{大域と局所の比較}
+\begin{indexsheet}
+\indexrow{sizes}{totally imaginary number field}{実埋め込みのない数体}{22 第9.1節}
+\indexrow{sizes}{absolute value}{絶対値}{22 第9.1節}
+\indexrow{sizes}{complex place}{複素素点}{22 第9.1節}
+\indexrow{matrix}{rectangular matrix}{長方形行列}{23 第10節}
+\indexrow{matrix}{nonzero singular values}{非零特異値}{23 第10節}
+\indexrow{matrix}{Smith form}{スミス標準形}{23 第10節}
+\indexrow{matrix}{valuation ring}{付値環}{23 第10節}
+\indexrow{goal}{common scaling}{共通の倍率}{24 定理10.2}
+\indexrow{place}{product formula}{積公式}{23 式(9.2)の後}
+\indexrow{place}{Euclidean norm}{ユークリッドノルム}{22 第9.1節}
+\indexrow{rule}{local functionals}{局所評価}{22 定理9.1}
+\indexrow{rule}{direct sums}{直和}{22 定理9.1}
+\indexrow{rule}{operator norm}{作用素ノルム}{22 定理9.1}
+\indexrow{diagform}{isometries}{等長写像}{23 命題10.1}
+\indexrow{diagform}{Zero padding}{零による拡張}{23 命題10.1}
+\end{indexsheet}
+\clearpage
+\section*{多項式とべき和}
+\begin{indexsheet}
+\indexrow{factors}{reciprocal of the zero}{零点の逆数}{3 第2.1節}
+\indexrow{factors}{ordinary multiplication}{通常の乗法}{3 第2.2節}
+\indexrow{factors}{eñe product}{全ての対の積による演算}{3 第2節}
+\indexrow{ghosts}{Ghost coordinates}{ゴースト成分}{4 第2.3節}
+\indexrow{ghosts}{Logarithmic differentiation}{対数微分}{4 第2.3節}
+\indexrow{ghosts}{Witt Frobenius}{ウィットのフロベニウス}{23 命題10.1の後}
+\indexrow{localpoly}{Local Witt polynomials}{局所ウィット多項式}{23 第10節}
+\indexrow{localpoly}{Kronecker products}{クロネッカー積}{23 命題10.1}
+\indexrow{localpoly}{pairwise products}{全ての対の積}{23 命題10.1}
+\indexrow{localpoly}{Matrix composition}{行列の合成}{23 命題10.1の後}
+\indexrow{finite}{finite place}{有限素点}{24 第10.1節}
+\indexrow{arch}{entropy deficit}{エントロピーの不足}{24 第10.1節}
+\indexrow{newton}{Newton’s identities}{ニュートンの公式}{24 定理10.2}
+\indexrow{newton}{elementary symmetric functions}{基本対称式}{24 定理10.2}
+\indexrow{maximum}{power sums}{べき和}{24 定理10.2}
+\end{indexsheet}
+\clearpage
+\section*{一意性と復元の精度}
+\begin{indexsheet}
+\indexrow{digits}{uniformizer}{素元}{24 定理10.2の後}
+\indexrow{digits}{exact real data}{正確な実数データ}{24 定理10.2の後}
+\indexrow{last}{distinct positive values}{相異なる正の値}{24 定理10.2}
+\indexrow{cubic}{polynomial roots}{多項式の根}{24 定理10.2}
+\indexrow{count}{multiset}{多重集合}{24 定理10.2の証明}
+\indexrow{count}{counting functions}{個数を数える関数}{24 定理10.2の証明}
+\indexrow{count}{total variation}{全変動}{24 定理10.2の証明}
+\indexrow{moments}{Integration by parts}{部分積分}{24 定理10.2の証明}
+\indexrow{rolle}{separating point}{符号を分ける点}{24 定理10.2の証明}
+\indexrow{rolle}{Rolle’s theorem}{ロルの定理}{24 定理10.2の証明}
+\indexrow{precision}{individual roots}{個々の根}{33 第14.2節}
+\indexrow{precision}{Vandermonde}{ヴァンデルモンド}{33 第14.2節}
+\indexrow{exterior}{top exterior power}{最高次の外積}{24 第10.2節}
+\indexrow{exterior}{maximal minors}{最大次数の小行列式}{25 式(10.2)の前}
+\indexrow{height}{independent of the placement}{配置によらない}{25 式(10.2)の後}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Antoine-Auguste Le Blanc, \orig{\textit{The eñe product, the big Witt ring and the asymptotic spectrum of tensors}}（Hexagon 2612.01557v1）。
+
+\paragraph{定理10.2までの最短の読み方}
+\orig{Le Blanc の第1版} の第9–10節は、係数を持つ行列を固定し、その一つの素点での特異値または単因子を扱う。先に第2節の有限積の規約を確かめると、式から多項式に移る理由が分かりやすい。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&内容&本巻\\\midrule pp.22–23&定理9.1と差の定義&序章、第1章\\pp.3–4、23&ゴースト成分と命題10.1&第2章\\p.24&式(10.1)の二つの形&第3章\\p.24&定理10.2、指数の選択&第4–5章\\p.24&任意の異なる正の指数&第6章\\pp.24–25、33&式(10.2)と精度の問題&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{版と外部入力}
+原典の文献 [A] は OpenAI の \adelicref{\textit{Adelic comparison for tensors and Hodge filtrations}}。原典の版表示は2026年12月11日、リンクした固定版の PDF の表紙は同月9日である。第1章ではその定理A.1（p.6）のうち二点で使う性質を取り出した。比較定理自体は本巻では証明していない。
+\paragraph{計算の範囲}
+第4章の漸化式を長さ一から六、各項が零から八までの整数を並べた非減少列、合計 $5004$ 通りで調べた。各項に一を加えた列、および最小値を引いてから二の負のべきにした列を用い、べき和からの係数と因子の積を照合した。後者では最大値を一つ除く処理と重複度の読み取りも確認した。任意の指数の論証は第6章による。
+\paragraph{関連する巻}
+\bookref{144-特異値が一致するテンソルの変換}{第144巻} と \bookref{145-変換率の差が現れる次数}{第145巻} は特異値が一致していても変換を区別できる例を扱う。本巻は二点で比較の差を出発点にして特異値の比を復元する。高さを他の算術量と比較する例には \bookref{14-スペクトル高さ不等式}{第14巻} がある。
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月02日　v01}\par
+
+\end{document}
