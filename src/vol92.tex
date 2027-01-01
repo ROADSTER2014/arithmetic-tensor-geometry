@@ -1,0 +1,913 @@
+% !TeX program = xelatex
+% 2027-01-01 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第92巻　算術テンソル幾何と四種類の特殊値の代数的独立性　v01},pdfsubject={ガンマ値を選ぶ分母の表},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第92巻\quad 算術テンソル幾何と四種類の特殊値の代数的独立性}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://arxiv.org/pdf/2612.21001v1}{#1}}
+\newcommand{\periodref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://arxiv.org/abs/2612.21001v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\AT}{\mathcal A}
+\newcommand{\kap}{k}
+\newcommand{\per}{\mathcal P}
+\newcommand{\fo}{F_1}
+\newcommand{\plog}{\boldsymbol\ell}
+\newcommand{\tdg}{\operatorname{trdeg}}
+\newcommand{\frc}[1]{\left\{#1\right\}}
+\newcommand{\taut}{\tau}
+\newcommand{\CCo}[2]{C_{#1,#2}}
+\newcommand{\ul}[1]{U_{#1}}
+\newcommand{\tmt}{\operatorname{MT}}
+\newcommand{\bselect}[1]{\BB[#1]}
+\newcommand{\ith}{\mathrm i}
+\newcommand{\diagF}{\mathcal L}
+\newcommand{\deflec}{\href{https://github.com/lixiang90/FourRows-Lean/blob/1ceb706016af0a764a3441417a2f0d84ed5b5110/FourRows.lean}}
+\newcommand{\leandir}{\href{https://github.com/lixiang90/FourRows-Lean/blob/1ceb706016af0a764a3441417a2f0d84ed5b5110/FourRows/Dirichlet.lean}}
+\newcommand{\leanjoin}{\href{https://github.com/lixiang90/FourRows-Lean/blob/1ceb706016af0a764a3441417a2f0d84ed5b5110/FourRows/Joint.lean}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,92};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第92巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){四種類の特殊値の代数的独立性};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){ガンマ値を選ぶ分母の表};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\foreach \x/\f in {-45/{1/3},-15/{1/4},15/{1/8},45/{1/24}}{\node[white]at(\x,26){$\f$};}
+\foreach \y/\u in {15/1,5/5,-5/7,-15/11}{\node[white]at(-63,\y){$\u$};}
+\foreach \x in {-45,-15,15,45}{\draw[white,opacity=.42](\x,-20)--(\x,20);}
+\foreach \x/\y/\v in {-45/15/-8,-15/15/-12,15/15/-18,45/15/-22,-45/5/8,-15/5/-12,15/5/6,45/5/-14,-45/-5/-8,-15/-5/12,15/-5/18,45/-5/-10,-45/-15/8,-15/-15/12,15/-15/-6,45/-15/-2}{
+\ifnum\v<0 \def\barcol{sun}\else\def\barcol{sea}\fi
+\draw[\barcol,line width=2.15mm](\x,\y)--(\x+.54*\v,\y);}
+\node[white]at(0,-27){$N=24\qquad 48\,C_{x,24}(u)$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle C_{x,N}(u)=\{ux\}-\tfrac12,\qquad u\in(\Z/N\Z)^\times$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+\noindent $\pi$ と一緒に $\Gamma(1/3)$、$\Gamma(1/4)$ を選ぶ。同じように $\Gamma(1/12)$ も加えてよいだろうか。三つの引数を通分し、十二と互いに素な数を掛けて小数部分を並べると、選べない理由が二行の表に現れる。
+
+この検査を通るガンマ値に、さらに素数の対数、奇数ゼータ値、偶数ベータ値をすべて加える。四種類を同時に扱う鍵は、どの体を係数にして独立だと言えるかにある。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Li Xiang, \orig{\textit{Joint algebraic independence of Gamma values, prime logarithms, odd zeta and even beta values}}（arXiv 2612.21001v1）。Li Xiang の \sourcepageref{arXiv 初版}。登録日は2026年12月13日、本文の日付は14日。著者は執筆と証明の作業に Codex を用いたと記す。原典の定理1.1、1.2を中心に、外部の周期定理を引用する段階と有限群で示す段階を分ける。
+\section*{前提と範囲}
+\bookref{7-奇数ゼータ値の代数的独立性}{第7巻}の奇数ゼータ値と重なる部分がある。第1章の表には分数と行列を使う。第2、3章で体の超越次数、第5、6章で有限アーベル群の指標を使う。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{四列は選んだガンマ値の引数、四行は掛ける数。小数部分から半分を引き四十八倍した整数を、正なら青で右へ、負なら橙で左へ伸ばした。}
+\chapterfree{係数の問題と引数の問題}\label{map}
+\noindent 具体的な候補を調べるには第1章へ。分母を指定して新しい候補を作るには第4章へ。二つの話が第6章の証明で合流する。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　四種類の数}\\有限個の間の多項式関係という問いを定める};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　中心化した列}\\引数に対応する有理数の列で階数を調べる};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　二つの周期体}\\ガンマ値のべきと\\素数の対数の位置を追う};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　二つの導手}\\ゼータとベータを\\一つの族から選び出す};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　分母の表}\\素数べきごとに\\残す剰余類を決める};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　指標への射影}\\大きな分母から順に\\関係を分ける};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　三角行列}\\同じ分母の係数を\\一つずつ取り出す};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　生成する体}\\整数の指数に戻して\\平方根の役割を調べる};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第1章の表紙の行列は、第7章で別のガンマ値を表すときにも使う。値の小数近似に頼らず、分数だけで確かめられる箇所から読んでほしい。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　四種類の数を同じ式に入れる}\label{zero}
+\Cl{原典 pp.1–2 式（1.1）、定理1.1、1.2。独立性を問う族と、添字を区別する理由を確認する。}
+\section{どの値を取るか}\label{fourrows}
+係数体を $\kap=\ol{\Q}\subset\C$ とする。正の実数の対数には自然対数を用いる。$s>1$ に対して
+\[\zeta(s)=\sum_{n=1}^\infty n^{-s},\qquad \beta(s)=\sum_{r=0}^\infty\frac{(-1)^r}{(2r+1)^s}.\]
+ここでの $\beta$ はディリクレのベータ関数で、$\beta(2)$ はカタラン定数である。ガンマ関数は $x>0$ に対し $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ とし、負の非整数では漸化式を用いる。
+\begin{center}\small\begin{tabular}{lll}\toprule 種類&添字&最初の例\\\midrule ガンマ値&$x_i\in\Q\setminus\Z$&$\Gamma(1/3),\Gamma(1/4)$\\素数の対数&$p$ 素数&$\log2,\log3$\\奇数ゼータ値&$2j+3,\ j\ge0$&$\zeta(3),\zeta(5)$\\偶数ベータ値&$2j+2,\ j\ge0$&$\beta(2),\beta(4)$\\\bottomrule\end{tabular}\end{center}
+表に $\pi$ 自身も一つ加えた族を $\AT(x)$ と書く。注意したいのは先頭のガンマ値だけを選べることである。他の三行は最初からすべて含める。
+\section{添字ごとに変数を用意する}\label{polynomial}
+\begin{definition}[代数的独立性]
+数の族 $(z_i)_{i\in I}$ が $\kap$ 上代数的に独立とは、任意の有限集合 $J\subset I$ と零でない多項式 $P\in\kap[X_j:j\in J]$ に対して $P((z_j)_{j\in J})\ne0$ となることをいう。
+\end{definition}
+例えば $z_1=z_2$ で添字が違えば $X_1-X_2$ が消える。一つずつの超越性も十分ではない。超越数 $t$ を取って $t,t^2$ を並べれば、二つとも超越数で $X_2-X_1^2$ が消える。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){各添字に\\一つの変数};\node[alt,text width=31mm](b)at(4.6,0){有限個を使う\\多項式を選ぶ};\node[blk,text width=31mm](c)at(9.2,0){実際の数を\\代入する};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{独立なら、どの有限集合でどの零でない式を選んでも値は零にならない。次数に一律の制限はない。}
+\end{panel}
+\section{加えるだけで壊れる例}\label{reflection}
+$\Gamma(1/2)^2=\pi$ だから $1/2$ をガンマの引数に選べない。またオイラーの反射公式により
+\[\Gamma(1/3)\Gamma(2/3)=\frac{2}{\sqrt3}\pi .\]
+従って $1/3$ と $2/3$ も両方は選べない。偶数ゼータ値 $\zeta(2)=\pi^2/6$ や奇数ベータ値 $\beta(1)=\pi/4$ を入れないことにも理由がある。後者は交代級数を $\arctan1$ として読む。
+\notice{原典が挙げる型の例}{$\pi,\log2,\Gamma(1/3),\Gamma(1/4),\zeta(3),\beta(2)$ の六つを同時に選べる、というのが定理1.1の一帰結である。本巻では外部の定理をどこに用いてこの帰結を得るかを示す。}
+\exercises
+\begin{exercise}
+$1/3$ と $4/3$ を同時に使えるか。
+\end{exercise}
+\begin{proof}[解答]
+$\Gamma(4/3)=\Gamma(1/3)/3$ だから使えない。
+\end{proof}
+\begin{exercise}
+$\log4$ を対数の行に加えるとどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+$\log4-2\log2=0$ という一次関係ができる。
+\end{proof}
+\begin{exercise}
+$\zeta(3)$ と $\beta(2)$ の一次独立性だけで二つの積が一でないと言えるか。
+\end{exercise}
+\begin{proof}[解答]
+言えない。一般に超越数 $t$ とその逆数は $\kap$ 上一次独立でも積は一。
+\end{proof}
+\chapter{ガンマ値を有理数の列に移す}\label{c1}
+\Cl{原典 pp.1–4 式（1.2）、入力3.1、命題3.2。代数的独立性を示す向きには複素乗法の周期についての外部の定理を使う。}
+\section{小数部分から半分を引く}\label{centered}
+$\ul N=(\Z/N\Z)^\times$ を単元群とし、$\frc y=y-\floor y$ とする。整数でない有理数 $x$ の既約分母が $N$ を割るとき、$\ul N$ 上の関数
+\[\CCo xN(u)=\frc{ux}-\frac12\]
+を一列と見る。$u$ の整数代表を変えても小数部分は変わらない。また $ux$ は整数にならないので $\frc{-ux}=1-\frc{ux}$。従って $\CCo xN(-u)=-\CCo xN(u)$ となる。このような関数を奇関数という。
+\begin{example}[十二で比較する]
+$U_{12}=\{1,5,7,11\}$ で、$7=-5,11=-1$ と読める。次は $12\CCo{x}{12}(u)$ の表である。
+\begin{center}\small\begin{tabular}{crrrr}\toprule $u$&$1/3$&$1/4$&$1/12$&$5/12$\\\midrule 1&$-2$&$-3$&$-5$&$-1$\\5&2&$-3$&$-1$&$-5$\\\bottomrule\end{tabular}\end{center}
+例えば $\frc{5/3}=2/3$ なので $12(2/3-1/2)=2$。第三列は第一列と第二列の和、第四列は第二列から第一列を引いたものとなる。初めの二列の行列式は十二である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=.84cm,y=.52cm]
+\draw[ax](-5.9,0)--(1,0)node[right]{$u=1$};
+\draw[ax](0,-4)--(0,3.16)node[above]{$u=5$};
+\draw[tealbook,thick,dashed](-2,2)--(-5,-1)--(-3,-3);
+\draw[go](0,0)--(-2,2)node[above]{$1/3$};
+\draw[go](0,0)--(-3,-3)node[below]{$1/4$};
+\draw[coral,very thick,->,>=Stealth](0,0)--(-5,-1)node[left]{$1/12$};
+\node[blk] at(4.92,-.2){二成分のベクトル\\第一列 $+$ 第二列\\$=$ 第三列};
+\end{tikzpicture}
+\captionof{figure}{各矢印の先に引数を書いた。縦横は表の二行で、実際のガンマ値を平面に描いたものではない。}
+\end{panel}
+\section{積の関係から線形関係へ}\label{classes}
+$\C^\times/\kap^\times$ を加法記号で書いて $[z]$ とする。$[zw]=[z]+[w]$。任意の複素数に $m$ 乗根があり、$z^m$ が非零の代数的数なら $z$ 自身が代数的数なので、正整数 $m$ を掛ける操作は全単射になる。これは有理ベクトル空間である。
+\begin{prop}[原典が用いる周期の入力]
+$\taut=2\pi\ith$ とし、$V$ を $[\taut]$ と複素乗法を持つアーベル多様体の固有周期の類が張る有理部分空間とする。原典の入力3.1から次を用いる。
+\end{prop}
+第一に、$[z_i]\in V$ が有理数上一次独立なら $z_i$ は $\kap$ 上代数的に独立である。第二に、$G=\Gal(\kap/\Q)$ 上の関数への単射な線形写像 $\lambda:V\to\Q^G$ があり、
+\[\lambda([\taut])=1,\qquad [\Gamma(x)]\in V,\qquad \lambda([\Gamma(x)])(g)=1-\frc{u_N(g)x}.\]
+ここで $g$ は一の $N$ 乗根の一つ $\xi$ に対して $g(\xi)=\xi^{u_N(g)}$ と作用する。$u_N(g)$ は原始 $N$ 乗根への作用から定まる。
+\notice{一般の数では言えない向き}{類に一次関係があれば、分母を払って $\prod z_i^{a_i}=\alpha\in\kap^\times$ を得る。負のべきを移すと相異なる二つの単項式の関係になる。この逆向き、任意の多項式関係を排除するところに周期の入力が要る。}
+\section{定数列を分離する}\label{test}
+$[\pi]=[\taut]$ である。円分体のガロア群から $G\to U_N$ は全射。従って有限個の引数なら関数の関係は $U_N$ 上で判定できる。ガンマ値の列は $\tfrac12-\CCo xN$ だから、定数一の列の半分を引き符号を変えてよい。残った列は奇関数で、定数一は偶関数である。関係式の $u$ と $-u$ での値を足せば定数列の係数は零になる。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){乗法類を並べる\\$[\pi],[\Gamma(x)]$};\node[alt,text width=31mm](b)at(4.6,0){ラベルを付ける\\$1,\tfrac12-C$};\node[blk,text width=31mm](c)at(9.2,0){偶奇を分ける\\$C$ の階数};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{定数列一の係数を読み取ってから除く。最初から $\pi$ を忘れると、同じ判定になるとは限らない。}
+\end{panel}
+これで $\pi$ とガンマ値の独立性は、中心化した列だけの一次独立性に同値となった。$D\mid N$ なら $U_N\to U_D$ は全射である。$D$ の素因子では単元を高い素数べきへ持ち上げ、残りでは一を選び、中国剰余定理を使えばよい。従って最小公倍数より大きい共通分母を使っても行が反復されるだけである。
+\begin{example}[表紙を復元する]
+$N=24$ で行を $1,5,7,11$、列を $1/3,1/4,1/8,1/24$ の順に並べる。値を四十八倍すると
+\[M=\begin{pmatrix}-8&-12&-18&-22\\8&-12&6&-14\\-8&12&18&-10\\8&12&-6&-2\end{pmatrix},\qquad\det M=-221184.\]
+例えば最後の列は $2u-24$。各列は独立である。分母十二での例と異なり、この四つの引数は同時に使える。
+\end{example}
+\exercises
+\begin{exercise}
+$x=1/2$ の列が常に零である理由を述べよ。
+\end{exercise}
+\begin{proof}[解答]
+共通分母は偶数で単元は奇数。奇数の半分の小数部分は $1/2$。
+\end{proof}
+\begin{exercise}
+表紙で $u=7,x=1/8$ の成分を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$48(7/8-1/2)=18$。
+\end{proof}
+\begin{exercise}
+$N=24$ で $u=17$ の行を復元せよ。
+\end{exercise}
+\begin{proof}[解答]
+$17\equiv-7\bmod24$ より $(8,-12,-18,10)$。
+\end{proof}
+\begin{exercise}
+$N=12$ の三列の和の関係に対応するガンマ値の類を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$[\Gamma(1/12)]=[\Gamma(1/3)]+[\Gamma(1/4)]-[\pi]/2$。定数列の半分を戻す。
+\end{proof}
+\chapter{素数の対数を加える}\label{c2}
+\Cl{原典 pp.4–6 補題4.1、入力4.2、補題4.3。周期体を含む外部の主張を先に切り分け、行列群の計算を展開する。}
+\section{べきが共通部分に入ればよい}\label{common}
+周期体とは、ここでは有理数上のベッチ基底と代数的数上のド・ラーム基底を結ぶ比較行列の成分を $\kap$ に加えて作る体である。どの比較行列を許すかで体が変わる。
+\begin{center}\small\begin{tabular}{cl}\toprule 記号&どの対象から作るか\\\midrule $\per$&幾何的な比較の圏の純粋部分\\$\fo$&1モチーフの実現から生成する圏\\$K$&二つの体の共通部分 $\per\cap\fo$\\\bottomrule\end{tabular}\end{center}
+原典 p.4 が引用する実現の定理から、純粋な1モチーフの比較成分はどちらの体にも属する。特にテイト対象の $\taut=2\pi\ith$ は $K$ に入る。従って $\pi\in K$。
+複素乗法の固有周期 $w$ は、普遍ベクトル拡大の有理周期 $v$ を代数的線形形式 $\omega$ で評価して得る。原典と同じ実現の入力により、その拡大の中で代数的基底 $b_i$、比較行列 $P$、射影先での有理座標 $z_j$ を取れる。有理周期の上で射影は単射なので、射影した値から元の $v$ を復元できる。従って
+\[v=\sum_{i,j}b_iP_{ij}z_j,\qquad w=\sum_{i,j}\omega(b_i)P_{ij}z_j\in K.\]
+最後はアーベル多様体の実現が純粋で、$P_{ij}\in K$ だからである。射影がリー代数全体で単射という仮定は置かない。
+第1章の $[\Gamma(x)]\in V$ により、$\taut$ や $w$ の類で表したときの有理係数の分母を払える。すなわちある正整数 $m$ で
+\[\Gamma(x)^m=\alpha\,\taut^{n_0}\prod_jw_j^{n_j}\in K,\qquad \alpha\in\kap^\times,\ n_j\in\Z.\]
+ガンマ値自身が $K$ に属するかどうかはここで決める必要がない。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[tealbook,thick,fill=mist](3.48,0)ellipse(3.46 and 1.31);
+\draw[coral,thick,fill=sand,fill opacity=.5](7.26,0)ellipse(3.46 and 1.31);
+\node at(2.07,0){$\per$};\node at(8.74,0){$\fo$};
+\node[align=center]at(5.37,0){$K$\\$\pi,\ \Gamma(x)^m$};
+\end{tikzpicture}
+\captionof{figure}{証明には共通部分への所属を使う。二つの体の間の包含関係をこの図で主張してはいない。}
+\end{panel}
+\section{対数と行列群の次元}\label{hodge}
+異なる素数 $p_1,\ldots,p_s$ について $\plog=(\log p_1,\ldots,\log p_s)$ とする。原典の入力4.2は、乗法群に $1,p_1,\ldots,p_s$ を指定した系 $X$ の比較行列とホッジ作用を次の形で与える。
+\[D(a,b)=\begin{pmatrix}a&b\\0&I_s\end{pmatrix},\qquad D(\taut,\plog),\qquad D(a,(a-1)v),\quad v=\plog/\taut .\]
+最後の行列で $a\in\C^\times$ を動かす。この作用を含む最小の有理数上の代数群を $H=\tmt(X)$ とする。ここで必要な外部の次元公式は
+\[\tdg_\kap\kap(\taut,\log p_1,\ldots,\log p_s)=\dim H .\]
+右辺を求めよう。$H$ は全 $D(a,b)$ の群に含まれ、$a$ への射影は全射。核を $W=\{b:D(1,b)\in H\}$ と書く。これは加法部分群で、作用による共役が $b\mapsto ab$ だから複素線形部分空間である。有理数上定義された群の核なので、有理係数の線形方程式で書ける。例えば原点での接空間を取れば同じ線形空間を得る。
+$\sigma\in\Aut(\C/\Q)$ とすると $D(2,v)$ と $D(2,\sigma v)$ がどちらも $H$ に入り、
+\[D(2,\sigma v)D(2,v)^{-1}=D(1,\sigma v-v).\]
+$W$ が真部分空間なら、これを消す零でない有理線形形式 $f$ がある。すると $f(v)$ はすべての $\sigma$ で動かない。固定体は $\Q$ である。有理数でない代数的数は共役へ、超越数は超越基底の一員にして別の値へ動かせるためである。
+よって $f(\plog)=f(v)\taut$ は実数でも純虚数でもあり零。分母を払って指数を取ると素数の一意分解に反する。従って $W=\C^s$ であり、$\dim H=s+1$ となる。
+\begin{example}[二と三]
+有理係数の式 $a\log2+b\log3=c\taut$ があれば虚部から $c=0$。分母を払った係数を $A,B$ とすると $2^A3^B=1$ より $A=B=0$。上の行列群は次元三を持つ。一次独立性から多項式に進む際に使うのが次元公式である。
+\end{example}
+\clearpage
+\section{係数体を広げる}\label{disjoint}
+ここまでで $\plog$ の成分は $\kap(\taut)$ 上代数的に独立になった。しかし必要なのは $\per$ 上の独立性である。入力4.2のもう一つの主張を使う。系 $X$ の重み次数ごとの部分はテイト直線と自明な直線からなり、その周期体は $\kap(\taut)$。この体上で $\kap(\taut,\plog)$ と $\per$ は線形無関連である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){対数の単項式\\係数は $k(\tau)$};\node[alt,text width=31mm](b)at(4.6,0){線形無関連性で\\係数を広げる};\node[blk,text width=31mm](c)at(9.2,0){対数の単項式\\係数は $\per$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{各次数の異なる単項式の一次独立性が保存される。単に二体の共通部分を計算するだけではこの推論はできない。}
+\end{panel}
+従ってどの有限個の素数についても、その対数は $\per$ 上代数的に独立である。一方 $1\mapsto p$ で定まるクンマーの1モチーフからは $\log p$ が $\taut$ の整数倍の違いを除いて比較成分に現れる。$\taut\in\fo$ なので $\log p\in\fo$ も得る。
+\exercises
+\begin{exercise}
+$[\Gamma(x)]=[w_1]/2-[w_2]/3$ なら何乗を取ればよいか。
+\end{exercise}
+\begin{proof}[解答]
+六乗。$\Gamma(x)^6$ は $w_1^3/w_2^2$ の非零代数的数倍。
+\end{proof}
+\begin{exercise}
+$D(a,b)D(c,d)$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$D(ac,ad+b)$。
+\end{proof}
+\begin{exercise}
+$s=3$ なら群の次元と対数の個数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+群は四次元で、対数は三つ。余分な一つは $\taut$。
+\end{proof}
+\begin{exercise}
+$\fo$ 上で $\log2$ の独立性を要求してよいか。
+\end{exercise}
+\begin{proof}[解答]
+$\log2\in\fo$ なので $X-\log2$ が消える。係数体の選択が重要である。
+\end{proof}
+\chapter{ゼータ値とベータ値を同時に加える}\label{c3}
+\Cl{原典 p.6 入力4.4、補題4.5、定理1.2の証明。原始指標の導手と偶奇を確認し、体に関する二つの初等事実で前章と結ぶ。}
+\section{導手一と四を取り出す}\label{parity}
+原典の入力4.4は、原始ディリクレ指標 $\chi$ の導手を $m$ として、次の添字で並べた数が $\fo$ 上代数的に独立であるとする。
+\[(n,m,\chi),\qquad n\ge2,\quad\chi(-1)=(-1)^{n-1},\qquad L(n,\chi)=\sum_{r\ge1}\frac{\chi(r)}{r^n}.\]
+ここは原典が外部の結果を使う箇所であり、一つの $n$ についての独立性を並べただけでは得られない。導手一の指標も含む。
+\begin{center}\small\begin{tabular}{cccc}\toprule 指標&導手&$\chi(-1)$&選ぶ $n$\\\midrule $\chi_1(r)=1$&1&$+1$&$3,5,7,\ldots$\\$\chi_4$&4&$-1$&$2,4,6,\ldots$\\\bottomrule\end{tabular}\end{center}
+$\chi_4$ は偶数で零、$2r+1$ で $(-1)^r$。一と二の単元群は自明なので、四の指標で三に負号を付けるものは小さい法から来ない。このため原始である。絶対収束する級数から
+\[L(2j+3,\chi_1)=\zeta(2j+3),\qquad L(2j+2,\chi_4)=\beta(2j+2).\]
+\begin{panel}
+\begin{tikzpicture}[x=1.02cm,y=1cm]
+\foreach \n in {2,...,10}{\node at(\n,1.75){$\n$};\draw[rulegray](\n,1.4)--(\n,-.52);}
+\node[left]at(1.35,1){$\chi_1$};\node[left]at(1.35,0){$\chi_4$};
+\foreach \n in {3,5,7,9}{\fill[tealbook](\n,1)circle(3pt);}
+\foreach \n in {2,4,6,8,10}{\fill[coral](\n,0)circle(3pt);}
+\node[right]at(10.6,1){$\zeta$};\node[right]at(10.6,0){$\beta$};
+\end{tikzpicture}
+\captionof{figure}{各点を原典の三つ組の添字に対応させる。段が異なれば導手が違い、同じ段の別の点は重さ $n$ が違う。全体で単射になる。}
+\end{panel}
+これで二つの無限族を一緒にしても $\fo$ 上代数的に独立である。$\chi_4$ は\bookref{91-二次指標の例外零点}{第91巻}の序章で調べたガウス整数に対応する指標と同じものである。
+\section{代数的な係数を許す}\label{algebraic}
+$D\subseteq\C$ に対し $D^{\mathrm a}$ を $\C$ 内で $D$ 上代数的な元全体とする。
+\begin{lemma}[二段の結合に必要な事実]
+$y$ が $D$ 上代数的に独立なら、$D^{\mathrm a}$ 上でも独立である。また、$b$ が $\kap$ 上代数的に独立で、$y$ が $\kap(b)$ を含む体上代数的に独立なら、$(b,y)$ は $\kap$ 上代数的に独立である。
+\end{lemma}
+\begin{proof}
+どの多項式も有限個しか変数を使わないので有限の列を考える。第一の主張で仮の関係式に現れる係数を $D$ に加えて $E$ とする。有限拡大 $E/D$ に対して $E(y)/D(y)$ も代数的であるから
+\[\tdg_E E(y)=\tdg_D D(y)=\#y.\]
+よって関係式はない。第二では $P(B,Y)=\sum_\nu P_\nu(B)Y^\nu$ と展開する。$P$ が零でなければある $P_\nu$ が零でなく、$b$ の独立性から $P_\nu(b)\ne0$。従って $P(b,Y)$ は零多項式ではなく、$Y=y$ としても消えない。
+\end{proof}
+\begin{example}[一つの式の係数を読む]
+$g=\Gamma(1/3),l=\log2,z=\zeta(3),b_2=\beta(2)$ とし、
+\[(g^2-\pi l)z b_2^2+(l+1)z-1\]
+を考える。まず $\pi,g,l$ の独立性があれば $g^2-\pi l\ne0$。次にこの係数がどの体に属すれば $z,b_2$ を独立な二変数として使えるかを確認する。
+\end{example}
+\section{係数を加える順序}\label{joint}
+\begin{theorem}[任意の有理引数に対する原典の判定]
+本巻で挙げた周期と $L$ 値の入力の下で、$\AT(x)$ が $\kap$ 上代数的に独立であることと、すべての有限な添字集合 $J$ に対し
+\[\rank_\Q\bigl(\CCo{x_j}{N}(u)\bigr)_{u\in U_N,\,j\in J}=\abs J\]
+が成り立つことは同値である。$N$ はその都度、既約分母の最小公倍数でよい。
+\end{theorem}
+\begin{proof}
+必要性は $\pi$ とガンマ値だけを取り出して第1章を使う。逆に階数の条件を仮定し、$b=(\pi,(\Gamma(x_i))_i)$、$\plog$ を全素数の対数、$y$ を本章の二つの無限族とする。第1章から $b$ は独立。第2章のべきの所属と対数の所属から
+\[\kap(b)\subseteq\per^{\mathrm a},\qquad \kap(b,\plog)\subseteq\fo^{\mathrm a}.\]
+対数が $\per$ 上独立なので、補題を使って $(b,\plog)$ は $\kap$ 上独立。次に $y$ が $\fo$ 上独立なので、同じ補題で $(b,\plog,y)$ が $\kap$ 上独立となる。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\pi$ とガンマ値\\列の階数};\node[alt,text width=31mm](b)at(4.6,0){素数の対数\\$\per$ 上で独立};\node[blk,text width=31mm](c)at(9.2,0){ゼータとベータ\\$\fo$ 上で独立};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右へ進むたびに、左側の数が作る体を、次に独立性が保証される体の代数拡大に収める。}
+\end{panel}
+序章の六つの数には、第1章の十二での行列の初めの二列を使えばよい。表紙の例ではガンマ値を四つ使え、さらに上の表のすべての重さを同時に含められる。
+\exercises
+\begin{exercise}
+$n=6$ では二つの指標のうちどちらを使えるか。
+\end{exercise}
+\begin{proof}[解答]
+$(-1)^5=-1$ より $\chi_4$。$\beta(6)$ を取れる。
+\end{proof}
+\begin{exercise}
+$\chi_4$ を法八へ持ち上げた指標を新しい原始指標に数えられるか。
+\end{exercise}
+\begin{proof}[解答]
+既に法四から来るので導手は四のまま。新しい添字にはならない。
+\end{proof}
+\begin{exercise}
+前節の例で $g^2-\pi l$ はどの体に入るか。
+\end{exercise}
+\begin{proof}[解答]
+$g$ は $\fo$ 上代数的で、$\pi,l\in\fo$。従って $\fo^{\mathrm a}$ に入る。
+\end{proof}
+\begin{exercise}
+対数とゼータ値を別々に $\kap$ 上で独立と知るだけで十分か。
+\end{exercise}
+\begin{proof}[解答]
+両者の混じった係数が許されないので不十分。補題で先の数を係数に含める。
+\end{proof}
+\addtocontents{toc}{\protect\clearpage}
+\chapter{分母を決めて引数を選ぶ}\label{c4}
+\Cl{原典 pp.2–3 定義2.1と例2.2。階数を一度も計算せずに候補を選ぶ規則を説明する。本章の分母六十の例を第6章でも使う。}
+\section{素数べきの一覧を作る}\label{local}
+$d\ge3$ を固定する。$p^v\parallel d$ は $p^v$ が $d$ を割り $p^{v+1}$ は割らないという意味である。$q=p^v,r=q/p$ ごとに $U_q$ の一部だけを使う。対で残す元には正と負の向きを付け、一つだけ残す元を単独と呼ぶ。
+\begin{definition}[局所での選択]
+$q=2$ なら何も残さない。奇素数または四なら $h=\floor{(q-1)/2}$ を単独で残し、$1\le t<h$ について $t$ を正、$q-t$ を負として対で残す。残る場合は $r>2$ である。
+\[t+jr,\qquad 0<2t<r,\quad p\nmid t,\quad 0\le j\le p-2\]
+を正として残し、それらの負を $q$ を法として取り、負として残す。この場合に単独はない。
+\end{definition}
+\begin{center}\small\begin{tabular}{ccccc}\toprule $q$&正&負&単独&削る単元\\\midrule 2&なし&なし&なし&1\\3&なし&なし&1&2\\4&なし&なし&1&3\\5&1&4&2&3\\7&$1,2$&$6,5$&3&4\\8&1&7&なし&$5,3$\\9&$1,4$&$8,5$&なし&$7,2$\\\bottomrule\end{tabular}\end{center}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=.96cm]
+\foreach \y/\a/\b/\c/\e in {1.45/1/1/4/7,0/2/8/5/2}{
+\node[blk](a\a)at(0,\y){法三で $\a$};
+\node[blk](b\a)at(3.6,\y){$\b$};
+\node[blk](c\a)at(6.54,\y){$\c$};
+\node[alt](d\a)at(9.48,\y){$\e$};
+\draw[go](a\a)--(b\a);\draw[tealbook,dashed](b\a)--(c\a);\draw[slate,dashed](c\a)--(d\a);}
+\node[below]at(5.07,-.48){残す};\node[below]at(9.48,-.48){削る};
+\end{tikzpicture}
+\captionof{figure}{法九の単元を法三に落とす。各行に三つの持ち上げがあり、一つを削る。下の行は上の各元の負を取った順である。}
+\end{panel}
+\section{最初の対で向きを決める}\label{orient}
+中国剰余定理で $U_d$ を $U_q$ の積と見る。座標は素数べきの大小ではなく底の素数 $p$ の小さい順に並べる。すべての座標が残ったものだけを調べる。
+\begin{definition}[向きの条件]
+対の座標があれば、最初の対の座標が正の場合に採用する。すべて単独なら、座標の個数が奇数の場合に採用する。採用された $b$ について
+\[\frac{\min(b,d-b)}d\in\BB_d\qquad(0<b<d)\]
+とし、これらだけを集める。$\BB_1=\BB_2=\varnothing$ とする。
+\end{definition}
+同時に $b,-b$ が採用されることはない。単独の元があれば負は削られ、対だけなら最初の対で符号が変わる。従って区間 $(0,1/2)$ に折り返しても個数は減らない。
+\begin{example}[分母六十]
+$60=4\cdot3\cdot5$。法四、法三では一しか残らない。法五では一なら最初の対が正、四なら負、二ならすべて単独で三個。従って法五で一か二のときに採用する。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){$b\equiv1\bmod12$};
+\foreach \y/\v/\w/\n in {1.28/1/1/{1/60},0/2/37/{23/60},-1.28/4/49/{\times}}{
+\node[alt](b\v)at(4.18,\y){法五で $\v$};
+\node[blk](c\v)at(7.03,\y){$\w$};\node[blk](d\v)at(9.84,\y){$\n$};
+\draw[go](a)--(b\v);\draw[go](b\v)--(c\v);\draw[go](c\v)--(d\v);}
+\end{tikzpicture}
+\captionof{figure}{法五で三の候補は既に削っている。三十七を採用してから二十三へ折り返すので、二十三そのものが向きの条件を満たす必要はない。}
+\end{panel}
+\end{example}
+\section{既約分母と共通分母}\label{tablelevel}
+$\BB=\bigcup_{d\ge3}\BB_d$ として、共通分母 $N$ で使う表を $\bselect N=\bigcup_{d\mid N}\BB_d$ とする。例えば $N=24$ なら次のようになる。
+\begin{center}\small\begin{tabular}{cccccccc}\toprule $d$&2&3&4&6&8&12&24\\\midrule $d\BB_d$&なし&1&1&なし&1&なし&1\\\bottomrule\end{tabular}\end{center}
+$12=4\cdot3$ の座標は両方が単独で、個数が偶数なので何も選ばない。$24=8\cdot3$ では法八に対があり、正の一を選べる。表紙の四つの引数がこれで得られる。
+\begin{example}[分母四十五]
+$45=9\cdot5$ のとき法九の正の元は一と四。法五では残した一、二、四のすべてが使える。対応する $b$ は次の六つ。
+\begin{center}\small\begin{tabular}{cccc}\toprule 法九と法五&1&2&4\\\midrule 1&1&37&19\\4&31&22&4\\\bottomrule\end{tabular}\end{center}
+折り返すと分子は $1,4,8,14,19,22$ となる。例えば $37\equiv1\bmod9,37\equiv2\bmod5$ で、$45-37=8$。
+\end{example}
+\notice{分子一を選べる分母}{$d\ge3$ で $1/d$ が入るのは $d\not\equiv2\bmod4$ かつ $d\ne12$ の場合である。法二を座標に持たなければ一は常に正か単独であり、単独になるのは法三と法四だけである。}
+\exercises
+\begin{exercise}
+$d=6$ で $1/6$ が入らない理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+法二の座標で全単元を削る。
+\end{proof}
+\begin{exercise}
+$d=15$ で $2/15$ が表に入るか。
+\end{exercise}
+\begin{proof}[解答]
+二は法三で削られ、負の十三は法五で三となり削られる。実際 $\BB_{15}=\{1/15\}$。
+\end{proof}
+\begin{exercise}
+$d=21$ の正の候補を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+法三で一、法七で一か二。$b=1,16$ なので折り返して $1/21,5/21$。
+\end{proof}
+\begin{exercise}
+$d=16$ の正の局所座標は何か。
+\end{exercise}
+\begin{proof}[解答]
+$p=2,r=8$ より $j=0,t=1,3$ の二つ。
+\end{proof}
+\chapter{大きい分母を指標で取り出す}\label{c5}
+\Cl{原典 p.7 補題5.1、5.2。指標が列を消す条件と、列から非零の値を得る条件を別々に証明する。}
+\section{どの法まで下げられるか}\label{conductor}
+$U_N$ の指標とは群準同型 $\theta:U_N\to\C^\times$ のこと。$e\mid N$ に対する写像 $U_N\to U_e$ を通じて書けるとき、$\theta$ は法 $e$ から来るという。これはその写像の核で値がすべて一であることに等しい。
+各素数べきの成分ごとに、指標が降りる最小の指数を選べる。その積を導手 $d$ とする。従って法 $e$ から来る条件は $d\mid e$。導手が法自身なら原始と呼ぶ。また $\theta(-1)=-1$ のとき奇指標と呼ぶ。
+\begin{example}[法二十八で見る法四の指標]
+$\chi_4$ を $U_{28}$ に引き戻すと導手は四のまま。$15\equiv1\bmod7$ なので十五倍しても $\CCo{1/7}{28}$ は変わらない。他方 $15\equiv3\bmod4$ で指標は符号が逆になる。この二つを掛けて全単元上で足せば零である。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\a/\b in {0/1/15,1.94/3/17,3.88/5/19,5.82/9/23,7.76/11/25,9.7/13/27}{
+\node[blk](a\a)at(\x,1.75){$\a$};\node[alt](b\a)at(\x,0){$\b$};
+\draw[<->,>=Stealth,slate](a\a)--(b\a);}
+\end{tikzpicture}
+\captionof{figure}{$U_{28}$ の十二個の元を十五倍で対にした。縦の二点は同じ法七の剰余類に属し、法四の指標は逆符号になる。}
+\end{panel}
+\section{分母に置く和はなぜ消えないか}\label{bernoulli}
+$d$ を法とする原始奇指標 $\chi$ に対し
+\[B(\chi)=\sum_{u\in U_d}\chi(u)\CCo{1/d}d(u)=-L(0,\chi)\ne0\]
+である。二つの段階に分けて示そう。
+まず $\Re s>1$ で級数を剰余類ごとにまとめる。$\zeta(s,x)=\sum_{m\ge0}(m+x)^{-s}$ をフルヴィッツゼータ関数とすると
+\[L(s,\chi)=d^{-s}\sum_{a=1}^d\chi(a)\zeta(s,a/d).\]
+$x>0$ で $f_s(t)=(x+t)^{-s}$ と置き、$[m,m+1]$ の台形の面積から積分を引いた値を $R_m(s)$ と書く。区間を足し合わせると
+\[\zeta(s,x)=\frac12x^{-s}+\frac{x^{1-s}}{s-1}+\sum_{m\ge0}R_m(s).\]
+誤差は二階微分 $s(s+1)(x+t)^{-s-2}$ の絶対値の上限の定数倍で抑えられる。従って $\Re s>-1$ のコンパクト集合上で誤差の級数は一様絶対収束する。$s=0$ では各誤差が零なので $\zeta(0,x)=1/2-x$。これを戻せば等式を得る。
+次に、原始奇指標の関数等式を使う。完備関数
+\[\Lambda(s,\chi)=(d/\pi)^{(s+1)/2}\Gamma((s+1)/2)L(s,\chi)\]
+の零での値は $\Lambda(1,\ol\chi)$ の絶対値一の定数倍である。両側のガンマ因子は有限かつ非零。$\ol\chi$ は非主指標なのでディリクレの非消滅定理により $L(1,\ol\chi)\ne0$。これで $B(\chi)\ne0$ が示された。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){単元上の和\\$B(\chi)$};\node[alt,text width=31mm](b)at(4.6,0){零での値\\$-L(0,\chi)$};\node[blk,text width=31mm](c)at(9.2,0){一での非消滅\\$L(1,\ol\chi)\ne0$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{最初の等式には剰余類による和の分割、最後には原始性と奇性を使う。}
+\end{panel}
+\section{導手の倍数だけを残す}\label{filter}
+$d\mid N$ とし、$\chi$ を $U_N$ に引き戻したものを $\wt\chi$ と書く。関数 $f$ に対して
+\[\diagF_\chi(f)=\frac{\sum_{u\in U_N}\wt\chi(u)^{-1}f(u)}{\sum_{u\in U_N}\wt\chi(u)^{-1}\CCo{1/d}N(u)}\]
+と定める。分母は $\abs{\ker(U_N\to U_d)}\,B(\chi^{-1})$ であり、前節により非零。
+\begin{lemma}[導手による分離]
+既約分数 $a/e$ の分母 $e\ge2$ が $N$ を割るとき
+\[\diagF_\chi(\CCo{a/e}N)=0\quad(d\nmid e),\qquad \diagF_\chi(\CCo{a/d}N)=\chi(a)\quad((a,d)=1).\]
+\end{lemma}
+\begin{proof}
+$d\nmid e$ なら $U_N\to U_e$ の核に $\wt\chi(v)\ne1$ の元 $v$ がある。和の $u$ を $vu$ に置き換えても列は変わらず、分子は $\wt\chi(v)^{-1}$ 倍になるので零。$e=d$ では $U_d$ での和に直してから $u$ を $a^{-1}u$ に置き換える。指標が逆数で入るので $\chi(a)$ が外に出る。
+\end{proof}
+\begin{example}[真の倍数も残り得る]
+$N=28,\chi=\chi_4$ のとき、$56\wt\chi(u)^{-1}\CCo{x}{28}(u)$ を図の上の行で計算する。下の行は積の偶性から順序を逆にすると同じ一覧となる。
+\begin{center}\small\begin{tabular}{crrrrrrr}\toprule $x$ と $u$&1&3&5&9&11&13&和\\\midrule $1/4$&$-14$&$-14$&$-14$&$-14$&$-14$&$-14$&$-84$\\$1/7$&$-20$&4&12&$-12$&$-4$&20&0\\$1/28$&$-26$&22&$-18$&$-10$&6&$-2$&$-28$\\\bottomrule\end{tabular}\end{center}
+比を取ると順に $1,0,1/3$。四と異なる分母の全部を消せるわけではない。そこで関係に現れる最大の分母から扱う。
+\end{example}
+\exercises
+\begin{exercise}
+$\chi_4$ について $B(\chi_4)$ を計算せよ。
+\end{exercise}
+\begin{proof}[解答]
+$-1/4-1/4=-1/2$。
+\end{proof}
+\begin{exercise}
+$N=28$ で $\diagF_{\chi_4}$ の分母はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+核は六元なので $6(-1/2)=-3$。表の和を二倍して五十六で割ってもよい。
+\end{proof}
+\begin{exercise}
+$\diagF_{\chi_4}(\CCo{3/4}{28})$ はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$\chi_4(3)=-1$。
+\end{proof}
+\begin{exercise}
+指標が偶指標なら $B$ はどうなるか。
+\end{exercise}
+\begin{proof}[解答]
+奇関数との積が奇関数なので和は零。正規化できない。
+\end{proof}
+\chapter{一つの係数を取り出す}\label{c6}
+\Cl{原典 pp.8–9 補題5.3、5.4、定理1.1の証明、命題5.5。分母六十で対角の値が二になる場合も確かめる。}
+\section{削った元をもう一度使う}\label{fibre}
+$U_d$ 上の奇関数 $f$ がすべての $p\mid d$ について、$U_d\to U_{d/p}$ の各ファイバーで和が零だとする。有限アーベル群の指標を基底に展開すると
+\[f=\sum_\chi\wh f(\chi)\chi,\qquad \wh f(\chi)=\frac1{\abs{U_d}}\sum_{u\in U_d}f(u)\chi(u)^{-1}.\]
+偶指標の係数は反射で消える。導手 $c$ が $d$ の真の約数なら $p\mid d/c$ を選ぶと $c\mid d/p$。この指標は各ファイバーで定数なのでやはり係数が消える。よって $f$ は原始奇指標の線形結合となる。
+第4章で採用した折り返す前の元を $a$ と書く。各 $q=p^v\parallel d$ について、$a_q$ と法 $q/p$ で一致する削除済みの元 $c_q$ を選ぶ。法が奇素数または四なら $c_q=-h$、それ以外なら各ファイバーで削った一つである。これを使って
+\[H_a(u)=\prod_{q\parallel d}^{*}(\ind_{u_q=a_q}-\ind_{u_q=c_q}),\qquad f_a(u)=H_a(u)-H_a(-u)\]
+とする。星は最大の素数べき $p^v$ ごとに一回取る意味である。ある座標で残した一点に一、削った一点に負の一があるので、他の座標を固定すると各ファイバーの和は零。反射はファイバーを移すから、$f_a$ は上の条件を満たす。
+\begin{panel}
+\begin{tikzpicture}[x=1.6cm,y=1cm]
+\foreach \x/\a/\b in {0/1/7,2.9/4/7}{
+\node[blk](a\a)at(\x,0){$\a$\\$+1$};
+\node[alt](b\a)at(\x+1.61,0){$\b$\\$-1$};
+\draw[<->,>=Stealth,slate](a\a)--(b\a);}
+\node at(3.72,1.13){$a_9=4$};
+\node at(.8,1.13){$a_9=1$};
+\end{tikzpicture}
+\captionof{figure}{法九で一と四はどちらも法三で一になる。削った七をどちらの関数でも使う。左と右は別々の局所関数を示す。}
+\end{panel}
+\section{同じ分母での三角性}\label{triangular}
+$S(a)$ を $a_q$ が単独である素数の集合とする。$a,b$ はどちらも採用された元とする。$H_a(b)$ は $a=b$ のときだけ一で、他は零。$H_a(-a)$ は対があれば零である。すべて単独ならその数が奇数なので $-1$ になる。
+\[f_a(a)=\begin{cases}1&\text{対があるとき},\\2&\text{すべて単独のとき}.\end{cases}\]
+さらに $H_a(-b)\ne0$ とする。$a_q$ が単独なら $-a_q$ は削った元なので $b_q=a_q$ しかない。従って $S(a)\subseteq S(b)$。もし $\abs{S(b)}\le\abs{S(a)}$ なら両集合は一致する。それ以外の座標で $-b_q=c_q$ は不可能である。削った元の負が残るのは、それが単独のときだけだからである。すると対の座標で $b_q=-a_q$ を得る。最初の対で両者が正になることはない。対がなければ $a=b$ である。以上から
+\[b\ne a,\quad\abs{S(b)}\le\abs{S(a)}\quad\Longrightarrow\quad f_a(b)=0.\]
+\begin{example}[分母六十の二行]
+法四、三、五の順で一の座標は $(1,1,1)$、三十七の座標は $(1,1,2)$。両方で削った元は $(3,2,3)$。$-37$ の座標も $(3,2,3)$ だから $H_1(-37)=(-1)^3=-1$。一方 $-1$ の法五の座標は四なので $H_{37}(-1)=0$。
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,0){単独の数\\二、三の順};
+\node[alt](b)at(4.08,0){$\begin{pmatrix}f_1(1)&f_1(37)\\f_{37}(1)&f_{37}(37)\end{pmatrix}$};
+\node[blk](c)at(8.4,0){$\begin{pmatrix}1&1\\0&2\end{pmatrix}$};
+\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{右上には一が残る。単独の座標の多いものから取り出すと、第二行で先に三十七の係数を決められる。}
+\end{panel}
+\end{example}
+\section{分母を越えた一次独立性と個数}\label{independent}
+\begin{theorem}[原典が与える明示的な族]
+第4章の表 $\BB$ で選んだガンマ値、$\pi$、全素数の対数、全奇数ゼータ値と全偶数ベータ値は、序章の添字の範囲で $\kap$ 上代数的に独立である。第3章までの外部の入力を用いる。
+\end{theorem}
+\begin{proof}
+列に有限の非自明な一次関係があるとする。$\CCo{1-x}N=-\CCo xN$ を使って折り返し前の元に直し、
+\[\sum_e\sum_b t_{e,b}\CCo{b/e}N=0\]
+とする。係数が零でない最大の分母を $d$ とする。第5章の射影で、小さい分母はすべて消え、導手 $d$ のどの原始奇指標に対しても $\sum_b t_{d,b}\chi(b)=0$ を得る。従って $f_a$ を代入しても成り立つ。$t_{d,a}\ne0$ で $\abs{S(a)}$ が最大の $a$ を選ぶと、残る項は $t_{d,a}f_a(a)$ だけとなり矛盾。あとは第3章の判定を適用する。
+\end{proof}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){最大の分母\\$d$ を選ぶ};\node[alt,text width=31mm](b)at(4.6,0){単独の数が最大\\の $a$ を選ぶ};\node[blk,text width=31mm](c)at(9.2,0){対角の一項\\$t_{d,a}f_a(a)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{どちらも係数が零でない項の中での最大である。分母を指定した後に初めてその局所座標を比べる。}
+\end{panel}
+最後に選んだ個数を数える。各 $U_q$ に対応する記号 $e_b$ を基底とし、法 $q/p$ の各ファイバー上の記号の和を零とする複素商空間を取る。指標で見ると下の法から来る成分だけを除いている。各ファイバーから一つずつ削った残りが基底になる。
+$q$ が奇素数か四なら $e_h$ を $t_q=\sum_{b=1}^h e_b$ で置き換える。係数一を持つのでやはり基底であり、全体の和が零なので反射で $t_q$ は $-t_q$ になる。他の元は対で交換される。$q=2$ なら商は零。
+各局所空間のテンソル積は、導手がちょうど $d$ の指標を一度ずつ含む。対のある基底テンソルは反射で符号を除いて二つずつ交換され、一組に奇方向が一つ。すべて単独のテンソルが奇となるのは座標数が奇数のときである。これが向きの規則と一致する。よって $\abs{\BB_d}$ は導手 $d$ の原始奇指標の数。$d\mid N$ で足せば $N>2$ に対して $\abs{\bselect N}=\varphi(N)/2$。実際に反射は固定点を持たず、各対の一方に値を指定すれば奇関数が決まる。従って得た有理列は奇関数空間の基底をなす。
+\exercises
+\begin{exercise}
+偶指標のフーリエ係数はなぜ消えるか。
+\end{exercise}
+\begin{proof}[解答]
+反射により $f$ だけが符号を変えるので、和は自分の負に等しい。
+\end{proof}
+\begin{exercise}
+分母六十の二つの関数値の行列式は何か。
+\end{exercise}
+\begin{proof}[解答]
+対角が一と二なので二。
+\end{proof}
+\begin{exercise}
+$d=12$ の局所の商空間のテンソル積は反射でどのように動くか。
+\end{exercise}
+\begin{proof}[解答]
+両方が単独で符号は $(-1)^2=1$。奇方向はない。
+\end{proof}
+\begin{exercise}
+$N=60$ で表の個数と、うち既約分母六十の個数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$\varphi(60)/2=8$ 個のうち二個が既約分母六十である。
+\end{proof}
+\chapter{表にないガンマ値を戻す}\label{c7}
+\Cl{原典 pp.9–12 定理6.1、系6.2、例6.3。整数係数での生成を引用する。分母二十四の乗法公式で定数まで出す計算は本巻の補足である。}
+\section{有理係数から整数係数へ}\label{integral}
+$0<x<1$、$Nx\in\Z$ とする。第6章により $\CCo xN$ は $\bselect N$ の列で有理係数の一次結合に書ける。だが係数に分母があれば、ガンマ値に戻すと根号を取る操作が必要になる。原典の定理6.1から次の強い主張を引用する。
+\[\CCo xN=\sum_{y\in\bselect N}m_y\CCo yN,\qquad m_y\in\Z .\]
+原典は記号 $E_x$ の自由アーベル群で反射の関係 $E_x+E_{1-x}$ と、すべての引数が対象に入る場合の分配の関係
+\[\sum_{j=0}^{p-1}E_{(x+j)/p}-E_x\]
+を扱う。中心化した列に送ると両方が零になる。後者は $u$ を掛けると $j$ の剰余類が並び替わり、小数部分の和が $\frc{ux}+(p-1)/2$ になるためである。原典は分母を下げる各段階で二倍すると消える元を調べ、整数係数での生成を得る。第6章の次元の数え上げだけからは導けない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){有理数の基底\\$m_y\in\Q$};\node[alt,text width=31mm](b)at(4.6,0){原典の定理6.1\\$m_y\in\Z$};\node[blk,text width=31mm](c)at(9.2,0){ガンマ値の積\\整数のべき};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{整数係数であれば負の指数も体の中で処理できる。半整数の可能性が残るのは次の式の $\pi$ の指数である。}
+\end{panel}
+第1章の単射なラベル写像で、$[\Gamma(x)]-[\pi]/2$ は $-\CCo xN$ に対応する。従って列の等式を類に戻して
+\[\Gamma(x)=\alpha_x\,\pi^{(1-\sum_y m_y)/2}\prod_{y\in\bselect N}\Gamma(y)^{m_y},\qquad \alpha_x\in\kap\cap\R_{>0}.\]
+$\alpha_x$ が正なのは引数もガンマ値も正で、平方根に正のものを使うからである。
+\section{ガンマ値の定数を実際に計算する}\label{seven}
+表紙と同じ四行を使い、$\CCo{7/24}{24}$ を四十八倍する。
+\[\begin{pmatrix}-10\\-2\\-22\\-14\end{pmatrix}=\begin{pmatrix}-22\\-14\\-10\\-2\end{pmatrix}-\begin{pmatrix}-12\\-12\\12\\12\end{pmatrix}.\]
+従って $m_{1/24}=1,m_{1/4}=-1$ で他は零。$\pi$ の指数は $1/2$ となる。残る $\alpha_x$ を古典公式から求めよう。
+\begin{example}[二倍と三倍の公式を組み合わせる]
+短く $G_a=\Gamma(a/24)$ と書く。$1/8$ での二倍公式と $3/8$ での反射公式は
+\[G_3G_{15}=2^{3/4}\sqrt\pi\,G_6,\qquad G_9G_{15}=\frac\pi{\sin(3\pi/8)}.\]
+一方、$1/24$ での三倍公式と $7/24$ での反射公式は
+\[G_1G_9G_{17}=2\pi\,3^{3/8}G_3,\qquad G_7G_{17}=\frac\pi{\sin(7\pi/24)}.\]
+第二組から $G_7$ を解き、第一組から $G_9/G_3$ を入れると
+\[G_7=\frac1{2^{7/4}3^{3/8}\sin(3\pi/8)\sin(7\pi/24)}\cdot\frac{\sqrt\pi\,G_1}{G_6}.\]
+先頭の係数は約 $0.2686550673$。二つの正弦は一の根の差を $2\ith$ で割って得られるので代数的数である。両辺の値は約 $3.0815055600$ になる。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](a)at(0,.92){二倍公式\\$G_3G_{15}$};
+\node[blk](b)at(0,-.92){反射公式\\$G_9G_{15}$};
+\node[alt](c)at(4,.0){$G_9/G_3$};
+\node[blk](d)at(7.48,.92){三倍公式\\$G_1G_9G_{17}$};
+\node[blk](e)at(7.48,-.92){反射公式\\$G_7G_{17}$};
+\node[alt](f)at(10.7,0){$G_7$};
+\draw[go](a)--(c);\draw[go](b)--(c);\draw[go](d)--(f);\draw[go](e)--(f);\draw[go](c)--(f);
+\end{tikzpicture}
+\captionof{figure}{左で $G_{15}$ を消し、右で $G_{17}$ を消す。残る $G_1$ と $G_6$ は表紙の第四列と第二列に対応する。}
+\end{panel}
+\section{正の有理引数をすべて加える}\label{generated}
+$F=\kap(\AT(\BB))$、$F_{\rm all}=F(\Gamma(x):x\in\Q_{>0})$ とする。整数係数の式で $0<x<1$ を処理し、正整数は階乗、他は $\Gamma(x+1)=x\Gamma(x)$ を使う。逆に $\Gamma(1/2)=\sqrt\pi$ だから
+\[F_{\rm all}=F(\sqrt\pi).\]
+さらに第6章の独立性から、$\pi$ を除いた数で作る体を $E$ とすれば $F=E(\pi)$ は一変数有理関数体として扱える。変数を $T$ とし、$T=0$ における零の位数から極の位数を引いて測る。平方の位数は偶数、$T$ の位数は一なので $T$ は平方ではない。従って $[F_{\rm all}:F]=2$。$\pi$ を $\sqrt\pi$ に置き換えた族は依然独立であり、今度は $F_{\rm all}$ を生成する。
+\notice{証明範囲}{原典第7節の形式証明との対応は、定理1.1、1.2と多項式での表現を含む。命題5.5の個数と第6節の整数係数・生成体の議論は論文上の証明として記載されている。}
+\exercises
+\begin{exercise}
+表紙の列を使って $\CCo{5/24}{24}$ を表せ。
+\end{exercise}
+\begin{proof}[解答]
+$\CCo{1/24}{24}-\CCo{1/3}{24}$。四十八倍した成分は $(-14,-22,-2,-10)$。
+\end{proof}
+\begin{exercise}
+$G_9/G_3$ を前節の第一組から求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$\sqrt\pi/(2^{3/4}\sin(3\pi/8)G_6)$。
+\end{proof}
+\begin{exercise}
+$m_y$ の合計が $-1$ のとき $\pi$ の指数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$(1-(-1))/2=1$ である。
+\end{proof}
+\begin{exercise}
+$\sqrt\pi$ が $E$ 上超越的なのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+代数的なら二乗も代数的になり、$\pi$ が $E$ 上超越的であることに反する。
+\end{proof}
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{数の族と周期}
+\begin{indexsheet}
+\indexrow{fourrows}{Gamma values}{有理引数でのガンマ値}{1 §1}
+\indexrow{fourrows}{prime logarithms}{素数の実対数}{1 §1}
+\indexrow{fourrows}{odd zeta values}{三以上の奇数でのゼータ値}{1 §1}
+\indexrow{fourrows}{Dirichlet beta values}{ディリクレのベータ関数の値}{1 §1}
+\indexrow{polynomial}{algebraic independence}{代数的独立性}{1 §1}
+\indexrow{polynomial}{finite support}{有限個の変数に限ること}{1 §1}
+\indexrow{reflection}{reflection formula}{一から引いた引数との反射公式}{1 §1}
+\indexrow{centered}{reduced denominator}{既約分数の正の分母}{1 (1.2)}
+\indexrow{classes}{multiplicative classes}{非零代数的数倍を同一視した類}{3 §3.1}
+\indexrow{classes}{CM eigenperiods}{複素乗法の固有周期}{3 §3.1}
+\indexrow{classes}{injective}{ラベル写像が単射であること}{3 入力3.1}
+\indexrow{test}{constant column}{円周率に対応する定数の列}{4 P3.2}
+\indexrow{test}{least common denominator}{分母の最小公倍数}{4 P3.2}
+\indexrow{common}{comparison matrix}{二つの基底を結ぶ比較行列}{4 §4}
+\indexrow{common}{period field}{比較成分で生成する体}{4 §4}
+\end{indexsheet}
+\clearpage
+\section*{係数体と引数の規則}
+\begin{indexsheet}
+\indexrow{common}{rational period}{有理構造から取る周期}{4 L4.1}
+\indexrow{hodge}{Hodge action}{群の次元を決める作用}{5 入力4.2}
+\indexrow{hodge}{translation kernel}{平行移動からなる核}{5 L4.3}
+\indexrow{disjoint}{linearly disjoint}{体の間の線形無関連性}{5 入力4.2}
+\indexrow{disjoint}{Kummer}{対数を与えるクンマーの対象}{6 L4.3}
+\indexrow{parity}{primitive Dirichlet characters}{原始ディリクレ指標}{6 入力4.4}
+\indexrow{parity}{trivial character}{導手一の自明な指標}{6 入力4.4}
+\indexrow{parity}{parity requirement}{重さと指標を結ぶ偶奇条件}{6 L4.5}
+\indexrow{algebraic}{finite extension}{有限個の係数による有限拡大}{6 §4.4}
+\indexrow{joint}{column rank}{列が張る空間の次元}{2 T1.2}
+\indexrow{local}{exact prime power}{分母を割る最大の素数べき}{2 D2.1}
+\indexrow{local}{singleton}{単独で残す局所座標}{2 D2.1}
+\indexrow{orient}{first paired coordinate}{初めに対となる座標}{2 D2.1}
+\indexrow{orient}{oriented unit}{向きを決めて採用した単元}{2 D2.1}
+\indexrow{tablelevel}{exact denominator}{既約分母を指定した表}{3 例2.2}
+\end{indexsheet}
+\clearpage
+\section*{指標による分離と生成体}
+\begin{indexsheet}
+\indexrow{conductor}{conductor}{指標が降りる最小の法}{7 §5.1}
+\indexrow{bernoulli}{trapezoidal rule}{台形公式による積分近似}{7 L5.1}
+\indexrow{bernoulli}{root number}{関数等式の定数因子}{7 L5.1}
+\indexrow{filter}{separation of denominators}{導手で異なる分母を分ける操作}{7 L5.2}
+\indexrow{filter}{proper multiple}{対象の分母より大きい倍数}{7 L5.2}
+\indexrow{fibre}{character basis}{指標による関数空間の基底}{8 L5.3}
+\indexrow{fibre}{deleted unit}{各ファイバーで削った単元}{8 §5.2}
+\indexrow{triangular}{triangular separation}{三角行列による係数の分離}{8 L5.4}
+\indexrow{independent}{odd functions}{反射で符号の変わる関数}{9 P5.5}
+\indexrow{independent}{primitive odd characters}{原始かつ奇である指標}{9 P5.5}
+\indexrow{integral}{distribution lattice}{分配関係を使う整数格子}{9 §6.1}
+\indexrow{integral}{integral reduction}{整数係数による表示への帰着}{10 T6.1}
+\indexrow{seven}{Gauss multiplication}{ガウスの乗法公式}{11 系6.2}
+\indexrow{generated}{actual field}{ガンマ値を含む生成体}{11 §6.2}
+\indexrow{generated}{rational function field}{一変数の有理関数体}{11 系6.2}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Li Xiang, \orig{\textit{Joint algebraic independence of Gamma values, prime logarithms, odd zeta and even beta values}}（arXiv 2612.21001v1）。
+
+\paragraph{二つの定理の読み分け}
+\orig{Li Xiang の初版} の定理1.2は候補の族を与えたときの判定で、定理1.1は判定を通る候補の明示的な選び方である。入力3.1、4.2、4.4と実現の諸結果を引用した。算術テンソル幾何との接点は、原典が参照する \periodref{周期の比較に関する原稿} と形式化の結果を介する。第5、6章の分離は有限群上の議論である。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&読む箇所&本巻\\\midrule pp.1–4 定理1.2、命題3.2&中心化した列の判定&序章、第1章\\pp.4–6 補題4.1、4.3、4.5&二つの周期体と導手&第2、3章\\pp.2–3 定義2.1&素数べきの一覧と向き&第4章\\pp.7–9 補題5.1–5.4&最大分母からの分離&第5、6章\\pp.9–12 定理6.1、系6.2&分配と平方根&第7章\\\bottomrule\end{tabular}\end{center}
+\paragraph{公開されている形式証明}
+原典が指定する版の \deflec{主定理}、\leanjoin{有限行列での判定}、\leandir{ディリクレの値への適用} を参照した。原典 pp.12–13 の検査報告と本巻の計算は別であり、本巻では形式証明の再実行はしていない。
+\paragraph{分母を動かした検算}
+$3\le N\le240$ の各 $N$ で、$u<N/2$ の行と表の列を選び $2N$ 倍した。すべて正方で整数行列式は非零だった。第7章の $7/24$ の例では係数を乗法公式で導き、両辺を高精度で照合した。
+\notice{読後の問い}{$N=24$ で $1/24$ の代わりに $7/24$ を選ぶと四つの列は独立か。ガンマ値から作る体に $\sqrt\pi$ を加える前と後でも考えよう。}
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月01日　v01}\par
+
+\end{document}
