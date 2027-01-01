@@ -1,0 +1,908 @@
+% !TeX program = xelatex
+% 2027-01-02 • v01 • XeLaTeX 3 runs. Fonts: Noto Serif CJK JP / Noto Sans CJK JP.
+% This is the entire source. No external figure files or bibliography database.
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=182mm,paperheight=257mm,top=22mm,bottom=21mm,left=19mm,right=19mm,headheight=22pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Serif CJK JP Bold}]
+\setsansfont{Noto Sans CJK JP}[ItalicFont={Noto Sans CJK JP},ItalicFeatures={FakeSlant=.13},BoldItalicFont={Noto Sans CJK JP Bold}]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus .08pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,graphicx}
+\usepackage{titlesec,titletoc,fancyhdr,caption,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,fit,backgrounds}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{tealbook}{HTML}{006977}
+\definecolor{coral}{HTML}{AE4920}
+\definecolor{mist}{HTML}{E4F2F3}
+\definecolor{slate}{HTML}{425C6B}
+\definecolor{paperwhite}{HTML}{F7F6F0}
+\definecolor{sand}{HTML}{F8EEE5}
+\definecolor{rulegray}{HTML}{C3D6D6}
+\usepackage[unicode,colorlinks=true,linkcolor=tealbook,urlcolor=tealbook,citecolor=tealbook,bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={第145巻　算術テンソル幾何と変換率の差が現れる次数　v01},pdfsubject={特異値の一致から百万次の接触まで},pdfauthor={OpenAI ChatGPT}}
+\usepackage{bookmark}
+\newtheorem{quick}{確認問題}[chapter]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\baselinestretch}{1.22}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.11em plus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{.55em plus .3em minus .2em}
+\setlength{\belowdisplayskip}{.55em plus .3em minus .2em}
+\setlist{leftmargin=1.95em,itemsep=1pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\hyphenpenalty=8500 \exhyphenpenalty=800
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\raggedbottom
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=tealbook},textfont={color=slate},labelsep=quad,skip=5pt}
+\newcommand{\volhead}{第145巻\quad 算術テンソル幾何と変換率の差が現れる次数}
+\newcommand{\running}{\volhead}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newlength{\bookheadwidth}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\settowidth{\bookheadwidth}{\leftmark\quad\quad\rightmark}\ifdim\bookheadwidth>\textwidth\chaptertag\enspace\thechapter\else\leftmark\fi}
+\fancyhead[R]{\sffamily\footnotesize\color{tealbook}\rightmark}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}
+\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{slate}\volhead}\fancyfoot[R]{\sffamily\bfseries\color{tealbook}\thepage}}
+\newcommand{\chaptertag}{CHAPTER}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}%
+{\color{tealbook}\small \chaptertag\hspace{.65em}\LARGE\thechapter\quad\color{rulegray}\titlerule[.6pt]}{5pt}{\fontsize{20}{29}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\sffamily\bfseries\color{ink}\fontsize{20}{28}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{15pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{14}{20}\selectfont}{\color{tealbook}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{tealbook}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titleformat{\paragraph}[runin]{\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{7pt}{.7em}
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\makeatother
+\titlecontents{chapter}[2.3em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}{\contentslabel{2em}}{\hspace*{-2em}}{\hfill\color{tealbook}\contentspage}
+\titlecontents{section}[5.4em]{\small\color{slate}}{\contentslabel{3.1em}}{}{\titlerule*[.7em]{.}\contentspage}
+\newtheoremstyle{course}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{tealbook}}{}{.65em}{}
+\theoremstyle{course}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{prop}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{系}
+\newtheoremstyle{work}{10pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{coral}}{}{.65em}{}
+\theoremstyle{work}
+\newtheorem{exercise}{演習}[chapter]
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{\textcolor{tealbook}{$\square$}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\numberwithin{equation}{chapter}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{tealbook}#1}}
+\newcommand{\notice}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\key{#1}\quad #2\end{minipage}}\endgroup\par\addvspace{7pt}}
+\newcommand{\bookspacing}[1]{\clearpage\renewcommand{\baselinestretch}{#1}\normalsize}
+\newcommand{\chapterfree}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Cl}[1]{\par\smallskip\noindent{\color{slate}\small\sffamily #1}\par}
+\newenvironment{panel}{\par\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\tikzset{ax/.style={->,>=Stealth,slate},go/.style={->,>=Stealth,tealbook,thick},blk/.style={rounded corners=2pt,draw=tealbook!55,fill=mist,align=center,font=\small\sffamily,text=ink,inner sep=5pt},alt/.style={blk,fill=sand,draw=coral!45}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\ExplSyntaxOn
+\newcommand{\bookref}[2]{
+  \group_begin:
+  \str_set_convert:Nnnn \l_tmpa_str {#1} {} {utf8/url}
+  \exp_args:Ne \href {https\c_colon_str //github.com/ROADSTER2014/arithmetic-tensor-geometry/blob/main/pdf/vol\l_tmpa_str.pdf}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\hintline}[1]{\par\medskip\noindent{\small\sffamily\color{slate}#1}\par\smallskip}
+\newcommand{\exercises}{\section*{演習と解答}}
+\newcommand{\Cp}{\C_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Lp}{\log_p}
+\newcommand{\LF}{\mathcal L}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frq}{\mathfrak q}
+\newcommand{\inv}{^{-1}}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Nm}{N}
+\newcommand{\orig}[1]{\href{https://hexagonmath.org/pdf/2612.11494v1}{#1}}
+\newcommand{\atgref}[1]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{#1}}
+\newcommand{\sourcepageref}[1]{\href{https://hexagonmath.org/2612.11494v1}{#1}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\suppo}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Resi}{Res}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\bA}{\mathbb A}\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}\newcommand{\bT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bV}{\overline V}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\mb}{\mathbf}
+\newcommand{\mc}{\mathcal}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\op}{\operatorname}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\volrule}{\par\bigskip\noindent{\color{rulegray}\hrulefill}\par}
+\newcommand{\Tpol}{\mathcal T}
+\newcommand{\starletters}{\mathcal A}
+\newcommand{\mk}{\mathrm Z}
+\newcommand{\rootR}{\mathrm R}
+\newcommand{\PT}{\mathrm P}
+
+\newcommand{\onev}{\mathbf 1}
+\newcommand{\pzero}{P_0}
+
+\newcommand{\checksrc}[1]{\href{https://hexagonmath.org/src/2612.11494v1}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+\definecolor{sea}{HTML}{78DEDF}
+\definecolor{sun}{HTML}{FFB575}
+\fill[ink](0,0)rectangle(182,257);
+\fill[tealbook](0,0)rectangle(5,257);
+\draw[rulegray,opacity=.5](20,31)--(162,31) (20,228)--(162,228);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small]at(19,22){TENSOR GEOMETRY\quad / \quad NUMBER THEORY};
+\node[anchor=east,text=sea,font=\sffamily\bfseries\small]at(163,22){VOL.\,145};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\large]at(18.4,43){第145巻};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{21}{29}\selectfont]at(18,57){算術テンソル幾何と};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{24}{32}\selectfont]at(18,73){変換率の差が現れる次数};
+\node[anchor=west,text=mist,font=\sffamily\fontsize{13}{18}\selectfont]at(18.6,92){特異値の一致から百万次の接触まで};
+\begin{scope}[shift={(91,151)},x=1mm,y=1mm]
+\begin{scope}[x=1mm,y=1mm]
+\draw[white!55,thin](-50,-24)--(50,-24)(-50,-24)--(-50,26);
+\foreach \n/\co in {2/sea,3/white,4/sun}{
+\draw[\co,line width=1.05pt,domain=0:1,samples=85]plot({-50+98*\x},{-24+46*pow(\x,\n)});}
+\foreach \n/\co/\x in {2/sea/.56,3/white/.67,4/sun/.78}{
+\fill[\co]({-50+98*\x},{-24+46*pow(\x,\n)})circle(1.4);}
+\node[sea]at(-32,18){$t^2$};\node[white]at(-18,18){$t^3$};\node[sun]at(-4,18){$t^4$};
+\end{scope}
+\end{scope}
+\node[white,font=\Large]at(91,214){$\displaystyle \rho_1(t)-\rho_0(t)=c_r t^r+O(t^{r+1}),\qquad c_r>0$};
+\node[anchor=west,text=white,font=\sffamily\small]at(19,238){テンソル幾何学とabc予想\quad / \quad 続巻};
+\node[anchor=east,text=sea,font=\sffamily\small\bfseries]at(163,238){2027.01\quad v01};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\chapterfree{はじめに}
+二つの供給源に同じ仕事を依頼する。そのうえで特定の二者が少しだけ追加の通信を求めたとき、全員で共有できる添字はどれだけ残るだろうか。
+
+供給源をあらゆる方向から行列に直しても、特異値の一覧では区別できないとする。それでも追加の要求に対する応答に差が出る。最初に差が現れるのを二次、三次、さらに好きな次数まで遅らせる構成を調べる。
+\section*{原典と位置づけ}
+\noindent\key{原典}\enspace Kevin Cui, \orig{\textit{Arbitrarily high order of contact in asymptotic tensor restriction}}（Hexagon 2612.11494v1）。\sourcepageref{Kevin Cui の第1版}（2026年12月29日）、全18ページ。登録情報は主に AI が生成し人による確認と理解の報告がないとする。原典 pp.17–18 に計算による確認の範囲と AI 使用の記載がある。
+\section*{前提と範囲}
+原典 p.1 の定理1.1を二通りの構成で追う。第4章までが四者の構成。第5–7章では各枝を三本以下に制限する。有限の計算と任意の次数の証明を分けて読む。
+
+本巻は生成AIを用いた学習用解説である。原典の主張と本巻で補った計算・証明を区別した。原典や本巻の独立査読、Lean による再検証は行っていない。
+
+\notice{表紙の図}{横は零から一まで。青緑、白、橙は順に二乗、三乗、四乗の関数。差の次数だけを比べる模式図であり、変換率そのものの実測値ではない。}
+\chapterfree{何を固定して何を動かすか}\label{map}
+\noindent 供給と返すべき目標は固定する。一辺の需要を動かしたときに残せる共通ラベルの率を求める。
+\begin{center}
+\begin{tikzpicture}
+\node[blk,text width=117mm](a)at(0,0){\hyperref[zero]{序章　星形のテンソル}\\三種類の添字\\需要と率の単位};
+\node[blk,text width=117mm](b)at(0,-2.24){\hyperref[c1]{第1章　構成による上乗せ}\\語の種類と個数\\不足分を補う};
+\node[alt,text width=52mm](c)at(-3.33,-5.01){\hyperref[c2]{第2章　直線からの制約}\\入れ子の切断\\二つの誤差};
+\node[alt,text width=52mm](d)at(3.33,-5.01){\hyperref[c3]{第3章　最小化と次数}\\二次の場合\\三次以上の場合};
+\node[blk,text width=117mm](e)at(0,-7.75){\hyperref[c4]{第4章　四者での実現}\\共通の目標\\六つの判定};
+\node[blk,text width=52mm](f)at(-3.33,-10.51){\hyperref[c5]{第5章　枝を三本に限る}\\加法連鎖\\係数を正にする};
+\node[blk,text width=52mm](g)at(3.33,-10.51){\hyperref[c6]{第6章　停留点の解析}\\差の変数\\先頭のべき};
+\node[alt,text width=117mm](h)at(0,-13.26){\hyperref[c7]{第7章　次数を読む}\\偶奇による補正\\百万次の例};
+\draw[go](a)--(b);
+\foreach \n in {c,d}{\draw[go](\n|-b.south)--(\n);\draw[go](\n)--(\n|-e.north);}
+\foreach \n in {f,g}{\draw[go](\n|-e.south)--(\n);\draw[go](\n)--(\n|-h.north);}
+\end{tikzpicture}
+\end{center}
+\key{例から読む}\quad 第1–2章が変換を最適化問題に移す根拠である。解析部分だけ先に読みたいときは第1章の命題を確認して第3章へ進める。
+\clearpage
+\begingroup\renewcommand{\baselinestretch}{1.09}\normalsize
+\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\chapterfree{序章　星形のテンソルに追加の需要を置く}\label{zero}
+\Cl{原典 pp.1–4 の定理1.1と式(2.1)–(2.3)、p.6 の式(2.8)。対数は $\ln$ を自然対数、$\log_2$ を底二と書く。}
+\section{枝の番号を誰が読むか}\label{star}
+中心 $R$、番号だけを読む $Z$、葉 $0,\ldots,d$ を用意する。全員が大きさ $q$ の添字を共有するテンソルと、$R,i$ だけが共有するテンソルをそれぞれ
+\[D(q)=\sum_{u=1}^q\bigotimes_v e_u^{(v)},\qquad E_i(q)=\sum_{u=1}^q e_u^{(R)}\otimes e_u^{(i)}\]
+と書く。後者では他の脚に自明な因子を補う。積では同じ参加者の空間をまとめる。
+\begin{definition}
+変数 $X,Y_1,\ldots,Y_d$ の組を $W$ とし、$P(W)=\sum_{a\in\starletters}W^{m(a)}$ を非零の非負整数係数多項式とする。同じ単項式があっても文字 $a$ で区別する。星形の直和とは
+\[\Tpol(P)=\bigoplus_{a\in\starletters}\prod_{i=0}^d E_i(2^{m_i(a)}).\]
+各項を枝と呼ぶ。枝の番号 $a$ は全員が読み、中心はさらに全ての私的な添字を読む。各葉は中心と結ぶ自分の添字だけを追加で読む。
+\end{definition}
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[blk](r)at(0,0){$R:(a,u,v)$};
+\node[alt](z)at(4.6,0){$Z:a$};
+\node[blk](a)at(-4,1.4){$0:(a,u)$};\node[blk](b)at(-4,-1.4){$1:(a,v)$};
+\draw[tealbook,thick](r)--node[above]{$u$}(a);
+\draw[tealbook,thick](r)--node[below]{$v$}(b);
+\draw[coral,dashed](r)--node[above]{$a$}(z);
+\end{tikzpicture}
+\captionof{figure}{四者での一枝。$u$ は $X$、$v$ は $Y$ の辺を走る。破線の先の $Z$ は、枝番号が全ての脚で区別されることを示すために置いた。}
+\end{panel}
+例えば $P=2X^2Y+1$ には三枝ある。最初の二枝は $u$ が四通り、$v$ が二通り。最後の一枝には私的な添字がない。従って脚の次元は $R,Z,0,1$ の順に $(17,3,9,5)$ である。
+\clearpage
+\section{目標を返した後で数えるもの}\label{demand}
+$U=\Tpol(P)$ を供給、$V=\Tpol(Q)$ を毎回必要な目標とする。$t,\rho\ge0$ に対して
+\[A_n=U^{\otimes n},\qquad B_n=V^{\otimes n}D(\floor{e^{n\rho}}) E_0(\floor{2^{nt}}).\]
+$A_n$ を少数の直和コピーだけ余分に使い、各脚での線形写像で $B_n$ を作る。二種類の比較を考える。どちらも各 $\eps>0$ に対し、十分大きな全ての $n$ でコピー数が $2^{\eps n}$ 以下であることを求める。
+\begin{center}\small\begin{tabular}{ll}\toprule 比較&写像と精度\\\midrule 通常&有理行列で厳密に目標を作る\\二誤差&二進有理行列を使い、整除誤差と実誤差を許す\\\bottomrule\end{tabular}\end{center}
+後者の精度は第2章で定める。実現できる $\rho$ の上限を $\rho_{P,Q}(t)$ とし、一つもなければ $-\infty$ とする。$\rho$ は一回当たりのナット、$t$ は一回当たりのビット。$\lambda=\ln2$ だから一ビットが $\lambda$ ナットである。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){共通の返却目標\\$V^{\otimes n}$};\node[alt,text width=31mm](b)at(4.6,0){一辺に追加\\$2^{nt}$ 通り};\node[blk,text width=31mm](c)at(9.2,0){全員に残す\\$e^{n\rho}$ 通り};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{これは同時に求める三つの因子である。図では整数への切り捨てを省略した。}
+\end{panel}
+\section{二分割で何を見落とすか}\label{spectra}
+中心と反対側にある葉の集合を $I$ とする。$m$ という指数の枝は $2^{\sum_{i\in I}m_i}$ 個の非零特異値を持ち、その二乗は全て $2^{\sum_{i\notin I}m_i}$ になる。分かれた辺は単位行列、残る辺は一つのベクトルになるからである。
+二乗値 $2^k$ を一つにつき $T^k$ と記録すれば、記録全体は $P$ の各変数に、$I$ 内なら二、外なら同一の不定元 $T$ を代入したもの。空の $I$ は $Z$ だけを切り離して得る。各脚だけを切る行列化はその脚の次元を階数に持つので、この記録が一致すれば、形状も零の重複度も一致する。
+\begin{theorem}
+どの整数 $r\ge2$ にも、全切断の特異値が一致する固定した二つの供給と共通の目標を選び、両比較で同じ率を持たせ、かつ
+\[\rho_1(t)-\rho_0(t)=c_r t^r+O(t^{r+1}),\qquad c_r>0\]
+とできる。各率は零の右から解析的に延び、値は $\ln 2$、右微分は零。四者で作れる。別の構成なら各枝の次数を三以下にして参加者数も枝数も $O(\log(r+1))$ にできる。
+\end{theorem}
+\exercises
+\begin{exercise}
+$2X^2Y$ の係数二と指数二はどう違うか。
+\end{exercise}
+\begin{proof}[解答]
+係数は同じ枝を二つ用意すること。指数は第一の辺で二ビット、すなわち四通りを共有すること。
+\end{proof}
+\begin{exercise}
+$P=2X^2Y+1$ で $X$ 側の葉だけ切った記録は何か。
+\end{exercise}
+\begin{proof}[解答]
+$P(2,T)=8T+1$。特異値は $\sqrt2$ が八個と一が一個。
+\end{proof}
+\begin{exercise}
+$n=9,\ t=1/3,\ \rho=(\ln308)/9$ なら追加する二因子は何か。
+\end{exercise}
+\begin{proof}[解答]
+$D(308)$ と $E_0(8)$。この数値を第4章で用いる。
+\end{proof}
+
+\chapter{変換できる範囲を式で表す}\label{c1}
+\Cl{原典 p.4 の命題2.1、式(2.4)–(2.6)。この章では十分性、次章では必要性を示す。}
+\section{全ての価格で比べる}\label{box}
+\begin{prop}
+どちらの比較でも、序章の目標が実現できるための必要十分条件は
+\[\rho+t\ln X\le\ln P(X,Y)-\ln Q(X,Y)\quad ((X,Y)\in[1,2]^{d+1})\]
+である。$Y$ は補助変数全部を表す。条件が成り立てば、コピー数は $n$ の多項式以下で足り、基底を零か基底に送る写像を使って整数上で実現できる。
+\end{prop}
+価格とはここでは変数の対数を指す。$0\le x\le\lambda=\ln2$ に対して
+\[b(X)=\min_{Y\in[1,2]^d}\frac{P(X,Y)}{Q(X,Y)},\qquad A(x)=\ln b(e^x).\]
+各 $x$ について $\rho\le A(x)-tx$ が必要十分だから、右辺の最小値が非負なら
+\[\rho_{P,Q}(t)=\min_{0\le x\le\lambda}(A(x)-tx).\]
+各 $x$ が一本の直線を与え、その全ての下に収まる最大の高さを選ぶ。
+\begin{example}
+$P=2X,\ Q=1$ とすれば $A(x)=\ln2+x$。$0\le t\le1$ なら最小は $x=0$、$t>1$ なら $x=\lambda$ になる。率は $t=1$ まで $\ln2$、そこから $t=2$ まで $(2-t)\ln2$。$t>2$ では共通ラベルを一通りにしても要求を満たせない。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}[x=3.65cm,y=1.55cm]
+\draw[ax](0,0)--(2.45,0)node[right]{$t$};
+\draw[ax](0,-.32)--(0,2.35)node[above]{$\rho/\lambda$};
+\draw[slate,densely dashed](0,2)--(1,1)(1,1)--(2.27,1);
+\draw[tealbook,very thick](0,1)--(1,1)--(2,0);
+\draw[coral](1,0)--(1,1);
+\foreach \x in {1,2}{\node[below]at(\x,0){$\x$};\node[left]at(0,\x){$\x$};}
+\node at(1.65,1.36){$x=0$};\node[right]at(.44,1.72){$x=\lambda$};
+\end{tikzpicture}
+\captionof{figure}{$P=2X$ の例。青緑が実現可能な率の上端、灰色は使われなかった直線部分。橙で最小を与える端点が切り替わる。}
+\end{panel}
+\section{同じ文字数の語をまとめる}\label{types}
+$P$ の文字の分布を $p$、平均指数を $a(p)=\sum_jp_jm(j)$、自然対数によるエントロピーを $H(p)=-\sum_{p_j>0}p_j\ln p_j$ とする。各 $np_j$ が整数となる分布を長さ $n$ の型と呼ぶ。型に属する語数は
+\[M_n(p)=\frac{n!}{\prod_j(np_j)!},\qquad \ln M_n(p)=nH(p)+O(\ln(n+1)).\]
+最後の式は $\ln l!=l\ln l-l+O(\ln(l+1))$ を正の個数に用いる。型の数は文字数が $m$ なら $(n+1)^m$ 以下。語を全員が読めるので、その語ごとに辺の順をそろえ、同じ型を
+\[D(M_n(p))\prod_i E_i(2^{n a_i(p)})\]
+という一つのブロックとして扱える。
+\begin{example}
+$P=X+Y$ の三乗で $X$ を二回選ぶとき、語は $XXY,XYX,YXX$。どれも第一の辺に二ビット、第二の辺に一ビットを持つ。語の順をそろえても三通りの区別は共通ラベルとして残る。
+\end{example}
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){三つの語};\node[alt,text width=31mm](b)at(4.6,0){各語の辺を\\同じ順に並べる};\node[blk,text width=31mm](c)at(9.2,0){$D(3)E_0(4)E_1(2)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{語を知る中心と葉が同じ置換を行える。$Z$ は共通ラベルだけを読む。}
+\end{panel}
+\section{補うべきビット数を最小化から求める}\label{pay}
+目標 $Q$ の一つの型を $q$、平均指数を $a'(q)$ とする。追加要求を含む平均を $v=a'(q)+t e_0$ とし、$[0,\lambda]^{d+1}$ で $\ln P(e^u)-u\cdot v$ を最小にする $u_*$ を取る。各成分で指数関数を使っている。供給分布を
+\[p_j=\frac{\exp(u_*\cdot m(j))}{P(e^{u_*})}\]
+とすれば、最小化した関数の勾配は $a(p)-v$。一次条件から $u_*$ はその勾配を係数とする一次式も最小にする。負の係数の成分だけ上端 $\lambda$ を選べばよいので
+\[\begin{aligned}H(p)-\lambda\sum_i(v_i-a_i(p))_+&=\ln P(e^{u_*})-u_*\cdot v\\&\ge \rho+\ln Q(e^{u_*})-u_*\cdot a'(q)\\&\ge\rho+H(q).\end{aligned}\]
+第一の不等式は命題の条件、第二は対数和不等式である。$s_+=\max(s,0)$。$\lambda$ は不足分のビットをナットに換算する。
+$p$ を各成分 $1/n$ 以内で型に丸める。個数を切り捨てて最大の端数から一ずつ補えばよい。各辺のビット数の変化は有界、$nH$ の変化は $-s\ln s$ の零付近も含め $O(\ln(n+1))$。語数の対数にも同程度の誤差がある。従って不足は共通ラベルの大きさで多項式倍以内に収まる。
+整数個の追加コピーで補い、共通ラベルを目標語、全員の追加分、各辺の不足分に分ける。不足を補う各部分は両端以外で番号を読み捨て、余る辺は切り詰める。異なる目標型には別のコピーを割り当てても型数が多項式以下。これで整数の座標写像ができる。命題の条件が等号のときにも使える。
+\exercises
+\begin{exercise}
+$P=2X$ の例で $t=3/2$ の率はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$(1/2)\ln2$ ナット。余った共通の一ビットのうち半分を辺に使う。
+\end{proof}
+\begin{exercise}
+$n=5$ で二文字の個数が $(2,3)$ のとき語数はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+$5!/(2!3!)=10$。
+\end{proof}
+\begin{exercise}
+一次式を最小にするとき係数零の座標はどちらの端を取るか。
+\end{exercise}
+\begin{proof}[解答]
+どちらでもよく、区間内ならどこでもよい。
+\end{proof}
+\begin{exercise}
+多項式個のコピーが全ての $\eps>0$ の制限を満たすのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+多項式の対数は $O(\ln n)$ で、十分大きな $n$ では $\eps n\ln2$ より小さい。
+\end{proof}
+
+\chapter{直線に並べて必要性を証明する}\label{c2}
+\Cl{原典 pp.3、5–6 の式(2.1)、補題2.2と命題2.1の証明。全員が枝番号を読む場合に絞る。}
+\section{直線上の長さを価格にする}\label{line}
+$R$ を零、$Z$ を一、葉 $i$ を $u_i/\lambda$ に置く。ここで $0\le u_i\le\lambda$。異なる位置の間にある正の隙間を左から番号付けし、長さを $\ell_j$、左の脚全体を $S_j$ とする。各 $S_j$ は次の $S_{j+1}$ に含まれる。
+共有添字の積 $T$ について、切断の階数を $R_j(T)$ と書き
+\[C(T)=\sum_{j=1}^h\ell_j\ln R_j(T)\]
+を費用と呼ぶ。大きさ $s$ の共有添字は、読む点の左端と右端の間でのみ階数に $s$ 倍を与える。従って全員のラベルなら $\ln s$、$E_i(2)$ は $(u_i/\lambda)\ln2=u_i$ を負担する。
+\begin{panel}
+\begin{tikzpicture}[x=9cm,y=1cm]
+\draw[slate,thick](0,0)--(1,0);
+\foreach \x/\a in {0/R,.25/1,.75/0,1/Z}{
+\fill[tealbook](\x,0)circle(2.1pt);\node[below]at(\x,-.12){$\a$};}
+\foreach \x in {.125,.5,.875}{\draw[coral,dashed](\x,-.5)--(\x,1.8);}
+\draw[<->,tealbook](0,.6)--node[above,fill=white,inner sep=1pt]{$1/4$}(.25,.6);
+\draw[<->,tealbook](0,1.42)--node[above]{$3/4$}(.75,1.42);
+\end{tikzpicture}
+\captionof{figure}{葉一と葉零を異なる位置に置いた例。破線は順に $\{R\}$、$\{R,1\}$、$\{R,1,0\}$ を左に取る。青緑の長さは各辺の価格を $\lambda$ で割った値。}
+\end{panel}
+第1章でまとめた型の費用の指数関数は $M_n(p)\exp(n u\cdot a(p))$ である。全ての型について足すと $P(e^u)^n$。項数は多項式以下だから、最大の費用は $n\ln P(e^u)+O(\ln(n+1))$。同じく目標では追加因子があるため
+\[n\bigl(\ln Q(e^u)+\rho+t u_0\bigr)+O(\ln(n+1))\]
+となる。切り捨ての損は、$x\ge1$ なら $\floor x\ge x/2$ より有界である。
+\section{不足する切り口に集める}\label{deficit}
+命題の不等式がある $u$ で破れると仮定する。目標の中から費用最大の型だけを座標選択で残し、追加因子も含め $T_n$ と書く。切断の階数を $R_j=R_j(T_n)$ とする。十分大きな $n$ で、供給の各型との費用の差は固定した $\eta>0$ に対し $\eta n$ 以上になる。
+各型に一つは $R_j e^{-\eta n}$ 以下の階数となる切断がある。なければ、長さの和が一なので費用差が $\eta n$ 未満になってしまう。各型をその一つに割り当てる。局所写像は各階数を増やさない。全コピーの割り当てられた像の列空間を足し、その次元を $d_j$ とする。型数は多項式以下なので、$\eps\ln2<\eta/2$ を選ぶと
+\[d_j\le R_j e^{-\eta n/2}\quad\text{（十分大きな $n$）}.\]
+$S_0=\varnothing$ とし、$V_0$ は一次元のスカラー空間。順に直前の $V_{j-1}$ と新しい脚 $S_j\setminus S_{j-1}$ の双対全体との積 $F_j$ を作る。通常の比較なら $F_j$ で指定された列を消す部分空間 $V_j$ を取るだけで、失う次元は高々 $d_j$ である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){左端の脚};\node[alt,text width=31mm](b)at(4.6,0){新しい脚を加え\\指定列を消す};\node[blk,text width=31mm](c)at(9.2,0){最後に全体の\\像を消す};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{以前の検査の積の中で新しい条件を課す。両端の位置に数本ある場合は同じ位置の脚を同時に加える。}
+\end{panel}
+\section{二つの誤差を同時に扱う}\label{tests}
+二誤差の比較では
+\[T_n=Z_n+G_n+L_n,\qquad (G_n)_a\in 2^{cn}\Z,\quad \abs{(L_n)_a}\le2^{-cn}\]
+とする。$Z_n$ は供給の直和コピーに各脚の写像を施してから目標の型を選択した像である。正整数 $c$ は任意で、写像の成分は絶対値と分母が $2^{bn}$ 以下の二進有理数。$b$ は $c,\eps$ に依存してよい。目標の局所次元の積を $D^n$ 以下とし、$D\ge2$ とする。先に $c>2+(h+1)\log_2D$ を固定する。
+$F_j$ には前段から残した整数成分の基底と新しい脚の座標を掛けた基底がある。係数零または一の全ての和を作り、独立な実際の像の列 $d_j$ 本に対する値を比べる。同じ値の組を持つ最大の類から一点を固定し、他の点との差の張る空間を $V_j$ とする。基底には差そのものから独立なものを選ぶ。
+\begin{lemma}
+失う次元は高々 $O(n)d_j$。残る基底の各成分の絶対値は $D^{jn}$ 以下である。
+\end{lemma}
+\begin{proof}
+差を取る前の基底数は高々 $D^n$、差の係数は $0,\pm1$。帰納的に成分の上限が出る。調べる列は固定本数の脚での行列の積を指数個以下の項で足すもの。全体で共通分母 $2^{O(n)}$ を取れ、分子も $2^{O(n)}$ 以下の絶対値になる。検査を掛けた値も同じ形なので、値の組は高々 $2^{O(n)d_j}$ 通り。最大の類には $2^{\dim F_j-O(n)d_j}$ 点以上がある。一方、次元 $\dim V_j$ のアフィン空間にある零一ベクトルは、独立な座標への射影により高々 $2^{\dim V_j}$ 点である。
+\end{proof}
+最後に未処理の脚に座標を添えた検査は全て主項を消す。絶対値和は $D^{(h+1)n}$ 以下。従って実誤差への値は一未満の絶対値の整数で零、$T_n$ への値も $2^{cn}$ 未満の絶対値でその倍数だから零となる。
+最後にどちらの比較でも矛盾を得る。実座標で検査をベクトルと同一視し、未処理の脚の空間全体を添えた直交射影を考える。空間は入れ子である。単位ノルムにした $T_n$ は共有添字の積だから切り口 $j$ の非零特異値の二乗は全て $1/R_j$。そこで次元 $l$ の方向を左側から失うと、二乗ノルムの損は高々 $l/R_j$。これは左側のグラム行列の固有値が全て $1/R_j$ 以下だからである。
+\[\text{損の合計}\ \le\sum_{j=1}^h O(n)d_j/R_j\ \longrightarrow\ 0 .\]
+ところが最終検査が全て目標を消すなら損は一になる。以上で必要性も示された。
+\exercises
+\begin{exercise}
+同じ場所に二つの葉を置いたら長さ零の隙間を数えるか。
+\end{exercise}
+\begin{proof}[解答]
+数えない。正の隙間だけで長さの和が一になる。
+\end{proof}
+\begin{exercise}
+$\rho=t=0$ のとき命題の条件は何か。
+\end{exercise}
+\begin{proof}[解答]
+全ての価格で $P\ge Q$。ビット数の追加要求がない比較になる。
+\end{proof}
+\begin{exercise}
+目標で一つの型だけを残す操作は整除性を壊すか。
+\end{exercise}
+\begin{proof}[解答]
+座標の選択と並べ替えなので各成分の整除性も実誤差の上限も保つ。
+\end{proof}
+\begin{exercise}
+$R_j=100$ で三方向を失ったとき二乗ノルムの損の上限は何か。
+\end{exercise}
+\begin{proof}[解答]
+正規化した目標について $3/100$。未処理の脚の次元を掛けない。
+\end{proof}
+
+\chapter{最小化した後の最初の差}\label{c3}
+\Cl{原典 pp.6–7、補題3.1と式(3.1)。以下は一変数の解析であり、価格関数をテンソルから作るのは次章である。}
+\section{端点の最小値が内側へ移る}\label{right}
+$A_i\ (i=0,1)$ は $[0,\lambda]$ 上連続で、零の近くで解析的に延びるとする。それぞれただ一つの最小点が零で
+\[A_i'(0)=0,\qquad \kappa_i=A_i''(0)>0.\]
+$\rho_i(t)=\min_x(A_i(x)-tx)$ を小さい $t>0$ で調べる。十分小さな $s>0$ に対して $[s,\lambda]$ では最小値から正の隔たりがある。$t\lambda$ をその隔たりより小さく取れば最小点は $[0,s)$ 内にある。
+さらに $[0,s]$ で二階微分を正にしておく。零での傾きは $-t<0$ だから最小点は内点で、単調な導関数が零になる位置である。陰関数定理を使うと
+\[A_i'(x_i(t))=t,\qquad x_i(t)=t/\kappa_i+O(t^2).\]
+$x_i(t)$ は零の両側に解析的に延びる。この延長が負の $t$ に対しても区間内の最小点を与えるとはいっていない。
+\begin{panel}
+\begin{tikzpicture}[x=2cm,y=1.05cm]
+\draw[ax](0,-1.05)--(0,3.3);
+\draw[ax](0,0)--(4.45,0)node[right]{$x$};
+\draw[tealbook,very thick,domain=0:3.37,samples=40]plot(\x,{.26*\x*\x});
+\draw[coral,very thick,domain=0:4.12,samples=45]plot(\x,{.26*\x*\x-.78*\x});
+\draw[slate,dashed](1.5,-.585)--(1.5,.5);
+\fill[coral](1.5,-.585)circle(1.7pt);\node[below]at(1.5,-.65){$x(t)$};
+\node[tealbook,left]at(2.92,2.42){$A(x)$};\node[coral,right]at(3.72,.46){$A(x)-tx$};
+\end{tikzpicture}
+\captionof{figure}{二次関数の模式図。青緑の最小点は左端、橙の最小点では元の導関数が $t$ になる。二曲線から同じ定数を引いている。}
+\end{panel}
+\clearpage
+\section{二次のときは曲率が二つある}\label{square}
+合成関数を微分すると $\rho_i'=A_i'(x_i)x_i'-x_i-tx_i'=-x_i$。従って
+\[\rho_i(t)=A_i(0)-\frac{t^2}{2\kappa_i}+O(t^3).\]
+今 $A_1(x)-A_0(x)=\alpha x^2+O(x^3)$ とし、$\kappa=\kappa_0$ とする。すると $\kappa_1=\kappa+2\alpha$ だから
+\[\rho_1(t)-\rho_0(t)=\frac{\alpha}{\kappa(\kappa+2\alpha)}t^2+O(t^3).\]
+\begin{example}
+$A_0=\ln2+x^2/2,\ A_1=A_0+x^2/36$ とする。小さい正の $t$ に対し、最小点は $t$ と $18t/19$。最小値は $\ln2-t^2/2$ と $\ln2-9t^2/19$、差は $t^2/38$ である。元の二次の係数 $1/36$ はそのまま残らない。
+\end{example}
+\section{三次以上では両側から挟む}\label{high}
+$\Delta(x)=A_1(x)-A_0(x)=\alpha x^r+O(x^{r+1})$、$r\ge3$ とする。このとき $\kappa_0=\kappa_1=\kappa$。$x_1$ で $A_0-tx$ も評価し、$x_0$ で $A_1-tx$ も評価すると
+\[\begin{aligned}\rho_1&=A_0(x_1)-tx_1+\Delta(x_1)\ge\rho_0+\Delta(x_1),\\ \rho_1&\le A_1(x_0)-tx_0=\rho_0+\Delta(x_0).\end{aligned}\]
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$\Delta(x_1)$};\node[alt,text width=31mm](b)at(4.6,0){$\rho_1-\rho_0$};\node[blk,text width=31mm](c)at(9.2,0){$\Delta(x_0)$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左が下界、右が上界。二つの点は一般に違うが、どちらも $t/\kappa+O(t^2)$ なので両端の先頭項は一致する。}
+\end{panel}
+どちらの $\Delta$ も $\alpha t^r/\kappa^r+O(t^{r+1})$。従って
+\[\rho_1(t)-\rho_0(t)=\frac{\alpha}{\kappa^r}t^r+O(t^{r+1}).\]
+最小点の展開は一次まであれば足りる。$r$ が非常に大きくても最低限必要な逆関数の計算は増えない。
+\notice{読み方}{本巻の「次数」は最初に係数が異なるべきで数える。例えば差が $ct^3+O(t^4)$、$c\ne0$ なら、値と一、二階微分が一致し三階微分が異なる。}
+\clearpage
+\exercises
+\begin{exercise}
+区間 $[s,\lambda]$ で正の隔たりがある理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+連続関数はこのコンパクト区間で最小値を取り、全体の唯一の最小点零を含まない。
+\end{proof}
+\begin{exercise}
+$\rho_i'(0+)$ はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$-x_i(0)=0$。
+\end{proof}
+\begin{exercise}
+$r=3,\ \kappa=2,\ \alpha=4$ なら率の差の先頭係数は何か。
+\end{exercise}
+\begin{proof}[解答]
+$4/2^3=1/2$。
+\end{proof}
+\begin{exercise}
+二次の場合に同じ挟み方をしても係数を決められないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+二つの最小点の一次係数が異なり、両端の二次の項が一致しない。
+\end{proof}
+
+\addtocontents{toc}{\protect\clearpage}
+\chapter{四者で差の次数を指定する}\label{c4}
+\Cl{原典 p.7 の式(3.2)–(3.3)と表1。数値による係数の比較は本巻の補足。}
+\section{同じ目標に対して複数の次数を作る}\label{four}
+葉を二本とし、変数を $X,Y$ とする。四者は $R,Z$ とこの二葉である。$k\ge2$ を固定し、$2\le j\le k$ の全てに対し
+\[\begin{aligned}B&=(2+X)(2+Y)(X+Y)^k,\\ D_j&=(2-X)(2-Y)(X-Y)^j(X+Y)^{k-j},\\ P_0&=(1+X^2)B,\quad P_j=(1+X^2)(B+D_j),\quad Q=XB(X,1).\end{aligned}\]
+$D_j$ の各積を展開して項の絶対値を足したものは、全ての負号を正号に替えた $B$ で抑えられる。従って $B+D_j$ の係数は非負整数。$P_j,Q$ は序章の実際のテンソルを表す。
+\begin{center}\small\begin{tabular}{lll}\toprule $X$&$Y$&$D_j$ が零になる因子\\\midrule $T$&$T$&$(X-Y)^j$\\$2$&$T$&$2-X$\\$T$&$2$&$2-Y$\\$2$&$2$&全ての差の因子\\\bottomrule\end{tabular}\end{center}
+七通りの切断が見ている四種類の代入で $P_j-P_0$ が消える。例えば $k=4$ では各供給の次元は $(20480,288,4860,1944)$ となる。これは $P_j(2,2),P_j(1,1),P_j(2,1),P_j(1,2)$ を順に計算したもの。目標は $(1944,144,1944,144)$ である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){特異値の検査\\$Y=T$ または $2$};\node[alt,text width=31mm](b)at(4.6,0){価格の検査\\$Y$ は独立に動く};\node[blk,text width=31mm](c)at(9.2,0){$Y=1$ を選び\\$X$ を残す};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{左では $X=T$ を選ぶと $Y=T$ の $T$ は同じ不定元。中央では二変数を独立に動かせる。}
+\end{panel}
+\section{四者の曲線の先頭係数}\label{price}
+$Q$ は $Y$ と無関係。$P_j$ は係数非負だから比の最小は $Y=1$ で取れる。$X=e^x$ とすれば
+\[A_0(x)=\ln(2\cosh x),\quad A_j(x)-A_0(x)=\ln(1+H_j(X)),\]
+\[H_j(X)=\frac{2-X}{3(2+X)}\left(\frac{X-1}{X+1}\right)^j.\]
+$A_0'(x)=\tanh x,\ A_0''(0)=1$。$H_j$ は区間で非負かつ $H_j(1)=0$ なので全て零を唯一の最小点とする。最初の因子は $1/9+O(x)$、括弧は $x/2+O(x^2)$。$\ln(1+z)=z+O(z^2)$ を使い、第3章から
+\[\rho_j(t)-\rho_0(t)=\begin{cases}t^2/38+O(t^3)&j=2,\\t^j/(9\cdot2^j)+O(t^{j+1})&3\le j\le k.\end{cases}\]
+略記 $\rho_j=\rho_{P_j,Q}$ を使った。$k=r$ として $j=r$ を選べば、任意の次数の主張が四者で証明された。$t$ を変える度に供給を選び直してはいない。
+\begin{center}\small\begin{tabular}{rrrr}\toprule $t$&$(\rho_2-\rho_0)/t^2$&$(\rho_3-\rho_0)/t^3$&$(\rho_4-\rho_0)/t^4$\\\midrule $1/5$&0.019907&0.010255&0.005209\\$1/10$&0.023166&0.012033&0.006058\\$1/20$&0.024744&0.012943&0.006493\\極限&$1/38$&$1/72$&$1/144$\\\bottomrule\end{tabular}\end{center}
+表は $k=4$。$b_j(X)=P_j(X,1)/Q(X,1)$ とし、$Xb_j'(X)=t b_j(X)$ の区間内の解を求めて $\ln b_j(X)-t\ln X$ を評価した。$t=1/20$ の四次の差そのものは約 $4.06\cdot10^{-8}$ である。
+\begin{panel}
+\begin{tikzpicture}[x=36cm,y=135cm]
+\draw[ax](0,0)--(.24,0)node[right]{$t$};
+\draw[ax](0,0)--(0,.031);
+\foreach \v/\l in {.0263158/38,.0138889/72,.0069444/144}{\node[left]at(0,\v){$1/\l$};}
+\draw[tealbook,thick](0,.0263158)--(.05,.024744)--(.1,.023166)--(.2,.019907)node[right]{$j=2$};
+\draw[slate,thick](0,.0138889)--(.05,.012943)--(.1,.012033)--(.2,.010255)node[right]{$j=3$};
+\draw[coral,thick](0,.0069444)--(.05,.006493)--(.1,.006058)--(.2,.005209)node[right]{$j=4$};
+\foreach \t/\l in {.05/20,.1/10,.2/5}{\node[below]at(\t,0){$1/\l$};}
+\end{tikzpicture}
+\captionof{figure}{表の三列を極限から順につないだ折れ線。縦軸は各列に応じて $t^j$ で割った差。零の近くで異なる正の定数に近づく。}
+\end{panel}
+\section{二つの整数の要求で判別する}\label{packages}
+$t=1/3$ とし、長さ $N$ の供給で $V^{\otimes N}D(b)E_0(2^{N/3})$ を要求する。このひとまとまりをさらに何度も繰り返した漸近比較を問う。$N$ 個だけで写像があるという意味ではない。
+\begin{center}\small\begin{tabular}{lcc}\toprule 供給&$N=9,\ b=308$&$N=12,\ b=2076$\\\midrule $P_0$&不可&不可\\$P_3$&可&可\\$P_4$&不可&可\\\bottomrule\end{tabular}\end{center}
+$H_0=0$ と置く。命題の条件を書き直せば
+\[G(X)^{N/3}(1+H_j(X))^N\ge b\quad(1\le X\le2),\qquad G(X)=\frac{(1+X^2)^3}{X^4}.\]
+不可の三か所は $X=17/12$ で検査できる。左辺から $b$ を引いた値は、上段左から順に約 $-0.44943,-0.02535$、下段左は約 $-0.31020$。いずれも有理数で $-1/1000$ より小さい。
+可の三か所は全区間で示す必要がある。$\ln G$ の導関数は $2(X^2-2)/(X(1+X^2))$ なので、$\sqrt2$ で最小 $27/4$。区間 $[11/8,3/2]$ の外側では両端での $G^{N/3}$ の小さい方だけでも $b$ を超える。内側では
+\[H_j(X)\ge\frac1{21}\left(\frac3{19}\right)^j,\qquad (1+H_j)^N\ge1+N H_j.\]
+この下界を使っても $b$ より、中央行の左で $0.065$、右で $4.61$、下段右で $0.678$ より大きい余裕がある。
+\exercises
+\begin{exercise}
+$X=2,\ Y=1$ で $P_j-P_0$ が消えるのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+$D_j$ の $2-X$ が零になる。
+\end{proof}
+\begin{exercise}
+$t=1/3$ の基準曲線の最小点を $X$ で表せ。
+\end{exercise}
+\begin{proof}[解答]
+$\tanh x=1/3$ なので $X^2=2$。$X=\sqrt2$ である。
+\end{proof}
+\begin{exercise}
+$\rho_3-\rho_0$ の三次係数はいくらか。
+\end{exercise}
+\begin{proof}[解答]
+$1/(9\cdot8)=1/72$。
+\end{proof}
+\begin{exercise}
+$N=12$ の追加する辺の大きさは何か。
+\end{exercise}
+\begin{proof}[解答]
+$2^{12/3}=16$。$2076$ は全員の共通ラベルの大きさである。
+\end{proof}
+
+\chapter{一枝を三本に制限する}\label{c5}
+\Cl{原典 pp.8–10、第4.1–4.2節と式(4.1)–(4.3)。第4章とは別の供給と目標を作る。}
+\section{二次以下では差が消える}\label{degree}
+第4章の方法では $k$ が増えると枝の数だけでなく一つの枝で読むビット数も増える。ここでは各枝に使う二進の辺を重複込みで三本以下とする。これは多項式の全次数を三以下に抑えることに等しい。
+全変数を一時的に $X_i$ と書き、$u_i=2-X_i$ に変数を移す。供給多項式の差をこの座標で $F(u)$ と書く。特異値の条件は
+\[F(s\onev_I)=0\quad\text{（全ての部分集合 $I$ と全ての $s$）}.\]
+空集合で定数項、一元集合で一変数だけの項が消える。二元集合に対する二次の項では $u_i u_j$ の係数しか残らない。従って二次までなら差は恒等的に零である。
+三次まで許すと、二元集合で $u_i^2u_j$ と $u_i u_j^2$ の係数が互いに逆符号になる。三元集合の検査は三つの異なる変数の積の係数も零にする。結局
+\[F(u)=\sum_{i<j} c_{ij}u_i u_j(u_i-u_j).\]
+係数が非零の一対だけに異なる正の値を与え、他を零にすると、その二つを交換して符号を逆転できる。第1章で追加要求を零とすれば、異なる二つの供給はどちら向きにも変換できない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){二次まで\\差は零};\node[alt,text width=31mm](b)at(4.6,0){三次では\\$u_i u_j(u_i-u_j)$};\node[blk,text width=31mm](c)at(9.2,0){二変数を交換\\大小関係が逆転};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{両者を直接変換できなくても、共通の第三の目標に対する率を比較できる。}
+\end{panel}
+\section{足し算を使って次数を作る}\label{chain}
+$r=2m+\epsilon,\ \epsilon\in\{0,1\}$ とする。$m\ge2$ なら二進展開を先頭の一から読み、次の桁ごとに二倍し、その桁が一なら一を加える。こうして
+\[1=e_0<e_1<\cdots<e_k=m,\qquad e_i=e_{i-1}+e_{b_i},\qquad b_i\in\{i-1,0\}\]
+を得る。$k\le2\floor{\log_2m}$。$m=1$ のときだけ $k=1,\ e_1=1$ として特別に扱う。
+\begin{panel}
+\begin{tikzpicture}[x=1.93cm,y=1cm]
+\foreach \i/\v in {0/1,1/2,2/3,3/6,4/12,5/13}{
+\node[blk](a\i)at(\i,0){$\v$};}
+\foreach \l/\r/\m in {0/1/{\times2},1/2/{+1},2/3/{\times2},3/4/{\times2},4/5/{+1}}{\draw[go](a\l)--node[above]{$\m$}(a\r);}
+\draw[coral,->](a0.south)to[bend right=25](a2.south);
+\draw[coral,->](a0.south)to[bend right=22](a5.south);
+\end{tikzpicture}
+\captionof{figure}{$r=26$ なら $m=13=(1101)_2$。橙は最初の一を再び使う箇所を示す。五段で十三に達する。}
+\end{panel}
+変数 $X$ のほかに、葉の対の変数 $(A_i,B_i)$ を $i=1,\ldots,k,*$ で用意する。星印は最後の対をもう一つ用意したもの。
+\[v=X-1=z_0,\qquad z_i=A_i-B_i,\qquad S_i=A_i+B_i,\qquad h=S_k-S_*.\]
+$h_0(v)=1$（偶数 $r$）、$h_0(v)=v$（奇数 $r$）とする。$m\ge2$ では $T_i=z_{i-1}z_{b_i}$、$m=1$ では $T_1=v$。$z_i$ の先頭次数が $e_i$ になれば、最後の積 $z_k z_*$ で $2m$ 次、あとは $h$ で奇偶を調節できる。
+\section{本当のテンソルになる係数を用意する}\label{polynomial}
+$\delta=1/8,\ 0\le\theta\le1/4$ と置き、
+\[\begin{aligned}H_\theta={}&v^2+\sum_{i=1}^k z_i^2+z_*^2+\sum_{i<k,\ i\ge1}(S_i-3)^2\\&+(S_k+S_*-6)^2+(h-h_0(v))^2\\&-2\delta\Bigl(\sum_{i=1}^k z_iT_i+z_*T_k\Bigr)+\theta h z_kz_* .\end{aligned}\]
+次数は三以下だが負の係数がある。$z_0^+=v^+=1+X,\ z_i^+=S_i$（$i\ne0$）、$h^+=S_k+S_*$ と書く。$T_i^+$ は $T_i$ で全てをこの上付きの式に替えたもの。次の多項式を共通の目標に使う。
+\[\begin{aligned}D={}&1+4\Bigl((v^+)^2+\sum_{i=1}^k S_i^2+S_*^2+\sum_{1\le i<k}(S_i+3)^2\\&\qquad +(S_k+S_*+6)^2+(h^++h_0(v^+))^2\Bigr)\\&+\sum_{i=1}^k S_i T_i^+ + S_* T_k^+ + h^+S_kS_*.\end{aligned}\]
+ここで $D$ は多項式であり、序章の共通ラベル $D(q)$ とは区別する。大切なのは $D$ が $v$ と和の変数だけで決まり、差 $z_i\ (i\ne0)$ を含まないこと。供給と目標は
+\[P_\theta=2(D+4H_\theta),\qquad Q=D,\qquad \theta=0,\ 1/4.\]
+$8\delta=1$、端点では $4\theta=0,1$。各項の符号を無視したときの $4H_\theta$ の係数を $D$ が抑えるから、全て非負整数係数になる。中間の $\theta$ は微分のためだけに使う。
+供給の差は $2h z_kz_*$。各変数に $2,T$ を代入し、二つの $z$ が両方非零なら、それぞれの対は $2,T$ を一つずつ持つ。従って両方の和は $2+T$、$h=0$。全ての行列化で特異値が一致する。
+\exercises
+\begin{exercise}
+二次までのとき混合項 $u_i u_j$ の係数はどの代入で消えるか。
+\end{exercise}
+\begin{proof}[解答]
+その二座標だけを $s$ にしたときの $s^2$ の係数を読む。
+\end{proof}
+\begin{exercise}
+$r=19$ の加法連鎖と最後に必要な因子を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$m=9$ で $1,2,4,8,9$。奇数なので $h$ の先頭に $v$ が必要。
+\end{proof}
+\begin{exercise}
+$m=1$ で $T_1=v^2$ としないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+最後の差を一次から始める必要がある。二乗から始めると二次と三次の例にならない。
+\end{proof}
+\begin{exercise}
+$k=5$ のとき参加者はいくつか。
+\end{exercise}
+\begin{proof}[解答]
+中心、番号だけの脚、制御する葉、六対の葉。合計 $2k+5=15$。
+\end{proof}
+
+\chapter{停留点で差の変数の次数を決める}\label{c6}
+\Cl{原典 pp.10–11、第4.3–4.4節、式(4.4)–(4.8)。$v$ を固定し、残りの変数を補助変数と呼ぶ。}
+\section{分母があっても最小点は逃げない}\label{auxzero}
+$0\le v\le1$、$\abs{z_i}\le1$、$\abs h\le2$。$m\ge2$ なら
+\[2\abs{z_iT_i}\le z_i^2+z_{i-1}^2 z_{b_i}^2\le z_i^2+z_{i-1}^2.\]
+星印も同様に $z_{k-1}^2$ を使い、$m=1$ の場合は両方とも $v^2$ を使う。同じ平方は自身と次の段、さらに最後の複製を含めても三度までしか引かれない。最後の混合項は絶対値が $(z_k^2+z_*^2)/4$ 以下。従って
+\[\begin{aligned}H_\theta\ge{}&\tfrac38\Bigl(v^2+\sum_{i=1}^k z_i^2+z_*^2\Bigr)+\sum_{1\le i<k}(S_i-3)^2\\&+(S_k+S_*-6)^2+(h-h_0(v))^2.\end{aligned}\]
+$v=0$ で等号の値が零となる点はただ一つ。そこでは差は全て零で、和は右辺の指定どおり。例えば偶数の場合、最後の和は $7/2,5/2$ だから、元の各座標は $7/4,5/4$ で箱の内部にある。この点の $D$ を $D_0$ とする。
+\begin{panel}
+\begin{tikzpicture}[x=3.15cm,y=2.5cm]
+\draw[ax](1,1)--(2.16,1)node[right]{$A$};
+\draw[ax](1,.92)--(1,2.17)node[above]{$B$};
+\draw[slate](1,2)--(2,2)--(2,1);
+\draw[tealbook,thick](1,1)--(2,2);
+\foreach \p/\a in {1.25/{$S_*$},1.5/{$3$},1.75/{$S_k$}}{
+\draw[coral]({max(1,2*\p-2)},{min(2,2*\p-1)})--({min(2,2*\p-1)},{max(1,2*\p-2)});
+\fill[ink](\p,\p)circle(1.4pt)node[above=2pt,fill=white,inner sep=.5pt]{\a};}
+\node[left=2pt]at(1,1){$1$};\node[below]at(2,1){$2$};
+\node[right,align=left]at(2.45,1.5){青緑　$z=0$\\橙　和を固定\\黒　同時に満たす点};
+\end{tikzpicture}
+\captionof{figure}{偶数のときの補助変数。三つの対を同じ正方形に重ねた。奇数なら $v=0$ で全て中央に集まる。}
+\end{panel}
+$D\ge1$ だから $\ln(P_\theta/D)$ の最小化は $H_\theta/D$ の最小化と同値である。零点での補助変数のヘッセ行列は上の下界と座標変換の可逆性から正定値である。分母で割ってもそこでの二次の項は $1/D_0$ 倍されるだけである。
+\section{和のずれを二次に抑える}\label{sums}
+陰関数定理より零点の近くの停留点は $v$ に解析的に依存する。ほかの場所でより小さな値が出ないことも必要である。全ての差を零とし、全ての和を指定どおりに選べば $H_\theta=v^2$。最小点の列で $v\to0$ とすれば、$D$ は箱で有界なので $H_\theta=O(v^2)$。よって上の不等式からその列は必ず先の零点へ近づく。
+この議論は $\theta$ が閉区間 $[0,1/4]$ を動いても使える。仮に一様な近傍が取れなければ、$\theta$ の収束部分列を選び、極限の点での局所一意性に反する。得られる最小点で $z_i=O(v)$ である。
+$w=S_i\ (1\le i<k),\ S_k+S_*,\ h$ を独立な和の座標とし、差を固定して微分すると
+\[\partial_w H_\theta=(H_\theta/D)\,\partial_w D=O(v^2).\]
+左辺は対応する平方の微分と、$w=h$ のときだけ $\theta z_kz_*=O(v^2)$。従って
+\[S_i=3+O(v^2),\quad S_k+S_*=6+O(v^2),\quad h=h_0(v)+O(v^2).\]
+\section{割った後の解を先に作る}\label{rescale}
+差の微分を取ると $D$ は消える。最後の二つの式を引くと $(1-\theta h/2)(z_k-z_*)=0$。括弧は正なので
+\[z_k=z_*=\frac{\delta T_k}{1+\theta h/2}.\]
+手前では次の段からの寄与も入り、
+\[z_i=\delta T_i+\delta\sum_{j=i+1}^k z_j\partial_{z_i}T_j+\delta z_*\partial_{z_i}T_k\qquad(1\le i<k).\]
+$m\ge2$ として $z_i=v^{e_i}\xi_i,\ z_*=v^m\xi_*,\ \xi_0=1$ と置く。$T_j=z_i z_a$ の微分に由来する項は $v^{e_j+e_a}$ を含む。$e_j=e_i+e_a$ なので $v^{e_i}$ で割っても $v^{2e_a}$ が残る。$a=i$ のときの係数二はこの議論を変えない。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){前からの積\\$e_{i-1}+e_{b_i}=e_i$};\node[alt,text width=31mm](b)at(4.6,0){$v^{e_i}$ で割る\\先頭項が残る};\node[blk,text width=31mm](c)at(9.2,0){後ろからの項\\$v^{2e_a}\to0$};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{前から来る項と後ろから来る項の次数を比較する。後者だけが余分な正のべきを持つ。}
+\end{panel}
+割った方程式を $v=0$ で解こう。$h$ はいったん固定する。前から順に $\xi_i=\delta\xi_{i-1}\xi_{b_i}$ を解け、最後の二変数の係数行列は対角成分一、非対角成分 $\theta h/2$ で可逆。従って陰関数定理から有界な解析解が得られる。
+この解に $v^{e_i}$ を掛け戻すと元の差の方程式を満たし、零へ近づく。元の方程式の差に関する微分も零点で可逆だから、局所一意性により先に得た最小点の差と一致する。この順序なら、割った商が有界だと仮定する必要はない。
+$i<k$ で $\xi_i(0)=\delta^{e_i-1}$ を順に代入し、$m=1$ は最後の式を直接使えば
+\[z_k=z_*=\frac{d_m v^m}{1+\theta h_0(0)/2}+O(v^{m+1}),\qquad d_m=\begin{cases}\delta^{m-1}&m\ge2,\\ \delta&m=1.\end{cases}\]
+\exercises
+\begin{exercise}
+$\delta=1/8$ を用いて下界の $3/8$ を説明せよ。
+\end{exercise}
+\begin{proof}[解答]
+各平方の係数一から最大で $3/8$ と $1/4$ を差し引く。
+\end{proof}
+\begin{exercise}
+奇数の場合の $v=0$ における $A_k,B_k$ は何か。
+\end{exercise}
+\begin{proof}[解答]
+$h_0(0)=0$ だから和が三、差が零。両方 $3/2$。
+\end{proof}
+\begin{exercise}
+$T_j=z_i^2$ のとき後ろからの項を割ると何が残るか。
+\end{exercise}
+\begin{proof}[解答]
+$2\delta v^{2e_i}\xi_j\xi_i$。星印の項なら $\xi_j$ を $\xi_*$ に替える。
+\end{proof}
+\begin{exercise}
+$m=3$ で $z_k$ の先頭係数を求めよ。
+\end{exercise}
+\begin{proof}[解答]
+$1,2,3$ と進む。$\delta^2/(1+\theta h_0(0)/2)$ になる。
+\end{proof}
+
+\chapter{率の差の次数を読む}\label{c7}
+\Cl{原典 p.11、第4.5節、式(4.9)と例4.1。係数の有限計算は付属資料の第4節用の検算を再実行した。}
+\section{途中の供給を微分する}\label{parity}
+$X=e^x$ を固定し、補助変数を最適にした $\ln(P_\theta/D)$ を $A_\theta(x)$ とする。最小点では補助変数による偏微分が零なので、$\theta$ で微分したときに補助変数の動きは残らない。$v=e^x-1$ を使い
+\[\begin{aligned}\partial_\theta A_\theta(x)&=\frac{4h z_kz_*}{D+4H_\theta}\\&=\frac{4d_m^2}{D_0(1+\theta h_0(0)/2)^2}\,v^r+O(v^{r+1}).\end{aligned}\]
+偶数では $h=1+O(v^2)$、奇数では $h=v+O(v^2)$。後者でちょうど一つだけべきが増える。分母のずれは $O(v)$ だから先頭係数に影響しない。
+\begin{panel}
+\begin{tikzpicture}[x=9cm,y=2.55cm]
+\draw[ax](0,0)--(.30,0)node[right]{$\theta$};
+\draw[ax](0,0)--(0,1.27);
+\fill[mist,opacity=.70,domain=0:.25,samples=35](0,0)--plot(\x,{1/((1+\x/2)^2)})--(.25,0)--cycle;
+\draw[tealbook,very thick,domain=0:.25,samples=40]plot(\x,{1/((1+\x/2)^2)});
+\draw[coral,thick](0,1)--(.25,1);
+\draw[slate,dashed](.25,0)--(.25,1);
+\node[left]at(0,1){$1$};\node[below]at(.25,0){$1/4$};
+\node[right,tealbook]at(.31,.51){偶数　$(1+\theta/2)^{-2}$};
+\node[right,coral]at(.31,.96){奇数　$1$};
+\end{tikzpicture}
+\captionof{figure}{共通因子を外した後の積分。横軸の終点は $1/4$。偶数では青緑の曲線の下の面積だけを取る。}
+\end{panel}
+誤差は $\theta$ に一様で、$v^r=x^r+O(x^{r+1})$。従って
+\[A_{1/4}(x)-A_0(x)=\alpha x^r+O(x^{r+1}),\qquad \alpha=\frac{d_m^2}{D_0}\begin{cases}8/9&r\ \text{偶数},\\1&r\ \text{奇数}.\end{cases}\]
+実際、偶数の場合の積分は $4[\theta/(1+\theta/2)]_0^{1/4}=8/9$ である。
+\clearpage
+\section{二次の場合をもう一度分ける}\label{transfer}
+第6章の下界から $A_\theta(0)=\ln2$ が唯一の最小値で、増分は正の定数倍の $v^2$ で上下から抑えられる。解析性から一次の係数は零、二次の係数は正である。
+特に $\theta=0$ では $m\ge2$ のとき全ての差が $O(v^2)$ なので $H_0$ の二次部分は $v^2$ だけ。$m=1$ では差を含む二項を一つずつ
+\[z^2-2\delta vz=(z-\delta v)^2-\delta^2v^2\]
+と直す。$z=z_1,z_*$ とも $\delta v$ だから、残るのは $(1-2\delta^2)v^2$。対数を展開して
+\[\kappa=A_0''(0)=\frac8{D_0}\begin{cases}1&m\ge2,\\1-2\delta^2&m=1.\end{cases}\]
+ここまでで補助変数の最小化が終わった。最後に $x$ で最小化する。供給 $P_0,P_{1/4}$ に対する率を $\rho_0,\rho_1$ とすれば、第3章から
+\[\rho_1(t)-\rho_0(t)=c_r t^r+O(t^{r+1}),\quad c_r=\begin{cases}\alpha/(\kappa(\kappa+2\alpha))&r=2,\\\alpha/\kappa^r&r\ge3.\end{cases}\]
+常に $c_r>0$。両方の率の初期値は $\ln2$、右微分は零である。$D$ の各項に全て一を入れると一項当たりの寄与は一定の上界を持ち、項の数は $O(k+1)$。供給の枝数も同じ評価に従い、参加者数も枝数も $O(\log(r+1))$ に収まる。
+\begin{center}\small\begin{tabular}{rrrl}\toprule $r$&人数&$D_0$&最初に異なる係数 $c_r$\\\midrule 2&7&$1855/2$&$53/248$\\3&7&$987$&$974169/29791$\\4&7&$1879/2$&$6634074439/2359296$\\5&7&$999$&$996005996001/2097152$\\\bottomrule\end{tabular}\end{center}
+これは三本以下の構成の値である。四者で同じ次数を実現した第4章とは、供給も係数も異なる。
+\section{百万次で実際に数えたもの}\label{million}
+$r=10^6$ とすると $m=500000$。二進表示は十九桁、一の個数は七。最初の一を除けば二倍が十八回、一を足す操作が六回ある。よって $k=24$、参加者は五十三人である。
+\begin{panel}
+\begin{tikzpicture}
+\node[blk,text width=31mm](a){$m=500000$\\二十四段};\node[alt,text width=31mm](b)at(4.6,0){$z_k,z_*$\\各五十万次};\node[blk,text width=31mm](c)at(9.2,0){$hz_kz_*$\\百万次};\draw[go](a)--(b);\draw[go](b)--(c);
+\end{tikzpicture}
+\captionof{figure}{偶数なので $h$ の定数項は一。二本の最後の差の積が次数を決める。}
+\end{panel}
+\begin{center}\small\begin{tabular}{lrr}\toprule テンソル&枝の数&非零成分数\\\midrule 供給 $\Tpol(P_0)$&7090&17946\\供給 $\Tpol(P_{1/4})$&7090&17946\\目標 $\Tpol(D)$&3433&8857\\\bottomrule\end{tabular}\end{center}
+$D_0=11323/2$。この章の第2節の式に代入すれば
+\[c_{1000000}=\frac{8}{9D_0}8^{-999998}\left(\frac{D_0}{8}\right)^{1000000}.\]
+二分割は中心の側を指定すると $2^{52}-1$ 通り。しかし差に現れるのは最後の四変数だけなので、切断の一致を調べるには $2^4$ 通りの代入で足りる。
+\notice{計算と証明}{原典の付属資料では二次から十次までは停留点の級数を有理数で解いて比較する。百万次では配列の再構成と係数、次元、切断などを検査する。百万項の展開は行わず、何次で差が出るかは上の証明に依る。}
+各 $r$ で先にテンソルを固定してから $t\downarrow0$ とした。全ての $r$ に共通する収束半径や、一定の測定精度で差が見える範囲を与えたわけではない。
+\exercises
+\begin{exercise}
+奇数のとき積分に $8/9$ が出ないのはなぜか。
+\end{exercise}
+\begin{proof}[解答]
+$h_0(0)=0$ なので積分する係数は一定である。$4\int_0^{1/4}1\,d\theta=1$。
+\end{proof}
+\begin{exercise}
+$r=2$ で $D_0$ のまま $c_2$ を表せ。
+\end{exercise}
+\begin{proof}[解答]
+$\alpha=1/(72D_0)$、$\kappa=31/(4D_0)$ から $c_2=D_0/4340$。
+\end{proof}
+\begin{exercise}
+$r=3$ で曲率に $1-2\delta^2$ が必要な理由は何か。
+\end{exercise}
+\begin{proof}[解答]
+$m=1$ だから。差が現れる次数は三でも個々の価格の二次項は二つの平方完成で変わる。
+\end{proof}
+\begin{exercise}
+百万次の二つの率について何階まで右微分が一致するか。
+\end{exercise}
+\begin{proof}[解答]
+九十九万九千九百九十九階まで。百万階の差は百万の階乗と $c_{1000000}$ の積。
+\end{proof}
+
+\bookspacing{1.16}
+\chapterfree{英語用語索引}\label{back:terms}
+\noindent 英語の見出しと本巻の頁から本文へ移れる。右から二番目は原典の PDF の頁（先頭を1とする）と参照箇所である。T は Theorem、D は Definition、P は Proposition、L は Lemma、C は Corollary、E は Example を表す。節・式の番号も原典に従う。
+
+\newcommand{\indexrow}[4]{\hyperref[#1]{\sffamily #2}& #3 & #4 & \pageref{#1}\\}
+\newenvironment{indexsheet}{\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.49}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{28mm}r@{}}
+\toprule 用語 & 本巻で調べること & 原典 & 本巻\\\midrule}{\bottomrule\end{tabular}\endgroup\end{center}}
+\section*{星形の直和と変換の判定}
+\begin{indexsheet}
+\indexrow{star}{binary wires}{二進の辺}{1 定理1.1の前}
+\indexrow{star}{branch index}{枝番号}{1 定理1.1の前}
+\indexrow{star}{repeated monomials}{重複する単項式}{3 式(2.2)}
+\indexrow{star}{direct sum}{直和}{3 第2.1節}
+\indexrow{demand}{common index}{全員の共通添字}{1 導入}
+\indexrow{demand}{nats per copy}{一回当たりのナット}{1 導入}
+\indexrow{demand}{ordinary restriction}{通常の制限}{3 第2.1節}
+\indexrow{spectra}{multiplicities and zeros}{重複度と零}{1 定理1.1}
+\indexrow{spectra}{squared singular values}{特異値の二乗}{6 第2.4節}
+\indexrow{spectra}{histogram}{重複度の記録}{6 第2.4節}
+\indexrow{box}{feasible}{実現可能な}{4 命題2.1}
+\indexrow{box}{Box formula}{箱上の判定式}{4 命題2.1}
+\indexrow{types}{type at length}{指定した長さでの型}{4 命題2.1の証明}
+\indexrow{pay}{mean exponent vector}{指数の平均ベクトル}{4 命題2.1の証明}
+\indexrow{pay}{factorial estimate}{階乗の評価}{4 命題2.1の証明}
+\end{indexsheet}
+\clearpage
+\section*{切断と一変数の最小化}
+\begin{indexsheet}
+\indexrow{line}{Nested cuts}{入れ子の切断}{5 補題2.2}
+\indexrow{line}{positive gaps}{正の間隔}{5 補題2.2の前}
+\indexrow{deficit}{joint type}{同時に選んだ型}{5 補題2.2の証明}
+\indexrow{deficit}{prefix}{先頭から取った部分}{5 補題2.2の証明}
+\indexrow{tests}{dyadic denominator}{二のべきの分母}{5 補題2.2の証明}
+\indexrow{tests}{projections}{直交射影}{6 補題2.2の証明}
+\indexrow{right}{unique minimum}{ただ一つの最小点}{6 補題3.1}
+\indexrow{right}{analytic extensions}{解析的な延長}{6 補題3.1の証明}
+\indexrow{square}{curvatures}{曲率}{6 補題3.1の証明}
+\indexrow{high}{minimizing inequalities}{最小性による不等式}{6 補題3.1の証明}
+\indexrow{four}{common target}{共通の目標}{7 第3.1節}
+\indexrow{four}{absolute coefficients}{係数の絶対値}{7 第3.1節}
+\indexrow{price}{nonnegative coefficients}{非負係数}{7 第3.1節}
+\indexrow{packages}{integer packages}{整数の要求の組}{7 表1}
+\indexrow{packages}{rational tests}{有理数による判定}{7 第3.2節}
+\end{indexsheet}
+\clearpage
+\section*{加法連鎖と先頭係数}
+\begin{indexsheet}
+\indexrow{degree}{mixed quadratics}{混合二次項}{9 第4.1節}
+\indexrow{degree}{square-free cubics}{重複のない三次単項式}{9 第4.1節}
+\indexrow{degree}{incomparable}{比較不能}{9 第4.1節}
+\indexrow{chain}{binary expansion}{二進展開}{9 第4.2節}
+\indexrow{chain}{duplicate}{最後の対の複製}{9 第4.2節}
+\indexrow{polynomial}{coefficient majorant}{係数を抑える多項式}{10 式(4.3)の後}
+\indexrow{auxzero}{auxiliary Hessian}{補助変数のヘッセ行列}{10 第4.3節}
+\indexrow{auxzero}{positive definite}{正定値}{10 第4.3節}
+\indexrow{sums}{implicit function theorem}{陰関数定理}{10 第4.3節}
+\indexrow{sums}{trial value}{試しに入れたときの値}{10 第4.3節}
+\indexrow{rescale}{backward terms}{後ろからの寄与}{11 第4.4節}
+\indexrow{rescale}{local uniqueness}{局所一意性}{11 第4.4節}
+\indexrow{parity}{Stationarity}{停留条件}{11 第4.5節}
+\indexrow{transfer}{quadratic cost}{二次の費用}{11 第4.5節}
+\indexrow{million}{radius of convergence}{収束半径}{11 例4.1}
+\end{indexsheet}
+\chapterfree{原典の読み進め方}
+\noindent\key{原典}\enspace Kevin Cui, \orig{\textit{Arbitrarily high order of contact in asymptotic tensor restriction}}（Hexagon 2612.11494v1）。
+
+\paragraph{定理1.1への二つの道}
+\orig{Cui の第1版} では、最初に二つの比較で同じ箱上の式が使えることを証明する。四者の例と枝の次数を三に抑えた例の両方にこの式を用いる。
+\begin{center}\small\begin{tabular}{lll}\toprule 原典&内容&本巻\\\midrule pp.1、3–4、6&定理1.1と式(2.8)&序章\\pp.4–6&命題2.1と補題2.2&第1–2章\\pp.6–7&補題3.1と表1&第3–4章\\pp.9–10&三次の式と係数の上界&第5章\\pp.10–11&最小点と先頭次数&第6章\\p.11&式(4.9)と例4.1&第7章\\\bottomrule\end{tabular}\end{center}
+原典の定理1.2のうち、人数の下界を示す第5節は本巻の証明に含めていない。原典第6節の局所的なラベルでは、二つの要求を同量に限ると差が見えない別の現象が起こる。
+\paragraph{比較と切断}
+\atgref{算術テンソル幾何の基礎稿} の定義5.1（p.12）は第2章の二誤差の比較の背景である。\bookref{70-比較の基数独立性}{第70巻}は誤差の基数を、\bookref{144-特異値が一致するテンソルの変換}{第144巻}は全ての特異値が一致する二つの供給の直接の変換を扱う。
+\paragraph{数値を照合するには}
+\checksrc{原典の付属資料} のうち四者と三次の構成用の検算を実行し、保存された出力と照合した。前者では四配列の非零成分から七通りの切断と表1の六判定を、後者では第7章の範囲を調べた。別に本巻では $2\le k\le9$ で第4章の多項式を展開し、切断の代入と価格式を確認した。率の数表には停留方程式の分子の根を有理数の区間に分離して用いた。
+
+\volrule
+{\small\sffamily\color{slate}\volhead\hfill 2027年01月02日　v01}\par
+
+\end{document}
